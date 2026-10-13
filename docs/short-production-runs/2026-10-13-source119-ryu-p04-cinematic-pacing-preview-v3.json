@@ -1,0 +1,95 @@
+{
+  "schema": "source119-ryu-p04-provisional-cinematic-pacing-preview/v3",
+  "phase": "P02_VERIFYING_SOURCE_P04_EDITORIAL_REHEARSAL_NOT_LOCKED",
+  "sourceContentId": 119,
+  "sourceOriginalFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "sourceProxyFile": "anime-analysis-068449ae7f6024cd-7c80c32d4d.mp4",
+  "sourceIsOriginalEnglishDub": true,
+  "olderReviewEDL": "docs/short-production-runs/2026-10-13-source119-ryu-source-review-edl-v1.json",
+  "cleanLocalReviewFile": "/mnt/data/source119_ryu_cinematic_p04_pacing_preview_v3_clean.mp4",
+  "rawPriorExportFile": "/mnt/data/source119_ryu_cinematic_p04_pacing_preview_v3.mp4",
+  "outputMetadata": {
+    "durationSeconds": 120.537083,
+    "sizeBytes": 36433980,
+    "sha256": "9bcc8f0a4688e1050aabfae32cf4316ec1c0b8507042d286bac2a1b3fb84e86a",
+    "videoCodec": "H264",
+    "audioCodec": "AAC",
+    "width": 854,
+    "height": 480,
+    "otherStreams": 0,
+    "aacPacketCount": 5650,
+    "aacPacketGapsAbove20ms": 0,
+    "aacPacketOverlapsAbove20ms": 0,
+    "originalAudioAt1x": true
+  },
+  "clips": [
+    {
+      "beat": "COLD_OPEN",
+      "sourceStart": 1284.5,
+      "sourceEnd": 1299.5,
+      "editorial": "Immediate Yuta-Ryu multicolored cursed-energy collision; original Ryu sweet-stuff line around1293.74–1296.64 needs confirmed native caption words"
+    },
+    {
+      "beat": "THE_HUNGER",
+      "sourceStart": 1257.7,
+      "sourceEnd": 1276.2,
+      "editorial": "Film establishes Ryu's 400-year hunger and Yuta choosing to fight; narrative flashback after action hook"
+    },
+    {
+      "beat": "GRANITE_BLAST",
+      "sourceStart": 1331,
+      "sourceEnd": 1337.5,
+      "editorial": "Ryu threat / Granite Blast; corrected two-word source name native clocks unapproved"
+    },
+    {
+      "beat": "THE_COPY_COUNTER",
+      "sourceStart": 1340,
+      "sourceEnd": 1370.5,
+      "editorial": "Yuta borrowed Uro's technique; extended to natural source dialogue cue end after v2 interruption"
+    },
+    {
+      "beat": "RIKA_BACKUP",
+      "sourceStart": 1372.5,
+      "sourceEnd": 1380,
+      "editorial": "Rika/Thin Ice Breaker exchange; overlapping original WhisperX span also references a later five-minute line outside the selected clip"
+    },
+    {
+      "beat": "DESSERT_REVEAL",
+      "sourceStart": 1404.5,
+      "sourceEnd": 1421.5,
+      "editorial": "Ryu discovers real satisfaction; approved actor-original dessert phrase1416.599–1419.883 has 2 words lacking safe native P05 alignment"
+    },
+    {
+      "beat": "CLOSE_FIGHT",
+      "sourceStart": 1452,
+      "sourceEnd": 1460,
+      "editorial": "Short source-native high-energy fighting impact after dessert reveal"
+    },
+    {
+      "beat": "RYU_SATISFIED",
+      "sourceStart": 1478.1,
+      "sourceEnd": 1495.5,
+      "editorial": "Ryu thanks Okkotsu and says I'm full now as emotional native-actor payoff"
+    }
+  ],
+  "canonicalP05NativeCaptionPreflight": "docs/short-production-runs/2026-10-13-source119-ryu-p05-source-caption-risk-inventory-v0.json",
+  "reusedOriginalSourceAudioProofs": [
+    3278,
+    3277,
+    3385,
+    3381,
+    3393,
+    3083
+  ],
+  "knownCaptionRisk": "Original source actor wording is approved P03, but P05 must measure all selected words and utterance boundaries. Previous 1411–1423 original dub medium.en forced alignment #3278 scored only 6/8 dessert words; small.en original window #3277 returned no words. Do not rerun identical acoustics and do not fabricate clocks.",
+  "openEditorialAcceptance": {
+    "completeSourceEpisodeMovingDubView": false,
+    "allCandidatesQualifiedWithEvidence": false,
+    "ryuAcceptedScore": null,
+    "originalScriptLocked": false,
+    "selectedSourceCaptionsPass": false,
+    "finalProductionRenderQueued": false,
+    "releaseQaPassed": false
+  },
+  "purpose": "Native audio/video source preview for story and pacing review, NOT final production, not publication-ready."
+}
