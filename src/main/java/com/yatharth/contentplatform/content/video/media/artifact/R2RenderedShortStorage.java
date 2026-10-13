@@ -117,7 +117,7 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
         try {
             incomingBytes = Files.size(localFile);
         } catch (IOException exception) {
-            throw new IllegalStateException("Unable to read analysis proxy size before R2 upload", exception);
+            throw new IllegalStateException("Unable to read multipart media size before R2 upload", exception);
         }
 
         long warningBytes = boundedWarningBytes(properties.r2WarningBytes());
@@ -136,7 +136,8 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
 
             operationBudgetService.reserve(
                     R2OperationClass.CLASS_A,
-                    2L + Math.max(1L, (incomingBytes + partSize - 1L) / partSize),
+                    // Conservatively include a possible failure cleanup Abort.
+                    3L + Math.max(1L, (incomingBytes + partSize - 1L) / partSize),
                     "Multipart " + operationLabel
             );
 
@@ -170,7 +171,7 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                         );
                     } catch (IOException exception) {
                         throw new IllegalStateException(
-                                "Unable to read analysis proxy multipart segment",
+                                "Unable to read multipart media segment",
                                 exception
                         );
                     }
