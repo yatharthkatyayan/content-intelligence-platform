@@ -1847,6 +1847,10 @@ public class AnimeMomentHookPipelineService {
             return List.of();
         }
 
+        // P03 immutable WhisperX indices are not a running caption ordinal.
+        // Preserve them unmodified, or carry explicit supplemental provenance.
+        // This extraction consumes ONLY a final plan that has already passed
+        // the fail-closed episode/source word and timing validation service.
         java.util.Map<String, AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord> unique =
                 new java.util.LinkedHashMap<>();
 
@@ -1861,32 +1865,52 @@ public class AnimeMomentHookPipelineService {
                 .sorted(java.util.Comparator
                         .<AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord>comparingDouble(
                                 word -> word.startTimeSeconds() == null
-                                ? Double.POSITIVE_INFINITY
-                                : word.startTimeSeconds())
+                                        ? Double.POSITIVE_INFINITY
+                                        : word.startTimeSeconds())
                         .thenComparingInt(word -> word.wordIndex() == null
-                                ? Integer.MAX_VALUE
-                                : word.wordIndex()))
+                                ? Integer.MAX_VALUE : word.wordIndex())
+                        .thenComparing(word -> word.supplementaryTokenId() == null
+                                ? "" : word.supplementaryTokenId()))
                 .forEach(word -> {
-                    String key = word.wordIndex()
-                            + "@"
-                            + word.startTimeSeconds()
-                            + "@"
-                            + word.endTimeSeconds();
-                    unique.putIfAbsent(key, word);
+                    if ((word.wordIndex() == null)
+                            == (word.supplementaryTokenId() == null)) {
+                        throw new IllegalArgumentException(
+                                "Verified original actor word needs exactly one provenance identity"
+                        );
+                    }
+                    String key = word.wordIndex() != null
+                            ? "indexed:" + word.wordIndex()
+                            : "supplemental:" + word.supplementaryTokenId();
+                    var existing = unique.putIfAbsent(key, word);
+                    if (existing != null && (!java.util.Objects.equals(
+                            existing.verifiedText(), word.verifiedText())
+                            || !java.util.Objects.equals(
+                            existing.startTimeSeconds(), word.startTimeSeconds())
+                            || !java.util.Objects.equals(
+                            existing.endTimeSeconds(), word.endTimeSeconds()))) {
+                        throw new IllegalArgumentException(
+                                "Conflicting source actor word provenance: " + key
+                        );
+                    }
                 });
 
         List<SourceDialogueWord> verified = new ArrayList<>(unique.size());
-        for (AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord word : unique.values()) {
-            verified.add(new SourceDialogueWord(
-                    verified.size(),
-                    word.verifiedText(),
-                    word.startTimeSeconds(),
-                    word.endTimeSeconds(),
-                    word.confidence(),
-                    true
-            ));
+        for (AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord word
+                : unique.values()) {
+            if (word.wordIndex() != null) {
+                verified.add(new SourceDialogueWord(
+                        word.wordIndex(), word.verifiedText(),
+                        word.startTimeSeconds(), word.endTimeSeconds(),
+                        word.confidence(), true
+                ));
+            } else {
+                verified.add(SourceDialogueWord.supplementary(
+                        word.supplementaryTokenId(), word.verifiedText(),
+                        word.startTimeSeconds(), word.endTimeSeconds(),
+                        word.confidence()
+                ));
+            }
         }
-
         return List.copyOf(verified);
     }
 
