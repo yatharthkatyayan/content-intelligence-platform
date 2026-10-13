@@ -443,12 +443,36 @@ class CreativeScene(BaseModel):
 
 
 class SourceDialogueWord(BaseModel):
-    wordIndex: int = Field(ge=0)
+    # Existing indexed P03 WhisperX originals retain their authoritative index.
+    # P03 also approves supplementary actor words with NO raw WhisperX index.
+    # Those must carry an explicit unique provenance key, not a fake wordIndex.
+    wordIndex: Optional[int] = Field(default=None, ge=0)
+    supplementaryTokenId: Optional[str] = Field(
+        default=None, min_length=1, max_length=160
+    )
     text: str
     startTimeSeconds: float = Field(ge=0)
     endTimeSeconds: float = Field(gt=0)
     confidence: Optional[float] = None
     verified: bool = False
+
+    @model_validator(mode="after")
+    def validate_source_identity(self):
+        if (self.wordIndex is None) == (self.supplementaryTokenId is None):
+            raise ValueError(
+                "Source dialogue must use exactly one provenance identity: "
+                "original wordIndex or supplementaryTokenId"
+            )
+        if self.supplementaryTokenId is not None and not self.verified:
+            raise ValueError(
+                "Unindexed supplementary actor words require verified=true "
+                "and a source-backed supplementaryTokenId"
+            )
+        if self.endTimeSeconds <= self.startTimeSeconds:
+            raise ValueError(
+                "Aligned source-dialogue word end must follow its start"
+            )
+        return self
 
 
 class VideoShotEdit(BaseModel):
@@ -2548,7 +2572,9 @@ def _prefer_source_dialogue_word(
     if len(second_key) != len(first_key):
         return second if len(second_key) > len(first_key) else first
 
-    return first if first.wordIndex <= second.wordIndex else second
+    first_index = first.wordIndex if first.wordIndex is not None else 2**31 - 1
+    second_index = second.wordIndex if second.wordIndex is not None else 2**31 - 1
+    return first if first_index <= second_index else second
 
 
 def _deduplicate_aligned_source_words(
@@ -2667,7 +2693,13 @@ def aligned_source_dialogue_cues_for_scene(
         and word.startTimeSeconds < end_time_seconds
         and word.text.strip()
     ]
-    selected.sort(key=lambda word: (word.startTimeSeconds, word.wordIndex))
+    selected.sort(
+        key=lambda word: (
+            word.startTimeSeconds,
+            word.wordIndex if word.wordIndex is not None else 2**31 - 1,
+            word.supplementaryTokenId or "",
+        )
+    )
 
     # GPT-final words have already been explicitly verified against WhisperX
     # timing in Java. Do not let the legacy ASR alternative-token heuristic
