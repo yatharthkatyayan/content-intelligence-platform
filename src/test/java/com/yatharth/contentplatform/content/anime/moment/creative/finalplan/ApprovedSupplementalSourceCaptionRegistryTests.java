@@ -192,6 +192,37 @@ class ApprovedSupplementalSourceCaptionRegistryTests {
         )).isTrue();
     }
     @Test
+    void source119OriginalIndexedAndOneToManyCorrectionClipsUseGenuineIdentity() throws Exception {
+        String path = "/anime/approved-supplemental-source-words/source119-20261014.json";
+        ApprovedSupplementalSourceCaptionRegistry.Manifest evidence;
+        try (InputStream input = getClass().getResourceAsStream(path)) {
+            evidence = new ObjectMapper().readValue(input,
+                    ApprovedSupplementalSourceCaptionRegistry.Manifest.class);
+        }
+        for (int k : List.of(0, 1, 3)) {
+            var clip = evidence.clips().get(k);
+            var reviewed = clip.words().stream().map(w ->
+                    new AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                            w.wordIndex(), w.originalText(), w.verifiedText(),
+                            w.startTimeSeconds(), w.endTimeSeconds(), 0.99,
+                            true, "P03 exact original English dub evidence",
+                            w.supplementaryTokenId()
+                    )).toList();
+            assertThat(ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                    119L, evidence.sourceFingerprint(), scene(clip, reviewed)
+            )).isTrue();
+        }
+        var yuta = evidence.clips().getFirst().words();
+        assertThat(yuta.getFirst().wordIndex()).isEqualTo(1329);
+        var granite = evidence.clips().get(1).words();
+        assertThat(granite.getFirst().wordIndex()).isNull();
+        assertThat(granite.getFirst().supplementaryTokenId()).isNotBlank();
+        assertThat(granite.get(1).originalText()).isEqualTo("Blast!");
+        var finalRyu = evidence.clips().get(3).words();
+        assertThat(finalRyu.getFirst().wordIndex()).isEqualTo(1504);
+    }
+
+    @Test
     void source119SupplementalEightRealActorWordsRequireExactSourceClocksAndIds() throws Exception {
         String path = "/anime/approved-supplemental-source-words/source119-20261014.json";
         ApprovedSupplementalSourceCaptionRegistry.Manifest source119;
@@ -201,8 +232,13 @@ class ApprovedSupplementalSourceCaptionRegistryTests {
                     input, ApprovedSupplementalSourceCaptionRegistry.Manifest.class);
         }
         assertThat(source119.sourceContentId()).isEqualTo(119L);
-        assertThat(source119.clips()).hasSize(1);
-        var clip = source119.clips().getFirst();
+        assertThat(source119.clips()).hasSize(4);
+        // Yuta indexed correction, Granite two-word one-to-many,
+        // dessert eight P03 unindexed words, and Ryu indexed payoff.
+        assertThat(source119.clips().getFirst().words()).hasSize(5);
+        assertThat(source119.clips().get(1).words()).hasSize(2);
+        assertThat(source119.clips().get(3).words()).hasSize(3);
+        var clip = source119.clips().get(2);
         assertThat(clip.words()).hasSize(8);
         assertThat(clip.words().get(5).originalText()).isEqualTo("to");
         assertThat(clip.words().get(5).acousticScore()).isEqualTo(0.481);
