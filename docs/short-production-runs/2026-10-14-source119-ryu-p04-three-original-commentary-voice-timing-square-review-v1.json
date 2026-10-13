@@ -1,0 +1,63 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1340,
+      "sourceEndTimeSeconds": 1355.5,
+      "durationSeconds": 16,
+      "voiceoverText": "You can throw every laser in the world, but Yuta keeps finding a different answer. For Ryu, that's the fun part.",
+      "captionText": "You can throw every laser in the world, but Yuta keeps finding a different answer. For Ryu, that's the fun part.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1372.5,
+      "sourceEndTimeSeconds": 1380,
+      "durationSeconds": 8,
+      "voiceoverText": "And then Rika shows up like this fight needed another problem.",
+      "captionText": "And then Rika shows up like this fight needed another problem.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.56
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1408.5,
+      "sourceEndTimeSeconds": 1416.05,
+      "durationSeconds": 8,
+      "voiceoverText": "Ryu's dessert metaphor sounds ridiculous—until you realize he wasn't hungry for a win. He was hungry for this feeling.",
+      "captionText": "Ryu's dessert metaphor sounds ridiculous—until you realize he wasn't hungry for a win. He was hungry for this feeling.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_WARM_DRAMA",
+        "focusX": 0.5
+      }
+    }
+  ],
+  "outputName": "source119-ryu-p04-three-commentary-original-voice-square-timing-audition-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "pictureGrade": "NONE",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018"
+}
