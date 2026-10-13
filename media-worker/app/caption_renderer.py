@@ -32,6 +32,19 @@ CAPTION_MIN_DWELL_SECONDS = {
 CAPTION_MAX_MERGE_GAP_SECONDS = 0.40
 CAPTION_MAX_MERGED_WORDS = 4
 CAPTION_MAX_LINES = 2
+# Native-square Shorts keep original faces and action clear in the central area.
+SQUARE_CANVAS = (1080, 1080)
+SQUARE_CREATOR_POSITION_Y = 826
+SQUARE_SOURCE_POSITION_Y = 960
+SQUARE_CREATOR_FONT_MAX = {
+    "NORMAL": 50,
+    "EMPHASIS": 54,
+    "IMPACT": 58,
+    "RECEIPT": 52,
+    "QUESTION": 54,
+}
+SQUARE_CREATOR_FONT_MIN = {key: size - 8 for key, size in SQUARE_CREATOR_FONT_MAX.items()}
+SQUARE_SOURCE_DIALOGUE_FONT_SIZE = 42
 CAPTION_MIN_FONT_SIZE = {
     "NORMAL": 60,
     "EMPHASIS": 64,
@@ -374,6 +387,10 @@ def _wrapped_line_count(
 def _resolved_caption_font_size(
     cues: list[CaptionCue],
     caption_style: str,
+    *,
+    max_font_size: int | None = None,
+    min_font_size: int | None = None,
+    max_width_pixels: int = CAPTION_MAX_WIDTH,
 ) -> int:
     """Choose the largest style-appropriate size that keeps every cue <=2 lines."""
     style_key = (caption_style or "NORMAL").upper()
@@ -383,12 +400,17 @@ def _resolved_caption_font_size(
         CAPTION_MIN_FONT_SIZE["NORMAL"],
     )
 
-    for font_size in range(style.font_size, min_size - 1, -2):
+    font_ceiling = style.font_size if max_font_size is None else max_font_size
+    if min_font_size is not None:
+        min_size = min_font_size
+    if min_size > font_ceiling:
+        raise ValueError("Caption minimum size exceeds maximum size")
+    for font_size in range(font_ceiling, min_size - 1, -2):
         if all(
             _wrapped_line_count(
                 cue.text,
                 font_size,
-                CAPTION_MAX_WIDTH,
+                max_width_pixels,
                 style.font_path,
             ) <= CAPTION_MAX_LINES
             for cue in cues
@@ -557,9 +579,13 @@ def write_caption_ass_cues(
         (caption_style or "NORMAL").upper(),
         _CAPTION_STYLES["NORMAL"],
     )
+    is_square = (canvas_width, canvas_height) == SQUARE_CANVAS
+    style_key = (caption_style or "NORMAL").upper()
     render_font_size = _resolved_caption_font_size(
         cues,
         caption_style,
+        max_font_size=SQUARE_CREATOR_FONT_MAX.get(style_key, 50) if is_square else None,
+        min_font_size=SQUARE_CREATOR_FONT_MIN.get(style_key, 42) if is_square else None,
     )
     canvas_scale = _caption_canvas_scale(
         canvas_width,
@@ -570,7 +596,7 @@ def write_caption_ass_cues(
         canvas_scale,
     )
     scaled_outline = _scaled_caption_metric(
-        style.outline_size,
+        min(style.outline_size, 4) if is_square else style.outline_size,
         canvas_scale,
     )
     scaled_shadow = _scaled_caption_metric(
@@ -583,7 +609,7 @@ def write_caption_ass_cues(
     )
     scaled_position_x = int(round(CAPTION_POSITION_X * canvas_scale))
     scaled_position_y = (
-        645 if (canvas_width, canvas_height) == (1080, 1080)
+        SQUARE_CREATOR_POSITION_Y if is_square
         else int(round(CAPTION_POSITION_Y * canvas_scale))
     )
 
@@ -759,6 +785,10 @@ def write_source_dialogue_ass(
     Each subtitle cue is split into short phrase chunks so the source dialogue
     visually matches the Shorts editing language without re-timing the audio.
     """
+    is_square = (canvas_width, canvas_height) == SQUARE_CANVAS
+    dialogue_font_size = (
+        SQUARE_SOURCE_DIALOGUE_FONT_SIZE if is_square else SOURCE_DIALOGUE_FONT_SIZE
+    )
     normalized_cues: list[CaptionCue] = []
 
     for cue in cues:
@@ -807,10 +837,10 @@ def write_source_dialogue_ass(
         canvas_height,
     )
     scaled_font_size = _scaled_caption_metric(
-        SOURCE_DIALOGUE_FONT_SIZE,
+        dialogue_font_size,
         canvas_scale,
     )
-    scaled_outline = _scaled_caption_metric(4, canvas_scale)
+    scaled_outline = _scaled_caption_metric(3 if is_square else 4, canvas_scale)
     scaled_shadow = _scaled_caption_metric(1, canvas_scale)
     scaled_safe_margin = _scaled_caption_metric(
         SOURCE_DIALOGUE_SAFE_MARGIN_X,
@@ -818,7 +848,7 @@ def write_source_dialogue_ass(
     )
     scaled_position_x = int(round(SOURCE_DIALOGUE_POSITION_X * canvas_scale))
     scaled_position_y = (
-        920 if (canvas_width, canvas_height) == (1080, 1080)
+        SQUARE_SOURCE_POSITION_Y if is_square
         else int(round(SOURCE_DIALOGUE_POSITION_Y * canvas_scale))
     )
 
@@ -854,7 +884,7 @@ def write_source_dialogue_ass(
     for cue in normalized_cues:
         display_text = _wrap_caption_lines(
             cue.text,
-            SOURCE_DIALOGUE_FONT_SIZE,
+            dialogue_font_size,
             SOURCE_DIALOGUE_MAX_WIDTH,
         )
         display_text = _escape_ass_text(display_text, preserve_line_break=True)
