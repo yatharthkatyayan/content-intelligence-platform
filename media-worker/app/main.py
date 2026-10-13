@@ -167,6 +167,19 @@ VISUAL_FINISH_BENCHMARK_PRESET = os.getenv(
 ).strip()
 VISUAL_FINISH_BENCHMARK_MAX_RANGE_SECONDS = 12.0
 VISUAL_FINISH_BENCHMARK_MAX_TOTAL_SECONDS = 60.0
+# Review-only, square-native 1080 output. Historical portrait 4K defaults
+# are unchanged. lanczos is the pixel-identity control at native size.
+NATIVE_SQUARE_BENCHMARK_FILTERS = {
+    "lanczos": "format=yuv420p",
+    "cas018": "cas=strength=0.18,format=yuv420p",
+    "cas028": "cas=strength=0.28,format=yuv420p",
+    "deband_cas018": (
+        "deband=1thr=0.012:2thr=0.012:3thr=0.012:"
+        "range=8:blur=true,"
+        "cas=strength=0.18,format=yuv420p"
+    ),
+}
+
 VISUAL_FINISH_BENCHMARK_FILTERS = {
     "lanczos": (
         f"scale={VISUAL_FINISH_BENCHMARK_WIDTH}:"
@@ -523,6 +536,8 @@ class VisualFinishBenchmarkRange(BaseModel):
 
 class VisualFinishBenchmarkRequest(BaseModel):
     inputName: str
+    # Keeps prior 4K portrait behavior unless square is explicitly requested.
+    outputGeometry: str = "portrait_4k"
     ranges: List[VisualFinishBenchmarkRange] = Field(
         min_length=1,
         max_length=8,
@@ -1673,10 +1688,23 @@ def validate_visual_finish_benchmark_request(
 ) -> None:
     total_duration = 0.0
 
+    if request.outputGeometry not in {
+        "portrait_4k",
+        "native_square_1080",
+    }:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported visual-finish benchmark outputGeometry",
+        )
+    candidate_filters = (
+        NATIVE_SQUARE_BENCHMARK_FILTERS
+        if request.outputGeometry == "native_square_1080"
+        else VISUAL_FINISH_BENCHMARK_FILTERS
+    )
     unknown_candidates = [
         candidate
         for candidate in request.candidates
-        if candidate not in VISUAL_FINISH_BENCHMARK_FILTERS
+        if candidate not in candidate_filters
     ]
     if unknown_candidates:
         raise HTTPException(
@@ -7529,6 +7557,40 @@ def visual_finish_benchmark(
             source_duration,
         )
 
+        if request.outputGeometry == "native_square_1080":
+            square_probe = probe_local_episode(source)
+            video_stream = next(
+                (
+                    stream for stream in square_probe.get("streams", [])
+                    if stream.get("codec_type") == "video"
+                ),
+                None,
+            )
+            if (
+                video_stream is None
+                or int(video_stream.get("width") or 0) != 1080
+                or int(video_stream.get("height") or 0) != 1080
+            ):
+                raise HTTPException(
+                    status_code=422,
+                    detail=(
+                        "native_square_1080 requires a genuine "
+                        "1080x1080 input MP4, not a 9:16 inset"
+                    ),
+                )
+        benchmark_width = (
+            1080 if request.outputGeometry == "native_square_1080"
+            else VISUAL_FINISH_BENCHMARK_WIDTH
+        )
+        benchmark_height = (
+            1080 if request.outputGeometry == "native_square_1080"
+            else VISUAL_FINISH_BENCHMARK_HEIGHT
+        )
+        candidate_filters = (
+            NATIVE_SQUARE_BENCHMARK_FILTERS
+            if request.outputGeometry == "native_square_1080"
+            else VISUAL_FINISH_BENCHMARK_FILTERS
+        )
         benchmark_root = (
             MEDIA_ROOT
             / "finish-benchmarks"
@@ -7550,7 +7612,7 @@ def visual_finish_benchmark(
                 parents=True,
                 exist_ok=True,
             )
-            video_filter = VISUAL_FINISH_BENCHMARK_FILTERS[
+            video_filter = candidate_filters[
                 candidate
             ]
 
@@ -7627,8 +7689,8 @@ def visual_finish_benchmark(
 
         response = VisualFinishBenchmarkResponse(
             inputName=request.inputName,
-            width=VISUAL_FINISH_BENCHMARK_WIDTH,
-            height=VISUAL_FINISH_BENCHMARK_HEIGHT,
+            width=benchmark_width,
+            height=benchmark_height,
             clips=clips,
         )
         complete_media_task(
@@ -7640,8 +7702,8 @@ def visual_finish_benchmark(
             candidateCount=len(request.candidates),
             clipCount=len(clips),
             resolution=(
-                f"{VISUAL_FINISH_BENCHMARK_WIDTH}x"
-                f"{VISUAL_FINISH_BENCHMARK_HEIGHT}"
+                f"{benchmark_width}x"
+                f"{benchmark_height}"
             ),
         )
         return response
