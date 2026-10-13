@@ -179,10 +179,13 @@ class CreativeRendererTest(unittest.TestCase):
         cues = aligned_source_dialogue_cues_for_scene(
             words, 1417.5, 1419.0
         )
-        self.assertEqual(1, len(cues))
-        self.assertEqual("like to", cues[0].text)
+        # The genuine 0.629s source pause is longer than the normal 0.55s
+        # semantic grouping window; retain two accurately timed cues rather
+        # than inventing continuous actor speech merely to merge the words.
+        self.assertEqual(2, len(cues))
+        self.assertEqual(["like", "to"], [cue.text for cue in cues])
         self.assertAlmostEqual(0.164, cues[0].start_seconds, places=3)
-        self.assertGreater(cues[0].end_seconds, cues[0].start_seconds)
+        self.assertGreater(cues[1].start_seconds, cues[0].end_seconds)
         self.assertTrue(all(w.wordIndex is None for w in words[:2]))
 
     def test_unindexed_actor_tokens_need_unambiguous_source_identity(self):
