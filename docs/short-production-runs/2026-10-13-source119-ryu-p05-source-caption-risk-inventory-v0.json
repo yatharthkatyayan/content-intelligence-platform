@@ -1,0 +1,448 @@
+{
+  "schema": "source119-ryu-p05-selected-native-dub-risk-inventory-v0",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "verificationFingerprint": "b8d2666d497664189294d02d90c84678b089076c8eacc9492037641fb2928ace",
+  "springVerificationStatus": "READY",
+  "springAmbiguousSpans": 0,
+  "creatorInfo": "Do not mark P05 QA PASS from this non-acoustic static word-index+cue preflight.",
+  "editorialFile": "source119_ryu_cinematic_p04_pacing_preview_v3.mp4",
+  "sourceClipCount": 8,
+  "sourceReviewDurationSeconds": 120.537083,
+  "clipEvidence": [
+    {
+      "id": "COLD_OPEN",
+      "sourceStart": 1284.5,
+      "sourceEnd": 1299.5,
+      "originalAlignedWhisperXWordsInWindow": 8,
+      "transcriptSpansIntersected": 1,
+      "correctedOrSuppressedSpans": [
+        {
+          "rawSpan": [
+            1335,
+            1342
+          ],
+          "time": [
+            1293.762,
+            1296.777
+          ],
+          "verifiedWords": [
+            "That",
+            "was",
+            "some",
+            "seriously",
+            "sweet",
+            "stuff,",
+            "Okkotsu!"
+          ],
+          "rawOriginalWords": [
+            "That",
+            "was",
+            "some",
+            "seriously",
+            "sweet",
+            "star",
+            "pecan",
+            "soup!"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.9,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        }
+      ],
+      "additionalSourceSpeechSidecars": [],
+      "knownOriginalCcCueCrossingsAtCuts": [],
+      "observedNotVerified": "CC boundary check is approximate; real acoustic start/end and corrected-word-native timing require P05, no direct model ear listening."
+    },
+    {
+      "id": "THE_HUNGER",
+      "sourceStart": 1257.7,
+      "sourceEnd": 1276.2,
+      "originalAlignedWhisperXWordsInWindow": 30,
+      "transcriptSpansIntersected": 4,
+      "correctedOrSuppressedSpans": [
+        {
+          "rawSpan": [
+            1317,
+            1317
+          ],
+          "time": [
+            1265.326,
+            1265.907
+          ],
+          "verifiedWords": [
+            "Okkotsu's"
+          ],
+          "rawOriginalWords": [
+            "Okotsu's"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        },
+        {
+          "rawSpan": [
+            1328,
+            1333
+          ],
+          "time": [
+            1270.483,
+            1274.368
+          ],
+          "verifiedWords": [
+            "fighting.",
+            "All",
+            "right,",
+            "just",
+            "this",
+            "once."
+          ],
+          "rawOriginalWords": [
+            "fighting",
+            "all",
+            "right",
+            "just",
+            "this",
+            "once"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        }
+      ],
+      "additionalSourceSpeechSidecars": [],
+      "knownOriginalCcCueCrossingsAtCuts": [],
+      "observedNotVerified": "CC boundary check is approximate; real acoustic start/end and corrected-word-native timing require P05, no direct model ear listening."
+    },
+    {
+      "id": "GRANITE_BLAST",
+      "sourceStart": 1331,
+      "sourceEnd": 1337.5,
+      "originalAlignedWhisperXWordsInWindow": 5,
+      "transcriptSpansIntersected": 2,
+      "correctedOrSuppressedSpans": [
+        {
+          "rawSpan": [
+            1385,
+            1386
+          ],
+          "time": [
+            1331.913,
+            1332.793
+          ],
+          "verifiedWords": [
+            "How",
+            "am",
+            "I",
+            "going",
+            "to",
+            "end",
+            "this?"
+          ],
+          "rawOriginalWords": [
+            "How",
+            "endless."
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        },
+        {
+          "rawSpan": [
+            1387,
+            1389
+          ],
+          "time": [
+            1333.594,
+            1335.836
+          ],
+          "verifiedWords": [
+            "Granite",
+            "Blast!"
+          ],
+          "rawOriginalWords": [
+            "Granted",
+            "for",
+            "last!"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        }
+      ],
+      "additionalSourceSpeechSidecars": [],
+      "knownOriginalCcCueCrossingsAtCuts": [],
+      "observedNotVerified": "CC boundary check is approximate; real acoustic start/end and corrected-word-native timing require P05, no direct model ear listening."
+    },
+    {
+      "id": "THE_COPY_COUNTER",
+      "sourceStart": 1340,
+      "sourceEnd": 1370.5,
+      "originalAlignedWhisperXWordsInWindow": 65,
+      "transcriptSpansIntersected": 8,
+      "correctedOrSuppressedSpans": [
+        {
+          "rawSpan": [
+            1391,
+            1391
+          ],
+          "time": [
+            1340.862,
+            1341.483
+          ],
+          "verifiedWords": [
+            "Okkotsu's"
+          ],
+          "rawOriginalWords": [
+            "Akotsu's"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        },
+        {
+          "rawSpan": [
+            1392,
+            1392
+          ],
+          "time": [
+            1340.879,
+            1340.899
+          ],
+          "verifiedWords": [],
+          "rawOriginalWords": [
+            "a"
+          ],
+          "status": "SUPPRESSED_NON_SPEECH",
+          "confidence": 0.94,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        },
+        {
+          "rawSpan": [
+            1424,
+            1424
+          ],
+          "time": [
+            1357.454,
+            1357.954
+          ],
+          "verifiedWords": [
+            "Okkotsu's"
+          ],
+          "rawOriginalWords": [
+            "Okotsu's"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        },
+        {
+          "rawSpan": [
+            1429,
+            1429
+          ],
+          "time": [
+            1360.196,
+            1360.696
+          ],
+          "verifiedWords": [
+            "Okkotsu's"
+          ],
+          "rawOriginalWords": [
+            "Okotsu's"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        }
+      ],
+      "additionalSourceSpeechSidecars": [],
+      "knownOriginalCcCueCrossingsAtCuts": [],
+      "observedNotVerified": "CC boundary check is approximate; real acoustic start/end and corrected-word-native timing require P05, no direct model ear listening."
+    },
+    {
+      "id": "RIKA_BACKUP",
+      "sourceStart": 1372.5,
+      "sourceEnd": 1380,
+      "originalAlignedWhisperXWordsInWindow": 11,
+      "transcriptSpansIntersected": 5,
+      "correctedOrSuppressedSpans": [
+        {
+          "rawSpan": [
+            1461,
+            1461
+          ],
+          "time": [
+            1375.813,
+            1376.073
+          ],
+          "verifiedWords": [
+            "Thin"
+          ],
+          "rawOriginalWords": [
+            "Say"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        },
+        {
+          "rawSpan": [
+            1462,
+            1462
+          ],
+          "time": [
+            1376.093,
+            1376.253
+          ],
+          "verifiedWords": [
+            "Ice"
+          ],
+          "rawOriginalWords": [
+            "nice,"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        },
+        {
+          "rawSpan": [
+            1464,
+            1467
+          ],
+          "time": [
+            1376.354,
+            1389.999
+          ],
+          "verifiedWords": [
+            "Five",
+            "minutes."
+          ],
+          "rawOriginalWords": [
+            "Breaker",
+            "Five",
+            "minutes",
+            "minutes."
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        }
+      ],
+      "additionalSourceSpeechSidecars": [],
+      "knownOriginalCcCueCrossingsAtCuts": [],
+      "observedNotVerified": "CC boundary check is approximate; real acoustic start/end and corrected-word-native timing require P05, no direct model ear listening."
+    },
+    {
+      "id": "DESSERT_REVEAL",
+      "sourceStart": 1404.5,
+      "sourceEnd": 1421.5,
+      "originalAlignedWhisperXWordsInWindow": 7,
+      "transcriptSpansIntersected": 1,
+      "correctedOrSuppressedSpans": [
+        {
+          "rawSpan": [
+            1474,
+            1480
+          ],
+          "time": [
+            1405.314,
+            1412.376
+          ],
+          "verifiedWords": [
+            "Is",
+            "this",
+            "the",
+            "feeling?",
+            "There's",
+            "still",
+            "more",
+            "after",
+            "going",
+            "all",
+            "out!"
+          ],
+          "rawOriginalWords": [
+            "There's",
+            "still",
+            "more",
+            "after",
+            "going",
+            "all",
+            "out!"
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        }
+      ],
+      "additionalSourceSpeechSidecars": [
+        {
+          "time": [
+            1416.599,
+            1419.883
+          ],
+          "approvedLexical": [
+            "This",
+            "is",
+            "what",
+            "it's",
+            "like",
+            "to",
+            "eat",
+            "dessert."
+          ],
+          "sourceEvidence": "This is what it's like to eat dessert.",
+          "lexicalApproved": true,
+          "originalNativeWordTimingComplete": false
+        }
+      ],
+      "knownOriginalCcCueCrossingsAtCuts": [],
+      "observedNotVerified": "CC boundary check is approximate; real acoustic start/end and corrected-word-native timing require P05, no direct model ear listening."
+    },
+    {
+      "id": "CLOSE_FIGHT",
+      "sourceStart": 1452,
+      "sourceEnd": 1460,
+      "originalAlignedWhisperXWordsInWindow": 0,
+      "transcriptSpansIntersected": 0,
+      "correctedOrSuppressedSpans": [],
+      "additionalSourceSpeechSidecars": [],
+      "knownOriginalCcCueCrossingsAtCuts": [],
+      "observedNotVerified": "CC boundary check is approximate; real acoustic start/end and corrected-word-native timing require P05, no direct model ear listening."
+    },
+    {
+      "id": "RYU_SATISFIED",
+      "sourceStart": 1478.1,
+      "sourceEnd": 1495.5,
+      "originalAlignedWhisperXWordsInWindow": 6,
+      "transcriptSpansIntersected": 3,
+      "correctedOrSuppressedSpans": [
+        {
+          "rawSpan": [
+            1503,
+            1503
+          ],
+          "time": [
+            1481.885,
+            1482.406
+          ],
+          "verifiedWords": [
+            "Okkotsu."
+          ],
+          "rawOriginalWords": [
+            "Okunso."
+          ],
+          "status": "VERIFIED_CORRECTED",
+          "confidence": 0.92,
+          "wordClockStatus": "P05_NATIVE_WORD_CLOCK_PENDING_FOR_CORRECTED_OR_EXPANDED_TEXT"
+        }
+      ],
+      "additionalSourceSpeechSidecars": [],
+      "knownOriginalCcCueCrossingsAtCuts": [],
+      "observedNotVerified": "CC boundary check is approximate; real acoustic start/end and corrected-word-native timing require P05, no direct model ear listening."
+    }
+  ],
+  "wholeEpisodeAuralListeningClaim": false,
+  "selectedOriginalAudioNativeClockQaPass": false
+}
