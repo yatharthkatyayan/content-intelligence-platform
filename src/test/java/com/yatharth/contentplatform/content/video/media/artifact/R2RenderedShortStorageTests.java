@@ -50,4 +50,16 @@ class R2RenderedShortStorageTests {
                 )
         ).isEqualTo(9_000_000_000L);
     }
+    @Test
+    void largeRenderedShortsUseMultipartWithoutChangingSmallFilePath() {
+        long cutoff = R2RenderedShortStorage.MULTIPART_RENDER_THRESHOLD_BYTES;
+        assertThat(cutoff).isEqualTo(32L * 1024L * 1024L);
+        assertThat(R2RenderedShortStorage
+                .shouldUseMultipartRenderedShortUpload(cutoff - 1L)).isFalse();
+        assertThat(R2RenderedShortStorage
+                .shouldUseMultipartRenderedShortUpload(cutoff)).isTrue();
+        assertThat(R2RenderedShortStorage
+                .shouldUseMultipartRenderedShortUpload(103_734_434L)).isTrue();
+    }
+
 }
