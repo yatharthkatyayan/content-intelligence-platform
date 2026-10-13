@@ -185,7 +185,19 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertEqual(2, len(cues))
         self.assertEqual(["like", "to"], [cue.text for cue in cues])
         self.assertAlmostEqual(0.164, cues[0].start_seconds, places=3)
-        self.assertGreater(cues[1].start_seconds, cues[0].end_seconds)
+        # The original audio has a 0.629s word gap; subtitle presentation
+        # intentionally holds the previous cue up to the next cue onset to
+        # avoid flashing. This does NOT shift either word's source clock.
+        self.assertGreater(
+            words[1].startTimeSeconds - words[0].endTimeSeconds,
+            0.55,
+        )
+        self.assertAlmostEqual(
+            cues[0].end_seconds, cues[1].start_seconds, places=3,
+        )
+        self.assertAlmostEqual(
+            1418.595 - 1417.5, cues[1].start_seconds, places=3,
+        )
         self.assertTrue(all(w.wordIndex is None for w in words[:2]))
 
     def test_unindexed_actor_tokens_need_unambiguous_source_identity(self):
