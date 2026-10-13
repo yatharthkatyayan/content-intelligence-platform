@@ -1,0 +1,29 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1403.5,
+      "sourceEndTimeSeconds": 1415.9,
+      "durationSeconds": 12,
+      "voiceoverText": "Ryu's dessert metaphor sounds ridiculous—until you realize he wasn't hungry for a win. He was hungry for this feeling.",
+      "captionText": "Ryu's dessert metaphor sounds ridiculous—until you realize he wasn't hungry for a win. He was hungry for this feeling.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.52
+      }
+    }
+  ],
+  "outputName": "source119-ryu-dessert-creator-vo-matched-original-Ryu-fight-square-v2.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "pictureGrade": "NONE",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018"
+}
