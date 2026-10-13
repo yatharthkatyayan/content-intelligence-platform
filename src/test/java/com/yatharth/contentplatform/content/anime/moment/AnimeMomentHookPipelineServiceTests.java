@@ -1494,9 +1494,78 @@ class AnimeMomentHookPipelineServiceTests {
 
         org.junit.jupiter.api.Assertions.assertEquals(1, words.size());
         org.junit.jupiter.api.Assertions.assertEquals("the", words.getFirst().text());
+        org.junit.jupiter.api.Assertions.assertEquals(42, words.getFirst().wordIndex());
         org.junit.jupiter.api.Assertions.assertEquals(10.25, words.getFirst().startTimeSeconds());
         org.junit.jupiter.api.Assertions.assertEquals(10.50, words.getFirst().endTimeSeconds());
         org.junit.jupiter.api.Assertions.assertTrue(words.getFirst().verified());
+    }
+
+    @org.junit.jupiter.api.Test
+    void finalEditorialHandoffCarriesTrueIndexAndSupplementaryIdWithoutInventingIndexes() {
+        var service = org.mockito.Mockito.mock(
+                AnimeMomentHookPipelineService.class,
+                org.mockito.Mockito.CALLS_REAL_METHODS
+        );
+        var raw = new com.yatharth.contentplatform.content.anime.moment.creative.finalplan
+                .AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                1504, "I'm", "I'm", 1489.847, 1490.028,
+                0.931, true, "P03 verified actor original word"
+        );
+        var supplementary = new com.yatharth.contentplatform.content.anime.moment.creative.finalplan
+                .AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                null, "like", "like", 1417.664, 1417.966,
+                0.666, true, "P03 original supplementary actor sidecar",
+                "source119:original-dub-P03-sidecar:dessert:token04"
+        );
+        var speechScene = new com.yatharth.contentplatform.content.anime.moment.creative.finalplan
+                .AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                0, "SOURCE_AUDIO", 1417.5, 1418.5, null,
+                null, null, "NORMAL", "SQUARE_CINEMA", "dessert",
+                false, false, java.util.List.of(supplementary)
+        );
+        var second = new com.yatharth.contentplatform.content.anime.moment.creative.finalplan
+                .AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                1, "SOURCE_AUDIO", 1489.5, 1490.2, null,
+                null, null, "NORMAL", "SQUARE_CINEMA", "reaction",
+                false, false, java.util.List.of(raw)
+        );
+        var plan = new com.yatharth.contentplatform.content.anime.moment.creative.finalplan
+                .AnimeMomentHookFinalEditorialPlanSubmission(
+                "source", "context", "candidate", 30, 1417.5, 1490.2,
+                "summary", "reason", java.util.List.of(speechScene, second)
+        );
+        var mapped = service.verifiedFinalEditorialDialogueWords(plan);
+        org.junit.jupiter.api.Assertions.assertEquals(2, mapped.size());
+        org.junit.jupiter.api.Assertions.assertNull(mapped.get(0).wordIndex());
+        org.junit.jupiter.api.Assertions.assertEquals(
+                supplementary.supplementaryTokenId(),
+                mapped.get(0).supplementaryTokenId()
+        );
+        org.junit.jupiter.api.Assertions.assertEquals(1504, mapped.get(1).wordIndex());
+        org.junit.jupiter.api.Assertions.assertNull(mapped.get(1).supplementaryTokenId());
+        org.junit.jupiter.api.Assertions.assertEquals("like", mapped.get(0).text());
+    }
+
+    @org.junit.jupiter.api.Test
+    void supplementalActorWordMustNotAcceptAnonymousOrForgedDualIdentity() {
+        org.junit.jupiter.api.Assertions.assertThrows(
+                IllegalArgumentException.class,
+                () -> new SourceDialogueWord(
+                        null, "dessert", 1419.14, 1419.866, 0.708,
+                        true, null)
+        );
+        org.junit.jupiter.api.Assertions.assertThrows(
+                IllegalArgumentException.class,
+                () -> new SourceDialogueWord(
+                        1387, "Granite", 1333.612, 1334.314, 0.555,
+                        true, "forged:sidecar")
+        );
+        org.junit.jupiter.api.Assertions.assertThrows(
+                IllegalArgumentException.class,
+                () -> new SourceDialogueWord(
+                        null, "dessert", 1419.14, 1419.866, 0.708,
+                        false, "source119:unverified")
+        );
     }
 
 }
