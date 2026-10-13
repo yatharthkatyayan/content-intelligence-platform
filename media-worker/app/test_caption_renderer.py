@@ -95,7 +95,7 @@ class CaptionRendererTest(unittest.TestCase):
             body = path.read_text(encoding="utf-8")
             self.assertGreater(len(cues), 0)
             self.assertIn("PlayResY: 1080", body)
-            self.assertIn(r"\pos(540,645)", body)
+            self.assertIn(r"\pos(540,826)", body)
             self.assertNotIn(r"\pos(540,1100)", body)
 
     def test_native_square_dub_caption_uses_lower_safe_area(self):
@@ -110,8 +110,67 @@ class CaptionRendererTest(unittest.TestCase):
             )
             body = path.read_text(encoding="utf-8")
             self.assertIn("PlayResY: 1080", body)
-            self.assertIn(r"\pos(540,920)", body)
+            self.assertIn(r"\pos(540,960)", body)
             self.assertNotIn(r"\pos(540,1420)", body)
+
+    def test_square_narration_has_smaller_type_and_stays_below_central_action(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            for style, maximum in (
+                ("NORMAL", 50),
+                ("EMPHASIS", 54),
+                ("IMPACT", 58),
+                ("QUESTION", 54),
+            ):
+                output = Path(temp_dir) / f"square-{style}.ass"
+                cues = [
+                    CaptionCue("THAT SMILE SAYS MORE", 0.0, 1.3),
+                    CaptionCue("THAN THE SCOREBOARD EVER COULD", 1.3, 3.0),
+                ]
+                write_caption_ass_cues(
+                    cues,
+                    style,
+                    output,
+                    canvas_width=1080,
+                    canvas_height=1080,
+                )
+                ass = output.read_text(encoding="utf-8")
+                self.assertIn(r"\pos(540,826)", ass)
+                self.assertIn("PlayResY: 1080", ass)
+                self.assertIn(",140,140,0,1", ass)
+                primary = next(line for line in ass.splitlines()
+                               if line.startswith("Style: Primary,"))
+                font_size = int(primary.split(",")[2])
+                self.assertLessEqual(font_size, maximum)
+                self.assertGreaterEqual(font_size, maximum - 8)
+                self.assertLess(font_size, _CAPTION_STYLES[style].font_size)
+
+    def test_square_source_dialogue_is_smaller_than_portrait_and_near_bottom(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            cues = [
+                CaptionCue("THIS IS WHAT IT'S LIKE TO EAT DESSERT!",
+                           0.0, 3.2)
+            ]
+            square = Path(temp_dir) / "dub-square.ass"
+            portrait = Path(temp_dir) / "dub-portrait.ass"
+            write_source_dialogue_ass(
+                cues, square, preserve_timing=True,
+                canvas_width=1080, canvas_height=1080,
+            )
+            write_source_dialogue_ass(cues, portrait, preserve_timing=True)
+            square_text = square.read_text(encoding="utf-8")
+            portrait_text = portrait.read_text(encoding="utf-8")
+            self.assertIn(r"\pos(540,960)", square_text)
+            self.assertIn(r"\pos(540,1420)", portrait_text)
+            self.assertIn("Style: SourceDialogue,DejaVu Sans,42,", square_text)
+            self.assertIn("Style: SourceDialogue,DejaVu Sans,54,", portrait_text)
+            self.assertEqual(
+                len([line for line in square_text.splitlines()
+                     if line.startswith("Dialogue: 0,")]), 1
+            )
+            self.assertEqual(
+                len([line for line in portrait_text.splitlines()
+                     if line.startswith("Dialogue: 0,")]), 1
+            )
 
     def test_caption_canvas_rejects_arbitrary_intermediate_crop_geometry(self):
         with tempfile.TemporaryDirectory() as temp_dir:
