@@ -95,8 +95,8 @@ class CaptionRendererTest(unittest.TestCase):
             body = path.read_text(encoding="utf-8")
             self.assertGreater(len(cues), 0)
             self.assertIn("PlayResY: 1080", body)
-            self.assertIn(r"\\pos(540,645)", body)
-            self.assertNotIn(r"\\pos(540,1100)", body)
+            self.assertIn(r"\pos(540,645)", body)
+            self.assertNotIn(r"\pos(540,1100)", body)
 
     def test_native_square_dub_caption_uses_lower_safe_area(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -110,8 +110,8 @@ class CaptionRendererTest(unittest.TestCase):
             )
             body = path.read_text(encoding="utf-8")
             self.assertIn("PlayResY: 1080", body)
-            self.assertIn(r"\\pos(540,920)", body)
-            self.assertNotIn(r"\\pos(540,1420)", body)
+            self.assertIn(r"\pos(540,920)", body)
+            self.assertNotIn(r"\pos(540,1420)", body)
 
     def test_caption_canvas_rejects_arbitrary_intermediate_crop_geometry(self):
         with tempfile.TemporaryDirectory() as temp_dir:
