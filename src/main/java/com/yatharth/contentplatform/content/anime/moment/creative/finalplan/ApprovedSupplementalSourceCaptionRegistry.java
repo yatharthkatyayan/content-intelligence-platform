@@ -21,12 +21,16 @@ import java.util.Objects;
  */
 final class ApprovedSupplementalSourceCaptionRegistry {
 
-    private static final String RESOURCE =
-            "/anime/approved-supplemental-source-words/source95-20261009.json";
+    private static final List<String> RESOURCES = List.of(
+            "/anime/approved-supplemental-source-words/source95-20261009.json",
+            "/anime/approved-supplemental-source-words/source119-20261014.json"
+    );
     private static final double TIME_EPSILON = 0.001;
     private static final double MIN_LEXICAL_CONFIDENCE = 0.90;
     private static final double MIN_ACOUSTIC_SCORE = 0.45;
-    private static final Manifest APPROVED = load();
+    private static final List<Manifest> APPROVED = RESOURCES.stream()
+            .map(ApprovedSupplementalSourceCaptionRegistry::load)
+            .toList();
 
     private ApprovedSupplementalSourceCaptionRegistry() {
     }
@@ -44,13 +48,15 @@ final class ApprovedSupplementalSourceCaptionRegistry {
             String sourceFingerprint,
             Scene scene
     ) {
-        if (scene == null
-                || !Objects.equals(sourceContentId, APPROVED.sourceContentId())
-                || !Objects.equals(sourceFingerprint, APPROVED.sourceFingerprint())) {
+        if (scene == null) {
+            return false;
+        }
+        Manifest manifest = manifestFor(sourceContentId, sourceFingerprint);
+        if (manifest == null) {
             return false;
         }
 
-        for (Clip clip : APPROVED.clips()) {
+        for (Clip clip : manifest.clips()) {
             if (!overlaps(scene, clip)) {
                 continue;
             }
@@ -77,8 +83,10 @@ final class ApprovedSupplementalSourceCaptionRegistry {
                 VerifiedSourceWord word = supplied.get(position);
                 ApprovedWord expected = clip.words().get(position);
                 if (word == null
-                        || word.wordIndex() == null
-                        || word.wordIndex() != expected.wordIndex()
+                        || !Objects.equals(word.wordIndex(), expected.wordIndex())
+                        || !Objects.equals(
+                                word.supplementaryTokenId(),
+                                expected.supplementaryTokenId())
                         || !Objects.equals(word.originalText(), expected.originalText())
                         || !Objects.equals(word.verifiedText(), expected.verifiedText())
                         || !sameTime(word.startTimeSeconds(), expected.startTimeSeconds())
@@ -105,11 +113,11 @@ final class ApprovedSupplementalSourceCaptionRegistry {
             double clipStart,
             double clipEnd
     ) {
-        if (!Objects.equals(sourceContentId, APPROVED.sourceContentId())
-                || !Objects.equals(sourceFingerprint, APPROVED.sourceFingerprint())) {
+        Manifest manifest = manifestFor(sourceContentId, sourceFingerprint);
+        if (manifest == null) {
             return false;
         }
-        return APPROVED.clips().stream().anyMatch(c ->
+        return manifest.clips().stream().anyMatch(c ->
                 Math.abs(c.sourceStartTimeSeconds() - clipStart) <= TIME_EPSILON
                         && Math.abs(c.sourceEndTimeSeconds() - clipEnd) <= TIME_EPSILON
         );
@@ -128,11 +136,18 @@ final class ApprovedSupplementalSourceCaptionRegistry {
                 && Math.abs(supplied - expected) <= TIME_EPSILON;
     }
 
-    private static Manifest load() {
+    private static Manifest manifestFor(Long sourceContentId, String sourceFingerprint) {
+        return APPROVED.stream()
+                .filter(m -> Objects.equals(sourceContentId, m.sourceContentId())
+                        && Objects.equals(sourceFingerprint, m.sourceFingerprint()))
+                .findFirst().orElse(null);
+    }
+
+    private static Manifest load(String resource) {
         try (InputStream stream =
-                     ApprovedSupplementalSourceCaptionRegistry.class.getResourceAsStream(RESOURCE)) {
+                     ApprovedSupplementalSourceCaptionRegistry.class.getResourceAsStream(resource)) {
             if (stream == null) {
-                throw new IllegalStateException("Missing reviewed supplemental captions: " + RESOURCE);
+                throw new IllegalStateException("Missing reviewed supplemental captions: " + resource);
             }
             Manifest manifest = new ObjectMapper().readValue(stream, Manifest.class);
             requireValidManifest(manifest);
@@ -177,7 +192,15 @@ final class ApprovedSupplementalSourceCaptionRegistry {
             for (int i = 0; i < clip.words().size(); i++) {
                 ApprovedWord word = clip.words().get(i);
                 if (word == null
-                        || word.wordIndex() != i
+                        || !(
+                                (word.supplementaryTokenId() == null
+                                        && word.wordIndex() != null
+                                        && word.wordIndex() == i)
+                                || (word.supplementaryTokenId() != null
+                                        && !word.supplementaryTokenId().isBlank()
+                                        && word.supplementaryTokenId().length() <= 160
+                                        && word.wordIndex() == null)
+                        )
                         || word.originalText() == null
                         || word.originalText().isBlank()
                         || !word.originalText().equals(word.verifiedText())
@@ -231,7 +254,7 @@ final class ApprovedSupplementalSourceCaptionRegistry {
     }
 
     record ApprovedWord(
-            int wordIndex,
+            Integer wordIndex,
             String originalText,
             String verifiedText,
             double startTimeSeconds,
@@ -239,7 +262,8 @@ final class ApprovedSupplementalSourceCaptionRegistry {
             double acousticScore,
             double lexicalVerificationConfidence,
             int sourceDiagnosticIssue,
-            String alignmentMethod
+            String alignmentMethod,
+            String supplementaryTokenId
     ) {
     }
 }
