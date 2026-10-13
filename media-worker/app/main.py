@@ -7677,13 +7677,23 @@ def visual_finish_master(
         source = resolve_visual_finish_benchmark_input(request.inputName)
         input_sha256 = file_sha256(source)
         if input_sha256.lower() != request.expectedInputSha256.lower():
-            raise HTTPException(
-                status_code=409,
-                detail=(
-                    "Visual finish master input SHA-256 does not match "
-                    "expectedInputSha256"
-                ),
+            # Review metadata reports a cheap source fingerprint (name,
+            # size, mtime), not the full byte-level SHA. Accept that
+            # fingerprint ONLY for the internal native-square review crop.
+            # Publication/4K finishing continues to require exact SHA.
+            accepted_review_fingerprint = (
+                request.profile == "native_square_review"
+                and source_fingerprint(source).lower()
+                == request.expectedInputSha256.lower()
             )
+            if not accepted_review_fingerprint:
+                raise HTTPException(
+                    status_code=409,
+                    detail=(
+                        "Visual finish master input SHA-256 does not match "
+                        "expectedInputSha256"
+                    ),
+                )
 
         source_probe = probe_local_episode(source)
         source_streams = source_probe.get("streams") or []
