@@ -346,5 +346,103 @@ class VisualFinishMasterTests(unittest.TestCase):
         )
         self.assertEqual("copy", command[command.index("-c:a") + 1])
 
+    def test_native_square_benchmark_preserves_true_1x1_size_and_cas(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            media_root = Path(temp_dir).resolve()
+            videos = media_root / "videos"
+            videos.mkdir()
+            source = videos / "ryu-native-square-1080x1080.mp4"
+            source.write_bytes(b"existing-reviewed-square")
+            executed = []
+
+            def fake_ffmpeg(command, _label):
+                executed.append(command)
+                Path(command[-1]).write_bytes(b"benchmark")
+                return SimpleNamespace(stdout="", stderr="")
+
+            square_probe = {
+                "streams": [
+                    {"codec_type": "video", "width": 1080,
+                     "height": 1080},
+                    {"codec_type": "audio", "codec_name": "aac"},
+                ]
+            }
+            with (
+                patch.object(main, "MEDIA_ROOT", media_root),
+                patch.object(main, "VIDEO_DIR", videos),
+                patch.object(main, "get_audio_duration", return_value=2.5),
+                patch.object(main, "probe_local_episode",
+                             return_value=square_probe),
+                patch.object(main, "run_command", side_effect=fake_ffmpeg),
+                patch.object(main, "start_media_task",
+                             return_value=("native-square-benchmark", 1.0)),
+                patch.object(main, "complete_media_task"),
+                patch.object(main, "fail_media_task"),
+            ):
+                result = main.visual_finish_benchmark(
+                    main.VisualFinishBenchmarkRequest(
+                        inputName=source.name,
+                        outputGeometry="native_square_1080",
+                        ranges=[main.VisualFinishBenchmarkRange(
+                            label="Ryu-impact",
+                            startTimeSeconds=0,
+                            endTimeSeconds=2,
+                        )],
+                        candidates=["lanczos", "cas018"],
+                    )
+                )
+
+        self.assertEqual((1080, 1080), (result.width, result.height))
+        self.assertEqual(2, len(result.clips))
+        self.assertEqual(2, len(executed))
+        self.assertEqual(
+            "format=yuv420p",
+            executed[0][executed[0].index("-vf") + 1],
+        )
+        self.assertEqual(
+            "cas=strength=0.18,format=yuv420p",
+            executed[1][executed[1].index("-vf") + 1],
+        )
+
+    def test_native_square_benchmark_rejects_9x16_inset(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            media_root = Path(temp_dir).resolve()
+            videos = media_root / "videos"
+            videos.mkdir()
+            source = videos / "false-square-in-portrait.mp4"
+            source.write_bytes(b"1080x1920-inset")
+            portrait_probe = {
+                "streams": [
+                    {"codec_type": "video", "width": 1080,
+                     "height": 1920},
+                ]
+            }
+            with (
+                patch.object(main, "MEDIA_ROOT", media_root),
+                patch.object(main, "VIDEO_DIR", videos),
+                patch.object(main, "get_audio_duration", return_value=3.0),
+                patch.object(main, "probe_local_episode",
+                             return_value=portrait_probe),
+                patch.object(main, "start_media_task",
+                             return_value=("square-guard", 1.0)),
+                patch.object(main, "fail_media_task"),
+                patch.object(main, "run_command") as run_command,
+            ):
+                with self.assertRaises(HTTPException) as raised:
+                    main.visual_finish_benchmark(
+                        main.VisualFinishBenchmarkRequest(
+                            inputName=source.name,
+                            outputGeometry="native_square_1080",
+                            ranges=[main.VisualFinishBenchmarkRange(
+                                label="guard",
+                                startTimeSeconds=0,
+                                endTimeSeconds=2,
+                            )],
+                            candidates=["cas018"],
+                        )
+                    )
+        self.assertEqual(422, raised.exception.status_code)
+        run_command.assert_not_called()
+
 if __name__ == "__main__":
     unittest.main()
