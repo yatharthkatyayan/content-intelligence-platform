@@ -1,0 +1,148 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1272.85,
+      "sourceEndTimeSeconds": 1274.68,
+      "durationSeconds": 1.83,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT"
+      }
+    },
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1488.6,
+      "sourceEndTimeSeconds": 1492.5,
+      "durationSeconds": 3.9,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT"
+      }
+    }
+  ],
+  "outputName": "source119-ryu-square-authoritative-indexed-dub-words-1x1-caption-qa-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "sourceDialogueWords": [
+    {
+      "text": "All",
+      "wordIndex": 1329,
+      "startTimeSeconds": 1273.118,
+      "endTimeSeconds": 1273.28,
+      "confidence": 0.906,
+      "verified": true
+    },
+    {
+      "text": "right,",
+      "wordIndex": 1330,
+      "startTimeSeconds": 1273.34,
+      "endTimeSeconds": 1273.543,
+      "confidence": 0.817,
+      "verified": true
+    },
+    {
+      "text": "just",
+      "wordIndex": 1331,
+      "startTimeSeconds": 1273.624,
+      "endTimeSeconds": 1273.826,
+      "confidence": 0.909,
+      "verified": true
+    },
+    {
+      "text": "this",
+      "wordIndex": 1332,
+      "startTimeSeconds": 1273.887,
+      "endTimeSeconds": 1274.069,
+      "confidence": 0.887,
+      "verified": true
+    },
+    {
+      "text": "once.",
+      "wordIndex": 1333,
+      "startTimeSeconds": 1274.21,
+      "endTimeSeconds": 1274.372,
+      "confidence": 0.838,
+      "verified": true
+    },
+    {
+      "text": "I'm",
+      "wordIndex": 1504,
+      "startTimeSeconds": 1489.847,
+      "endTimeSeconds": 1490.028,
+      "confidence": 0.931,
+      "verified": true
+    },
+    {
+      "text": "full",
+      "wordIndex": 1505,
+      "startTimeSeconds": 1490.45,
+      "endTimeSeconds": 1490.771,
+      "confidence": 0.82,
+      "verified": true
+    },
+    {
+      "text": "now.",
+      "wordIndex": 1506,
+      "startTimeSeconds": 1490.932,
+      "endTimeSeconds": 1491.233,
+      "confidence": 0.969,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1272.85,
+      "endTimeSeconds": 1274.68,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1488.6,
+      "endTimeSeconds": 1488.737,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1488.737,
+      "endTimeSeconds": 1491.49,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.51
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1491.49,
+      "endTimeSeconds": 1492.241,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.575
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1492.241,
+      "endTimeSeconds": 1492.5,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.52
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018"
+}
