@@ -158,6 +158,48 @@ class CreativeRendererTest(unittest.TestCase):
             ),
         )
 
+    def test_unindexed_original_actor_sidecar_words_retain_real_source_clocks(self):
+        words = [
+            SourceDialogueWord(
+                supplementaryTokenId="source119:ryu-dessert:1417.664:like",
+                text="like", startTimeSeconds=1417.664,
+                endTimeSeconds=1417.966, confidence=0.666, verified=True,
+            ),
+            SourceDialogueWord(
+                supplementaryTokenId="source119:ryu-dessert:1418.595:to",
+                text="to", startTimeSeconds=1418.595,
+                endTimeSeconds=1418.676, confidence=0.481, verified=True,
+            ),
+            SourceDialogueWord(
+                wordIndex=1506, text="now.",
+                startTimeSeconds=1490.932, endTimeSeconds=1491.233,
+                confidence=0.969, verified=True,
+            ),
+        ]
+        cues = aligned_source_dialogue_cues_for_scene(
+            words, 1417.5, 1419.0
+        )
+        self.assertEqual(1, len(cues))
+        self.assertEqual("like to", cues[0].text)
+        self.assertAlmostEqual(0.164, cues[0].start_seconds, places=3)
+        self.assertGreater(cues[0].end_seconds, cues[0].start_seconds)
+        self.assertTrue(all(w.wordIndex is None for w in words[:2]))
+
+    def test_unindexed_actor_tokens_need_unambiguous_source_identity(self):
+        for fields in (
+            {"text": "dessert", "verified": True},
+            {"wordIndex": 1387, "supplementaryTokenId": "sidecar",
+             "text": "Granite", "verified": True},
+            {"supplementaryTokenId": "source119:ryu:word8",
+             "text": "dessert", "verified": False},
+        ):
+            with self.assertRaises(ValueError):
+                SourceDialogueWord(
+                    startTimeSeconds=1.0,
+                    endTimeSeconds=1.4,
+                    **fields,
+                )
+
     def test_whisperx_words_build_stable_phrase_captions(self):
         words = [
             SourceDialogueWord(
