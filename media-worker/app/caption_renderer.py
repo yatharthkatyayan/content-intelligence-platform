@@ -810,7 +810,7 @@ def write_source_dialogue_ass(
             text,
             max_words=SOURCE_DIALOGUE_MAX_WORDS,
             max_width_pixels=SOURCE_DIALOGUE_MAX_WIDTH,
-            font_size=SOURCE_DIALOGUE_FONT_SIZE,
+            font_size=dialogue_font_size,
         )
         if not phrases:
             continue
