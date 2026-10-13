@@ -1,0 +1,43 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1372.5,
+      "sourceEndTimeSeconds": 1380,
+      "durationSeconds": 7.5,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    }
+  ],
+  "outputName": "source119-ryu-square-rika-shot-aware-focal-bounded-7s-review-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1372.5,
+      "endTimeSeconds": 1375.5,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1375.5,
+      "endTimeSeconds": 1380.2,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.6
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "STANDARD_1080"
+}
