@@ -3569,36 +3569,93 @@ def _vertical_video_filter_with_shot_edits(
     picture_grade: str = "NONE",
     render_profile: str = "STANDARD_1080",
 ) -> str:
-    # The initial square experiment intentionally changes framing at a
-    # scene boundary, never midway through one audio/captioned source shot.
-    # A single source-absolute approved edit covers the actual scene run.
+    # Source-native square picture may follow independently evidenced shot
+    # CUT boundaries without changing the 1:1 picture geometry. Every edit
+    # is still STATIC within a shot; no automated pan/zoom across characters.
     square_edits = [edit for edit in edits if edit.framing == "SQUARE_CINEMA"]
     if square_edits:
-        # Narration source ranges receive at most a 0.20s leading safety
-        # handle from normalize_source_intervals. The author-approved edit
-        # still starts at the unpadded source clock. Permit ONLY that small,
-        # forward lead-in; an overlap-induced forward trim or a missing
-        # source tail remains invalid.
-        source_lead_in = (
-            edits[0].startTimeSeconds - scene_start_time_seconds
+        ordered = sorted(edits, key=lambda edit: edit.startTimeSeconds)
+        lead_in = ordered[0].startTimeSeconds - scene_start_time_seconds
+        scene_end = scene_start_time_seconds + duration_seconds
+        invalid = (
+            len(square_edits) != len(edits)
+            or len(ordered) > 24
+            or any(edit.motion != "STATIC" for edit in ordered)
+            or lead_in < -0.02
+            or lead_in > SOURCE_BOUNDARY_PADDING_SECONDS + 0.02
+            or ordered[-1].endTimeSeconds < scene_end - 0.02
         )
-        if (
-            len(edits) != 1
-            or len(square_edits) != 1
-            or source_lead_in < -0.02
-            or source_lead_in > SOURCE_BOUNDARY_PADDING_SECONDS + 0.02
-            or edits[0].endTimeSeconds <
-                scene_start_time_seconds + duration_seconds - 0.02
-        ):
+        if not invalid:
+            for previous, current in zip(ordered, ordered[1:]):
+                # Reject skipped source footage as well as ambiguous overlap.
+                # The timestamp is the editor-verified natural CAMERA CUT.
+                boundary_error = (
+                    current.startTimeSeconds - previous.endTimeSeconds
+                )
+                if abs(boundary_error) > 0.02:
+                    invalid = True
+                    break
+        if invalid:
             raise HTTPException(
                 status_code=400,
-                detail="SQUARE_CINEMA requires one full-scene source shot edit",
+                detail=(
+                    "SQUARE_CINEMA requires contiguous, static, same-ratio "
+                    "shot edits covering the complete normalized source scene"
+                ),
             )
-        return _vertical_video_filter(
-            "SQUARE_CINEMA",
-            picture_grade=picture_grade,
-            focus_x=edits[0].focusX,
-            render_profile=render_profile,
+
+        if len(ordered) == 1:
+            # Preserve the previously tested one-shot audio/caption behavior.
+            return _vertical_video_filter(
+                "SQUARE_CINEMA",
+                picture_grade=picture_grade,
+                focus_x=ordered[0].focusX,
+                render_profile=render_profile,
+            )
+
+        profile = _creative_render_profile_settings(render_profile)
+        out_width = int(profile["width"])
+        out_height = int(profile["height"])
+        blur_radius = max(1, int(round(25.0 * out_width / 1080.0)))
+        crop_side = "min(iw,ih)"
+        first_focus = (
+            0.5 if ordered[0].focusX is None
+            else max(0.0, min(1.0, float(ordered[0].focusX)))
+        )
+        x_expr = f"(iw*{first_focus:.6f}-{crop_side}/2)"
+        for edit in ordered[1:]:
+            focus = (
+                0.5 if edit.focusX is None
+                else max(0.0, min(1.0, float(edit.focusX)))
+            )
+            rel_cut = max(
+                0.0,
+                edit.startTimeSeconds - scene_start_time_seconds,
+            )
+            x_expr = (
+                f"if(gte(t,{rel_cut:.6f}),"
+                f"iw*{focus:.6f}-{crop_side}/2,{x_expr})"
+            )
+        crop_x = f"max(0,min(iw-{crop_side},{x_expr}))"
+        grade_prefix, source_label = _picture_grade_source_prefix(
+            picture_grade
+        )
+        return (
+            grade_prefix
+            + source_label
+            + "split=2[bg][fg];"
+            "[bg]"
+            + f"scale={out_width}:{out_height}:"
+            "force_original_aspect_ratio=increase,"
+            + f"crop={out_width}:{out_height},"
+            + f"boxblur={blur_radius}:10[background];"
+            "[fg]"
+            + f"crop='{crop_side}':'{crop_side}':'{crop_x}':"
+            + f"'(ih-{crop_side})/2',"
+            + f"scale={out_width}:{out_width},setsar=1[square];"
+            "[background][square]"
+            "overlay=(W-w)/2:(H-h)/2,"
+            "setsar=1,format=yuv420p[video]"
         )
     profile = _creative_render_profile_settings(render_profile)
     output_width = int(profile["width"])
