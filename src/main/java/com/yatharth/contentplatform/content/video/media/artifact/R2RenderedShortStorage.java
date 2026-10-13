@@ -58,17 +58,36 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
         return "r2";
     }
 
+    static final long MULTIPART_RENDER_THRESHOLD_BYTES = 32L * 1024L * 1024L;
+
+    static boolean shouldUseMultipartRenderedShortUpload(long sizeBytes) {
+        return sizeBytes >= MULTIPART_RENDER_THRESHOLD_BYTES;
+    }
+
     @Override
     public RenderedShortUploadResult upload(
             Long mediaJobId,
             Path localFile
     ) {
-        return uploadFile(
-                "rendered-shorts/media-job-" + mediaJobId + "/",
-                localFile,
-                "video/mp4",
-                "rendered Short media job #" + mediaJobId
-        );
+        final long sizeBytes;
+        try {
+            sizeBytes = Files.size(localFile);
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "Unable to read rendered Short size before R2 upload",
+                    exception
+            );
+        }
+
+        String prefix = "rendered-shorts/media-job-" + mediaJobId + "/";
+        String label = "rendered Short media job #" + mediaJobId;
+        if (shouldUseMultipartRenderedShortUpload(sizeBytes)) {
+            // Bound each HTTP request to 8 MiB instead of one fragile
+            // 100+ MiB PutObject; account for every R2 operation up front.
+            // Keep SDK retries disabled so the budget ledger stays sound.
+            return uploadMultipartFile(prefix, localFile, "video/mp4", label, 1);
+        }
+        return uploadFile(prefix, localFile, "video/mp4", label);
     }
 
     public RenderedShortUploadResult uploadAnalysisProxy(
@@ -79,7 +98,8 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                 "analysis-proxies/source-content-" + sourceContentId + "/",
                 localFile,
                 "video/mp4",
-                "analysis proxy source content #" + sourceContentId
+                "analysis proxy source content #" + sourceContentId,
+                3
         );
     }
 
@@ -87,7 +107,8 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
             String objectPrefix,
             Path localFile,
             String contentType,
-            String operationLabel
+            String operationLabel,
+            int sdkMaxAttempts
     ) {
         requireConfigured();
         String fileName = localFile.getFileName().toString();
@@ -104,7 +125,7 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
         long projectedUsageBytes;
         final long partSize = 8L * 1024L * 1024L;
 
-        try (S3Client client = s3Client(3)) {
+        try (S3Client client = s3Client(sdkMaxAttempts)) {
             BucketUsage usage = bucketUsage(client, properties.r2Bucket(), objectKey);
             projectedUsageBytes = projectedUsageBytes(
                     usage.totalBytes(), usage.existingObjectBytes(), incomingBytes);
