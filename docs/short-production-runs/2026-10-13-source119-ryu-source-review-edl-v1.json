@@ -1,0 +1,86 @@
+{
+  "schema": "source119-P02-native-source-review-edl-v1",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "sourceProxy": "anime-analysis-068449ae7f6024cd-7c80c32d4d.mp4",
+  "previousRevision": "2026-10-13-source119-ryu-source-review-edl-v0.json",
+  "revisionReason": "Source original English-dub CC boundaries from existing segment cache #3083 show six v0 segment boundaries intersecting dialogue cues. V1 adjusted them to avoid known complete-cue crossings; native source actor word-times still require P05 verification.",
+  "purpose": "P02 early continuous-source-footage candidate-review ARTIFACT, not a final video or P05 PASS",
+  "sourceOnlyAudio": true,
+  "noGeneratedVoiceover": true,
+  "noCaptions": true,
+  "noColorGrading": true,
+  "notPublished": true,
+  "notQueuedMediaWorker": true,
+  "localChatOutput": "/mnt/data/source119_ryu_editorial_source_review_v1.mp4",
+  "measured": {
+    "durationSeconds": 144.093,
+    "sizeBytes": 20185379,
+    "sha256": "1202c85f17e8d311797161547013b994d1e7282744a769bbd6b197ab754ad98e",
+    "width": 854,
+    "height": 480,
+    "codecVideo": "h264",
+    "codecAudio": "aac",
+    "aacPackets": 6742,
+    "packetGapsGt20Ms": 0,
+    "packetOverlapsGt20Ms": 0
+  },
+  "clips": [
+    {
+      "index": 1,
+      "start": 1258,
+      "end": 1276,
+      "editorialPurpose": "Ryu's 400-year hunger and Yuta accepting the challenge",
+      "subtitleCueBoundaryEvidence": "#3083 cues227–230"
+    },
+    {
+      "index": 2,
+      "start": 1284.5,
+      "end": 1300.5,
+      "editorialPurpose": "color clash and Ryu presence",
+      "subtitleCueBoundaryEvidence": "#3083 1282–84 and 1293–98"
+    },
+    {
+      "index": 3,
+      "start": 1331.1,
+      "end": 1359.5,
+      "editorialPurpose": "Ryu's attack, Yuta Uro-technique reversal, original dialogue context",
+      "subtitleCueBoundaryEvidence": "#3083 cues237–241"
+    },
+    {
+      "index": 4,
+      "start": 1370.1,
+      "end": 1380,
+      "editorialPurpose": "Rika and fight reversal",
+      "subtitleCueBoundaryEvidence": "#3083 cue246 ends1370, cue248 ends1377"
+    },
+    {
+      "index": 5,
+      "start": 1394.1,
+      "end": 1421.5,
+      "editorialPurpose": "Rika actor nickname and the actual dessert declaration",
+      "subtitleCueBoundaryEvidence": "#3083 cues251–256; original lexical sidecar source 1416.599–1419.883"
+    },
+    {
+      "index": 6,
+      "start": 1433,
+      "end": 1460,
+      "editorialPurpose": "Yuta and Ryu close-quarters fight",
+      "subtitleCueBoundaryEvidence": "#3083 cues257–260"
+    },
+    {
+      "index": 7,
+      "start": 1478.1,
+      "end": 1495,
+      "editorialPurpose": "Ryu's appreciative aftermath and satisfied smile",
+      "subtitleCueBoundaryEvidence": "#3083 cues264–265; earlier cue263 ends1478"
+    }
+  ],
+  "subtitleCuesAreNotAuthoritativeWordClocks": true,
+  "nativeDubDirectListeningByAssistant": false,
+  "wholeEpisodeWatchComplete": false,
+  "sourceScore": null,
+  "p04ScriptLocked": false,
+  "p05CaptionQaPass": false,
+  "p06FinalRenderQaPass": false
+}
