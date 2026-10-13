@@ -1,0 +1,71 @@
+{
+  "schema": "source119-p02-native-source-review-edl-v0",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "proxyFile": "anime-analysis-068449ae7f6024cd-7c80c32d4d.mp4",
+  "editorialCandidate": "Ryu gets his dessert vs Yuta",
+  "proofKind": "LOCAL_SOURCE_FOOTAGE_AND_NATIVE_AUDIO_REVIEW_NOT_FINAL_SHORT",
+  "outputLocalChatPath": "/mnt/data/source119_ryu_editorial_source_review_v0.mp4",
+  "outputDurationSeconds": 139.165375,
+  "outputSizeBytes": 18979134,
+  "outputSha256": "fc9497b3d0e5a1415d7ac4e3812373d6e627ad3561c31f64c58c013854cd22a0",
+  "outputCodec": "H264 + AAC",
+  "outputResolution": "854x480",
+  "nativeAudioSource": true,
+  "audioPackets": 6512,
+  "packetGapsGt20Ms": 0,
+  "packetOverlapsGt20Ms": 0,
+  "originalClipEdits": [
+    {
+      "index": 1,
+      "start": 1260.8,
+      "end": 1274,
+      "purpose": "Ryu entrance / Yuta eyes / violet cursed energy"
+    },
+    {
+      "index": 2,
+      "start": 1284.5,
+      "end": 1300.5,
+      "purpose": "First colorful collision and Ryu presence"
+    },
+    {
+      "index": 3,
+      "start": 1330.5,
+      "end": 1355,
+      "purpose": "Granite Blast versus Yuta counter"
+    },
+    {
+      "index": 4,
+      "start": 1368.5,
+      "end": 1380,
+      "purpose": "Rika participates"
+    },
+    {
+      "index": 5,
+      "start": 1393.5,
+      "end": 1421.5,
+      "purpose": "Yuta/Rika and Ryu dessert declaration"
+    },
+    {
+      "index": 6,
+      "start": 1433,
+      "end": 1460,
+      "purpose": "Close quarters and climactic fight"
+    },
+    {
+      "index": 7,
+      "start": 1476.5,
+      "end": 1495,
+      "purpose": "Ryu surviving and emotional fulfillment"
+    }
+  ],
+  "stillPending": [
+    "P02 entire episode continuous moving video+model-audible source dub review",
+    "P04 source-backed all-candidate independent scores >=8.5 and individually locked story/script",
+    "P05 actor native captions and complete utterance-boundary timing, no assumption from ASR/CC",
+    "P06 final 1080x1920 creative render, grade, technical/editorial QA"
+  ],
+  "notPublished": true,
+  "noMediaQueueJobCreated": true,
+  "userOnlyYouTubeUpload": true
+}
