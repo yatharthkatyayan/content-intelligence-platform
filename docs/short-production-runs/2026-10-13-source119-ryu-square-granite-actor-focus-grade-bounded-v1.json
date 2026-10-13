@@ -1,0 +1,53 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1331,
+      "sourceEndTimeSeconds": 1337.5,
+      "durationSeconds": 6.5,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT"
+      }
+    }
+  ],
+  "outputName": "source119-ryu-granite-true-square-focal-graded-cas018-bounded-review-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "sourceDialogueWords": [],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1331,
+      "endTimeSeconds": 1334.124,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.54
+    },
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1334.124,
+      "endTimeSeconds": 1336.043,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.38
+    },
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1336.043,
+      "endTimeSeconds": 1337.7,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018"
+}
