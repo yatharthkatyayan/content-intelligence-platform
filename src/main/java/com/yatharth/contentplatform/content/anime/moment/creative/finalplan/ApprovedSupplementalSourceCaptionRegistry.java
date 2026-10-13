@@ -188,6 +188,7 @@ final class ApprovedSupplementalSourceCaptionRegistry {
             }
             previousEnd = clip.sourceEndTimeSeconds();
             double priorWordEnd = clip.sourceStartTimeSeconds();
+            int priorRawWordIndex = -1;
             StringBuilder spoken = new StringBuilder();
             for (int i = 0; i < clip.words().size(); i++) {
                 ApprovedWord word = clip.words().get(i);
@@ -195,7 +196,8 @@ final class ApprovedSupplementalSourceCaptionRegistry {
                         || !(
                                 (word.supplementaryTokenId() == null
                                         && word.wordIndex() != null
-                                        && word.wordIndex() == i)
+                                        && word.wordIndex() >= 0
+                                        && word.wordIndex() > priorRawWordIndex)
                                 || (word.supplementaryTokenId() != null
                                         && !word.supplementaryTokenId().isBlank()
                                         && word.supplementaryTokenId().length() <= 160
@@ -226,6 +228,9 @@ final class ApprovedSupplementalSourceCaptionRegistry {
                 }
                 spoken.append(word.originalText());
                 priorWordEnd = word.endTimeSeconds();
+                if (word.wordIndex() != null) {
+                    priorRawWordIndex = word.wordIndex();
+                }
             }
             if (!spoken.toString().equals(clip.originalSourceQuote())) {
                 throw new IllegalStateException("Supplemental source quote must match reviewed words");
