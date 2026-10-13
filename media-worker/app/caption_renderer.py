@@ -525,9 +525,15 @@ def _caption_canvas_scale(
 
     scale_x = float(canvas_width) / float(CANVAS_WIDTH)
     scale_y = float(canvas_height) / float(CANVAS_HEIGHT)
+    # Source-aligned captions for native-square Shorts must be positioned
+    # explicitly for the 1:1 canvas, not rendered at 9:16 y positions and
+    # cropped later. All existing 9:16 (including 4K) scaling is unchanged.
+    if canvas_width == 1080 and canvas_height == 1080:
+        return 1.0
     if abs(scale_x - scale_y) > 1e-6:
         raise ValueError(
-            "Caption canvas must preserve the 9:16 baseline aspect ratio"
+            "Caption canvas must preserve the 9:16 baseline aspect ratio "
+            "or be the approved 1080x1080 native square"
         )
     return scale_x
 
@@ -576,7 +582,10 @@ def write_caption_ass_cues(
         canvas_scale,
     )
     scaled_position_x = int(round(CAPTION_POSITION_X * canvas_scale))
-    scaled_position_y = int(round(CAPTION_POSITION_Y * canvas_scale))
+    scaled_position_y = (
+        645 if (canvas_width, canvas_height) == (1080, 1080)
+        else int(round(CAPTION_POSITION_Y * canvas_scale))
+    )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
@@ -808,7 +817,10 @@ def write_source_dialogue_ass(
         canvas_scale,
     )
     scaled_position_x = int(round(SOURCE_DIALOGUE_POSITION_X * canvas_scale))
-    scaled_position_y = int(round(SOURCE_DIALOGUE_POSITION_Y * canvas_scale))
+    scaled_position_y = (
+        920 if (canvas_width, canvas_height) == (1080, 1080)
+        else int(round(SOURCE_DIALOGUE_POSITION_Y * canvas_scale))
+    )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
