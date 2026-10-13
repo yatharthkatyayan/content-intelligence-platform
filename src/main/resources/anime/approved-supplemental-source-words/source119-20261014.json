@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "verified-source-audio-supplemental-v1",
+  "approvedBy": "P03-original-English-dub-READY-zero-ambiguous; independent original CC+Groq lexical corroboration; tight-window original-acoustic align 2026-10-14",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "verifiedTranscriptFingerprint": "b8d2666d497664189294d02d90c84678b089076c8eacc9492037641fb2928ace",
+  "sourceAudioStreamIndex": 1,
+  "sourceEnglishCCStreamIndex": 3,
+  "clips": [
+    {
+      "sourceStartTimeSeconds": 1416.3,
+      "sourceEndTimeSeconds": 1420.25,
+      "originalSourceQuote": "This is what it's like to eat dessert!",
+      "words": [
+        {
+          "originalText": "This",
+          "verifiedText": "This",
+          "startTimeSeconds": 1416.599,
+          "endTimeSeconds": 1416.96,
+          "acousticScore": 0.628,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3827,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW",
+          "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token00"
+        },
+        {
+          "originalText": "is",
+          "verifiedText": "is",
+          "startTimeSeconds": 1417.021,
+          "endTimeSeconds": 1417.141,
+          "acousticScore": 0.752,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3827,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW",
+          "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token01"
+        },
+        {
+          "originalText": "what",
+          "verifiedText": "what",
+          "startTimeSeconds": 1417.182,
+          "endTimeSeconds": 1417.363,
+          "acousticScore": 0.783,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3827,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW",
+          "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token02"
+        },
+        {
+          "originalText": "it's",
+          "verifiedText": "it's",
+          "startTimeSeconds": 1417.423,
+          "endTimeSeconds": 1417.564,
+          "acousticScore": 0.827,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3827,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW",
+          "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token03"
+        },
+        {
+          "originalText": "like",
+          "verifiedText": "like",
+          "startTimeSeconds": 1417.664,
+          "endTimeSeconds": 1417.966,
+          "acousticScore": 0.666,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3827,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW",
+          "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token04"
+        },
+        {
+          "originalText": "to",
+          "verifiedText": "to",
+          "startTimeSeconds": 1418.595,
+          "endTimeSeconds": 1418.676,
+          "acousticScore": 0.481,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3827,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW",
+          "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token05"
+        },
+        {
+          "originalText": "eat",
+          "verifiedText": "eat",
+          "startTimeSeconds": 1418.756,
+          "endTimeSeconds": 1419.039,
+          "acousticScore": 0.8,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3827,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW",
+          "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token06"
+        },
+        {
+          "originalText": "dessert!",
+          "verifiedText": "dessert!",
+          "startTimeSeconds": 1419.14,
+          "endTimeSeconds": 1419.866,
+          "acousticScore": 0.708,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3827,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW",
+          "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token07"
+        }
+      ]
+    }
+  ]
+}
