@@ -1,12 +1,103 @@
 {
   "schemaVersion": "verified-source-audio-supplemental-v1",
-  "approvedBy": "P03-original-English-dub-READY-zero-ambiguous; independent original CC+Groq lexical corroboration; tight-window original-acoustic align 2026-10-14",
+  "approvedBy": "P03-original-English-dub-READY-zero-ambiguous; independent original CC+Groq lexical corroboration; tight-window original-acoustic align 2026-10-14; selected-source lexical/caption P05 evidence #3831 #3849 #3827 #3833; indexed original-P03 READY #3853",
   "sourceContentId": 119,
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "verifiedTranscriptFingerprint": "b8d2666d497664189294d02d90c84678b089076c8eacc9492037641fb2928ace",
   "sourceAudioStreamIndex": 1,
   "sourceEnglishCCStreamIndex": 3,
   "clips": [
+    {
+      "sourceStartTimeSeconds": 1272.85,
+      "sourceEndTimeSeconds": 1274.68,
+      "originalSourceQuote": "All right, just this once.",
+      "words": [
+        {
+          "wordIndex": 1329,
+          "originalText": "All",
+          "verifiedText": "All",
+          "startTimeSeconds": 1273.118,
+          "endTimeSeconds": 1273.28,
+          "acousticScore": 0.906,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3831,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
+        },
+        {
+          "wordIndex": 1330,
+          "originalText": "right,",
+          "verifiedText": "right,",
+          "startTimeSeconds": 1273.34,
+          "endTimeSeconds": 1273.543,
+          "acousticScore": 0.817,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3831,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
+        },
+        {
+          "wordIndex": 1331,
+          "originalText": "just",
+          "verifiedText": "just",
+          "startTimeSeconds": 1273.624,
+          "endTimeSeconds": 1273.826,
+          "acousticScore": 0.909,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3831,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
+        },
+        {
+          "wordIndex": 1332,
+          "originalText": "this",
+          "verifiedText": "this",
+          "startTimeSeconds": 1273.887,
+          "endTimeSeconds": 1274.069,
+          "acousticScore": 0.887,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3831,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
+        },
+        {
+          "wordIndex": 1333,
+          "originalText": "once.",
+          "verifiedText": "once.",
+          "startTimeSeconds": 1274.21,
+          "endTimeSeconds": 1274.372,
+          "acousticScore": 0.838,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3831,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
+        }
+      ]
+    },
+    {
+      "sourceStartTimeSeconds": 1333.3,
+      "sourceEndTimeSeconds": 1336.3,
+      "originalSourceQuote": "Granite Blast!",
+      "words": [
+        {
+          "supplementaryTokenId": "source119:P03-corrected-span-1387-1389:granite-blast:token00",
+          "originalText": "Granite",
+          "verifiedText": "Granite",
+          "startTimeSeconds": 1333.612,
+          "endTimeSeconds": 1334.314,
+          "acousticScore": 0.555,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3849,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
+        },
+        {
+          "supplementaryTokenId": "source119:P03-corrected-span-1387-1389:granite-blast:token01",
+          "originalText": "Blast!",
+          "verifiedText": "Blast!",
+          "startTimeSeconds": 1334.455,
+          "endTimeSeconds": 1335.016,
+          "acousticScore": 0.554,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3849,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
+        }
+      ]
+    },
     {
       "sourceStartTimeSeconds": 1416.3,
       "sourceEndTimeSeconds": 1420.25,
@@ -99,6 +190,46 @@
           "sourceDiagnosticIssue": 3827,
           "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW",
           "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token07"
+        }
+      ]
+    },
+    {
+      "sourceStartTimeSeconds": 1488.6,
+      "sourceEndTimeSeconds": 1492.5,
+      "originalSourceQuote": "I'm full now.",
+      "words": [
+        {
+          "wordIndex": 1504,
+          "originalText": "I'm",
+          "verifiedText": "I'm",
+          "startTimeSeconds": 1489.847,
+          "endTimeSeconds": 1490.028,
+          "acousticScore": 0.931,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3833,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
+        },
+        {
+          "wordIndex": 1505,
+          "originalText": "full",
+          "verifiedText": "full",
+          "startTimeSeconds": 1490.45,
+          "endTimeSeconds": 1490.771,
+          "acousticScore": 0.82,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3833,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
+        },
+        {
+          "wordIndex": 1506,
+          "originalText": "now.",
+          "verifiedText": "now.",
+          "startTimeSeconds": 1490.932,
+          "endTimeSeconds": 1491.233,
+          "acousticScore": 0.969,
+          "lexicalVerificationConfidence": 0.99,
+          "sourceDiagnosticIssue": 3833,
+          "alignmentMethod": "LOCAL_ORIGINAL_DUB_CC_GUIDED_WHISPERX_MEDIUM_EN_TIGHT_WINDOW"
         }
       ]
     }
