@@ -671,7 +671,7 @@ public class AnimeMomentHookFinalEditorialPlanService {
         }
     }
 
-    private void validateSourceDialogueVerification(
+    void validateSourceDialogueVerification(
             AnimeMomentHookFinalEditorialPlanSubmission.Scene scene,
             AnimeEpisodeEditorialContextResponse context
     ) {
