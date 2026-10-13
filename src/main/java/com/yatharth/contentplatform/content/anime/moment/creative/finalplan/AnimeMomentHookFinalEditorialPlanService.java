@@ -688,18 +688,21 @@ public class AnimeMomentHookFinalEditorialPlanService {
                         ? List.of()
                         : scene.sourceDialogueWords();
 
+        // Fail-closed manifest is also necessary for P03 corrections where
+        // immutable raw WhisperX has the WRONG number or timing of words,
+        // e.g. source119 "Granted for last!" -> "Granite Blast!".
+        // It must match exact source fingerprint, clip window, text, native
+        // clocks and per-word identity before normal indexed validation can
+        // be bypassed. All other clips keep the strict raw gate below.
+        if (ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                context.sourceContentId(),
+                context.sourceFingerprint(),
+                scene
+        )) {
+            return;
+        }
+
         if (expected.isEmpty()) {
-            // The episode's immutable WhisperX index can omit a genuine dubbed
-            // utterance. Never fabricate global word indexes to compensate.
-            // Only an exact shipped, independently reviewed original-audio
-            // evidence manifest can supply captions for such a source clip.
-            if (ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
-                    context.sourceContentId(),
-                    context.sourceFingerprint(),
-                    scene
-            )) {
-                return;
-            }
             if (!supplied.isEmpty()) {
                 throw new IllegalArgumentException(
                         "SOURCE_AUDIO scene supplies caption words but WhisperX has no words in the scene. order="
