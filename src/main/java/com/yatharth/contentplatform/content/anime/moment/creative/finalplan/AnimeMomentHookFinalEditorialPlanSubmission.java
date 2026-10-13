@@ -156,8 +156,25 @@ public record AnimeMomentHookFinalEditorialPlanSubmission(
             Double endTimeSeconds,
             Double confidence,
             Boolean display,
-            String reason
+            String reason,
+            String supplementaryTokenId
     ) {
+        /** Previous eight-property JSON/Java submission stays compatible. */
+        public VerifiedSourceWord(
+                Integer wordIndex,
+                String originalText,
+                String verifiedText,
+                Double startTimeSeconds,
+                Double endTimeSeconds,
+                Double confidence,
+                Boolean display,
+                String reason
+        ) {
+            this(wordIndex, originalText, verifiedText,
+                    startTimeSeconds, endTimeSeconds, confidence,
+                    display, reason, null);
+        }
+
         public VerifiedSourceWord(
                 Integer wordIndex,
                 String originalText,
@@ -175,7 +192,8 @@ public record AnimeMomentHookFinalEditorialPlanSubmission(
                     endTimeSeconds,
                     confidence,
                     true,
-                    reason
+                    reason,
+                    null
             );
         }
     }
