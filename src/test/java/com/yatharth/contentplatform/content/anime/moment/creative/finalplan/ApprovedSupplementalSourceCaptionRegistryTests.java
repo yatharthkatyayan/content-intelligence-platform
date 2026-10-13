@@ -191,4 +191,55 @@ class ApprovedSupplementalSourceCaptionRegistryTests {
                 selected.sourceEndTimeSeconds()
         )).isTrue();
     }
+    @Test
+    void source119SupplementalEightRealActorWordsRequireExactSourceClocksAndIds() throws Exception {
+        String path = "/anime/approved-supplemental-source-words/source119-20261014.json";
+        ApprovedSupplementalSourceCaptionRegistry.Manifest source119;
+        try (InputStream input = getClass().getResourceAsStream(path)) {
+            assertThat(input).isNotNull();
+            source119 = new ObjectMapper().readValue(
+                    input, ApprovedSupplementalSourceCaptionRegistry.Manifest.class);
+        }
+        assertThat(source119.sourceContentId()).isEqualTo(119L);
+        assertThat(source119.clips()).hasSize(1);
+        var clip = source119.clips().getFirst();
+        assertThat(clip.words()).hasSize(8);
+        assertThat(clip.words().get(5).originalText()).isEqualTo("to");
+        assertThat(clip.words().get(5).acousticScore()).isEqualTo(0.481);
+        var supplied = clip.words().stream().map(w ->
+                new AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                        null, w.originalText(), w.verifiedText(),
+                        w.startTimeSeconds(), w.endTimeSeconds(),
+                        0.99, true, "P03 corroborated original dubbed actor",
+                        w.supplementaryTokenId()
+                )).toList();
+        var approved = scene(clip, supplied);
+        assertThat(ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                119L, source119.sourceFingerprint(), approved)).isTrue();
+
+        var tampered = new ArrayList<>(supplied);
+        var word = tampered.get(5);
+        tampered.set(5, new AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                5, word.originalText(), word.verifiedText(),
+                word.startTimeSeconds(), word.endTimeSeconds(), 0.99, true,
+                "Fake raw WhisperX index", word.supplementaryTokenId()
+        ));
+        assertThatThrownBy(() -> ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                119L, source119.sourceFingerprint(), scene(clip, tampered)
+        )).isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Unapproved supplemental");
+        var timeChanged = new ArrayList<>(supplied);
+        timeChanged.set(5, new AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                null, word.originalText(), word.verifiedText(),
+                word.startTimeSeconds() + 0.025, word.endTimeSeconds(), 0.99, true,
+                "Source timing invented", word.supplementaryTokenId()
+        ));
+        assertThatThrownBy(() -> ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                119L, source119.sourceFingerprint(), scene(clip, timeChanged)
+        )).isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Unapproved supplemental");
+        assertThat(ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                95L, source119.sourceFingerprint(), approved)).isFalse();
+    }
+
 }
