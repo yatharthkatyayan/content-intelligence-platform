@@ -80,6 +80,52 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertIn(",140,140,0,1", rendered)
 
 
+    def test_native_square_creator_caption_is_inside_1080_square(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "creator-square.ass"
+            cues = write_caption_ass(
+                caption_text="A win is not the same as feeling fulfilled.",
+                duration_seconds=3.0,
+                caption_style="EMPHASIS",
+                phrase_timing=True,
+                output_path=path,
+                canvas_width=1080,
+                canvas_height=1080,
+            )
+            body = path.read_text(encoding="utf-8")
+            self.assertGreater(len(cues), 0)
+            self.assertIn("PlayResY: 1080", body)
+            self.assertIn(r"\\pos(540,645)", body)
+            self.assertNotIn(r"\\pos(540,1100)", body)
+
+    def test_native_square_dub_caption_uses_lower_safe_area(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "source-square.ass"
+            write_source_dialogue_ass(
+                [CaptionCue("I'm full now.", 0.75, 1.95)],
+                path,
+                preserve_timing=True,
+                canvas_width=1080,
+                canvas_height=1080,
+            )
+            body = path.read_text(encoding="utf-8")
+            self.assertIn("PlayResY: 1080", body)
+            self.assertIn(r"\\pos(540,920)", body)
+            self.assertNotIn(r"\\pos(540,1420)", body)
+
+    def test_caption_canvas_rejects_arbitrary_intermediate_crop_geometry(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with self.assertRaises(ValueError):
+                write_caption_ass(
+                    caption_text="Don't silently crop 9:16 captions",
+                    duration_seconds=2.0,
+                    caption_style="NORMAL",
+                    phrase_timing=False,
+                    output_path=Path(temp_dir) / "bad.ass",
+                    canvas_width=1080,
+                    canvas_height=1440,
+                )
+
     def test_4k_caption_canvas_scales_geometry_and_typography(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / "captions-4k.ass"
