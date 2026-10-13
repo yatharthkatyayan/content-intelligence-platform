@@ -724,11 +724,58 @@ if (Test-CanReuseDeployedComponentImage "media-worker" $mediaStable) {
 }
 else {
     Write-UpdaterLog "building media-worker candidate $shortSha"
-    Invoke-Checked "docker" @(
-        "build",
-        "-t", $mediaCandidate,
-        (Join-Path $deployRepo "media-worker")
-    )
+    try {
+        Invoke-Checked "docker" @(
+            "build",
+            "-t", $mediaCandidate,
+            (Join-Path $deployRepo "media-worker")
+        )
+    }
+    catch {
+        # Docker Hub DNS can fail even though the last deployed CPU
+        # media-worker image and its complete model/dependency tree
+        # are already present. Only app/ Python changes may be safely
+        # overlaid; changed Dockerfile/requirements or deletions fail.
+        if (-not (Test-CanReuseDeployedComponentImage "media-worker/Dockerfile" $mediaStable) -or
+            -not (Test-CanReuseDeployedComponentImage "media-worker/requirements.txt" $mediaStable)) {
+            throw
+        }
+        $changedWorkerFiles = @(
+            & git -C $deployRepo diff --name-only $currentSha HEAD -- media-worker
+        )
+        if ($LASTEXITCODE -ne 0 -or $changedWorkerFiles.Count -eq 0) {
+            throw
+        }
+        foreach ($changedFile in $changedWorkerFiles) {
+            if (-not $changedFile.StartsWith("media-worker/app/")) {
+                throw "Offline media worker reuse rejected non-app source change: $changedFile"
+            }
+        }
+        $deletedWorkerFiles = @(
+            & git -C $deployRepo diff --name-only --diff-filter=D $currentSha HEAD -- media-worker/app
+        )
+        if ($LASTEXITCODE -ne 0 -or $deletedWorkerFiles.Count -gt 0) {
+            throw "Offline media worker reuse rejects deleted app files"
+        }
+        $mediaStage = "content-platform-worker-python-overlay-$shortSha"
+        try {
+            Write-UpdaterLog "building offline media-worker candidate using unchanged stable Python dependencies and fresh tested app sources"
+            Invoke-Checked "docker" @(
+                "create", "--name", $mediaStage, $mediaStable
+            )
+            Invoke-Checked "docker" @(
+                "cp",
+                ((Join-Path $deployRepo "media-worker/app") + "/."),
+                "${mediaStage}:/app/app/"
+            )
+            Invoke-Checked "docker" @(
+                "commit", $mediaStage, $mediaCandidate
+            )
+        }
+        finally {
+            & docker rm -f $mediaStage 2>$null | Out-Null
+        }
+    }
 }
 
 Write-UpdaterLog "running media-worker notification/review unit tests"
