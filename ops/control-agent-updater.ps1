@@ -236,6 +236,31 @@ function Test-ImageExists {
     return $ids.Count -gt 0
 }
 
+function Test-CanReuseDeployedComponentImage {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$SourcePath,
+
+        [Parameter(Mandatory = $true)]
+        [string]$StableImage
+    )
+
+    # Reuse an already running, tested image ONLY if the source tree is
+    # identical to the last healthy deployed revision. A missing baseline or
+    # any source change always falls back to a full candidate image build.
+    if (-not $currentSha -or -not (Test-ImageExists $StableImage)) {
+        return $false
+    }
+
+    & git -C $deployRepo cat-file -e "$currentSha^{commit}" 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        return $false
+    }
+
+    & git -C $deployRepo diff --quiet $currentSha HEAD -- $SourcePath
+    return ($LASTEXITCODE -eq 0)
+}
+
 function Save-RollbackImage {
     param(
         [Parameter(Mandatory = $true)]
@@ -615,12 +640,18 @@ $bridgeCandidate = "content-platform-media-bridge:candidate-$shortSha"
 $bridgeStable = "content-platform-media-bridge:local"
 $bridgeRollback = "content-platform-media-bridge:rollback"
 
-Write-UpdaterLog "building control-agent candidate $shortSha"
-Invoke-Checked "docker" @(
-    "build",
-    "-t", $controlCandidate,
-    (Join-Path $deployRepo "control-agent")
-)
+if (Test-CanReuseDeployedComponentImage "control-agent" $controlStable) {
+    Write-UpdaterLog "control-agent source unchanged; reusing last tested deployed image without a Docker Hub lookup"
+    Invoke-Checked "docker" @("tag", $controlStable, $controlCandidate)
+}
+else {
+    Write-UpdaterLog "building control-agent candidate $shortSha"
+    Invoke-Checked "docker" @(
+        "build",
+        "-t", $controlCandidate,
+        (Join-Path $deployRepo "control-agent")
+    )
+}
 
 Write-UpdaterLog "running control-agent candidate unit tests"
 Invoke-Checked "docker" @(
@@ -644,12 +675,18 @@ Invoke-Checked "docker" @(
     $deployRepo
 )
 
-Write-UpdaterLog "building media-worker candidate $shortSha"
-Invoke-Checked "docker" @(
-    "build",
-    "-t", $mediaCandidate,
-    (Join-Path $deployRepo "media-worker")
-)
+if (Test-CanReuseDeployedComponentImage "media-worker" $mediaStable) {
+    Write-UpdaterLog "media-worker source unchanged; reusing last tested deployed image without a Docker Hub lookup"
+    Invoke-Checked "docker" @("tag", $mediaStable, $mediaCandidate)
+}
+else {
+    Write-UpdaterLog "building media-worker candidate $shortSha"
+    Invoke-Checked "docker" @(
+        "build",
+        "-t", $mediaCandidate,
+        (Join-Path $deployRepo "media-worker")
+    )
+}
 
 Write-UpdaterLog "running media-worker notification/review unit tests"
 Invoke-Checked "docker" @(
@@ -671,12 +708,18 @@ Invoke-Checked "docker" @(
     "app.test_local_episode"
 )
 
-Write-UpdaterLog "building media-bridge candidate $shortSha"
-Invoke-Checked "docker" @(
-    "build",
-    "-t", $bridgeCandidate,
-    (Join-Path $deployRepo "media-bridge")
-)
+if (Test-CanReuseDeployedComponentImage "media-bridge" $bridgeStable) {
+    Write-UpdaterLog "media-bridge source unchanged; reusing last tested deployed image without a Docker Hub lookup"
+    Invoke-Checked "docker" @("tag", $bridgeStable, $bridgeCandidate)
+}
+else {
+    Write-UpdaterLog "building media-bridge candidate $shortSha"
+    Invoke-Checked "docker" @(
+        "build",
+        "-t", $bridgeCandidate,
+        (Join-Path $deployRepo "media-bridge")
+    )
+}
 
 Write-UpdaterLog "running media-bridge unit tests"
 Invoke-Checked "docker" @(
