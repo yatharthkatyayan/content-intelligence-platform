@@ -668,12 +668,55 @@ Invoke-CheckedLogged (Join-Path $deployRepo "mvnw.cmd") @(
 ) "running media job notification unit tests"
 
 Write-UpdaterLog "building Spring API candidate $shortSha"
-Invoke-Checked "docker" @(
-    "build",
-    "-f", (Join-Path $deployRepo "Dockerfile"),
-    "-t", $apiCandidate,
-    $deployRepo
-)
+try {
+    Invoke-Checked "docker" @(
+        "build",
+        "-f", (Join-Path $deployRepo "Dockerfile"),
+        "-t", $apiCandidate,
+        $deployRepo
+    )
+}
+catch {
+    $dockerBuildError = $_.Exception.Message
+    if (-not (Test-CanReuseDeployedComponentImage "Dockerfile" $apiStable)) {
+        throw
+    }
+
+    # The Spring Dockerfile has not changed and the stable JRE image is
+    # already available. Docker Hub may be unavailable; build the complete
+    # Spring Boot fat jar locally and place it into an isolated candidate
+    # derived from the last healthy image. Never mutate the stable tag.
+    Write-UpdaterLog "Spring Docker build failed ($dockerBuildError); using offline local-JAR candidate with unchanged deployed Dockerfile"
+    Invoke-CheckedLogged (Join-Path $deployRepo "mvnw.cmd") @(
+        "-f", (Join-Path $deployRepo "pom.xml"),
+        "-DskipTests",
+        "package"
+    ) "packaging offline Spring candidate"
+
+    $jarFiles = @(
+        Get-ChildItem -LiteralPath (Join-Path $deployRepo "target") -File -Filter "*.jar"
+    )
+    if ($jarFiles.Count -ne 1) {
+        throw "Offline Spring candidate requires exactly one packaged target/*.jar, got $($jarFiles.Count)"
+    }
+
+    $stagingContainer = "content-platform-api-jar-overlay-$shortSha"
+    try {
+        Invoke-Checked "docker" @(
+            "create", "--name", $stagingContainer, $apiStable
+        )
+        Invoke-Checked "docker" @(
+            "cp", $jarFiles[0].FullName, "${stagingContainer}:/app/app.jar"
+        )
+        Invoke-Checked "docker" @(
+            "commit", $stagingContainer, $apiCandidate
+        )
+        Write-UpdaterLog "offline Spring API candidate $shortSha packaged on last healthy JRE image"
+    }
+    finally {
+        & docker rm -f $stagingContainer 2>$null | Out-Null
+    }
+}
 
 if (Test-CanReuseDeployedComponentImage "media-worker" $mediaStable) {
     Write-UpdaterLog "media-worker source unchanged; reusing last tested deployed image without a Docker Hub lookup"
