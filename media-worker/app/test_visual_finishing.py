@@ -344,17 +344,5 @@ class VisualFinishMasterTests(unittest.TestCase):
         )
         self.assertEqual("copy", command[command.index("-c:a") + 1])
 
-    def test_native_square_review_refuses_non_square_window_inputs(self):
-        request = main.VisualFinishMasterRequest(
-            inputName="ordinary-vertical-short.mp4",
-            outputName="native-square-review.mp4",
-            profile="native_square_review",
-            expectedInputSha256="b" * 64,
-        )
-        main.validate_visual_finish_master_request(request)
-        # The dedicated existing source probe guard is tested above;
-        # other generated vertical files cannot pass merely by selecting
-        # a new output profile.
-
 if __name__ == "__main__":
     unittest.main()
