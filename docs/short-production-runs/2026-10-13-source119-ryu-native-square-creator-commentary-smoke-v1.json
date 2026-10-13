@@ -1,0 +1,61 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1284.5,
+      "sourceEndTimeSeconds": 1286.8,
+      "durationSeconds": 2.3,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "NONE"
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1257.7,
+      "sourceEndTimeSeconds": 1268.5,
+      "durationSeconds": 10.8,
+      "voiceoverText": "Ryu doesn't just want another win. After four centuries, he's still chasing the one fight that finally feels like enough.",
+      "captionText": "Ryu doesn't just want another win. After four centuries, he's still chasing the one fight that finally feels like enough.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT"
+      }
+    }
+  ],
+  "outputName": "source119-ryu-square-direct-creator-narration-enhancement-bounded-review-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "sourceDialogueWords": [],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1284.5,
+      "endTimeSeconds": 1287,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1257.7,
+      "endTimeSeconds": 1268.5,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018"
+}
