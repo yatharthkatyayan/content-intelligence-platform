@@ -531,6 +531,61 @@ class CreativeRendererTest(unittest.TestCase):
         with self.assertRaises(HTTPException):
             _vertical_video_filter("SQUARE_CINEMA", motion="PAN_LEFT")
 
+    def test_square_shot_cuts_update_focal_position_without_ratio_change(self):
+        first = VideoShotEdit(
+            sceneOrder=4,
+            startTimeSeconds=100.2,
+            endTimeSeconds=104.2,
+            framing="SQUARE_CINEMA",
+            motion="STATIC",
+            focusX=0.40,
+        )
+        second = VideoShotEdit(
+            sceneOrder=4,
+            startTimeSeconds=104.2,
+            endTimeSeconds=108.2,
+            framing="SQUARE_CINEMA",
+            motion="STATIC",
+            focusX=0.60,
+        )
+        graph = main._vertical_video_filter_with_shot_edits(
+            100.0, 8.0, [first, second],
+            picture_grade="PREMIUM_SDR_LIGHT",
+        )
+        self.assertIn("crop='min(iw,ih)'", graph)
+        self.assertIn("iw*0.400000", graph)
+        self.assertIn("iw*0.600000", graph)
+        self.assertIn("gte(t,4.200000)", graph)
+        self.assertIn("scale=1080:1080", graph)
+        self.assertIn("overlay=(W-w)/2:(H-h)/2", graph)
+        self.assertIn("eq=saturation=1.055", graph)
+        self.assertNotIn("[widebase]", graph)
+
+    def test_square_shot_edit_boundary_gap_or_overlap_fails_closed(self):
+        first = VideoShotEdit(
+            sceneOrder=4,
+            startTimeSeconds=100.2,
+            endTimeSeconds=104.2,
+            framing="SQUARE_CINEMA",
+            motion="STATIC",
+            focusX=0.40,
+        )
+        for shifted_start in (104.7, 103.7):
+            bad = VideoShotEdit(
+                sceneOrder=4,
+                startTimeSeconds=shifted_start,
+                endTimeSeconds=108.2,
+                framing="SQUARE_CINEMA",
+                motion="STATIC",
+                focusX=0.60,
+            )
+            with self.subTest(start=shifted_start):
+                with self.assertRaises(HTTPException) as context:
+                    main._vertical_video_filter_with_shot_edits(
+                        100.0, 8.0, [first, bad],
+                    )
+                self.assertEqual(400, context.exception.status_code)
+
     def test_square_cinema_permits_only_normalized_narration_lead_in(self):
         square = VideoShotEdit(
             sceneOrder=1,
