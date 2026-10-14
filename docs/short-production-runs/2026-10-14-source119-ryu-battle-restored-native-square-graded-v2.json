@@ -67,8 +67,8 @@
       "order": 4,
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 1346.554,
-      "sourceEndTimeSeconds": 1348.6,
-      "durationSeconds": 2.046,
+      "sourceEndTimeSeconds": 1348.5,
+      "durationSeconds": 1.946,
       "captionStyle": "NORMAL",
       "visual": {
         "type": "VIDEO",
@@ -148,8 +148,8 @@
       "order": 9,
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 1433.015,
-      "sourceEndTimeSeconds": 1448.8,
-      "durationSeconds": 15.785,
+      "sourceEndTimeSeconds": 1448.7,
+      "durationSeconds": 15.685,
       "captionStyle": "NORMAL",
       "visual": {
         "type": "VIDEO",
@@ -393,7 +393,7 @@
     {
       "sceneOrder": 4,
       "startTimeSeconds": 1346.554,
-      "endTimeSeconds": 1348.8,
+      "endTimeSeconds": 1348.7,
       "framing": "SQUARE_CINEMA",
       "motion": "STATIC",
       "focusX": 0.5
@@ -537,7 +537,7 @@
     {
       "sceneOrder": 9,
       "startTimeSeconds": 1448.822,
-      "endTimeSeconds": 1449,
+      "endTimeSeconds": 1448.9,
       "framing": "SQUARE_CINEMA",
       "motion": "STATIC",
       "focusX": 0.55
