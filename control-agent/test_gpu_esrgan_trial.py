@@ -73,6 +73,8 @@ class TrialGuardTests(unittest.TestCase):
             actual = trial.read_trial_artifact(api, "punch")
             self.assertEqual("VERIFIED", actual["neural"]["status"])
             self.assertLessEqual(actual["compareImageBytes"], 42000)
+            self.assertEqual((180,90),
+                             (actual["compareWidth"], actual["compareHeight"]))
             self.assertIn("comparePngBase64", actual)
             self.assertEqual(
                 "MISSING",
