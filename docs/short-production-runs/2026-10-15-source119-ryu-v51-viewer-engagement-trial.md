@@ -57,3 +57,9 @@
 - P05 selected original-dub word clocks: identical19 source-anchored words verified by exact JSON comparison to v5; creator-caption content identical to creator narration strings but **new TTS pronunciation/perceptual timing was not independently heard**.
 - P06 technical+sampled visual pass; **viewer-release signoff remains OPEN** against overall≥8.5 / hook≥8 / pacing≥8 and no critical defects. No human-style subjective full-film performance test asserted.
 - Source119 owner remains this explicit-user-directed v5.1 chat through #3486, old owner v5 documentation preserved.
+
+
+### Verified milestone notification, no watch-link upload
+- One consolidated source119 v5.1 **INFO** Telegram milestone [control #4171](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4171) accepted HTTP202 event1291.
+- Independent [notification.event #4172](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4172) returned HTTP200 **DELIVERED**, attempt1, `2026-10-14T20:29:01.514417Z`. This is verified delivery, not conflated with the earlier PENDING outbox acknowledgment.
+- Message gave exact worker-local review path and truthful v5.1 technical+sampled QA, unchanged v5, separate green HELP/ASK/PERMISSION (none), viewer approval remaining. **No remote Telegram watch URL, R2 write or YouTube action.**
