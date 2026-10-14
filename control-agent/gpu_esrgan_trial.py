@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import shlex
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -81,17 +82,31 @@ def _prepare_inputs(api, output_root: Path) -> dict:
         raise FileNotFoundError("Immutable v5 file not found on read-only /app/generated mount")
     inputs = output_root / "inputs"
     inputs.mkdir(parents=True, exist_ok=True)
-    for label, timestamp in TEST_TIMESTAMPS.items():
-        dest = inputs / f"{label}.ppm"
-        _exec(api, [
-            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-            "-ss", f"{timestamp:.6f}", "-i", str(source),
-            "-map", "0:v:0", "-frames:v", "1", "-an",
-            "-vcodec", "ppm", str(dest),
-        ], 40)
-        raw = dest.read_bytes()
-        if not raw.startswith(b"P6\n1080 1080\n255\n") or len(raw) < 1080*1080*3:
-            raise ValueError("Full-input native-square P6 frame extraction failed")
+    response=api.endpoint_request(
+        api.HttpCall(
+            "POST",
+            api.MEDIA_WORKER_BASE_URL + "/api/v1/media/ryu-esrgan-gpu-inputs",
+        ),
+        timeout_seconds=80,
+    )
+    if response.get("httpStatus") != 200:
+        raise RuntimeError("Local media worker did not prepare native Ryu samples")
+    remote=response.get("body") or {}
+    if remote.get("status") != "READY":
+        raise RuntimeError("Native Ryu source frame exporter reported not ready")
+    shared=Path("/app/generated/finish-benchmarks/esrgan-gpu-inputs")
+    for label in TEST_TIMESTAMPS:
+        src=shared / f"{label}.ppm"
+        dest=inputs / src.name
+        if not src.is_file():
+            raise FileNotFoundError(f"Worker-generated Ryu PPM missing: {src.name}")
+        shutil.copyfile(src, dest)
+        with dest.open("rb") as handle:
+            magic=handle.read(30)
+        if not magic.startswith(b"P6\n1080 1080\n255\n"):
+            raise ValueError("Source frame was not native RGB 1080-square")
+        if dest.stat().st_size < 1080*1080*3:
+            raise ValueError("Truncated native PPM frame")
     return {
         "sourcePath": str(source),
         "sourceSha256": _sha(source),
