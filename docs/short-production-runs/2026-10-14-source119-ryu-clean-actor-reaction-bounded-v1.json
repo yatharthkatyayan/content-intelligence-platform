@@ -1,0 +1,230 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1488.6,
+      "sourceEndTimeSeconds": 1491.49,
+      "durationSeconds": 2.89,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1491.49,
+      "sourceEndTimeSeconds": 1492.5,
+      "durationSeconds": 1.01,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.5
+      }
+    }
+  ],
+  "outputName": "source119-ryu-final-original-dub-caption-speaker-clean-reaction-bounded-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 1329,
+      "text": "All",
+      "startTimeSeconds": 1273.118,
+      "endTimeSeconds": 1273.28,
+      "confidence": 0.906,
+      "verified": true
+    },
+    {
+      "wordIndex": 1330,
+      "text": "right,",
+      "startTimeSeconds": 1273.34,
+      "endTimeSeconds": 1273.543,
+      "confidence": 0.817,
+      "verified": true
+    },
+    {
+      "wordIndex": 1331,
+      "text": "just",
+      "startTimeSeconds": 1273.624,
+      "endTimeSeconds": 1273.826,
+      "confidence": 0.909,
+      "verified": true
+    },
+    {
+      "wordIndex": 1332,
+      "text": "this",
+      "startTimeSeconds": 1273.887,
+      "endTimeSeconds": 1274.069,
+      "confidence": 0.887,
+      "verified": true
+    },
+    {
+      "wordIndex": 1333,
+      "text": "once.",
+      "startTimeSeconds": 1274.21,
+      "endTimeSeconds": 1274.372,
+      "confidence": 0.838,
+      "verified": true
+    },
+    {
+      "wordIndex": 1504,
+      "text": "I'm",
+      "startTimeSeconds": 1489.847,
+      "endTimeSeconds": 1490.028,
+      "confidence": 0.931,
+      "verified": true
+    },
+    {
+      "wordIndex": 1505,
+      "text": "full",
+      "startTimeSeconds": 1490.45,
+      "endTimeSeconds": 1490.771,
+      "confidence": 0.82,
+      "verified": true
+    },
+    {
+      "wordIndex": 1506,
+      "text": "now.",
+      "startTimeSeconds": 1490.932,
+      "endTimeSeconds": 1491.233,
+      "confidence": 0.969,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:P03-corrected-span-1387-1389:granite-blast:token00",
+      "text": "Granite",
+      "startTimeSeconds": 1333.612,
+      "endTimeSeconds": 1334.314,
+      "confidence": 0.555,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:P03-corrected-span-1387-1389:granite-blast:token01",
+      "text": "Blast!",
+      "startTimeSeconds": 1334.455,
+      "endTimeSeconds": 1335.016,
+      "confidence": 0.554,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token00",
+      "text": "This",
+      "startTimeSeconds": 1416.599,
+      "endTimeSeconds": 1416.96,
+      "confidence": 0.628,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token01",
+      "text": "is",
+      "startTimeSeconds": 1417.021,
+      "endTimeSeconds": 1417.141,
+      "confidence": 0.752,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token02",
+      "text": "what",
+      "startTimeSeconds": 1417.182,
+      "endTimeSeconds": 1417.363,
+      "confidence": 0.783,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token03",
+      "text": "it's",
+      "startTimeSeconds": 1417.423,
+      "endTimeSeconds": 1417.564,
+      "confidence": 0.827,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token04",
+      "text": "like",
+      "startTimeSeconds": 1417.664,
+      "endTimeSeconds": 1417.966,
+      "confidence": 0.666,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token05",
+      "text": "to",
+      "startTimeSeconds": 1418.595,
+      "endTimeSeconds": 1418.676,
+      "confidence": 0.481,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token06",
+      "text": "eat",
+      "startTimeSeconds": 1418.756,
+      "endTimeSeconds": 1419.039,
+      "confidence": 0.8,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token07",
+      "text": "dessert!",
+      "startTimeSeconds": 1419.14,
+      "endTimeSeconds": 1419.866,
+      "confidence": 0.708,
+      "verified": true
+    },
+    {
+      "wordIndex": 1481,
+      "text": "No!",
+      "startTimeSeconds": 1436.492,
+      "endTimeSeconds": 1436.674,
+      "confidence": null,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1488.6,
+      "endTimeSeconds": 1488.737,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1488.737,
+      "endTimeSeconds": 1491.69,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.51
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1491.49,
+      "endTimeSeconds": 1492.241,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.575
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1492.241,
+      "endTimeSeconds": 1492.7,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.52
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018"
+}
