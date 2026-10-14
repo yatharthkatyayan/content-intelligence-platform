@@ -13,7 +13,9 @@ import os
 import shlex
 import shutil
 import subprocess
+import struct
 import time
+import zlib
 from pathlib import Path
 
 SOURCE_NAME = "source119-ryu-fight-enhanced-graded-clean-reaction-true-square-final-review-v5.mp4"
@@ -228,23 +230,54 @@ def _run_remote_bounded(api, instance, root, path, state):
 
 
 def _previews(api, root):
-    result={}
+    """Produce dependency-free small PNG A/B previews after GPU is STOPPED.
+
+    The original 1080-square PPMs remain available for full-resolution QA.
+    This deliberately does not require pip/Pillow/FFmpeg in control-agent.
+    """
+    def read_rgb(path):
+        data = path.read_bytes()
+        parts = data.split(b"\n", 3)
+        if (len(parts) != 4 or parts[0] != b"P6" or
+                parts[1] != b"1080 1080" or parts[2] != b"255" or
+                len(parts[3]) != 1080 * 1080 * 3):
+            raise ValueError("Malformed native-square PPM")
+        return parts[3]
+
+    def png_chunk(kind, data):
+        return (
+            struct.pack(">I", len(data)) + kind + data
+            + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+        )
+
+    result = {}
     for label in TEST_TIMESTAMPS:
-        output=root / f"{label}-side-by-side.jpg"
-        _exec(api, [
-            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-            "-i", str(root / "inputs" / f"{label}.ppm"),
-            "-i", str(root / "outputs" / f"{label}.ppm"),
-            "-filter_complex", "[0:v]scale=540:540[a];[1:v]scale=540:540[b];[a][b]hstack=inputs=2[v]",
-            "-map", "[v]", "-frames:v", "1", "-q:v", "8",
-            str(output),
-        ], 35)
-        if output.stat().st_size > 130_000:
-            raise RuntimeError("Unexpectedly large benchmark comparison JPEG")
+        a = read_rgb(root / "inputs" / f"{label}.ppm")
+        b = read_rgb(root / "outputs" / f"{label}.ppm")
+        # Factor4 RGB nearest neighbor only for the tiny preview.
+        # Full originals are saved unchanged for detailed comparison.
+        rows = []
+        for y in range(0, 1080, 4):
+            offset = y * 1080 * 3
+            lhs = bytes(v for x in range(0, 1080, 4)
+                        for v in a[offset + x*3:offset + x*3+3])
+            rhs = bytes(v for x in range(0, 1080, 4)
+                        for v in b[offset + x*3:offset + x*3+3])
+            rows.append(b"\x00" + lhs + rhs)
+        raw = b"".join(rows)
+        png = (
+            b"\x89PNG\r\n\x1a\n"
+            + png_chunk(b"IHDR", struct.pack(">IIBBBBB", 540, 270, 8, 2, 0, 0, 0))
+            + png_chunk(b"IDAT", zlib.compress(raw, level=6))
+            + png_chunk(b"IEND", b"")
+        )
+        dest = root / f"{label}-baseline-vs-ai.png"
+        dest.write_bytes(png)
         result[label] = {
-            "file": str(output),
-            "sha256": _sha(output),
-            "base64Jpeg": base64.b64encode(output.read_bytes()).decode("ascii"),
+            "file": str(dest),
+            "sha256": _sha(dest),
+            "width": 540, "height": 270,
+            "base64Png": base64.b64encode(png).decode("ascii"),
         }
     return result
 
