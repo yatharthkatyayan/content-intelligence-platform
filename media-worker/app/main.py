@@ -7717,7 +7717,7 @@ def prepare_ryu_esrgan_gpu_inputs():
             )
             with tmp.open("rb") as handle:
                 magic = handle.read(30)
-            if not magic.startswith(b"P6\\n1080 1080\\n255\\n"):
+            if not magic.startswith(b"P6\n1080 1080\n255\n"):
                 raise RuntimeError("Invalid 1080-square PPM export")
             if tmp.stat().st_size < 1080 * 1080 * 3:
                 raise RuntimeError("Incomplete native ESRGAN source frame")
