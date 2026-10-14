@@ -8738,9 +8738,23 @@ def render_creative(
 # completes: the model-led QA gate must first approve the exact revision.
 # ---------------------------------------------------------------------------
 from .final_short_promotion import PromoteFinalShortRequest, promote_final_short
+from .final_short_promotion import (
+    PromoteSource119DirectReviewRequest,
+    promote_reviewed_source119_direct_render,
+)
 
 
 @app.post("/api/v1/media/final-short/promote")
 def promote_qa_approved_final_short(request: PromoteFinalShortRequest):
     """Copy the approved source render into generated/final, never upload to YouTube."""
     return promote_final_short(request, VIDEO_DIR, MEDIA_ROOT / "final")
+
+@app.post("/api/v1/media/final-short/promote-source119-reviewed")
+def promote_qa_approved_source119_direct_review(
+    request: PromoteSource119DirectReviewRequest,
+):
+    """Explicit source119 direct-render provenance; do not fake media job IDs."""
+    return promote_reviewed_source119_direct_render(
+        request, VIDEO_DIR, MEDIA_ROOT / "final"
+    )
+
