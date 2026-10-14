@@ -25,3 +25,21 @@ Topaz's official filtering modes Proteus/Iris/Nyx address quality restoration/fa
 
 ## Decision status
 **FEASIBLE IN PRINCIPLE; NOT BENCHMARKED OR APPROVED.** First meaningful future test should be a **small Windows/Vulkan NCNN Real-ESRGAN AnimeVideo-v3 clip benchmark** only after verifying actual GPU availability; Video2X is a convenient standalone proof-of-concept but its AGPL obligations should be assessed before embedding it in a distributed product. Consider the heavier temporal models only after strong GPU feasibility is established. This research does not authorize a source119 render or edit and does not transfer that Short's documented single-owner status.
+
+## 2026-10-14 user-directed real implementation + deployment attempt
+User explicitly requested **RUN Real-ESRGAN and compare against the existing v5 output**, not only research. The source119 single-writer issue #3486 was updated first for this user-directed bounded benchmark; immutable original v5 still unmodified.
+
+### Checked GitHub/worker baseline
+- Seven branches checked; current main is stale; active code on `feature/engagement-bait-cross-episode-render`.
+- Existing `media.visual-finish-benchmark` handled only FFmpeg Lanczos/CAS/deband. CPU-only `torch==2.8.0+cpu` is already in `media-worker/Dockerfile`; no known GPU/Vulkan integration in Docker, so do not claim NCNN/Vulkan is available. User's Windows laptop RAM/Docker limits still apply.
+- Actual v5 source-only output: `generated/videos/source119-ryu-fight-enhanced-graded-clean-reaction-true-square-final-review-v5.mp4`, true1080-square, 70.967s, source event #3962; no post-processing result inferred.
+
+### Narrow code committed (NOT an inference success receipt)
+- `media-worker/app/real_esrgan_benchmark.py`: genuine official `realesr-animevideov3` SRVGGNetCompact neural inference using CPU torch, strict pretrained weight matching, tile-limited model, bounded official model URL v0.2.5.0, source square clip extraction and re-encode. Model weight is downloaded only on first actual inference and uses `weights_only=True`; returned actual model SHA in runtime diagnostic. **Preliminary CPU feasibility ONLY**: half-resolution neural input then 4x and downsample to original1080 due memory constraints, not a publishable restoration-quality master. Generated-v5 captions are already burned in; this proof tests the route, NOT the correct final source-before-captions architecture.
+- `media-worker/app/main.py`: experimental `esrgan_animev3` candidate in existing `media.visual-finish-benchmark`, permitted only for `native_square_1080`, max two 0.25s clips, outside production/queue; baseline deterministic candidates unchanged.
+- `media-worker/app/test_real_esrgan_benchmark.py`: admission/ffmpeg-vs-neural routing/model input bounds tests.
+- Existing repo commits: implementation `aec76e39`, endpoint integration `16e81fec`, tests `94270788`.
+- Local listener status control #3972 actually returned LISTENING; pre-update #3973 IDLE old deployed SHA288ad0dd; guarded deployment request #3974 HTTP202 UPDATE_REQUESTED, **not yet deployed** as of this checkpoint.
+
+### Actual benchmark required to close the request
+After terminal deployment and healthy SHA verification, run ONE `media.visual-finish-benchmark` with `inputName` exact v5 basename, `outputGeometry: native_square_1080`, `candidates:[lanczos,esrgan_animev3]`, and bounded fight range 37.4–37.525s. Check real output and both frame series using `FINISH_BENCHMARK` read-only metadata/frames. If official weights download, PyTorch CPU memory or runtime blocks inference, record actual failure rather than claim success; do not repeat an identical expensive attempt. Only if this tiny proof passes should any 1–3s original-source/caption-free quality comparison or longer-fight benchmark be considered. Preserve v5 and avoid all paid GPU/YouTube/R2 requests.
