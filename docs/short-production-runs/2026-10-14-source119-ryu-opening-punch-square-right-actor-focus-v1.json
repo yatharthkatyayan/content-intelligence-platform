@@ -1,0 +1,37 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1433.015,
+      "sourceEndTimeSeconds": 1434.808,
+      "durationSeconds": 1.793,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_CINEMATIC",
+        "focusX": 0.7
+      }
+    }
+  ],
+  "outputName": "source119-ryu-first-two-fighter-punch-right-actor-square-focus-bounded-v1.mp4",
+  "videoFramingPolicy": "SCENE",
+  "imageFramingPolicy": "FIT_BLUR",
+  "outputFrameRate": "24000/1001",
+  "sourceDialogueWords": [],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1433.015,
+      "endTimeSeconds": 1435.008,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.7
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018"
+}
