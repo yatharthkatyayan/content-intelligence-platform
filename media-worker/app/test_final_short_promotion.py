@@ -139,9 +139,12 @@ class Source119DirectReviewedPromotionTests(unittest.TestCase):
         return PromoteSource119DirectReviewRequest(**data)
 
     def test_atomic_copy_preserves_direct_render_identity_and_never_uploads(self):
+        # Literal request validation pins the real reviewed SHA. Construct
+        # the request BEFORE temporarily patching the filesystem hash fixture.
+        approved = self.req()
         with patch.object(promotion, "SOURCE119_RYU_V5_SHA256", self.sha):
             result = promote_reviewed_source119_direct_render(
-                self.req(), self.videos, self.final
+                approved, self.videos, self.final
             )
             self.assertEqual("PROMOTED", result["status"])
             dest = self.final / promotion.SOURCE119_RYU_V5_FINAL
@@ -158,7 +161,7 @@ class Source119DirectReviewedPromotionTests(unittest.TestCase):
             self.assertEqual(
                 "ALREADY_PRESENT",
                 promote_reviewed_source119_direct_render(
-                    self.req(), self.videos, self.final
+                    approved, self.videos, self.final
                 )["status"]
             )
 
@@ -169,13 +172,14 @@ class Source119DirectReviewedPromotionTests(unittest.TestCase):
             )
         self.assertEqual(409, error.exception.status_code)
         self.assertFalse(self.final.exists())
+        approved = self.req()
         with patch.object(promotion, "SOURCE119_RYU_V5_SHA256", self.sha):
             self.final.mkdir()
             collision = self.final / promotion.SOURCE119_RYU_V5_FINAL
             collision.write_bytes(b"different approved revision")
             with self.assertRaises(HTTPException) as second:
                 promote_reviewed_source119_direct_render(
-                    self.req(), self.videos, self.final
+                    approved, self.videos, self.final
                 )
             self.assertEqual(409, second.exception.status_code)
             self.assertEqual(b"different approved revision",
