@@ -1,0 +1,645 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1284.5,
+      "sourceEndTimeSeconds": 1293.5,
+      "durationSeconds": 9,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "NONE",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1257.7,
+      "sourceEndTimeSeconds": 1268.5,
+      "durationSeconds": 10.8,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "Ryu's not even chasing another win. He's chasing that one fight four hundred years of waiting couldn't give him.",
+      "captionText": "Ryu's not even chasing another win. He's chasing that one fight four hundred years of waiting couldn't give him.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1272.85,
+      "sourceEndTimeSeconds": 1274.68,
+      "durationSeconds": 1.83,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1333.3,
+      "sourceEndTimeSeconds": 1336.3,
+      "durationSeconds": 3,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1346.554,
+      "sourceEndTimeSeconds": 1348.5,
+      "durationSeconds": 1.946,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_CINEMATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1348.833,
+      "sourceEndTimeSeconds": 1362,
+      "durationSeconds": 13.167,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "You can throw every laser in the world, but Yuta keeps finding a different answer. For Ryu, that's the fun part.",
+      "captionText": "You can throw every laser in the world, but Yuta keeps finding a different answer. For Ryu, that's the fun part.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_COOL_DRAMA",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1372.5,
+      "sourceEndTimeSeconds": 1380,
+      "durationSeconds": 7.5,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "And then Rika shows up like this fight needed another problem.",
+      "captionText": "And then Rika shows up like this fight needed another problem.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1395.2,
+      "sourceEndTimeSeconds": 1398.606,
+      "durationSeconds": 3.406,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "This is the moment Ryu's been starving for.",
+      "captionText": "This is the moment Ryu's been starving for.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_CINEMATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1416.3,
+      "sourceEndTimeSeconds": 1420.25,
+      "durationSeconds": 3.95,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_WARM_DRAMA",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 9,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1433.015,
+      "sourceEndTimeSeconds": 1448.7,
+      "durationSeconds": 15.685,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_CINEMATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 10,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1450.407,
+      "sourceEndTimeSeconds": 1460,
+      "durationSeconds": 9.593,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "NONE",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1469.343,
+      "sourceEndTimeSeconds": 1477.685,
+      "durationSeconds": 8.342,
+      "voiceoverText": "Yuta sends Ryu's own blast right back. And the wild part? Ryu looks happier than ever.",
+      "captionText": "Yuta sends Ryu's own blast right back. And the wild part? Ryu looks happier than ever.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 12,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1488.6,
+      "sourceEndTimeSeconds": 1492.5,
+      "durationSeconds": 3.9,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_LIGHT",
+        "focusX": 0.5
+      }
+    }
+  ],
+  "outputName": "source119-ryu-fight-enhanced-graded-multishot-fixed-true-square-full-review-v4.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 1329,
+      "text": "All",
+      "startTimeSeconds": 1273.118,
+      "endTimeSeconds": 1273.28,
+      "confidence": 0.906,
+      "verified": true
+    },
+    {
+      "wordIndex": 1330,
+      "text": "right,",
+      "startTimeSeconds": 1273.34,
+      "endTimeSeconds": 1273.543,
+      "confidence": 0.817,
+      "verified": true
+    },
+    {
+      "wordIndex": 1331,
+      "text": "just",
+      "startTimeSeconds": 1273.624,
+      "endTimeSeconds": 1273.826,
+      "confidence": 0.909,
+      "verified": true
+    },
+    {
+      "wordIndex": 1332,
+      "text": "this",
+      "startTimeSeconds": 1273.887,
+      "endTimeSeconds": 1274.069,
+      "confidence": 0.887,
+      "verified": true
+    },
+    {
+      "wordIndex": 1333,
+      "text": "once.",
+      "startTimeSeconds": 1274.21,
+      "endTimeSeconds": 1274.372,
+      "confidence": 0.838,
+      "verified": true
+    },
+    {
+      "wordIndex": 1504,
+      "text": "I'm",
+      "startTimeSeconds": 1489.847,
+      "endTimeSeconds": 1490.028,
+      "confidence": 0.931,
+      "verified": true
+    },
+    {
+      "wordIndex": 1505,
+      "text": "full",
+      "startTimeSeconds": 1490.45,
+      "endTimeSeconds": 1490.771,
+      "confidence": 0.82,
+      "verified": true
+    },
+    {
+      "wordIndex": 1506,
+      "text": "now.",
+      "startTimeSeconds": 1490.932,
+      "endTimeSeconds": 1491.233,
+      "confidence": 0.969,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:P03-corrected-span-1387-1389:granite-blast:token00",
+      "text": "Granite",
+      "startTimeSeconds": 1333.612,
+      "endTimeSeconds": 1334.314,
+      "confidence": 0.555,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:P03-corrected-span-1387-1389:granite-blast:token01",
+      "text": "Blast!",
+      "startTimeSeconds": 1334.455,
+      "endTimeSeconds": 1335.016,
+      "confidence": 0.554,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token00",
+      "text": "This",
+      "startTimeSeconds": 1416.599,
+      "endTimeSeconds": 1416.96,
+      "confidence": 0.628,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token01",
+      "text": "is",
+      "startTimeSeconds": 1417.021,
+      "endTimeSeconds": 1417.141,
+      "confidence": 0.752,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token02",
+      "text": "what",
+      "startTimeSeconds": 1417.182,
+      "endTimeSeconds": 1417.363,
+      "confidence": 0.783,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token03",
+      "text": "it's",
+      "startTimeSeconds": 1417.423,
+      "endTimeSeconds": 1417.564,
+      "confidence": 0.827,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token04",
+      "text": "like",
+      "startTimeSeconds": 1417.664,
+      "endTimeSeconds": 1417.966,
+      "confidence": 0.666,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token05",
+      "text": "to",
+      "startTimeSeconds": 1418.595,
+      "endTimeSeconds": 1418.676,
+      "confidence": 0.481,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token06",
+      "text": "eat",
+      "startTimeSeconds": 1418.756,
+      "endTimeSeconds": 1419.039,
+      "confidence": 0.8,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source119:original-dub-P03-sidecar:dessert-1416.599:token07",
+      "text": "dessert!",
+      "startTimeSeconds": 1419.14,
+      "endTimeSeconds": 1419.866,
+      "confidence": 0.708,
+      "verified": true
+    },
+    {
+      "wordIndex": 1481,
+      "text": "No!",
+      "startTimeSeconds": 1436.492,
+      "endTimeSeconds": 1436.674,
+      "confidence": null,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1284.5,
+      "endTimeSeconds": 1293.7,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 1272.85,
+      "endTimeSeconds": 1274.88,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 3,
+      "startTimeSeconds": 1333.3,
+      "endTimeSeconds": 1334.124,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.54
+    },
+    {
+      "sceneOrder": 3,
+      "startTimeSeconds": 1334.124,
+      "endTimeSeconds": 1336.043,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.38
+    },
+    {
+      "sceneOrder": 3,
+      "startTimeSeconds": 1336.043,
+      "endTimeSeconds": 1336.5,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 4,
+      "startTimeSeconds": 1346.554,
+      "endTimeSeconds": 1348.7,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 5,
+      "startTimeSeconds": 1348.833,
+      "endTimeSeconds": 1351.058,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 5,
+      "startTimeSeconds": 1351.058,
+      "endTimeSeconds": 1358.44,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.46
+    },
+    {
+      "sceneOrder": 5,
+      "startTimeSeconds": 1358.44,
+      "endTimeSeconds": 1362.2,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 6,
+      "startTimeSeconds": 1372.5,
+      "endTimeSeconds": 1375.457,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 6,
+      "startTimeSeconds": 1375.457,
+      "endTimeSeconds": 1380.2,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.6
+    },
+    {
+      "sceneOrder": 7,
+      "startTimeSeconds": 1395.2,
+      "endTimeSeconds": 1397.479,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 7,
+      "startTimeSeconds": 1397.479,
+      "endTimeSeconds": 1398.806,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.74
+    },
+    {
+      "sceneOrder": 8,
+      "startTimeSeconds": 1416.3,
+      "endTimeSeconds": 1420.45,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1433.015,
+      "endTimeSeconds": 1434.808,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.7
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1434.808,
+      "endTimeSeconds": 1439.813,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1439.813,
+      "endTimeSeconds": 1440.898,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1440.898,
+      "endTimeSeconds": 1441.94,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1441.94,
+      "endTimeSeconds": 1444.818,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.54
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1444.818,
+      "endTimeSeconds": 1446.195,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1446.195,
+      "endTimeSeconds": 1446.987,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1446.987,
+      "endTimeSeconds": 1447,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1447,
+      "endTimeSeconds": 1448.822,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.65
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1448.822,
+      "endTimeSeconds": 1448.9,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.55
+    },
+    {
+      "sceneOrder": 10,
+      "startTimeSeconds": 1450.407,
+      "endTimeSeconds": 1452.826,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 10,
+      "startTimeSeconds": 1452.826,
+      "endTimeSeconds": 1454.161,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 10,
+      "startTimeSeconds": 1454.161,
+      "endTimeSeconds": 1455.788,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 10,
+      "startTimeSeconds": 1455.788,
+      "endTimeSeconds": 1460.2,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 12,
+      "startTimeSeconds": 1488.6,
+      "endTimeSeconds": 1488.737,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 12,
+      "startTimeSeconds": 1488.737,
+      "endTimeSeconds": 1491.49,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.51
+    },
+    {
+      "sceneOrder": 12,
+      "startTimeSeconds": 1491.49,
+      "endTimeSeconds": 1492.241,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.575
+    },
+    {
+      "sceneOrder": 12,
+      "startTimeSeconds": 1492.241,
+      "endTimeSeconds": 1492.7,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.52
+    },
+    {
+      "sceneOrder": 11,
+      "startTimeSeconds": 1469.343,
+      "endTimeSeconds": 1470.678,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 11,
+      "startTimeSeconds": 1470.678,
+      "endTimeSeconds": 1477.885,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018"
+}
