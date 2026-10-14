@@ -42,8 +42,8 @@ class TrialGuardTests(unittest.TestCase):
             root=Path(folder)
             (root / "inputs").mkdir()
             (root / "outputs").mkdir()
-            frame=b"P6\\n1080 1080\\n255\\n" + bytes([120, 40, 70]) * (1080*1080)
-            restored=b"P6\\n1080 1080\\n255\\n" + bytes([130, 50, 80]) * (1080*1080)
+            frame=b"P6\n1080 1080\n255\n" + bytes([120, 40, 70]) * (1080*1080)
+            restored=b"P6\n1080 1080\n255\n" + bytes([130, 50, 80]) * (1080*1080)
             for name in ("punch","smile"):
                 (root / "inputs" / f"{name}.ppm").write_bytes(frame)
                 (root / "outputs" / f"{name}.ppm").write_bytes(restored)
