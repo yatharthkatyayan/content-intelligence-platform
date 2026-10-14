@@ -315,14 +315,14 @@ def read_trial_artifact(api, label: str):
     }
     if original is None or restored is None:
         return result
-    size = 135
+    size = 90
     lines = []
     for y in range(size):
         row = bytearray(b"\x00")
-        sy = y * 8
+        sy = y * 12
         for frame in (original, restored):
             for x in range(size):
-                sx = x * 8
+                sx = x * 12
                 pos = (sy * 1080 + sx) * 3
                 row.extend(frame[pos:pos+3])
         lines.append(bytes(row))
