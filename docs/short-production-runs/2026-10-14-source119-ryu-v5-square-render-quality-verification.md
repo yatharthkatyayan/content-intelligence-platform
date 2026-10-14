@@ -1,0 +1,11 @@
+# Ryu source119 final v5 — verified output quality checkpoint
+
+**Output:** `generated/videos/source119-ryu-fight-enhanced-graded-clean-reaction-true-square-final-review-v5.mp4`. Render [#3962](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3962) HTTP200; storyboard `2026-10-14-source119-ryu-battle-restored-native-square-graded-v5.json`.
+
+**Actual final artifact:** metadata [#3964](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3964) confirms 1080×1080, 70.967 seconds, 24000/1001 fps, AAC audio, 68,155,800 bytes, SHA256 `755da86e75fa6d88527d935878cc808af9af6b2050a91f14b9afe3d11c8a5a06`. [AAC packet QA #3965](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3965): 3318 packets, zero gaps and overlaps. [Loudness #3966](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3966): -14.13 LUFS, -1.32 dBTP.
+
+**Visual spot QA:** [#3968](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3968) displays intact Ryu/Yuta combat, strong 1x1 closeups and wide-shot composition at 37–53sec. [#3969](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3969) shows Ryu speaking and accurately captioned `I'M FULL NOW.` at 69.152sec, then the uncaptioned Yuta reaction at70.272sec. The earlier speaker-caption carry-over on Yuta is corrected. Updated request #3969 replaces invalid out-of-bounds review window #3967.
+
+**Preserved user direction:** original fighting restored instead of an artificial 60s target; differentiated source-scene light/cinematic/cool/warm grades, free CAS0.18 pre-caption enhancement, consistent native-square geometry, low compact Kokoro narrator and original English-dub subtitles. Source119 owner remains issue #3486, feature branch `feature/engagement-bait-cross-episode-render`; all earlier review files remain intact.
+
+**Gate outcome:** TECHNICAL QA PASS; sampled visual/caption QC PASS. The current review interface provides decoded samples and numeric audio checks, **not an uninterrupted finished-film audible playback**. Full audience/editorial approval and `generated/final/` promotion remain pending; do not fake scored final QA or media-job ID. No YouTube publish or remote watch upload.
