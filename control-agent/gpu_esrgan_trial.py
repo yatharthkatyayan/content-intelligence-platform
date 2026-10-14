@@ -21,7 +21,7 @@ from pathlib import Path
 SOURCE_NAME = "source119-ryu-fight-enhanced-graded-clean-reaction-true-square-final-review-v5.mp4"
 TEST_TIMESTAMPS = {"punch": 37.4, "smile": 67.5}
 CLOUD_JOB_ID = "source119-ryu-esrgan-cuda-20261014"
-MAX_RATE_INR = 20.0
+MAX_RATE_INR = 37.0
 MAX_SPEND_INR = 30.0
 MAX_TOTAL_SECONDS = 480
 MODEL_SCRIPT = "gpu-esrgan-infer.py"
@@ -277,7 +277,6 @@ def _previews(api, root):
             "file": str(dest),
             "sha256": _sha(dest),
             "width": 540, "height": 270,
-            "base64Png": base64.b64encode(png).decode("ascii"),
         }
     return result
 
@@ -362,6 +361,9 @@ def run_trial(args, api):
                 state["status"]="STOP_UNCONFIRMED"
         state["elapsedSeconds"]=round(time.time()-state["startedAtEpoch"],3)
         state["maxEstimatedCostInr"]=round(MAX_RATE_INR*state["elapsedSeconds"]/3600,3)
+        if state["maxEstimatedCostInr"] > cap:
+            state["status"]="BUDGET_BOUND_EXCEEDED"
+            state["budgetAlarm"]="Estimated elapsed time at maximum rate exceeded authorized cap"
         state["finishedAtEpoch"]=time.time()
         _persist(state_path,state)
     # NEVER do image postprocessing while any GPU rental is still active.
