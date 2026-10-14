@@ -57,6 +57,30 @@ class TrialGuardTests(unittest.TestCase):
                                  (previews[label]["width"],previews[label]["height"]))
                 self.assertNotIn("base64Png", previews[label])
 
+    def test_bounded_artifact_reader_never_invents_unretrieved_second_frame(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            cloud = root / "cloud"
+            scratch = cloud / trial.CLOUD_JOB_ID
+            (scratch / "inputs").mkdir(parents=True)
+            (scratch / "outputs").mkdir(parents=True)
+            data = b"P6\n1080 1080\n255\n" + bytes([90, 90, 110]) * (1080*1080)
+            improved = b"P6\n1080 1080\n255\n" + bytes([90, 95, 110]) * (1080*1080)
+            for label in ("punch", "smile"):
+                (scratch / "inputs" / f"{label}.ppm").write_bytes(data)
+            (scratch / "outputs" / "punch.ppm").write_bytes(improved)
+            api = SimpleNamespace(CLOUD_ARTIFACT_ROOT=cloud)
+            actual = trial.read_trial_artifact(api, "punch")
+            self.assertEqual("VERIFIED", actual["neural"]["status"])
+            self.assertLessEqual(actual["compareImageBytes"], 42000)
+            self.assertIn("comparePngBase64", actual)
+            self.assertEqual(
+                "MISSING",
+                trial.read_trial_artifact(api, "smile")["neural"]["status"],
+            )
+            with self.assertRaises(ValueError):
+                trial.read_trial_artifact(api, "../../secret")
+
     def test_status_does_not_return_previews_and_is_recoverable(self):
         with tempfile.TemporaryDirectory() as folder:
             state_db=Path(folder)/"state"/"test.db"
