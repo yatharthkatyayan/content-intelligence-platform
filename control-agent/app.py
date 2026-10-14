@@ -144,6 +144,7 @@ PRIORITY_SIDE_CHANNEL_ACTIONS = (
         "gridshare.instance.stop",
         "gridshare.instance.status",
         "gridshare.esrgan-trial-status",
+        "gridshare.anime6b-fullshort-status",
         "gridshare.esrgan-trial-artifact",
         "gridshare.worker.bootstrap-status",
         "gridshare.worker.benchmark-status",
@@ -203,6 +204,7 @@ MUTATING_ACTIONS = {
     "publication.create-media-job",
     "gridshare.instance.launch",
     "gridshare.esrgan-trial",
+    "gridshare.anime6b-fullshort",
     "gridshare.launch-best-gpu",
     "gridshare.instance.stop",
     "gridshare.worker.fetch-artifacts",
@@ -1625,6 +1627,14 @@ def execute_gridshare_action(
     action: str,
     args: dict[str, Any],
 ) -> Any:
+    if action == "gridshare.anime6b-fullshort":
+        from gpu_anime6b_fullshort import trial
+        return trial(args, sys.modules[__name__])
+
+    if action == "gridshare.anime6b-fullshort-status":
+        from gpu_anime6b_fullshort import status
+        return {"httpStatus": 200, "body": status(sys.modules[__name__])}
+
     if action == "gridshare.esrgan-trial":
         from gpu_esrgan_trial import run_trial
         return run_trial(args, sys.modules[__name__])
