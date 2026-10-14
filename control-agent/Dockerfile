@@ -10,6 +10,7 @@ WORKDIR /app
 
 COPY app.py /app/app.py
 COPY gpu_esrgan_trial.py /app/gpu_esrgan_trial.py
+COPY gpu_anime6b_fullshort.py /app/gpu_anime6b_fullshort.py
 COPY whisperx_recovery.py /app/whisperx_recovery.py
 COPY whisperx_episode_job.py /app/whisperx_episode_job.py
 COPY whisperx_scoped_repair.py /app/whisperx_scoped_repair.py
