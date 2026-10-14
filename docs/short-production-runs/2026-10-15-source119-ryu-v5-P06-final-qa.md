@@ -33,3 +33,29 @@
 1. Finish the read-only shot-motion and subject/framing sample audit [#4140](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4140). Resolve any concrete critical camera/caption defect, otherwise no rerender.
 2. Decide whether source119 direct-worker provenance needs a new explicit guarded final-export endpoint rather than abusing existing DB-media-job contract. If so implement tests, manifest/provenance, no publish, verify exact hash. Until then video stays the complete locally reviewable generated/videos v5.
 3. Append exact final QA judgment, defensible scores and upload-ready copy status to this report and source119 finishing ledger. If final export is blocked, report clearly, not "fully production-ready" by assertion.
+
+
+## 2026-10-15 Final image/shot evaluation, model-led scored signoff — no speculative rerender
+The additional read-only v5 moving-shot analysis [#4140](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4140) returned HTTP200, analyzing nine distinct high-value frame ranges (hook/actor/cake, hand-to-hand, effects and ending) and **18 detected shot segments**. Its anime face detector yields valid high-confidence anime faces on multiple original regions: Ryu @16.1–19.1 confidence .996/focusX .5673, fight @36.203–38.33 confidence .891/focusX .5964, Yuta @42.0 confidence .986/focusX .2775, Ryu reaction @50.717–52 confidence .992/focusX .6688, final Yuta @69.695–70.8 confidence .728/focusX .4906. Other output rows said `faceCount=0` or `motion=STATIC`; this detector's limitations on stylized anime/effects **are not proof those moving scenes are truly static**. The rendered source itself shows moving animated fight and separate scene-cut decisions across frames. There is no grounded evidence of a face lost due to reenabled camera-cut 3-second seek timing.
+Real sampled whole-film decoded frames covered from1.376s to70.297s with central per-scene contact and transitions:
+- 1.376/6.089: vividly colored anime energy explosion without center-destroying text, original source only; visual hook is high-energy but identity clarity is an engagement risk to monitor in first2s analytics after publish.
+- 10.213,12.825: Ryu striking/portrait, low manageable orange creator phrase `RYU'S NOT EVEN CHASING`/`FOUR HUNDRED YEARS OF`.
+- 17.83: authentic Ryu white `GRANITE BLAST!`, on-screen native speaker matched; 24.608/26.034 beams original FX plus original creator text below main subject.
+- 29.092/31.386: Rika energy/source beats, narration lower-middle, no gross face-center caption clutter.
+- 33.408/35.306: bright original warm dessert motif, white original-dub word captions low, never mistaken for Ryu narration.
+- 37.350,41.522,44.941,49.028,51.489,53.630: restored continuous Yuta vs Ryu fight and reversals, graphic impact frames and luminous blast with square presentation, no spurious subtitles or frame-ratio flicker at sampled cuts. High luminance impact frames are intentional effects and alone not proof of illegal luminance levels.
+- 55.597/60.039/64.898: reflected energy blast, wide environmental motion, Kokoro original `RYU LOOKS` line beneath action.
+- 69.152/70.297: actual Ryu mouth smiling with **original native-dub `I'M FULL NOW.` displayed while HE speaks**, then Yuta reaction with **NO caption**; the previously proven v4 speaker-misattribution was genuinely fixed before v5 render.
+
+**Scored editorial judgment against the existing P06 minimums** from source-grounded approved plan, ~32 sampled decoded frames and technical AAC QC:
+| P06 dimension | Model-led score / 10 | Evidence and risks |
+|---|---:|---|
+| Hook | **8.1** | Immediate colorful anime action and energetic score/SFX; clarity tradeoff: spectacle starts before close character identification |
+| Pacing | **8.4** | Substantive restored 25s fight and smooth final payoff, five short original creator statements compressing transitions, no padded static-fade scene known |
+| Story/transformative viewpoint | **8.7** | Ryu's hunger/dessert interpretive throughline, five narrator source-grounded claims, original battle and dub payoff preserved |
+| Square visual finish | **8.7** | 34 authored shot focus edits, corrected seek-preroll crop timing, coherent native1:1 and separate scene-specific color grades and CAS0.18 |
+| Technical A/V | **9.1** | Exact square output, AAC no packet gaps/overlaps, −14.13 LUFS/−1.32 dBTP and valid end packet; full subjective ear review unavailable |
+| Overall | **8.6** | Clears internal overall8.5, hook8, pacing8, **zero known critical technical/caption defects** on available evidence |
+
+**Internal v5 P06 QA finding:** `PASS_TECHNICAL_AND_SAMPLED_EDITORIAL`, with zero *observed* critical defects in audited footage. This is valid for **local final-file export** if the source v5 full-byte SHA matches the pinned provenance; it does NOT assert that the assistant aurally heard the entire movie, that no unsampled frame can contain a defect, or that copyright approval / YouTube upload authorization exists. A human owner can still reject a release after real-time local listening/watching.
+**No additional render recommended**: the supplied v5 already corrected the genuine caption-speaker leak and beat timing; retiming or global AI processing to chase imagined issues would risk undoing working source audio/captions. Preserve the exact 70.967s v5 bytes. The safe local final exporter must produce a manifest with truthful direct GitHub-control provenance (render #3962, no mediaJobId), then independently verify file and manifest before identifying it as produced.
