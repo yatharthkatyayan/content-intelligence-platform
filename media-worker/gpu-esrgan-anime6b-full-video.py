@@ -206,7 +206,7 @@ def process(src,dst,mode,max_runtime_sec,tile):
          "-i","pipe:0","-i",str(src),
          "-map","0:v:0","-map","1:a:0?","-c:v","libx264",
          "-preset","veryfast","-crf","17","-pix_fmt","yuv420p",
-         "-c:a","copy","-shortest","-movflags","+faststart",
+         "-c:a","copy","-movflags","+faststart",
          str(partial)],
         stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
     completed=0
