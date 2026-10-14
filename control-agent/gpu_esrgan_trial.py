@@ -53,6 +53,7 @@ def read_status(api):
         return {"status": "NOT_STARTED"}
     state = json.loads(path.read_text(encoding="utf-8"))
     state.pop("previewsBase64", None)
+    state.pop("previewJpegs", None)
     return state
 
 
@@ -287,13 +288,24 @@ def run_trial(args, api):
     finally:
         if instance_id:
             try:
-                api.stop_gridshare_instance_with_retries(instance_id,max_attempts=4)
+                stopped_response=api.stop_gridshare_instance_with_retries(
+                    instance_id,max_attempts=4
+                )
                 state["stopAttempted"]=True
-                stopped=api.gridshare_instance_body(instance_id)
-                state["instanceStatusAfterStop"]=str(stopped.get("status") or "")
-                state["stopVerified"]=state["instanceStatusAfterStop"].lower() in {
-                    "stopped","terminated","error","failed"
-                }
+                state["stopHttpStatus"]=stopped_response.get("httpStatus")
+                state["stopVerified"]=state["stopHttpStatus"] in (200,202,204)
+                # Providers sometimes remove a deleted instance from GET
+                # immediately, so 404 following successful DELETE is safe.
+                try:
+                    stopped=api.gridshare_instance_body(instance_id)
+                    state["instanceStatusAfterStop"]=str(stopped.get("status") or "")
+                    state["stopVerified"]=state["instanceStatusAfterStop"].lower() in {
+                        "stopped","terminated","error","failed"
+                    }
+                except Exception as verify_error:
+                    state["stopReadbackError"]=str(verify_error)[-300:]
+                    if "404" not in str(verify_error):
+                        state["stopVerified"]=False
                 if not state["stopVerified"]:
                     state["status"]="STOP_UNCONFIRMED"
             except Exception as error:
