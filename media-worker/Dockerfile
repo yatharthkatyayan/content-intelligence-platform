@@ -78,6 +78,7 @@ RUN python -c "from anime_face_detector import create_detector; create_detector(
 # Application code is copied only after all heavy dependencies and model
 # setup. Normal source/test changes therefore keep those layers cached.
 COPY app ./app
+COPY gpu-esrgan-anime6b-full-video.py /app/gpu-esrgan-anime6b-full-video.py
 
 RUN mkdir -p \
     /app/generated/media \
