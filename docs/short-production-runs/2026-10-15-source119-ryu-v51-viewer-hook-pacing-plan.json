@@ -227,8 +227,8 @@
       "order": 14,
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 1491.49,
-      "sourceEndTimeSeconds": 1492.1,
-      "durationSeconds": 0.61,
+      "sourceEndTimeSeconds": 1492.5,
+      "durationSeconds": 1.01,
       "captionStyle": "NORMAL",
       "visual": {
         "type": "VIDEO",
@@ -408,17 +408,17 @@
       "focusX": 0.5
     },
     {
-      "sceneOrder": 2,
-      "startTimeSeconds": 1263.472,
-      "endTimeSeconds": 1267.9,
+      "sceneOrder": 1,
+      "startTimeSeconds": 1284.5,
+      "endTimeSeconds": 1293.7,
       "framing": "SQUARE_CINEMA",
       "motion": "STATIC",
       "focusX": 0.5
     },
     {
-      "sceneOrder": 1,
-      "startTimeSeconds": 1284.5,
-      "endTimeSeconds": 1293.7,
+      "sceneOrder": 2,
+      "startTimeSeconds": 1263.472,
+      "endTimeSeconds": 1267.9,
       "framing": "SQUARE_CINEMA",
       "motion": "STATIC",
       "focusX": 0.5
@@ -678,6 +678,14 @@
       "framing": "SQUARE_CINEMA",
       "motion": "STATIC",
       "focusX": 0.575
+    },
+    {
+      "sceneOrder": 14,
+      "startTimeSeconds": 1492.241,
+      "endTimeSeconds": 1492.7,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.52
     }
   ],
   "pictureGrade": "NONE",
