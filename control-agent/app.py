@@ -144,6 +144,7 @@ PRIORITY_SIDE_CHANNEL_ACTIONS = (
         "gridshare.instance.stop",
         "gridshare.instance.status",
         "gridshare.esrgan-trial-status",
+        "gridshare.esrgan-trial-artifact",
         "gridshare.worker.bootstrap-status",
         "gridshare.worker.benchmark-status",
         "episode.status",
@@ -1631,6 +1632,12 @@ def execute_gridshare_action(
     if action == "gridshare.esrgan-trial-status":
         from gpu_esrgan_trial import read_status
         return {"httpStatus": 200, "body": read_status(sys.modules[__name__])}
+
+    if action == "gridshare.esrgan-trial-artifact":
+        from gpu_esrgan_trial import read_trial_artifact
+        label = required_text(args, "label")
+        return {"httpStatus": 200,
+                "body": read_trial_artifact(sys.modules[__name__], label)}
 
     if action == "gridshare.account":
         return gridshare_request(
