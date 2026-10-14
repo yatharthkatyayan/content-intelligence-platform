@@ -88,6 +88,62 @@ class ESRGANBenchmarkTests(unittest.TestCase):
             ])
             self.assertEqual(37.4, neural_calls[0][1])
 
+    def test_fullres_candidate_routes_true_1080_input_to_neural_model(self):
+        full_request = main.VisualFinishBenchmarkRequest(
+            inputName="v5.mp4",
+            outputGeometry="native_square_1080",
+            candidates=["lanczos", "esrgan_animev3_fullres"],
+            ranges=[main.VisualFinishBenchmarkRange(
+                label="fight-full-res", startTimeSeconds=37.4,
+                endTimeSeconds=37.442,
+            )],
+        )
+        main.validate_visual_finish_benchmark_request(full_request, 71.0)
+        too_long = full_request.model_copy(update={
+            "ranges": [main.VisualFinishBenchmarkRange(
+                label="bad", startTimeSeconds=37.4,
+                endTimeSeconds=37.65,
+            )]
+        })
+        with self.assertRaises(HTTPException):
+            main.validate_visual_finish_benchmark_request(too_long, 71.0)
+        wrong_geometry = full_request.model_copy(
+            update={"outputGeometry": "portrait_4k"}
+        )
+        with self.assertRaises(HTTPException):
+            main.validate_visual_finish_benchmark_request(wrong_geometry, 71.0)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            video_root = root / "videos"
+            video_root.mkdir()
+            (video_root / "v5.mp4").write_bytes(b"fake 1080square")
+            actual_call = []
+
+            def neural(src, start, end, output, cache, *, full_resolution=False):
+                actual_call.append((start, end, full_resolution))
+                output.write_bytes(b"real-neural-test")
+            def ffmpeg(cmd, label):
+                Path(cmd[-1]).write_bytes(b"control")
+                return SimpleNamespace(stdout="", stderr="")
+            with (
+                patch.object(main, "MEDIA_ROOT", root),
+                patch.object(main, "VIDEO_DIR", video_root),
+                patch.object(main, "get_audio_duration", return_value=71.0),
+                patch.object(main, "probe_local_episode", return_value={
+                    "streams": [{"codec_type": "video", "width": 1080, "height": 1080}]
+                }),
+                patch.object(main, "run_command", side_effect=ffmpeg),
+                patch.object(esrgan, "render_bounded_esrgan", side_effect=neural),
+                patch.object(main, "start_media_task", return_value=("task", 0)),
+                patch.object(main, "complete_media_task"),
+                patch.object(main, "fail_media_task"),
+            ):
+                result = main.visual_finish_benchmark(full_request)
+            self.assertEqual(2, len(result.clips))
+            self.assertEqual("esrgan_animev3_fullres", result.clips[1].candidate)
+            self.assertEqual([(37.4, 37.442, True)], actual_call)
+
     def test_weights_reject_blank_and_oversized_downloads(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
