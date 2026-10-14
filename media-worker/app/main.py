@@ -7682,6 +7682,53 @@ def assemble(
 # Bounded final-visual-finishing benchmark endpoint
 # ============================================================
 
+@app.post("/api/v1/media/ryu-esrgan-gpu-inputs")
+def prepare_ryu_esrgan_gpu_inputs():
+    """Precompute only the approved two full-1080 Ryu sample frames.
+
+    Keep native source decoding in the existing FFmpeg media-worker, which
+    already has FFmpeg, instead of installing a second binary into the
+    tiny control-agent Docker image. No arbitrary source or timestamps.
+    This endpoint never changes v5 and does not start any cloud rental.
+    """
+    filename = (
+        "source119-ryu-fight-enhanced-graded-clean-reaction-"
+        "true-square-final-review-v5.mp4"
+    )
+    source = VIDEO_DIR / filename
+    if not source.is_file():
+        raise HTTPException(status_code=404, detail="Ryu v5 source not found")
+    target_root = MEDIA_ROOT / "finish-benchmarks" / "esrgan-gpu-inputs"
+    target_root.mkdir(parents=True, exist_ok=True)
+    outputs = {}
+    for label, seconds in (("punch", 37.4), ("smile", 67.5)):
+        dest = target_root / f"{label}.ppm"
+        tmp = target_root / f"{label}.partial.ppm"
+        try:
+            run_command(
+                [
+                    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                    "-ss", f"{seconds:.6f}", "-i", str(source),
+                    "-map", "0:v:0", "-frames:v", "1",
+                    "-an", "-f", "image2", "-vcodec", "ppm",
+                    "-pix_fmt", "rgb24", str(tmp),
+                ],
+                f"RYU ESRGAN GPU INPUT {label.upper()}",
+            )
+            with tmp.open("rb") as handle:
+                magic = handle.read(30)
+            if not magic.startswith(b"P6\\n1080 1080\\n255\\n"):
+                raise RuntimeError("Invalid 1080-square PPM export")
+            if tmp.stat().st_size < 1080 * 1080 * 3:
+                raise RuntimeError("Incomplete native ESRGAN source frame")
+            tmp.replace(dest)
+            outputs[label] = {"fileName": dest.name, "sizeBytes": dest.stat().st_size}
+        finally:
+            tmp.unlink(missing_ok=True)
+    return {"status": "READY", "directory": "finish-benchmarks/esrgan-gpu-inputs",
+            "frames": outputs}
+
+
 @app.post(
     "/api/v1/media/visual-finish-benchmark",
     response_model=VisualFinishBenchmarkResponse,
