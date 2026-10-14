@@ -171,6 +171,9 @@ VISUAL_FINISH_BENCHMARK_MAX_TOTAL_SECONDS = 60.0
 # are unchanged. lanczos is the pixel-identity control at native size.
 NATIVE_SQUARE_BENCHMARK_FILTERS = {
     "lanczos": "format=yuv420p",
+    # Model inference is performed in an isolated CPU subprocess helper,
+    # not an FFmpeg filter. Research-only and restricted to <=0.25s clips.
+    "esrgan_animev3": None,
     "cas018": "cas=strength=0.18,format=yuv420p",
     "cas028": "cas=strength=0.28,format=yuv420p",
     "deband_cas018": (
@@ -1759,6 +1762,20 @@ def validate_visual_finish_benchmark_request(
                 + ", ".join(unknown_candidates)
             ),
         )
+    if "esrgan_animev3" in request.candidates:
+        if request.outputGeometry != "native_square_1080":
+            raise HTTPException(
+                status_code=400,
+                detail="ESRGAN trial requires native_square_1080",
+            )
+        if len(request.ranges) > 2 or any(
+            (r.endTimeSeconds - r.startTimeSeconds) > 0.25
+            for r in request.ranges
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="CPU ESRGAN trial is limited to 2 clips of <=0.25s",
+            )
 
     for clip_range in request.ranges:
         if clip_range.endTimeSeconds <= clip_range.startTimeSeconds:
@@ -7750,49 +7767,61 @@ def visual_finish_benchmark(
                     / f"{label}.mp4"
                 )
 
-                run_command(
-                    [
-                        "ffmpeg",
-                        "-y",
-                        "-hide_banner",
-                        "-loglevel",
-                        "error",
-                        "-ss",
-                        f"{clip_range.startTimeSeconds:.6f}",
-                        "-t",
-                        f"{duration:.6f}",
-                        "-i",
-                        str(source),
-                        "-map",
-                        "0:v:0",
-                        "-an",
-                        "-vf",
-                        video_filter,
-                        "-c:v",
-                        "libx264",
-                        "-preset",
-                        VISUAL_FINISH_BENCHMARK_PRESET,
-                        "-crf",
-                        str(VISUAL_FINISH_BENCHMARK_CRF),
-                        "-pix_fmt",
-                        "yuv420p",
-                        "-color_primaries",
-                        "bt709",
-                        "-color_trc",
-                        "bt709",
-                        "-colorspace",
-                        "bt709",
-                        "-color_range",
-                        "tv",
-                        "-movflags",
-                        "+faststart",
-                        str(output_path),
-                    ],
-                    (
-                        "VISUAL FINISH BENCHMARK "
-                        f"{candidate} {label}"
-                    ),
-                )
+                if candidate == "esrgan_animev3":
+                    # Genuine anime neural model, not CAS sharpening.
+                    # Run only after authoritative small-range validation.
+                    from .real_esrgan_benchmark import render_bounded_esrgan
+                    render_bounded_esrgan(
+                        source,
+                        clip_range.startTimeSeconds,
+                        clip_range.endTimeSeconds,
+                        output_path,
+                        MEDIA_ROOT / "models" / "real-esrgan",
+                    )
+                else:
+                    run_command(
+                        [
+                            "ffmpeg",
+                            "-y",
+                            "-hide_banner",
+                            "-loglevel",
+                            "error",
+                            "-ss",
+                            f"{clip_range.startTimeSeconds:.6f}",
+                            "-t",
+                            f"{duration:.6f}",
+                            "-i",
+                            str(source),
+                            "-map",
+                            "0:v:0",
+                            "-an",
+                            "-vf",
+                            video_filter,
+                            "-c:v",
+                            "libx264",
+                            "-preset",
+                            VISUAL_FINISH_BENCHMARK_PRESET,
+                            "-crf",
+                            str(VISUAL_FINISH_BENCHMARK_CRF),
+                            "-pix_fmt",
+                            "yuv420p",
+                            "-color_primaries",
+                            "bt709",
+                            "-color_trc",
+                            "bt709",
+                            "-colorspace",
+                            "bt709",
+                            "-color_range",
+                            "tv",
+                            "-movflags",
+                            "+faststart",
+                            str(output_path),
+                        ],
+                        (
+                            "VISUAL FINISH BENCHMARK "
+                            f"{candidate} {label}"
+                        ),
+                    )
 
                 clips.append(
                     VisualFinishBenchmarkClip(
