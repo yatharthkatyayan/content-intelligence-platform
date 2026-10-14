@@ -174,6 +174,7 @@ NATIVE_SQUARE_BENCHMARK_FILTERS = {
     # Model inference is performed in an isolated CPU subprocess helper,
     # not an FFmpeg filter. Research-only and restricted to <=0.25s clips.
     "esrgan_animev3": None,
+    "esrgan_animev3_fullres": None,
     "cas018": "cas=strength=0.18,format=yuv420p",
     "cas028": "cas=strength=0.28,format=yuv420p",
     "deband_cas018": (
@@ -1762,19 +1763,30 @@ def validate_visual_finish_benchmark_request(
                 + ", ".join(unknown_candidates)
             ),
         )
-    if "esrgan_animev3" in request.candidates:
+    neural_candidates = {
+        "esrgan_animev3",
+        "esrgan_animev3_fullres",
+    }
+    if neural_candidates.intersection(request.candidates):
         if request.outputGeometry != "native_square_1080":
             raise HTTPException(
                 status_code=400,
                 detail="ESRGAN trial requires native_square_1080",
             )
+        max_neural_seconds = (
+            0.125 if "esrgan_animev3_fullres" in request.candidates
+            else 0.25
+        )
         if len(request.ranges) > 2 or any(
-            (r.endTimeSeconds - r.startTimeSeconds) > 0.25
+            (r.endTimeSeconds - r.startTimeSeconds) > max_neural_seconds + 1e-8
             for r in request.ranges
         ):
             raise HTTPException(
                 status_code=400,
-                detail="CPU ESRGAN trial is limited to 2 clips of <=0.25s",
+                detail=(
+                    "CPU ESRGAN trial is limited to 2 clips of "
+                    f"<= {max_neural_seconds:.3f}s"
+                ),
             )
 
     for clip_range in request.ranges:
@@ -7767,16 +7779,22 @@ def visual_finish_benchmark(
                     / f"{label}.mp4"
                 )
 
-                if candidate == "esrgan_animev3":
-                    # Genuine anime neural model, not CAS sharpening.
-                    # Run only after authoritative small-range validation.
+                if candidate in {"esrgan_animev3", "esrgan_animev3_fullres"}:
+                    # Genuine neural inference; full-res is opt-in and strictly
+                    # bounded. Never apply it during normal creative renders.
                     from .real_esrgan_benchmark import render_bounded_esrgan
+                    neural_options = (
+                        {"full_resolution": True}
+                        if candidate == "esrgan_animev3_fullres"
+                        else {}
+                    )
                     render_bounded_esrgan(
                         source,
                         clip_range.startTimeSeconds,
                         clip_range.endTimeSeconds,
                         output_path,
                         MEDIA_ROOT / "models" / "real-esrgan",
+                        **neural_options,
                     )
                 else:
                     run_command(
