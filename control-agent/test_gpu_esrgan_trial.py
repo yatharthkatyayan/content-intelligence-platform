@@ -37,6 +37,24 @@ class TrialGuardTests(unittest.TestCase):
             self.assertIn("missing",out["body"]["error"])
             self.assertTrue((state_db.parent/(trial.CLOUD_JOB_ID+".json")).is_file())
 
+    def test_dependency_free_png_preview_compares_saved_native_frames(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root / "inputs").mkdir()
+            (root / "outputs").mkdir()
+            frame=b"P6\\n1080 1080\\n255\\n" + bytes([120, 40, 70]) * (1080*1080)
+            restored=b"P6\\n1080 1080\\n255\\n" + bytes([130, 50, 80]) * (1080*1080)
+            for name in ("punch","smile"):
+                (root / "inputs" / f"{name}.ppm").write_bytes(frame)
+                (root / "outputs" / f"{name}.ppm").write_bytes(restored)
+            previews=trial._previews(None, root)
+            self.assertEqual(["punch","smile"],list(previews))
+            for label in previews:
+                binary=Path(previews[label]["file"]).read_bytes()
+                self.assertTrue(binary.startswith(bytes.fromhex("89504e470d0a1a0a")))
+                self.assertEqual((540,270),
+                                 (previews[label]["width"],previews[label]["height"]))
+
     def test_status_does_not_return_previews_and_is_recoverable(self):
         with tempfile.TemporaryDirectory() as folder:
             state_db=Path(folder)/"state"/"test.db"
