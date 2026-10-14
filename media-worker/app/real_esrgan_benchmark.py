@@ -3,7 +3,9 @@
 This is not a production enhancer. Uses the original upstream AnimeVideo-v3
 SRVGGNetCompact x4 weights and PyTorch CPU, not CAS/FFmpeg sharpening.
 Input is already a generated 1080-square review file; its captions are burned in.
-The trial is intentionally capped to <=0.25 s and at most 2 source windows.
+The original half-resolution trial remains as-is. An explicitly separate
+full_resolution=True experiment feeds all 1080x1080 pixels into the official
+4x neural network using bounded tiles. Trials remain <=0.25s, max 2 windows.
 """
 from __future__ import annotations
 
@@ -95,7 +97,7 @@ def _run(cmd: list[str], phase: str, timeout: int = 90):
         )
 
 
-def _enhance_image(image_path: Path, output_path: Path, model):
+def _enhance_image(image_path: Path, output_path: Path, model, *, full_resolution: bool = False):
     import numpy as np
     import torch
     from PIL import Image
@@ -103,14 +105,15 @@ def _enhance_image(image_path: Path, output_path: Path, model):
     with Image.open(image_path) as im:
         rgb = im.convert("RGB")
         original_size = rgb.size
-        # To remain within the existing 4 GB Docker budget, perform the
-        # first CPU feasibility experiment at 1/2 original spatial size.
-        # This intentionally is NOT accepted as production-quality SR.
-        reduced = rgb.resize(
+        # Preserve the accepted old half-res candidate for comparison.
+        # Full-res is explicitly opt-in via esrgan_animev3_fullres:
+        # the model consumes ALL original pixels, then its 4x output
+        # is downsampled to the identical 1080x1080 final canvas.
+        input_rgb = rgb if full_resolution else rgb.resize(
             ((rgb.width + 1) // 2, (rgb.height + 1) // 2),
             Image.Resampling.LANCZOS,
         )
-    array = np.asarray(reduced, dtype=np.float32) / 255.0
+    array = np.asarray(input_rgb, dtype=np.float32) / 255.0
     h, w = array.shape[:2]
     output = np.empty((h * 4, w * 4, 3), dtype=np.uint8)
     # Net 17+ convs => 24px context around each 64px tile.
@@ -144,6 +147,8 @@ def render_bounded_esrgan(
     output_file: Path,
     cache_root: Path,
     fps: str = "24000/1001",
+    *,
+    full_resolution: bool = False,
 ) -> dict:
     if end_seconds <= start_seconds or end_seconds - start_seconds > 0.25:
         raise ValueError("CPU ESRGAN benchmark is limited to <=0.25s")
@@ -168,7 +173,15 @@ def render_bounded_esrgan(
         if not frames or len(frames) > 8:
             raise ValueError("ESRGAN bounded trial requires 1-8 frames")
         for frame in frames:
-            _enhance_image(frame, outputs / frame.name, model)
+            if full_resolution:
+                from PIL import Image
+                with Image.open(frame) as decoded:
+                    if decoded.size != (1080, 1080):
+                        raise ValueError("Full-resolution ESRGAN requires 1080x1080 frames")
+            _enhance_image(
+                frame, outputs / frame.name, model,
+                full_resolution=full_resolution,
+            )
         _run([
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             "-framerate", fps, "-i", str(outputs / "frame-%05d.png"),
@@ -182,5 +195,10 @@ def render_bounded_esrgan(
         "frames": len(frames),
         "modelSha256": hashlib.sha256(weights.read_bytes()).hexdigest(),
         "source": "xinntao/Real-ESRGAN v0.2.5.0 realesr-animevideov3",
-        "execution": "PyTorch CPU; input downsampled 0.5x for low-memory feasibility",
+        "execution": (
+            "PyTorch CPU; FULL native 1080x1080 input, tiled x4 neural SR, "
+            "then return to 1080x1080"
+            if full_resolution
+            else "PyTorch CPU; input downsampled 0.5x for low-memory feasibility"
+        ),
     }
