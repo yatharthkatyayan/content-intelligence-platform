@@ -3621,10 +3621,13 @@ def _vertical_video_filter_with_shot_edits(
     edits: List[VideoShotEdit],
     picture_grade: str = "NONE",
     render_profile: str = "STANDARD_1080",
+    pretrim_offset_seconds: float = 0.0,
 ) -> str:
     # Source-native square picture may follow independently evidenced shot
     # CUT boundaries without changing the 1:1 picture geometry. Every edit
     # is still STATIC within a shot; no automated pan/zoom across characters.
+    if not math.isfinite(pretrim_offset_seconds) or pretrim_offset_seconds < 0:
+        raise ValueError("Shot cut pretrim offset must be finite and nonnegative")
     square_edits = [edit for edit in edits if edit.framing == "SQUARE_CINEMA"]
     if square_edits:
         ordered = sorted(edits, key=lambda edit: edit.startTimeSeconds)
@@ -3681,9 +3684,15 @@ def _vertical_video_filter_with_shot_edits(
                 0.5 if edit.focusX is None
                 else max(0.0, min(1.0, float(edit.focusX)))
             )
+            # Crop is evaluated BEFORE PLAY_SOURCE's seek-preroll trim
+            # (the normalized trim occurs after the composition graph).
+            # On a local -ss seek, the first selected scene frame appears
+            # at t=pretrim_offset_seconds, not t=0. Without this offset,
+            # every time-based focus cut may fire before the first scene frame.
             rel_cut = max(
                 0.0,
-                edit.startTimeSeconds - scene_start_time_seconds,
+                pretrim_offset_seconds
+                + edit.startTimeSeconds - scene_start_time_seconds,
             )
             x_expr = (
                 f"if(gte(t,{rel_cut:.6f}),"
@@ -5170,6 +5179,7 @@ def render_play_source_scene(
                 scene_edits,
                 picture_grade=picture_grade,
                 render_profile=render_profile,
+                pretrim_offset_seconds=precise_start_offset,
             )
         else:
             uncaptioned = _vertical_video_filter(
@@ -5205,6 +5215,7 @@ def render_play_source_scene(
             scene_edits,
             picture_grade=picture_grade,
             render_profile=render_profile,
+            pretrim_offset_seconds=precise_start_offset,
         )
         filter_graph, video_map = _apply_creative_finish_and_caption(
             filter_graph,
