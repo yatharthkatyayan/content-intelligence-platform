@@ -4,13 +4,17 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi import HTTPException
 from pydantic import ValidationError
 
 from app.final_short_promotion import (
     PromoteFinalShortRequest, promote_final_short,
+    PromoteSource119DirectReviewRequest,
+    promote_reviewed_source119_direct_render,
 )
+from app import final_short_promotion as promotion
 
 
 class FinalShortPromotionTests(unittest.TestCase):
@@ -105,6 +109,92 @@ class FinalShortPromotionTests(unittest.TestCase):
             new_bytes,
             (self.final / "content-94-moment-hook-candidate-1-final.mp4").read_bytes(),
         )
+
+
+class Source119DirectReviewedPromotionTests(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        root = Path(self._tmp.name)
+        self.videos = root / "videos"
+        self.videos.mkdir()
+        self.final = root / "final"
+        self.data = b"fake fixture for Ryu v5 direct render provenance"
+        self.sha = hashlib.sha256(self.data).hexdigest()
+        (self.videos / promotion.SOURCE119_RYU_V5_NAME).write_bytes(self.data)
+
+    def req(self, **changes):
+        data = {
+            "sourceContentId": 119, "candidateIndex": 0,
+            "renderControlIssueNumber": 3962,
+            "renderRepoFile": promotion.SOURCE119_RYU_V5_RENDER_REQUEST,
+            "sourceFileName": promotion.SOURCE119_RYU_V5_NAME,
+            "expectedSha256": promotion.SOURCE119_RYU_V5_SHA256,
+            "qaEvidencePath": promotion.SOURCE119_RYU_V5_QA,
+            "qaStatus": "PASS",
+            "overallScore": 8.6, "hookScore": 8.1,
+            "pacingScore": 8.4, "criticalDefects": False,
+        }
+        data.update(changes)
+        return PromoteSource119DirectReviewRequest(**data)
+
+    def test_atomic_copy_preserves_direct_render_identity_and_never_uploads(self):
+        with patch.object(promotion, "SOURCE119_RYU_V5_SHA256", self.sha):
+            result = promote_reviewed_source119_direct_render(
+                self.req(), self.videos, self.final
+            )
+            self.assertEqual("PROMOTED", result["status"])
+            dest = self.final / promotion.SOURCE119_RYU_V5_FINAL
+            self.assertEqual(self.data, dest.read_bytes())
+            self.assertEqual(self.data,
+                             (self.videos / promotion.SOURCE119_RYU_V5_NAME).read_bytes())
+            manifest = json.loads(Path(str(dest) + ".json").read_text())
+            self.assertIsNone(manifest["mediaJobId"])
+            self.assertEqual(3962, manifest["renderControlIssueNumber"])
+            self.assertEqual("GITHUB_CONTROL_REPO_CREATIVE_RENDER",
+                             manifest["renderProvenanceType"])
+            self.assertFalse(manifest["youtubeUploadPerformed"])
+            self.assertFalse(manifest["rightsApprovalGuaranteed"])
+            self.assertEqual(
+                "ALREADY_PRESENT",
+                promote_reviewed_source119_direct_render(
+                    self.req(), self.videos, self.final
+                )["status"]
+            )
+
+    def test_wrong_source_hash_and_existing_collision_fail_closed(self):
+        with self.assertRaises(HTTPException) as error:
+            promote_reviewed_source119_direct_render(
+                self.req(), self.videos, self.final
+            )
+        self.assertEqual(409, error.exception.status_code)
+        self.assertFalse(self.final.exists())
+        with patch.object(promotion, "SOURCE119_RYU_V5_SHA256", self.sha):
+            self.final.mkdir()
+            collision = self.final / promotion.SOURCE119_RYU_V5_FINAL
+            collision.write_bytes(b"different approved revision")
+            with self.assertRaises(HTTPException) as second:
+                promote_reviewed_source119_direct_render(
+                    self.req(), self.videos, self.final
+                )
+            self.assertEqual(409, second.exception.status_code)
+            self.assertEqual(b"different approved revision",
+                             collision.read_bytes())
+
+    def test_wrong_or_fabricated_control_receipt_is_rejected(self):
+        for alterations in [
+            {"renderControlIssueNumber": 41},
+            {"sourceContentId": 94},
+            {"candidateIndex": 1},
+            {"qaStatus": "FAILED"},
+            {"criticalDefects": True},
+            {"hookScore": 7.9},
+            {"sourceFileName": "content-119-moment-hook-candidate-0-fake.mp4"},
+            {"qaEvidencePath": "docs/any-other.md"},
+        ]:
+            with self.subTest(alterations=alterations), self.assertRaises(ValidationError):
+                self.req(**alterations)
+
 
 
 if __name__ == "__main__":
