@@ -635,6 +635,43 @@ class CreativeRendererTest(unittest.TestCase):
         with self.assertRaises(HTTPException):
             _vertical_video_filter("SQUARE_CINEMA", motion="PAN_LEFT")
 
+    def test_square_play_source_camera_cuts_respect_seek_preroll_clock(self):
+        # The worker starts decoding 3s before the selected actor scene and
+        # applies trim AFTER crop composition. A scene-local cut at +1.793s
+        # must therefore switch focal position at filter t=4.793s.
+        edits = [
+            VideoShotEdit(
+                sceneOrder=9, startTimeSeconds=1433.015,
+                endTimeSeconds=1434.808, framing="SQUARE_CINEMA",
+                motion="STATIC", focusX=0.70,
+            ),
+            VideoShotEdit(
+                sceneOrder=9, startTimeSeconds=1434.808,
+                endTimeSeconds=1436.9, framing="SQUARE_CINEMA",
+                motion="STATIC", focusX=0.5,
+            ),
+        ]
+        graph = main._vertical_video_filter_with_shot_edits(
+            1433.015, 3.685, edits,
+            picture_grade="PREMIUM_SDR_CINEMATIC",
+            render_profile="NATIVE_SQUARE_1080_CAS018",
+            pretrim_offset_seconds=3.0,
+        )
+        self.assertIn("iw*0.700000", graph)
+        self.assertIn("if(gte(t,4.793000)", graph)
+        self.assertNotIn("if(gte(t,1.793000)", graph)
+        self.assertIn("scale=1080:1080", graph)
+        self.assertIn("curves=all", graph)
+        # NARRATION_OVER_SOURCE performs no input-preroll trim.
+        direct_graph = main._vertical_video_filter_with_shot_edits(
+            1433.015, 3.685, edits, render_profile="NATIVE_SQUARE_1080",
+        )
+        self.assertIn("if(gte(t,1.793000)", direct_graph)
+        with self.assertRaises(ValueError):
+            main._vertical_video_filter_with_shot_edits(
+                1433.015, 3.685, edits, pretrim_offset_seconds=-1.0,
+            )
+
     def test_square_shot_cuts_update_focal_position_without_ratio_change(self):
         first = VideoShotEdit(
             sceneOrder=4,
