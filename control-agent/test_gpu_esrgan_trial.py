@@ -13,12 +13,13 @@ class TrialGuardTests(unittest.TestCase):
     def test_accepts_only_capped_explicit_node_and_immutable_v5(self):
         self.assertEqual(
             ("safe-node", 30.0),
-            trial.validate_args({"nodeId": "safe-node", "maxBudgetInr": 30})
+            trial.validate_args({"nodeId": "safe-node", "maxBudgetInr": 30,
+                                 "maxHourlyRateInr": 37})
         )
         for args in [
             {"nodeId": "safe-node", "maxBudgetInr": 30.01},
             {"nodeId": "safe-node", "maxBudgetInr": 0},
-            {"nodeId": "safe-node", "maxBudgetInr": 30, "maxHourlyRateInr": 21},
+            {"nodeId": "safe-node", "maxBudgetInr": 30, "maxHourlyRateInr": 37.01},
             {"nodeId": "../../bad", "maxBudgetInr": 30},
             {"nodeId": "safe-node", "maxBudgetInr": 30, "sourceName": "else.mp4"},
         ]:
@@ -54,6 +55,7 @@ class TrialGuardTests(unittest.TestCase):
                 self.assertTrue(binary.startswith(bytes.fromhex("89504e470d0a1a0a")))
                 self.assertEqual((540,270),
                                  (previews[label]["width"],previews[label]["height"]))
+                self.assertNotIn("base64Png", previews[label])
 
     def test_status_does_not_return_previews_and_is_recoverable(self):
         with tempfile.TemporaryDirectory() as folder:
