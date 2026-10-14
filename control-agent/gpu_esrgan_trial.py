@@ -281,6 +281,70 @@ def _previews(api, root):
     return result
 
 
+
+def read_trial_artifact(api, label: str):
+    """Read exactly one saved Ryu A/B sample, no GPU/network/mutation.
+
+    Return compact 135px-per-side PNG for visual inspection through
+    control issues. Full-native PPMs remain authoritative and unchanged.
+    """
+    if label not in {"punch", "smile"}:
+        raise ValueError("Only source119 punch and smile trial labels accepted")
+    root = (api.CLOUD_ARTIFACT_ROOT / CLOUD_JOB_ID).resolve()
+    def read_frame(kind: str):
+        path = (root / kind / (label + ".ppm")).resolve()
+        path.relative_to(root)
+        if not path.is_file():
+            return None, None
+        if path.stat().st_size != 3_499_217:
+            return None, {"status": "INCOMPLETE", "bytes": path.stat().st_size}
+        content = path.read_bytes()
+        if not content.startswith(b"P6\n1080 1080\n255\n"):
+            return None, {"status": "INVALID_PPM"}
+        data = content[17:]
+        if len(data) != 1080 * 1080 * 3:
+            return None, {"status": "INVALID_PAYLOAD"}
+        return data, {"status": "VERIFIED",
+                      "bytes": path.stat().st_size,
+                      "sha256": _sha(path)}
+    original, a_status = read_frame("inputs")
+    restored, b_status = read_frame("outputs")
+    result = {
+        "label": label, "baseline": a_status or {"status":"MISSING"},
+        "neural": b_status or {"status":"MISSING"},
+    }
+    if original is None or restored is None:
+        return result
+    size = 135
+    lines = []
+    for y in range(size):
+        row = bytearray(b"\x00")
+        sy = y * 8
+        for frame in (original, restored):
+            for x in range(size):
+                sx = x * 8
+                pos = (sy * 1080 + sx) * 3
+                row.extend(frame[pos:pos+3])
+        lines.append(bytes(row))
+    def chunk(tag, dat):
+        return struct.pack(">I", len(dat)) + tag + dat + struct.pack(
+            ">I", zlib.crc32(tag + dat) & 0xffffffff
+        )
+    png = (b"\x89PNG\r\n\x1a\n"
+           + chunk(b"IHDR", struct.pack(">IIBBBBB", size*2, size, 8, 2, 0, 0, 0))
+           + chunk(b"IDAT", zlib.compress(b"".join(lines), 9))
+           + chunk(b"IEND", b""))
+    result["compareWidth"] = size*2
+    result["compareHeight"] = size
+    result["compareSha256"] = hashlib.sha256(png).hexdigest()
+    result["compareImageBytes"] = len(png)
+    if len(png) <= 42_000:
+        result["comparePngBase64"] = base64.b64encode(png).decode("ascii")
+    else:
+        result["compareTooLarge"] = True
+    return result
+
+
 def run_trial(args, api):
     node, cap = validate_args(args)
     root=(api.CLOUD_ARTIFACT_ROOT / CLOUD_JOB_ID).resolve()
