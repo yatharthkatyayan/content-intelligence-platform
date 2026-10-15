@@ -1,0 +1,151 @@
+{
+  "schema": "episode-story-beat-hypothesis/v0-not-locked",
+  "status": "P04_SOURCE_EVIDENCE_PENDING",
+  "sourceContentId": 119,
+  "candidateKey": "119-CIN-02",
+  "episode": "Jujutsu Kaisen S03E12 English Dub Sendai Colony",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "sourceAuthoritativeDubStatus": {
+    "status": "READY",
+    "wordCount": 1733,
+    "ambiguousSpans": 0,
+    "receiptIssue": 4264
+  },
+  "purpose": "Source-first cinematic Uro vs Yuta: sky as weapon, Uro's history-driven anger, Yuta's tactical counter. This must become a strong distinct Short, not another Ryu recap.",
+  "editorialPrinciples": [
+    "Anime action and original 1x dub first; selective creator context only if genuinely adds insight",
+    "No false attribution of Ryu/other opponent footage as Uro's attack",
+    "Source footage can be compressed out of time order with clearly motivated storytelling, never falsify canon dialogue/actions",
+    "No static/expository opening, no cyan/white VFX wall, no portrait crop hiding sky transformation",
+    "Maintain true native square1080 and rich violet/blue/cyan/amber scene-specific natural contrast, source eyes/skin intact",
+    "Original actor dialogue only with approved word-clock P05 plus clean white low captions; original creator orange lower captions",
+    "No obligatory duration 60s; hard under180s by project rule without padding"
+  ],
+  "storyPromiseCandidates": [
+    {
+      "key": "POWER_AND_REVERSAL",
+      "titleHypothesis": "Uro Can Bend the Sky. Yuta Has a Worse Trick.",
+      "concept": "Sky-distortion anime visual act + how her grudge distracts her while Yuta finds a different tactical attack. Must verify final counter and character reaction actually visible in motion.",
+      "preferred": true
+    },
+    {
+      "key": "ANCIENT_GRUDGE",
+      "titleHypothesis": "Uro Isn't Fighting Yuta. She's Fighting Her Past.",
+      "concept": "Source-native emotion/acting + modern-vs-ancient grudge argument ending with consequences. Must not allege a bloodline fact the episode does not support or oversimplify Uro's history.",
+      "preferred": false
+    }
+  ],
+  "prospectiveBeats": [
+    {
+      "order": 0,
+      "role": "HOOK",
+      "sourceWindow": [
+        1009,
+        1015.5
+      ],
+      "visualProof": "Uro fierce violet-haired close-up #4276 1014.743",
+      "audioIntent": "source-native emotionally intense actor or genuinely short creator original hook; exact words/timing TBD",
+      "invariant": "Open with recognizably Uro, not overexposed abstract effect."
+    },
+    {
+      "order": 1,
+      "role": "POWER_RECEIPT",
+      "sourceWindow": [
+        959.65,
+        975.3
+      ],
+      "visualProof": "Genuinely warped urban sky/buildings at #4275 963.108,967.279,974.557; scene may include Ryu, verify on continuous viewing",
+      "audioIntent": "natural impact SFX/sky technique actor where appropriate; do not impose unsupported source words",
+      "invariant": "Square framing preserves distorted geometry and person location."
+    },
+    {
+      "order": 2,
+      "role": "POWER_RULE",
+      "sourceWindow": [
+        329.913,
+        345
+      ],
+      "visualProof": "Uro in artistic gallery #4273 330.476 and343.635",
+      "audioIntent": "Original Uro English dub 'It treats the sky as a surface. Here, let me show you.' #4277 cues54–56 334–342; selected P05 real word clocks pending",
+      "invariant": "Prior original dub raw CC is lexical clue only, no artificial word-clock estimate."
+    },
+    {
+      "order": 3,
+      "role": "VALUE_CONFLICT",
+      "sourceWindow": [
+        404.3,
+        425
+      ],
+      "visualProof": "Yuta decisive facial acting #4266 at420.024, Uro angry visual #4274 around418",
+      "audioIntent": "Yuta's original retort about history vs present; Uro 'Are you one of the Fujiwara?' from CC #4277 cues75–79; either shortened at full natural utterance boundary or creator bridging, never mid-actor-word",
+      "invariant": "Do not misrepresent Yuta genealogy as canonical Fujiwara without independent proof."
+    },
+    {
+      "order": 4,
+      "role": "ACTUAL_PHYSICAL_CLASH",
+      "sourceWindow": [
+        425,
+        441
+      ],
+      "visualProof": "Uro aerial grab and anger #4274 426.155/433.162, luminous attack #4274 437.416",
+      "audioIntent": "preserve 1x action/SFX/native speech only if complete words P05 verified",
+      "invariant": "Ryu's Granite Blast may begin ~433–437 and must not be labelled an Uro attack."
+    },
+    {
+      "order": 5,
+      "role": "ANGER_AND_ESCALATION",
+      "sourceWindow": [
+        1004,
+        1015.4
+      ],
+      "visualProof": "Uro fury and tight face #4276 at1014.743, source CC #4277 cues175–178 1004–1013",
+      "audioIntent": "source-native Uro 'It's always you, Fujiwara!' where genuine clocks confirmed",
+      "invariant": "No narrator paraphrase over native acting if native dialogue is stronger."
+    },
+    {
+      "order": 6,
+      "role": "COUNTER_RECEIPT",
+      "sourceWindow": [
+        1020,
+        1042.5
+      ],
+      "visualProof": "Purple surrounding marks/reaction #4276 1024.899/1034.221, Yuta initiating strike #4276 1039.288",
+      "audioIntent": "Original narrator explains Dhruv shikigami tracks and raises possibility of Yuta's copy technique in CC #4277 cues179–182; selected actor timing/word spelling P05",
+      "invariant": "Verify on moving source which technique belongs to whom and exactly when Uro is hit."
+    },
+    {
+      "order": 7,
+      "role": "MORAL_PAYOFF_OPTIONAL",
+      "sourceWindow": [
+        1052,
+        1075
+      ],
+      "visualProof": "No direct fresh dense images yet; source verified transcript only, NOT approved to include",
+      "audioIntent": "Yuta 'I don't know what my ancestors did ...' and Uro's natural angry response; source actor timing and visual payoff evidence required",
+      "invariant": "No speculative ending if no satisfying acted closing shot or coherent duration."
+    }
+  ],
+  "sampleAndSourceReferences": {
+    "fullEpisodeStillCatalog": "docs/short-production-runs/2026-10-16-source119-episode-cinematic-catalog-priority-v1.json",
+    "originalDubTranscriptReadyIssue": 4264,
+    "originalCaptionCueIssue": 4277,
+    "movingSourceWatchPackControlIssue": 4279,
+    "deepFrameControlIssues": [
+      4266,
+      4267,
+      4273,
+      4274,
+      4275,
+      4276
+    ],
+    "originalVideoShotIndexControlIssue": 3397
+  },
+  "requiredBeforeP04Lock": [
+    "Actually watch and listen to original moving Uro action/actor audio in the targeted source review windows; source still sampling is not equivalent",
+    "Confirm original image vs spoken words; verify whose hands/abilities are shown and which character is hit",
+    "Verify core scene contains immediate, sustainable anime-only entertainment and complete authentic payoff",
+    "Independently qualify true discovery score >=8.5 with supported source audiovisual receipts or reject/choose Kurourushi",
+    "Resolve which single unique short story is strongest, then only write locked creator VO source-first script; P05 aligns selected native actor word boundaries",
+    "Do not queue a real candidate video before above exits, and never publish without manual user Studio"
+  ]
+}
