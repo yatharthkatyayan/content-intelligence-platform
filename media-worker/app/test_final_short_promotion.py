@@ -201,12 +201,6 @@ class Source119DirectReviewedPromotionTests(unittest.TestCase):
             with self.subTest(alterations=alterations), self.assertRaises(ValidationError):
                 self.req(**alterations)
 
-
-
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Source119V57DirectReviewedPromotionTests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -278,3 +272,6 @@ class Source119V57DirectReviewedPromotionTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValidationError):
                 self.req(**bad)
+
+if __name__ == "__main__":
+    unittest.main()
