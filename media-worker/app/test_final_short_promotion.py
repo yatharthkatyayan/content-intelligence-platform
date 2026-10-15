@@ -16,9 +16,9 @@ from app.final_short_promotion import (
     PromoteSource119V57DirectReviewRequest,
     promote_reviewed_source119_v57_direct_render,
     PromoteSource119UroV1DirectReviewRequest,
-    PromoteSource119UroV2DirectReviewRequest,
+    PromoteSource119UroV3DirectReviewRequest,
     promote_reviewed_source119_uro_v1_direct_render,
-    promote_reviewed_source119_uro_v2_direct_render,
+    promote_reviewed_source119_uro_v3_direct_render,
 )
 from app import final_short_promotion as promotion
 
