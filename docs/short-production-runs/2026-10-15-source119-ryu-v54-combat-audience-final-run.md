@@ -27,3 +27,8 @@ New P04/P05 edit assembled and versioned; actual render status PENDING. Render t
 
 ## Status log
 - 2026-10-15 stage after user request: history+source audit, bounded speech checks, v5.3 rescore, v5.4 versioned JSON authored; **NO v5.4 render or QA completion yet at this line**.
+
+## v5.4 first render rejection and exact P05 fix
+- First real guarded render issue [#4210](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4210) **FAILED** worker HTTP400: `SQUARE_CINEMA requires contiguous, static, same-ratio shot edits covering the complete normalized source scene`. No MP4 artifact produced by this failure, no need to run full inference again.
+- Inspected authoritative existing worker code `media-worker/app/main.py::_vertical_video_filter_with_shot_edits` and constant `SOURCE_BOUNDARY_PADDING_SECONDS=0.20`. The originally authored four new square scene edits ended exactly at the selected raw source window and did not cover the worker's normalized +0.2sec boundary padding. Older inherited edits already satisfy the invariant and must not be changed.
+- In the same v5.4 JSON, SHA-changing commit `da844f9c`, extend ONLY last added square-shot edit endpoints by exactly0.2sec: new scene4 1323.37, new scene9 1388.75, new scene12 1424.958, new scene13 1432.28. The two scene9 child edits stay **contiguous** at1385.15. Original source scene timestamps, motion/grade, VO, original19 word clock inventory and both major hand-to-hand fights remain identical. This satisfies coverage without weakening worker invariant, introducing microclips or altering anime audio. Next corrected idempotent render must use a new key; the original failed control issue remains evidence. v5.4 render QA still OPEN.
