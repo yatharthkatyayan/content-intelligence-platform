@@ -379,6 +379,7 @@ def _metadata_for(
     artifact_type: ArtifactType,
     artifact_id: str,
     path: Path | None = None,
+    include_full_sha256: bool = False,
 ) -> ReviewArtifactMetadata:
     resolved = path or resolve_review_artifact(
         artifact_type,
@@ -427,7 +428,7 @@ def _metadata_for(
     # Only hash approved generated-video paths; large analysis proxies and other
     # artifact types retain the light fingerprint-only behavior.
     full_sha256 = None
-    if artifact_type == "GENERATED_VIDEO":
+    if artifact_type == "GENERATED_VIDEO" and include_full_sha256:
         sha = hashlib.sha256()
         with resolved.open("rb") as stream:
             for chunk in iter(lambda: stream.read(1024 * 1024), b""):
@@ -677,6 +678,7 @@ def review_artifact_metadata(
         response = _metadata_for(
             request.artifactType,
             request.artifactId,
+            include_full_sha256=True,
         )
         complete_media_task(
             task_id,
