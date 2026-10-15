@@ -1,0 +1,27 @@
+# Source119 — next distinct cinematic Short after Ryu v5.7
+
+**Date:** 2026-10-16 IST. **Owner:** same explicitly continued ChatGPT conversation registered at [issue #3486](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3486), no cross-chat competing producer. **Current owning phase:** P04 episode-wide creative candidate verification (P02 source/episode baseline reusable; any unfulfilled chronological full-proxy *moving audio* watch remains evidence-limited and must be distinguished from successful P02 reusable metadata/transcript/cache). **Iteration:** first bounded evidence-validation run for next source119 Short. **Task:** user “continue working on the next short from this episode.”
+
+## Immutable accepted prior milestone
+
+JJK S03E12 English dub sourceContentId **119**, source fingerprint `068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc`, cached analysis proxy `anime-analysis-068449ae7f6024cd-7c80c32d4d.mp4` (854×480,1710.059sec, original audio present); do NOT rerun WhisperX/episode audio/shot preprocessing or repeat any v5/v5.7 render. Previously completed Ryu-centered cinematic candidate `119-CIN-08` local QA-approved v5.7 file `generated/final/source119-ryu-actor-first-vibrant-cinema-final-v5-7.mp4`, whole-file SHA `2d8295fbeacb01f87be8f8d862fce905f19aea1d725bf0d38457f8ab5230650a`, 64.585s, QA overall8.5/hook8.7/pacing8.3, no YouTube upload. New Short must have clearly different *audience promise/character experience*, not a redundant Ryu dessert/final blast retelling.
+
+## Actually consulted authoritative evidence
+
+- Root `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, source119 active owner#3486, newest head `f4c4fd6` on active feature branch (inspected other branches), `docs/CURRENT_ANIME_SHORTS_STATE.md`, `docs/NEXT_SHORT_CREATION_SOP.md`, P01/P02/P04/router/global/operations rules, `docs/SINGLE_EPISODE_WHOLE_PROXY_CINEMATIC_DISCOVERY.md`, `docs/ANIME_FIRST_MOMENT_EDITORIAL_DIRECTION_2026-10-13.md`, `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`, `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`, `docs/SHORT_IDEA_BACKLOG.md`, fandom study dated10-13.
+- Source-specific `docs/short-production-runs/2026-10-13-source119-episode-cinematic-catalog-provisional-v0.json` (ten candidate hypotheses; **all remain unscored based on prior still-only survey except rejected three-way Domain ACTION premise**), `docs/short-production-runs/2026-10-13-source119-whole-episode-cinematic-audit-001.md` (96 sampled stills in 12 full-timeline windows, explicitly NOT a continuous moving/audible episode watch), `docs/episode-intelligence/source-119-p04-episode-intelligence-2026-10-12.json` (story/navigation clues only); accepted v5.7 run/QA and source episode caption verification context. Read capability docs and real control-agent action mapping before invoking data.
+- Historical rejection: do NOT resurrect three simultaneous Domain expansions as a sustained action fight; actual episode interrupts it. Anime should carry main scenes and English-dub actor audio; original creator commentary must add genuine insight rather than narrate obvious action. Adopt v5.7 real true1080×1080 square and scene-specific vibrant grade *as a practical proven format reference*, but independently check source-specific shot framing/grade instead of blindly cloning.
+
+## Shortlist in evidence verification (not yet P04 QUALIFIED)
+
+| Candidate | Native episode inspection windows | Different viewer experience | Evidence state at inception |
+|---|---|---|---|
+| 119-CIN-02 | Uro sky-personality295–455s plus tactical fight900–1036s | Amazing sky manipulation / Uro reversal against Yuta, grounded actor challenge and visible consequence | SOURCE-UNVERIFIED; strong still/aura evidence only |
+| 119-CIN-01 | Yuta defends civilians and fights Kurourushi87–290s | Horror/close-contact fight, Yuta’s protection + dangerous reversal | SOURCE-UNVERIFIED; no continuous combat/audio receipts yet |
+| 119-CIN-06 / 07 | Yuta calls Rika1198–1288 and coordinated fight1210–1410s | Rika’s protective presence and duo combat, not Ryu dessert | SOURCE-UNVERIFIED; overlaps previously published-to-local review visuals |
+| 119-CIN-09 | quiet aftermath/Yuta1505–1614s | Character composure/emotion, source performance over choreography | SOURCE-UNVERIFIED; actual sound/continuous dramatic payoff needed |
+| 119-CIN-05 | three Domain poses1097–1159s | Prior action-clash premise failed truthfulness/real action | REJECTED_ACTION_PROMISE, not requeued |
+
+**Immediate procedure:** read-only inspect persisted P03 transcript READY, episode/shot controls, exact proxy metadata, original/source views with native dialogue context; start with Uro vs Yuta and Kurourushi and compare actual true visual continuity. Continuous moving original audio/video availability is a hard qualification gate: if only JPEG samples and machine transcript available, record explicitly what is missing and do NOT assign unsupported >=8.5 source qualification score, lock script, queue candidate or create a fake Short. Do not require identical source never repeated, and do not force pure action if subtler material is better. Progress through owning P04 only after actual source proof. Independent producer handles full P05/P06 if P04 exits.
+
+**Release constraint:** no ChatGPT/API YouTube upload/approval; user handles Studio. No Telegram for every read-only control; consolidated material decision/milestone after actual accepted step with delivery readback.
