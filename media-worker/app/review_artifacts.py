@@ -78,6 +78,7 @@ class ReviewArtifactMetadata(BaseModel):
     artifactType: ArtifactType
     artifactId: str
     artifactFingerprint: str
+    fullSha256: str | None = None  # whole-file hash; fingerprint alone is not integrity proof
     sizeBytes: int
     durationSeconds: float
     width: int
@@ -422,10 +423,22 @@ def _metadata_for(
         except (ValueError, TypeError, OverflowError):
             return None
 
+    # Full-content SHA is an explicit release-proof field for generated Shorts.
+    # Only hash approved generated-video paths; large analysis proxies and other
+    # artifact types retain the light fingerprint-only behavior.
+    full_sha256 = None
+    if artifact_type == "GENERATED_VIDEO":
+        sha = hashlib.sha256()
+        with resolved.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                sha.update(chunk)
+        full_sha256 = sha.hexdigest()
+
     return ReviewArtifactMetadata(
         artifactType=artifact_type,
         artifactId=artifact_id,
         artifactFingerprint=source_fingerprint(resolved),
+        fullSha256=full_sha256,
         sizeBytes=resolved.stat().st_size,
         durationSeconds=round(duration, 3),
         width=int(video.get("width") or 0),
