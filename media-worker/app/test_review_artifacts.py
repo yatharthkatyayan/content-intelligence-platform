@@ -1,3 +1,4 @@
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -253,6 +254,7 @@ class ReviewArtifactTests(unittest.TestCase):
                     "GENERATED_VIDEO", video.name
                 )
         self.assertEqual(4.621, result.durationSeconds)
+        self.assertEqual(hashlib.sha256(b"not-a-real-file").hexdigest(), result.fullSha256)
         self.assertAlmostEqual(0.441, result.videoStreamStartSeconds)
         self.assertAlmostEqual(4.180, result.videoStreamDurationSeconds)
         self.assertAlmostEqual(0.441, result.audioStreamStartSeconds)
