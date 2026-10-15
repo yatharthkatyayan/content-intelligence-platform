@@ -63,3 +63,37 @@
 - One consolidated source119 v5.1 **INFO** Telegram milestone [control #4171](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4171) accepted HTTP202 event1291.
 - Independent [notification.event #4172](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4172) returned HTTP200 **DELIVERED**, attempt1, `2026-10-14T20:29:01.514417Z`. This is verified delivery, not conflated with the earlier PENDING outbox acknowledgment.
 - Message gave exact worker-local review path and truthful v5.1 technical+sampled QA, unchanged v5, separate green HELP/ASK/PERMISSION (none), viewer approval remaining. **No remote Telegram watch URL, R2 write or YouTube action.**
+
+
+## 2026-10-15 critical independent uploaded-v5.1 viewer verdict — 7.9/10, NOT release-approved
+
+**Review target and identity.** User uploaded the actual `source119-ryu-viewer-hook-pacing-true-square-review-v5-1.mp4` into this ChatGPT conversation. Verified container attachment at `/mnt/data/source119-ryu-viewer-hook-pacing-true-square-review-v5-1.mp4`, format H264/AAC, 1080×1080 at24000/1001fps, duration70.007583s,63,703,534bytes, full uploaded-file SHA256 `d5f6b6865c05be5833a14662c649a2440bf9acb16b15dd9330a86de2b599d956`. This is the SHA of the **uploaded attachment itself** (independently recomputed), not the worker's `review.metadata.artifactFingerprint` cache key `8f8865...`. User asks “are you done? score this critically as a viewer”.
+
+**Evidence and limits.** Independently extracted and visually inspected actual full-film **every-second frame contact sheets (70 frames)**, previous locally rendered frame controls #4166–#4168/#4170, and closer 2fps (=0.5s sampling) 160px low-res luminance series across the entire timeline; probed uploaded H264/AAC metadata. Audio diagnostic `ffmpeg silencedetect=noise=-33dB:d=0.5` detects pauses at25.58–26.30,28.65–29.37,65.26–66.71 (1.45s),68.45–69.04; these are NOT evidence of a broken stream or perceived silence because artistic quiet/crossfade can be intentional and no perceptual audio audition was performed. Real earlier worker packet check #4164: 0 gaps/overlaps, loudness #4165 −14.08LUFS/−1.87dBTP. **No direct uninterrupted realtime film playback or model-consumable soundtrack listening**: this is a detailed sampled visual viewer critique with technical audio evidence, not a claim to have heard all narration/music or predicted measured YouTube retention.
+
+### Specific first-viewer strengths and exits
+- **0–2s** genuine improvement over v5: Ryu is unmistakably introduced pointing at viewer, own orange captions `FOUR HUNDRED YEARS.` / `RYU WANTED ...`. This helps character recognition, but the opening does not yet identify **Yuta, the opponent** or a specific dramatic dilemma, and the VO phrase is generic. Immediately switches to a 2–11s prolonged VFX barrage; strong energy, but narrative orientation still thin.
+- **11–15s** intense Ryu eye composition is **nearly unchanged for ~3 seconds** (12–14s), with narration `RYU DOESN'T WANT ANOTHER WIN. HE WANTS A REAL CHALLENGE.` The exposition is shorter than v5, but the content is familiar fan recap rather than a fresh provocative opinion. Midsection22–25s shows very luminous beams behind `YUTA KEEPS CHANGING THE RULES`, still low subject recognizability.
+- **26–31s** Rika/context and `A worthy opponent is the reward` advances the dessert throughline, but fragments/scenes can feel like disconnected setup rather than escalating conflict; still one of the meaningful original interpretations.
+- **32–35s dessert**: actual source #4160 is already high-key, and switching `WARM_DRAMA`→`NONE` did **not** visually repair the white-out. Own low-res final-frame metric sampled every0.5s: **31–36s avg11.0% pixels RGB>245; avg22.7% luminance>240**. Not proof of unrecoverable source clipped detail, but a reproducible visually harsh transition. Natural source whites should not be indiscriminately darkened.
+- **36–53s** is best, supported by authentic close-range blows at36–41s, Ryu/Yuta expressions, inset reaction/eye treatment42–46s, and spatial action/punch/payoff. **Do not sacrifice this section to reach60 seconds.** Some near-static medium/distant action at47–50s but motion/action legibility is substantially better than first-third VFX.
+- **52–60s** receives too much time for a very bright, effects-dominated finishing explosion without clearly tracking the fighters. Actual final around t52.0/52.5/53.0/53.5s has measured **48.1%/34.2%/33.5%/33.6% pixels RGB>245** on low-res 2fps samples; later blue energy and wide environmental views take additional seconds. These are stylized source frames, not automatically illegal/inaccurate, but sustained intensity can diminish its effect and temporarily obscure the human story.
+- **66–70s** emotionally effective and recognizable Ryu face/scar smile, accurate small white original-dub `I'M FULL NOW.` around67–68s, then clean-caption-free Yuta reaction at69s; strong reward for staying. Preserve original native dub1x and this original-human ending rather than truncating it.
+
+### Viewer-first weighted score — hard distinction from previous QA8.6
+Scores under `docs/GENERATED_SHORT_SCORES.md` weights, based on visually inspected *actual uploaded v5.1 file*:
+| Component | Weight | Critical viewer score |
+|---|---:|---:|
+| Scroll-stop / first 2sec | 15% | **8.1** |
+| Premise clarity | 10% | **7.5** |
+| Story / argument coherence | 15% | **7.9** |
+| Pacing / retention | 20% | **7.2** |
+| Visual presentation / square framing | 10% | **8.2** |
+| Caption readability / flow | 10% | **8.4** |
+| Payoff / ending | 10% | **8.8** |
+| Originality / transformative creator value | 10% | **7.2** |
+| **Weighted overall** | **100%** | **7.9 / 10** (unrounded7.85) |
+
+Additional subjective diagnostics: **fight spectacle8.9; dessert highlight quality6.7; color/finish7.4**. Compared with previous v5 critical viewer7.6, v5.1 likely **~+0.3 points**, from identifiable actor hook and less time spent on exposition, **not** proven viewer-retention improvement. The previous **8.6 technical/sampled editorial v5** remains technically valid but does not establish audience appeal. No statistical/YouTube retention percentage may be inferred from this review.
+
+**Verdict `VIEWER_SCORE_BELOW_RELEASE_GATE`**: v5.1 IS fully rendered and technically reviewable, but **NOT a completed engagement-optimized publish master**. It fails mandatory ≥8.5 viewer total and ≥8.0 pacing. Do not promote this revision into `generated/final/`, claim production release acceptance, use a GPU upscaler to disguise storytelling issues, or delete immutable v5. Preserve v5.1 as A/B candidate. If user chooses another revision, work on **one surgical editorial follow-up**: show Ryu-vs-Yuta/conflict within first2 seconds, replace static eye/generic lines with a more specifically Ryu/Yuta tension-driven take, shorten *effects-only* footage without cutting original36–53 close combat, and review a source-aware localized dessert highlight treatment. Re-score only after actual completed v5.2. **No new render or publication authorized/performed by this viewer-scoring request.**
