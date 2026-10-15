@@ -496,7 +496,7 @@
     {
       "sceneOrder": 4,
       "startTimeSeconds": 1321.7,
-      "endTimeSeconds": 1323.17,
+      "endTimeSeconds": 1323.37,
       "framing": "SQUARE_CINEMA",
       "motion": "STATIC",
       "focusX": 0.5
@@ -584,7 +584,7 @@
     {
       "sceneOrder": 9,
       "startTimeSeconds": 1385.15,
-      "endTimeSeconds": 1388.55,
+      "endTimeSeconds": 1388.75,
       "framing": "SQUARE_CINEMA",
       "motion": "STATIC",
       "focusX": 0.52
@@ -616,7 +616,7 @@
     {
       "sceneOrder": 12,
       "startTimeSeconds": 1421.88,
-      "endTimeSeconds": 1424.758,
+      "endTimeSeconds": 1424.958,
       "framing": "SQUARE_CINEMA",
       "motion": "STATIC",
       "focusX": 0.48
@@ -624,7 +624,7 @@
     {
       "sceneOrder": 13,
       "startTimeSeconds": 1429.85,
-      "endTimeSeconds": 1432.08,
+      "endTimeSeconds": 1432.28,
       "framing": "SQUARE_CINEMA",
       "motion": "STATIC",
       "focusX": 0.35
