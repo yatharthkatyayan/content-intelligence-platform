@@ -350,7 +350,7 @@ class Source119UroV1DirectReviewedPromotionTests(unittest.TestCase):
                 self.req(**bad)
 
 
-class Source119UroV2DirectReviewedPromotionTests(unittest.TestCase):
+class Source119UroV3DirectReviewedPromotionTests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
@@ -358,52 +358,52 @@ class Source119UroV2DirectReviewedPromotionTests(unittest.TestCase):
         self.videos = root / "videos"
         self.videos.mkdir()
         self.final = root / "final"
-        self.bytes = b"new verified source119 Uro production v2 render with original audio"
+        self.bytes = b"new verified source119 Uro production v3 render with original audio"
         self.sha = hashlib.sha256(self.bytes).hexdigest()
-        (self.videos / promotion.SOURCE119_URO_V2_NAME).write_bytes(self.bytes)
+        (self.videos / promotion.SOURCE119_URO_V3_NAME).write_bytes(self.bytes)
 
     def req(self, **changes):
         data = {
             "sourceContentId": 119, "candidateIndex": 2,
-            "renderControlIssueNumber": 4309,
-            "renderRepoFile": promotion.SOURCE119_URO_V2_RENDER_REQUEST,
-            "sourceFileName": promotion.SOURCE119_URO_V2_NAME,
+            "renderControlIssueNumber": 4316,
+            "renderRepoFile": promotion.SOURCE119_URO_V3_RENDER_REQUEST,
+            "sourceFileName": promotion.SOURCE119_URO_V3_NAME,
             "expectedSha256": self.sha,
-            "qaEvidencePath": promotion.SOURCE119_URO_V2_QA,
+            "qaEvidencePath": promotion.SOURCE119_URO_V3_QA,
             "qaStatus": "PASS",
             "overallScore": 8.5, "hookScore": 8.7,
             "pacingScore": 8.3, "criticalDefects": False,
         }
         data.update(changes)
-        return PromoteSource119UroV2DirectReviewRequest(**data)
+        return PromoteSource119UroV3DirectReviewRequest(**data)
 
     def test_atomic_promotion_has_real_control_lineage_and_preserves_prior_master(self):
         self.final.mkdir()
         original_v5 = self.final / promotion.SOURCE119_RYU_V5_FINAL
         original_v5.write_bytes(b"previous accepted v5 immutable")
-        actual = promote_reviewed_source119_uro_v2_direct_render(
+        actual = promote_reviewed_source119_uro_v3_direct_render(
             self.req(), self.videos, self.final
         )
         self.assertEqual("PROMOTED", actual["status"])
         self.assertIsNone(actual["mediaJobId"])
         self.assertFalse(actual["youtubeUploadPerformed"])
-        self.assertEqual(4309, actual["renderControlIssueNumber"])
+        self.assertEqual(4316, actual["renderControlIssueNumber"])
         self.assertEqual(self.sha, actual["sha256"])
         self.assertEqual(b"previous accepted v5 immutable", original_v5.read_bytes())
-        new_file = self.final / promotion.SOURCE119_URO_V2_FINAL
+        new_file = self.final / promotion.SOURCE119_URO_V3_FINAL
         self.assertEqual(self.bytes, new_file.read_bytes())
-        self.assertEqual(self.bytes, (self.videos / promotion.SOURCE119_URO_V2_NAME).read_bytes())
+        self.assertEqual(self.bytes, (self.videos / promotion.SOURCE119_URO_V3_NAME).read_bytes())
         manifest = json.loads(Path(str(new_file) + ".json").read_text())
         self.assertEqual(self.sha, manifest["sha256"])
-        self.assertEqual(promotion.SOURCE119_URO_V2_QA, manifest["qaEvidencePath"])
-        repeat = promote_reviewed_source119_uro_v2_direct_render(
+        self.assertEqual(promotion.SOURCE119_URO_V3_QA, manifest["qaEvidencePath"])
+        repeat = promote_reviewed_source119_uro_v3_direct_render(
             self.req(), self.videos, self.final
         )
         self.assertEqual("ALREADY_PRESENT", repeat["status"])
 
     def test_tampered_source_or_wrong_hash_is_refused_before_copy(self):
         with self.assertRaises(HTTPException) as error:
-            promote_reviewed_source119_uro_v2_direct_render(
+            promote_reviewed_source119_uro_v3_direct_render(
                 self.req(expectedSha256="0" * 64), self.videos, self.final
             )
         self.assertEqual(409, error.exception.status_code)
