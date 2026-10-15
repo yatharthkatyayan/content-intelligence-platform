@@ -3022,5 +3022,56 @@ class FinalShortPromotionControlTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 app.command_to_call("media.final-short.promote", {**args, **bad})
 
+
+class Source119V57PromotionControlTests(unittest.TestCase):
+    def test_v57_repo_direct_render_promotion_requires_explicit_safe_qa(self):
+        args = {
+            "sourceContentId": 119,
+            "candidateIndex": 0,
+            "renderControlIssueNumber": 4238,
+            "renderRepoFile": (
+                "docs/short-production-runs/"
+                "2026-10-15-source119-ryu-v57-actor-first-publish-candidate.json"
+            ),
+            "sourceFileName": (
+                "source119-ryu-actor-first-vibrant-cinema-publish-review-v5-7.mp4"
+            ),
+            "expectedSha256": "a" * 64,
+            "qaEvidencePath": (
+                "docs/short-production-runs/"
+                "2026-10-15-source119-ryu-v57-publish-qa-run.md"
+            ),
+            "qaStatus": "PASS",
+            "overallScore": 8.5,
+            "hookScore": 8.7,
+            "pacingScore": 8.3,
+            "criticalDefects": False,
+        }
+        call = app.command_to_call(
+            "media.final-short.promote-source119-v57", args
+        )
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith(
+            "/api/v1/media/final-short/promote-source119-v57"
+        ))
+        self.assertEqual(args, call.body)
+        for bad in (
+            {"qaStatus": "HOLD"},
+            {"criticalDefects": True},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                app.command_to_call(
+                    "media.final-short.promote-source119-v57",
+                    {**args, **bad},
+                )
+        with self.assertRaises(ValueError):
+            missing = dict(args)
+            del missing["renderControlIssueNumber"]
+            app.command_to_call(
+                "media.final-short.promote-source119-v57",
+                missing,
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
