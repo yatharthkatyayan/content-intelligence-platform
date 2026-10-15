@@ -293,3 +293,142 @@ def promote_reviewed_source119_direct_render(
             pending.unlink(missing_ok=True)
     return {"status":status, **record,
             "manifestPath": "generated/final/" + manifest.name}
+
+
+# v5.7 is another DIRECT GitHub-control creative render, not a database media job.
+# Keep the older, SHA-pinned v5 export contract above fully intact.
+SOURCE119_RYU_V57_NAME = (
+    "source119-ryu-actor-first-vibrant-cinema-publish-review-v5-7.mp4"
+)
+SOURCE119_RYU_V57_FINAL = (
+    "source119-ryu-actor-first-vibrant-cinema-final-v5-7.mp4"
+)
+SOURCE119_RYU_V57_ISSUE = 4238
+SOURCE119_RYU_V57_RENDER_REQUEST = (
+    "docs/short-production-runs/"
+    "2026-10-15-source119-ryu-v57-actor-first-publish-candidate.json"
+)
+SOURCE119_RYU_V57_QA = (
+    "docs/short-production-runs/"
+    "2026-10-15-source119-ryu-v57-publish-qa-run.md"
+)
+
+
+class PromoteSource119V57DirectReviewRequest(BaseModel):
+    """V5.7-specific receipt and QA gate, no invented persisted media job."""
+
+    sourceContentId: Literal[119]
+    candidateIndex: Literal[0]
+    renderControlIssueNumber: Literal[4238]
+    renderRepoFile: Literal[
+        "docs/short-production-runs/2026-10-15-source119-ryu-v57-actor-first-publish-candidate.json"
+    ]
+    sourceFileName: Literal[
+        "source119-ryu-actor-first-vibrant-cinema-publish-review-v5-7.mp4"
+    ]
+    expectedSha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
+    qaEvidencePath: Literal[
+        "docs/short-production-runs/2026-10-15-source119-ryu-v57-publish-qa-run.md"
+    ]
+    qaStatus: Literal["PASS"]
+    overallScore: float = Field(ge=8.5, le=10, allow_inf_nan=False)
+    hookScore: float = Field(ge=8, le=10, allow_inf_nan=False)
+    pacingScore: float = Field(ge=8, le=10, allow_inf_nan=False)
+    criticalDefects: Literal[False]
+    expectedExistingSha256: str | None = Field(
+        default=None, pattern=r"^[0-9a-fA-F]{64}$"
+    )
+
+
+def promote_reviewed_source119_v57_direct_render(
+    request: PromoteSource119V57DirectReviewRequest,
+    video_root: Path,
+    final_root: Path,
+) -> dict:
+    """Atomically promote ONLY the hash-matched, QA-approved v5.7 render."""
+    root = Path(video_root).resolve()
+    source = root / SOURCE119_RYU_V57_NAME
+    if source.is_symlink() or not source.is_file():
+        raise HTTPException(404, "Exact reviewed source119 v5.7 MP4 not found")
+    source_sha = _sha(source)
+    if source_sha.lower() != request.expectedSha256.lower():
+        raise HTTPException(409, "Source119 v5.7 full-file SHA does not match QA")
+
+    final_root = Path(final_root)
+    if final_root.is_symlink():
+        raise HTTPException(400, "Final folder may not be a symlink")
+    final_root.mkdir(parents=True, exist_ok=True)
+    final_root = final_root.resolve()
+    target = final_root / SOURCE119_RYU_V57_FINAL
+    manifest = final_root / f"{SOURCE119_RYU_V57_FINAL}.json"
+    if target.is_symlink() or manifest.is_symlink():
+        raise HTTPException(400, "Final artifact may not be symlinked")
+    existing_sha = _sha(target) if target.exists() else None
+    if existing_sha and existing_sha != source_sha:
+        if (
+            request.expectedExistingSha256 is None
+            or request.expectedExistingSha256.lower() != existing_sha
+        ):
+            raise HTTPException(409, "Different final exists; exact overwrite SHA required")
+
+    status = "ALREADY_PRESENT" if existing_sha == source_sha else "PROMOTED"
+    if status == "PROMOTED":
+        pending = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                "wb", dir=final_root, prefix=".source119-v57-final-",
+                suffix=".tmp", delete=False
+            ) as out:
+                pending = Path(out.name)
+                with source.open("rb") as inp:
+                    shutil.copyfileobj(inp, out, length=1024 * 1024)
+                out.flush()
+                os.fsync(out.fileno())
+            if _sha(pending) != source_sha:
+                raise HTTPException(409, "Copied v5.7 final full-file SHA mismatch")
+            os.replace(pending, target)
+        finally:
+            if pending is not None:
+                pending.unlink(missing_ok=True)
+
+    record = {
+        "filePath": "generated/final/" + SOURCE119_RYU_V57_FINAL,
+        "sourceFilePath": "generated/videos/" + SOURCE119_RYU_V57_NAME,
+        "sha256": source_sha,
+        "sizeBytes": target.stat().st_size,
+        "sourceContentId": 119,
+        "candidateIndex": 0,
+        "renderProvenanceType": "GITHUB_CONTROL_REPO_CREATIVE_RENDER",
+        "renderControlIssueNumber": SOURCE119_RYU_V57_ISSUE,
+        "renderRepoFile": SOURCE119_RYU_V57_RENDER_REQUEST,
+        "mediaJobId": None,
+        "qaStatus": "PASS",
+        "qaScores": {
+            "overall": request.overallScore,
+            "hook": request.hookScore,
+            "pacing": request.pacingScore,
+        },
+        "qaEvidencePath": SOURCE119_RYU_V57_QA,
+        "previousFinalSha256": existing_sha if existing_sha != source_sha else None,
+        "exportedAt": datetime.now(timezone.utc).isoformat(),
+        "youtubeUploadPerformed": False,
+        "rightsApprovalGuaranteed": False,
+    }
+    pending = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w", encoding="utf8", dir=final_root,
+            prefix=".source119-v57-manifest-", suffix=".tmp", delete=False
+        ) as out:
+            pending = Path(out.name)
+            json.dump(record, out, indent=2, ensure_ascii=False)
+            out.write("\n")
+        os.replace(pending, manifest)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
+    return {
+        "status": status,
+        **record,
+        "manifestPath": "generated/final/" + manifest.name,
+    }
