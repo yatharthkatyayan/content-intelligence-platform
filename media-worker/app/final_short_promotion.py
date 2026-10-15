@@ -535,7 +535,7 @@ def promote_reviewed_source119_uro_v1_direct_render(
         "sha256": source_sha,
         "sizeBytes": target.stat().st_size,
         "sourceContentId": 119,
-        "candidateIndex": 0,
+        "candidateIndex": 2,
         "renderProvenanceType": "GITHUB_CONTROL_REPO_CREATIVE_RENDER",
         "renderControlIssueNumber": SOURCE119_URO_V1_ISSUE,
         "renderRepoFile": SOURCE119_URO_V1_RENDER_REQUEST,
