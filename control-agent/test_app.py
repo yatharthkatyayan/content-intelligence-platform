@@ -3123,23 +3123,23 @@ class Source119UroV1PromotionControlTests(unittest.TestCase):
             )
 
 
-class Source119UroV2PromotionControlTests(unittest.TestCase):
-    def test_uro_v2_repo_direct_render_promotion_requires_explicit_safe_qa(self):
+class Source119UroV3PromotionControlTests(unittest.TestCase):
+    def test_uro_v3_repo_direct_render_promotion_requires_explicit_safe_qa(self):
         args = {
             "sourceContentId": 119,
             "candidateIndex": 2,
-            "renderControlIssueNumber": 4309,
+            "renderControlIssueNumber": 4316,
             "renderRepoFile": (
                 "docs/short-production-runs/"
-                "2026-10-16-source119-uro-ancient-grudge-production-v2.json"
+                "2026-10-16-source119-uro-ancient-grudge-production-v3.json"
             ),
             "sourceFileName": (
-                "source119-uro-ancient-grudge-cinematic-production-v2.mp4"
+                "source119-uro-ancient-grudge-cinematic-production-v3.mp4"
             ),
             "expectedSha256": "a" * 64,
             "qaEvidencePath": (
                 "docs/short-production-runs/"
-                "2026-10-16-source119-uro-v2-actual-production-qa.md"
+                "2026-10-16-source119-uro-v3-actual-production-qa.md"
             ),
             "qaStatus": "PASS",
             "overallScore": 8.5,
@@ -3148,11 +3148,11 @@ class Source119UroV2PromotionControlTests(unittest.TestCase):
             "criticalDefects": False,
         }
         call = app.command_to_call(
-            "media.final-short.promote-source119-uro-v2", args
+            "media.final-short.promote-source119-uro-v3", args
         )
         self.assertEqual("POST", call.method)
         self.assertTrue(call.url.endswith(
-            "/api/v1/media/final-short/promote-source119-uro-v2"
+            "/api/v1/media/final-short/promote-source119-uro-v3"
         ))
         self.assertEqual(args, call.body)
         for bad in (
@@ -3161,14 +3161,14 @@ class Source119UroV2PromotionControlTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 app.command_to_call(
-                    "media.final-short.promote-source119-uro-v2",
+                    "media.final-short.promote-source119-uro-v3",
                     {**args, **bad},
                 )
         with self.assertRaises(ValueError):
             missing = dict(args)
             del missing["renderControlIssueNumber"]
             app.command_to_call(
-                "media.final-short.promote-source119-uro-v2",
+                "media.final-short.promote-source119-uro-v3",
                 missing,
             )
 
