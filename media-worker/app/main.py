@@ -8741,6 +8741,8 @@ from .final_short_promotion import PromoteFinalShortRequest, promote_final_short
 from .final_short_promotion import (
     PromoteSource119DirectReviewRequest,
     promote_reviewed_source119_direct_render,
+    PromoteSource119V57DirectReviewRequest,
+    promote_reviewed_source119_v57_direct_render,
 )
 
 
@@ -8755,6 +8757,15 @@ def promote_qa_approved_source119_direct_review(
 ):
     """Explicit source119 direct-render provenance; do not fake media job IDs."""
     return promote_reviewed_source119_direct_render(
+        request, VIDEO_DIR, MEDIA_ROOT / "final"
+    )
+
+@app.post("/api/v1/media/final-short/promote-source119-v57")
+def promote_qa_approved_source119_v57_direct_review(
+    request: PromoteSource119V57DirectReviewRequest,
+):
+    """Only exact SHA-reviewed source119 v5.7; no fake DB job or YouTube write."""
+    return promote_reviewed_source119_v57_direct_render(
         request, VIDEO_DIR, MEDIA_ROOT / "final"
     )
 
