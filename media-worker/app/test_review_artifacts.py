@@ -251,7 +251,7 @@ class ReviewArtifactTests(unittest.TestCase):
                 patch.object(review_artifacts, "probe_local_episode", return_value=probe),
             ):
                 result = review_artifacts._metadata_for(
-                    "GENERATED_VIDEO", video.name
+                    "GENERATED_VIDEO", video.name, include_full_sha256=True
                 )
         self.assertEqual(4.621, result.durationSeconds)
         self.assertEqual(hashlib.sha256(b"not-a-real-file").hexdigest(), result.fullSha256)
