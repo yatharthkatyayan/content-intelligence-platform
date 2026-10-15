@@ -312,7 +312,7 @@ class Source119UroV1DirectReviewedPromotionTests(unittest.TestCase):
         self.assertEqual("PROMOTED", actual["status"])
         self.assertIsNone(actual["mediaJobId"])
         self.assertFalse(actual["youtubeUploadPerformed"])
-        self.assertEqual(4238, actual["renderControlIssueNumber"])
+        self.assertEqual(4288, actual["renderControlIssueNumber"])
         self.assertEqual(self.sha, actual["sha256"])
         self.assertEqual(b"previous accepted v5 immutable", original_v5.read_bytes())
         new_file = self.final / promotion.SOURCE119_URO_V1_FINAL
