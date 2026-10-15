@@ -571,40 +571,40 @@ def promote_reviewed_source119_uro_v1_direct_render(
         "manifestPath": "generated/final/" + manifest.name,
     }
 
-# Uro production v2 is another DIRECT GitHub-control creative render, not a database media job.
+# Uro production v3 is another DIRECT GitHub-control creative render, not a database media job.
 # Keep the older, SHA-pinned v5 export contract above fully intact.
-SOURCE119_URO_V2_NAME = (
-    "source119-uro-ancient-grudge-cinematic-production-v2.mp4"
+SOURCE119_URO_V3_NAME = (
+    "source119-uro-ancient-grudge-cinematic-production-v3.mp4"
 )
-SOURCE119_URO_V2_FINAL = (
-    "source119-uro-ancient-grudge-cinematic-final-v2.mp4"
+SOURCE119_URO_V3_FINAL = (
+    "source119-uro-ancient-grudge-cinematic-final-v3.mp4"
 )
-SOURCE119_URO_V2_ISSUE = 4309
-SOURCE119_URO_V2_RENDER_REQUEST = (
+SOURCE119_URO_V3_ISSUE = 4316
+SOURCE119_URO_V3_RENDER_REQUEST = (
     "docs/short-production-runs/"
-    "2026-10-16-source119-uro-ancient-grudge-production-v2.json"
+    "2026-10-16-source119-uro-ancient-grudge-production-v3.json"
 )
-SOURCE119_URO_V2_QA = (
+SOURCE119_URO_V3_QA = (
     "docs/short-production-runs/"
-    "2026-10-16-source119-uro-v2-actual-production-qa.md"
+    "2026-10-16-source119-uro-v3-production-final-qa.md"
 )
 
 
-class PromoteSource119UroV2DirectReviewRequest(BaseModel):
-    """Uro V2-specific receipt and QA gate, no invented persisted media job."""
+class PromoteSource119UroV3DirectReviewRequest(BaseModel):
+    """Uro V3-specific receipt and QA gate, no invented persisted media job."""
 
     sourceContentId: Literal[119]
     candidateIndex: Literal[2]
-    renderControlIssueNumber: Literal[4309]
+    renderControlIssueNumber: Literal[4316]
     renderRepoFile: Literal[
-        "docs/short-production-runs/2026-10-16-source119-uro-ancient-grudge-production-v2.json"
+        "docs/short-production-runs/2026-10-16-source119-uro-ancient-grudge-production-v3.json"
     ]
     sourceFileName: Literal[
-        "source119-uro-ancient-grudge-cinematic-production-v2.mp4"
+        "source119-uro-ancient-grudge-cinematic-production-v3.mp4"
     ]
     expectedSha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
     qaEvidencePath: Literal[
-        "docs/short-production-runs/2026-10-16-source119-uro-v2-actual-production-qa.md"
+        "docs/short-production-runs/2026-10-16-source119-uro-v3-production-final-qa.md"
     ]
     qaStatus: Literal["PASS"]
     overallScore: float = Field(ge=8.5, le=10, allow_inf_nan=False)
@@ -616,27 +616,27 @@ class PromoteSource119UroV2DirectReviewRequest(BaseModel):
     )
 
 
-def promote_reviewed_source119_uro_v2_direct_render(
-    request: PromoteSource119UroV2DirectReviewRequest,
+def promote_reviewed_source119_uro_v3_direct_render(
+    request: PromoteSource119UroV3DirectReviewRequest,
     video_root: Path,
     final_root: Path,
 ) -> dict:
-    """Atomically promote ONLY the hash-matched, QA-approved Uro production v2 render."""
+    """Atomically promote ONLY the hash-matched, QA-approved Uro production v3 render."""
     root = Path(video_root).resolve()
-    source = root / SOURCE119_URO_V2_NAME
+    source = root / SOURCE119_URO_V3_NAME
     if source.is_symlink() or not source.is_file():
-        raise HTTPException(404, "Exact reviewed source119 Uro production v2 MP4 not found")
+        raise HTTPException(404, "Exact reviewed source119 Uro production v3 MP4 not found")
     source_sha = _sha(source)
     if source_sha.lower() != request.expectedSha256.lower():
-        raise HTTPException(409, "Source119 Uro production v2 full-file SHA does not match QA")
+        raise HTTPException(409, "Source119 Uro production v3 full-file SHA does not match QA")
 
     final_root = Path(final_root)
     if final_root.is_symlink():
         raise HTTPException(400, "Final folder may not be a symlink")
     final_root.mkdir(parents=True, exist_ok=True)
     final_root = final_root.resolve()
-    target = final_root / SOURCE119_URO_V2_FINAL
-    manifest = final_root / f"{SOURCE119_URO_V2_FINAL}.json"
+    target = final_root / SOURCE119_URO_V3_FINAL
+    manifest = final_root / f"{SOURCE119_URO_V3_FINAL}.json"
     if target.is_symlink() or manifest.is_symlink():
         raise HTTPException(400, "Final artifact may not be symlinked")
     existing_sha = _sha(target) if target.exists() else None
@@ -652,7 +652,7 @@ def promote_reviewed_source119_uro_v2_direct_render(
         pending = None
         try:
             with tempfile.NamedTemporaryFile(
-                "wb", dir=final_root, prefix=".source119-uro-v2-final-",
+                "wb", dir=final_root, prefix=".source119-uro-v3-final-",
                 suffix=".tmp", delete=False
             ) as out:
                 pending = Path(out.name)
@@ -661,22 +661,22 @@ def promote_reviewed_source119_uro_v2_direct_render(
                 out.flush()
                 os.fsync(out.fileno())
             if _sha(pending) != source_sha:
-                raise HTTPException(409, "Copied Uro production v2 final full-file SHA mismatch")
+                raise HTTPException(409, "Copied Uro production v3 final full-file SHA mismatch")
             os.replace(pending, target)
         finally:
             if pending is not None:
                 pending.unlink(missing_ok=True)
 
     record = {
-        "filePath": "generated/final/" + SOURCE119_URO_V2_FINAL,
-        "sourceFilePath": "generated/videos/" + SOURCE119_URO_V2_NAME,
+        "filePath": "generated/final/" + SOURCE119_URO_V3_FINAL,
+        "sourceFilePath": "generated/videos/" + SOURCE119_URO_V3_NAME,
         "sha256": source_sha,
         "sizeBytes": target.stat().st_size,
         "sourceContentId": 119,
         "candidateIndex": 2,
         "renderProvenanceType": "GITHUB_CONTROL_REPO_CREATIVE_RENDER",
-        "renderControlIssueNumber": SOURCE119_URO_V2_ISSUE,
-        "renderRepoFile": SOURCE119_URO_V2_RENDER_REQUEST,
+        "renderControlIssueNumber": SOURCE119_URO_V3_ISSUE,
+        "renderRepoFile": SOURCE119_URO_V3_RENDER_REQUEST,
         "mediaJobId": None,
         "qaStatus": "PASS",
         "qaScores": {
@@ -684,7 +684,7 @@ def promote_reviewed_source119_uro_v2_direct_render(
             "hook": request.hookScore,
             "pacing": request.pacingScore,
         },
-        "qaEvidencePath": SOURCE119_URO_V2_QA,
+        "qaEvidencePath": SOURCE119_URO_V3_QA,
         "previousFinalSha256": existing_sha if existing_sha != source_sha else None,
         "exportedAt": datetime.now(timezone.utc).isoformat(),
         "youtubeUploadPerformed": False,
@@ -694,7 +694,7 @@ def promote_reviewed_source119_uro_v2_direct_render(
     try:
         with tempfile.NamedTemporaryFile(
             "w", encoding="utf8", dir=final_root,
-            prefix=".source119-uro-v2-manifest-", suffix=".tmp", delete=False
+            prefix=".source119-uro-v3-manifest-", suffix=".tmp", delete=False
         ) as out:
             pending = Path(out.name)
             json.dump(record, out, indent=2, ensure_ascii=False)
