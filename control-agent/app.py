@@ -169,7 +169,7 @@ MUTATING_ACTIONS = {
     "media.final-short.promote-source119-reviewed",
     "media.final-short.promote-source119-v57",
     "media.final-short.promote-source119-uro-v1",
-    "media.final-short.promote-source119-uro-v2",
+    "media.final-short.promote-source119-uro-v3",
     "media.generated-video-access-ensure",
     "episode.analysis-proxy-remote-ensure",
     "episode.analysis-proxy-remote-delete",
@@ -4041,7 +4041,7 @@ def command_to_call(
             payload,
         )
 
-    if action == "media.final-short.promote-source119-uro-v2":
+    if action == "media.final-short.promote-source119-uro-v3":
         fields = (
             "sourceContentId", "candidateIndex", "renderControlIssueNumber",
             "renderRepoFile", "sourceFileName", "expectedSha256",
@@ -4050,16 +4050,16 @@ def command_to_call(
         )
         for field in fields:
             if field not in args:
-                raise ValueError("Source119 Uro v2 final approval requires " + field)
+                raise ValueError("Source119 Uro v3 final approval requires " + field)
         if args.get("qaStatus") != "PASS" or args.get("criticalDefects") is not False:
-            raise ValueError("Source119 Uro v2 requires QA PASS and zero critical defects")
+            raise ValueError("Source119 Uro v3 requires QA PASS and zero critical defects")
         payload = {key: args[key] for key in fields}
         existing = args.get("expectedExistingSha256")
         if existing is not None:
             payload["expectedExistingSha256"] = str(existing)
         return HttpCall(
             "POST",
-            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/final-short/promote-source119-uro-v2",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/final-short/promote-source119-uro-v3",
             payload,
         )
 
