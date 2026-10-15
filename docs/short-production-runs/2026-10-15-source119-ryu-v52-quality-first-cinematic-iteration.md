@@ -49,3 +49,41 @@ To actually repair the **evidence-proven 5–7s fog shot** rather than stop afte
 - Move only scene2's muted video source range from1276.735–1281.4 into the actor-eye **1279.2–1283.2** close shot, already seen in [original source #4173](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4173) at1279.967 (both Yuta/Ryu faces in editorial eye-split). Keep exact approved VO/caption, shorten window from4.665 to4.0s and its one square camera edit accordingly. Do not add unchecked original speech because this moving footage plays MUTED under original creator Kokoro.
 - Trim ONLY opening effects montage from source1284.5–1291.2 to1284.5–1288.33, stopping at verified authentic original animated **source shot boundary1288.33** from #4173 rather than an arbitrary half-strike. Preserve source audio1x for this FX-only window, not a truncated actor utterance.
 - Expected runtime slightly shorter but **not a duration target**; objective is more recognizable character-centric emotion/interaction and less faceless spectacle within first15s. All major fight anchors uncut, no new public posting, original v5 immutable. Run one idempotent local v5.3 render and inspect first8s/fight/native caption/reaction + technical A/V before any editorial score or final promotion.
+
+
+## 2026-10-15 v5.3 — ACTUAL COMPLETED local QA and current best revised candidate
+
+**Final chosen available review revision in this turn:** `generated/videos/source119-ryu-rivalry-momentum-true-square-review-v5-3.mp4` (NOT `generated/final`). Guarded idempotent direct GitHub-control [#4185](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4185) returned **HTTP200**, reported created `filePath` and approximate64s; not a fabricated persisted mediaJobId. Original v5 final and v5.1/v5.2 trials remain untouched; no paid GPU, R2 or YouTube write.
+
+### Technical verified on actual v5.3
+
+| Gate | Real receipt | Finding |
+|---|---|---|
+| Exact file metadata | [#4186](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4186) HTTP200 | 1080×1080 true square, 24000/1001fps, **63.584sec**,**52,791,096 bytes**, audio present, video starts.021s; decoded audio0–63.402s |
+| Audio packet continuity | [#4187](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4187) HTTP200 | AAC48k **2,973 packets, 0 positive gaps/0 negative overlaps**, decoded63.4027s; last packet shortened0.000666s typical end padding, tail not silent (−17.4dB measured window) |
+| Mastering | [#4188](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4188) HTTP200 | **−13.97LUFS, −1.60dBTP**, near target, no gratuitous remaster |
+| Opening actual decoded footage | [#4189](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4189) HTTP200 | at1.251s Ryu pointing and compact creator `RYU WAITED FOUR CENTURIES.`;3.420s Yuta face matching verified original dub `JUST THIS ONCE.`;5.881s actual 1:1 split-screen close-up faces with orange `SURVIVE THIS.`—**specific fog issue from v5.2 fixed**;8.800s multicolor clash, natural cut into original Granite around12.283s. No random portrait/wide ratio switching |
+| Rika / dessert / physical fight | [#4190](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4190), [#4191](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4191) HTTP200 | ~17–25s playful/source-grounded Ryu/Rika commentary and distinct safe-lower orange captions; ~27–31.2s native source `dessert` original white dialogue captions intact; unchanged original Yuta/Ryu hand-to-hand approx32–51s, readable close face and authentic tight acting, Ryu reaction. 1450.407–1460 giant light blast source remains overexposed/scale-wide for aesthetic reason, not fixed by deceptive post-upscale |
+| Original climax and ending | [#4192](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4192) HTTP200 | 54.054s original large-scale cyan climax,56.452 Ryu creator line below face,58.121 Yuta impact,60.331/61.770 Ryu smiling and correct native `I'M FULL NOW.` on Ryu,62.896 clean **un-captioned Yuta reaction**. Neither authorial payoff nor caption owner carries over incorrectly |
+| Source P05 invariants | [v5.3 authored JSON](2026-10-15-source119-ryu-v53-actor-first-tight-source-plan.json) vs v5.2 v5.1 | source actor19 exact word-clock entries **identical**, original fight source `1433.015–1448.700` and `1450.407–1460` unchanged, source final `1488.6–1491.49` + `1491.49–1492.5` identical, same confirmed square-safe source/narrator caption renderer |
+
+Review fingerprint `4238de4794bf03e5fc241ce0459f7fe6ca2ad183f74ccab096fc51adb1c049a7` is the worker's `review.metadata.artifactFingerprint`, **not** a SHA256 digest of the entire MP4; full content hash not independently computed at this checkpoint and must not be invented. No full human-style 63.6s source/narrator audio audition; technical audio/AAC and sampled video do not prove all perceived transitions/timing. Third-party anime media and creator commentary do not guarantee rights/Content ID exclusion.
+
+### Critical audience-first scored provisional result, distinct from technical QA
+
+Model-led **sampled-visual editorial** (not measured YouTube retention or uninterrupted full audiovisual viewer review) weighted by `docs/GENERATED_SHORT_SCORES.md`:
+| Component | Weight | v5.3 score /10 |
+|---|---:|---:|
+| First two seconds / stop scroll | 15% | **8.7** |
+| Premise clarity Ryu vs Yuta | 10% | **8.3** |
+| Coherence and emotional argument | 15% | **8.4** |
+| Pacing / likely engagement | 20% | **8.1** |
+| Square framing/camera | 10% | **8.3** |
+| Compact captions / flow | 10% | **8.5** |
+| Ryu smile / final payoff | 10% | **8.9** |
+| Distinct original interpretation | 10% | **7.9** |
+| **Weighted overall (provisional)** | **100%** | **8.4** (raw8.375) |
+
+Compared with **v5.1 independent 7.9/10 viewer sampled/full uploaded visual review**, v5.3 is more legible/actor-focused in first8 seconds, has less uninterrupted unexplained FX, character-relevant VO, and keeps source action intact. **Do not claim a measured +0.5 retention gain**; this is qualitative model-led A/B comparison with different evidence completeness. v5.2 was intermediate66.462s technical good but objectively worse source1277 fog moment, so current strongest proven finished file is v5.3. Diminishing improvements now remain in the inherently high-key anime dessert and source original blue-white final beam—avoid automatic AI/grade experiments with no grounded benefit.
+
+**Disposition:** `LOCAL_V53_REVIEW_RENDERED_TECHNICAL_QA_PASS_EDITORIAL_PROVISIONAL_8_4`, versus release threshold overall≥8.5 and user full audiovisual playback + rights decision; **not** `FINAL_APPROVED` and **NOT PROMOTED**. No unsafe bypass of v5-pinned direct-render final exporter; original v5 final remains immutable. User directly opens local `generated/videos/source119-ryu-rivalry-momentum-true-square-review-v5-3.mp4`. If user finds an actual audible issue, return to owning P05 audio phase and fix exact utterance/PTS, not a duplicate broad pass. If user requests further cut revisions, use genuine source/engagement evidence, not shorter-for-60 or arbitrary 8.5 scoring. Current user request to improve and render has delivered a real completed high-quality candidate and technical results; external manual YouTube release remains user-only.
