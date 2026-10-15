@@ -8743,6 +8743,8 @@ from .final_short_promotion import (
     promote_reviewed_source119_direct_render,
     PromoteSource119V57DirectReviewRequest,
     promote_reviewed_source119_v57_direct_render,
+    PromoteSource119UroV1DirectReviewRequest,
+    promote_reviewed_source119_uro_v1_direct_render,
 )
 
 
@@ -8768,4 +8770,14 @@ def promote_qa_approved_source119_v57_direct_review(
     return promote_reviewed_source119_v57_direct_render(
         request, VIDEO_DIR, MEDIA_ROOT / "final"
     )
+
+@app.post("/api/v1/media/final-short/promote-source119-uro-v1")
+def promote_qa_approved_source119_uro_v1_direct_review(
+    request: PromoteSource119UroV1DirectReviewRequest,
+):
+    """Hash/QA-pinned Uro production Short final local copy; never YouTube."""
+    return promote_reviewed_source119_uro_v1_direct_render(
+        request, VIDEO_DIR, MEDIA_ROOT / "final"
+    )
+
 
