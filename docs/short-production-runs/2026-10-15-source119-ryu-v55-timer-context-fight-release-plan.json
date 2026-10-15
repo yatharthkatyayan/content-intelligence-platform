@@ -591,30 +591,6 @@
       "focusX": 0.6
     },
     {
-      "sceneOrder": 9,
-      "startTimeSeconds": 1382.9,
-      "endTimeSeconds": 1385.15,
-      "framing": "SQUARE_CINEMA",
-      "motion": "STATIC",
-      "focusX": 0.48
-    },
-    {
-      "sceneOrder": 9,
-      "startTimeSeconds": 1385.15,
-      "endTimeSeconds": 1386.314,
-      "framing": "SQUARE_CINEMA",
-      "motion": "STATIC",
-      "focusX": 0.52
-    },
-    {
-      "sceneOrder": 10,
-      "startTimeSeconds": 1386.114,
-      "endTimeSeconds": 1388.75,
-      "framing": "SQUARE_CINEMA",
-      "motion": "STATIC",
-      "focusX": 0.52
-    },
-    {
       "sceneOrder": 11,
       "startTimeSeconds": 1395.2,
       "endTimeSeconds": 1397.479,
