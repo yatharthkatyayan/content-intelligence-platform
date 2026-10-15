@@ -8744,7 +8744,9 @@ from .final_short_promotion import (
     PromoteSource119V57DirectReviewRequest,
     promote_reviewed_source119_v57_direct_render,
     PromoteSource119UroV1DirectReviewRequest,
+    PromoteSource119UroV2DirectReviewRequest,
     promote_reviewed_source119_uro_v1_direct_render,
+    promote_reviewed_source119_uro_v2_direct_render,
 )
 
 
@@ -8768,6 +8770,16 @@ def promote_qa_approved_source119_v57_direct_review(
 ):
     """Only exact SHA-reviewed source119 v5.7; no fake DB job or YouTube write."""
     return promote_reviewed_source119_v57_direct_render(
+        request, VIDEO_DIR, MEDIA_ROOT / "final"
+    )
+
+
+@app.post("/api/v1/media/final-short/promote-source119-uro-v2")
+def promote_qa_approved_source119_uro_v2_direct_review(
+    request: PromoteSource119UroV2DirectReviewRequest,
+):
+    """Promote ONLY exact SHA-reviewed Uro v2, never old v1 or YouTube."""
+    return promote_reviewed_source119_uro_v2_direct_render(
         request, VIDEO_DIR, MEDIA_ROOT / "final"
     )
 
