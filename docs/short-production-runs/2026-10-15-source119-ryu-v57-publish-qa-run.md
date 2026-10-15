@@ -29,3 +29,9 @@ Latest working branch `feature/engagement-bait-cross-episode-render`, at entry h
 - Copyright/Content ID/rights and actual viewer retention remain uncertain; actual Studio Checks are user responsibility.
 
 **STATUS:** v5.7 creative plan PREPARED / QA pending; render not yet submitted at this checkpoint.
+
+## Render submission and queued actual-media QA
+
+- **One** GitHub allowlisted direct creative render [#4238](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4238) with idempotency key `source119-v57-actor-first-rich-color-final-run-20261015` against versioned v5.7 plan. Last observed `CONTENT CONTROL PROCESSING` (not yet proof of artifact completion). Do **not** submit a duplicate. Existing all-source video preprocessing and direct v5.6 completed render are untouched.
+- Seven exact read-only QA operations are queued to execute after the serial creative render: [#4239](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4239) final real metadata; [#4240](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4240) AAC packet/PTS; [#4241](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4241) loudness/true peak; [#4242–#4245](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4242) four bounded decoded moving-shot frame inspections along the timeline. These are pending, not QA PASS.
+- Manual-YouTube publication metadata prepared only as **DRAFT** in `docs/short-production-runs/2026-10-15-source119-ryu-v57-manual-youtube-release-draft.json`; Studio upload is always user-only. No paid compute, R2 transport, automated video upload or rights-cleared publication claim.
