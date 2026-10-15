@@ -1,0 +1,598 @@
+{
+  "schema": "episode-cinematic-candidate-catalog/v1-next-short-priority-still-and-indexed-shot-evidence",
+  "sourceContentId": 119,
+  "episode": "Jujutsu Kaisen S03E12 (English Dub)",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "proxy": {
+    "artifactId": "anime-analysis-068449ae7f6024cd-7c80c32d4d.mp4",
+    "artifactFingerprint": "2c5ec99a4395d2472cde6a94eb08bb19b3ef2b5f6c409083cd5ebef49e670fd8",
+    "durationSeconds": 1710.059,
+    "resolution": "854x480",
+    "frameRate": "24000/1001",
+    "audioPresent": true
+  },
+  "audit": {
+    "date": "2026-10-13",
+    "phase": "P02 early visual feasibility",
+    "status": "DEEP_BOUNDED_FRAME_AND_CACHED_SHOT_EVIDENCE_ONLY_FULL_MOVING_AUDIO_WATCH_NOT_VERIFIED",
+    "samples": 96,
+    "coveredSampleWindows": [
+      [
+        0,
+        150
+      ],
+      [
+        150,
+        300
+      ],
+      [
+        300,
+        450
+      ],
+      [
+        450,
+        600
+      ],
+      [
+        600,
+        750
+      ],
+      [
+        750,
+        900
+      ],
+      [
+        900,
+        1050
+      ],
+      [
+        1050,
+        1200
+      ],
+      [
+        1200,
+        1350
+      ],
+      [
+        1350,
+        1500
+      ],
+      [
+        1500,
+        1620
+      ],
+      [
+        1620,
+        1710
+      ]
+    ],
+    "controlIssueNumbers": [
+      3675,
+      3676,
+      3677,
+      3678,
+      3679,
+      3680,
+      3681,
+      3682,
+      3683,
+      3684,
+      3685,
+      3686,
+      4263,
+      4264,
+      4265,
+      4266,
+      4267,
+      4268,
+      4269,
+      4270,
+      4271,
+      4272,
+      4273,
+      4274,
+      4275,
+      4276,
+      3397
+    ],
+    "controlMetadataIssue": 3674,
+    "directModelAudioListening": false,
+    "directContinuousVideoViewing": false,
+    "sourceNativeAudioExists": true,
+    "hardEvidenceLimitation": "The tool yields real JPEG frame samples, not continuous video or model-consumable audio. Historical P03 captions can provide context, but are not an audiovisual watch. Never qualify an 8.5+ Short from these data alone.",
+    "verifiedLiveP03": {
+      "status": "READY",
+      "readyForProduction": true,
+      "wordCount": 1733,
+      "spanCount": 186,
+      "ambiguousSpanCount": 0,
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "controlIssueNumber": 4264
+    },
+    "verifiedLiveProxy": {
+      "durationSeconds": 1710.059,
+      "resolution": "854x480",
+      "audioPresent": true,
+      "controlIssueNumber": 4265
+    },
+    "reusedVideoShotIndex": {
+      "controlIssueNumber": 3397,
+      "editCount": 455,
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "method": "reused persisted original-source shot edit list; no new preprocessing"
+    },
+    "additionalDeepEvidenceMode": "Six cached-proxy bounded still reviews (18 frames each or fewer) and original indexed English-dub textual context. Each result shows individual exact source timestamps, not native continuous playback; no direct audio listening claim."
+  },
+  "discoveryThresholdRecommended": 8.5,
+  "scoreEvidenceState": "NON_RYU_CANDIDATES_NOT_QUALIFIED_NO_AUTHENTIC_CONTINUOUS_AUDIOVISUAL_WATCH",
+  "candidates": [
+    {
+      "id": "119-CIN-01",
+      "label": "Yuta faces Kurourushi",
+      "genres": [
+        "ACTION",
+        "DREAD",
+        "CHARACTER_PRESENCE"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 87,
+          "end": 135
+        },
+        {
+          "start": 150,
+          "end": 290
+        }
+      ],
+      "observedSamples": [
+        101.018,
+        113.134,
+        154.454,
+        195.612,
+        209.564,
+        251.418,
+        278.82
+      ],
+      "observed": "Yuta closes on a giant curse; imagery includes white streaking strikes, aerial falls, eye/face reaction and the threatening insect form.",
+      "hypothesis": "Can Yuta's physical decision and dangerous close-range clash form a complete fight Short without verbal explanation?",
+      "potentialReuseWith": [
+        "119-CIN-02",
+        "119-CIN-03"
+      ],
+      "requires": "Full moving-source inspection of action causality/impact and exact native actor lines.",
+      "status": "UNVERIFIED_SOURCE_PRIORITIZED_FOR_NEXT_SHORT",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "SECONDARY_SOURCE_REVIEW",
+        "controls": [
+          4268,
+          4271,
+          4272,
+          3397
+        ],
+        "sampleTimes": [
+          150.617,
+          154.8,
+          155.53,
+          163.121,
+          192.484,
+          200.909,
+          215,
+          222.18,
+          241.7,
+          254.609,
+          273.628,
+          278.653
+        ],
+        "specificVisuals": "Sustained Yuta sword vs red-black cursed spirit including close contact, leap, strong crimson/orange effects and wounded face. Final exact exorcism/close-line audio and whether opponent visibly falls are NOT yet confirmed in continuous moving footage.",
+        "nativeTextClues": [
+          "Yuta: I don't want those other two players to know I can use reverse cursed technique.",
+          "Yuta: Rika's protecting everyone in the stadium, so I have to exorcise Kurourushi without using Rika or my reverse cursed technique."
+        ],
+        "nativeTextStatus": "Original English dub authoritative lexical data READY; exact clocks/P05 selected clip validation pending."
+      }
+    },
+    {
+      "id": "119-CIN-02",
+      "label": "Uro warps the sky around Yuta",
+      "genres": [
+        "ACTION",
+        "VISUAL_POETRY",
+        "TACTIC",
+        "CHARACTER_AURA"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 295,
+          "end": 455
+        },
+        {
+          "start": 900,
+          "end": 1036
+        }
+      ],
+      "observedSamples": [
+        298.169,
+        364.364,
+        407.365,
+        426.718,
+        924.403,
+        948.01,
+        967.175,
+        982.356,
+        1028.715
+      ],
+      "observed": "Uro's violet airborne hair/float and painterly interior setup; visible midair grabs and sky-distortion exchanges later.",
+      "hypothesis": "Uro's power and personality, with a coherent tactic/counter and organic actor lines, may be a striking independent Short.",
+      "potentialReuseWith": [
+        "119-CIN-03",
+        "119-CIN-04",
+        "119-CIN-09"
+      ],
+      "requires": "Watch continuous choreography at 295–455 and 900–1036, confirm source-audio and shot composition rather than infer from stills.",
+      "status": "UNVERIFIED_SOURCE_PRIORITIZED_FOR_NEXT_SHORT",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "PRIMARY_SOURCE_REVIEW",
+        "controls": [
+          4266,
+          4267,
+          4273,
+          4274,
+          4275,
+          4276,
+          3397
+        ],
+        "sampleTimes": [
+          330.476,
+          343.635,
+          362.946,
+          418.481,
+          426.155,
+          433.162,
+          437.416,
+          449.074,
+          957.311,
+          963.108,
+          965.756,
+          967.279,
+          1012.053,
+          1014.743,
+          1024.899,
+          1034.221,
+          1039.288
+        ],
+        "specificVisuals": "Uro purple-hair aerial approach and painted art-gallery visuals; Yuta vs Uro airborne grab near426–433; blue action around437; true sky/city geometric distortion at963–976; purple shikigami-like ring action1025, furious injured Uro face1034 and Yuta counter face1039. Do not claim shot length, oral effects, or final counter connection without continuous playback.",
+        "nativeTextClues": [
+          "Uro: It treats the sky as a surface. Here, let me show you.",
+          "Yuta: Your pain was caused thousands of years ago. The people alive today have nothing to do with your regrets.",
+          "Uro: Are you one of the Fujiwara? How can anyone from your bloodline understand me?",
+          "Narrator around1020–1040 describes Dhruv's technique and asks whether Yuta's technique is copy."
+        ],
+        "nativeTextStatus": "P03 effective words READY, source-local clocks NOT independently P05 approved; broad verified spans may be temporally dislocated; no executably precise subclips."
+      }
+    },
+    {
+      "id": "119-CIN-03",
+      "label": "Ryu arrives and makes the battlefield his stage",
+      "genres": [
+        "AURA",
+        "ACTION",
+        "CHARACTER_PRESENCE"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 490,
+          "end": 735
+        }
+      ],
+      "observedSamples": [
+        497.539,
+        545.274,
+        562.416,
+        583.249,
+        620.453,
+        667.855,
+        688.125,
+        708.645
+      ],
+      "observed": "Distant standoff gives way to Yuta/Ryu close-ups, Ryu hands/face, a grin and bright blue beam effect.",
+      "hypothesis": "Ryu's native dub confidence and clearly framed explosive beam attack can stand on its own as character-aura cinema.",
+      "potentialReuseWith": [
+        "119-CIN-04",
+        "119-CIN-07",
+        "119-CIN-08"
+      ],
+      "requires": "Validate continuous action and meaningful Ryu dialogue, whether first meeting should precede the beam.",
+      "status": "UNVERIFIED_SOURCE",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "UNCHANGED_FROM_BASELINE"
+      }
+    },
+    {
+      "id": "119-CIN-04",
+      "label": "Yuta caught between two monsters",
+      "genres": [
+        "ACTION",
+        "TACTIC",
+        "SUSPENSE"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 735,
+          "end": 1055
+        }
+      ],
+      "observedSamples": [
+        748.102,
+        822.926,
+        854.562,
+        875.75,
+        903.244,
+        924.403,
+        948.01,
+        967.175,
+        1028.715,
+        1047.147
+      ],
+      "observed": "Uro's midair combat, Ryu/Yuta pursuit, blast, explosions, aerial struggle, near-facial reaction and shifting opponent presence.",
+      "hypothesis": "A cinematic multi-opponent survival Short with actual action-to-reaction progression, not a recap of technique rules.",
+      "potentialReuseWith": [
+        "119-CIN-02",
+        "119-CIN-03"
+      ],
+      "requires": "Moving clip and dub review to establish who fights whom, chronology and true action/impact duration.",
+      "status": "UNVERIFIED_SOURCE",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "UNCHANGED_FROM_BASELINE"
+      }
+    },
+    {
+      "id": "119-CIN-05",
+      "label": "The Domain clash that never happens",
+      "genres": [
+        "COMEDY",
+        "IRONY",
+        "SUBVERTED_EXPECTATION"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 1096,
+          "end": 1176
+        }
+      ],
+      "observedSamples": [
+        1100.203,
+        1116.032,
+        1135.113,
+        1148.564,
+        1174.027
+      ],
+      "observed": "Dramatic three-person Domain setup, followed by distant/small effects and roach interruption rather than sustained triple combat.",
+      "hypothesis": "Potential aborted-clash joke but explicitly NOT a three-way action fight; user already rejected making action-led Short from this.",
+      "potentialReuseWith": [
+        "119-CIN-04"
+      ],
+      "requires": "No further work on this as action-first; only reconsider comedy framing if genuinely new footage/evidence and explicit approval.",
+      "status": "REJECTED_ACTION_PROMISE",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "UNCHANGED_FROM_BASELINE"
+      }
+    },
+    {
+      "id": "119-CIN-06",
+      "label": "Rika materializes beside Yuta",
+      "genres": [
+        "AURA",
+        "RELATIONSHIP",
+        "POWER_REVEAL",
+        "SUSPENSE"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 1198,
+          "end": 1288
+        }
+      ],
+      "observedSamples": [
+        1202.101,
+        1220.469,
+        1247.517,
+        1267.725,
+        1285.764
+      ],
+      "observed": "Rika's enormous white form appears behind smiling bloodied Yuta, vivid purple energy, tight acting and an attack exchange.",
+      "hypothesis": "A Rika/Yuta arrival and bond Short where scale, facial expression and original dub build the memorable cinematic reveal.",
+      "potentialReuseWith": [
+        "119-CIN-07",
+        "119-CIN-08"
+      ],
+      "requires": "Verify first appearance timing, actor audio, visual continuity and natural reaction/payoff.",
+      "status": "UNVERIFIED_SOURCE",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "DEFER_VISUAL_REUSE",
+        "controls": [
+          4269
+        ],
+        "specificVisuals": "Ryu vs Rika already strongly represented in v5.7; investigate separate Yuta/Rika relationship only with own unique payoff."
+      }
+    },
+    {
+      "id": "119-CIN-07",
+      "label": "Yuta and Rika take on Ryu",
+      "genres": [
+        "ACTION",
+        "TEAMWORK",
+        "RELATIONSHIP",
+        "AURA"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 1210,
+          "end": 1410
+        }
+      ],
+      "observedSamples": [
+        1220.469,
+        1247.517,
+        1285.764,
+        1307.285,
+        1332.435,
+        1378.148,
+        1396.395
+      ],
+      "observed": "Rika and Yuta on screen together, Ryu confrontations, bright blue blasts, dynamic physical contact and curse/fighter separation.",
+      "hypothesis": "Can the two-person team fighting and chemistry become one energetic self-contained source-led mini-story?",
+      "potentialReuseWith": [
+        "119-CIN-06",
+        "119-CIN-08"
+      ],
+      "requires": "Inspect real team participation, complete punches/actors/beam motion; do not infer togetherness from isolated frames.",
+      "status": "UNVERIFIED_SOURCE",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "DEFER_VISUAL_REUSE",
+        "controls": [
+          4269
+        ],
+        "specificVisuals": "Large overlap with completed Ryu fight, need genuinely distinct teamwork emotional arc."
+      }
+    },
+    {
+      "id": "119-CIN-08",
+      "label": "Ryu's dessert, pride and final beam",
+      "genres": [
+        "ACTION",
+        "CHARACTER_AURA",
+        "COMEDY",
+        "PAYOFF"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 1260,
+          "end": 1500
+        }
+      ],
+      "observedSamples": [
+        1307.285,
+        1332.435,
+        1348.277,
+        1354.228,
+        1378.148,
+        1416.227,
+        1438.374,
+        1458.603,
+        1481.125
+      ],
+      "observed": "Ryu grins, blue beam and brightly lit clash, cake/dessert visual, Yuta fist close, Ryu standing battered in aftermath.",
+      "hypothesis": "Ryu as the emotional focus: craving a fulfilling fight, a cinematic climax and payoff, rather than generalized power-scaling exposition.",
+      "potentialReuseWith": [
+        "119-CIN-03",
+        "119-CIN-07",
+        "119-CIN-09"
+      ],
+      "requires": "Watch/verify story line, source performance and completion; don't label cake image as speech evidence.",
+      "status": "LOCAL_MASTER_QA_PASSED_NOT_YOUTUBE_PUBLISHED",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "UNCHANGED_FROM_BASELINE"
+      },
+      "productionArtifact": "generated/final/source119-ryu-actor-first-vibrant-cinema-final-v5-7.mp4",
+      "productionQaScore": 8.5,
+      "productionSha256": "2d8295fbeacb01f87be8f8d862fce905f19aea1d725bf0d38457f8ab5230650a"
+    },
+    {
+      "id": "119-CIN-09",
+      "label": "The quiet aftermath and Yuta's composure",
+      "genres": [
+        "EMOTION",
+        "AURA",
+        "DIALOGUE",
+        "ATMOSPHERE"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 1505,
+          "end": 1614
+        }
+      ],
+      "observedSamples": [
+        1516.661,
+        1539.955,
+        1557.556,
+        1572.926,
+        1588.003,
+        1606.772
+      ],
+      "observed": "Following battle, isolated figures and Yuta close eye, soft sky portrait, smile and reflective side profile; final other character in shadow.",
+      "hypothesis": "A slower moment may carry cinematic resonance in performance, contemplation and subtext without action, narrator or fast cuts.",
+      "potentialReuseWith": [
+        "119-CIN-08"
+      ],
+      "requires": "Listen to complete dub lines/music/silence and review uninterrupted emotional shot pacing before deciding if standalone.",
+      "status": "UNVERIFIED_SOURCE",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "LOWER_SOURCE_REVIEW",
+        "controls": [
+          4270
+        ],
+        "specificVisuals": "Yuta postfight composure at1505–1557 and still portraits; later scoreboard and unrelated character at1598–1610. Do not invent a cohesive emotional close based only on stills."
+      }
+    },
+    {
+      "id": "119-CIN-10",
+      "label": "Uro's entrance and character presence",
+      "genres": [
+        "AURA",
+        "CHARACTER_STUDY",
+        "VISUAL_POETRY"
+      ],
+      "sourceInspectionWindows": [
+        {
+          "start": 298,
+          "end": 422
+        },
+        {
+          "start": 970,
+          "end": 1029
+        }
+      ],
+      "observedSamples": [
+        298.169,
+        335.981,
+        364.364,
+        389.66,
+        407.365,
+        982.356,
+        1028.715
+      ],
+      "observed": "Violet-haired Uro suspended against indoor art gallery and later sky, with expressive facial lighting and unusual framing.",
+      "hypothesis": "A non-fight Uro personality/aura Short centered on visual poetry and native speech may differ from tactical Uro vs Yuta.",
+      "potentialReuseWith": [
+        "119-CIN-02"
+      ],
+      "requires": "Check actual words and performance arc; avoid a redundant edit composed of identical shots without distinct payoff.",
+      "status": "UNVERIFIED_SOURCE",
+      "score": null,
+      "sourceProofReview": {
+        "priority": "UNCHANGED_FROM_BASELINE"
+      }
+    }
+  ],
+  "updatedAt": "2026-10-16",
+  "baselineCatalog": "docs/short-production-runs/2026-10-13-source119-episode-cinematic-catalog-provisional-v0.json",
+  "nextShortPriority": [
+    "119-CIN-02",
+    "119-CIN-01",
+    "119-CIN-10",
+    "119-CIN-06",
+    "119-CIN-07",
+    "119-CIN-09"
+  ],
+  "priorityRationale": "Uro tactical sky-space confrontation is primary visual/creative lead distinct from completed Ryu dessert/fight Short; gallery and outdoor warped architecture/character-face source evidence at 330–455 and 957–1042. Kurourushi horror sword fight is fallback with distinct visual threat and a likely complete close-action source run 150–285; actual last exorcism payoff needs verification. Rika team fight reuses many Ryu visuals, needs unique character payoff. The quiet aftermath has interesting character acting but stand-alone spoken/visual resolution not yet verified."
+}
