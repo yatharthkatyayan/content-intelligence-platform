@@ -26,3 +26,7 @@ Run exactly one idempotent allowlisted `media.render-repo-file` request referenc
 Release only if critical viewer **>=8.5 overall**, **>=8 hook**, **>=8 pacing**, **zero critical audio/caption/shot defects**, final hash and named QA evidence. Then use guarded local `media.final-short.promote` into `generated/final`, verify the exact final hash/manifest and create draft YouTube title/description/tags if useful. Otherwise retain P06 ownership, record actual defect and fix without a fake pass or duplicate job. YouTube publication/metadata mutation only user in Studio.
 
 **Current status:** V5.6 PLAN COMMITTED; local render and actual QA PENDING.
+
+## Live render submission — 2026-10-15
+
+Guarded request [#4221](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4221) submitted **once** with idempotency key `source119-v56-action-first-vibrant-finish-20261015`. Independent issue/readback shows `CONTENT CONTROL PROCESSING`; not HTTP200 yet, so no v5.6 artifact, hash or quality completion may be claimed. The earlier output v5.5 remains review baseline. During this same render we prepared publication metadata for **manual YouTube Studio** in `docs/short-production-runs/2026-10-15-source119-ryu-v56-youtube-manual-upload-draft.json`, DRAFT only. No paid GPU, YouTube write, R2 upload, episode re-ASR or duplicate render was started.
