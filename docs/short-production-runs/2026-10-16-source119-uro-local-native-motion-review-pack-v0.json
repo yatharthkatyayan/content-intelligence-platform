@@ -1,0 +1,106 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 329.913,
+      "sourceEndTimeSeconds": 345,
+      "durationSeconds": 15.087,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC",
+        "pictureGrade": "NONE"
+      }
+    },
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 404.3,
+      "sourceEndTimeSeconds": 441,
+      "durationSeconds": 36.7,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC",
+        "pictureGrade": "NONE"
+      }
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 959.65,
+      "sourceEndTimeSeconds": 975.3,
+      "durationSeconds": 15.65,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC",
+        "pictureGrade": "NONE"
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 992,
+      "sourceEndTimeSeconds": 1042.5,
+      "durationSeconds": 50.5,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC",
+        "pictureGrade": "NONE"
+      }
+    }
+  ],
+  "outputName": "source119-uro-native-source-watchpack-unapproved-v0.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "purpose": "LOCAL_EDITORIAL_SOURCE_WATCHPACK_NOT_A_SHORT_NOT_P05_CAPTION_APPROVED_NOT_RELEASE_READY",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "scenePurposeNotes": [
+    {
+      "sceneOrder": 0,
+      "originalEpisodeWindow": [
+        329.913,
+        345
+      ],
+      "reason": "Uro reveals that the sky is a surface and demonstrates technique in art gallery"
+    },
+    {
+      "sceneOrder": 1,
+      "originalEpisodeWindow": [
+        404.3,
+        441
+      ],
+      "reason": "Yuta condemns old grudge, Uro mistakes his lineage, strong original furious face and close action"
+    },
+    {
+      "sceneOrder": 2,
+      "originalEpisodeWindow": [
+        959.65,
+        975.3
+      ],
+      "reason": "original uninterrupted bending skyscraper/sky transformation and Icebreaker transition"
+    },
+    {
+      "sceneOrder": 3,
+      "originalEpisodeWindow": [
+        992,
+        1042.5
+      ],
+      "reason": "Uro's Fujiwara grudge resurfaces; Yuta counters using Dhruv technique amid action"
+    }
+  ],
+  "visibility": "RESEARCH_ONLY_NEVER_PUBLISH",
+  "sourceDialogueWords": []
+}
