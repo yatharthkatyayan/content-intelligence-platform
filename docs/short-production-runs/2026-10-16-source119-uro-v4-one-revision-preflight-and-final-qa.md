@@ -37,3 +37,39 @@ Consolidated editorial corrections:
 
 ## Post-render execution log
 Pending one idempotent creative render, independent QA and conditional final promotion. No GitHub Actions, paid GPU, R2, YouTube upload/schedule, or automatic publication authorized.
+
+## Actual SINGLE v4 production render and independent objective QA — 2026-10-16
+
+**Exactly one render** [#4340](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4340) `media.render-repo-file` HTTP200 created the planned exact `generated/videos/source119-uro-fujiwara-grudge-cinematic-final-candidate-v4.mp4`. Not a fake DB job; action is GitHub-control direct creative render. No repeated alternate render/version.
+
+Full independent physical local-file `review.metadata` [#4341](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4341): **1080×1080 H264, 24000/1001fps, 30.260 seconds, AAC present, 25,094,629 bytes, full SHA256 `3f94d46d505b1537599f1f2cfde326d1fb36b2494bcf9ffacb94b899820ca0be`**, artifact fingerprint `8c3956f9553a52457ced7012249972e786e30ff32f957c91189b57edee299e78`. Independent AAC packet/decoded-sample test [#4342](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4342): **1414 AAC packets, 0 positive PTS gaps, 0 negative overlaps, decoded PCM 30.144s, 48kHz, nonsilent last 200ms** (tail −17.3dB mean). Loudness [#4343](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4343): **−13.90LUFS, −1.97dBTP**, LRA4.0 LU. This is measured machine output, not an uninterrupted subjective listening pass.
+
+Shot-aware actual decoded final MP4 observations, no reliance on JSON claims: [#4344](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4344) first 0–6s shows expressive recognizably Uro face at0.48, large cyan sky shot1.376, first new narrator phrase finishing on source effect at2.398, **genuinely warped colorful source city at5.106 caption `EVEN EXISTED.`**—the new hook/second line communicate distinct danger and historical stakes rather than repeating `sky twist` twice. [#4345](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4345) 6–19s original Yuta face/question caption at7.362, canon `THE FUJIWARA?` with source Yuta close10.531, authentic fast source Uro/Yuta strike at15.244 and18.196. The original full native actor lines and verified indexes/ranges remain byte-identical to v3 plan; no unverified source words added. [#4346](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4346) 19–29.95 shows expressive Yuta battle reaction19.478, **the new real Uro face/blue painted swoop at21.063 caption `ISN'T A PERSON.`**, continued native Uro visual at22.668 with `FUJIWARA SHE HATES.`; authentic original Yuta `BUT THAT HAS NOTHING` over intentionally distant isolated actor24.128; Uro native original words against actual action26.464 and expressive close/final **`BECOME SOMEONE!` at29.446**. No unrelated Ryu-as-Uro narrated source scene, no cropped primary Uro profile in new scene5, no giant portrait/center captions, no lost end-word. Flash/high-key source sky at2.398 and original white Uro around9s remain deliberate actual source anime art, not claimed color-recoverable clipping.
+
+## Current independent sampled-viewer assessment
+
+Per canonical `docs/GENERATED_SHORT_SCORES.md` **weighted scores** after the physical native render was sampled across entire output and original-source selections verified:
+
+| Dimension | Weight | Actual viewer-led score | Why |
+|---|---:|---:|---|
+| Scroll-stop first seconds | 15% | **8.7** | Immediate large expressive Uro and semantic sky conflict; two distinct VO beats with strong warp receipt |
+| Premise clarity | 10% | **8.6** | Clear Yuta opponent + ancient conflict before Fujiwara reveal |
+| Narrative coherence | 15% | **8.6** | Yuta revenge question → Uro Fujiwara accusation → genuine combat → director interpretation → Yuta separation → original Uro identity grievance |
+| Pacing/retention | 20% | **8.1** | No duplicated sky explanation or 19–23s slow mural; original ~2.7s Yuta actor talking and ~1.8s overhead deliberately remain, serving complete real spoken story |
+| Visual finish/framing | 10% | **8.6** | Stable native1:1, visible Uro/Yuta physical interaction, purple/blue/grassy picture, shot-specific gallery focusX. White source effects remain high-key |
+| Caption readability | 10% | **8.5** | Measured actual orange creator / white native actor captions, safe lower/mid-low, exact creator text; 48 v3 source clock words unchanged |
+| Payoff/emotional ending | 10% | **8.8** | Uro actor fully says `BECOME SOMEONE!` with expressive face; no accidental cut |
+| Original creator interpretation | 10% | **8.4** | Clear distinct thesis that Yuta becomes stand-in for the Fujiwara she hates, grounded by real original dub but not overclaiming Yuta actually Fujiwara |
+
+**Weighted total 8.505 → 8.5/10**, hook8.7, pacing8.1. **Visual/picture and technical QA PASS at scored-frame/cached-original-source level; zero verified critical visual/lexical/PTS defect observed.** These are predictive/model-led viewer scores, not measured YouTube retention. This is a stronger independent and artifact-specific basis than v3's preexisting sampled8.5; do not mix the v3 scores into v4 evidence. Actual original-versus-graded motion A/B was not retrieved in this QA; the new gallery source selection is confirmed by source #4339, v4 grade visible in actual output, and source palettes are unambiguously preserved. No invented objective grade delta or source actor audio by-ear assertion.
+
+**Limited but explicit audio honesty:** The currently available direct generated-video review interface returns decoded frames, audio packet/PTS and loudness, but not model-playable continuous AAC. We did not listen uninterrupted to VO/source transition or music balance and cannot certify human perceptual mix or exact narrator/acoustic syncing by ear. Selected native word positions and narration captions have direct frame evidence and the reused previously accepted source clocks. The user must do a final listening check on the exact local master in Studio; no automated publication. The initial v3 −35dB interval is not independently remeasured as a complete waveform for v4; its early 2.398s still-displayed VO caption mitigates the earlier documented low-level gap visually, but not a by-ear proof.
+
+**P06 model-led frame/machine gate:** overall 8.5 >=8.5, hook8.7>=8, pacing8.1>=8, no observed critical defects, actual MP4 exists and full SHA verified. Eligible to deploy/test the *new version-pinned v4 exporter*, then locally promote ONLY this exact hash into distinct final filename if regression tests/health PASS. v1/v3/Ryu immutable; no YouTube write, rights permission or Content-ID guarantee. Never render v5 under the one-revision mandate. Physical full user-upload re-review, if user later provides it, may supersede sampled judgement and must be reported without score inflation.
+
+## Post-QA operations still to verify
+
+- [ ] Local updater deployment full regression test results and healthy version.
+- [ ] New SHA-gated direct v4 final-export action with exact #4340 lineage and final manifest `generated/final/source119-uro-fujiwara-grudge-cinematic-final-v4.mp4`.
+- [ ] Independent same-SHA final readback plus true no-YouTube-write provenance.
+- [ ] Manual YouTube metadata prepared, user alone checks by ear and uploads.
