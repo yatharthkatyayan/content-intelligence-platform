@@ -1,5 +1,24 @@
 # Generated Short Viewer Scores
 
+## 2026-10-16 source119 Kurourushi first-review v1 — NOT final
+
+**First actual review artifact:** `generated/videos/source119-kurourushi-hidden-power-first-review-v1.mp4` control #4381, exact SHA256 `33d5a2af9c249b48940aa478127dd94acaeff368327ec9646bf7db79ab7bac27`, 55.618sec true1080×1080 at24000/1001, AAC present, 41,650,009bytes. Machine audio QA: −13.92LUFS, −0.52dBTP (tight headroom), zero AAC packet gaps/overlaps, nonsilent ending. Source-native P03-verified iron and RCT warning 22 words plus three creator narration scenes. Actual sampled frames: #4387/#4388/#4390. **This is not fully listened-through audiovisual review**.
+
+| Component | Score |
+|---|---:|
+| Hook | 8.1 |
+| Premise | 8.3 |
+| Story | 7.6 |
+| Pacing | **7.1** |
+| Visual | 8.1 |
+| Captions | 8.3 |
+| Payoff | 8.8 |
+| Original creator value | 7.2 |
+| **Canonical weighted viewer score** | **7.8 / 10** |
+
+Strong uniquely grisly original Kurourushi character and original 1× Yuta+curse actor dialogue, cinematic 273–289s source close-range result. **Viewer QA fails release gate**: 19–30s distant/empty building/burgundy mass obscures subject; around31s creator caption implies `no room left to fight` as visual shows Yuta in open field; possible original idea/pacing clarity gap. True peak mastering should have more headroom. DO NOT promote, schedule or publish until corrected and full review. User requested first render for feedback; preserve v1 immutable. Full scene-specific [run/QA evidence](short-production-runs/2026-10-16-source119-kurourushi-first-highlight-run.md).
+
+
 > **2026-10-16 Uro repeated-release caution (ALL FUTURE SHORTS):** v1 physically reviewed **7.5** after premature sampled **8.5**, v3 physically reviewed **8.0** after premature sampled **8.5**, and v2 failed visual actor identity even when audio/encoding passed. V4's **8.5 is a sampled-model-led score, NOT a verified uninterrupted audiovisual audience-like watch or measured YouTube retention**. Score provenance shall explicitly state `FULL_AV_REVIEWED` versus `SAMPLED_FRAMES_AND_MACHINE_AUDIO_ONLY`; what source identities and shot transitions were inspected; whether full playback and sound mix were actually heard; whether an independent challenger looked for the worst five seconds; and whether any creator commentary is duplicative or unsupported. Never pass simply because the computed weighted number is 8.5. Follow the [updated global P04/P05/P06 preflight](NEXT_SHORT_CREATION_SOP.md); preserve prior score records as historical, rather than rewriting their observed hash/QA claims.
 
 ## 2026-10-16 source119 Uro × Yuta ONE final comprehensive v4 — actual QA accepted
