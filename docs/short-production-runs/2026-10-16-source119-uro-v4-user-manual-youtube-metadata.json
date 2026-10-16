@@ -1,0 +1,39 @@
+{
+  "status": "DRAFT_FOR_USER_MANUAL_STUDIO_ONLY_V4_QA_PASSED_PENDING_FINAL_SHA_PROMOTION",
+  "sourceContentId": 119,
+  "candidateKey": "119-CIN-02",
+  "candidateFile": "source119-uro-fujiwara-grudge-cinematic-final-candidate-v4.mp4",
+  "finalFile": "source119-uro-fujiwara-grudge-cinematic-final-v4.mp4",
+  "primaryTitle": "Uro Saw the Fujiwara in Yuta… And Snapped | JJK",
+  "alternateTitles": [
+    "Why Uro's Fight With Yuta Was Personal | Jujutsu Kaisen",
+    "Uro Can Bend the Sky, But Not Her Grudge | JJK"
+  ],
+  "description": "Takako Uro can turn the sky into a weapon. But the fight with Yuta Okkotsu becomes personal when she sees him through her centuries-old grudge against the Fujiwara. Yuta pushes back—and Uro's original English-dub reaction is unforgettable.\n\nAn original commentary-led, native 1:1 anime Short built around Uro's sky technique, her confrontation with Yuta and their source-authentic fight and dialogue.\n\nThis edit interprets Uro's reaction. It does not claim Yuta is a Fujiwara. Anime footage and characters belong to their respective rights holders; this fan-made commentary/edit is unaffiliated with the series. Editing/commentary cannot guarantee Content ID clearance or permission.\n\n#JujutsuKaisen #YutaOkkotsu #TakakoUro #JJK",
+  "tags": [
+    "Jujutsu Kaisen",
+    "JJK",
+    "JJK Season 3",
+    "Takako Uro",
+    "Yuta Okkotsu",
+    "Yuta vs Uro",
+    "Sky Manipulation",
+    "Sky Icebreaker",
+    "JJK edits",
+    "Anime Moment Lab",
+    "Anime Shorts",
+    "Sendai Colony",
+    "JJK English Dub"
+  ],
+  "thumbnailGuidance": "Select an exact approved v4 1080×1080 frame: recognizable fierce Uro/Yuta source-face first0.5s or the midair Uro/Yuta strike at15–18s; avoid near-white sky effects and overhead tiny Yuta",
+  "manualStudioOnly": true,
+  "releaseGate": {
+    "viewerOverallMin": 8.5,
+    "hookMin": 8,
+    "pacingMin": 8,
+    "criticalDefects": 0,
+    "shaReadbackRequired": true
+  },
+  "contentRightsNote": "Content ID claims, ownership restrictions and monetization consequences remain possible. Manual YouTube Studio Checks required prior to publication.",
+  "note": "One final v4 production render completed issue4340; technical/video-frame QA8.5 is documented; local final hash-promotion and independent readback still pending. Only user may listen/check copyright and upload in YouTube Studio."
+}
