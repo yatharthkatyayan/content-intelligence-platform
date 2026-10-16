@@ -1,0 +1,478 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 433.15,
+      "sourceEndTimeSeconds": 435.2,
+      "durationSeconds": 2.05,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "Uro turns the sky itself into a weapon against Yuta.",
+      "captionText": "Uro turns the sky itself into a weapon against Yuta.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.56
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 962.7,
+      "sourceEndTimeSeconds": 968.4,
+      "durationSeconds": 5.7,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "But this fight started centuries before Yuta even existed.",
+      "captionText": "But this fight started centuries before Yuta even existed.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 412.825,
+      "sourceEndTimeSeconds": 415.56,
+      "durationSeconds": 2.735,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 418.18,
+      "sourceEndTimeSeconds": 423.66,
+      "durationSeconds": 5.48,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 426.13,
+      "sourceEndTimeSeconds": 431.43,
+      "durationSeconds": 5.3,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 342.134,
+      "sourceEndTimeSeconds": 345.1,
+      "durationSeconds": 2.966,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "To Uro, Yuta isn't a person. He's the Fujiwara she hates.",
+      "captionText": "To Uro, Yuta isn't a person. He's the Fujiwara she hates.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.69
+      }
+    },
+    {
+      "order": 6,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1056.78,
+      "sourceEndTimeSeconds": 1058.57,
+      "durationSeconds": 1.79,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 7,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1070.075,
+      "sourceEndTimeSeconds": 1075.17,
+      "durationSeconds": 5.095,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.53
+      }
+    }
+  ],
+  "outputName": "source119-uro-fujiwara-grudge-cinematic-final-candidate-v4.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 431,
+      "text": "How",
+      "startTimeSeconds": 412.869,
+      "endTimeSeconds": 412.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 432,
+      "text": "many",
+      "startTimeSeconds": 413.03,
+      "endTimeSeconds": 413.23,
+      "verified": true
+    },
+    {
+      "wordIndex": 433,
+      "text": "have",
+      "startTimeSeconds": 413.29,
+      "endTimeSeconds": 413.43,
+      "verified": true
+    },
+    {
+      "wordIndex": 434,
+      "text": "to",
+      "startTimeSeconds": 413.45,
+      "endTimeSeconds": 413.551,
+      "verified": true
+    },
+    {
+      "wordIndex": 435,
+      "text": "die",
+      "startTimeSeconds": 413.611,
+      "endTimeSeconds": 413.851,
+      "verified": true
+    },
+    {
+      "wordIndex": 436,
+      "text": "until",
+      "startTimeSeconds": 413.911,
+      "endTimeSeconds": 414.112,
+      "verified": true
+    },
+    {
+      "wordIndex": 437,
+      "text": "you",
+      "startTimeSeconds": 414.152,
+      "endTimeSeconds": 414.272,
+      "verified": true
+    },
+    {
+      "wordIndex": 438,
+      "text": "finally",
+      "startTimeSeconds": 414.332,
+      "endTimeSeconds": 414.713,
+      "verified": true
+    },
+    {
+      "wordIndex": 439,
+      "text": "feel",
+      "startTimeSeconds": 414.773,
+      "endTimeSeconds": 414.993,
+      "verified": true
+    },
+    {
+      "wordIndex": 440,
+      "text": "avenged?",
+      "startTimeSeconds": 415.013,
+      "endTimeSeconds": 415.414,
+      "verified": true
+    },
+    {
+      "wordIndex": 445,
+      "text": "Are",
+      "startTimeSeconds": 418.24,
+      "endTimeSeconds": 418.361,
+      "verified": true
+    },
+    {
+      "wordIndex": 446,
+      "text": "you",
+      "startTimeSeconds": 418.401,
+      "endTimeSeconds": 418.561,
+      "verified": true
+    },
+    {
+      "wordIndex": 447,
+      "text": "one",
+      "startTimeSeconds": 418.662,
+      "endTimeSeconds": 418.762,
+      "verified": true
+    },
+    {
+      "wordIndex": 448,
+      "text": "of",
+      "startTimeSeconds": 418.782,
+      "endTimeSeconds": 418.842,
+      "verified": true
+    },
+    {
+      "wordIndex": 449,
+      "text": "the",
+      "startTimeSeconds": 418.882,
+      "endTimeSeconds": 418.963,
+      "verified": true
+    },
+    {
+      "wordIndex": 450,
+      "text": "Fujiwara?",
+      "startTimeSeconds": 419.023,
+      "endTimeSeconds": 420.146,
+      "verified": true
+    },
+    {
+      "wordIndex": 451,
+      "text": "How",
+      "startTimeSeconds": 420.728,
+      "endTimeSeconds": 420.889,
+      "verified": true
+    },
+    {
+      "wordIndex": 452,
+      "text": "can",
+      "startTimeSeconds": 420.929,
+      "endTimeSeconds": 421.09,
+      "verified": true
+    },
+    {
+      "wordIndex": 453,
+      "text": "anyone",
+      "startTimeSeconds": 421.17,
+      "endTimeSeconds": 421.511,
+      "verified": true
+    },
+    {
+      "wordIndex": 454,
+      "text": "from",
+      "startTimeSeconds": 421.551,
+      "endTimeSeconds": 421.691,
+      "verified": true
+    },
+    {
+      "wordIndex": 455,
+      "text": "your",
+      "startTimeSeconds": 421.712,
+      "endTimeSeconds": 421.892,
+      "verified": true
+    },
+    {
+      "wordIndex": 456,
+      "text": "bloodline",
+      "startTimeSeconds": 421.952,
+      "endTimeSeconds": 422.815,
+      "verified": true
+    },
+    {
+      "wordIndex": 457,
+      "text": "understand",
+      "startTimeSeconds": 422.855,
+      "endTimeSeconds": 423.357,
+      "verified": true
+    },
+    {
+      "wordIndex": 458,
+      "text": "me?",
+      "startTimeSeconds": 423.417,
+      "endTimeSeconds": 423.477,
+      "verified": true
+    },
+    {
+      "wordIndex": 1045,
+      "text": "but",
+      "startTimeSeconds": 1056.841,
+      "endTimeSeconds": 1056.941,
+      "verified": true
+    },
+    {
+      "wordIndex": 1046,
+      "text": "that",
+      "startTimeSeconds": 1056.981,
+      "endTimeSeconds": 1057.102,
+      "verified": true
+    },
+    {
+      "wordIndex": 1047,
+      "text": "has",
+      "startTimeSeconds": 1057.142,
+      "endTimeSeconds": 1057.262,
+      "verified": true
+    },
+    {
+      "wordIndex": 1048,
+      "text": "nothing",
+      "startTimeSeconds": 1057.322,
+      "endTimeSeconds": 1057.602,
+      "verified": true
+    },
+    {
+      "wordIndex": 1049,
+      "text": "to",
+      "startTimeSeconds": 1057.662,
+      "endTimeSeconds": 1057.743,
+      "verified": true
+    },
+    {
+      "wordIndex": 1050,
+      "text": "do",
+      "startTimeSeconds": 1057.803,
+      "endTimeSeconds": 1057.943,
+      "verified": true
+    },
+    {
+      "wordIndex": 1051,
+      "text": "with",
+      "startTimeSeconds": 1057.983,
+      "endTimeSeconds": 1058.143,
+      "verified": true
+    },
+    {
+      "wordIndex": 1052,
+      "text": "me.",
+      "startTimeSeconds": 1058.203,
+      "endTimeSeconds": 1058.383,
+      "verified": true
+    },
+    {
+      "wordIndex": 1083,
+      "text": "Stop",
+      "startTimeSeconds": 1070.122,
+      "endTimeSeconds": 1070.342,
+      "verified": true
+    },
+    {
+      "wordIndex": 1084,
+      "text": "barking",
+      "startTimeSeconds": 1070.483,
+      "endTimeSeconds": 1070.803,
+      "verified": true
+    },
+    {
+      "wordIndex": 1085,
+      "text": "those",
+      "startTimeSeconds": 1070.863,
+      "endTimeSeconds": 1071.043,
+      "verified": true
+    },
+    {
+      "wordIndex": 1086,
+      "text": "things",
+      "startTimeSeconds": 1071.103,
+      "endTimeSeconds": 1071.344,
+      "verified": true
+    },
+    {
+      "wordIndex": 1087,
+      "text": "at",
+      "startTimeSeconds": 1071.444,
+      "endTimeSeconds": 1071.524,
+      "verified": true
+    },
+    {
+      "wordIndex": 1088,
+      "text": "me!",
+      "startTimeSeconds": 1071.564,
+      "endTimeSeconds": 1071.784,
+      "verified": true
+    },
+    {
+      "wordIndex": 1089,
+      "text": "It's",
+      "startTimeSeconds": 1072.445,
+      "endTimeSeconds": 1072.565,
+      "verified": true
+    },
+    {
+      "wordIndex": 1090,
+      "text": "easy",
+      "startTimeSeconds": 1072.626,
+      "endTimeSeconds": 1072.806,
+      "verified": true
+    },
+    {
+      "wordIndex": 1091,
+      "text": "for",
+      "startTimeSeconds": 1072.846,
+      "endTimeSeconds": 1072.966,
+      "verified": true
+    },
+    {
+      "wordIndex": 1092,
+      "text": "you",
+      "startTimeSeconds": 1073.006,
+      "endTimeSeconds": 1073.146,
+      "verified": true
+    },
+    {
+      "wordIndex": 1093,
+      "text": "to",
+      "startTimeSeconds": 1073.186,
+      "endTimeSeconds": 1073.266,
+      "verified": true
+    },
+    {
+      "wordIndex": 1094,
+      "text": "say",
+      "startTimeSeconds": 1073.306,
+      "endTimeSeconds": 1073.467,
+      "verified": true
+    },
+    {
+      "wordIndex": 1095,
+      "text": "you've",
+      "startTimeSeconds": 1073.487,
+      "endTimeSeconds": 1073.647,
+      "verified": true
+    },
+    {
+      "wordIndex": 1096,
+      "text": "already",
+      "startTimeSeconds": 1073.727,
+      "endTimeSeconds": 1073.967,
+      "verified": true
+    },
+    {
+      "wordIndex": 1097,
+      "text": "become",
+      "startTimeSeconds": 1073.987,
+      "endTimeSeconds": 1074.428,
+      "verified": true
+    },
+    {
+      "wordIndex": 1098,
+      "text": "someone!",
+      "startTimeSeconds": 1074.468,
+      "endTimeSeconds": 1075.009,
+      "verified": true
+    }
+  ],
+  "pictureGrade": "NONE",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+}
