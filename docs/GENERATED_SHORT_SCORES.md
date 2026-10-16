@@ -1,5 +1,24 @@
 # Generated Short Viewer Scores
 
+## 2026-10-16 source119 Uro × Yuta ONE final comprehensive v4 — actual QA accepted
+
+**Final verified local master:** `generated/final/source119-uro-fujiwara-grudge-cinematic-final-v4.mp4`, exactly **30.260s true 1080×1080 H264+AAC 24000/1001fps, 25,094,629 bytes, full SHA256 `3f94d46d505b1537599f1f2cfde326d1fb36b2494bcf9ffacb94b899820ca0be`**. Single creative render #4340, independent metadata #4341, AAC packet/PCM clock #4342 (zero positive gaps/overlaps, nonsilent tail), loudness #4343 (−13.90LUFS, −1.97dBTP), physical scene-by-scene decoded native-square samples #4344–#4346, exact_SHA local final promotion #4367, **independent byte-hash manifest readback #4368 status `ALREADY_PRESENT`**. No automatic publication, Content ID/rights guarantee, or paid processing. User manual Studio only.
+
+| Viewer dimension | Model-led actual output v4 |
+|---|---:|
+| Hook | 8.7 |
+| Premise clarity | 8.6 |
+| Story coherence | 8.6 |
+| Pacing/retention | 8.1 |
+| Shot composition/color/framing | 8.6 |
+| Caption legibility | 8.5 |
+| Emotional ending | 8.8 |
+| Creator interpretation/originality | 8.4 |
+| **Weighted viewer score** | **8.5** |
+
+Differentiate the previous physically uploaded Uro v3 **8.0** independent critical reassessment from its earlier provisional sampled8.5. One final v4 corrected: non-repetitive first-person conflict/centuries old stakes, actual source verified moving Uro gallery scene 342.134–345.1 rather than mostly static painted mural, better original take that she projects Fujiwara grievances onto Yuta; real 1x original 48 verified dubbed words unchanged and complete finale **BECOME SOMEONE!** preserved. The deliberate brief overhead Yuta source shot remains a minor pace compromise to preserve a genuine actor reply. Vibrant intentional source-appropriate colored section grades and original white/high-key source shots remain; no artificial saturation source delta is claimed. No verifiable major blocking defect in sampled physical video and audio packets. **Viewer threshold PASS** 8.5 overall/8.7 hook/8.1 pacing; score is a subjective predictor, not measured YouTube retention. Full continuous by-ear source/voiceover mix not auditioned; user must listen/check in Studio before manual posting. Complete [one-final run evidence](short-production-runs/2026-10-16-source119-uro-v4-one-revision-preflight-and-final-qa.md).
+
+
 ## 2026-10-15 source119 Ryu v5.7 final sampled viewer QA
 
 **Current best QA-reviewed local version:** `generated/videos/source119-ryu-actor-first-vibrant-cinema-publish-review-v5-7.mp4` (unpublished, user-only Studio), 1080×1080,64.585s, AAC48k, actual **SHA256 `2d8295fbeacb01f87be8f8d862fce905f19aea1d725bf0d38457f8ab5230650a`** from deployed `review.metadata` [#4258](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4258). Render [#4238](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4238) HTTP200, audio packet #4240 zero gaps/overlaps, loudness #4241 −14.06LUFS/−1.81dBTP, actual decoded video #4242–#4244/#4246.
