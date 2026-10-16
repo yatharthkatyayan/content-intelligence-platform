@@ -37,5 +37,10 @@
   "contentRightsNote": "Content ID claims, ownership restrictions and monetization consequences remain possible. Manual YouTube Studio Checks required prior to publication.",
   "note": "One creative v4 render #4340; actual 30.260s native1080square QA8.5 hook8.7/pacing8.1; full SHA 3f94d46d505b1537599f1f2cfde326d1fb36b2494bcf9ffacb94b899820ca0be confirmed final PROMOTED #4367 and second ALREADY_PRESENT #4368; local master generated/final/source119-uro-fujiwara-grudge-cinematic-final-v4.mp4. No YouTube write/rights guarantee. User must independently listen and check in Studio before manual upload.",
   "finalSha256": "3f94d46d505b1537599f1f2cfde326d1fb36b2494bcf9ffacb94b899820ca0be",
-  "finalFileSizeBytes": 25094629
+  "finalFileSizeBytes": 25094629,
+  "recommendedPinnedComment": "Was Uro really fighting Yuta… or the Fujiwara she still can't forgive? 👀",
+  "youtubeCategoryRecommendation": "Film & Animation",
+  "videoLanguageRecommendation": "English",
+  "audienceRecommendation": "Not made for kids — subject to your own YouTube audience-classification decision.",
+  "metadataHandoff": "Copy-ready v4 title, description, hashtags, tags, thumbnail guidance and pinned comment delivered for user-owned manual YouTube Studio upload; no upload, scheduling, visibility or metadata API writes."
 }
