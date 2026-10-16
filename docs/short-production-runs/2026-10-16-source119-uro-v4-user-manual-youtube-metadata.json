@@ -42,5 +42,23 @@
   "youtubeCategoryRecommendation": "Film & Animation",
   "videoLanguageRecommendation": "English",
   "audienceRecommendation": "Not made for kids — subject to your own YouTube audience-classification decision.",
-  "metadataHandoff": "Copy-ready v4 title, description, hashtags, tags, thumbnail guidance and pinned comment delivered for user-owned manual YouTube Studio upload; no upload, scheduling, visibility or metadata API writes."
+  "metadataHandoff": "Copy-ready v4 title, description, hashtags, tags, thumbnail guidance and pinned comment delivered for user-owned manual YouTube Studio upload; no upload, scheduling, visibility or metadata API writes.",
+  "recommendedManualPublication": {
+    "status": "RECOMMENDATION_ONLY_NOT_SCHEDULED",
+    "localDate": "2026-10-17",
+    "localTime": "06:30",
+    "localTimeZone": "Asia/Kolkata",
+    "isoWithOffset": "2026-10-17T06:30:00+05:30",
+    "usEastern": "2026-10-16T21:00:00-04:00",
+    "usPacific": "2026-10-16T18:00:00-07:00",
+    "utc": "2026-10-17T01:00:00Z",
+    "philippines": "2026-10-17T09:00:00+08:00",
+    "score": 0.797,
+    "rationale": "Friday US 21:00 EDT / 18:00 PDT, balanced US coast evening; preferred highest-ranking candidate from current local planner.",
+    "evidence": "FALLBACK_NO_COUNTRY_ANALYTICS",
+    "latestGeoRowsAvailable": false,
+    "hourlyAudienceHeatmapAvailable": false,
+    "planningReadback": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4371",
+    "guidance": "Candidate ranking is a heuristic, not measured hourly audience optimum; compare against live Studio Audience heatmap if present. User manually schedules in YouTube Studio only."
+  }
 }
