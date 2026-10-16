@@ -734,7 +734,7 @@ class PromoteSource119UroV4DirectReviewRequest(BaseModel):
 
     sourceContentId: Literal[119]
     candidateIndex: Literal[2]
-    renderControlIssueNumber: Literal[4316]
+    renderControlIssueNumber: Literal[4340]
     renderRepoFile: Literal[
         "docs/short-production-runs/2026-10-16-source119-uro-fujiwara-grudge-one-final-revision-v4.json"
     ]
