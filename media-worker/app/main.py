@@ -8745,8 +8745,10 @@ from .final_short_promotion import (
     promote_reviewed_source119_v57_direct_render,
     PromoteSource119UroV1DirectReviewRequest,
     PromoteSource119UroV3DirectReviewRequest,
+    PromoteSource119UroV4DirectReviewRequest,
     promote_reviewed_source119_uro_v1_direct_render,
     promote_reviewed_source119_uro_v3_direct_render,
+    promote_reviewed_source119_uro_v4_direct_render,
 )
 
 
@@ -8782,6 +8784,16 @@ def promote_qa_approved_source119_uro_v3_direct_review(
     return promote_reviewed_source119_uro_v3_direct_render(
         request, VIDEO_DIR, MEDIA_ROOT / "final"
     )
+
+@app.post("/api/v1/media/final-short/promote-source119-uro-v4")
+def promote_qa_approved_source119_uro_v4_direct_review(
+    request: PromoteSource119UroV4DirectReviewRequest,
+):
+    """Promote only the SHA-matched Uro v4 one-revision QA pass, never YouTube."""
+    return promote_reviewed_source119_uro_v4_direct_render(
+        request, VIDEO_DIR, MEDIA_ROOT / "final"
+    )
+
 
 @app.post("/api/v1/media/final-short/promote-source119-uro-v1")
 def promote_qa_approved_source119_uro_v1_direct_review(
