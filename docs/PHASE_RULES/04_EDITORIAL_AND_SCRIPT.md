@@ -12,6 +12,10 @@
 - `OPERATIONS_AND_CONTROL_SAFETY.md` if control/YouTube analytics tools called; do not need unrelated archives.
 
 ## Work belongs IN this phase
+## 2026-10-16 Uro lesson — independent story/editorial quality gate BEFORE P05
+
+Before final script LOCK, review the v1/v3 physically rescored Uro history and the binding [SOP Uro preflight](../NEXT_SHORT_CREATION_SOP.md). Save a complete opening→stakes→escalation→payoff beat map with per-beat novelty and source audio/visual proof, actual speaker/addressee, viewer promise, meaningful original commentary versus redundancy, and the weakest consecutive five-second stretch. Specifically disallow repeated verbal explanations of the same visual ability and source actor lines to a different person masquerading as this Short's conflict. Test whether an entire proposed Short remains emotionally coherent *without* extra exposition; quiet or reflective beats are valid when legible and intentional. **A proposed edit is not story-qualified just because original footage is impressive, long enough or technically source-valid.** Do not pass incompletely evidenced payoffs to P05 as 'visual sourcing work.'
+
 Understand complete anime episode and all key motivations/stakes, identify coherent 5–10 minute narrative arcs, self-contained context, original commentary value and high-engagement Gen Z framing with spoiler discipline. Choose story anchors, payoff, clear non-misleading premise and supporting specific evidence. Verify every hook, theory vs fact, continuity, names and source plot claim. Lock an original script and meaningful narration around source material. Do not script from absent context and later ask P05 to repair an incomplete story.
 
 ## Exit
