@@ -3173,5 +3173,55 @@ class Source119UroV3PromotionControlTests(unittest.TestCase):
             )
 
 
+class Source119UroV4PromotionControlTests(unittest.TestCase):
+    def test_uro_v4_repo_direct_render_promotion_requires_explicit_safe_qa(self):
+        args = {
+            "sourceContentId": 119,
+            "candidateIndex": 2,
+            "renderControlIssueNumber": 4340,
+            "renderRepoFile": (
+                "docs/short-production-runs/"
+                "2026-10-16-source119-uro-ancient-grudge-production-v3.json"
+            ),
+            "sourceFileName": (
+                "source119-uro-ancient-grudge-cinematic-production-v3.mp4"
+            ),
+            "expectedSha256": "a" * 64,
+            "qaEvidencePath": (
+                "docs/short-production-runs/"
+                "2026-10-16-source119-uro-v4-one-revision-preflight-and-final-qa.md"
+            ),
+            "qaStatus": "PASS",
+            "overallScore": 8.5,
+            "hookScore": 8.7,
+            "pacingScore": 8.3,
+            "criticalDefects": False,
+        }
+        call = app.command_to_call(
+            "media.final-short.promote-source119-uro-v4", args
+        )
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith(
+            "/api/v1/media/final-short/promote-source119-uro-v4"
+        ))
+        self.assertEqual(args, call.body)
+        for bad in (
+            {"qaStatus": "HOLD"},
+            {"criticalDefects": True},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                app.command_to_call(
+                    "media.final-short.promote-source119-uro-v4",
+                    {**args, **bad},
+                )
+        with self.assertRaises(ValueError):
+            missing = dict(args)
+            del missing["renderControlIssueNumber"]
+            app.command_to_call(
+                "media.final-short.promote-source119-uro-v4",
+                missing,
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
