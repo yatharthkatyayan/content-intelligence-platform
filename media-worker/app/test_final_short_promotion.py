@@ -17,8 +17,10 @@ from app.final_short_promotion import (
     promote_reviewed_source119_v57_direct_render,
     PromoteSource119UroV1DirectReviewRequest,
     PromoteSource119UroV3DirectReviewRequest,
+    PromoteSource119UroV4DirectReviewRequest,
     promote_reviewed_source119_uro_v1_direct_render,
     promote_reviewed_source119_uro_v3_direct_render,
+    promote_reviewed_source119_uro_v4_direct_render,
 )
 from app import final_short_promotion as promotion
 
@@ -404,6 +406,79 @@ class Source119UroV3DirectReviewedPromotionTests(unittest.TestCase):
     def test_tampered_source_or_wrong_hash_is_refused_before_copy(self):
         with self.assertRaises(HTTPException) as error:
             promote_reviewed_source119_uro_v3_direct_render(
+                self.req(expectedSha256="0" * 64), self.videos, self.final
+            )
+        self.assertEqual(409, error.exception.status_code)
+        self.assertFalse(self.final.exists())
+
+    def test_fake_lineage_failed_qa_and_wrong_score_are_refused(self):
+        for bad in (
+            {"renderControlIssueNumber": 4238},
+            {"sourceFileName": promotion.SOURCE119_RYU_V5_NAME},
+            {"qaStatus": "FAILED"},
+            {"criticalDefects": True},
+            {"overallScore": 8.49},
+            {"hookScore": 7.9},
+            {"pacingScore": 7.9},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValidationError):
+                self.req(**bad)
+
+
+class Source119UroV4DirectReviewedPromotionTests(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        root = Path(self._tmp.name)
+        self.videos = root / "videos"
+        self.videos.mkdir()
+        self.final = root / "final"
+        self.bytes = b"new verified source119 Uro production v4 render with original audio"
+        self.sha = hashlib.sha256(self.bytes).hexdigest()
+        (self.videos / promotion.SOURCE119_URO_V4_NAME).write_bytes(self.bytes)
+
+    def req(self, **changes):
+        data = {
+            "sourceContentId": 119, "candidateIndex": 2,
+            "renderControlIssueNumber": 4340,
+            "renderRepoFile": promotion.SOURCE119_URO_V4_RENDER_REQUEST,
+            "sourceFileName": promotion.SOURCE119_URO_V4_NAME,
+            "expectedSha256": self.sha,
+            "qaEvidencePath": promotion.SOURCE119_URO_V4_QA,
+            "qaStatus": "PASS",
+            "overallScore": 8.5, "hookScore": 8.7,
+            "pacingScore": 8.3, "criticalDefects": False,
+        }
+        data.update(changes)
+        return PromoteSource119UroV4DirectReviewRequest(**data)
+
+    def test_atomic_promotion_has_real_control_lineage_and_preserves_prior_master(self):
+        self.final.mkdir()
+        original_v5 = self.final / promotion.SOURCE119_RYU_V5_FINAL
+        original_v5.write_bytes(b"previous accepted v5 immutable")
+        actual = promote_reviewed_source119_uro_v4_direct_render(
+            self.req(), self.videos, self.final
+        )
+        self.assertEqual("PROMOTED", actual["status"])
+        self.assertIsNone(actual["mediaJobId"])
+        self.assertFalse(actual["youtubeUploadPerformed"])
+        self.assertEqual(4340, actual["renderControlIssueNumber"])
+        self.assertEqual(self.sha, actual["sha256"])
+        self.assertEqual(b"previous accepted v5 immutable", original_v5.read_bytes())
+        new_file = self.final / promotion.SOURCE119_URO_V4_FINAL
+        self.assertEqual(self.bytes, new_file.read_bytes())
+        self.assertEqual(self.bytes, (self.videos / promotion.SOURCE119_URO_V4_NAME).read_bytes())
+        manifest = json.loads(Path(str(new_file) + ".json").read_text())
+        self.assertEqual(self.sha, manifest["sha256"])
+        self.assertEqual(promotion.SOURCE119_URO_V4_QA, manifest["qaEvidencePath"])
+        repeat = promote_reviewed_source119_uro_v4_direct_render(
+            self.req(), self.videos, self.final
+        )
+        self.assertEqual("ALREADY_PRESENT", repeat["status"])
+
+    def test_tampered_source_or_wrong_hash_is_refused_before_copy(self):
+        with self.assertRaises(HTTPException) as error:
+            promote_reviewed_source119_uro_v4_direct_render(
                 self.req(expectedSha256="0" * 64), self.videos, self.final
             )
         self.assertEqual(409, error.exception.status_code)
