@@ -8230,6 +8230,40 @@ def sendai_recap_white_brand_finish(request: SendaiRecapRetentionFixRequest):
 
 
 # ============================================================
+
+# No media processing or YouTube side effects: exact six already-accepted
+# Sendai recap MP4s copied to host-visible generated/recaps/source119-sendai-r2.
+@app.post("/api/v1/media/sendai-recap-series-archive")
+def sendai_recap_series_archive():
+    from .recap_series_archive import archive_six_sendai_recaps
+
+    task_type = "VISUAL_FINISH_MASTER"
+    task_id, started_at = start_media_task(
+        task_type,
+        source="source119-sendai-recap",
+        operation="archive-approved-six-existing-videos-no-encode",
+    )
+    try:
+        result = archive_six_sendai_recaps(VIDEO_DIR, MEDIA_ROOT)
+        complete_media_task(
+            task_id, task_type, started_at,
+            outputDirectory=result["outputDirectory"],
+            totalParts=result["totalParts"],
+            manifestSha256=result["manifestSha256"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        if isinstance(error, FileNotFoundError):
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        if isinstance(error, ValueError):
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        raise HTTPException(
+            status_code=500,
+            detail=f"Recap archive failed: {type(error).__name__}",
+        ) from error
+
+
 # Creative rendering endpoint
 # ============================================================
 
