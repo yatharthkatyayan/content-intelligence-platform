@@ -1,0 +1,40 @@
+# Human-readable local anime episode media collections — canonical P06 convention
+
+**Effective:** 2026-10-18. **Owner:** Content Platform shared media finishing/archiving. **Status:** Required for all FUTURE recaps and highlights, and the source119 Sendai recap collection. This is a folder-only standard, not a file rename or new creative edit.
+
+## The folder the user opens must tell them WHAT the episode is
+
+**Approved local Windows directory format, underneath the configured `CONTENT_PLATFORM_GENERATED_HOST_PATH`:**
+
+```text
+generated/
+  videos/                                          # original/working rendered versions, unchanged
+  recaps/
+    JJK - Season 03 - Episode 12/
+      source119-sendai-recap-part1-white-aml-brand-v5.mp4
+      source119-sendai-recap-part2-white-aml-brand-v3.mp4
+      ... (up to Part 6)
+      recap-series-manifest.json
+  highlights/
+    JJK - Season 03 - Episode 12/
+      <approved-unique-highlight-MP4s>                # future: only when P06/user approved
+      <release-ledger-or-manifest>                     # future
+```
+
+For any anime the deterministic family is `generated/{recaps|highlights}/{Title} - Season {SS} - Episode {EE}/` using `media-worker/app/episode_collection_paths.py::media_collection_relative_path`. Examples: `generated/recaps/JJK - Season 03 - Episode 12/`, `generated/highlights/JJK - Season 03 - Episode 12/`, `generated/highlights/Demon Slayer - Season 02 - Episode 07/`. Maintain the same show display string for an episode across recap and highlight collections; keep episode numbers zero-padded. Avoid `source119`, database IDs, source hashes, internal candidate IDs or job IDs as the visible **directory** name. Existing MP4 filenames MAY retain source/job IDs; renaming files is unnecessary and increases provenance/collision risk.
+
+## Life-cycle rules
+
+1. The original `generated/videos/<exact-version>.mp4` remains the authoritative locally rendered byte source, never silently modified or deleted when organizing.
+2. Each collection gets its own human-readable subfolder; recaps and highlights are SEPARATE because their release strategies differ. Do not mix their MP4s in one folder. Organize only after actual output hash and user/P06 selection as appropriate; a folder's presence does not grant legal rights, final QA approval or YouTube publication readiness.
+3. Put identical verified MP4 bytes in the collection; verify original→collection SHA256. Preserve original filenames; use a `manifest.json`/series-specific manifest containing internal sourceContentId, anime title, season/episode, part/idea linkage, revision/hash, review/publish state, original render origin, and creation date. Keep internal IDs here, not in the folder name.
+4. Don't request user PowerShell, downloads or manual file copying. Prefer the allowlisted local media worker control and verify actual Windows host-mount output independently. No uploads or YouTube scheduling from this task.
+5. The current already-accepted six-part Sendai collection formerly at `generated/recaps/source119-sendai-r2/` is atomically renamed on the SAME host mount to `generated/recaps/JJK - Season 03 - Episode 12/`, after verifying six pinned source/copy hashes and the prior manifest. A previous-manifest backup is preserved; current manifest paths are rewritten for the new directory. MP4 contents remain untouched.
+6. Future highlight production must use the equivalent `generated/highlights/JJK - Season 03 - Episode 12/` when a highlight passes review/final collection selection. The existing independent source119 Highlights owner #3486 and currently stored highlights are NOT bulk-migrated or altered under the recap task; that lane implements actual highlight collection placement before its next delivery.
+7. The human-readable folder name must be derived from source episode metadata, not selected by AI to resemble another anime/episode, and must be safe for Windows. The shared helper validates label characters, season/episode integers, and collection enum. Extend examples/canonical title mapping through reviewed source identity, not arbitrary user-supplied filesystem paths.
+
+## Publishing/retention handoff
+
+Short-form serial recaps belong in one ordered YouTube Shorts **Show** (if available) or sequence playlist; highlights are separate discoverability assets that can route to the show, especially Part 1. YouTube Studio uploads/scheduling remain user-only. Each recommendation for exact release timing requires a fresh channel Data+Analytics preflight and user Studio rights/schedule verification; cached daily analytics cannot confirm a release window. Source rights/reused content YPP policy remain separate from the archiving format.
+
+**Operational validation:** The source119 direct local archive is entered through exact control `media.sendai-recap-series-archive` (no caller paths); the true host folder and all-six hash/manifest readback must be confirmed before declaring the rename complete.
