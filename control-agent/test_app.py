@@ -3357,6 +3357,42 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
         self.assertIn("/api/v1/anime-source-content/119/creative", last_url)
         self.assertTrue(result["liveYouTubePreflight"]["apiDirectResponseVerified"])
 
+    @patch("app.repo_file_json")
+    @patch("app.endpoint_request")
+    def test_locked_render_does_not_call_analytics_even_if_google_is_down(
+        self, request, repo_json,
+    ):
+        # P01 plan already exists. P06 is deterministic execution, not a new
+        # discovery/scheduling decision. Google HTTP503 must not stop FFmpeg.
+        self.assertNotIn(
+            "media.render-repo-file", app.NEXT_SHORT_START_GUARDED_ACTIONS
+        )
+        for action in (
+            "media.render", "moment.queue", "moment.queue-all",
+            "moment.retry",
+        ):
+            self.assertNotIn(action, app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        self.assertIn("moment.plan", app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        self.assertIn("episode.creative", app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        self.assertIn("recap.series.register", app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        repo_json.return_value = {
+            "outputName": "source119-recap-render.mp4",
+            "scenes": [{"order": 0, "type": "NARRATION_OVER_SOURCE"}],
+        }
+        request.return_value = {
+            "httpStatus": 200,
+            "body": {"filePath": "generated/videos/source119-recap-render.mp4"},
+        }
+        result = app.execute_action(
+            "media.render-repo-file",
+            {"repoFile": "docs/short-production-runs/approved-scene.json",
+             "ref": "feature/engagement-bait-cross-episode-render"},
+        )
+        self.assertEqual(1, request.call_count)
+        call = request.call_args.args[0]
+        self.assertTrue(call.url.endswith("/api/v1/media/render-creative"))
+        self.assertNotIn("liveYouTubePreflight", result)
+
     @patch("app.endpoint_request")
     def test_short_generation_fail_closed_if_api_result_not_verified(self, request):
         request.return_value = {
