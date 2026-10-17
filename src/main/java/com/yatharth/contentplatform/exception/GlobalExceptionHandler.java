@@ -1,5 +1,6 @@
 package com.yatharth.contentplatform.exception;
 
+import com.yatharth.contentplatform.youtube.analytics.YouTubeLivePreflightBlockedException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
@@ -13,6 +14,15 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(YouTubeLivePreflightBlockedException.class)
+    public ResponseEntity<ApiErrorResponse> handleLiveYouTubePreflightBlocked(
+            YouTubeLivePreflightBlockedException ex,
+            HttpServletRequest request) {
+        // Only a sanitized UTC timestamp/Google-method error stage is exposed.
+        // Google OAuth tokens or raw provider response bodies are never returned.
+        return buildResponse(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage(), request);
+    }
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ApiErrorResponse> handleNotFound(
