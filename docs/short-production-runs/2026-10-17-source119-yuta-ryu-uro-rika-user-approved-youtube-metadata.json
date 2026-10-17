@@ -62,9 +62,19 @@
     "finalPromotion": "NOT_EXECUTED"
   },
   "optionalCadenceRecommendation": {
-    "status": "SUGGESTED_NOT_SCHEDULED",
-    "ifKurourushiManuallyScheduled": "2026-10-18T06:30:00+05:30",
-    "nextHighlightSlot": "2026-10-19T06:30:00+05:30",
-    "basis": "approximately 24 hours after the previously recommended Kurourushi slot; Sunday evening 21:00 US Eastern /18:00 US Pacific; heuristic only and use Studio audience heatmap when available"
-  }
+    "status": "HISTORICAL_ONLY_SUPERSEDED_NO_FRESH_DIRECT_API_PREFLIGHT",
+    "priorHypothesis": {
+      "status": "SUGGESTED_NOT_SCHEDULED",
+      "ifKurourushiManuallyScheduled": "2026-10-18T06:30:00+05:30",
+      "nextHighlightSlot": "2026-10-19T06:30:00+05:30",
+      "basis": "approximately 24 hours after the previously recommended Kurourushi slot; Sunday evening 21:00 US Eastern /18:00 US Pacific; heuristic only and use Studio audience heatmap when available"
+    },
+    "currentRule": "2026-10-17 user decision: Before any new exact schedule recommendation, call the authenticated YouTube Data API for direct current video visibility/upload status, region restriction/availability and latest statistics plus direct live Analytics reports; reconcile Studio-only restrictions and scheduled videos. Do not rely on DB-only analytics, prior sync, or country-only release planner. See docs/YOUTUBE_LIVE_API_PREFLIGHT.md.",
+    "scheduleProposalValid": false,
+    "youtubeStudioScheduleNotVerified": true,
+    "freshDirectApiCheckInThisTurn": false,
+    "note": "The previously suggested 2026-10-19 06:30 IST is RETAINED AS HISTORICAL HYPOTHESIS, not a current verified release slot. User performs all YouTube Studio scheduling manually."
+  },
+  "restrictionVerification": "UNKNOWN_PENDING_FRESH_LIVE_YOUTUBE_DATA_API_AND_USER_STUDIO_CONTENT_ID_CHECKS",
+  "approvedArtifactUnchanged": true
 }
