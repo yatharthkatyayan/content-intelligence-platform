@@ -165,13 +165,14 @@ CONTROL_NOTIFICATION_EXECUTOR = ThreadPoolExecutor(
 # Google Data + Analytics round trip before its business action executes.
 # P01 creative decisions made outside control-agent still require the explicit
 # youtube.analytics.live-preflight check in the workflow contract.
+# New-Short editorial PLANNING only. Locked CreativePlans, local renders,
+# media-job enqueue/retry and storage handoffs must not call Analytics or fail
+# because Google API is unavailable. Each actual new idea/plan still requires
+# a fresh authenticated read-only NEXT_SHORT_START preflight. P07 scheduling
+# separately requires SCHEDULE_RECOMMENDATION regardless of render readiness.
 NEXT_SHORT_START_GUARDED_ACTIONS = {
     "episode.creative",
     "moment.plan",
-    "moment.queue",
-    "moment.queue-all",
-    "media.render",
-    "media.render-repo-file",
     "recap.series.register",
 }
 
@@ -3720,9 +3721,9 @@ def execute_action(
             "body": search_local_media(args),
         }
 
-    # Never allow known new-Short planning/production entrypoints to bypass
-    # the mandatory per-action direct YouTube preflight. The check has no
-    # persistence/cache; an earlier schedule or analytics sync cannot pass it.
+    # P01 planning actions require fresh Google evidence, but execution of a
+    # previously defined Short (queue/render/finish/archive) must never be
+    # blocked by missing Analytics. P07 scheduling has an independent gate.
     youtube_preflight_summary = None
     if action in NEXT_SHORT_START_GUARDED_ACTIONS:
         live_result = endpoint_request(
