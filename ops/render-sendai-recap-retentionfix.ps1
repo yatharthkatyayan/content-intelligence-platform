@@ -41,7 +41,7 @@ function Check-Exit([string]$Step) {
 function Get-Filter([int]$Part, [string]$Grade) {
     $font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
     $sharp = if ($Part -eq 2) { "0.65" } else { "0.6" }
-    return ($Grade + ",unsharp=5:5:$sharp:5:5:0.0" +
+    return ($Grade + ",unsharp=5:5:$($sharp):5:5:0.0" +
       ",drawbox=x=26:y=22:w=200:h=46:color=black@0.48:t=fill" +
       ",drawbox=x=26:y=74:w=150:h=42:color=black@0.35:t=fill" +
       ",drawtext=fontfile=" + $font + ":text='SENDAI RECAP':x=42:y=31:fontsize=22:fontcolor=white:shadowx=2:shadowy=2" +
