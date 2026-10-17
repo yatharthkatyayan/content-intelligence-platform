@@ -172,6 +172,7 @@ NEXT_SHORT_START_GUARDED_ACTIONS = {
     "moment.queue-all",
     "media.render",
     "media.render-repo-file",
+    "recap.series.register",
 }
 
 MUTATING_ACTIONS = {
@@ -215,6 +216,7 @@ MUTATING_ACTIONS = {
     "media.visual-finish-benchmark",
     "media.visual-finish-master",
     "media.render-repo-file",
+    "recap.series.register",
     "publication.prepare",
     "publication.review-metadata",
     "publication.schedule-review",
@@ -4467,7 +4469,7 @@ def command_to_call(
         )
 
     source_base = None
-    if action.startswith(("episode.", "moment.")):
+    if action.startswith(("episode.", "moment.", "recap.")):
         source_content_id = required_int(
             args,
             "sourceContentId",
@@ -4556,6 +4558,37 @@ def command_to_call(
             f"{source_base}/dub-transcript/verification",
             payload,
         )
+    if action == "recap.series.register":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            repo_path = args.get("repoFile")
+            if repo_path:
+                repo_path = str(repo_path).strip()
+                # No arbitrary file reads or remote URLs: persisted editor-authored JSON only.
+                if (not repo_path.startswith("docs/short-production-runs/")
+                        or not repo_path.endswith(".json")
+                        or ".." in repo_path or "\\" in repo_path):
+                    raise ValueError("recap.series.register requires an allowlisted run JSON")
+                payload = repo_file_json(repo_path, args.get("ref"))
+        if not isinstance(payload, dict):
+            raise ValueError("recap.series.register requires args.payload or args.repoFile")
+        if not isinstance(payload.get("parts"), list):
+            raise ValueError("recap.series.register requires a parts array")
+        if len(payload["parts"]) < 2 or len(payload["parts"]) > 12:
+            raise ValueError("recap.series.register requires 2-12 parts")
+        return HttpCall("POST", f"{source_base}/recap-series", payload)
+
+    if action == "recap.series.get":
+        revision = required_text(args, "seriesRevision")
+        if len(revision) > 64 or not all(
+                letter.isascii() and (letter.isalnum() or letter in "._-")
+                for letter in revision):
+            raise ValueError("recap.series.get requires a safe seriesRevision")
+        return HttpCall(
+            "GET",
+            f"{source_base}/recap-series/{quote(revision, safe='')}",
+        )
+
     if action == "episode.status":
         return HttpCall("GET", f"{source_base}/process")
     if action == "episode.editorial-context":
