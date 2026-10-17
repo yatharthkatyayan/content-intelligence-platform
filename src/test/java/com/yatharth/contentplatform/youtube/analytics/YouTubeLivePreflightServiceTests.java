@@ -40,7 +40,7 @@ class YouTubeLivePreflightServiceTests {
         when(analytics.query(any(), any(), anyString(), eq("day"), isNull(), eq("day")))
                 .thenReturn(List.of(Map.of("day", "2026-10-15", "engagedViews", 14,
                         "views", 28, "averageViewPercentage", 48)));
-        when(analytics.query(any(), any(), anyString(), eq("video"), isNull(), eq("-views")))
+        when(analytics.query(any(), any(), anyString(), eq("video"), isNull(), eq("-views"), eq(200)))
                 .thenReturn(List.of(
                         Map.of("video", "good", "views", 100, "engagedViews", 70),
                         Map.of("video", "blocked", "views", 4, "engagedViews", 2)));
@@ -79,6 +79,10 @@ class YouTubeLivePreflightServiceTests {
         verify(youtube.videos().list(anyList()).setId(anyList()), times(2)).execute();
         verify(analytics, times(2)).query(any(), any(), anyString(),
                 eq("day"), isNull(), eq("day"));
+        // Google requires a bounded maxResults for the top-videos report;
+        // otherwise the real authenticated Analytics call fails.
+        verify(analytics, times(2)).query(any(), any(), anyString(),
+                eq("video"), isNull(), eq("-views"), eq(200));
     }
 
     @Test
