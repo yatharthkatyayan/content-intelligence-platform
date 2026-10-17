@@ -631,3 +631,9 @@ The 2026-10-07 recovery validated this path with deployed SHA
 `0734cb4f7a64c2275dfdd87c7a4a40e131fa8cbc`, 94 passing tests, a clean
 notification queue (0 PENDING/RETRY/FAILED), and a fresh Telegram smoke event
 that reached `DELIVERED` on the first attempt.
+
+## Fresh YouTube API gate (2026-10-17 source feature; verify deployment)
+
+The read-only control action `youtube.analytics.live-preflight` accepts `{"trigger":"NEXT_SHORT_START","days":28}` before every Short's P01 discovery, or `{"trigger":"SCHEDULE_RECOMMENDATION","days":28}` before every proposed Studio posting time. Every invocation GETs Spring `/api/v1/youtube/analytics/live-preflight`, which fetches **direct Google Data API** owned-channel status/region/privacy/video counters and **direct Google Analytics API** day/video/country results. The old `youtube.analytics.videos`, `youtube.analytics.sync` and DB-only schedule tables are not sufficient. Private/region-blocked/distribution-censored results are kept separate; copyright Content ID claims and manual Studio-only schedules remain operator checks. On failure the gate returns `LIVE_YOUTUBE_API_PREFLIGHT_BLOCKED`; no stale DB fallback or claimed scheduling optimum.
+
+Known production control commands `episode.creative`, `moment.plan`, `moment.queue`, `moment.queue-all`, `media.render` and `media.render-repo-file` also run an independent `NEXT_SHORT_START` preflight automatically **before** business execution and reject unverified responses; this is distinct from the P01 agent's explicit start check. `publication.scheduling-recommendations` invokes its own distinct fresh scheduling preflight in Spring. All of these are read-only checks; no automatic YouTube upload or schedule action is authorized. The source change is **not a live deployed pass**, so run the existing local update + Java 25/JUnit and Python unittest checks and authenticated read-only preflight before relying on it. Full policy: `docs/YOUTUBE_LIVE_API_PREFLIGHT.md`.
