@@ -1,0 +1,351 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "outputName": "source119-sendai-recap-part3-ryu-dessert-first-review-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 710.2,
+      "sourceEndTimeSeconds": 716.93,
+      "voiceoverText": "Ryu Ishigori isn't chasing points like Yuta. He's chasing the one fight that might finally satisfy him.",
+      "captionText": "Ryu Ishigori isn't chasing points like Yuta. He's chasing the one fight that might finally satisfy him.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 468.1,
+      "sourceEndTimeSeconds": 477.85,
+      "voiceoverText": "Back in Sendai, Uro and Yuta barely finish arguing before a devastating beam tears across the battlefield.",
+      "captionText": "Back in Sendai, Uro and Yuta barely finish arguing before a devastating beam tears across the battlefield.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.49
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 482.57,
+      "sourceEndTimeSeconds": 494.79,
+      "voiceoverText": "That attack comes from Ryu. His cursed energy output is absurd, and he fires it with practically no warning.",
+      "captionText": "That attack comes from Ryu. His cursed energy output is absurd, and he fires it with practically no warning.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.55
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 498,
+      "sourceEndTimeSeconds": 515,
+      "voiceoverText": "Yuta tries to keep the collateral damage down. Ryu almost treats that concern as an interruption to the fun.",
+      "captionText": "Yuta tries to keep the collateral damage down. Ryu almost treats that concern as an interruption to the fun.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 525.5,
+      "sourceEndTimeSeconds": 540.4,
+      "voiceoverText": "But the strangest thing about Ryu isn't his firepower. It's how he talks about his entire life.",
+      "captionText": "But the strangest thing about Ryu isn't his firepower. It's how he talks about his entire life.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.54
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 540.5,
+      "sourceEndTimeSeconds": 550.1,
+      "voiceoverText": "He already had strong opponents, excitement, even people he cared about. And somehow none of it felt enough.",
+      "captionText": "He already had strong opponents, excitement, even people he cared about. And somehow none of it felt enough.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.56
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 550.1,
+      "sourceEndTimeSeconds": 565.1,
+      "voiceoverText": "Imagine living a full life and still feeling like you left the table hungry. That's Ryu's problem.",
+      "captionText": "Imagine living a full life and still feeling like you left the table hungry. That's Ryu's problem.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 565.1,
+      "sourceEndTimeSeconds": 581.2,
+      "voiceoverText": "When he calls a truly satisfying fight his dessert, he isn't joking. He's been waiting for an opponent who can push him.",
+      "captionText": "When he calls a truly satisfying fight his dessert, he isn't joking. He's been waiting for an opponent who can push him.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 583.8,
+      "sourceEndTimeSeconds": 595.5,
+      "voiceoverText": "And Yuta might finally be that person. Ryu keeps coming closer instead of backing away from the danger.",
+      "captionText": "And Yuta might finally be that person. Ryu keeps coming closer instead of backing away from the danger.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 598,
+      "sourceEndTimeSeconds": 611.3,
+      "voiceoverText": "The street gets shredded, the buildings collapse, and the fight keeps moving. Ryu looks happier every second.",
+      "captionText": "The street gets shredded, the buildings collapse, and the fight keeps moving. Ryu looks happier every second.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 615,
+      "sourceEndTimeSeconds": 628.8,
+      "voiceoverText": "He even complains about his hair while launching attacks that could destroy the surroundings. This man is unreal.",
+      "captionText": "He even complains about his hair while launching attacks that could destroy the surroundings. This man is unreal.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.55
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 632.3,
+      "sourceEndTimeSeconds": 646.2,
+      "voiceoverText": "Yuta is dodging through a maze of rooftops and walls. He can't afford to fight as recklessly as Ryu does.",
+      "captionText": "Yuta is dodging through a maze of rooftops and walls. He can't afford to fight as recklessly as Ryu does.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.48
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 646.3,
+      "sourceEndTimeSeconds": 661.7,
+      "voiceoverText": "Ryu notices Yuta still isn't calling Rika. But the more he attacks, the harder it becomes to conserve any strength.",
+      "captionText": "Ryu notices Yuta still isn't calling Rika. But the more he attacks, the harder it becomes to conserve any strength.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 13,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 665,
+      "sourceEndTimeSeconds": 676.8,
+      "voiceoverText": "Yuta answers with quick decisions and precise cursed energy, pushing straight through attacks that should have stopped him.",
+      "captionText": "Yuta answers with quick decisions and precise cursed energy, pushing straight through attacks that should have stopped him.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 14,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 684.4,
+      "sourceEndTimeSeconds": 699.2,
+      "voiceoverText": "For the first time, Ryu sees someone giving back as much punishment as he dishes out. His excitement keeps climbing.",
+      "captionText": "For the first time, Ryu sees someone giving back as much punishment as he dishes out. His excitement keeps climbing.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.55
+      }
+    },
+    {
+      "order": 15,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 700,
+      "sourceEndTimeSeconds": 710.15,
+      "voiceoverText": "They exchange another brutal sequence, and Yuta forces himself forward even as the strain begins to show.",
+      "captionText": "They exchange another brutal sequence, and Yuta forces himself forward even as the strain begins to show.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.49
+      }
+    },
+    {
+      "order": 16,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 717,
+      "sourceEndTimeSeconds": 734.5,
+      "voiceoverText": "But this isn't a clean one-on-one duel. Uro is still in the colony, and her sky manipulation disrupts the fight again.",
+      "captionText": "But this isn't a clean one-on-one duel. Uro is still in the colony, and her sky manipulation disrupts the fight again.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.54
+      }
+    },
+    {
+      "order": 17,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 738,
+      "sourceEndTimeSeconds": 753.4,
+      "voiceoverText": "Yuta survives that collision too. Still, every exchange eats into the energy he needs for the rest of the game.",
+      "captionText": "Yuta survives that collision too. Still, every exchange eats into the energy he needs for the rest of the game.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 18,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 754.3,
+      "sourceEndTimeSeconds": 771,
+      "voiceoverText": "Ryu finally spots the limit. Reverse cursed technique can heal Yuta, but it costs an enormous amount of energy.",
+      "captionText": "Ryu finally spots the limit. Reverse cursed technique can heal Yuta, but it costs an enormous amount of energy.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 19,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 771,
+      "sourceEndTimeSeconds": 792.4,
+      "voiceoverText": "In Ryu's eyes, the dessert is running out. For Yuta, that means the next choice could decide whether he survives.",
+      "captionText": "In Ryu's eyes, the dessert is running out. For Yuta, that means the next choice could decide whether he survives.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.56
+      }
+    },
+    {
+      "order": 20,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 792.6,
+      "sourceEndTimeSeconds": 799.8,
+      "voiceoverText": "Look for Part 4 on the channel. Follow for the next chapter.",
+      "captionText": "Look for Part 4 on the channel. Follow for the next chapter.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    }
+  ],
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+}
