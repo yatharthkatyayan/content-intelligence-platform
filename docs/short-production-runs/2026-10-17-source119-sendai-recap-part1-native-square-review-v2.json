@@ -1,0 +1,407 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "outputName": "source119-sendai-recap-part1-native-square-review-v2.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "NONE",
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 253,
+      "text": "I",
+      "startTimeSeconds": 198.353,
+      "endTimeSeconds": 198.394,
+      "verified": true
+    },
+    {
+      "wordIndex": 254,
+      "text": "don't",
+      "startTimeSeconds": 198.434,
+      "endTimeSeconds": 198.554,
+      "verified": true
+    },
+    {
+      "wordIndex": 255,
+      "text": "want",
+      "startTimeSeconds": 198.594,
+      "endTimeSeconds": 198.754,
+      "verified": true
+    },
+    {
+      "wordIndex": 256,
+      "text": "those",
+      "startTimeSeconds": 198.774,
+      "endTimeSeconds": 198.934,
+      "verified": true
+    },
+    {
+      "wordIndex": 257,
+      "text": "other",
+      "startTimeSeconds": 198.994,
+      "endTimeSeconds": 199.195,
+      "verified": true
+    },
+    {
+      "wordIndex": 258,
+      "text": "two",
+      "startTimeSeconds": 199.235,
+      "endTimeSeconds": 199.415,
+      "verified": true
+    },
+    {
+      "wordIndex": 259,
+      "text": "players",
+      "startTimeSeconds": 199.455,
+      "endTimeSeconds": 199.816,
+      "verified": true
+    },
+    {
+      "wordIndex": 260,
+      "text": "to",
+      "startTimeSeconds": 199.856,
+      "endTimeSeconds": 199.996,
+      "verified": true
+    },
+    {
+      "wordIndex": 261,
+      "text": "know",
+      "startTimeSeconds": 200.036,
+      "endTimeSeconds": 200.196,
+      "verified": true
+    },
+    {
+      "wordIndex": 262,
+      "text": "I",
+      "startTimeSeconds": 200.256,
+      "endTimeSeconds": 200.316,
+      "verified": true
+    },
+    {
+      "wordIndex": 263,
+      "text": "can",
+      "startTimeSeconds": 200.357,
+      "endTimeSeconds": 200.497,
+      "verified": true
+    },
+    {
+      "wordIndex": 264,
+      "text": "use",
+      "startTimeSeconds": 200.657,
+      "endTimeSeconds": 200.797,
+      "verified": true
+    },
+    {
+      "wordIndex": 265,
+      "text": "reverse",
+      "startTimeSeconds": 200.916,
+      "endTimeSeconds": 201.276,
+      "verified": true
+    },
+    {
+      "wordIndex": 266,
+      "text": "cursed",
+      "startTimeSeconds": 201.337,
+      "endTimeSeconds": 201.597,
+      "verified": true
+    },
+    {
+      "wordIndex": 267,
+      "text": "technique.",
+      "startTimeSeconds": 201.657,
+      "endTimeSeconds": 202.178,
+      "verified": true
+    }
+  ],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 273.231,
+      "sourceEndTimeSeconds": 281.406,
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.66,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "This cockroach is seconds away from making Yuta use the one ability he wanted hidden. How did it get this bad?",
+      "captionText": "This cockroach is seconds away from making Yuta use the one ability he wanted hidden. How did it get this bad?"
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 2,
+      "sourceEndTimeSeconds": 16,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.52,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "Rewind. In Sendai Colony, Yuta isn't here for glory. He needs points to change the Culling Game's rules.",
+      "captionText": "Rewind. In Sendai Colony, Yuta isn't here for glory. He needs points to change the Culling Game's rules."
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 18.393,
+      "sourceEndTimeSeconds": 40,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "After Shibuya, people are still suffering. Yuta also wants to stop Kenjaku himself, without sacrificing everyone caught in the game.",
+      "captionText": "After Shibuya, people are still suffering. Yuta also wants to stop Kenjaku himself, without sacrificing everyone caught in the game."
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 52.928,
+      "sourceEndTimeSeconds": 65,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "But getting points means nothing if the civilians around him die first. So he heads toward the stadium to help them.",
+      "captionText": "But getting points means nothing if the civilians around him die first. So he heads toward the stadium to help them."
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 65.524,
+      "sourceEndTimeSeconds": 83.292,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.53,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "Families are trying to escape. Yuta gets them moving, and Rika stays behind to keep the crowd safe.",
+      "captionText": "Families are trying to escape. Yuta gets them moving, and Rika stays behind to keep the crowd safe."
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 88.839,
+      "sourceEndTimeSeconds": 104,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.49,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "Then a wall of cockroaches floods the path. Yuta slices through them, and somehow the situation gets even worse.",
+      "captionText": "Then a wall of cockroaches floods the path. Yuta slices through them, and somehow the situation gets even worse."
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 106.565,
+      "sourceEndTimeSeconds": 123.498,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.53,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "The swarm isn't random. Something is directing it. And the guy protecting these civilians is running straight toward it.",
+      "captionText": "The swarm isn't random. Something is directing it. And the guy protecting these civilians is running straight toward it."
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 125.876,
+      "sourceEndTimeSeconds": 140.2,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.49,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "Kogane confirms the nightmare: Kurourushi is an actual Culling Game player. Yes, they put the cockroach on the leaderboard.",
+      "captionText": "Kogane confirms the nightmare: Kurourushi is an actual Culling Game player. Yes, they put the cockroach on the leaderboard."
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 153.487,
+      "sourceEndTimeSeconds": 162.245,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "Yuta confronts the curse by the river. Its grotesque body keeps coming, even after those heavy sword strikes.",
+      "captionText": "Yuta confronts the curse by the river. Its grotesque body keeps coming, even after those heavy sword strikes."
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 162.245,
+      "sourceEndTimeSeconds": 176,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "And every failed attack costs time. While Yuta fights, two other high-point sorcerers are watching him.",
+      "captionText": "And every failed attack costs time. While Yuta fights, two other high-point sorcerers are watching him."
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 176,
+      "sourceEndTimeSeconds": 197.364,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.51,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "That's the trap. Yuta knows reverse cursed technique, but showing it now gives his next enemies valuable information. He wants another way.",
+      "captionText": "That's the trap. Yuta knows reverse cursed technique, but showing it now gives his next enemies valuable information. He wants another way."
+    },
+    {
+      "order": 11,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 198.25,
+      "sourceEndTimeSeconds": 202.35,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "durationSeconds": 4.1
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 202.75,
+      "sourceEndTimeSeconds": 224.683,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.51,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "And Rika can't just jump in and save him. She's protecting the people at the stadium. So he has to handle this creature himself.",
+      "captionText": "And Rika can't just jump in and save him. She's protecting the people at the stadium. So he has to handle this creature himself."
+    },
+    {
+      "order": 13,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 224.683,
+      "sourceEndTimeSeconds": 246.288,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "The battlefield becomes a mess of wings, blood and broken ground. Even a tiny opening can decide whether Yuta gets out.",
+      "captionText": "The battlefield becomes a mess of wings, blood and broken ground. Even a tiny opening can decide whether Yuta gets out."
+    },
+    {
+      "order": 14,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 246.288,
+      "sourceEndTimeSeconds": 265.015,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.52,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "He keeps fighting through the swarm. This isn't about flexing on an opponent. It's about staying alive long enough to win.",
+      "captionText": "He keeps fighting through the swarm. This isn't about flexing on an opponent. It's about staying alive long enough to win."
+    },
+    {
+      "order": 15,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 266.516,
+      "sourceEndTimeSeconds": 285.577,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.64,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "Then Kurourushi gets right into Yuta's face. At that distance, keeping a technique secret isn't worth dying for.",
+      "captionText": "Then Kurourushi gets right into Yuta's face. At that distance, keeping a technique secret isn't worth dying for."
+    },
+    {
+      "order": 16,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 285.577,
+      "sourceEndTimeSeconds": 297,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "Yuta finally takes Kurourushi down, and Kogane awards him five points. But another dangerous sorcerer is already waiting.",
+      "captionText": "Yuta finally takes Kurourushi down, and Kogane awards him five points. But another dangerous sorcerer is already waiting."
+    },
+    {
+      "order": 17,
+      "type": "END",
+      "durationSeconds": 5,
+      "voiceoverText": "Look for Part 2 on the channel. Follow for the next chapter.",
+      "captionText": "Look for Part 2 on the channel. Follow for the next chapter.",
+      "captionStyle": "QUESTION",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.49,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      }
+    }
+  ],
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+}
