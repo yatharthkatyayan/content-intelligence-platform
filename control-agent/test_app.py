@@ -2916,6 +2916,29 @@ class ContentControlAgentTest(unittest.TestCase):
             app.MUTATING_ACTIONS,
         )
 
+    def test_sendai_recap_white_brand_finish_maps_only_exact_parts(self):
+        for part in (1, 2, 3):
+            call = app.command_to_call(
+                "media.sendai-recap-white-brand-finish",
+                {"partNumber": part},
+            )
+            self.assertEqual("POST", call.method)
+            self.assertTrue(
+                call.url.endswith("/api/v1/media/sendai-recap-white-brand-finish")
+            )
+            self.assertEqual({"partNumber": part}, call.body)
+        self.assertIn(
+            "media.sendai-recap-white-brand-finish",
+            app.MUTATING_ACTIONS,
+        )
+        for bad in (0, 4, "foo", None):
+            with self.subTest(bad=bad):
+                with self.assertRaises((ValueError, TypeError)):
+                    app.command_to_call(
+                        "media.sendai-recap-white-brand-finish",
+                        {"partNumber": bad},
+                    )
+
     def test_sendai_recap_retention_finish_is_exact_part_allowlisted(self):
         for part in (1, 2, 3):
             call = app.command_to_call(
