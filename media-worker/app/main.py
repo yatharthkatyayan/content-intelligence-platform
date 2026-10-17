@@ -8144,6 +8144,47 @@ def visual_finish_master(
         ) from exception
 
 
+
+# Exactly three existing Sendai recap review sources, hash-guarded. This route
+# creates visual-only local revisions and preserves the original narration/audio.
+# Its input is ONLY partNumber (1..3), not a URL, filename or filter expression.
+class SendaiRecapRetentionFixRequest(BaseModel):
+    partNumber: int = Field(ge=1, le=3)
+
+
+@app.post("/api/v1/media/sendai-recap-retention-fix")
+def sendai_recap_retention_fix(request: SendaiRecapRetentionFixRequest):
+    from .recap_retention_finish import render_recap_retention_fix
+
+    task_type = "VISUAL_FINISH_MASTER"
+    task_id, started_at = start_media_task(
+        task_type,
+        source="source119-sendai-recap",
+        partNumber=request.partNumber,
+        operation="local-retention-visual-only",
+    )
+    try:
+        output = render_recap_retention_fix(request.partNumber, VIDEO_DIR)
+        complete_media_task(
+            task_id, task_type, started_at,
+            filePath=output["filePath"],
+            partNumber=request.partNumber,
+            outputSha256=output["outputSha256"],
+            reusedExisting=output["reusedExisting"],
+        )
+        return output
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        if isinstance(error, FileNotFoundError):
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        if isinstance(error, ValueError):
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        raise HTTPException(
+            status_code=500,
+            detail=f"Sendai recap visual-only finishing failed: {type(error).__name__}",
+        ) from error
+
+
 # ============================================================
 # Creative rendering endpoint
 # ============================================================
