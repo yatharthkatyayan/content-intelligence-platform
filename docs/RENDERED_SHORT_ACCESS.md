@@ -1,3 +1,4 @@
+> **2026-10-17 DELIVERY-SCOPE UPDATE:** Rendered-media access is not proven merely by a ChatGPT sandbox path or an R2 upload. For the channel owner's actual review/manual Studio upload, retain the authoritative MP4 in the configured Windows-host `generated/videos/` bind mount and verify the exact filename (and hash/size where available). Private signed R2 links can be optional temporary access, but must be checked/usable; no public posting or auto-YouTube write follows. If finishing occurs in ChatGPT-only storage and its download fails, prefer reproducing deterministic finishing from verified existing Windows originals, not a ZIP-only or unverified download. See P06 delivery gate and `ops/render-sendai-recap-retentionfix.ps1` example.
 # Rendered Short Private Review Access
 
 Updated: 2026-10-04
