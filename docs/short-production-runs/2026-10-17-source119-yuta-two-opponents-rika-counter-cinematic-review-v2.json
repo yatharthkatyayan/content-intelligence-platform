@@ -1,0 +1,472 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1038.287,
+      "sourceEndTimeSeconds": 1044.294,
+      "durationSeconds": 6.007,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "Yuta is running on fumes. And Uro and Ryu are still throwing everything at him.",
+      "captionText": "Yuta is running on fumes. And Uro and Ryu are still throwing everything at him.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 765.557,
+      "sourceEndTimeSeconds": 769.895,
+      "durationSeconds": 4.338,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 807.808,
+      "sourceEndTimeSeconds": 810.727,
+      "durationSeconds": 2.919,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "But Yuta still has Rika.",
+      "captionText": "But Yuta still has Rika.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 844.51,
+      "sourceEndTimeSeconds": 849.46,
+      "durationSeconds": 4.95,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 4,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 851.977,
+      "sourceEndTimeSeconds": 859.2,
+      "durationSeconds": 7.223,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 906.49,
+      "sourceEndTimeSeconds": 910.91,
+      "durationSeconds": 4.42,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 6,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 911.62,
+      "sourceEndTimeSeconds": 913.788,
+      "durationSeconds": 2.168,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 7,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 916.041,
+      "sourceEndTimeSeconds": 917.793,
+      "durationSeconds": 1.752,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 929.555,
+      "sourceEndTimeSeconds": 935.434,
+      "durationSeconds": 5.879,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "Ryu's answer is a blast big enough to swallow the street.",
+      "captionText": "Ryu's answer is a blast big enough to swallow the street.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 9,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 936.436,
+      "sourceEndTimeSeconds": 939.565,
+      "durationSeconds": 3.129,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 10,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 940.566,
+      "sourceEndTimeSeconds": 944.1,
+      "durationSeconds": 3.534,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 962.504,
+      "sourceEndTimeSeconds": 968.695,
+      "durationSeconds": 6.191,
+      "captionStyle": "EMPHASIS",
+      "voiceoverText": "And Uro starts twisting the sky while they're still fighting. That's just unfair.",
+      "captionText": "And Uro starts twisting the sky while they're still fighting. That's just unfair.",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.48
+      }
+    },
+    {
+      "order": 12,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 969.428,
+      "sourceEndTimeSeconds": 971.804,
+      "durationSeconds": 2.376,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.49
+      }
+    },
+    {
+      "order": 13,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1044.294,
+      "sourceEndTimeSeconds": 1047.422,
+      "durationSeconds": 3.128,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.51
+      }
+    }
+  ],
+  "outputName": "source119-yuta-two-opponents-rika-counter-cinematic-review-v2.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 784,
+      "text": "We're",
+      "startTimeSeconds": 766.262,
+      "endTimeSeconds": 766.422,
+      "verified": true
+    },
+    {
+      "wordIndex": 785,
+      "text": "finally",
+      "startTimeSeconds": 766.502,
+      "endTimeSeconds": 766.943,
+      "verified": true
+    },
+    {
+      "wordIndex": 786,
+      "text": "seeing",
+      "startTimeSeconds": 767.003,
+      "endTimeSeconds": 767.263,
+      "verified": true
+    },
+    {
+      "wordIndex": 787,
+      "text": "the",
+      "startTimeSeconds": 767.284,
+      "endTimeSeconds": 767.404,
+      "verified": true
+    },
+    {
+      "wordIndex": 788,
+      "text": "bottom",
+      "startTimeSeconds": 767.504,
+      "endTimeSeconds": 767.844,
+      "verified": true
+    },
+    {
+      "wordIndex": 789,
+      "text": "of",
+      "startTimeSeconds": 767.884,
+      "endTimeSeconds": 767.944,
+      "verified": true
+    },
+    {
+      "wordIndex": 790,
+      "text": "your",
+      "startTimeSeconds": 767.985,
+      "endTimeSeconds": 768.125,
+      "verified": true
+    },
+    {
+      "wordIndex": 791,
+      "text": "reserves,",
+      "startTimeSeconds": 768.165,
+      "endTimeSeconds": 768.786,
+      "verified": true
+    },
+    {
+      "wordIndex": 792,
+      "text": "Okkotsu.",
+      "startTimeSeconds": 769.226,
+      "endTimeSeconds": 769.647,
+      "verified": true
+    },
+    {
+      "wordIndex": 926,
+      "text": "Okay,",
+      "startTimeSeconds": 844.727,
+      "endTimeSeconds": 845.027,
+      "verified": true
+    },
+    {
+      "wordIndex": 927,
+      "text": "let's",
+      "startTimeSeconds": 846.008,
+      "endTimeSeconds": 846.228,
+      "verified": true
+    },
+    {
+      "wordIndex": 928,
+      "text": "go.",
+      "startTimeSeconds": 846.288,
+      "endTimeSeconds": 846.488,
+      "verified": true
+    },
+    {
+      "wordIndex": 929,
+      "text": "Don't",
+      "startTimeSeconds": 848.169,
+      "endTimeSeconds": 848.349,
+      "verified": true
+    },
+    {
+      "wordIndex": 930,
+      "text": "underestimate",
+      "startTimeSeconds": 848.429,
+      "endTimeSeconds": 849.15,
+      "verified": true
+    },
+    {
+      "wordIndex": 931,
+      "text": "me.",
+      "startTimeSeconds": 849.183,
+      "endTimeSeconds": 849.424,
+      "verified": true
+    },
+    {
+      "wordIndex": 932,
+      "text": "Don't",
+      "startTimeSeconds": 854.33,
+      "endTimeSeconds": 854.591,
+      "verified": true
+    },
+    {
+      "wordIndex": 933,
+      "text": "move.",
+      "startTimeSeconds": 854.651,
+      "endTimeSeconds": 854.891,
+      "verified": true
+    },
+    {
+      "wordIndex": 934,
+      "text": "Snake",
+      "startTimeSeconds": 856.093,
+      "endTimeSeconds": 856.373,
+      "verified": true
+    },
+    {
+      "wordIndex": 935,
+      "text": "eyes",
+      "startTimeSeconds": 856.493,
+      "endTimeSeconds": 856.653,
+      "verified": true
+    },
+    {
+      "wordIndex": 936,
+      "text": "and",
+      "startTimeSeconds": 856.673,
+      "endTimeSeconds": 856.814,
+      "verified": true
+    },
+    {
+      "wordIndex": 937,
+      "text": "fangs.",
+      "startTimeSeconds": 856.894,
+      "endTimeSeconds": 857.274,
+      "verified": true
+    },
+    {
+      "wordIndex": 938,
+      "text": "I",
+      "startTimeSeconds": 857.855,
+      "endTimeSeconds": 857.955,
+      "verified": true
+    },
+    {
+      "wordIndex": 939,
+      "text": "can't",
+      "startTimeSeconds": 858.015,
+      "endTimeSeconds": 858.235,
+      "verified": true
+    },
+    {
+      "wordIndex": 940,
+      "text": "move.",
+      "startTimeSeconds": 858.396,
+      "endTimeSeconds": 858.876,
+      "verified": true
+    },
+    {
+      "wordIndex": 963,
+      "text": "Even",
+      "startTimeSeconds": 936.913,
+      "endTimeSeconds": 937.133,
+      "verified": true
+    },
+    {
+      "wordIndex": 964,
+      "text": "with",
+      "startTimeSeconds": 937.153,
+      "endTimeSeconds": 937.313,
+      "verified": true
+    },
+    {
+      "wordIndex": 965,
+      "text": "this,",
+      "startTimeSeconds": 937.353,
+      "endTimeSeconds": 937.554,
+      "verified": true
+    },
+    {
+      "wordIndex": 966,
+      "text": "I",
+      "startTimeSeconds": 937.634,
+      "endTimeSeconds": 937.694,
+      "verified": true
+    },
+    {
+      "wordIndex": 967,
+      "text": "can't",
+      "startTimeSeconds": 937.714,
+      "endTimeSeconds": 937.914,
+      "verified": true
+    },
+    {
+      "wordIndex": 968,
+      "text": "fully",
+      "startTimeSeconds": 937.934,
+      "endTimeSeconds": 938.194,
+      "verified": true
+    },
+    {
+      "wordIndex": 969,
+      "text": "block",
+      "startTimeSeconds": 938.254,
+      "endTimeSeconds": 938.574,
+      "verified": true
+    },
+    {
+      "wordIndex": 970,
+      "text": "it.",
+      "startTimeSeconds": 938.654,
+      "endTimeSeconds": 938.774,
+      "verified": true
+    },
+    {
+      "wordIndex": 971,
+      "text": "Wanna",
+      "startTimeSeconds": 942.817,
+      "endTimeSeconds": 943.217,
+      "verified": true
+    },
+    {
+      "wordIndex": 972,
+      "text": "go?",
+      "startTimeSeconds": 943.237,
+      "endTimeSeconds": 943.517,
+      "verified": true
+    }
+  ],
+  "pictureGrade": "NONE",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+}
