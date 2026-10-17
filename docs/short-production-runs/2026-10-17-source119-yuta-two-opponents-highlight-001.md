@@ -67,3 +67,31 @@ Four targeted edits backed by actual decoded v1 + original source:
 
 
 **V2 render submitted, not yet completed:** one idempotent `media.render-repo-file` issue [#4412](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4412), key `source119-cin04-rika-counter-20261017-focused-v2-hook-motion-finale-repair-once`, plan JSON as above, desired output `generated/videos/source119-yuta-two-opponents-rika-counter-cinematic-review-v2.mp4`. At submission issue OPEN/PROCESSING, outcome unknown; do not double queue or claim local file/QA before terminal status. Existing completed v1 and original source immutable.
+
+
+## 2026-10-17 — v2 actual render, machine QA, sampled viewer quality (active checkpoint)
+
+**One focused v2 render physically completed**: [control #4412](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4412), HTTP200, `generated/videos/source119-yuta-two-opponents-rika-counter-cinematic-review-v2.mp4`. This is an actual new revised creative Short, NOT a hypothetical plan and NOT a final promoted master. Source119 original-cache/preprocessing immutable; first v1 and other final masters unchanged.
+
+**Exact worker file readback:** [#4414](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4414) HTTP200, **51.198s**, true 1080×1080 H264 @24000/1001 + AAC48k, **44,232,887 bytes**, full file SHA256 `b637d7cce3e444bdd11b162029167aee40a589b4eb166fe074e9b599de95c3c8`, audio present. [#4415](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4415) objective `integratedLufs=-13.85`, `loudnessRangeLu=4.9`, `truePeakDbtp=-1.67`: **audio mastering machine PASS**. [#4416](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4416) independent AAC packet/PCM check: 2,396 packets; decoded audio51.093333s, **zero positive gaps, zero negative overlaps**, nonsilent final200ms, normal last-packet shortening0.000333s; **timing machine PASS**. No full video/audio subjective by-ear signoff: `FULL_AV_LISTENING_NOT_VERIFIED`.
+
+**Actual v2 decoded real frame checks**: [#4417](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4417) 9 original rendered frames0–16s, [#4418](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4418) 12 frames16–34s, [#4419](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4419) 12 frames34–49s, and exact final-frame [#4420](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4420) real49.968s Yuta intense closeup in source Uro exchange, **not** previous v1 black debris ending. These are actually decoded physical MP4 frames, not illustration/storyboard, but not direct uninterrupted AV viewing.
+
+**Viewer experience (independent conservative *sampled-output* 8.1/10, not YouTube retention and not full audiovisual human QA):**
+| Dimension | v1 first-pass | v2 sampled provisional | Evidence |
+|---|---:|---:|---|
+| Opening hook | 7.3 | 8.3 | 1.105s Yuta-Uro kinetic close, 2.586 Yuta recognizable, then native Ryu challenge |
+| Premise and clarity | 7.5 | 8.2 | Ryu sees draining reserves, Yuta and Rika respond, new attacks from different foes |
+| Story completeness | 7.2 | 7.7 | Genuine escalating source anchors, but physical payoff is an unresolved Uro/Yuta exchange, not a closed win |
+| Pacing / weakest 5sec | 7.3 | 8.3 | Shorter51.198s, removed repeated Rika close shots, but 4–8s wide Ryu back and almost-static Yuta remain comparatively weak |
+| Composition / grading | 8.2 | 8.6 | Recognizable strong vivid source look, early Uro/Yuta and clear Rika, opposing cyan Ryu beam vs purple warp; image sampled not continuous |
+| Captions | 8.4 | 8.5 | Distinct restrained lower white actor vs orange creator text, source original Uro cursed-speech words visible correctly at17.8/19.4s, source Ryu captions at4.8/7.5s |
+| Payoff / emotion | 6.8 | 7.6 | Stronger tight Uro/Yuta physical struggle and last Yuta reaction, avoids dead dark finale but lacks actual definitive fight resolution |
+| Original creator value | 7.3 | 7.5 | Creator narration context/observation, stronger less repeated exposition; some descriptive VO remains generic |
+| **Weighted viewer prediction** | **~7.5** | **~8.1** | Source frame-based prediction, NOT measured audience performance or full AV listen |
+
+**Gate decision:** `P06.TECHNICAL=PASS`, `P06.FRAME_SAMPLED_EDITORIAL=BELOW_8.5`, `P06.FULL_AV_LISTENING=NOT_VERIFIED`, therefore **REVIEW_ONLY / NOT AUTO-PUBLISH-READY, NOT PROMOTED to generated/final**. Do not present sample8.1 as actual viewer test or invent listening. v2 is a material improvement on v1, probably engaging for fans, and the user has previously chosen to accept the older Kurourushi 7.8 review; any decision to use THIS v2 for release is the user's own after full personal playback and Studio rights checks. No YouTube API writes; no rights license claim.
+
+**Remaining editorial concerns:** source is a tactical multiple-foe montage, with visually readable escalating fights but no complete source victory/payoff, and opening Ryu/native line segment looks still near4–8s. The original sky-warps source at41–45s is intentionally vivid and relevant. Last short real frame at49.968 is Yuta reaction; no v1 dark corridor recurrence. P05 original English dub raw selected-index clocks34 still preserved; independent by-ear timing completeness not confirmed. No additional automatic v3 render is justified solely to chase a sample-based score; user needs to review actual v2 to decide if another version should target a more self-contained victory arc. All work stays owned by [#4393](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4393) if fixes are authorized. No paid GPU, re-ASR, R2, deployment, or YouTube publishing.
+
+**Next actual operator action:** one consolidated mandatory Telegram milestone with exact local v2 filename, machine QA, honest review-only score, and explicit USER playback request, then verify notification event delivery. Preserve notification IDs here. Do not auto-promote v2 or start competing producer.
