@@ -1,3 +1,24 @@
+## 2026-10-18 VERIFIED — USER-ACCEPTED SIX RECAP MP4S NOW IN DEDICATED WINDOWS FOLDER
+
+**DONE, NOT A RENDER:** User personally approved visual quality of ALL six existing finished Shorts and asked to organize them now for later YouTube publication strategy, with ZERO changes to current MP4 bytes. The existing general `generated/final` endpoint expects candidate/job QA scores and a different filename contract, so no fake P06 score/job ID or misleading release-ready claim was created. New `media.sendai-recap-series-archive` action is a bounded no-arg local worker byte-copy routine, not a video or YouTube operation.
+
+Guarded update [#4622](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4622) HTTP202 accepted, independently verified deployed SHA **`03bdf46e00d90487594ac3e43ca39f0e6bbbab40`**, updater successful [#4630](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4630): 185/185 Spring tests PASS, new archive and revised control-agent tests PASS, local media/agent/API healthy. **Archive performed** [#4631](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4631), HTTP200 `ARCHIVED_SIX_VERIFIED_MP4S`, all 6 source and copy full SHA256 identical. **Independent second control recheck** [#4632](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4632), HTTP200, ALL SIX `reusedExisting=true`, immutable manifest hash verified: `ff60b292ead2adc023e7e90b9feead4df365562472aa1a0c823d9c12ced2d4b1`. Folder is actually user-Windows-bind-mounted **`generated/recaps/source119-sendai-r2/`**, relative to configured `CONTENT_PLATFORM_GENERATED_HOST_PATH` or repo's default `generated`. **Six files total 392,700,595 bytes; originals preserved under `generated/videos/`.** Exact archived names:
+
+| Part | Archived filename | SHA256 |
+|---|---|---|
+| 1 | `source119-sendai-recap-part1-white-aml-brand-v5.mp4` | `02b16749ae87366de182122119f2ca9c537e8b35cf76677fabb5c92b2b7ac747` |
+| 2 | `source119-sendai-recap-part2-white-aml-brand-v3.mp4` | `bbf12481fdeea1584aa60bb4d77faf0aec8e47f1bcad566b0b2b0b82462f64b0` |
+| 3 | `source119-sendai-recap-part3-white-aml-brand-v3.mp4` | `7d20c29255260932977290f229306f94f0a3c81a165acf0ad88e4e2aeb2291b2` |
+| 4 | `source119-sendai-recap-part4-rika-five-minute-native-square-brand-v1.mp4` | `722a0269d841f1a31bc033422714d4346bb9be5b55bed01f55f8d2b6aa80817a` |
+| 5 | `source119-sendai-recap-part5-triple-domain-collapse-native-square-brand-v1.mp4` | `92861f273eafe9d8d1a7b89433a8508d0b833c6b3fe2b3024fd4e87e05c219de` |
+| 6 | `source119-sendai-recap-part6-ryu-final-dessert-native-square-brand-v1.mp4` | `c3eadd08ad3b416fd2400385fc12a002f082ff10b49d7c1a74fff348c5c67674` |
+
+Manifest is `generated/recaps/source119-sendai-r2/recap-series-manifest.json`, includes the six file SHA256/size receipts, status `USER_ACCEPTED_REVIEW_RENDITIONS_AWAITING_PUBLICATION_STRATEGY`. No YouTube API write/upload/schedule; no rights clearance or guaranteed YPP monetization. The user can select the MP4s in local File Explorer/Studio when ready.
+
+**PLANNING-ONLY ANALYTICS IMPLEMENTED AND DEPLOYED:** `control-agent/app.py::NEXT_SHORT_START_GUARDED_ACTIONS` contains only new planning `episode.creative`, `moment.plan`, `recap.series.register`. Already-locked scene plans execute via `media.render-repo-file`, `media.render`, `moment.queue`/`queue-all`/`retry`, local QA, finishing and archive without new YouTube calls; isolated regression test assures worker execution remains possible during Google Analytics 503, while P01 planning and P07 fresh schedule recommendation checks remain. Applies to all future Shorts.
+
+**FUTURE BRANDING ONLY:** The next generated Short (not these six) uses centered AML logo+channel title, tasteful visible text shadow, smooth eased introduction/exit over 3–4s, then fully hides it; keep white-only recap+part at top-left for ongoing recap series. Do NOT change the existing six video visuals just to adopt this future direction. User likes current six; strategy is the next decision.
+
 ## 2026-10-18 USER ACCEPTED ALL SIX — PUBLICATION COLLECTION ONLY; FUTURE BRANDING CHANGE IS NOT RETROACTIVE
 
 User personally reports **all six existing branded renders look good** and explicitly requests organizing all six for later manual publication-strategy selection. User **does not** request modifying the MP4s today. Source119 full independent P06 by-ear/video review remains analytically separate from user visual approval; no YouTube schedule/upload, Content ID/rights or YPP outcome inferred.
