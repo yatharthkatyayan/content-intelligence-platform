@@ -3243,6 +3243,39 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
             "youtube.analytics.live-preflight", app.MUTATING_ACTIONS
         )
 
+    @patch("app.endpoint_request")
+    def test_short_creative_action_auto_checks_google_before_start(self, request):
+        request.side_effect = [
+            {"httpStatus": 200, "body": {
+                "trigger": "NEXT_SHORT_START",
+                "apiDirectResponseVerified": True,
+                "status": "LIVE_YOUTUBE_API_PREFLIGHT_PASSED_WITH_STUDIO_CHECKS_PENDING",
+                "requestedAt": "2026-10-17T11:00:00Z",
+                "completedAt": "2026-10-17T11:00:01Z",
+                "channelId": "mine",
+            }},
+            {"httpStatus": 200, "body": {"status": "QUEUED"}},
+        ]
+        result = app.execute_action("episode.creative", {"sourceContentId": 119})
+        self.assertEqual(2, request.call_count)
+        first_url = request.call_args_list[0].args[0].url
+        last_url = request.call_args_list[1].args[0].url
+        self.assertIn("/api/v1/youtube/analytics/live-preflight", first_url)
+        self.assertIn("trigger=NEXT_SHORT_START", first_url)
+        self.assertIn("/api/v1/anime-source-content/119/creative", last_url)
+        self.assertTrue(result["liveYouTubePreflight"]["apiDirectResponseVerified"])
+
+    @patch("app.endpoint_request")
+    def test_short_generation_fail_closed_if_api_result_not_verified(self, request):
+        request.return_value = {
+            "httpStatus": 200, "body": {
+                "status": "STALE_DB_ONLY", "apiDirectResponseVerified": False,
+            }
+        }
+        with self.assertRaisesRegex(RuntimeError, "LIVE_YOUTUBE_API_PREFLIGHT_BLOCKED"):
+            app.execute_action("episode.creative", {"sourceContentId": 119})
+        self.assertEqual(1, request.call_count)
+
     def test_preflight_rejects_unknown_trigger_or_days(self):
         for args in (
             {}, {"trigger": "NEXT_SHORT_START", "days": 1},
