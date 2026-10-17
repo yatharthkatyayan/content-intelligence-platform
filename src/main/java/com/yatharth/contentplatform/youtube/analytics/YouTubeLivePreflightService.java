@@ -175,6 +175,12 @@ public class YouTubeLivePreflightService {
                         && !region.getBlocked().isEmpty();
                 String privacy = status.getPrivacyStatus();
                 String upload = status.getUploadStatus();
+                if (privacy == null || upload == null) {
+                    throw new IllegalStateException(
+                            "Incomplete privacy or upload status from videos.list");
+                }
+                boolean licensedContent =
+                        Boolean.TRUE.equals(video.getContentDetails().getLicensedContent());
                 Instant publishAt = status.getPublishAt() == null ? null
                         : Instant.ofEpochMilli(status.getPublishAt().getValue());
                 String classification;
@@ -184,6 +190,10 @@ public class YouTubeLivePreflightService {
                     classification = "REGION_RESTRICTED";
                 } else if (publishAt != null) {
                     classification = "SCHEDULED";
+                } else if (licensedContent) {
+                    // "Licensed content" can signal a partner claim, but
+                    // is NOT evidence that a video is blocked or unblocked.
+                    classification = "LICENSED_CONTENT_STUDIO_REVIEW";
                 } else if ("private".equals(privacy) || "unlisted".equals(privacy)) {
                     classification = "NOT_PUBLIC";
                 } else if ("public".equals(privacy)) {
@@ -201,7 +211,7 @@ public class YouTubeLivePreflightService {
                         region == null || region.getBlocked() == null ? List.of()
                                 : List.copyOf(region.getBlocked()),
                         status.getFailureReason(), status.getRejectionReason(),
-                        Boolean.TRUE.equals(video.getContentDetails().getLicensedContent()),
+                        licensedContent,
                         stats == null || stats.getViewCount() == null ? 0
                                 : stats.getViewCount().longValue(),
                         stats == null || stats.getLikeCount() == null ? 0
