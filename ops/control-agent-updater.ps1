@@ -788,6 +788,7 @@ Invoke-Checked "docker" @(
     "app.test_final_short_promotion",
     "app.test_visual_finishing",
     "app.test_recap_retention_finish",
+    "app.test_recap_branding",
     "app.test_picture_grading",
     "app.test_visual_camera_motion",
     "app.test_caption_renderer",
