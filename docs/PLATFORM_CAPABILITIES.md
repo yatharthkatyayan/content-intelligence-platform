@@ -1,5 +1,8 @@
 # Platform Capabilities and Control Index
 
+> **2026-10-17 live preflight capability GATE — documentation, not deployed feature:** Mandatory before starting any next Short and again immediately before any schedule advice: fresh authenticated direct Google Data API video-level status/region availability/statistics + direct YouTube Analytics report, with Studio-only Content ID/restriction/schedule checks explicitly pending. Existing `youtube.analytics.channel/videos/video` read **persisted DB**, `youtube.analytics.sync` fetches Google then persists, and `publication.scheduling-recommendations` obtains fresh country/province Analytics but uses **DB publication schedule** and does NOT check `videos.list(status,contentDetails.regionRestriction)` or Content ID. Hence **none alone meets the gate**; missing live video-status transport is a real implementation gap, not a silently passed stage. Until supported via verifiable existing read-only access or a separately authorized implementation, report `LIVE_YOUTUBE_API_PREFLIGHT_BLOCKED` and do not present DB-backed scheduling as live. See [binding workflow](YOUTUBE_LIVE_API_PREFLIGHT.md). This adds no control action, endpoint, deployment or write capability.
+
+
 ## 2026-10-16 — SHA-guarded Uro v4 one-final revised export (newly staged)
 
 - Control action `media.final-short.promote-source119-uro-v4` forwards only an explicit `qaStatus=PASS`, `criticalDefects=false`, overall >=8.5, hook >=8, pacing >=8, full SHA256-hash-pinned source119 candidate 2 direct-render receipt (#4340) to the local worker. No DB mediaJobId is fabricated, no YouTube mutation is allowed. Existing Uro v1/v3 and Ryu promotions remain separate and immutable.
