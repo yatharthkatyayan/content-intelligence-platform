@@ -41,6 +41,7 @@ public class YouTubeLivePreflightService {
                     "Live YouTube preflight requires trigger and days 7-90");
         }
         Instant startedAt = Instant.now();
+        String attemptedMethod = "channels.list(mine=true)/playlistItems.list";
         try {
             // These calls MUST happen for every invocation, including after
             // the same Short's previously successful NEXT_SHORT_START call.
@@ -48,6 +49,7 @@ public class YouTubeLivePreflightService {
             if (catalog.videos().isEmpty()) {
                 throw new IllegalStateException("No owned videos enumerated");
             }
+            attemptedMethod = "videos.list(snippet,status,contentDetails,statistics)";
             List<VideoState> videos = fetchCurrentVideoStates(catalog);
             if (videos.stream().anyMatch(v -> v.classification().equals("MISSING_FROM_API"))) {
                 throw new IllegalStateException(
@@ -56,6 +58,7 @@ public class YouTubeLivePreflightService {
 
             LocalDate periodEnd = LocalDate.now(ZoneOffset.UTC).minusDays(1);
             LocalDate periodStart = periodEnd.minusDays(days - 1L);
+            attemptedMethod = "analytics.reports.query(day)";
             List<Map<String, Object>> daily = analyticsClient.query(
                     periodStart, periodEnd,
                     "views,engagedViews,estimatedMinutesWatched,"
@@ -67,6 +70,7 @@ public class YouTubeLivePreflightService {
             }
             // Video-granular Analytics prevents restricted uploads from being
             // mistaken for failing creative work based on suppressed reach.
+            attemptedMethod = "analytics.reports.query(video)";
             List<Map<String, Object>> perVideo = analyticsClient.query(
                     periodStart, periodEnd,
                     "views,engagedViews,estimatedMinutesWatched,"
@@ -90,6 +94,7 @@ public class YouTubeLivePreflightService {
                             || !eligibleIds.contains(row.get("video").toString()))
                     .toList();
 
+            attemptedMethod = "analytics.reports.query(country)";
             List<Map<String, Object>> countries = analyticsClient.query(
                     periodStart, periodEnd,
                     "views,estimatedMinutesWatched,averageViewDuration",
@@ -102,6 +107,7 @@ public class YouTubeLivePreflightService {
             boolean provinceUnavailable = false;
             if (countries.stream().anyMatch(row -> "US".equals(row.get("country")))) {
                 try {
+                    attemptedMethod = "analytics.reports.query(province)";
                     usStates = analyticsClient.query(
                             periodStart, periodEnd,
                             "views,estimatedMinutesWatched,averageViewDuration",
@@ -111,6 +117,7 @@ public class YouTubeLivePreflightService {
                 }
             }
 
+            attemptedMethod = "validate-direct-analytics-response";
             LocalDate latestDataDay = daily.stream()
                     .map(row -> row.get("day"))
                     .filter(value -> value != null)
@@ -154,7 +161,10 @@ public class YouTubeLivePreflightService {
             throw new IllegalStateException(
                     "LIVE_YOUTUBE_API_PREFLIGHT_BLOCKED: direct authenticated "
                             + "YouTube Data and Analytics read-only verification failed "
-                            + "for " + trigger + "; no DB fallback is permitted",
+                            + "for " + trigger + "; requestedAt=" + startedAt
+                            + "; failedAt=" + Instant.now()
+                            + "; stage=" + attemptedMethod
+                            + "; no DB fallback is permitted",
                     exception);
         }
     }
