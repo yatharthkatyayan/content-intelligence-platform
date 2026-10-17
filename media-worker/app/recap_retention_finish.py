@@ -6,7 +6,7 @@ basenames and input content hashes are pinned to independent local metadata.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 from pathlib import Path
@@ -54,6 +54,16 @@ PARTS: dict[int, RecapPart] = {
         1.07, 1.12, 0.015, 1.03, 0.6, 135.740,
     ),
 }
+
+# User's final consistency pass after complete six-part series: new outputs,
+# original hash-pinned files, no dark boxes, timed AML branding. Previous
+# revisions remain available and are never overwritten.
+BRANDED_PARTS: dict[int, RecapPart] = {
+    1: replace(PARTS[1], output="source119-sendai-recap-part1-white-aml-brand-v5.mp4"),
+    2: replace(PARTS[2], output="source119-sendai-recap-part2-white-aml-brand-v3.mp4"),
+    3: replace(PARTS[3], output="source119-sendai-recap-part3-white-aml-brand-v3.mp4"),
+}
+
 
 # Black intervals measured from the actual, exact Part3 review MP4.
 # Fill with nearby source imagery, rather than removing the audio/narration.
@@ -138,14 +148,30 @@ def _filters(part: RecapPart) -> str:
     )
 
 
+def _grade_only_filters(part: RecapPart) -> str:
+    # White brand + identity comes exclusively from recap_branding ASS.
+    # Unlike the older v1/v2 visual finish, no dark drawbox is painted.
+    return (
+        f"eq=contrast={part.contrast}:saturation={part.saturation}"
+        f":brightness={part.brightness}:gamma={part.gamma},"
+        f"unsharp=5:5:{part.sharpness}:5:5:0.0"
+    )
+
+
 def _make_command(
     source: Path, result: Path, part: RecapPart,
     stills: tuple[Path, ...],
+    brand_ass: Path | None = None,
 ) -> list[str]:
     command = [
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin",
         "-n", "-i", str(source),
     ]
+    finish_filters = _filters(part)
+    if brand_ass is not None:
+        # Both paths are freshly allocated inside the Docker-owned media root.
+        safe_ass = str(brand_ass).replace("\\\\", "/").replace(":", "\\:").replace("'", "\\'")
+        finish_filters = _grade_only_filters(part) + ",ass=filename='" + safe_ass + "'"
     if stills:
         for still in stills:
             command += ["-loop", "1", "-framerate", "24000/1001", "-i", str(still)]
@@ -161,13 +187,13 @@ def _make_command(
                 f"enable='between(t,{start},{end})'{output}"
             )
             prev = output
-        links.append(f"{prev}{_filters(part)}[finished]")
+        links.append(f"{prev}{finish_filters}[finished]")
         command += [
             "-filter_complex", ";".join(links),
             "-map", "[finished]", "-map", "0:a:0",
         ]
     else:
-        command += ["-vf", _filters(part), "-map", "0:v:0", "-map", "0:a:0"]
+        command += ["-vf", finish_filters, "-map", "0:v:0", "-map", "0:a:0"]
     command += [
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
         "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags",
@@ -179,7 +205,18 @@ def _make_command(
 def render_recap_retention_fix(part_number: int, video_root: Path) -> dict[str, Any]:
     if type(part_number) is not int or part_number not in PARTS:
         raise ValueError("partNumber must be an exact integer from 1 to 3")
-    part = PARTS[part_number]
+    return _render_part(PARTS[part_number], video_root, white_brand=False)
+
+
+def render_recap_white_brand_finish(part_number: int, video_root: Path) -> dict[str, Any]:
+    """Reproduce WHITE-only 1:1 recap identifiers and brief AML opening logo."""
+    if type(part_number) is not int or part_number not in BRANDED_PARTS:
+        raise ValueError("partNumber must be an exact integer from 1 to 3")
+    return _render_part(BRANDED_PARTS[part_number], video_root, white_brand=True)
+
+
+def _render_part(part: RecapPart, video_root: Path, *, white_brand: bool) -> dict[str, Any]:
+    part_number = part.index
     root = video_root.resolve()
     source = (root / part.original).resolve()
     target = (root / part.output).resolve()
@@ -221,7 +258,13 @@ def render_recap_retention_fix(part_number: int, video_root: Path) -> dict[str, 
                 if not still.is_file():
                     raise ValueError("Part3 black repair still frame extraction failed")
                 stills.append(still)
-        _command(_make_command(source, staged, part, tuple(stills)))
+        branding = None
+        if white_brand:
+            from .recap_branding import render_recap_brand_ass
+            branding = render_recap_brand_ass(
+                part_number, tmpdir / "recap-identity.ass"
+            )
+        _command(_make_command(source, staged, part, tuple(stills), brand_ass=branding))
         meta = _validate_media(staged, part)
         output_sha = _sha256(staged)
         size = staged.stat().st_size
