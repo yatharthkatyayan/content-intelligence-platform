@@ -40,6 +40,10 @@ class YouTubeLivePreflightServiceTests {
         when(analytics.query(any(), any(), anyString(), eq("day"), isNull(), eq("day")))
                 .thenReturn(List.of(Map.of("day", "2026-10-15", "engagedViews", 14,
                         "views", 28, "averageViewPercentage", 48)));
+        when(analytics.query(any(), any(), anyString(), eq("video"), isNull(), eq("-views")))
+                .thenReturn(List.of(
+                        Map.of("video", "good", "views", 100, "engagedViews", 70),
+                        Map.of("video", "blocked", "views", 4, "engagedViews", 2)));
         when(analytics.query(any(), any(), anyString(), eq("country"), isNull(), anyString()))
                 .thenReturn(List.of(Map.of("country", "US", "estimatedMinutesWatched", 25)));
         when(analytics.query(any(), any(), anyString(), eq("province"), anyString(), anyString()))
@@ -60,6 +64,12 @@ class YouTubeLivePreflightServiceTests {
         assertThat(second.apiDirectResponseVerified()).isTrue();
         assertThat(first.publicEligibleVideoCount()).isEqualTo(1);
         assertThat(first.distributionCensoredVideoCount()).isEqualTo(1);
+        assertThat(first.publicEligibleVideoAnalytics()).hasSize(1);
+        assertThat(first.censoredOrUnknownVideoAnalytics()).hasSize(1);
+        assertThat(first.publicEligibleVideoAnalytics().getFirst().get("video"))
+                .isEqualTo("good");
+        assertThat(first.censoredOrUnknownVideoAnalytics().getFirst().get("video"))
+                .isEqualTo("blocked");
         assertThat(first.videos()).extracting(
                 YouTubeLivePreflightService.VideoState::classification)
                 .containsExactly("PUBLIC_ELIGIBLE_BY_DATA_API", "REGION_RESTRICTED");
