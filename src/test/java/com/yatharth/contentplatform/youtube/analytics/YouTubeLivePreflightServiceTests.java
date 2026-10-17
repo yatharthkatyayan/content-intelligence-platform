@@ -93,6 +93,21 @@ class YouTubeLivePreflightServiceTests {
     }
 
     @Test
+    void emptyAllowedCountryListMeansBlockedInEveryCountry() throws Exception {
+        Video worldwideBlocked = video("blocked", false);
+        worldwideBlocked.getContentDetails().setRegionRestriction(
+                new VideoContentDetailsRegionRestriction().setAllowed(List.of()));
+        when(youtube.videos().list(anyList()).setId(anyList()).execute())
+                .thenReturn(new VideoListResponse().setItems(List.of(
+                        video("good", false), worldwideBlocked)));
+        var result = service.check(
+                YouTubeLivePreflightService.Trigger.NEXT_SHORT_START, 28);
+        assertThat(result.videos().get(1).classification())
+                .isEqualTo("REGION_RESTRICTED");
+        assertThat(result.videos().get(1).regionAllowedListPresent()).isTrue();
+    }
+
+    @Test
     void liveDataApiFailureDoesNotClaimSuccess() throws Exception {
         when(youtube.videos().list(anyList()).setId(anyList()).execute())
                 .thenThrow(new java.io.IOException("private Google detail"));
