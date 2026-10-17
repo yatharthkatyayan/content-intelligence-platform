@@ -1,0 +1,192 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "outputName": "source119-sendai-recap-part5-triple-domain-collapse-native-square-brand-v1.mp4",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "recapPartNumber": 5,
+  "pictureGrade": "NONE",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1097.8,
+      "sourceEndTimeSeconds": 1109.7,
+      "voiceoverText": "Three sorcerers are trying to open Domain Expansions at the same time. This should be the biggest flex in Sendai.",
+      "captionText": "Three sorcerers are trying to open Domain Expansions at the same time. This should be the biggest flex in Sendai.",
+      "captionStyle": "IMPACT",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1109.8,
+      "sourceEndTimeSeconds": 1119.9,
+      "voiceoverText": "Yuta, Uro, and Ryu are the three casting domains. Rika is there too, but she isn't creating a fourth domain.",
+      "captionText": "Yuta, Uro, and Ryu are the three casting domains. Rika is there too, but she isn't creating a fourth domain.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1120,
+      "sourceEndTimeSeconds": 1131.9,
+      "voiceoverText": "Then Kurourushi shows up again. Yes, the cockroach curse Yuta thought he'd eliminated earlier in the colony.",
+      "captionText": "Then Kurourushi shows up again. Yes, the cockroach curse Yuta thought he'd eliminated earlier in the colony.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1132,
+      "sourceEndTimeSeconds": 1143.9,
+      "voiceoverText": "Here's the nasty twist: Kurourushi had reproduced before going dormant. That earlier victory wasn't the end of the threat.",
+      "captionText": "Here's the nasty twist: Kurourushi had reproduced before going dormant. That earlier victory wasn't the end of the threat.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.49
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1144,
+      "sourceEndTimeSeconds": 1153.9,
+      "voiceoverText": "And it barges in while three competing barriers are trying to form. That's the worst possible moment for an interruption.",
+      "captionText": "And it barges in while three competing barriers are trying to form. That's the worst possible moment for an interruption.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1154,
+      "sourceEndTimeSeconds": 1163.9,
+      "voiceoverText": "Instead of a spectacular three-way Domain battle, their barriers collapse. Nobody gets the clean showdown they were expecting.",
+      "captionText": "Instead of a spectacular three-way Domain battle, their barriers collapse. Nobody gets the clean showdown they were expecting.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1164,
+      "sourceEndTimeSeconds": 1175.5,
+      "voiceoverText": "That collapse comes with consequences. Their techniques go into burnout, leaving openings when each fighter is already hurt.",
+      "captionText": "That collapse comes with consequences. Their techniques go into burnout, leaving openings when each fighter is already hurt.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1175.6,
+      "sourceEndTimeSeconds": 1187.3,
+      "voiceoverText": "Uro is injured, the cockroach is still dangerous, and Yuta has to adapt. Winning just got a lot messier.",
+      "captionText": "Uro is injured, the cockroach is still dangerous, and Yuta has to adapt. Winning just got a lot messier.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1187.4,
+      "sourceEndTimeSeconds": 1199.3,
+      "voiceoverText": "But Ryu isn't interested in stopping. He still wants his dessert: the fight that finally makes him feel satisfied.",
+      "captionText": "But Ryu isn't interested in stopping. He still wants his dessert: the fight that finally makes him feel satisfied.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1199.4,
+      "sourceEndTimeSeconds": 1209,
+      "voiceoverText": "Yuta is running on grit, Rika's time is limited, and Ryu keeps aiming for one more knockout.",
+      "captionText": "Yuta is running on grit, Rika's time is limited, and Ryu keeps aiming for one more knockout.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1209.1,
+      "sourceEndTimeSeconds": 1216,
+      "voiceoverText": "Part 6 is the finale. Look for the final showdown on the channel.",
+      "captionText": "Part 6 is the finale. Look for the final showdown on the channel.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
