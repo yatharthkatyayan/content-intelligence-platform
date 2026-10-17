@@ -42,6 +42,7 @@ class YouTubeReleasePlanningLivePreflightTests {
                         List.of("videos.list", "analytics.reports.query"),
                         LocalDate.now().minusDays(28), LocalDate.now().minusDays(1),
                         LocalDate.now().minusDays(2), List.of(), List.of(),
+                        List.of(), List.of(), List.of(),
                         List.of(Map.of("country", "US", "estimatedMinutesWatched", 100)),
                         List.of(), List.of(Instant.now().plusSeconds(3600)),
                         1, 0, true, true, true, "Studio checks pending"));
