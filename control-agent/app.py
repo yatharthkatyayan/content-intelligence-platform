@@ -160,6 +160,20 @@ CONTROL_NOTIFICATION_EXECUTOR = ThreadPoolExecutor(
     thread_name_prefix="control-notify",
 )
 
+# Starting/planning/rendering a new Short through the control agent is not
+# allowed on cached YouTube DB analytics. Each attempt gets a fresh read-only
+# Google Data + Analytics round trip before its business action executes.
+# P01 creative decisions made outside control-agent still require the explicit
+# youtube.analytics.live-preflight check in the workflow contract.
+NEXT_SHORT_START_GUARDED_ACTIONS = {
+    "episode.creative",
+    "moment.plan",
+    "moment.queue",
+    "moment.queue-all",
+    "media.render",
+    "media.render-repo-file",
+}
+
 MUTATING_ACTIONS = {
     "control-agent.update",
     "media.notification-test",
@@ -3702,6 +3716,49 @@ def execute_action(
             "body": search_local_media(args),
         }
 
+    # Never allow known new-Short planning/production entrypoints to bypass
+    # the mandatory per-action direct YouTube preflight. The check has no
+    # persistence/cache; an earlier schedule or analytics sync cannot pass it.
+    youtube_preflight_summary = None
+    if action in NEXT_SHORT_START_GUARDED_ACTIONS:
+        live_result = endpoint_request(
+            command_to_call(
+                "youtube.analytics.live-preflight",
+                {"trigger": "NEXT_SHORT_START", "days": 28},
+            ),
+        )
+        live_body = (
+            live_result.get("body")
+            if isinstance(live_result, dict)
+            else None
+        )
+        if (
+            not isinstance(live_result, dict)
+            or live_result.get("httpStatus") != 200
+            or not isinstance(live_body, dict)
+            or live_body.get("trigger") != "NEXT_SHORT_START"
+            or live_body.get("apiDirectResponseVerified") is not True
+            or live_body.get("status") != (
+                "LIVE_YOUTUBE_API_PREFLIGHT_PASSED_WITH_STUDIO_CHECKS_PENDING"
+            )
+        ):
+            raise RuntimeError(
+                "LIVE_YOUTUBE_API_PREFLIGHT_BLOCKED: "
+                "fresh direct YouTube evidence missing; "
+                "new Short generation was not started"
+            )
+        youtube_preflight_summary = {
+            key: live_body.get(key)
+            for key in (
+                "trigger", "requestedAt", "completedAt", "channelId",
+                "status", "apiDirectResponseVerified", "periodStart",
+                "periodEnd", "latestProcessedAnalyticsDay",
+                "publicEligibleVideoCount", "distributionCensoredVideoCount",
+                "studioRightsCheckPending",
+                "studioScheduleReconciliationPending",
+            )
+        }
+
     call = command_to_call(
         action,
         args,
@@ -3710,7 +3767,7 @@ def execute_action(
         f"action={action} "
         f"method={call.method} url={call.url}"
     )
-    return endpoint_request(
+    action_result = endpoint_request(
         call,
         timeout_seconds=(
             PRIORITY_REQUEST_TIMEOUT_SECONDS
@@ -3718,6 +3775,9 @@ def execute_action(
             else None
         ),
     )
+    if youtube_preflight_summary is not None and isinstance(action_result, dict):
+        action_result["liveYouTubePreflight"] = youtube_preflight_summary
+    return action_result
 
 
 def command_to_call(
