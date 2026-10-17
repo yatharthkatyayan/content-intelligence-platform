@@ -36,6 +36,27 @@ public class YouTubeAnalyticsReportClient {
             String filters,
             String sort
     ) {
+        return query(startDate, endDate, metrics, dimensions, filters, sort, null);
+    }
+
+    /**
+     * Google requires maxResults <= 200 for top-videos (dimension=video)
+     * reports. Keep the optional limit explicit for the mandatory live gate
+     * while preserving existing report-query callers.
+     */
+    public List<Map<String, Object>> query(
+            LocalDate startDate,
+            LocalDate endDate,
+            String metrics,
+            String dimensions,
+            String filters,
+            String sort,
+            Integer maxResults
+    ) {
+        if (maxResults != null && (maxResults < 1 || maxResults > 200)) {
+            throw new IllegalArgumentException(
+                    "YouTube Analytics maxResults must be between 1 and 200");
+        }
         String accessToken =
                 youTubeOAuthService.getAuthorizedAccessToken();
 
@@ -75,6 +96,9 @@ public class YouTubeAnalyticsReportClient {
                                         "sort",
                                         sort
                                 );
+                            }
+                            if (maxResults != null) {
+                                builder.queryParam("maxResults", maxResults);
                             }
 
                             return builder.build();
