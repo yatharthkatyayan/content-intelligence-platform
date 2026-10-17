@@ -1,0 +1,438 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "outputName": "source119-sendai-recap-part2-uro-and-fujiwara-first-review-v1.mp4",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "videoFramingPolicy": "SCENE",
+  "imageFramingPolicy": "FIT_BLUR",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 431,
+      "text": "How",
+      "startTimeSeconds": 412.869,
+      "endTimeSeconds": 412.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 432,
+      "text": "many",
+      "startTimeSeconds": 413.03,
+      "endTimeSeconds": 413.23,
+      "verified": true
+    },
+    {
+      "wordIndex": 433,
+      "text": "have",
+      "startTimeSeconds": 413.29,
+      "endTimeSeconds": 413.43,
+      "verified": true
+    },
+    {
+      "wordIndex": 434,
+      "text": "to",
+      "startTimeSeconds": 413.45,
+      "endTimeSeconds": 413.551,
+      "verified": true
+    },
+    {
+      "wordIndex": 435,
+      "text": "die",
+      "startTimeSeconds": 413.611,
+      "endTimeSeconds": 413.851,
+      "verified": true
+    },
+    {
+      "wordIndex": 436,
+      "text": "until",
+      "startTimeSeconds": 413.911,
+      "endTimeSeconds": 414.112,
+      "verified": true
+    },
+    {
+      "wordIndex": 437,
+      "text": "you",
+      "startTimeSeconds": 414.152,
+      "endTimeSeconds": 414.272,
+      "verified": true
+    },
+    {
+      "wordIndex": 438,
+      "text": "finally",
+      "startTimeSeconds": 414.332,
+      "endTimeSeconds": 414.713,
+      "verified": true
+    },
+    {
+      "wordIndex": 439,
+      "text": "feel",
+      "startTimeSeconds": 414.773,
+      "endTimeSeconds": 414.993,
+      "verified": true
+    },
+    {
+      "wordIndex": 440,
+      "text": "avenged?",
+      "startTimeSeconds": 415.013,
+      "endTimeSeconds": 415.414,
+      "verified": true
+    },
+    {
+      "wordIndex": 445,
+      "text": "Are",
+      "startTimeSeconds": 418.24,
+      "endTimeSeconds": 418.361,
+      "verified": true
+    },
+    {
+      "wordIndex": 446,
+      "text": "you",
+      "startTimeSeconds": 418.401,
+      "endTimeSeconds": 418.561,
+      "verified": true
+    },
+    {
+      "wordIndex": 447,
+      "text": "one",
+      "startTimeSeconds": 418.662,
+      "endTimeSeconds": 418.762,
+      "verified": true
+    },
+    {
+      "wordIndex": 448,
+      "text": "of",
+      "startTimeSeconds": 418.782,
+      "endTimeSeconds": 418.842,
+      "verified": true
+    },
+    {
+      "wordIndex": 449,
+      "text": "the",
+      "startTimeSeconds": 418.882,
+      "endTimeSeconds": 418.963,
+      "verified": true
+    },
+    {
+      "wordIndex": 450,
+      "text": "Fujiwara?",
+      "startTimeSeconds": 419.023,
+      "endTimeSeconds": 420.146,
+      "verified": true
+    },
+    {
+      "wordIndex": 451,
+      "text": "How",
+      "startTimeSeconds": 420.728,
+      "endTimeSeconds": 420.889,
+      "verified": true
+    },
+    {
+      "wordIndex": 452,
+      "text": "can",
+      "startTimeSeconds": 420.929,
+      "endTimeSeconds": 421.09,
+      "verified": true
+    },
+    {
+      "wordIndex": 453,
+      "text": "anyone",
+      "startTimeSeconds": 421.17,
+      "endTimeSeconds": 421.511,
+      "verified": true
+    },
+    {
+      "wordIndex": 454,
+      "text": "from",
+      "startTimeSeconds": 421.551,
+      "endTimeSeconds": 421.691,
+      "verified": true
+    },
+    {
+      "wordIndex": 455,
+      "text": "your",
+      "startTimeSeconds": 421.712,
+      "endTimeSeconds": 421.892,
+      "verified": true
+    },
+    {
+      "wordIndex": 456,
+      "text": "bloodline",
+      "startTimeSeconds": 421.952,
+      "endTimeSeconds": 422.815,
+      "verified": true
+    },
+    {
+      "wordIndex": 457,
+      "text": "understand",
+      "startTimeSeconds": 422.855,
+      "endTimeSeconds": 423.357,
+      "verified": true
+    },
+    {
+      "wordIndex": 458,
+      "text": "me?",
+      "startTimeSeconds": 423.417,
+      "endTimeSeconds": 423.477,
+      "verified": true
+    }
+  ],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 428.011,
+      "sourceEndTimeSeconds": 431.43,
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.53,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "Yuta just survived one monster. Now a woman who bends the sky wants him dead.",
+      "captionText": "Yuta just survived one monster. Now a woman who bends the sky wants him dead."
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 298.006,
+      "sourceEndTimeSeconds": 308.058,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.51,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "Right after Kurourushi goes down, Yuta earns five points. He barely gets a moment to breathe.",
+      "captionText": "Right after Kurourushi goes down, Yuta earns five points. He barely gets a moment to breathe."
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 308.85,
+      "sourceEndTimeSeconds": 322.155,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.49,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "An unseen attack slams into him. Even Yuta can't tell what direction it came from.",
+      "captionText": "An unseen attack slams into him. Even Yuta can't tell what direction it came from."
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 322.155,
+      "sourceEndTimeSeconds": 336,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.61,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "His next opponent is Takako Uro. And she's turned a quiet gallery into her battlefield.",
+      "captionText": "His next opponent is Takako Uro. And she's turned a quiet gallery into her battlefield."
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 336,
+      "sourceEndTimeSeconds": 350,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.49,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "Her cursed technique treats the sky itself like a surface. This isn't normal movement.",
+      "captionText": "Her cursed technique treats the sky itself like a surface. This isn't normal movement."
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 350,
+      "sourceEndTimeSeconds": 362.5,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "She folds and stretches that surface. Even the space around Yuta looks like a funhouse mirror.",
+      "captionText": "She folds and stretches that surface. Even the space around Yuta looks like a funhouse mirror."
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 362.5,
+      "sourceEndTimeSeconds": 377,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.54,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "But her technique is only half the story. Uro is a reincarnated sorcerer from a much older age.",
+      "captionText": "But her technique is only half the story. Uro is a reincarnated sorcerer from a much older age."
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 377,
+      "sourceEndTimeSeconds": 395,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.56,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "Kenjaku's game gave her another life. It didn't make her forget all the anger she carried into it.",
+      "captionText": "Kenjaku's game gave her another life. It didn't make her forget all the anger she carried into it."
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 395,
+      "sourceEndTimeSeconds": 412.82,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "Yuta calls that out. Why should people alive today pay for a grudge from centuries ago?",
+      "captionText": "Yuta calls that out. Why should people alive today pay for a grudge from centuries ago?"
+    },
+    {
+      "order": 9,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 412.825,
+      "sourceEndTimeSeconds": 415.56,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "durationSeconds": 2.735
+    },
+    {
+      "order": 10,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 418.18,
+      "sourceEndTimeSeconds": 423.66,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "durationSeconds": 5.48
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 423.66,
+      "sourceEndTimeSeconds": 435.644,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.53,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "That one accusation changes everything. Uro sees the Fujiwara in Yuta, and suddenly she's fighting her past.",
+      "captionText": "That one accusation changes everything. Uro sees the Fujiwara in Yuta, and suddenly she's fighting her past."
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 435.644,
+      "sourceEndTimeSeconds": 448,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "Before either can settle it, a massive attack erupts from above. Sendai's third powerhouse has entered the conversation.",
+      "captionText": "Before either can settle it, a massive attack erupts from above. Sendai's third powerhouse has entered the conversation."
+    },
+    {
+      "order": 13,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 448,
+      "sourceEndTimeSeconds": 461,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.48,
+        "pictureGrade": "PREMIUM_SDR_RICH"
+      },
+      "voiceoverText": "Yuta can't just ignore that blast. A direct hit could reach the civilians Rika is guarding at the stadium.",
+      "captionText": "Yuta can't just ignore that blast. A direct hit could reach the civilians Rika is guarding at the stadium."
+    },
+    {
+      "order": 14,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 461,
+      "sourceEndTimeSeconds": 470,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "The man behind that firepower is Ryu Ishigori. And he isn't looking for a polite introduction.",
+      "captionText": "The man behind that firepower is Ryu Ishigori. And he isn't looking for a polite introduction."
+    },
+    {
+      "order": 15,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 470,
+      "sourceEndTimeSeconds": 474.95,
+      "captionStyle": "QUESTION",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "pictureGrade": "PREMIUM_SDR_VIVID"
+      },
+      "voiceoverText": "Look for Part 3 on the channel. Follow for the next chapter.",
+      "captionText": "Look for Part 3 on the channel. Follow for the next chapter."
+    }
+  ]
+}
