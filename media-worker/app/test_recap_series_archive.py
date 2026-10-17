@@ -51,10 +51,10 @@ class RecapSeriesArchiveTests(unittest.TestCase):
                 name = item["fileName"]
                 self.assertEqual((videos / name).read_bytes(), originals[name])
                 self.assertEqual(
-                    (root / "recaps" / "source119-sendai-r2" / name).read_bytes(),
+                    (root / "recaps" / archive.SERIES_FOLDER / name).read_bytes(),
                     originals[name],
                 )
-            manifest_path = root / "recaps" / "source119-sendai-r2" / archive.MANIFEST
+            manifest_path = root / "recaps" / archive.SERIES_FOLDER / archive.MANIFEST
             manifest = json.loads(manifest_path.read_text())
             self.assertEqual(manifest["totalParts"], 6)
             self.assertIn("USER_ACCEPTED_REVIEW_RENDITIONS", manifest["status"])
