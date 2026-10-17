@@ -2916,6 +2916,35 @@ class ContentControlAgentTest(unittest.TestCase):
             app.MUTATING_ACTIONS,
         )
 
+    @patch("app.endpoint_request")
+    def test_sendai_recap_archive_is_no_arg_local_write_without_analytics(
+        self, request,
+    ):
+        self.assertNotIn(
+            "media.sendai-recap-series-archive",
+            app.NEXT_SHORT_START_GUARDED_ACTIONS,
+        )
+        self.assertIn("media.sendai-recap-series-archive", app.MUTATING_ACTIONS)
+        request.return_value = {
+            "httpStatus": 200,
+            "body": {"status": "ARCHIVED_SIX_VERIFIED_MP4S"},
+        }
+        result = app.execute_action("media.sendai-recap-series-archive", {})
+        self.assertEqual("ARCHIVED_SIX_VERIFIED_MP4S",
+                         result["body"]["status"])
+        self.assertEqual(1, request.call_count)
+        call = request.call_args.args[0]
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith("/api/v1/media/sendai-recap-series-archive")
+        )
+        self.assertEqual({}, call.body)
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "media.sendai-recap-series-archive",
+                {"destination": "../untrusted-folder"},
+            )
+
     def test_sendai_recap_white_brand_finish_maps_only_exact_parts(self):
         for part in (1, 2, 3):
             call = app.command_to_call(
