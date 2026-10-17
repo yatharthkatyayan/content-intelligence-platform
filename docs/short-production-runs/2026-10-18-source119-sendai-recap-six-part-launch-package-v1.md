@@ -1,3 +1,31 @@
+## 2026-10-18 USER CONFIRMED NOT IN YPP — ORDINARY PLAYLIST IS THE LOCKED PLAN
+
+**Superseding direct user decision:** Channel Anime Moment Lab is **NOT enrolled in YPP**. Do not spend time trying to create a Shorts Show, convert to Show features, assign Show seasons, or defer publication waiting for YPP. The approved six-part JJK S03E12 Sendai recap is distributed as a **standard ordered public YouTube playlist** and, where separate Advanced Features access exists, adjacent **Shorts Related Video** links. The next action is user-owned YouTube Studio playlist creation; as of this documentation update no playlist ID or actual playlist creation has been verified. Do not invent a playlist URL or claim playlist creation.
+
+**Copy-ready playlist title (63 chars):** JJK Season 3 Episode 12 | Sendai Colony — Complete 6-Part Recap
+
+**Copy-ready playlist description:**
+
+Watch the complete Sendai Colony story from Jujutsu Kaisen Season 3 Episode 12 in six connected Shorts, with original commentary by Anime Moment Lab.
+
+Follow Yuta Okkotsu through Kurourushi's attack, Uro's sky manipulation, Ryu Ishigori's obsession with the perfect fight, Rika's five-minute manifestation, the interrupted triple Domain Expansion, and the final battle.
+
+Watch Parts 1–6 in order for the full story.
+
+Spoilers for JJK Season 3 Episode 12.
+
+**Exact Studio playlist steps (official help https://support.google.com/youtube/answer/10232933):**
+
+1. Sign into https://studio.youtube.com → top-right **CREATE → New playlist**. Enter the above title and description.
+2. Start with **Private** playlist visibility while arranging, or Unlisted if you want a shareable draft link; select **Manual** sort order (or later manually drag to reorder). Click **ADD VIDEOS** and select already-uploaded videos by channel library/URL, then **CREATE**. All six source119 Shorts already exist privately on channel; do NOT upload any new MP4 copies.
+3. Add in exactly this story order: 1 `uWkL2ctPKdg`, 2 `eC_pYibQQ5A`, 3 `9C8BQ0QFHCE`, 4 `BCRMe1Cn1Is`, 5 `0-hH8oHoMrg`, 6 `KPWWb04cB8M`. If private-videos selection differs in your Studio layout, open each video in **Content → Shorts**, edit **Playlists**, select this playlist, and Save. Official help: https://support.google.com/youtube/answer/10232933 and https://support.google.com/youtube/answer/6083634.
+4. Verify all six are in the playlist in order. Private video visibility still hides those videos from public viewers even if the playlist itself is Public (official privacy https://support.google.com/youtube/answer/157177). Pre-release Studio per-video Restrictions/Copyright/Checks remains mandatory; don't assume Data API no-region-block equals Content ID clearance.
+5. At the agreed full-series premiere, after each eligible Short has been made Public by the owner, change the playlist visibility **Public** in Studio → **Content → Playlists → Details → Visibility → Save** (https://support.google.com/youtube/answer/3127309). Optionally feature it via **Customization → Home → Add section → Single playlist**.
+6. **Related Video** (optional and independent of YPP): If the channel has Advanced Features, Studio → Content → Short → **Related Video**, select adjacent published/Unlisted Short, Save. Part1→2→3→4→5→6; Part6→Part1 or suitable unrestricted Highlight. An ordinary playlist does NOT provide Shorts Show Watch series/automatic next-episode interface. https://support.google.com/youtube/answer/14075157.
+7. Keep the already approved complete-series release followed by staggered Highlights strategy; this only changes the presentation vehicle. No YouTube API playlist/video writes, visibility changes, uploads, metadata edits or schedules authorized in this turn. After manual creation, record genuine playlist ID/url, exact ordering, visibility and rights state in run ledger; never invent.
+
+**Official confirmations 2026-10-18:** Studio CREATE → New playlist and ADD VIDEOS https://support.google.com/youtube/answer/10232933 ; reorder Shorts via drag https://support.google.com/youtube/answer/6083634 ; playlist Privacy through Studio https://support.google.com/youtube/answer/3127309 ; creation standard feature without YPP https://support.google.com/youtube/answer/9890437 . Shows remain a future possibility only after YPP eligibility/actual Studio availability.
+
 # JJK S03E12 Sendai Recap — approved complete-series launch package v1
 
 **Date:** 2026-10-18. **User approved:** complete six-part release first, then staggered already-approved JJK Highlights. **Not authorized:** YouTube Studio/API write, change upload visibility, scheduling, Show creation, related-video edits, uploading duplicates. The package is READY FOR USER STUDIO ACTION only after copyright/Checks and show/playlist access review.
