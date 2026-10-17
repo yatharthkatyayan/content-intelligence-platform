@@ -1,7 +1,7 @@
 """Source119 Sendai r2: immutable six-file user-approved recap archive.
 
 Copies the exact already-rendered 1080x1080 MP4 bytes to a dedicated
-Windows-visible generated/recaps/source119-sendai-r2/ folder. No FFmpeg,
+Windows-visible generated/recaps/JJK - Season 03 - Episode 12/ folder. No FFmpeg,
 re-encoding, TTS, YouTube Analytics, upload/publish or path from the caller.
 
 This is a series organization / upload-selection folder, not a claim
@@ -17,7 +17,12 @@ import shutil
 import tempfile
 from typing import Any
 
-SERIES_FOLDER = "source119-sendai-r2"
+from .episode_collection_paths import episode_folder_name
+
+SERIES_FOLDER = episode_folder_name("JJK", 3, 12)
+LEGACY_SERIES_FOLDER = "source119-sendai-r2"
+LEGACY_MANIFEST_SHA256 = "ff60b292ead2adc023e7e90b9feead4df365562472aa1a0c823d9c12ced2d4b1"
+LEGACY_MANIFEST_BACKUP = "recap-series-manifest.legacy-source119.json"
 FILES: tuple[tuple[int, str, str], ...] = (
     (1, "source119-sendai-recap-part1-white-aml-brand-v5.mp4",
      "02b16749ae87366de182122119f2ca9c537e8b35cf76677fabb5c92b2b7ac747"),
@@ -72,7 +77,40 @@ def archive_six_sendai_recaps(
             raise ValueError(f"Part {number} SHA256 is not its approved revision")
         checked.append((number, filename, expected_sha, source, source.stat().st_size))
 
+    # Prior completed six-file archive used the internal source ID as its
+    # Windows folder name. Rename that EXISTING directory on the SAME volume,
+    # without touching any MP4 bytes or creating six redundant copies.
     destination = generated_root / "recaps" / SERIES_FOLDER
+    legacy = generated_root / "recaps" / LEGACY_SERIES_FOLDER
+    if legacy.exists() or legacy.is_symlink():
+        if legacy.is_symlink() or not legacy.is_dir():
+            raise ValueError("Legacy episode archive path cannot be a symlink")
+        if destination.exists() or destination.is_symlink():
+            raise ValueError("Both legacy and named recap folders exist; fail closed")
+        legacy_manifest = legacy / MANIFEST
+        if (
+            legacy_manifest.is_symlink()
+            or not legacy_manifest.is_file()
+            or _sha256(legacy_manifest) != LEGACY_MANIFEST_SHA256
+        ):
+            raise ValueError("Unexpected legacy manifest; refuse folder migration")
+        for part, name, expected, _, _ in checked:
+            entry = legacy / name
+            if entry.is_symlink() or not entry.is_file() or _sha256(entry) != expected:
+                raise ValueError(
+                    f"Legacy archived Part {part} is missing or modified"
+                )
+        if any(
+            child.name not in {MANIFEST} | {item[1] for item in FILES}
+            for child in legacy.iterdir()
+        ):
+            raise ValueError("Unexpected files in old archive; refusing rename")
+        # Directory rename is atomic on this generated host mount; originals
+        # in generated/videos are outside the moved folder.
+        legacy.rename(destination)
+        # Manifest describes the old folder; preserve previous provenance,
+        # then write an updated manifest for the new human-readable name.
+        (destination / MANIFEST).rename(destination / LEGACY_MANIFEST_BACKUP)
     destination.mkdir(parents=True, exist_ok=True)
     if destination.is_symlink() or destination.resolve() != destination:
         raise ValueError("Recap archive path is not an ordinary canonical folder")
