@@ -555,6 +555,8 @@ class CreativeRenderRequest(BaseModel):
     pictureGrade: str = "NONE"
     renderProfile: str = "STANDARD_1080"
     diagnoseAudioHandoff: bool = False
+    # Optional native-square six-part recap identity; no impact on older renders.
+    recapPartNumber: Optional[int] = Field(default=None, ge=1, le=6)
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -4528,6 +4530,8 @@ def finalize_creative_video(
     concat_file: Path,
     output_path: Path,
     audio_overlays: Optional[list[tuple[Path, float, float]]] = None,
+    brand_ass: Optional[Path] = None,
+    render_profile: str = "STANDARD_1080",
 ) -> None:
     # All scenes share one 1080x1920 H.264/AAC contract. Video is copied;
     # only the final audio is decoded/mixed/mastered/re-encoded. Mastering is
@@ -4554,11 +4558,17 @@ def finalize_creative_video(
         overlays,
     )
 
+    branded_video_args = (
+        ["-vf", "ass=filename='" + escape_ffmpeg_filter_path(brand_ass) + "'",
+         *_creative_video_encode_args(render_profile)]
+        if brand_ass is not None else ["-c:v", "copy"]
+    )
+
     if not overlays:
         command.extend([
             "-map", "0:v:0",
             "-map", "0:a:0",
-            "-c:v", "copy",
+            *branded_video_args,
             "-af", final_audio_filter,
             *_creative_audio_encode_args(),
             "-movflags", "+faststart",
@@ -4582,7 +4592,7 @@ def finalize_creative_video(
         ";".join(filter_parts),
         "-map", "0:v:0",
         "-map", "[master]",
-        "-c:v", "copy",
+        *branded_video_args,
         *_creative_audio_encode_args(),
         "-movflags", "+faststart",
         str(output_path),
@@ -8236,6 +8246,13 @@ def render_creative(
 
     render_profile = (request.renderProfile or "STANDARD_1080").strip().upper()
     render_profile_settings = _creative_render_profile_settings(render_profile)
+    if request.recapPartNumber is not None and render_profile not in {
+        "NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"
+    }:
+        raise HTTPException(
+            status_code=400,
+            detail="recapPartNumber branding requires a true native-square profile",
+        )
 
     sorted_scenes = sorted(
         request.scenes,
@@ -8720,10 +8737,19 @@ def render_creative(
                 ),
             }
 
+        brand_ass = None
+        if request.recapPartNumber is not None:
+            from .recap_branding import render_recap_brand_ass
+            brand_ass = render_recap_brand_ass(
+                request.recapPartNumber,
+                work_dir / "recap-branding.ass",
+            )
         finalize_creative_video(
             concat_file,
             output_file,
             audio_overlays,
+            brand_ass=brand_ass,
+            render_profile=render_profile,
         )
 
         if handoff_diagnostics is not None:
