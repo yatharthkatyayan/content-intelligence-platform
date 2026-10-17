@@ -13,6 +13,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Direct read-only Google API evidence for every new Short and every proposed
@@ -63,6 +65,31 @@ public class YouTubeLivePreflightService {
                 throw new IllegalStateException(
                         "Direct YouTube Analytics returned no processed daily rows");
             }
+            // Video-granular Analytics prevents restricted uploads from being
+            // mistaken for failing creative work based on suppressed reach.
+            List<Map<String, Object>> perVideo = analyticsClient.query(
+                    periodStart, periodEnd,
+                    "views,engagedViews,estimatedMinutesWatched,"
+                            + "averageViewDuration,averageViewPercentage",
+                    "video", null, "-views");
+            if (perVideo.isEmpty()) {
+                throw new IllegalStateException(
+                        "Direct YouTube Analytics returned no video-level performance rows");
+            }
+            Set<String> eligibleIds = videos.stream()
+                    .filter(video -> "PUBLIC_ELIGIBLE_BY_DATA_API"
+                            .equals(video.classification()))
+                    .map(VideoState::videoId)
+                    .collect(Collectors.toSet());
+            List<Map<String, Object>> eligibleVideoAnalytics = perVideo.stream()
+                    .filter(row -> row.get("video") != null
+                            && eligibleIds.contains(row.get("video").toString()))
+                    .toList();
+            List<Map<String, Object>> censoredOrUnknownVideoAnalytics = perVideo.stream()
+                    .filter(row -> row.get("video") == null
+                            || !eligibleIds.contains(row.get("video").toString()))
+                    .toList();
+
             List<Map<String, Object>> countries = analyticsClient.query(
                     periodStart, periodEnd,
                     "views,estimatedMinutesWatched,averageViewDuration",
@@ -109,11 +136,13 @@ public class YouTubeLivePreflightService {
                     List.of("channels.list(mine=true)", "playlistItems.list(uploads)",
                             "videos.list(snippet,status,contentDetails,statistics)",
                             "analytics.reports.query(day)",
+                            "analytics.reports.query(video)",
                             "analytics.reports.query(country)",
                             provinceUnavailable ? "analytics.reports.query(province):FAILED_OPTIONAL"
                                     : "analytics.reports.query(province):WHEN_US_PRESENT"),
                     periodStart, periodEnd, latestDataDay,
-                    videos, daily, countries, usStates, occupied,
+                    videos, daily, perVideo, eligibleVideoAnalytics,
+                    censoredOrUnknownVideoAnalytics, countries, usStates, occupied,
                     eligible, videos.size() - eligible,
                     true, true, true,
                     "Data API privacy/upload/region checks are NOT Content ID clearance. "
@@ -241,6 +270,9 @@ public class YouTubeLivePreflightService {
             List<String> googleApiMethods, LocalDate periodStart,
             LocalDate periodEnd, LocalDate latestProcessedAnalyticsDay,
             List<VideoState> videos, List<Map<String, Object>> dailyAnalytics,
+            List<Map<String, Object>> videoAnalytics,
+            List<Map<String, Object>> publicEligibleVideoAnalytics,
+            List<Map<String, Object>> censoredOrUnknownVideoAnalytics,
             List<Map<String, Object>> countryAnalytics,
             List<Map<String, Object>> usProvinceAnalytics,
             List<Instant> apiScheduledSlots,
