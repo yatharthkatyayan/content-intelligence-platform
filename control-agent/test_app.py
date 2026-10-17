@@ -3223,5 +3223,34 @@ class Source119UroV4PromotionControlTests(unittest.TestCase):
             )
 
 
+
+
+class YouTubeLivePreflightControlTests(unittest.TestCase):
+    def test_read_only_preflight_action_calls_direct_google_backed_endpoint(self):
+        for trigger in ("NEXT_SHORT_START", "SCHEDULE_RECOMMENDATION"):
+            with self.subTest(trigger=trigger):
+                call = app.command_to_call(
+                    "youtube.analytics.live-preflight",
+                    {"trigger": trigger, "days": 28},
+                )
+                self.assertEqual("GET", call.method)
+                self.assertTrue(call.url.endswith(
+                    "/api/v1/youtube/analytics/live-preflight"
+                    f"?trigger={trigger}&days=28"
+                ))
+                self.assertIsNone(call.body)
+        self.assertNotIn(
+            "youtube.analytics.live-preflight", app.MUTATING_ACTIONS
+        )
+
+    def test_preflight_rejects_unknown_trigger_or_days(self):
+        for args in (
+            {}, {"trigger": "NEXT_SHORT_START", "days": 1},
+            {"trigger": "NEXT_SHORT_START", "days": 91},
+            {"trigger": "CACHED_DB_ONLY"},
+        ):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                app.command_to_call("youtube.analytics.live-preflight", args)
+
 if __name__ == "__main__":
     unittest.main()
