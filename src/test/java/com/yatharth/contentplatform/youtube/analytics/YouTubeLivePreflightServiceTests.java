@@ -118,6 +118,30 @@ class YouTubeLivePreflightServiceTests {
     }
 
     @Test
+    void privateVideoAndScheduledVideoAreNotRankedAsPublicAndReservePublishAt()
+            throws Exception {
+        Video privateVideo = video("good", false);
+        privateVideo.getStatus().setPrivacyStatus("private");
+
+        Instant scheduledAt = Instant.parse("2026-10-22T16:30:00Z");
+        Video scheduled = video("blocked", false);
+        scheduled.getStatus().setPrivacyStatus("private")
+                .setPublishAt(new com.google.api.client.util.DateTime(
+                        scheduledAt.toEpochMilli()));
+        when(youtube.videos().list(anyList()).setId(anyList()).execute())
+                .thenReturn(new VideoListResponse().setItems(List.of(
+                        privateVideo, scheduled)));
+
+        var result = service.check(
+                YouTubeLivePreflightService.Trigger.SCHEDULE_RECOMMENDATION, 28);
+        assertThat(result.publicEligibleVideoCount()).isZero();
+        assertThat(result.videos()).extracting(
+                YouTubeLivePreflightService.VideoState::classification)
+                .containsExactly("NOT_PUBLIC", "SCHEDULED");
+        assertThat(result.apiScheduledSlots()).containsExactly(scheduledAt);
+    }
+
+    @Test
     void liveDataApiFailureDoesNotClaimSuccess() throws Exception {
         when(youtube.videos().list(anyList()).setId(anyList()).execute())
                 .thenThrow(new java.io.IOException("private Google detail"));
