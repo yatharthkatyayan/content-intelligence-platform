@@ -11,11 +11,8 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * Direct read-only Google API evidence for every new Short and every proposed
@@ -160,7 +157,8 @@ public class YouTubeLivePreflightService {
                 if (video == null) {
                     result.add(new VideoState(uploaded.videoId(), uploaded.title(),
                             "UNKNOWN", "UNKNOWN", null, "MISSING_FROM_API",
-                            false, false, 0, 0, 0, "UNKNOWN"));
+                            false, false, List.of(), List.of(), null, null,
+                            0, 0, 0, "UNKNOWN"));
                     continue;
                 }
                 if (video.getSnippet() == null
@@ -198,6 +196,11 @@ public class YouTubeLivePreflightService {
                         video.getId(), video.getSnippet().getTitle(),
                         privacy, upload, publishAt, classification,
                         hasAllowedRegions, hasBlockedRegions,
+                        region == null || region.getAllowed() == null ? List.of()
+                                : List.copyOf(region.getAllowed()),
+                        region == null || region.getBlocked() == null ? List.of()
+                                : List.copyOf(region.getBlocked()),
+                        status.getFailureReason(), status.getRejectionReason(),
                         stats == null || stats.getViewCount() == null ? 0
                                 : stats.getViewCount().longValue(),
                         stats == null || stats.getLikeCount() == null ? 0
@@ -214,6 +217,8 @@ public class YouTubeLivePreflightService {
             String videoId, String title, String privacyStatus,
             String uploadStatus, Instant publishAt, String classification,
             boolean regionAllowedListPresent, boolean regionBlockedListPresent,
+            List<String> allowedRegions, List<String> blockedRegions,
+            String failureReason, String rejectionReason,
             long viewCount, long likeCount, long commentCount,
             String studioClaimStatus
     ) {}
