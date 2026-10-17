@@ -1,3 +1,7 @@
+## 2026-10-18 USER DECISION SUPERSEDES PROPOSAL — FULL-SERIES RELEASE APPROVED AS STRATEGY
+
+User explicitly approved `complete-series launch followed by staggered Highlights`. **Not permission to upload or publish**. Fresh direct #4642 verifies all six recap videos ALREADY PRIVATE ON YOUTUBE with exact video IDs, and country mix US/PH/IN; six simultaneous visibility updates can happen Sun 2026-10-18 19:30 IST subject to Studio rights/claim checks and user choice. No need to upload copies. Official Shorts Shows launched initially to YPP only on 2026-09-23; channel feature access not verified, so normal ordered playlist is REQUIRED fallback. Published >60s Shorts with active Content ID claims globally blocked; this release cannot happen until Studio per-Short restrictions checked. See canonical fully ready metadata and setup runbook `docs/short-production-runs/2026-10-18-source119-sendai-recap-six-part-launch-package-v1.md`. Existing Ryu/Rika scheduled highlight 06:30 IST Oct18 should remain untouched. P07 user manual Studio operations only.
+
 # Anime Moment Lab — JJK S03E12 six-part recap publication strategy (proposal)
 
 **Date:** 2026-10-18 | **Source:** source119 | **Series:** Sendai Recap parts 1–6 | **Status:** Strategy discussion / NOT approved for publication; manual Studio only.
