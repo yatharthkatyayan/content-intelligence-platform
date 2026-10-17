@@ -3,7 +3,8 @@ package com.yatharth.contentplatform.publication.service;
 import com.yatharth.contentplatform.publication.entity.Publication;
 import com.yatharth.contentplatform.publication.entity.PublicationStatus;
 import com.yatharth.contentplatform.publication.repository.PublicationRepository;
-import com.yatharth.contentplatform.youtube.analytics.YouTubeAnalyticsReportClient;
+import com.yatharth.contentplatform.youtube.analytics.YouTubeLivePreflightService;
+import com.yatharth.contentplatform.youtube.analytics.YouTubeLivePreflightService.Trigger;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +24,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class YouTubeReleasePlanningService {
 
-    private final YouTubeAnalyticsReportClient analytics;
+    private final YouTubeLivePreflightService livePreflight;
     private final PublicationRepository publications;
 
     public Map<String, Object> recommend(int days, int count) {
@@ -32,39 +33,16 @@ public class YouTubeReleasePlanningService {
                     "Scheduling lookback must be 7–90 days and count 1–3"
             );
         }
+        // A NEW Google Data + Analytics API round trip is mandatory for every
+        // scheduling request, even if a Short-start preflight just ran.
+        var evidence = livePreflight.check(Trigger.SCHEDULE_RECOMMENDATION, days);
         Instant now = Instant.now();
-        LocalDate end = LocalDate.now(ZoneOffset.UTC).minusDays(1);
-        LocalDate start = end.minusDays(days - 1L);
+        List<Map<String, Object>> countries = evidence.countryAnalytics();
+        List<Map<String, Object>> usStates = evidence.usProvinceAnalytics();
 
-        List<Map<String, Object>> countries = List.of();
-        List<Map<String, Object>> usStates = List.of();
-        String evidence = "LIVE_COUNTRY_ANALYTICS";
-        try {
-            countries = analytics.query(
-                    start, end,
-                    "views,estimatedMinutesWatched,averageViewDuration",
-                    "country", null, "-estimatedMinutesWatched"
-            );
-            if (countries.stream().anyMatch(x -> "US".equals(x.get("country")))) {
-                try {
-                    usStates = analytics.query(
-                            start, end,
-                            "views,estimatedMinutesWatched,averageViewDuration",
-                            "province", "country==US",
-                            "-estimatedMinutesWatched"
-                    );
-                } catch (Exception ignored) {
-                    // Country data is still valid. US coast allocation
-                    // becomes a labeled heuristic, not measured by state.
-                }
-            }
-        } catch (Exception ignored) {
-            // Never expose raw Google API exception bodies or access tokens.
-            evidence = "FALLBACK_NO_COUNTRY_ANALYTICS";
-        }
-        if (countries.isEmpty()) evidence = "FALLBACK_NO_COUNTRY_ANALYTICS";
-
-        List<Instant> occupied = new ArrayList<>();
+        // DB rows are supplemental only. Actual API publishAt slots have priority;
+        // Studio-only reservations still require human reconciliation.
+        List<Instant> occupied = new ArrayList<>(evidence.apiScheduledSlots());
         for (Publication publication : publications.findAllByOrderByIdDesc()) {
             PublicationStatus status = publication.getStatus();
             if (status == PublicationStatus.SCHEDULED
@@ -100,9 +78,12 @@ public class YouTubeReleasePlanningService {
 
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("generatedAt", now);
-        response.put("periodStart", start);
-        response.put("periodEnd", end);
-        response.put("evidence", evidence);
+        response.put("periodStart", evidence.periodStart());
+        response.put("periodEnd", evidence.periodEnd());
+        response.put("evidence", "LIVE_DATA_AND_ANALYTICS_API_DIRECT");
+        response.put("liveYouTubePreflight", evidence);
+        response.put("studioScheduleReconciliationPending", true);
+        response.put("studioRightsCheckPending", true);
         response.put("hourlyAudienceHeatmapAvailable", false);
         response.put("usStateRowsAvailable", !usStates.isEmpty());
         response.put("targetPerDay", "2–3 QA-approved distinct Shorts");
@@ -114,7 +95,9 @@ public class YouTubeReleasePlanningService {
                 "Scores are provisional local-daypart preferences weighted by "
                 + "the latest accessible country watch time, not measured "
                 + "YouTube Studio hourly viewer activity. Never miss a QA gate "
-                + "to fill a cadence quota. Refresh immediately before scheduling.");
+                + "to fill a cadence quota. These are PROVISIONAL because "
+                + "Studio-only schedules and rights restrictions still require "
+                + "user confirmation; do not assert the slot is free/unblocked.");
         return response;
     }
 }
