@@ -40,7 +40,8 @@ function Check-Exit([string]$Step) {
 }
 function Get-Filter([int]$Part, [string]$Grade) {
     $font="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-    return ($Grade + ",unsharp=5:5:0.6:5:5:0.0" +
+    $sharp = if ($Part -eq 2) { "0.65" } else { "0.6" }
+    return ($Grade + ",unsharp=5:5:$sharp:5:5:0.0" +
       ",drawbox=x=26:y=22:w=200:h=46:color=black@0.48:t=fill" +
       ",drawbox=x=26:y=74:w=150:h=42:color=black@0.35:t=fill" +
       ",drawtext=fontfile=" + $font + ":text='SENDAI RECAP':x=42:y=31:fontsize=22:fontcolor=white:shadowx=2:shadowy=2" +
@@ -93,7 +94,7 @@ foreach ($job in $jobs) {
     if (Test-Path -LiteralPath $tempPath) { throw "Stale partial output requires inspection: $tempPath" }
     $filter = Get-Filter -Part $job.Part -Grade $job.Grade
     if ($job.Part -eq 3) { $filter = Get-Part3Filter -Finish $filter }
-    [IO.File]::WriteAllText($filterPath, $filter, [Text.Encoding]::UTF8)
+    [IO.File]::WriteAllText($filterPath, $filter, (New-Object System.Text.UTF8Encoding($false)))
     try {
         Write-Host "Rendering locally: Part $($job.Part) to $target"
         $workerInput = "/app/generated/videos/$($job.Input)"
