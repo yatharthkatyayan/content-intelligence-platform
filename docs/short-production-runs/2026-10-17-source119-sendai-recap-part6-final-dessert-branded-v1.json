@@ -1,0 +1,336 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "outputName": "source119-sendai-recap-part6-ryu-final-dessert-native-square-brand-v1.mp4",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "recapPartNumber": 6,
+  "pictureGrade": "NONE",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1415,
+      "sourceEndTimeSeconds": 1427,
+      "voiceoverText": "Ryu waited his whole life for a fight that felt complete. Now Yuta is about to give him the one thing he was missing.",
+      "captionText": "Ryu waited his whole life for a fight that felt complete. Now Yuta is about to give him the one thing he was missing.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1216,
+      "sourceEndTimeSeconds": 1234,
+      "voiceoverText": "But rewind to the Domain collapse. Everyone is hurt, the barriers are gone, and Ryu still refuses to call it quits.",
+      "captionText": "But rewind to the Domain collapse. Everyone is hurt, the barriers are gone, and Ryu still refuses to call it quits.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1235,
+      "sourceEndTimeSeconds": 1253,
+      "voiceoverText": "Yuta has already fought a cockroach curse and two monsters of a sorcerer. Ryu just keeps asking for more.",
+      "captionText": "Yuta has already fought a cockroach curse and two monsters of a sorcerer. Ryu just keeps asking for more.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1254,
+      "sourceEndTimeSeconds": 1274,
+      "voiceoverText": "That's the difference between them. Yuta wants enough points to change the rules. Ryu wants a fight that finally feels worth his life.",
+      "captionText": "That's the difference between them. Yuta wants enough points to change the rules. Ryu wants a fight that finally feels worth his life.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1275,
+      "sourceEndTimeSeconds": 1296,
+      "voiceoverText": "And now Ryu gets his wish. Their attacks collide hard enough to turn the street into a battlefield again.",
+      "captionText": "And now Ryu gets his wish. Their attacks collide hard enough to turn the street into a battlefield again.",
+      "captionStyle": "IMPACT",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1297,
+      "sourceEndTimeSeconds": 1316,
+      "voiceoverText": "Yuta has to watch the timing of every move. One badly placed blast could destroy his opening—and end the fight.",
+      "captionText": "Yuta has to watch the timing of every move. One badly placed blast could destroy his opening—and end the fight.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.49
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1317,
+      "sourceEndTimeSeconds": 1336,
+      "voiceoverText": "Ryu's Granite Blast isn't subtle. It's raw cursed energy fired with ridiculous force, and Yuta refuses to just stand there.",
+      "captionText": "Ryu's Granite Blast isn't subtle. It's raw cursed energy fired with ridiculous force, and Yuta refuses to just stand there.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1337,
+      "sourceEndTimeSeconds": 1355,
+      "voiceoverText": "The beams keep coming, and the answer isn't simply to fire back harder. Yuta has other techniques to work with.",
+      "captionText": "The beams keep coming, and the answer isn't simply to fire back harder. Yuta has other techniques to work with.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1356,
+      "sourceEndTimeSeconds": 1375,
+      "voiceoverText": "Remember Uro's sky manipulation? That ability can redirect the direction of an attack. Yuta has been paying attention.",
+      "captionText": "Remember Uro's sky manipulation? That ability can redirect the direction of an attack. Yuta has been paying attention.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1376,
+      "sourceEndTimeSeconds": 1395,
+      "voiceoverText": "Suddenly the fight is about more than who has the biggest blast. It's about who can turn one move against its owner.",
+      "captionText": "Suddenly the fight is about more than who has the biggest blast. It's about who can turn one move against its owner.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1396,
+      "sourceEndTimeSeconds": 1414.9,
+      "voiceoverText": "Every exchange brings them closer. Ryu is still smiling at the danger, because this is the feeling he was chasing.",
+      "captionText": "Every exchange brings them closer. Ryu is still smiling at the danger, because this is the feeling he was chasing.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1427.1,
+      "sourceEndTimeSeconds": 1443,
+      "voiceoverText": "There's even a literal dessert image in the episode, but his hunger was never about food. It was about fulfillment.",
+      "captionText": "There's even a literal dessert image in the episode, but his hunger was never about food. It was about fulfillment.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.49
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1443.1,
+      "sourceEndTimeSeconds": 1462,
+      "voiceoverText": "And that's what makes Yuta's choice interesting. He won't let Ryu's obsession decide how he treats everyone afterward.",
+      "captionText": "And that's what makes Yuta's choice interesting. He won't let Ryu's obsession decide how he treats everyone afterward.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 13,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1462.1,
+      "sourceEndTimeSeconds": 1482,
+      "voiceoverText": "Ryu recognizes the technique coming back at him. The attack that looked unstoppable suddenly has another direction.",
+      "captionText": "Ryu recognizes the technique coming back at him. The attack that looked unstoppable suddenly has another direction.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 14,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1482.1,
+      "sourceEndTimeSeconds": 1505,
+      "voiceoverText": "This final exchange is brutal, but look at Ryu's reaction. He has finally found the fight he spent years looking for.",
+      "captionText": "This final exchange is brutal, but look at Ryu's reaction. He has finally found the fight he spent years looking for.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 15,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1505.1,
+      "sourceEndTimeSeconds": 1529,
+      "voiceoverText": "The important payoff isn't just a winner. Ryu gets to feel satisfied, while Yuta survives without abandoning his own goal.",
+      "captionText": "The important payoff isn't just a winner. Ryu gets to feel satisfied, while Yuta survives without abandoning his own goal.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.49
+      }
+    },
+    {
+      "order": 16,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1529.1,
+      "sourceEndTimeSeconds": 1556,
+      "voiceoverText": "Yuta doesn't need to kill every opponent he defeats. He needs points, rules, and a way to protect people through the game.",
+      "captionText": "Yuta doesn't need to kill every opponent he defeats. He needs points, rules, and a way to protect people through the game.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 17,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1556.1,
+      "sourceEndTimeSeconds": 1581,
+      "voiceoverText": "So instead of chasing another execution, he pushes for the points that move his plan forward. That restraint is what separates him.",
+      "captionText": "So instead of chasing another execution, he pushes for the points that move his plan forward. That restraint is what separates him.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 18,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1581.1,
+      "sourceEndTimeSeconds": 1601,
+      "voiceoverText": "Ryu got his dessert. Yuta got one step closer to changing the Culling Game. The colony's battle finally has a real ending.",
+      "captionText": "Ryu got his dessert. Yuta got one step closer to changing the Culling Game. The colony's battle finally has a real ending.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 19,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1601.1,
+      "sourceEndTimeSeconds": 1620,
+      "voiceoverText": "That's the Sendai recap finale. For more Jujutsu Kaisen stories, check out the other Shorts on Anime Moment Lab.",
+      "captionText": "That's the Sendai recap finale. For more Jujutsu Kaisen stories, check out the other Shorts on Anime Moment Lab.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.51
+      }
+    }
+  ]
+}
