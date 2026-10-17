@@ -1,5 +1,8 @@
 # YouTube Audience & Tone Strategy — separate pre-script editorial gate
 
+> **2026-10-17 P0 FRESH EXTERNAL DATA BEFORE EVERY IDEA OR SCHEDULE:** Every new content-generation cycle and every specific recommended YouTube Studio posting time requires an independently fresh, direct authenticated YouTube API round trip—not just previously persisted analytics, a prior snapshot, a sync + DB read, or an advisory release planner. Check actual per-video playability/privacy/territory and separate blocked, claimed/unknown, or never-public Shorts from normally distributable videos before interpreting view/retention failures. Use direct Analytics for newest fully processed reporting dates and direct Data API for latest lifetime counters/status; rights/Content ID need user Studio Checks. For full evidence/fail-closed semantics and existing code capability gaps, read [YOUTUBE_LIVE_API_PREFLIGHT.md](YOUTUBE_LIVE_API_PREFLIGHT.md). This policy does not create any YouTube write permission.
+
+
 > **2026-10-13 JJK FANDOM RESEARCH (READ BEFORE IDEATION):** [Source-grounded fandom study](research/JJK_FANDOM_AND_SOURCE_FIRST_SHORTS_RESEARCH_2026-10-13.md) records different positive audience motivations (action, drama, character presence, original dub, humor, grounded rivalries) and dislikes (redundant exposition, untagged manga spoilers, unwatchable action and low-effort edits). Discovery based on fan interests is encouraged but **must be followed by proof of real animated source action/reaction and natural English dub** before scripting. Interest or fan-vote totals do not mean enough footage exists. This turn requests documentation only; no script/tone code, render or YouTube changes.
 
 ## 2026-10-10 publication override
