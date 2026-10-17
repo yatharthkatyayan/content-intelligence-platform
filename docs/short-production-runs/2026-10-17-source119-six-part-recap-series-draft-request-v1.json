@@ -1,0 +1,98 @@
+{
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "seriesRevision": "sendai-recap-r1",
+  "requiredBeatIds": [
+    "S119-B01",
+    "S119-B02",
+    "S119-B03",
+    "S119-B04",
+    "S119-B05",
+    "S119-B06",
+    "S119-B07",
+    "S119-B08",
+    "S119-B09",
+    "S119-B10",
+    "S119-B11",
+    "S119-B12"
+  ],
+  "parts": [
+    {
+      "partNumber": 1,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 275,
+      "targetDurationSeconds": 116,
+      "title": "Yuta's Mission Meets a Nightmare — Part 1/6",
+      "narrationOutline": "Yuta's objective in the Culling Game; civilians at the stadium; Rika protects them; Kogane identifies Kurourushi; Yuta tries to conserve/hide abilities; first brutal clash and apparent exorcism. Narrate cause and character choices, not a point-by-point anime transcript.",
+      "endingHook": "The immediate curse is stopped, but an unknown new sorcerer challenges Yuta.",
+      "beatIds": [
+        "S119-B01",
+        "S119-B02",
+        "S119-B03"
+      ]
+    },
+    {
+      "partNumber": 2,
+      "sourceStartSeconds": 275,
+      "sourceEndSeconds": 475,
+      "targetDurationSeconds": 95,
+      "title": "Uro Turns the Sky into a Weapon — Part 2/6",
+      "narrationOutline": "Uro's actual sky-surface spatial technique and original dubbed visual demonstration; Yuta's conflicting worldview; ancient grievance and Fujiwara resentment; verify speakers and addressees, don't invent ancestry guilt.",
+      "endingHook": "Ryu's destructive approach drags the clash into a new phase.",
+      "beatIds": [
+        "S119-B04"
+      ]
+    },
+    {
+      "partNumber": 3,
+      "sourceStartSeconds": 468,
+      "sourceEndSeconds": 800,
+      "targetDurationSeconds": 112,
+      "title": "Ryu's Fight Was Missing One Thing — Part 3/6",
+      "narrationOutline": "Ryu's original initial Granite Blast attacks, Yuta's limited cursed-energy reserves, Ryu's metaphor of having a meal without dessert and his search for meaningful combat; motivations and consequences of the shifting battle.",
+      "endingHook": "Yuta is running out of ordinary options and turns to Rika.",
+      "beatIds": [
+        "S119-B05"
+      ]
+    },
+    {
+      "partNumber": 4,
+      "sourceStartSeconds": 790,
+      "sourceEndSeconds": 1098,
+      "targetDurationSeconds": 125,
+      "title": "Yuta Calls Rika — and the Clock Starts — Part 4/6",
+      "narrationOutline": "Yuta/Rika original actor exchange, five-minute full manifestation condition, cursed speech and Ryu/Uro tactics; continuous character identity, actual fights and reactions, no fabricated victory.",
+      "endingHook": "All three sorcerers move to prepare Domain Expansion; do not reveal the interruption before Part 5.",
+      "beatIds": [
+        "S119-B06",
+        "S119-B07"
+      ]
+    },
+    {
+      "partNumber": 5,
+      "sourceStartSeconds": 1097,
+      "sourceEndSeconds": 1216,
+      "targetDurationSeconds": 90,
+      "title": "Three Domains. One Uninvited Disaster — Part 5/6",
+      "narrationOutline": "Yuta, Uro and Ryu's actual Domain gestures and native speech, with Rika present and vocal; Kurourushi offspring unexpectedly returns, interferes with competing barriers, and causes the collapse and technique burnout; immediate reactions. No fictional fourth Domain or sustained Domain fight.",
+      "endingHook": "The domain attempt collapses, but Ryu isn't finished with Yuta.",
+      "beatIds": [
+        "S119-B08",
+        "S119-B09",
+        "S119-B10"
+      ]
+    },
+    {
+      "partNumber": 6,
+      "sourceStartSeconds": 1216,
+      "sourceEndSeconds": 1620,
+      "targetDurationSeconds": 126,
+      "title": "Yuta Gives Ryu His Final Dessert — Finale 6/6",
+      "narrationOutline": "Original Ryu/Yuta final battle anchors and Uro-associated counter where verified; Ryu reaches the satisfaction he long sought; Yuta spares defeated foes, deals with points and closes the episode's mission/moral arc. End with an actual narrative payoff, not an invented next part.",
+      "endingHook": "Full series resolution; invitation to explore more episode breakdowns on channel.",
+      "beatIds": [
+        "S119-B11",
+        "S119-B12"
+      ]
+    }
+  ]
+}
