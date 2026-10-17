@@ -157,7 +157,7 @@ def _make_command(
             # captured just before the affected visual interval. Audio is
             # untouched and re-used verbatim.
             links.append(
-                f"{prev}[{index}:v]overlay=x=0:y=0:eof_action=repeat:"
+                f"{prev}[{index}:v]overlay=x=0:y=0:shortest=1:eof_action=repeat:"
                 f"enable='between(t,{start},{end})'{output}"
             )
             prev = output
