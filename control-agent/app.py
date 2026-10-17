@@ -215,6 +215,7 @@ MUTATING_ACTIONS = {
     "media.render",
     "media.visual-finish-benchmark",
     "media.visual-finish-master",
+    "media.sendai-recap-retention-fix",
     "media.render-repo-file",
     "recap.series.register",
     "publication.prepare",
@@ -4988,6 +4989,19 @@ def command_to_call(
                 "/api/v1/media/visual-finish-benchmark"
             ),
             payload,
+        )
+
+    if action == "media.sendai-recap-retention-fix":
+        part = required_int(args, "partNumber")
+        if part not in {1, 2, 3}:
+            raise ValueError("partNumber must be 1, 2 or 3")
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/sendai-recap-retention-fix"
+            ),
+            {"partNumber": part},
         )
 
     if action == "media.visual-finish-master":
