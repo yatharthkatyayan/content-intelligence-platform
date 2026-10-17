@@ -1190,3 +1190,7 @@ If any answer is no, rewrite the notification **before** calling
 
 This is a cross-chat operating invariant. Future chats must not weaken it back
 to terse, machine-oriented or ID-only Telegram messages.
+
+## 2026-10-17 Telegram localhost OAuth-action-link lesson
+
+During the live YouTube API reauthorization help milestone, event 1332 had a `http://localhost:8080/...` **Telegram inline action button URL** and resulted in HTTP400 sendMessage/retry [control #4450](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4450). Never provide localhost/intranet HTTP URLs as Telegram button `actionUrl`; Telegram can reject such keyboards. Instead include the locally accessible host URL **as plain text** in the Telegram message and omit `actionLabel`/`actionUrl`. Corrected event1333 [send #4451](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4451) independently **DELIVERED** at 2026-10-17T12:04:36.848193Z per [#4452](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4452). This does not authorize bot-driven OAuth or YouTube writes; human browser consent is required.
