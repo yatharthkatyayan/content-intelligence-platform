@@ -8195,6 +8195,40 @@ def sendai_recap_retention_fix(request: SendaiRecapRetentionFixRequest):
         ) from error
 
 
+# Style-consistent versioned 1..3 recap finishes from unchanged local originals.
+@app.post("/api/v1/media/sendai-recap-white-brand-finish")
+def sendai_recap_white_brand_finish(request: SendaiRecapRetentionFixRequest):
+    from .recap_retention_finish import render_recap_white_brand_finish
+
+    task_type = "VISUAL_FINISH_MASTER"
+    task_id, started_at = start_media_task(
+        task_type,
+        source="source119-sendai-recap",
+        partNumber=request.partNumber,
+        operation="white-header-short-aml-ident-local",
+    )
+    try:
+        output = render_recap_white_brand_finish(request.partNumber, VIDEO_DIR)
+        complete_media_task(
+            task_id, task_type, started_at,
+            filePath=output["filePath"],
+            partNumber=request.partNumber,
+            outputSha256=output["outputSha256"],
+            reusedExisting=output["reusedExisting"],
+        )
+        return output
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        if isinstance(error, FileNotFoundError):
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        if isinstance(error, ValueError):
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        raise HTTPException(
+            status_code=500,
+            detail=f"White recap local finish failed: {type(error).__name__}",
+        ) from error
+
+
 # ============================================================
 # Creative rendering endpoint
 # ============================================================
