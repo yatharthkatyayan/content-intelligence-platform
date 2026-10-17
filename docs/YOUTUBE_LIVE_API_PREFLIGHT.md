@@ -1,6 +1,6 @@
 # Mandatory fresh YouTube API preflight — new Short generation and every schedule recommendation
 
-**Effective 2026-10-17. User-locked P0 policy.** Applies to independent cinematic highlights, new-episode discovery, multip​​art episode recaps, approved-video release metadata/timing, rescheduling, and all future source/channel cycles. This rule supersedes older examples recommending a clock slot or selecting a next Short from stored analytics alone. It is a **documentation policy**, not a claim that a new runtime endpoint has been implemented/deployed. User alone operates YouTube Studio; all YouTube actions by ChatGPT remain **read-only**.
+**Effective 2026-10-17. User-locked P0 policy.** Applies to independent cinematic highlights, new-episode discovery, multipart episode recaps, approved-video release metadata/timing, rescheduling, and all future source/channel cycles. This rule supersedes older examples recommending a clock slot or selecting a next Short from stored analytics alone. It is a **documentation policy**, not a claim that a new runtime endpoint has been implemented/deployed. User alone operates YouTube Studio; all YouTube actions by ChatGPT remain **read-only**.
 
 ## Two mandatory independent triggers — fresh call each time
 
