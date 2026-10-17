@@ -4975,6 +4975,24 @@ def command_to_call(
         f"{SPRING_BASE_URL}/api/v1/youtube/analytics"
     )
 
+    if action == "youtube.analytics.live-preflight":
+        trigger = required_text(args, "trigger")
+        if trigger not in {"NEXT_SHORT_START", "SCHEDULE_RECOMMENDATION"}:
+            raise ValueError(
+                "youtube.analytics.live-preflight trigger must be "
+                "NEXT_SHORT_START or SCHEDULE_RECOMMENDATION"
+            )
+        days = required_int(args, "days") if "days" in args else 28
+        if days < 7 or days > 90:
+            raise ValueError(
+                "youtube.analytics.live-preflight requires days 7-90"
+            )
+        return HttpCall(
+            "GET",
+            f"{youtube_analytics_base}/live-preflight"
+            f"?trigger={trigger}&days={days}",
+        )
+
     if action == "youtube.analytics.status":
         return HttpCall(
             "GET",
