@@ -158,7 +158,7 @@ public class YouTubeLivePreflightService {
                     result.add(new VideoState(uploaded.videoId(), uploaded.title(),
                             "UNKNOWN", "UNKNOWN", null, "MISSING_FROM_API",
                             false, false, List.of(), List.of(), null, null, false,
-                            0, 0, 0, "UNKNOWN"));
+                            null, null, null, "UNKNOWN"));
                     continue;
                 }
                 if (video.getSnippet() == null
@@ -212,11 +212,11 @@ public class YouTubeLivePreflightService {
                                 : List.copyOf(region.getBlocked()),
                         status.getFailureReason(), status.getRejectionReason(),
                         licensedContent,
-                        stats == null || stats.getViewCount() == null ? 0
+                        stats == null || stats.getViewCount() == null ? null
                                 : stats.getViewCount().longValue(),
-                        stats == null || stats.getLikeCount() == null ? 0
+                        stats == null || stats.getLikeCount() == null ? null
                                 : stats.getLikeCount().longValue(),
-                        stats == null || stats.getCommentCount() == null ? 0
+                        stats == null || stats.getCommentCount() == null ? null
                                 : stats.getCommentCount().longValue(),
                         "CLAIM_OR_RESTRICTION_NOT_API_VERIFIED"));
             }
@@ -231,7 +231,7 @@ public class YouTubeLivePreflightService {
             List<String> allowedRegions, List<String> blockedRegions,
             String failureReason, String rejectionReason,
             boolean licensedContentFlag,
-            long viewCount, long likeCount, long commentCount,
+            Long viewCount, Long likeCount, Long commentCount,
             String studioClaimStatus
     ) {}
 
