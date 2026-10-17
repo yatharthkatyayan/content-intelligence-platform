@@ -2745,6 +2745,52 @@ class ContentControlAgentTest(unittest.TestCase):
                 {"sourceContentId": 95, "mediaJobId": 0},
             )
 
+    def test_recap_series_control_bridge_is_draft_only_and_requires_fresh_youtube(self):
+        body = {
+            "sourceFingerprint": "fixed-source-fingerprint",
+            "seriesRevision": "sendai-recap-r1",
+            "requiredBeatIds": ["B1", "B2"],
+            "parts": [
+                {"partNumber": 1},
+                {"partNumber": 2},
+            ],
+        }
+        register = app.command_to_call(
+            "recap.series.register",
+            {"sourceContentId": 119, "payload": body},
+        )
+        self.assertEqual("POST", register.method)
+        self.assertEqual(body, register.body)
+        self.assertTrue(register.url.endswith(
+            "/api/v1/anime-source-content/119/recap-series"
+        ))
+        self.assertIn("recap.series.register", app.MUTATING_ACTIONS)
+        self.assertIn("recap.series.register", app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        current = app.command_to_call(
+            "recap.series.get",
+            {"sourceContentId": 119, "seriesRevision": "sendai-recap-r1"},
+        )
+        self.assertEqual("GET", current.method)
+        self.assertTrue(current.url.endswith(
+            "/api/v1/anime-source-content/119/recap-series/sendai-recap-r1"
+        ))
+        for revision in ("../../admin", "", "bad?name"):
+            with self.assertRaises(ValueError):
+                app.command_to_call(
+                    "recap.series.get",
+                    {"sourceContentId": 119, "seriesRevision": revision},
+                )
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "recap.series.register",
+                {"sourceContentId": 119, "payload": {"parts": [{"partNumber": 1}]}},
+            )
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "recap.series.register",
+                {"sourceContentId": 119, "repoFile": "../untrusted.json"},
+            )
+
     def test_unknown_action_is_rejected(self):
         with self.assertRaises(ValueError):
             app.command_to_call(
