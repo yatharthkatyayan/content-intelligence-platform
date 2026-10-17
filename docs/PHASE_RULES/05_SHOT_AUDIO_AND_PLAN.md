@@ -1,3 +1,7 @@
+## 2026-10-17 Recap branding and safe-area locked pre-render
+
+For all source119 Sendai recap parts: 1080×1080 true native square. Permanent recap name and Part N/6 text appears as WHITE type only at safe top-left; remove dark backing rectangles entirely. Transient original `Anime Moment Lab` logo monogram + name fades in/out at top safe area in first 3–4s, does NOT block faces, narration captions or anime scene; no persistent channel logo. Verify visual identity and composition on opening source still + at 1s/3s/4s and throughout before first render. Plan first output as review-quality, not a rough proof. User approval after all six drafted/reviewed; no extra original-audio dialogue quota.
+
 # P05 — Source cuts, shot/audio captions, framing and final CreativePlan
 
 **SOP:** steps 16–20. **Entry:** source original English-dub Spring READY plus genuinely locked editorial/script P04 outcome.
