@@ -75,7 +75,7 @@ public class YouTubeLivePreflightService {
                     periodStart, periodEnd,
                     "views,engagedViews,estimatedMinutesWatched,"
                             + "averageViewDuration,averageViewPercentage",
-                    "video", null, "-views");
+                    "video", null, "-views", 200);
             if (perVideo.isEmpty()) {
                 throw new IllegalStateException(
                         "Direct YouTube Analytics returned no video-level performance rows");
