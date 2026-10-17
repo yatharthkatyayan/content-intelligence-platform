@@ -114,7 +114,10 @@ def archive_six_sendai_recaps(
         "geometry": "1080x1080",
         "youtubePublication": "USER_ONLY_MANUAL_STUDIO_NOT_SCHEDULED",
         "outputDirectory": f"generated/recaps/{SERIES_FOLDER}",
-        "files": results,
+        # Do not embed per-call reusedExisting in immutable manifest; this
+        # value changes between first archive and safe idempotent rechecks.
+        "files": [{k: v for k, v in item.items() if k != "reusedExisting"}
+                  for item in results],
     }
     manifest_path = destination / MANIFEST
     body = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
