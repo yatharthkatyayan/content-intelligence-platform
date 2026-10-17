@@ -5,9 +5,11 @@ from unittest.mock import patch
 
 from .recap_retention_finish import (
     PARTS,
+    BRANDED_PARTS,
     PART3_BLACK_REPLACEMENTS,
     _filters,
     _make_command,
+    render_recap_white_brand_finish,
     render_recap_retention_fix,
 )
 
@@ -50,6 +52,37 @@ class SendaiRetentionFinishTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "SHA-256"):
                 render_recap_retention_fix(1, root)
             self.assertFalse((root / PARTS[1].output).exists())
+
+    def test_white_brand_replaces_dark_background_and_keeps_audio(self):
+        self.assertEqual(set(BRANDED_PARTS), {1, 2, 3})
+        self.assertEqual(len({p.output for p in BRANDED_PARTS.values()}), 3)
+        for number, part in BRANDED_PARTS.items():
+            self.assertEqual(part.original, PARTS[number].original)
+            self.assertEqual(part.original_sha256, PARTS[number].original_sha256)
+            self.assertNotEqual(part.output, PARTS[number].output)
+            command = _make_command(
+                Path("/tmp/source.mp4"), Path("/tmp/output.mp4"),
+                part, (), brand_ass=Path("/tmp/recap-identity.ass"),
+            )
+            vf = command[command.index("-vf") + 1]
+            self.assertIn("ass=filename=", vf)
+            self.assertNotIn("drawbox", vf)
+            self.assertNotIn("text='PART", vf)
+            self.assertEqual(command[command.index("-c:a") + 1], "copy")
+        cmd = _make_command(
+            Path("/tmp/source.mp4"), Path("/tmp/out.mp4"),
+            BRANDED_PARTS[3],
+            (Path("/tmp/a.png"), Path("/tmp/b.png"), Path("/tmp/c.png")),
+            brand_ass=Path("/tmp/recap-identity.ass"),
+        )
+        graph = cmd[cmd.index("-filter_complex") + 1]
+        self.assertIn("ass=filename=", graph)
+        self.assertNotIn("drawbox", graph)
+        self.assertEqual(graph.count("overlay="), 3)
+        self.assertEqual(cmd[cmd.index("-c:a") + 1], "copy")
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(FileNotFoundError):
+                render_recap_white_brand_finish(3, Path(folder))
 
     def test_part1_and_part2_audio_is_stream_copied(self):
         for index in (1, 2):
