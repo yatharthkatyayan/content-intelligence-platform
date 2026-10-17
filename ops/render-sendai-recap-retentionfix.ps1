@@ -69,6 +69,9 @@ if (-not (Test-Path -LiteralPath $videos -PathType Container)) { throw "Missing 
 $state = & docker inspect --format '{{.State.Running}}' content-platform-media-worker 2>&1
 Check-Exit "Media worker status"
 if (($state | Out-String).Trim() -ne "true") { throw "content-platform-media-worker is not running." }
+$runningCommands = & docker top content-platform-media-worker -eo args 2>&1
+Check-Exit "Media worker process check"
+if (($runningCommands | Out-String) -match '(?m)(^|\s)(/usr/bin/)?ffmpeg(\s|$)') { throw "Another FFmpeg job is active. Wait until the serialized media queue is idle before running visual fixes." }
 
 $jobs = @(
     @{Part=1;Input="source119-sendai-recap-part1-native-square-first-review-v3.mp4";Hash="8b7985850b1403d6b2d3346a557e16fbd6b7a5ef405ab8e586eff0b002852113";Output="source119-sendai-recap-part1-native-square-retentionfix-v4.mp4";Grade="eq=contrast=1.08:saturation=1.15:brightness=0.01:gamma=1.02";Duration=120.45},
@@ -94,7 +97,7 @@ foreach ($job in $jobs) {
     if (Test-Path -LiteralPath $tempPath) { throw "Stale partial output requires inspection: $tempPath" }
     $filter = Get-Filter -Part $job.Part -Grade $job.Grade
     if ($job.Part -eq 3) { $filter = Get-Part3Filter -Finish $filter }
-    [IO.File]::WriteAllText($filterPath, $filter, (New-Object System.Text.UTF8Encoding($false)))
+    [IO.File]::WriteAllText($filterPath, $filter, [System.Text.UTF8Encoding]::new($false))
     try {
         Write-Host "Rendering locally: Part $($job.Part) to $target"
         $workerInput = "/app/generated/videos/$($job.Input)"
