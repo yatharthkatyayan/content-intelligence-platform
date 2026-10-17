@@ -280,6 +280,10 @@ Exit condition: runtime is usable or a concrete operational blocker is known.
 
 ### Step 3 — Refresh and analyze YouTube performance
 
+**Pre-entry gate: `LIVE_YOUTUBE_API_PREFLIGHT(trigger=NEXT_SHORT_START)` is REQUIRED and must precede new idea lock or production.** Issue live, authenticated *direct* YouTube Data API read-only requests for current owned video identity/status/region restriction/visibility/statistics and a direct YouTube Analytics API report query for the latest processed metrics. Record timestamp, actual video IDs, geo/retention period, whether an upload is private, blocked or censored, and the separate Studio Content ID limitation. No DB-only reads or old `sync` pass. On failure keep this step open and log blocker; do not advance to Step4 or initiate a new Short as though the gate passed. See [mandatory complete contract](YOUTUBE_LIVE_API_PREFLIGHT.md).
+
+The following control actions **supplement** a live direct preflight, but their persisted reports are not independently sufficient:
+
 Use:
 - youtube.analytics.status
 - youtube.analytics.sync when data freshness can affect the decision
@@ -935,6 +939,8 @@ renderer contract.
 
 
 ### Step 26 — Finalize the Short and notify the user
+
+**Before giving the user any specific publishing/scheduling time, even for a previously approved master, run a separate new `LIVE_YOUTUBE_API_PREFLIGHT(trigger=SCHEDULE_RECOMMENDATION)`.** Require live authenticated YouTube Data API video status/region availability/scheduled occupancy and direct Analytics report evidence in this scheduling turn, then disclose Studio-only Content ID and manual Studio slot uncertainties. The release planner alone cannot pass because its scheduling occupancy is database-backed. If fresh live calls are impossible, give metadata without a specific time and state the limitation. Older suggested slots in release JSONs are historical hypotheses until rechecked. [Contract](YOUTUBE_LIVE_API_PREFLIGHT.md).
 
 Final deliverable:
 - authoritative local MP4
