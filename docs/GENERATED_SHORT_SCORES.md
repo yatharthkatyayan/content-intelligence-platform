@@ -1,3 +1,21 @@
+## 2026-10-17 source119 CIN-04 Yuta/Rika versus Ryu and Uro — reviewed v2, NOT final
+
+**Actual revised local preview:** `generated/videos/source119-yuta-two-opponents-rika-counter-cinematic-review-v2.mp4`, render #4412 HTTP200, **51.198s**, **1080×1080** H264 24000/1001 + AAC48k, full SHA256 `b637d7cce3e444bdd11b162029167aee40a589b4eb166fe074e9b599de95c3c8`. Measured −13.85LUFS, −1.67dBTP, zero AAC gaps/overlaps (#4414–#4416). Physical MP4 frame samples #4417–#4420 confirm stronger recognizably kinetic Yuta/Uro hook, a Rika introduction and authentic original actor cursed-speech scene, clear Ryu beam, warped Uro sky and strong Yuta close-up on end (no prior black hallway). **This is sampled decoded-frame and machine audio QA only, FULL_AV_LISTENING_NOT_VERIFIED.**
+
+| Metric | Conservative sampled v2 |
+|---|---:|
+| Hook | 8.3 |
+| Premise | 8.2 |
+| Story | 7.7 |
+| Pacing | 8.3 |
+| Picture/grade/framing | 8.6 |
+| Captions | 8.5 |
+| Payoff | 7.6 |
+| Original creator interpretation | 7.5 |
+| **Weighted expected viewing** | **8.1 / 10** |
+
+**Decision:** An engaging technical PASS, improvement over v1's ~7.5, but **BELOW 8.5 internal production gate**. Weakest ~4–8s uses Ryu's distant back/Yuta mostly still, and the ending is an intense real Uro/Yuta cliffhanger without complete final two-opponent victory. No invented victory/story perfection, no final promotion or YouTube write. User has approved an older Kurourushi 7.8 on their own casual full playback, but has **not** yet approved this CIN-04 Short. Exact active run, source proof, QA and notification event1330 delivered: [2026-10-17 CIN04 ledger](short-production-runs/2026-10-17-source119-yuta-two-opponents-highlight-001.md). Mandatory user actual watch/listen (Telegram event1330 delivered) and rights checks before any user's manual publishing decision; further v3 not automatically queued.
+
 # Generated Short Viewer Scores
 
 ## 2026-10-16 source119 Kurourushi first-review v1 — NOT final
