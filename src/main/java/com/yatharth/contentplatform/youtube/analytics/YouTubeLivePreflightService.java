@@ -158,7 +158,7 @@ public class YouTubeLivePreflightService {
                             + "not a live hourly audience heatmap.");
         } catch (Exception exception) {
             // Do not leak OAuth bearer tokens or Google error response bodies.
-            throw new IllegalStateException(
+            throw new YouTubeLivePreflightBlockedException(
                     "LIVE_YOUTUBE_API_PREFLIGHT_BLOCKED: direct authenticated "
                             + "YouTube Data and Analytics read-only verification failed "
                             + "for " + trigger + "; requestedAt=" + startedAt
