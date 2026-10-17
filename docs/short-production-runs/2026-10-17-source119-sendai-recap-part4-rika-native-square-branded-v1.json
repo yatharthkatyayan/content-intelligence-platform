@@ -1,0 +1,288 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "outputName": "source119-sendai-recap-part4-rika-five-minute-native-square-brand-v1.mp4",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "recapPartNumber": 4,
+  "pictureGrade": "NONE",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 790,
+      "sourceEndTimeSeconds": 804,
+      "voiceoverText": "Yuta's strongest backup comes with a countdown. After everything he's survived in Sendai, this decision could save him—or backfire.",
+      "captionText": "Yuta's strongest backup comes with a countdown. After everything he's survived in Sendai, this decision could save him—or backfire.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 805,
+      "sourceEndTimeSeconds": 820,
+      "voiceoverText": "He already defeated Kurourushi. Now Ryu is launching enormous beams, and Uro can turn the sky itself against him.",
+      "captionText": "He already defeated Kurourushi. Now Ryu is launching enormous beams, and Uro can turn the sky itself against him.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 821,
+      "sourceEndTimeSeconds": 838,
+      "voiceoverText": "And remember those civilians he rescued? Yuta still has to keep this fight away from the stadium.",
+      "captionText": "And remember those civilians he rescued? Yuta still has to keep this fight away from the stadium.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 839,
+      "sourceEndTimeSeconds": 856,
+      "voiceoverText": "That's why he finally calls on Rika. The one ally he's been holding back is now fully entering the fight.",
+      "captionText": "That's why he finally calls on Rika. The one ally he's been holding back is now fully entering the fight.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 857,
+      "sourceEndTimeSeconds": 873,
+      "voiceoverText": "Rika isn't only raw power. She's Yuta's external reserve of cursed energy, and a key to his copied techniques.",
+      "captionText": "Rika isn't only raw power. She's Yuta's external reserve of cursed energy, and a key to his copied techniques.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.47
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 874,
+      "sourceEndTimeSeconds": 893,
+      "voiceoverText": "But there is a catch. Their complete connection lasts a maximum of five minutes. He can't stay in this form all day.",
+      "captionText": "But there is a catch. Their complete connection lasts a maximum of five minutes. He can't stay in this form all day.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 894,
+      "sourceEndTimeSeconds": 914,
+      "voiceoverText": "And Ryu? He wanted the perfect opponent so badly. He looks thrilled that Yuta just raised the stakes.",
+      "captionText": "And Ryu? He wanted the perfect opponent so badly. He looks thrilled that Yuta just raised the stakes.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 914,
+      "sourceEndTimeSeconds": 931,
+      "voiceoverText": "Watch how much the fight changes. Rika takes some pressure off Yuta, but their enemies keep attacking from different angles.",
+      "captionText": "Watch how much the fight changes. Rika takes some pressure off Yuta, but their enemies keep attacking from different angles.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 932,
+      "sourceEndTimeSeconds": 951,
+      "voiceoverText": "Then Yuta starts showing them something even nastier: techniques they don't expect him to have.",
+      "captionText": "Then Yuta starts showing them something even nastier: techniques they don't expect him to have.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 952,
+      "sourceEndTimeSeconds": 971,
+      "voiceoverText": "Cursed speech can freeze an opening. And with Rika backing him up, Yuta has the freedom to strike immediately.",
+      "captionText": "Cursed speech can freeze an opening. And with Rika backing him up, Yuta has the freedom to strike immediately.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.49
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 972,
+      "sourceEndTimeSeconds": 993,
+      "voiceoverText": "One surprise is tied to Dhruv, a powerful player Yuta already defeated. His abilities are now part of the problem his rivals face.",
+      "captionText": "One surprise is tied to Dhruv, a powerful player Yuta already defeated. His abilities are now part of the problem his rivals face.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 994,
+      "sourceEndTimeSeconds": 1016,
+      "voiceoverText": "But copying a technique doesn't make the battle easy. Ryu still loves the danger, while Uro refuses to back down.",
+      "captionText": "But copying a technique doesn't make the battle easy. Ryu still loves the danger, while Uro refuses to back down.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1017,
+      "sourceEndTimeSeconds": 1040,
+      "voiceoverText": "And Uro's anger isn't random. Her past with the Fujiwara still shapes how she hears every word Yuta says.",
+      "captionText": "And Uro's anger isn't random. Her past with the Fujiwara still shapes how she hears every word Yuta says.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 13,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1041,
+      "sourceEndTimeSeconds": 1064,
+      "voiceoverText": "Yuta refuses to carry blame for a history he wasn't part of. To Uro, that answer misses the point completely.",
+      "captionText": "Yuta refuses to carry blame for a history he wasn't part of. To Uro, that answer misses the point completely.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.54
+      }
+    },
+    {
+      "order": 14,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1065,
+      "sourceEndTimeSeconds": 1084,
+      "voiceoverText": "The argument barely gets a chance to settle. Ryu pushes the fight forward again, because talking was never his favorite part.",
+      "captionText": "The argument barely gets a chance to settle. Ryu pushes the fight forward again, because talking was never his favorite part.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 15,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1085,
+      "sourceEndTimeSeconds": 1092.2,
+      "voiceoverText": "Now all three sorcerers are ready for their biggest gamble. Nobody knows what happens when their domains collide.",
+      "captionText": "Now all three sorcerers are ready for their biggest gamble. Nobody knows what happens when their domains collide.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 16,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1092.3,
+      "sourceEndTimeSeconds": 1098,
+      "voiceoverText": "Look for Part 5 on the channel. Follow for the next chapter.",
+      "captionText": "Look for Part 5 on the channel. Follow for the next chapter.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
