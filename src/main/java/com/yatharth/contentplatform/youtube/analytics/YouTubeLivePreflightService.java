@@ -157,7 +157,7 @@ public class YouTubeLivePreflightService {
                 if (video == null) {
                     result.add(new VideoState(uploaded.videoId(), uploaded.title(),
                             "UNKNOWN", "UNKNOWN", null, "MISSING_FROM_API",
-                            false, false, List.of(), List.of(), null, null,
+                            false, false, List.of(), List.of(), null, null, false,
                             0, 0, 0, "UNKNOWN"));
                     continue;
                 }
@@ -169,8 +169,8 @@ public class YouTubeLivePreflightService {
                 }
                 var status = video.getStatus();
                 var region = video.getContentDetails().getRegionRestriction();
-                boolean hasAllowedRegions = region != null && region.getAllowed() != null
-                        && !region.getAllowed().isEmpty();
+                // An explicitly present EMPTY allowed list means blocked everywhere.
+                boolean hasAllowedRegions = region != null && region.getAllowed() != null;
                 boolean hasBlockedRegions = region != null && region.getBlocked() != null
                         && !region.getBlocked().isEmpty();
                 String privacy = status.getPrivacyStatus();
@@ -201,6 +201,7 @@ public class YouTubeLivePreflightService {
                         region == null || region.getBlocked() == null ? List.of()
                                 : List.copyOf(region.getBlocked()),
                         status.getFailureReason(), status.getRejectionReason(),
+                        Boolean.TRUE.equals(video.getContentDetails().getLicensedContent()),
                         stats == null || stats.getViewCount() == null ? 0
                                 : stats.getViewCount().longValue(),
                         stats == null || stats.getLikeCount() == null ? 0
@@ -219,6 +220,7 @@ public class YouTubeLivePreflightService {
             boolean regionAllowedListPresent, boolean regionBlockedListPresent,
             List<String> allowedRegions, List<String> blockedRegions,
             String failureReason, String rejectionReason,
+            boolean licensedContentFlag,
             long viewCount, long likeCount, long commentCount,
             String studioClaimStatus
     ) {}
