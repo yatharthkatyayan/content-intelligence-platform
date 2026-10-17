@@ -16,6 +16,7 @@ public class YouTubeAnalyticsController {
 
     private final YouTubeAnalyticsSyncService syncService;
     private final YouTubeAnalyticsRepository analyticsRepository;
+    private final YouTubeLivePreflightService livePreflightService;
 
     @Value("${youtube.analytics.enabled:true}")
     private boolean enabled;
@@ -40,6 +41,18 @@ public class YouTubeAnalyticsController {
             @RequestParam(defaultValue = "false") boolean backfill
     ) {
         return syncService.sync(backfill);
+    }
+
+    /**
+     * Mandatory direct read-only Data API + Analytics API check.
+     * Does not read cached DB rows, sync snapshots or upload/schedule videos.
+     */
+    @GetMapping("/live-preflight")
+    public YouTubeLivePreflightService.PreflightResult livePreflight(
+            @RequestParam YouTubeLivePreflightService.Trigger trigger,
+            @RequestParam(defaultValue = "28") int days
+    ) {
+        return livePreflightService.check(trigger, days);
     }
 
     @GetMapping("/channel")
