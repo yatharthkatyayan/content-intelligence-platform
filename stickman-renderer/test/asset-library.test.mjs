@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {resolve} from 'node:path';
 import {
   REQUIRED_CHARACTER_LAYERS,RIG_JOINTS,assertRigReady,
@@ -9,7 +11,7 @@ import {
 import {
   assertSceneRenderable,resolveNormalizedPosition,validateScene,
 } from '../library/scenes.mjs';
-import {loadLibrary,prepareScene,requireApprovedRig} from '../library/registry.mjs';
+import {loadLibrary,prepareScene,requireApprovedRig,assertApprovedArtFiles} from '../library/registry.mjs';
 
 const file=async name=>JSON.parse(await readFile(resolve(import.meta.dirname,'..',name),'utf8'));
 const copy=value=>structuredClone(value);
@@ -133,4 +135,24 @@ test('cross-scene validation rejects missing actors and unsafe positions',async(
   const missing=copy(chase);
   missing.actors[0].asset.version='99.0.0';
   assert.throws(()=>validateScene(missing,library),/unknown pinned asset/);
+});
+
+
+test('approved reusable prop must have actual safe SVG source, never a missing/remote reference',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'stickman-svg-assets-'));
+  const relative='art/props/portablePhone/v1/phone.svg';
+  const filename=join(root,relative);
+  try{
+    await mkdir(join(root,'art','props','portablePhone','v1'),{recursive:true});
+    const prop={id:'prop.portable-phone',version:'1.0.0',kind:'prop',status:'approved',
+      file:relative,sockets:{handGrip:[5,5]}};
+    await writeFile(filename,'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L10 10"/></svg>');
+    assert.equal((await assertApprovedArtFiles(prop,root)).verifiedSvgLayers,1);
+    await writeFile(filename,'<svg xmlns="http://www.w3.org/2000/svg"><image href="https://bad.example/a.png"/></svg>');
+    await assert.rejects(assertApprovedArtFiles(prop,root),/Unsafe or missing actual vector art/);
+    await rm(filename);
+    await assert.rejects(assertApprovedArtFiles(prop,root),/ENOENT/);
+  } finally {
+    await rm(root,{recursive:true,force:true});
+  }
 });
