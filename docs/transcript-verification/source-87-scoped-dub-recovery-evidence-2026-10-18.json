@@ -458,6 +458,497 @@
       "lexicalApproval": false,
       "nativeClockApproval": false,
       "recoveryOutcome": "INCOMPLETE_OVERLAPPING_SPEAKERS_UNRECOVERED"
+    },
+    {
+      "region": "CLASSROOM_GROQ_NARROW_SOURCE87",
+      "controlIssue": 5020,
+      "windowSeconds": [
+        994,
+        1007
+      ],
+      "observedOriginalAudioStreamIndex": 1,
+      "decoder": {
+        "engine": "GROQ_WHISPER",
+        "model": "whisper-large-v3",
+        "transcriptionConfigFingerprint": "eded6e12d1bbed116aa576310a8c04d49f44412d0ec63134e53bd329b07aeb3f"
+      },
+      "text": "Here's my phone number. Hey! Hey, that's the school! Shut up, you don't get many chances to meet men in this school. Yeah, well the same is true for us, you know. I can't believe you're into younger men. I'm one percent. You're what, you're into older men?",
+      "words": [
+        {
+          "wordIndex": 0,
+          "text": "Here's",
+          "startTimeSeconds": 994,
+          "endTimeSeconds": 994.04,
+          "confidence": null
+        },
+        {
+          "wordIndex": 1,
+          "text": "my",
+          "startTimeSeconds": 994.04,
+          "endTimeSeconds": 994.22,
+          "confidence": null
+        },
+        {
+          "wordIndex": 2,
+          "text": "phone",
+          "startTimeSeconds": 994.22,
+          "endTimeSeconds": 994.4,
+          "confidence": null
+        },
+        {
+          "wordIndex": 3,
+          "text": "number.",
+          "startTimeSeconds": 994.4,
+          "endTimeSeconds": 994.68,
+          "confidence": null
+        },
+        {
+          "wordIndex": 4,
+          "text": "Hey!",
+          "startTimeSeconds": 994.46,
+          "endTimeSeconds": 995.68,
+          "confidence": null
+        },
+        {
+          "wordIndex": 5,
+          "text": "Hey,",
+          "startTimeSeconds": 995.16,
+          "endTimeSeconds": 995.32,
+          "confidence": null
+        },
+        {
+          "wordIndex": 6,
+          "text": "that's",
+          "startTimeSeconds": 995.32,
+          "endTimeSeconds": 995.58,
+          "confidence": null
+        },
+        {
+          "wordIndex": 7,
+          "text": "the",
+          "startTimeSeconds": 995.58,
+          "endTimeSeconds": 995.74,
+          "confidence": null
+        },
+        {
+          "wordIndex": 8,
+          "text": "school!",
+          "startTimeSeconds": 995.74,
+          "endTimeSeconds": 996.64,
+          "confidence": null
+        },
+        {
+          "wordIndex": 9,
+          "text": "Shut",
+          "startTimeSeconds": 996.62,
+          "endTimeSeconds": 997.28,
+          "confidence": null
+        },
+        {
+          "wordIndex": 10,
+          "text": "up,",
+          "startTimeSeconds": 997.28,
+          "endTimeSeconds": 997.56,
+          "confidence": null
+        },
+        {
+          "wordIndex": 11,
+          "text": "you",
+          "startTimeSeconds": 997.56,
+          "endTimeSeconds": 997.68,
+          "confidence": null
+        },
+        {
+          "wordIndex": 12,
+          "text": "don't",
+          "startTimeSeconds": 997.68,
+          "endTimeSeconds": 997.82,
+          "confidence": null
+        },
+        {
+          "wordIndex": 13,
+          "text": "get",
+          "startTimeSeconds": 997.82,
+          "endTimeSeconds": 998,
+          "confidence": null
+        },
+        {
+          "wordIndex": 14,
+          "text": "many",
+          "startTimeSeconds": 998,
+          "endTimeSeconds": 998.22,
+          "confidence": null
+        },
+        {
+          "wordIndex": 15,
+          "text": "chances",
+          "startTimeSeconds": 998.22,
+          "endTimeSeconds": 998.5,
+          "confidence": null
+        },
+        {
+          "wordIndex": 16,
+          "text": "to",
+          "startTimeSeconds": 998.12,
+          "endTimeSeconds": 998.76,
+          "confidence": null
+        },
+        {
+          "wordIndex": 17,
+          "text": "meet",
+          "startTimeSeconds": 998.76,
+          "endTimeSeconds": 998.96,
+          "confidence": null
+        },
+        {
+          "wordIndex": 18,
+          "text": "men",
+          "startTimeSeconds": 998.96,
+          "endTimeSeconds": 999.16,
+          "confidence": null
+        },
+        {
+          "wordIndex": 19,
+          "text": "in",
+          "startTimeSeconds": 999.16,
+          "endTimeSeconds": 999.36,
+          "confidence": null
+        },
+        {
+          "wordIndex": 20,
+          "text": "this",
+          "startTimeSeconds": 999.36,
+          "endTimeSeconds": 999.4,
+          "confidence": null
+        },
+        {
+          "wordIndex": 21,
+          "text": "school.",
+          "startTimeSeconds": 999.4,
+          "endTimeSeconds": 1000,
+          "confidence": null
+        },
+        {
+          "wordIndex": 22,
+          "text": "Yeah,",
+          "startTimeSeconds": 999.7,
+          "endTimeSeconds": 1000.32,
+          "confidence": null
+        },
+        {
+          "wordIndex": 23,
+          "text": "well",
+          "startTimeSeconds": 1000.32,
+          "endTimeSeconds": 1000.44,
+          "confidence": null
+        },
+        {
+          "wordIndex": 24,
+          "text": "the",
+          "startTimeSeconds": 1000.44,
+          "endTimeSeconds": 1000.62,
+          "confidence": null
+        },
+        {
+          "wordIndex": 25,
+          "text": "same",
+          "startTimeSeconds": 1000.62,
+          "endTimeSeconds": 1000.92,
+          "confidence": null
+        },
+        {
+          "wordIndex": 26,
+          "text": "is",
+          "startTimeSeconds": 1000.92,
+          "endTimeSeconds": 1001.12,
+          "confidence": null
+        },
+        {
+          "wordIndex": 27,
+          "text": "true",
+          "startTimeSeconds": 1001.12,
+          "endTimeSeconds": 1001.22,
+          "confidence": null
+        },
+        {
+          "wordIndex": 28,
+          "text": "for",
+          "startTimeSeconds": 1001.22,
+          "endTimeSeconds": 1001.42,
+          "confidence": null
+        },
+        {
+          "wordIndex": 29,
+          "text": "us,",
+          "startTimeSeconds": 1001.42,
+          "endTimeSeconds": 1001.72,
+          "confidence": null
+        },
+        {
+          "wordIndex": 30,
+          "text": "you",
+          "startTimeSeconds": 1001.72,
+          "endTimeSeconds": 1001.82,
+          "confidence": null
+        },
+        {
+          "wordIndex": 31,
+          "text": "know.",
+          "startTimeSeconds": 1001.82,
+          "endTimeSeconds": 1002.2,
+          "confidence": null
+        },
+        {
+          "wordIndex": 32,
+          "text": "I",
+          "startTimeSeconds": 1001.46,
+          "endTimeSeconds": 1001.82,
+          "confidence": null
+        },
+        {
+          "wordIndex": 33,
+          "text": "can't",
+          "startTimeSeconds": 1001.82,
+          "endTimeSeconds": 1002.1,
+          "confidence": null
+        },
+        {
+          "wordIndex": 34,
+          "text": "believe",
+          "startTimeSeconds": 1002.1,
+          "endTimeSeconds": 1002.38,
+          "confidence": null
+        },
+        {
+          "wordIndex": 35,
+          "text": "you're",
+          "startTimeSeconds": 1002.38,
+          "endTimeSeconds": 1002.58,
+          "confidence": null
+        },
+        {
+          "wordIndex": 36,
+          "text": "into",
+          "startTimeSeconds": 1002.58,
+          "endTimeSeconds": 1002.66,
+          "confidence": null
+        },
+        {
+          "wordIndex": 37,
+          "text": "younger",
+          "startTimeSeconds": 1002.66,
+          "endTimeSeconds": 1003.04,
+          "confidence": null
+        },
+        {
+          "wordIndex": 38,
+          "text": "men.",
+          "startTimeSeconds": 1003.04,
+          "endTimeSeconds": 1003.54,
+          "confidence": null
+        },
+        {
+          "wordIndex": 39,
+          "text": "I'm",
+          "startTimeSeconds": 1003.12,
+          "endTimeSeconds": 1003.84,
+          "confidence": null
+        },
+        {
+          "wordIndex": 40,
+          "text": "one",
+          "startTimeSeconds": 1003.84,
+          "endTimeSeconds": 1003.98,
+          "confidence": null
+        },
+        {
+          "wordIndex": 41,
+          "text": "percent.",
+          "startTimeSeconds": 1003.98,
+          "endTimeSeconds": 1004.24,
+          "confidence": null
+        },
+        {
+          "wordIndex": 42,
+          "text": "You're",
+          "startTimeSeconds": 1003.96,
+          "endTimeSeconds": 1004.54,
+          "confidence": null
+        },
+        {
+          "wordIndex": 43,
+          "text": "what,",
+          "startTimeSeconds": 1004.54,
+          "endTimeSeconds": 1004.86,
+          "confidence": null
+        },
+        {
+          "wordIndex": 44,
+          "text": "you're",
+          "startTimeSeconds": 1004.86,
+          "endTimeSeconds": 1005.02,
+          "confidence": null
+        },
+        {
+          "wordIndex": 45,
+          "text": "into",
+          "startTimeSeconds": 1005.02,
+          "endTimeSeconds": 1005.18,
+          "confidence": null
+        },
+        {
+          "wordIndex": 46,
+          "text": "older",
+          "startTimeSeconds": 1005.18,
+          "endTimeSeconds": 1005.6,
+          "confidence": null
+        },
+        {
+          "wordIndex": 47,
+          "text": "men?",
+          "startTimeSeconds": 1005.6,
+          "endTimeSeconds": 1006.62,
+          "confidence": null
+        }
+      ],
+      "caveats": [
+        "48 words preserve otherwise missing actors at 999.7–1005.6 original dubbed classroom exchange; timestamps are supplementary Groq decoder estimates NOT immutable authoritative raw clocks",
+        "Short overlap 'I'm one percent' appears phonetic nonsense/overlap contamination. Keep uncertain while accepting context-supported neighboring source phrases",
+        "The original 2540 index WhisperX word coverage had a speech hole around 1000–1005s; do not collapse it to non-speech."
+      ],
+      "lexicalApproval": false,
+      "nativeClockApproval": false,
+      "recoveryOutcome": "ORIGINAL_DUB_EXTRA_DIALOGUE_RECONSTRUCTED_SOME_SHORT_OVERLAP_WORDS_UNRESOLVED"
+    },
+    {
+      "region": "KUROI_GROQ_NARROW_SOURCE87",
+      "controlIssue": 5021,
+      "windowSeconds": [
+        1313,
+        1330
+      ],
+      "observedOriginalAudioStreamIndex": 1,
+      "decoder": {
+        "engine": "GROQ_WHISPER",
+        "model": "whisper-large-v3",
+        "transcriptionConfigFingerprint": "eded6e12d1bbed116aa576310a8c04d49f44412d0ec63134e53bd329b07aeb3f"
+      },
+      "text": "Is this guy for real? It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+      "words": [
+        {
+          "wordIndex": 0,
+          "text": "Is",
+          "startTimeSeconds": 1313,
+          "endTimeSeconds": 1314.66,
+          "confidence": null
+        },
+        {
+          "wordIndex": 1,
+          "text": "this",
+          "startTimeSeconds": 1314.66,
+          "endTimeSeconds": 1314.86,
+          "confidence": null
+        },
+        {
+          "wordIndex": 2,
+          "text": "guy",
+          "startTimeSeconds": 1314.86,
+          "endTimeSeconds": 1315.1,
+          "confidence": null
+        },
+        {
+          "wordIndex": 3,
+          "text": "for",
+          "startTimeSeconds": 1315.1,
+          "endTimeSeconds": 1315.38,
+          "confidence": null
+        },
+        {
+          "wordIndex": 4,
+          "text": "real?",
+          "startTimeSeconds": 1315.38,
+          "endTimeSeconds": 1316.2,
+          "confidence": null
+        },
+        {
+          "wordIndex": 5,
+          "text": "It's",
+          "startTimeSeconds": 1319.24,
+          "endTimeSeconds": 1319.66,
+          "confidence": null
+        },
+        {
+          "wordIndex": 6,
+          "text": "from",
+          "startTimeSeconds": 1319.66,
+          "endTimeSeconds": 1319.9,
+          "confidence": null
+        },
+        {
+          "wordIndex": 7,
+          "text": "Kuroi.",
+          "startTimeSeconds": 1319.9,
+          "endTimeSeconds": 1320.46,
+          "confidence": null
+        },
+        {
+          "wordIndex": 8,
+          "text": "Oh",
+          "startTimeSeconds": 1322.84,
+          "endTimeSeconds": 1323.18,
+          "confidence": null
+        },
+        {
+          "wordIndex": 9,
+          "text": "no!",
+          "startTimeSeconds": 1323.18,
+          "endTimeSeconds": 1324.1,
+          "confidence": null
+        },
+        {
+          "wordIndex": 10,
+          "text": "Kuroi",
+          "startTimeSeconds": 1324.1,
+          "endTimeSeconds": 1324.52,
+          "confidence": null
+        },
+        {
+          "wordIndex": 11,
+          "text": "has...",
+          "startTimeSeconds": 1324.52,
+          "endTimeSeconds": 1325.1,
+          "confidence": null
+        },
+        {
+          "wordIndex": 12,
+          "text": "Kuroi",
+          "startTimeSeconds": 1326.34,
+          "endTimeSeconds": 1326.92,
+          "confidence": null
+        },
+        {
+          "wordIndex": 13,
+          "text": "has",
+          "startTimeSeconds": 1326.92,
+          "endTimeSeconds": 1327.24,
+          "confidence": null
+        },
+        {
+          "wordIndex": 14,
+          "text": "been...",
+          "startTimeSeconds": 1327.24,
+          "endTimeSeconds": 1327.5,
+          "confidence": null
+        }
+      ],
+      "caveats": [
+        "Original dub 15 words recover Kuroi message and a disbelieving actor reaction from 1313–1327.5s, entirely missing original indexed raw rows after 1310.6s",
+        "Original 1311–1329 medium.en #4976 missed all actor reaction except Kuroi phrase; scoped Groq is corroborated by full-episode original dub #978",
+        "These clock rows have some stretched/overlapping token times; lexical evidence is stronger than word alignment, native times still require selected-scene P05"
+      ],
+      "lexicalApproval": true,
+      "nativeClockApproval": false,
+      "recoveryOutcome": "ORIGINAL_DUB_PREVIOUSLY_UNINDEXED_KUROI_SCENE_LEXICAL_RECOVERY_SUPPORTED_TWO_GROQ_WINDOWS"
     }
   ],
   "activeScopedDiagnostics": [
@@ -478,6 +969,16 @@
         1008
       ],
       "state": "TERMINAL_HTTP200_BUT_LEXICAL_RECOVERY_INCOMPLETE"
+    },
+    {
+      "controlIssue": 5020,
+      "region": "CLASSROOM_GROQ_NARROW",
+      "state": "HTTP200_EVIDENCE_ADDED"
+    },
+    {
+      "controlIssue": 5021,
+      "region": "KUROI_GROQ_NARROW",
+      "state": "HTTP200_EVIDENCE_ADDED"
     }
   ],
   "otherOpenWindow": {
@@ -489,6 +990,7 @@
     "state": "ONE_BOUNDED_CPU_DIAGNOSTIC_FINISHED_INADEQUATE_DO_NOT_REPEAT_UNCHANGED"
   },
   "pendingAcceptance": [
+    "Reconstruct original actor Kuroi scene from independently repeated original dub full + narrow Groq and corroborated medium.en Kuroi cue, preserving genuine unindexed actor scene (not raw-index source modification).",
     "Classroom original-dub overlapping actors 990–1005: scoped medium.en 4977 failed, cached Groq 978 found extra speech; requires independent transcript/CC or targeted original-dub adjudication; not available from current local acoustic probes",
     "Reconcile incomplete local #4976 Kuroi scene with prior original-dub full Groq #978; do not suppress actual actor dialogue merely because bounded medium.en omitted it",
     "Confirm original English dub lexical variants/overlap, including source-original CC where genuinely available",
