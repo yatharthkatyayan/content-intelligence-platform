@@ -61,3 +61,21 @@ export function premiumActor({x,y,scale=1,time=0,emotion='suspicious',reach=0,mi
 export const PREMIUM_SAMPLE={frames:96,fps:24,width:1080,height:1920,durationSeconds:4};
 
 const filmEase=(t,a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)};
+
+function premiumRoom(){
+ return '<rect width="1080" height="1920" fill="#172137"/>'+
+ '<rect y="1450" width="1080" height="470" fill="#1e2b41"/>'+
+ '<path d="M0 1450H1080" stroke="#51627e" stroke-width="10"/>'+
+ '<rect x="620" y="235" width="372" height="535" rx="14" fill="#0b1328" stroke="#61738f" stroke-width="20"/>'+
+ '<rect x="638" y="253" width="336" height="497" fill="#294561"/>'+
+ '<path d="M642 619Q810 530 974 645V752H642Z" fill="#172b4b"/>'+
+ '<path d="M804 253V750 M638 481H974" stroke="#40506d" stroke-width="13"/>'+
+ '<ellipse cx="786" cy="1060" rx="430" ry="590" fill="url(#p-amber)"/>'+
+ '<ellipse cx="288" cy="1000" rx="392" ry="653" fill="url(#p-blue)"/>'+
+ '<rect x="602" y="1296" width="420" height="25" rx="9" fill="#707d94"/>'+
+ '<rect x="629" y="1321" width="368" height="204" rx="11" fill="#313a53"/>'+
+ '<path d="M648 1366H978 M648 1453H978" stroke="#60728c" stroke-width="6"/>'+
+ '<ellipse cx="811" cy="1303" rx="89" ry="11" fill="#9eabb9" opacity=".55"/>'+
+ '<rect x="964" y="779" width="45" height="307" rx="18" fill="#354358"/>'+
+ '<ellipse cx="985" cy="774" rx="65" ry="30" fill="#efbc8a"/>';
+}
