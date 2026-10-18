@@ -334,6 +334,130 @@
       ],
       "lexicalApproval": false,
       "nativeClockApproval": false
+    },
+    {
+      "region": "CLASSROOM_GROUP_OVERLAP",
+      "controlIssue": 4977,
+      "windowSeconds": [
+        988,
+        1008
+      ],
+      "observedOriginalAudioStreamIndex": 1,
+      "decoder": {
+        "engine": "WHISPER_X",
+        "model": "medium.en",
+        "transcriptionConfigFingerprint": "bdbbcbeb438f70b17b35596efc71d73b29f7bf2eac28a79b1df18f960a405139"
+      },
+      "text": "was a family emergency. Sorry. Okay, then here's my phone number. A fascinating class",
+      "words": [
+        {
+          "wordIndex": 0,
+          "text": "was",
+          "startTimeSeconds": 988.002,
+          "endTimeSeconds": 988.102,
+          "confidence": 0.67
+        },
+        {
+          "wordIndex": 1,
+          "text": "a",
+          "startTimeSeconds": 988.142,
+          "endTimeSeconds": 988.182,
+          "confidence": 0.478
+        },
+        {
+          "wordIndex": 2,
+          "text": "family",
+          "startTimeSeconds": 988.242,
+          "endTimeSeconds": 988.563,
+          "confidence": 0.673
+        },
+        {
+          "wordIndex": 3,
+          "text": "emergency.",
+          "startTimeSeconds": 988.603,
+          "endTimeSeconds": 989.143,
+          "confidence": 0.957
+        },
+        {
+          "wordIndex": 4,
+          "text": "Sorry.",
+          "startTimeSeconds": 989.704,
+          "endTimeSeconds": 990.044,
+          "confidence": 0.887
+        },
+        {
+          "wordIndex": 5,
+          "text": "Okay,",
+          "startTimeSeconds": 993.347,
+          "endTimeSeconds": 993.687,
+          "confidence": 0.385
+        },
+        {
+          "wordIndex": 6,
+          "text": "then",
+          "startTimeSeconds": 993.707,
+          "endTimeSeconds": 993.887,
+          "confidence": 0.441
+        },
+        {
+          "wordIndex": 7,
+          "text": "here's",
+          "startTimeSeconds": 993.907,
+          "endTimeSeconds": 994.087,
+          "confidence": 0.328
+        },
+        {
+          "wordIndex": 8,
+          "text": "my",
+          "startTimeSeconds": 994.107,
+          "endTimeSeconds": 994.208,
+          "confidence": 0.46
+        },
+        {
+          "wordIndex": 9,
+          "text": "phone",
+          "startTimeSeconds": 994.228,
+          "endTimeSeconds": 994.408,
+          "confidence": 0.459
+        },
+        {
+          "wordIndex": 10,
+          "text": "number.",
+          "startTimeSeconds": 994.428,
+          "endTimeSeconds": 994.708,
+          "confidence": 0.516
+        },
+        {
+          "wordIndex": 11,
+          "text": "A",
+          "startTimeSeconds": 995.188,
+          "endTimeSeconds": 995.909,
+          "confidence": 0.92
+        },
+        {
+          "wordIndex": 12,
+          "text": "fascinating",
+          "startTimeSeconds": 995.949,
+          "endTimeSeconds": 998.231,
+          "confidence": 0.603
+        },
+        {
+          "wordIndex": 13,
+          "text": "class",
+          "startTimeSeconds": 998.271,
+          "endTimeSeconds": 998.491,
+          "confidence": 0.341
+        }
+      ],
+      "caveats": [
+        "FAILED_TO_RECOVER_OVERLAPPING_CLASSROOM_ACTORS; bounded model returned only 14 mainly previously indexed words",
+        "Text A fascinating class is mispositioned by decoder near 995–998s: source raw and Groq place related phrase around 1006s; reject its apparent word-level timing",
+        "Cached original English dub Groq #978 reports multiple extra classroom actor lines around 995–1005s; missing text remains unresolved, do not label silence",
+        "Do not repeat same bounded CPU decoder window without independent new evidence or concrete changed hypothesis"
+      ],
+      "lexicalApproval": false,
+      "nativeClockApproval": false,
+      "recoveryOutcome": "INCOMPLETE_OVERLAPPING_SPEAKERS_UNRECOVERED"
     }
   ],
   "activeScopedDiagnostics": [
@@ -353,7 +477,7 @@
         988,
         1008
       ],
-      "state": "ISSUED_WAITING_TERMINAL"
+      "state": "TERMINAL_HTTP200_BUT_LEXICAL_RECOVERY_INCOMPLETE"
     }
   ],
   "otherOpenWindow": {
@@ -362,9 +486,10 @@
       990,
       1005
     ],
-    "state": "IN_FLIGHT_SINGLE_SERIAL_CPU_DIAGNOSTIC_4977"
+    "state": "ONE_BOUNDED_CPU_DIAGNOSTIC_FINISHED_INADEQUATE_DO_NOT_REPEAT_UNCHANGED"
   },
   "pendingAcceptance": [
+    "Classroom original-dub overlapping actors 990–1005: scoped medium.en 4977 failed, cached Groq 978 found extra speech; requires independent transcript/CC or targeted original-dub adjudication; not available from current local acoustic probes",
     "Reconcile incomplete local #4976 Kuroi scene with prior original-dub full Groq #978; do not suppress actual actor dialogue merely because bounded medium.en omitted it",
     "Confirm original English dub lexical variants/overlap, including source-original CC where genuinely available",
     "Integrate recovered spoken lines as provenance-bound unindexed text sidecar without synthetic raw indexes",
