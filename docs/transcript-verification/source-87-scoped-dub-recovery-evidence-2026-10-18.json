@@ -205,6 +205,135 @@
       ],
       "lexicalApproval": false,
       "nativeClockApproval": false
+    },
+    {
+      "region": "GOJO_FAILED_RED_KUROI",
+      "controlIssue": 4976,
+      "windowSeconds": [
+        1311,
+        1329
+      ],
+      "observedOriginalAudioStreamIndex": 1,
+      "decoder": {
+        "engine": "WHISPER_X",
+        "model": "medium.en",
+        "transcriptionConfigFingerprint": "bdbbcbeb438f70b17b35596efc71d73b29f7bf2eac28a79b1df18f960a405139"
+      },
+      "text": "I thought I was gonna be able to do it that time It's from kuroi",
+      "words": [
+        {
+          "wordIndex": 0,
+          "text": "I",
+          "startTimeSeconds": 1311,
+          "endTimeSeconds": 1311.04,
+          "confidence": 0.62
+        },
+        {
+          "wordIndex": 1,
+          "text": "thought",
+          "startTimeSeconds": 1311.08,
+          "endTimeSeconds": 1311.281,
+          "confidence": 0.846
+        },
+        {
+          "wordIndex": 2,
+          "text": "I",
+          "startTimeSeconds": 1311.321,
+          "endTimeSeconds": 1311.341,
+          "confidence": 0.987
+        },
+        {
+          "wordIndex": 3,
+          "text": "was",
+          "startTimeSeconds": 1311.401,
+          "endTimeSeconds": 1311.481,
+          "confidence": 0.844
+        },
+        {
+          "wordIndex": 4,
+          "text": "gonna",
+          "startTimeSeconds": 1311.501,
+          "endTimeSeconds": 1311.722,
+          "confidence": 0.348
+        },
+        {
+          "wordIndex": 5,
+          "text": "be",
+          "startTimeSeconds": 1311.742,
+          "endTimeSeconds": 1311.802,
+          "confidence": 0.757
+        },
+        {
+          "wordIndex": 6,
+          "text": "able",
+          "startTimeSeconds": 1311.842,
+          "endTimeSeconds": 1311.982,
+          "confidence": 0.859
+        },
+        {
+          "wordIndex": 7,
+          "text": "to",
+          "startTimeSeconds": 1312.022,
+          "endTimeSeconds": 1312.082,
+          "confidence": 0.758
+        },
+        {
+          "wordIndex": 8,
+          "text": "do",
+          "startTimeSeconds": 1312.143,
+          "endTimeSeconds": 1312.303,
+          "confidence": 0.859
+        },
+        {
+          "wordIndex": 9,
+          "text": "it",
+          "startTimeSeconds": 1312.343,
+          "endTimeSeconds": 1312.403,
+          "confidence": 0.502
+        },
+        {
+          "wordIndex": 10,
+          "text": "that",
+          "startTimeSeconds": 1312.463,
+          "endTimeSeconds": 1312.624,
+          "confidence": 0.972
+        },
+        {
+          "wordIndex": 11,
+          "text": "time",
+          "startTimeSeconds": 1312.704,
+          "endTimeSeconds": 1312.964,
+          "confidence": 0.779
+        },
+        {
+          "wordIndex": 12,
+          "text": "It's",
+          "startTimeSeconds": 1312.985,
+          "endTimeSeconds": 1314.889,
+          "confidence": 0.26
+        },
+        {
+          "wordIndex": 13,
+          "text": "from",
+          "startTimeSeconds": 1315.19,
+          "endTimeSeconds": 1315.37,
+          "confidence": 0.486
+        },
+        {
+          "wordIndex": 14,
+          "text": "kuroi",
+          "startTimeSeconds": 1315.43,
+          "endTimeSeconds": 1319.539,
+          "confidence": 0.885
+        }
+      ],
+      "caveats": [
+        "Medium.en source window omitted some original dubbed spoken words that cached full-episode Groq #978 reports: Is this guy for real? Oh, no! Kuroi has... Kuroi has been...; do not label absence proof of silence",
+        "Kuroi clock 1315.43–1319.539 is unusually elongated and low-confidence surrounding words cannot be interpreted as accurately source-aligned actual syllables",
+        "Overlaps final Gojo line and source raw index2432 at 1310.551; independently reconcile distinct utterance and speaker boundaries before adding supplementary text"
+      ],
+      "lexicalApproval": false,
+      "nativeClockApproval": false
     }
   ],
   "activeScopedDiagnostics": [
@@ -215,6 +344,15 @@
         1311,
         1329
       ],
+      "state": "TERMINAL_HTTP200_PARTIAL_SPEECH_RECOVERY"
+    },
+    {
+      "controlIssue": 4977,
+      "region": "CLASSROOM_GROUP_CROSSTALK",
+      "windowSeconds": [
+        988,
+        1008
+      ],
       "state": "ISSUED_WAITING_TERMINAL"
     }
   ],
@@ -224,9 +362,10 @@
       990,
       1005
     ],
-    "state": "NOT_RERUN_PRESERVE_BOUNDED_SERIAL_CPU_POLICY"
+    "state": "IN_FLIGHT_SINGLE_SERIAL_CPU_DIAGNOSTIC_4977"
   },
   "pendingAcceptance": [
+    "Reconcile incomplete local #4976 Kuroi scene with prior original-dub full Groq #978; do not suppress actual actor dialogue merely because bounded medium.en omitted it",
     "Confirm original English dub lexical variants/overlap, including source-original CC where genuinely available",
     "Integrate recovered spoken lines as provenance-bound unindexed text sidecar without synthetic raw indexes",
     "Resolve all remaining actual dubbed actor wording and complete correction-integrated Pass2",
