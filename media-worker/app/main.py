@@ -8966,3 +8966,27 @@ def render_local_stickman_v0():
     except Exception as error:
         fail_media_task(task_id, task_type, started_at, error)
         raise
+
+
+# ---------------------------------------------------------------------------
+# Original Stickman Zombie V1 experiment. Separate from anime, Shorts queue,
+# source clips and external publishing. No user-supplied paths or commands.
+# ---------------------------------------------------------------------------
+@app.post("/api/v1/media/stickman-zombie-v1/render")
+def render_stickman_zombie_v1():
+    from .stickman_zombie import render
+
+    kind="STICKMAN_ZOMBIE_KOKORO_V1"
+    task_id, started_at=start_media_task(kind, subject="zombie-phone-survival")
+    try:
+        result=render(VIDEO_DIR)
+        complete_media_task(
+            task_id,kind,started_at,status=result["status"],
+            outputName="stickman-zombie-survival-kokoro-cinematic-v1.mp4",
+            durationSeconds=result["durationSeconds"],
+            sizeBytes=result["sizeBytes"],fullSha256=result["sha256"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id,kind,started_at,error)
+        raise
