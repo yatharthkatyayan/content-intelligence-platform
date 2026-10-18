@@ -1,5 +1,22 @@
 # Stickman script-to-video pipeline — future scope and V0 proof of concept
 
+## 2026-10-18 VERIFIED WINDOWS MEDIA-WORKER DELIVERY — SUCCESS (newest operational truth)
+
+**User requirement:** ChatGPT sandbox links are not usable as end-user video delivery. Actual persistent target is the Windows host path mapped to the Docker `MEDIA_ROOT/videos` volume through `CONTENT_PLATFORM_GENERATED_HOST_PATH` (default `./generated/videos` relative to the local Compose project). Future deliverables MUST use and verify the host-backed video, not internal sandbox bytes.
+
+**Deployed code:** `3d4738b925c4a82ee4dd16c0074dfc6036b91a2b`; confirmed by direct `control-agent.update-status` [#4688](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4688). Local updater ran 185 Spring tests PASS plus control/media-worker/bridge validation and verified container replacement. Local anime `media.jobs(status=PROCESSING)` returned empty before deployment [#4680](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4680).
+
+**Actual local media worker render:** [#4689](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4689) `media.stickman-v0.render` HTTP200 `status=RENDERED`:
+- **Exact host-mapped relative file:** `generated/videos/stickman-two-minute-rule-vertical-worker-v1.mp4`
+- 1080×1920, 24 fps, approximately 30.075011 sec, 1,244,832 bytes
+- **Full SHA-256:** `0ab4bb70533b929da8bf92dd0036bce7f0647f6ff1e7c269aec2d4ee7621a2e2`
+- Re-rendered from the same six-scene original storyboard on the Windows local worker, **NOT byte-for-byte transferred from the earlier sandbox V0**. User should review this local V1 preview.
+
+**Independent post-render worker metadata:** [#4690](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4690) `review.metadata` HTTP200, `artifactType=GENERATED_VIDEO`, same basename and **identical fullSha256 and 1,244,832-byte file**; `width=1080`, `height=1920`, `frameRate=24/1`, `audioPresent=true`, video duration30.041667s, audio duration30.075011s. This independently verifies the mounted media-worker artifact's existence and codec-level timing. The absolute Windows host root is configurable and not exposed by this read-only endpoint, so do not invent `C:\\...`/`D:\\...` paths.
+
+**Scope and quality:** Experimental 30-sec stickman preview and reliable local delivery **DONE**; human viewer review, realistic voice (existing prototype intentionally uses eSpeak instead of Kokoro), general script-driven production, persistent jobs, and long-form still **future scope**. No YouTube write, paid GPU or anime pipeline modification. Historical paragraphs below reporting “local delivery pending” describe the pre-deployment state and are superseded by this verified result.
+
+
 **Decision date:** 2026-10-18
 **Owner/content lane:** New `STICKMAN` original animation lane; not an anime episode, Highlight, or recap.
 **Current status:** Future-scope architecture APPROVED; standalone vertical V0 experiment authorized; **integrated production pipeline NOT STARTED**.
