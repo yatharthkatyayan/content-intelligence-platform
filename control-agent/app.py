@@ -226,6 +226,7 @@ MUTATING_ACTIONS = {
     "media.stickman-zombie-v2.master-audio",
     "media.stickman-comic-v3.render",
     "media.stickman-film01.mirror-acting-v1.render",
+    "media.stickman-film01.premium-v1.render",
     "media.stickman-svg-motion-v1.render",
     "media.stickman-motion-test-v1.render",
     "media.stickman-comic-v4.render",
@@ -5076,6 +5077,16 @@ def command_to_call(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-run-reference/preview",
         )
+
+    if action == "media.stickman-film01.premium-v1.render":
+        if args:
+            raise ValueError("Premium Film01 POC takes no external paths/options")
+        return HttpCall("POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-film01/premium-v1/render", {})
+
+    if action == "media.stickman-film01.premium-v1.preview":
+        if args:
+            raise ValueError("Premium Film01 POC preview takes no options")
+        return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-film01/premium-v1/preview")
 
     if action == "media.stickman-film01.mirror-acting-v1.render":
         if args:
