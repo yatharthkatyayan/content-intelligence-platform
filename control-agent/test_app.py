@@ -3475,5 +3475,38 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.command_to_call("media.stickman-v0.render", bad)
 
+
+    @patch("app.endpoint_request")
+    def test_zombie_kokoro_render_is_fixed_local_9_by_16_action(self, endpoint):
+        self.assertIn("media.stickman-zombie-v1.render",app.MUTATING_ACTIONS)
+        self.assertNotIn(
+            "media.stickman-zombie-v1.render",
+            app.NEXT_SHORT_START_GUARDED_ACTIONS,
+        )
+        endpoint.return_value = {
+            "httpStatus":200,
+            "body":{
+                "status":"RENDERED",
+                "filePath":"generated/videos/stickman-zombie-survival-kokoro-cinematic-v1.mp4",
+                "ttsEngine":"kokoro",
+            },
+        }
+        result=app.execute_action("media.stickman-zombie-v1.render",{})
+        self.assertEqual("kokoro",result["body"]["ttsEngine"])
+        self.assertEqual(1,endpoint.call_count)
+        call=endpoint.call_args.args[0]
+        self.assertEqual("POST",call.method)
+        self.assertTrue(call.url.endswith("/api/v1/media/stickman-zombie-v1/render"))
+        self.assertEqual({},call.body)
+        for bad in (
+            {"path":"/etc/passwd"},
+            {"script":"arbitrary"},
+            {"url":"https://example.org/"},
+            {"upload":True},
+            {"outputName":"override.mp4"},
+        ):
+            with self.assertRaises(ValueError):
+                app.command_to_call("media.stickman-zombie-v1.render",bad)
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,8 @@
 # Stickman script-to-video pipeline — future scope and V0 proof of concept
 
+> **2026-10-18 NEXT VIEWER EXPERIMENT:** User uploaded and requested critical review of the existing local Windows stickman V0 before any modifications. The 30.075s V0 was inspected at 12 sampled timestamps across all six beats; viewer score **5.8/10**, particularly weak character movement (~4/10) and template-slide feeling. New explicitly authorized independent cinematic stickman zombie survival prototype uses the locked nine-beat script, real Kokoro, running/climbing and purposeful prop animation. Run ledger: [short-production-runs/2026-10-18-stickman-zombie-kokoro-cinematic-v1.md](short-production-runs/2026-10-18-stickman-zombie-kokoro-cinematic-v1.md). This remains an experimental vertical Short; integrated Shorts/long-form automation is still FUTURE SCOPE until separately implemented and tested.
+
+
 ## 2026-10-18 VERIFIED WINDOWS MEDIA-WORKER DELIVERY — SUCCESS (newest operational truth)
 
 **User requirement:** ChatGPT sandbox links are not usable as end-user video delivery. Actual persistent target is the Windows host path mapped to the Docker `MEDIA_ROOT/videos` volume through `CONTENT_PLATFORM_GENERATED_HOST_PATH` (default `./generated/videos` relative to the local Compose project). Future deliverables MUST use and verify the host-backed video, not internal sandbox bytes.
