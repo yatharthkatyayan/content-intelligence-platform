@@ -224,6 +224,8 @@ MUTATING_ACTIONS = {
     "media.stickman-zombie-v1.render",
     "media.stickman-zombie-v2.master-audio",
     "media.stickman-comic-v3.render",
+    "media.stickman-svg-motion-v1.render",
+    "media.stickman-svg-motion-v1.preview",
     "media.stickman-motion-test-v1.render",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
@@ -5066,6 +5068,23 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-run-reference/preview",
+        )
+
+    if action == "media.stickman-svg-motion-v1.render":
+        if args:
+            raise ValueError("Vector-motion render takes no script, path, URLs or options")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/render",
+            {},
+        )
+
+    if action == "media.stickman-svg-motion-v1.preview":
+        if args:
+            raise ValueError("Vector-motion preview takes no options")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
         )
 
     if action == "media.stickman-motion-test-v1.render":
