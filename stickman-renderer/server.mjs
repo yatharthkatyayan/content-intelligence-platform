@@ -4,7 +4,7 @@ import {loadLibrary} from './library/registry.mjs';
 import {renderPoseSet,inspectAllPoses,previewPose} from './render-hero-art.mjs';
 import {renderFrameSet,inspectFrames,frameSVG} from './svg-motion-v1.mjs';
 import {renderVectorArt} from './art-fonts.mjs';
-import {premiumPreview,premiumRender} from './films/mirror-took-my-life/premium-puppet-v1.mjs';
+import {premiumPreview,premiumRender,premiumInspect} from './films/mirror-took-my-life/premium-puppet-v1.mjs';
 import {renderBenchmark,inspectBenchmark,sceneSVG,pngForFrame,filmPlanVerified} from './films/mirror-took-my-life/acting-benchmark-v1.mjs';
 
 // Validate all approved asset metadata before serving any render request.
@@ -28,6 +28,9 @@ const server=createServer(async(req,res)=>{
     }
     if(req.method==='GET'&&req.url==='/api/v1/stickman/film01/premium-v1/preview'){
       return send(res,200,premiumPreview());
+    }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/film01/premium-v1/inspect'){
+      return send(res,200,await premiumInspect());
     }
     if(req.method==='POST'&&req.url==='/api/v1/stickman/film01/premium-v1/render-frames'){
       let body='';
