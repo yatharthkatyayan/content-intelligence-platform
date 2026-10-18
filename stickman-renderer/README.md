@@ -1,3 +1,8 @@
+
+## Text-free SVG motion-only video proof (2026-10-18)
+
+The fixed full-resolution vector-motion experiment uses `svg-motion-v1.mjs` to create 96 independently evaluated SVG frames at 24fps, each rasterized by `@resvg/resvg-js` at 1080×1920. Two consistent original vector characters, every limb animated by deterministic math, clean filled geometry, white head and expressive face, **no text or baked PNG actor**. It writes `generated/images/stickman-svg-hero-motion-v1.svg` plus matching PNG and a fixed intermediate frame folder, then existing media worker FFmpeg outputs an immutable 4-second H264 `generated/videos/stickman-svg-vector-chase-v1.mp4`. The clip is intentionally silent and not production approved. User explicitly bypassed creation of a new reusable asset pack FOR THIS BENCHMARK; existing general asset policies apply to later production. Fixed Node `/api/v1/stickman/svg-motion-v1/render-frames` and media-worker and control-agent fixed routes only; no input paths or scripts. See [source run](../docs/short-production-runs/2026-10-18-stickman-true-svg-motion-sample-v1.md). Local rendered output must be independently hash/frame tested before claiming delivery.
+
 # Stickman Renderer — original character-art quality track
 
 A **separate Node/Remotion + SVG art runtime**, independent of the working

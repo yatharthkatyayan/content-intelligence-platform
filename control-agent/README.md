@@ -92,6 +92,8 @@ allowlisted action or important operational capability changes.
 - media.render
 - media.render-repo-file
 - media.stickman-motion-test-v1.render (no args, 6-second original motion only; immutable host MP4)
+- media.stickman-svg-motion-v1.render (no args; true full-resolution resvg/FFmpeg vector animation)
+- media.stickman-svg-motion-v1.preview (read-only bounded PNG proof)
 
 Large JSON payloads should use repoFile. The agent fetches that JSON from the
 private repository using the configured GitHub token and ref.
