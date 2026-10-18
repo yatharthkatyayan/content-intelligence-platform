@@ -1,0 +1,194 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E01%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B102AE8C4%5D.mkv",
+  "sourceContentId": 86,
+  "sourceFingerprint": "beff7bc3ad083e6b8d235351d93707010e0be344e8a8d88eeecba11c19bd5962",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "recapTotalParts": 4,
+  "recapSeriesTitle": "JJK RECAP",
+  "sourceDialogueWords": [],
+  "outputName": "source86-jjk-s02e01-recap-part2-gojo-geto-beliefs-firstreview-v1.mp4",
+  "recapPartNumber": 2,
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 639,
+      "sourceEndTimeSeconds": 657,
+      "voiceoverText": "The mansion's barrier has one weakness: Gojo. His answer to a careful rescue is to blast right through the entire problem.",
+      "captionText": "The mansion's barrier has one weakness: Gojo. His answer to a careful rescue is to blast right through the entire problem.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 738,
+      "sourceEndTimeSeconds": 762,
+      "voiceoverText": "Utahime is furious, especially because the boys act like saving her was nothing. This is Gojo before anybody could rein him in.",
+      "captionText": "Utahime is furious, especially because the boys act like saving her was nothing. This is Gojo before anybody could rein him in.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 765,
+      "sourceEndTimeSeconds": 787,
+      "voiceoverText": "Geto looks composed beside him, but don't mistake that for agreement. The two classmates already see strength very differently.",
+      "captionText": "Geto looks composed beside him, but don't mistake that for agreement. The two classmates already see strength very differently.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 790,
+      "sourceEndTimeSeconds": 815,
+      "voiceoverText": "Shoko was worried. Utahime and Mei Mei had been missing for two whole days. That cursed barrier even warped their sense of time.",
+      "captionText": "Shoko was worried. Utahime and Mei Mei had been missing for two whole days. That cursed barrier even warped their sense of time.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 822,
+      "sourceEndTimeSeconds": 850,
+      "voiceoverText": "Mei Mei's first reaction is to charge extra for the delay. The team's sense of priorities is already a complete circus.",
+      "captionText": "Mei Mei's first reaction is to charge extra for the delay. The team's sense of priorities is already a complete circus.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 852,
+      "sourceEndTimeSeconds": 880,
+      "voiceoverText": "Back at school, Yaga is not amused. An explosion, no veil, and a supervisor left behind? Somebody is getting lectured.",
+      "captionText": "Back at school, Yaga is not amused. An explosion, no veil, and a supervisor left behind? Somebody is getting lectured.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 882,
+      "sourceEndTimeSeconds": 904,
+      "voiceoverText": "Gojo thinks hiding curses from ordinary people is pointless. If they can't see sorcery anyway, why go to all this trouble?",
+      "captionText": "Gojo thinks hiding curses from ordinary people is pointless. If they can't see sorcery anyway, why go to all this trouble?",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 906,
+      "sourceEndTimeSeconds": 926,
+      "voiceoverText": "Geto disagrees. Society depends on keeping people calm, and a sorcerer's power is supposed to protect non-sorcerers.",
+      "captionText": "Geto disagrees. Society depends on keeping people calm, and a sorcerer's power is supposed to protect non-sorcerers.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 927,
+      "sourceEndTimeSeconds": 947,
+      "voiceoverText": "To Gojo, putting a moral obligation on strength sounds like an excuse made by the weak. Geto takes that personally.",
+      "captionText": "To Gojo, putting a moral obligation on strength sounds like an excuse made by the weak. Geto takes that personally.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 947,
+      "sourceEndTimeSeconds": 961,
+      "voiceoverText": "They're still friends, but that disagreement matters. And their next assignment is about to make it impossible to ignore.",
+      "captionText": "They're still friends, but that disagreement matters. And their next assignment is about to make it impossible to ignore.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 960,
+      "sourceEndTimeSeconds": 982,
+      "voiceoverText": "A young girl needs an escort. That sounds simple, until Yaga says they also have to erase her. Part 3 explains why.",
+      "captionText": "A young girl needs an escort. That sounds simple, until Yaga says they also have to erase her. Part 3 explains why.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
