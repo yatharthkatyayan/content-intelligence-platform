@@ -38,4 +38,5 @@ Original standalone fiction: **"The Worst Time to Answer Your Phone"**, approx 2
 ## Live status ledger
 - SOURCE / DOC READ: root AGENTS.md, docs/AGENT_BOOTSTRAP.md, docs/AGENTS.md, docs/PHASE_RULES/INDEX.md, docs/PHASE_RULES/00_GLOBAL_EXECUTION_CONTRACT.md, docs/PHASE_RULES/06_RENDER_FINISH_QA.md, canonical stickman roadmap and previous Kokoro zombie run evidence; active branch at SHA above.
 - EDITORIAL AND STYLE CONTRACT: complete as above.
-- ENGINE implementation / tests / deployment / verified final video: pending runtime evidence, do not report done based on plan.
+- ENGINE CODE STAGED, runtime status NOT VERIFIED: `media-worker/app/stickman_comic_v3.py` whiteboard actor rig/poses and physically keyframed scene beats; `media-worker/app/main.py` fixed route; `control-agent/app.py` allowlisted fixed no-args control command; `media-worker/app/test_stickman_comic_v3.py` + `control-agent/test_app.py` regression tests. No license-dependent addon installed; uses existing PIL, Kokoro and FFmpeg.
+- Deployment/test and actual Windows MP4 review: **PENDING** until guarded updater, positive runtime SHA, safe command, exact local artifact hash, independent loudness, contact-sheet visual inspection. Loop 1 for newly approved look.
