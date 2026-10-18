@@ -3508,5 +3508,28 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.command_to_call("media.stickman-zombie-v1.render",bad)
 
+
+    @patch("app.endpoint_request")
+    def test_zombie_v2_master_is_fixed_local_no_youtube_action(self, endpoint):
+        self.assertIn("media.stickman-zombie-v2.master-audio",app.MUTATING_ACTIONS)
+        self.assertNotIn("media.stickman-zombie-v2.master-audio",
+                         app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        endpoint.return_value={
+            "httpStatus":200,
+            "body":{"status":"MASTERED",
+                    "filePath":"generated/videos/stickman-zombie-survival-kokoro-cinematic-mastered-v2.mp4"}
+        }
+        result=app.execute_action("media.stickman-zombie-v2.master-audio",{})
+        self.assertEqual("MASTERED",result["body"]["status"])
+        self.assertEqual(1,endpoint.call_count)
+        call=endpoint.call_args.args[0]
+        self.assertEqual("POST",call.method)
+        self.assertTrue(call.url.endswith("/api/v1/media/stickman-zombie-v2/master-audio"))
+        self.assertEqual({},call.body)
+        for args in ({"path":"../../"}, {"upload":True},{"targetLufs":-3},
+                     {"source":"another.mp4"}):
+            with self.assertRaises(ValueError):
+                app.command_to_call("media.stickman-zombie-v2.master-audio",args)
+
 if __name__ == "__main__":
     unittest.main()
