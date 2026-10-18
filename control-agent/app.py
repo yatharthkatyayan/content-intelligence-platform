@@ -224,6 +224,7 @@ MUTATING_ACTIONS = {
     "media.stickman-zombie-v1.render",
     "media.stickman-zombie-v2.master-audio",
     "media.stickman-comic-v3.render",
+    "media.stickman-motion-test-v1.render",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
@@ -5065,6 +5066,15 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-run-reference/preview",
+        )
+
+    if action == "media.stickman-motion-test-v1.render":
+        if args:
+            raise ValueError("Fixed stickman motion benchmark accepts no options")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-motion-test-v1/render",
+            {},
         )
 
     if action == "media.stickman-comic-v4.render":
