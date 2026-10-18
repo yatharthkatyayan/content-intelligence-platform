@@ -4,6 +4,7 @@ import {loadLibrary} from './library/registry.mjs';
 import {renderPoseSet,inspectAllPoses,previewPose} from './render-hero-art.mjs';
 import {renderFrameSet,inspectFrames,frameSVG} from './svg-motion-v1.mjs';
 import {renderVectorArt} from './art-fonts.mjs';
+import {renderBenchmark,inspectBenchmark,sceneSVG,pngForFrame,filmPlanVerified} from './films/mirror-took-my-life/acting-benchmark-v1.mjs';
 
 // Validate all approved asset metadata before serving any render request.
 // Draft, unsegmented actors remain explicitly NOT ready for animation.
@@ -23,6 +24,31 @@ const server=createServer(async(req,res)=>{
   try{
     if(req.method==='GET'&&req.url==='/health'){
       return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false,assetLibraryId:assetLibrary.libraryId,libraryVersion:assetLibrary.libraryVersion,approvedRigCount:assetLibrary.assets.filter(a=>a.kind==='character'&&a.status==='approved'&&a.poseRigComplete===true).length});
+    }
+    // Film 01 Phase 2 — bounded original SVG-acting benchmark only.
+    // This is NOT the final 120-second film nor any generic arbitrary script route.
+    if(req.method==='POST'&&req.url==='/api/v1/stickman/film01/mirror-acting-v1/render-frames'){
+      let body='';
+      for await(const chunk of req){
+        body+=chunk.toString('utf8');
+        if(body.length>MAX_BODY)return send(res,413,{error:'Request too large'});
+      }
+      if(body.trim()&&body.trim()!=='{}')return send(res,400,{error:'Empty JSON only'});
+      return send(res,200,await renderBenchmark());
+    }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/film01/mirror-acting-v1/inspect'){
+      return send(res,200,await inspectBenchmark());
+    }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/film01/mirror-acting-v1/preview'){
+      const ids=[16,118];
+      const previews=ids.map(index=>({
+        frame:index,width:270,height:480,mimeType:'image/png',
+        previewBase64:Buffer.from(renderVectorArt(sceneSVG(index),270).asPng()).toString('base64')
+      }));
+      for(const p of previews)if(p.previewBase64.length>140000)throw new Error('Unbounded frame preview');
+      return send(res,200,{filmId:filmPlanVerified.filmId,
+        renderState:'INTERNAL_PHASE2_SCENE_PREVIEW_NOT_FULL_FILM',previews,
+        vector:true,onScreenText:false,productionReady:false});
     }
     // Fixed, motion-only four-second full-resolution VECTOR raster sequence.
     if(req.method==='POST'&&req.url==='/api/v1/stickman/svg-motion-v1/render-frames'){
