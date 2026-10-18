@@ -2936,7 +2936,7 @@ class ContentControlAgentTest(unittest.TestCase):
     @patch("app.endpoint_request")
     @patch.object(app, "repo_file_json")
     def test_generic_episode_recap_archive_is_guarded_source_manifest_not_analytics(
-        self, repo_file,
+        self, repo_file, request,
     ):
         manifest = {
             "animeTitle": "JJK", "season": 2, "episode": 1,
@@ -2965,6 +2965,7 @@ class ContentControlAgentTest(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 app.command_to_call(action, {"repoFile": path})
 
+    @patch("app.endpoint_request")
     def test_sendai_recap_archive_is_no_arg_local_write_without_analytics(
         self, request,
     ):
