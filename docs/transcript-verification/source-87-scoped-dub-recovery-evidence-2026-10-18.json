@@ -1,0 +1,235 @@
+{
+  "version": "source87-p03-scoped-original-dub-evidence-v1",
+  "status": "EVIDENCE_ONLY_NOT_SPRING_READY",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1",
+  "immutableAuthoritativeEngine": "WHISPER_X_DISTIL_LARGE_V3",
+  "recoveredOriginalDubSpeech": [
+    {
+      "region": "SCHOOL_BOYFRIEND_COUSIN",
+      "controlIssue": 4973,
+      "windowSeconds": [
+        942,
+        960
+      ],
+      "observedOriginalAudioStreamIndex": 1,
+      "decoder": {
+        "engine": "WHISPER_X",
+        "model": "medium.en",
+        "transcriptionConfigFingerprint": "bdbbcbeb438f70b17b35596efc71d73b29f7bf2eac28a79b1df18f960a405139"
+      },
+      "text": "You have a boyfriend? No, he's a cousin! Just a cousin! You're a smooth operator. I told you, he's not my boyfriend! A high scholar?",
+      "words": [
+        {
+          "wordIndex": 0,
+          "text": "You",
+          "startTimeSeconds": 949.926,
+          "endTimeSeconds": 950.046,
+          "confidence": 0.459
+        },
+        {
+          "wordIndex": 1,
+          "text": "have",
+          "startTimeSeconds": 950.106,
+          "endTimeSeconds": 950.427,
+          "confidence": 0.421
+        },
+        {
+          "wordIndex": 2,
+          "text": "a",
+          "startTimeSeconds": 950.447,
+          "endTimeSeconds": 950.467,
+          "confidence": 0.006
+        },
+        {
+          "wordIndex": 3,
+          "text": "boyfriend?",
+          "startTimeSeconds": 950.547,
+          "endTimeSeconds": 951.188,
+          "confidence": 0.516
+        },
+        {
+          "wordIndex": 4,
+          "text": "No,",
+          "startTimeSeconds": 951.688,
+          "endTimeSeconds": 951.949,
+          "confidence": 0.811
+        },
+        {
+          "wordIndex": 5,
+          "text": "he's",
+          "startTimeSeconds": 952.149,
+          "endTimeSeconds": 952.489,
+          "confidence": 0.408
+        },
+        {
+          "wordIndex": 6,
+          "text": "a",
+          "startTimeSeconds": 952.61,
+          "endTimeSeconds": 952.71,
+          "confidence": 0.643
+        },
+        {
+          "wordIndex": 7,
+          "text": "cousin!",
+          "startTimeSeconds": 952.73,
+          "endTimeSeconds": 953.03,
+          "confidence": 0.372
+        },
+        {
+          "wordIndex": 8,
+          "text": "Just",
+          "startTimeSeconds": 953.05,
+          "endTimeSeconds": 953.311,
+          "confidence": 0.448
+        },
+        {
+          "wordIndex": 9,
+          "text": "a",
+          "startTimeSeconds": 953.331,
+          "endTimeSeconds": 953.351,
+          "confidence": 0.002
+        },
+        {
+          "wordIndex": 10,
+          "text": "cousin!",
+          "startTimeSeconds": 953.371,
+          "endTimeSeconds": 953.831,
+          "confidence": 0.391
+        },
+        {
+          "wordIndex": 11,
+          "text": "You're",
+          "startTimeSeconds": 953.951,
+          "endTimeSeconds": 954.232,
+          "confidence": 0.458
+        },
+        {
+          "wordIndex": 12,
+          "text": "a",
+          "startTimeSeconds": 954.252,
+          "endTimeSeconds": 954.272,
+          "confidence": 0.002
+        },
+        {
+          "wordIndex": 13,
+          "text": "smooth",
+          "startTimeSeconds": 954.292,
+          "endTimeSeconds": 954.753,
+          "confidence": 0.647
+        },
+        {
+          "wordIndex": 14,
+          "text": "operator.",
+          "startTimeSeconds": 954.773,
+          "endTimeSeconds": 955.213,
+          "confidence": 0.517
+        },
+        {
+          "wordIndex": 15,
+          "text": "I",
+          "startTimeSeconds": 955.734,
+          "endTimeSeconds": 955.814,
+          "confidence": 0.914
+        },
+        {
+          "wordIndex": 16,
+          "text": "told",
+          "startTimeSeconds": 955.874,
+          "endTimeSeconds": 956.074,
+          "confidence": 0.907
+        },
+        {
+          "wordIndex": 17,
+          "text": "you,",
+          "startTimeSeconds": 956.114,
+          "endTimeSeconds": 956.235,
+          "confidence": 0.864
+        },
+        {
+          "wordIndex": 18,
+          "text": "he's",
+          "startTimeSeconds": 956.255,
+          "endTimeSeconds": 956.375,
+          "confidence": 0.314
+        },
+        {
+          "wordIndex": 19,
+          "text": "not",
+          "startTimeSeconds": 956.415,
+          "endTimeSeconds": 956.595,
+          "confidence": 0.611
+        },
+        {
+          "wordIndex": 20,
+          "text": "my",
+          "startTimeSeconds": 956.615,
+          "endTimeSeconds": 956.775,
+          "confidence": 0.79
+        },
+        {
+          "wordIndex": 21,
+          "text": "boyfriend!",
+          "startTimeSeconds": 956.835,
+          "endTimeSeconds": 957.296,
+          "confidence": 0.383
+        },
+        {
+          "wordIndex": 22,
+          "text": "A",
+          "startTimeSeconds": 957.316,
+          "endTimeSeconds": 957.396,
+          "confidence": 0.688
+        },
+        {
+          "wordIndex": 23,
+          "text": "high",
+          "startTimeSeconds": 957.476,
+          "endTimeSeconds": 957.636,
+          "confidence": 0.516
+        },
+        {
+          "wordIndex": 24,
+          "text": "scholar?",
+          "startTimeSeconds": 957.656,
+          "endTimeSeconds": 958.137,
+          "confidence": 0.401
+        }
+      ],
+      "caveats": [
+        "Independent bounded medium.en decoder with genuine local audio source times; NOT an approved full-source transcript and not direct human audition",
+        "Several individual words confidence low: preserve variants, do not auto-verify",
+        "Separate recovered clocks are not part of immutable 2540 indexed word baseline",
+        "Must deduplicate words already indexed after 954.9s when integrating into original dubbing inventory"
+      ],
+      "lexicalApproval": false,
+      "nativeClockApproval": false
+    }
+  ],
+  "activeScopedDiagnostics": [
+    {
+      "controlIssue": 4976,
+      "region": "GOJO_FAILURE_KUROI_ALERT",
+      "windowSeconds": [
+        1311,
+        1329
+      ],
+      "state": "ISSUED_WAITING_TERMINAL"
+    }
+  ],
+  "otherOpenWindow": {
+    "region": "CLASSROOM_GROUP_CROSSTALK",
+    "windowSeconds": [
+      990,
+      1005
+    ],
+    "state": "NOT_RERUN_PRESERVE_BOUNDED_SERIAL_CPU_POLICY"
+  },
+  "pendingAcceptance": [
+    "Confirm original English dub lexical variants/overlap, including source-original CC where genuinely available",
+    "Integrate recovered spoken lines as provenance-bound unindexed text sidecar without synthetic raw indexes",
+    "Resolve all remaining actual dubbed actor wording and complete correction-integrated Pass2",
+    "Only then construct Spring payload and independently read READY with ambiguousSpanCount 0"
+  ]
+}
