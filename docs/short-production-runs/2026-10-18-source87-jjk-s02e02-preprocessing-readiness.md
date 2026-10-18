@@ -1,3 +1,7 @@
+### Telegram milestone readback — independently delivered
+
+- [#4978](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4978) `notification.send` HTTP202 queued `eventId=1385` (pending is not delivery). Independent [#4979](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4979) `notification.event` HTTP200 returned `deliveryStatus=DELIVERED`, attempt1, delivered `2026-10-18T16:34:18.266098Z` for original-dub caption recovery milestone. **P03 stage remains OPEN** and user has not been asked to review or publish an unverified Episode2 Short.
+
 ## 2026-10-18 source87 P03 three bounded original-dub diagnostics closed, 23 true name spelling decisions (latest)
 
 **Phase P03 OPEN / recaps NOT rendered.** Complete source87 P02 is reused untouched. Recent changed repo artifacts: [scoped original-English-dub evidence](../transcript-verification/source-87-scoped-dub-recovery-evidence-2026-10-18.json) commit `c800ff5`, [working effective-word correction overlay](../transcript-verification/source-87-effective-text-working-overlay-v1.json) commit `5df1ed8`, [nonpublishing preview](../transcript-verification/source-87-effective-text-preview-v1.json) commit `a99b227`. **No separate Spring READY**; no final 2-pass lexical certification, script lock, renderer, GPU/YouTube operation.
