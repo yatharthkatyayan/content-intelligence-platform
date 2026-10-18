@@ -6,7 +6,7 @@
   "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1",
   "originalWordCount": 2540,
   "originalWordTimestampsUntouched": true,
-  "status": "VERSIONED_WORKING_CORRECTION_DRAFT_NOT_SPRING_READY",
+  "status": "VERSIONED_WORKING_CORRECTION_DRAFT_WITH_PARTIAL_SOURCE_DUB_RECOVERY_NOT_SPRING_READY",
   "reviewedFrom": [
     "48cf676eef95aa6c1ae509176d955e8b47ceaf1d",
     "70fa74a930fcb44d12601cc41da0b330561b3f15"
@@ -637,7 +637,16 @@
       "reason": "WhisperX has a gap until idx1731 at t954.9; English-dub Groq #978 detects multi-speaker Riko boyfriend/cousin conversation before this. Need original dub CC/utterance and speaker validation; no WhisperX word indexes to overwrite.",
       "candidateSummary": "Classmates ask about Riko's boyfriend; Riko calls him her cousin; Gojo is teased.",
       "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
-      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS",
+      "independentLocalAudioEvidenceIssue": 4973,
+      "independentDecoder": "WHISPER_X_medium.en_local_942_960_original_English_dub",
+      "independentDecoderCoreObserved": "You have a boyfriend? No, he's a cousin! Just a cousin! You're a smooth operator.",
+      "independentDecoderFirstWordSeconds": 949.926,
+      "independentDecoderLastPreexistingRawOverlap": "local 955.734 I told; original raw indexed at 954.938; separate clocks, no synthetic original index",
+      "provenanceFile": "docs/transcript-verification/source-87-scoped-dub-recovery-evidence-2026-10-18.json",
+      "lexicalApproval": false,
+      "nativeSelectedSceneTimingApproved": false,
+      "evidenceStatusUpdate": "PARTIAL_ACTUAL_SOURCE_DUB_BOUNDED_MEDIUM_EN_PLUS_CACHED_GROQ_CORROBORATION_RAW_OMISSION_STILL_UNRECONCILED"
     },
     {
       "startTimeSeconds": 1314.5,
@@ -646,7 +655,15 @@
       "reason": "After WhisperX Gojo line idx2432 ending around 1310.6, English-dub Groq #978 detects actor lines about disbelief and Kuroi being taken. No corresponding immutable WhisperX actor word indexes; do not pass over as music.",
       "candidateSummary": "Reaction to Gojo's failure, message from Kuroi, interrupted warning about Kuroi.",
       "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
-      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS",
+      "independentLocalAudioEvidenceIssue": 4976,
+      "independentDecoder": "WHISPER_X_medium.en_local_1311_1329_original_English_dub",
+      "independentDecoderCoreObserved": "It's from kuroi",
+      "incompleteEvidenceWarning": "Groq #978 also finds Is this guy for real, Oh no, Kuroi has been; medium.en omitted lines and misaligned long Kuroi token; use both without assuming silence",
+      "provenanceFile": "docs/transcript-verification/source-87-scoped-dub-recovery-evidence-2026-10-18.json",
+      "lexicalApproval": false,
+      "nativeSelectedSceneTimingApproved": false,
+      "evidenceStatusUpdate": "PARTIAL_SOURCE_DUB_CONFIRMATION_MISSING_ACTOR_PHRASES_REMAIN"
     }
   ],
   "overlappingSpeakerOmissionCandidates": [
@@ -657,7 +674,9 @@
       "reason": "Original English-dub Groq #978 contains additional overlapping crowd banter after Gojo offers his phone number that raw WhisperX omits/collapses; sampled school frames #4969 confirm the group scene. Existing source indexes 1805-1840 are partially populated so this is a partial/overlap omission, not wholly unindexed.",
       "candidateSummary": "Students react to Gojo's contact information, tease the teacher about younger men, and the teacher responds.",
       "lexicalEvidenceStatus": "DUB_GROQ_ONLY_PARTIALLY_INDEXED_SPEAKER_OVERLAP_UNVERIFIED",
-      "nativeWordTimeStatus": "NEEDS_SOURCE_TIMING_IF_SELECTED"
+      "nativeWordTimeStatus": "NEEDS_SOURCE_TIMING_IF_SELECTED",
+      "pendingBoundedRecoveryIssue": 4977,
+      "pendingRecoveryState": "PROCESSING_NO_TERMINAL_RESULT_YET"
     }
   ],
   "stats": {
