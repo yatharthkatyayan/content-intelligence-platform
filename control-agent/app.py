@@ -4195,6 +4195,15 @@ def command_to_call(
             payload,
         )
 
+    if action == "review.asr-runtime-diagnostics":
+        if args:
+            raise ValueError("ASR runtime diagnostics accepts no file or command args")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/review/asr-runtime-diagnostics",
+            None,
+        )
+
     if action == "review.metadata":
         artifact_type = required_review_artifact_type(args)
         artifact_id = required_text(args, "artifactId")
