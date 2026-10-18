@@ -82,7 +82,7 @@ function actor({who,frame,t,x,y,scale=1,reach=0,point=0,knock=0,gesture=0,
     '<path d="M-82 '+st(-574-9*fear)+' Q-44 '+st(-598-17*fear)+' -17 '+st(-571+8*fear)+
     ' M17 '+st(-571+8*fear)+' Q48 '+st(-598-17*fear)+' 82 '+st(-574-9*fear)+'" stroke="'+colors.line+'" stroke-width="10" fill="none" stroke-linecap="round"/>';
   const mouth=predator>.6?
-    '<path d="M-42 -470 Q2 -421 43 -470 Q3 -448 -42 -470Z" fill="'+colors.line+'"/>'+
+    '<path d="M-42 -470 Q2 -421 43 -470 Q3 -448 -42 -470Z" fill="'+colors.line+'"/>':
     '<path d="M-22 -463 Q2 '+st(-462+20*fear)+' 24 -463" fill="none" stroke="'+colors.line+'" stroke-width="'+st(8+fear*3)+'" stroke-linecap="round"/>';
   const actorHead='<g data-part="head">'+
     '<path d="M-104 -519 C-101 -581 -55 -620 2 -621 C58 -621 103 -581 104 -518 C104 -455 62 -417 0 -418 C-62 -418 -104 -454 -104 -519Z" fill="'+colors.head+'" stroke="'+colors.line+'" stroke-width="13"/>'+
@@ -233,7 +233,7 @@ export function sceneSVG(frame){
     '<ellipse cx="518" cy="1227" rx="'+st(12+110*p.pulse)+'" ry="'+st(12+142*p.pulse)+'" stroke-width="9"/>'+
     '<ellipse cx="518" cy="1227" rx="'+st(5+55*p.pulse)+'" ry="'+st(9+71*p.pulse)+'" stroke-width="5"/></g>':'';
   const flash=p.flash>.02?'<rect x="0" y="0" width="1080" height="1920" fill="#b9f7eb" opacity="'+st(p.flash*.42)+'"/>':'';
-  return svgOpen+'<g data-shot="'+shot.shotId+'" transform="translate('+st(anchorX)+' '+st(anchorY)+') scale('+st(zoom)+') translate('+st(540-fx)+' '+st(960-fy)+')">'+
+  return svgOpen+'<g data-shot="'+shot.shotId+'" transform="translate('+st(anchorX)+' '+st(anchorY)+') scale('+st(zoom)+') translate('+st(-fx)+' '+st(-fy)+')">'+
     background+mirrorGroup(mirrorStuff,p.pulse)+props+outer+ring+'</g>'+flash+svgClose;
 }
 export function assertStorySvg(svg){
