@@ -9256,3 +9256,30 @@ def render_local_stickman_motion_test_v1():
     except Exception as error:
         fail_media_task(task_id, kind, started, error)
         raise
+
+
+# Original full-resolution SVG geometry frame-by-frame animation experiment.
+# Fixed empty request; independent of anime scripts, media queue and publication.
+@app.post("/api/v1/media/stickman-svg-motion-v1/render")
+def render_local_stickman_svg_motion_v1():
+    from .stickman_svg_motion_v1 import render
+
+    kind="STICKMAN_SVG_MOTION_V1"
+    task_id, started=start_media_task(kind,subject="resvg-4sec-pure-vector-hero-and-zombie")
+    try:
+        result=render(VIDEO_DIR)
+        complete_media_task(
+            task_id,kind,started,status=result["status"],
+            outputName="stickman-svg-vector-chase-v1.mp4",
+            fullSha256=result["sha256"],
+            durationSeconds=result["durationSeconds"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id,kind,started,error)
+        raise
+
+@app.get("/api/v1/media/stickman-svg-motion-v1/preview")
+def preview_local_stickman_svg_motion_v1():
+    from .stickman_svg_motion_v1 import inspect_preview
+    return inspect_preview()
