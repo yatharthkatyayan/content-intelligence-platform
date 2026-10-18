@@ -57,3 +57,5 @@ export function premiumActor({x,y,scale=1,time=0,emotion='suspicious',reach=0,mi
  '<ellipse cx="-39" cy="-588" rx="52" ry="20" transform="rotate(-25 -39 -588)" fill="#8f9abc" opacity=".15"/>'+
  face(emotion,time,mirror)+'</g></g></g>';
 }
+
+export const PREMIUM_SAMPLE={frames:96,fps:24,width:1080,height:1920,durationSeconds:4};
