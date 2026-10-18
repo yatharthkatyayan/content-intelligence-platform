@@ -11,7 +11,7 @@
     "48cf676eef95aa6c1ae509176d955e8b47ceaf1d",
     "70fa74a930fcb44d12601cc41da0b330561b3f15"
   ],
-  "warning": "These are index-bound corrections candidates, NOT submitted original actor captions or P03 READY. 45 Pass1 ambiguous spans + omitted/overlapping actor speech remain. This file must not be consumed as verified captions or a render path.",
+  "warning": "These are index-bound corrections candidates, NOT submitted original actor captions or P03 READY. 45 Pass1 ambiguous spans + omitted/overlapping actor speech remain. This file must not be consumed as verified captions or a render path. Twenty-three proper-name/term spellings are now independently reconciled at the orthographic level only; actor speech correctness remains unaccepted.",
   "correctionCandidates": [
     {
       "startWordIndex": 83,
@@ -684,6 +684,240 @@
     "reopened": 5,
     "pass1Supported": 35,
     "dubAsr": 10,
-    "newPass2": 1
-  }
+    "newPass2": 1,
+    "canonicalSpellingApprovals": 23,
+    "canonicalSpellingApprovalScope": "SPECIFIC_WORDS_ONLY_SOURCE87_OVERLAY_REMAINS_UNVERIFIED"
+  },
+  "evidenceBackedCanonicalSpellingApprovals": [
+    {
+      "originalWordIndex": 344,
+      "rawText": "Megami",
+      "approvedCanonicalSpelling": "Megumi",
+      "sourceTimeSeconds": 176.4,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 409,
+      "rawText": "Shoko-Khan.",
+      "approvedCanonicalSpelling": "Shoko.",
+      "sourceTimeSeconds": 290.365,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 466,
+      "rawText": "Rico?",
+      "approvedCanonicalSpelling": "Riko?",
+      "sourceTimeSeconds": 326.034,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 758,
+      "rawText": "RICO",
+      "approvedCanonicalSpelling": "Riko",
+      "sourceTimeSeconds": 442.252,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 771,
+      "rawText": "Sautaru.",
+      "approvedCanonicalSpelling": "Satoru.",
+      "sourceTimeSeconds": 454.078,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 810,
+      "rawText": "Rico!",
+      "approvedCanonicalSpelling": "Riko!",
+      "sourceTimeSeconds": 466.725,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 832,
+      "rawText": "Rico",
+      "approvedCanonicalSpelling": "Riko",
+      "sourceTimeSeconds": 481.175,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 877,
+      "rawText": "Sugaru,",
+      "approvedCanonicalSpelling": "Suguru,",
+      "sourceTimeSeconds": 502.215,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 904,
+      "rawText": "May",
+      "approvedCanonicalSpelling": "Mei",
+      "sourceTimeSeconds": 509.581,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 918,
+      "rawText": "Sataru.",
+      "approvedCanonicalSpelling": "Satoru.",
+      "sourceTimeSeconds": 514.925,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 921,
+      "rawText": "Rico",
+      "approvedCanonicalSpelling": "Riko",
+      "sourceTimeSeconds": 516.614,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 974,
+      "rawText": "Amonai?",
+      "approvedCanonicalSpelling": "Amanai?",
+      "sourceTimeSeconds": 557.974,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 1008,
+      "rawText": "Sataru,",
+      "approvedCanonicalSpelling": "Satoru,",
+      "sourceTimeSeconds": 569.546,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 1181,
+      "rawText": "Sataru",
+      "approvedCanonicalSpelling": "Satoru",
+      "sourceTimeSeconds": 626.723,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 1491,
+      "rawText": "Shikami",
+      "approvedCanonicalSpelling": "Shikigami",
+      "sourceTimeSeconds": 788.583,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 1596,
+      "rawText": "Toske?",
+      "approvedCanonicalSpelling": "Tasuke?",
+      "sourceTimeSeconds": 858.211,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 1602,
+      "rawText": "Toske?",
+      "approvedCanonicalSpelling": "Tasuke?",
+      "sourceTimeSeconds": 860.793,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 1634,
+      "rawText": "Toske",
+      "approvedCanonicalSpelling": "Tasuke",
+      "sourceTimeSeconds": 871.145,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 1876,
+      "rawText": "Jiu-Jitsu",
+      "approvedCanonicalSpelling": "Jujutsu",
+      "sourceTimeSeconds": 1023.998,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 1991,
+      "rawText": "Rico?",
+      "approvedCanonicalSpelling": "Riko?",
+      "sourceTimeSeconds": 1089.531,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 2001,
+      "rawText": "Goja.",
+      "approvedCanonicalSpelling": "Gojo.",
+      "sourceTimeSeconds": 1092.834,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 2028,
+      "rawText": "shikami?",
+      "approvedCanonicalSpelling": "shikigami?",
+      "sourceTimeSeconds": 1106.206,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    },
+    {
+      "originalWordIndex": 2052,
+      "rawText": "Amina's",
+      "approvedCanonicalSpelling": "Amanai's",
+      "sourceTimeSeconds": 1113.614,
+      "approvalScope": "SPELLING_AND_CANONICAL_NAMED_ENTITY_ONLY",
+      "evidence": "source87 original dubbing two model lexical context + canonical anime character/technique orthography; see overlay candidate evidenceNote",
+      "doesNotCertifyAdjacentSpokenWords": true,
+      "doesNotCreateNativeCaptionWordClock": true
+    }
+  ]
 }
