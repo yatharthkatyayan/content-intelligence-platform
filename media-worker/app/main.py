@@ -556,7 +556,10 @@ class CreativeRenderRequest(BaseModel):
     renderProfile: str = "STANDARD_1080"
     diagnoseAudioHandoff: bool = False
     # Optional native-square six-part recap identity; no impact on older renders.
-    recapPartNumber: Optional[int] = Field(default=None, ge=1, le=6)
+    recapPartNumber: Optional[int] = Field(default=None, ge=1, le=12)
+    # Only set by NEW episode recap render plans; legacy Sendai branding remains.
+    recapSeriesTitle: Optional[str] = Field(default=None, min_length=3, max_length=28)
+    recapTotalParts: Optional[int] = Field(default=None, ge=2, le=12)
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -8314,6 +8317,17 @@ def render_creative(
 
     render_profile = (request.renderProfile or "STANDARD_1080").strip().upper()
     render_profile_settings = _creative_render_profile_settings(render_profile)
+    if request.recapSeriesTitle is not None or request.recapTotalParts is not None:
+        if (
+            request.recapSeriesTitle is None
+            or request.recapTotalParts is None
+            or request.recapPartNumber is None
+            or request.recapPartNumber > request.recapTotalParts
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="New episode recap identity needs title, part and totalParts",
+            )
     if request.recapPartNumber is not None and render_profile not in {
         "NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"
     }:
@@ -8807,11 +8821,23 @@ def render_creative(
 
         brand_ass = None
         if request.recapPartNumber is not None:
-            from .recap_branding import render_recap_brand_ass
-            brand_ass = render_recap_brand_ass(
-                request.recapPartNumber,
-                work_dir / "recap-branding.ass",
+            from .recap_branding import (
+                render_recap_brand_ass,
+                render_episode_recap_brand_ass,
             )
+            if request.recapSeriesTitle is not None:
+                brand_ass = render_episode_recap_brand_ass(
+                    request.recapPartNumber,
+                    request.recapTotalParts,
+                    request.recapSeriesTitle,
+                    work_dir / "recap-branding.ass",
+                )
+            else:
+                # Preserve completed Source119's previous visual template.
+                brand_ass = render_recap_brand_ass(
+                    request.recapPartNumber,
+                    work_dir / "recap-branding.ass",
+                )
         finalize_creative_video(
             concat_file,
             output_file,
