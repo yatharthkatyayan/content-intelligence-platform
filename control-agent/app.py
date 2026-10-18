@@ -226,6 +226,7 @@ MUTATING_ACTIONS = {
     "media.stickman-comic-v3.render",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
+    "media.stickman-hero-art.render",
     "media.render-repo-file",
     "recap.series.register",
     "publication.prepare",
@@ -5008,6 +5009,37 @@ def command_to_call(
                 "/api/v1/media/visual-finish-benchmark"
             ),
             payload,
+        )
+
+    if action == "media.stickman-hero-art.render":
+        if args:
+            raise ValueError("Original stickman hero still renderer accepts no arbitrary options")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-hero-art/render",
+            {},
+        )
+
+    if action == "media.stickman-hero-art.inspect":
+        if args:
+            raise ValueError("Original stickman hero inspection requires empty args")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-hero-art/inspect",
+        )
+
+    if action in {
+        "media.stickman-hero-art.preview-run",
+        "media.stickman-hero-art.preview-throw",
+        "media.stickman-hero-art.preview-bus",
+        "media.stickman-hero-art.preview-sheet",
+    }:
+        if args:
+            raise ValueError("Original stickman hero static preview accepts no path or options")
+        kind = action.rsplit("preview-", 1)[-1]
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-hero-art/preview-{kind}",
         )
 
     if action == "media.stickman-run-reference.render":

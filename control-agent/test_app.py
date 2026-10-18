@@ -3675,5 +3675,41 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.command_to_call(action,{"artifactId":"../../secret"})
 
+    @patch("app.endpoint_request")
+    def test_original_svg_hero_art_static_review_is_fixed_and_draft_only(self,request):
+        action="media.stickman-hero-art.render"
+        self.assertIn(action,app.MUTATING_ACTIONS)
+        self.assertNotIn(action,app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        request.return_value={
+            "httpStatus":200,
+            "body":{"status":"RENDERED_OR_REUSED","artworkApproval":"DRAFT_REVIEW_ONLY",
+                    "count":4},
+        }
+        result=app.execute_action(action,{})
+        self.assertEqual(4,result["body"]["count"])
+        render=request.call_args.args[0]
+        self.assertEqual("POST",render.method)
+        self.assertTrue(render.url.endswith("/api/v1/media/stickman-hero-art/render"))
+        self.assertEqual({},render.body)
+        for unsafe in ({"path":"../../other.png"},{"script":"override"},
+                       {"url":"https://remote.invalid"},{"format":"video"},
+                       {"approved":True}):
+            with self.assertRaises(ValueError):
+                app.command_to_call(action,unsafe)
+
+        read_only={
+            "media.stickman-hero-art.inspect":"/inspect",
+            "media.stickman-hero-art.preview-run":"/preview-run",
+            "media.stickman-hero-art.preview-throw":"/preview-throw",
+            "media.stickman-hero-art.preview-bus":"/preview-bus",
+            "media.stickman-hero-art.preview-sheet":"/preview-sheet",
+        }
+        for kind,suffix in read_only.items():
+            call=app.command_to_call(kind,{})
+            self.assertEqual("GET",call.method)
+            self.assertTrue(call.url.endswith("/api/v1/media/stickman-hero-art"+suffix))
+            with self.assertRaises(ValueError):
+                app.command_to_call(kind,{"artifactName":"secret.png"})
+
 if __name__ == "__main__":
     unittest.main()

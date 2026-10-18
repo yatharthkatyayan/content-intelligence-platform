@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "libraryId": "stickman.channel-assets",
-  "libraryVersion": "1.0.0",
+  "libraryVersion": "1.1.0",
   "assets": [
     {
       "id": "style.whiteboard-comic",
@@ -148,6 +148,296 @@
       "provenance": "Future normalized joint pose animation intended for every compatible humanoid rig.",
       "targetTopology": "humanoid2d-v1",
       "statusNote": "No animation approved until rig and still pose tests pass."
+    },
+    {
+      "id": "character.neutral-stick-hero",
+      "version": "0.2.0",
+      "kind": "character",
+      "status": "draft",
+      "license": "LicenseRef-OriginalArtwork",
+      "provenance": "Original editable separate SVG component artwork by Content Platform; inspired by approved RUN! style, not automatically segmented from composite reference.",
+      "poseRigComplete": false,
+      "artworkStage": "LAYERED_EXPERIMENTAL_UNAPPROVED",
+      "rigDraft": {
+        "topology": "humanoid2d-v1",
+        "viewBox": {
+          "width": 640,
+          "height": 760
+        },
+        "layers": {
+          "head": {
+            "file": "art/characters/neutral-hero/v0_2/layers/head.svg",
+            "attachTo": "neck",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 0
+          },
+          "eyes": {
+            "file": "art/characters/neutral-hero/v0_2/layers/eyes.svg",
+            "attachTo": "neck",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 1
+          },
+          "mouth": {
+            "file": "art/characters/neutral-hero/v0_2/layers/mouth.svg",
+            "attachTo": "neck",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 2
+          },
+          "torso": {
+            "file": "art/characters/neutral-hero/v0_2/layers/torso.svg",
+            "attachTo": "root",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 3
+          },
+          "leftUpperArm": {
+            "file": "art/characters/neutral-hero/v0_2/layers/leftUpperArm.svg",
+            "attachTo": "leftShoulder",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 4
+          },
+          "leftForearm": {
+            "file": "art/characters/neutral-hero/v0_2/layers/leftForearm.svg",
+            "attachTo": "leftElbow",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 5
+          },
+          "leftHand": {
+            "file": "art/characters/neutral-hero/v0_2/layers/leftHand.svg",
+            "attachTo": "leftWrist",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 6
+          },
+          "rightUpperArm": {
+            "file": "art/characters/neutral-hero/v0_2/layers/rightUpperArm.svg",
+            "attachTo": "rightShoulder",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 7
+          },
+          "rightForearm": {
+            "file": "art/characters/neutral-hero/v0_2/layers/rightForearm.svg",
+            "attachTo": "rightElbow",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 8
+          },
+          "rightHand": {
+            "file": "art/characters/neutral-hero/v0_2/layers/rightHand.svg",
+            "attachTo": "rightWrist",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 9
+          },
+          "leftThigh": {
+            "file": "art/characters/neutral-hero/v0_2/layers/leftThigh.svg",
+            "attachTo": "leftHip",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 10
+          },
+          "leftShin": {
+            "file": "art/characters/neutral-hero/v0_2/layers/leftShin.svg",
+            "attachTo": "leftKnee",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 11
+          },
+          "leftFoot": {
+            "file": "art/characters/neutral-hero/v0_2/layers/leftFoot.svg",
+            "attachTo": "leftAnkle",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 12
+          },
+          "rightThigh": {
+            "file": "art/characters/neutral-hero/v0_2/layers/rightThigh.svg",
+            "attachTo": "rightHip",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 13
+          },
+          "rightShin": {
+            "file": "art/characters/neutral-hero/v0_2/layers/rightShin.svg",
+            "attachTo": "rightKnee",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 14
+          },
+          "rightFoot": {
+            "file": "art/characters/neutral-hero/v0_2/layers/rightFoot.svg",
+            "attachTo": "rightAnkle",
+            "pivot": [
+              60,
+              8
+            ],
+            "drawOrder": 15
+          }
+        },
+        "joints": {
+          "root": {
+            "parent": null,
+            "position": [
+              0,
+              0
+            ]
+          },
+          "neck": {
+            "parent": "root",
+            "position": [
+              0,
+              -154
+            ]
+          },
+          "leftShoulder": {
+            "parent": "root",
+            "position": [
+              -24,
+              -127
+            ]
+          },
+          "leftElbow": {
+            "parent": "leftShoulder",
+            "position": [
+              -60,
+              -72
+            ]
+          },
+          "leftWrist": {
+            "parent": "leftElbow",
+            "position": [
+              -80,
+              -10
+            ]
+          },
+          "rightShoulder": {
+            "parent": "root",
+            "position": [
+              24,
+              -127
+            ]
+          },
+          "rightElbow": {
+            "parent": "rightShoulder",
+            "position": [
+              72,
+              -78
+            ]
+          },
+          "rightWrist": {
+            "parent": "rightElbow",
+            "position": [
+              90,
+              -10
+            ]
+          },
+          "leftHip": {
+            "parent": "root",
+            "position": [
+              -18,
+              4
+            ]
+          },
+          "leftKnee": {
+            "parent": "leftHip",
+            "position": [
+              -31,
+              81
+            ]
+          },
+          "leftAnkle": {
+            "parent": "leftKnee",
+            "position": [
+              -36,
+              160
+            ]
+          },
+          "rightHip": {
+            "parent": "root",
+            "position": [
+              18,
+              4
+            ]
+          },
+          "rightKnee": {
+            "parent": "rightHip",
+            "position": [
+              39,
+              82
+            ]
+          },
+          "rightAnkle": {
+            "parent": "rightKnee",
+            "position": [
+              48,
+              160
+            ]
+          }
+        },
+        "expressions": [
+          "panic",
+          "thinking",
+          "happy"
+        ],
+        "poses": [
+          "panic-run",
+          "lookback",
+          "throw",
+          "climb",
+          "relief"
+        ]
+      },
+      "expressionVariants": {
+        "panic": {
+          "eyes": "art/characters/neutral-hero/v0_2/layers/eyes.svg",
+          "mouth": "art/characters/neutral-hero/v0_2/layers/mouth.svg"
+        },
+        "thinking": {
+          "eyes": "art/characters/neutral-hero/v0_2/layers/eyes-thinking.svg",
+          "mouth": "art/characters/neutral-hero/v0_2/layers/mouth-thinking.svg"
+        },
+        "happy": {
+          "eyes": "art/characters/neutral-hero/v0_2/layers/eyes-happy.svg",
+          "mouth": "art/characters/neutral-hero/v0_2/layers/mouth-happy.svg"
+        }
+      },
+      "statusNote": "Actual layered editable SVG artwork exists, but not viewer-approved; still preview renderer may experiment, production animation MUST reject until human artwork/pose quality review."
     }
   ]
 }
