@@ -4,6 +4,7 @@ import {loadLibrary} from './library/registry.mjs';
 import {renderPoseSet,inspectAllPoses,previewPose} from './render-hero-art.mjs';
 import {renderFrameSet,inspectFrames,frameSVG} from './svg-motion-v1.mjs';
 import {renderVectorArt} from './art-fonts.mjs';
+import {premiumPreview,premiumRender} from './films/mirror-took-my-life/premium-puppet-v1.mjs';
 import {renderBenchmark,inspectBenchmark,sceneSVG,pngForFrame,filmPlanVerified} from './films/mirror-took-my-life/acting-benchmark-v1.mjs';
 
 // Validate all approved asset metadata before serving any render request.
