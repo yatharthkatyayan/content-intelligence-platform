@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "libraryId": "stickman.channel-assets",
+  "libraryVersion": "1.0.0",
+  "assets": [
+    {
+      "id": "style.whiteboard-comic",
+      "version": "1.0.0",
+      "kind": "style",
+      "status": "approved",
+      "license": "LicenseRef-OriginalArtwork",
+      "provenance": "User-approved stickman RUN illustration and channel style directives, 2026-10-18.",
+      "palette": {
+        "background": "#FEFDF9",
+        "ink": "#18181A",
+        "softGray": "#BEBEB7",
+        "highlightRed": "#D73E3C",
+        "mutedGreen": "#72975D"
+      },
+      "formats": [
+        "portrait",
+        "landscape",
+        "square"
+      ],
+      "stroke": {
+        "cap": "round",
+        "join": "round",
+        "widthRatio": 0.018
+      },
+      "typography": {
+        "family": "DejaVuSans",
+        "smallestReadableAt1080": 36
+      },
+      "safeArea": {
+        "top": 0.08,
+        "bottom": 0.14,
+        "left": 0.09,
+        "right": 0.09
+      },
+      "statusNote": "Reusable style tokens, not proof of any animated actor."
+    },
+    {
+      "id": "reference.run-zombie-comic",
+      "version": "1.0.0",
+      "kind": "scene-reference",
+      "status": "reference_only",
+      "license": "LicenseRef-OriginalArtwork",
+      "provenance": "Original ChatGPT-generated RUN! reference image approved by user; vector contour trace archived in git.",
+      "file": "art/run-approved.svg.zlib.b64",
+      "poseRigComplete": false,
+      "statusNote": "Approved COMPOSITE reference: not actor layers or a valid rig, no new pose automatically available."
+    },
+    {
+      "id": "character.neutral-stick-hero",
+      "version": "0.1.0",
+      "kind": "character",
+      "status": "draft",
+      "license": "LicenseRef-OriginalArtwork",
+      "provenance": "Intended future original neutral hero guided by approved RUN comic visual reference; vector parts not yet authored.",
+      "poseRigComplete": false,
+      "topologyIntent": "humanoid2d-v1",
+      "plannedExpressions": [
+        "neutral",
+        "panic",
+        "happy",
+        "thinking",
+        "relieved",
+        "shock"
+      ],
+      "plannedPoses": [
+        "idle",
+        "run",
+        "reach",
+        "turn",
+        "throw",
+        "climb",
+        "sit"
+      ],
+      "statusNote": "No complete individual vector art or approved pivots yet; blocked from animation."
+    },
+    {
+      "id": "character.ragged-zombie",
+      "version": "0.1.0",
+      "kind": "character",
+      "status": "draft",
+      "license": "LicenseRef-OriginalArtwork",
+      "provenance": "Intended future original generic ragged zombie archetype, not a locked single-Short sprite.",
+      "poseRigComplete": false,
+      "topologyIntent": "humanoid2d-v1",
+      "plannedExpressions": [
+        "neutral",
+        "hungry",
+        "surprised"
+      ],
+      "plannedPoses": [
+        "idle",
+        "run",
+        "reach",
+        "turn",
+        "stumble"
+      ],
+      "statusNote": "Distinct clothing and faces must be separate editable parts before approval."
+    },
+    {
+      "id": "prop.handheld-phone",
+      "version": "0.1.0",
+      "kind": "prop",
+      "status": "draft",
+      "license": "LicenseRef-OriginalArtwork",
+      "provenance": "Reusable phone concept from approved original storyboard.",
+      "socketsIntent": [
+        "handGrip",
+        "screenCenter"
+      ],
+      "statusNote": "No approved layer SVG supplied."
+    },
+    {
+      "id": "prop.chainlink-fence",
+      "version": "0.1.0",
+      "kind": "prop",
+      "status": "draft",
+      "license": "LicenseRef-OriginalArtwork",
+      "provenance": "Reusable environment prop from original zombie story concept.",
+      "socketsIntent": [
+        "topRail",
+        "climbRung"
+      ],
+      "statusNote": "No approved layer SVG supplied."
+    },
+    {
+      "id": "effect.comic-speed-lines",
+      "version": "0.1.0",
+      "kind": "effect",
+      "status": "draft",
+      "license": "LicenseRef-OriginalArtwork",
+      "provenance": "Reusable black/gray kinetic lines present in approved RUN reference.",
+      "socketsIntent": [
+        "root"
+      ],
+      "statusNote": "Isolate source lines as reusable artwork, not a fixed world-position bitmap."
+    },
+    {
+      "id": "motion.humanoid-run",
+      "version": "0.1.0",
+      "kind": "motion",
+      "status": "draft",
+      "license": "LicenseRef-OriginalArtwork",
+      "provenance": "Future normalized joint pose animation intended for every compatible humanoid rig.",
+      "targetTopology": "humanoid2d-v1",
+      "statusNote": "No animation approved until rig and still pose tests pass."
+    }
+  ]
+}

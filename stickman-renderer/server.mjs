@@ -1,5 +1,10 @@
 import {createServer} from 'node:http';
 import {renderRun,inspectExisting,previewRun} from './render-lib.mjs';
+import {loadLibrary} from './library/registry.mjs';
+
+// Validate all approved asset metadata before serving any render request.
+// Draft, unsegmented actors remain explicitly NOT ready for animation.
+const assetLibrary=await loadLibrary();
 
 const PORT=Number(process.env.STICKMAN_PORT||8095);
 const MAX_BODY=1024;
@@ -14,7 +19,7 @@ function send(res,status,value){
 const server=createServer(async(req,res)=>{
   try{
     if(req.method==='GET'&&req.url==='/health'){
-      return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false});
+      return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false,assetLibraryId:assetLibrary.libraryId,libraryVersion:assetLibrary.libraryVersion,approvedRigCount:assetLibrary.assets.filter(a=>a.kind==='character'&&a.status==='approved'&&a.poseRigComplete===true).length});
     }
     if(req.method==='GET'&&req.url==='/api/v1/stickman/run-still-inspect'){
       return send(res,200,await inspectExisting());

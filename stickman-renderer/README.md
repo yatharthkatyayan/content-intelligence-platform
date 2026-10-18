@@ -58,3 +58,11 @@ with verified 1080×1920 geometry/hash and side-by-side visual review of the
 reference can be called a passed static preview. It must not be called an
 accepted **animation** until the illustration has been decomposed into
 articulated SVG character assets and motion independently reviewed.
+
+## Reusable asset system — required for all future Shorts/long form
+
+**Do not make per-story stickman drawings as the canonical source.** Read [`library/README.md`](library/README.md) and the project [reusable-art contract](../docs/STICKMAN_REUSABLE_ASSET_SYSTEM.md) before adding any art. This versioned library separates style, editable characters, expressive poses/motions, props, FX and story scene plans.
+
+`library/manifest-v1.json` is the art source-of-truth; `library/registry.mjs` and `library/schema-v1.mjs` enforce pinned semver, actual SVG source safety, required non-flattened humanoid layers, a non-cyclic joint hierarchy and storyboard independence. `library/examples/zombie-chase.scene.json` and `library/examples/missed-bus.scene.json` share the exact same neutral hero and phone pack identifiers across **9:16 and 16:9**. Rendering from these examples is deliberately **blocked** while rigs remain in draft.
+
+Run `npm run check` after each library change. The original approved static reference output is unchanged. New real vector actor layers must be quality-reviewed as still poses before Remotion animates them; no pan/zoom-only substitute.

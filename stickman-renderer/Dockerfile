@@ -11,6 +11,7 @@ COPY art ./art
 COPY scripts ./scripts
 COPY src ./src
 COPY test ./test
+COPY library ./library
 COPY server.mjs render-lib.mjs ./
 RUN node scripts/materialize-art.mjs
 

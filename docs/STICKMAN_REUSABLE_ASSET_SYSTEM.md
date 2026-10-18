@@ -1,0 +1,70 @@
+# Reusable Stickman Asset System V1 — channel-wide library
+
+**Status:** Architectural contract approved by user; code library implementation in progress. **Owner:** original Stickman lane, separate from anime Shorts. **Owning gate:** P06 reusable visual art / animation-quality exploration. **Date:** 2026-10-18.
+
+## Non-negotiable user directive
+
+Every character, expression, pose, prop, effect and background built for an experimental Short MUST remain reusable for future unrelated Shorts and 16:9 long-form. A zombie-survival video is only our first test scene, **not** the module boundary. Preserve the existing approved white/off-white illustrated black-stickman style; ensure high-quality still artwork and character motion rather than a slide or pan/zoom illusion.
+
+The approved 1080×1920 PNG `generated/images/stickman-run-reference-svg-benchmark-v1.png` and its source vector trace are **visual baselines only**. The SVG is currently ONE composite vector reference, not separated actor art. Do not treat it as interchangeable/rigged body parts, nor pretend it supports new poses.
+
+## Architecture: reusable art → composition → deterministic render
+
+```text
+stickman-renderer/
+  library/
+    manifest-v1.json              # Versioned art registry; provenance + asset readiness
+    schema-v1.mjs                 # Strict runtime validation (no unsafe paths; rig invariants)
+    registry.mjs                  # ID/version resolution and render-readiness checks
+    scenes.mjs                    # Scene-independent reuse contracts and responsive layouts
+    examples/
+      zombie-chase.scene.json      # One consumer of hero/zombie assets
+      missed-bus.scene.json        # DIFFERENT story reusing the SAME hero identity
+  art/
+    run-approved.svg.zlib.b64     # ORIGINAL APPROVED COMPOSITE REFERENCE ONLY
+    characters/{id}/{version}/
+      layers/{head,eyes,mouth,torso,arms,legs,hands,feet}.svg
+      character.json              # reference to common rig topology and pivots/slots
+    props/{id}/{version}/...      # fence, phone, vehicle, bag, etc.
+    effects/{id}/{version}/...    # comic bursts, dust, motion lines
+  src/
+    ...                           # Future Remotion scene compositor reads IDs and poses
+```
+
+**Separate these concepts:**
+1. **Style pack**: white canvas, bold ink outline, black line-caps, face ratios, minimum mobile text size, letter style. One shared set of artistic tokens across characters and formats.
+2. **Character archetypes**: neutral human stickman, undead stickman, animal/monster extensions, each with immutable `assetId@semanticVersion`, vector parts, optional clothing and accessories. The user can use **the same neutral hero** in a zombie chase, comedy, psychology or tutorial Short; no story-specific filename in core character assets.
+3. **Skeleton topology**: parent-child bones, joint pivots (shoulders, elbows, wrists, hips, knees, ankles, neck), local transforms, draw order/occlusion groups, mouth/eye attachment slots, animator pose blending. Skeleton code is deterministic; each actor has unique art variants fitting the same topology.
+4. **Facial & emotional libraries**: fear, surprise, excitement, disappointment, confidence, relief, tired, happy, neutral, blink, eye direction etc. Expression and blink states do not depend on the story or dialogue. Mouth cues become reusable for later audio-driven animation.
+5. **Pose/motion libraries**: idle, panic, run, skid, look-back, throw, climb, hold prop, sit, walk, turn, react. Pose/animation are parameterized relative to actor rig and grounded prop sockets rather than baked into one scene canvas.
+6. **Props & FX**: phone, smartwatch, fence, car, door, book, desk, presentation board, bag, generic particles/SFX; attached to character hand/wrist sockets and reusable in any script.
+7. **Scene recipes**: story selects archetypes, positions, depth order, pose, expression, props, captions, timing and camera separately from asset definitions. Can render portrait and landscape by scaling/composing the same actors using responsive layout and safe-zone policy; no permanent 1080x1920 offsets embedded into anatomy.
+8. **Voice/video production**: separately owned by existing Kokoro/FFmpeg/quality pipeline. AI authors storyboards/editorial choices; application validates asset references, timing, transformations, scenes and safe output paths.
+
+## Versioning, safety, licensing
+
+- Each library entry has stable ID, semantic version, asset kind, readiness state, provenance/license and source content location. Pin exact ID/version in a scene to avoid unexpected appearance drift. Once approved and used by output, old revisions remain immutable; replacements are NEW versions.
+- Art assets are relative, allowlisted SVG paths within the checked-in library; reject URLs, traversal, scripts, foreignObject, external embeds/filters, unlicensed packs. Keep a provenance/source reference, transformations used, editor, and review state. No third-party character art silently imported.
+- Mark `scene-reference` and `draft character` as **NOT_ANIMATABLE**. Renderer MUST fail closed if requested to animate a pack lacking approved per-part layers, rig/anchors, basic pose suite or independent visual review. PNG reference trace quality never implies actor animation quality.
+- Keep editor/source SVG layers, rather than flatten to per-scene PNGs. Adopt exportable SVG/manifest folder convention compatible with standalone Remotion/React and future local editors, e.g. Inkscape; do not make Remotion the only possible loader.
+- A complete rig requires independently addressable and approved `head`, `eyes`, `mouth`, `torso`, `leftUpperArm`, `leftForearm`, `rightUpperArm`, `rightForearm`, `leftThigh`, `leftShin`, `rightThigh`, `rightShin`, `leftHand`, `rightHand`, `leftFoot`, `rightFoot` plus pivots and parent graph. Optional clothing layers and controlled occlusion must share the same coordinate system. One composite picture pasted into every slot is NOT sufficient.
+- Quality/version gate: approver first accepts base character SVG illustration, then several expressive **pose-sheet stills in at least TWO different story scenarios** using the same actor identity, then simple in-between motion/24fps short loop, then full scripted Short. Every promotion requires real visual review, not only passing geometry or moving-joint tests.
+- Assets should be reusable across different themes (survival, daily life, educational explainers, comedy, psychology) and resolutions (9:16 Shorts, 16:9 long-form, optional square) without reauthoring.
+
+## Current asset-state honesty / immediate rollout
+
+**Existing approved artwork**: `run-approved.svg`, ID `stickman.reference.run-comic` V1, status `reference_only`. Its huge run illustration is not a decomposed character system. **Reusable style tokens** are ready to carry into new assets, but the hero and zombie rigs are still **DRAFT**, requiring visual asset segmentation/rebuild to preserve approved quality.
+
+1. **Current step**: implement reusable library manifest/loader/scene reference validation + tests, explicitly blocking pose animation from reference-only assets; add two unrelated scene specs referencing the same proposed hero identity. This is actual future-compatible infrastructure, not art approval.
+2. **Next art step**: create a professionally segmented reusable neutral-hero asset with separated high-quality SVG body pieces and face variants from the approved visual identity. Author first neutral hero pose and 3–5 visually distinctive poses; use off-the-shelf authoring/vector tools where they reduce effort.
+3. **Comparative still sheet**: produce `generated/images/` on Windows via local worker, then rate each pose versus the approved RUN reference. Demonstrate the **same hero** in zombie and non-zombie contexts.
+4. **Only after those frames pass**, implement Remotion keyframe run/climb/throw/gesture from those same parts. Keep original approved PNG and full prior V1–V4 videos immutable.
+
+## Explicit non-goals for this change
+
+Do not generate another zombie video, invent fake artist-made segmented parts, implement YouTube upload, replace anime pipeline, launch a paid GPU, or label the current vector trace `rigged`. Work is registry/contract/reusability infrastructure first, with art approval remaining an explicit future gate.
+
+## Proof/continuity
+
+- Latest live approved local still: [stickman RUN benchmark ledger](short-production-runs/2026-10-18-stickman-run-svg-remotion-static-benchmark.md).
+- New reusable library code/tests and eventual deployment evidence must be appended here with commit, test, and failure truth.

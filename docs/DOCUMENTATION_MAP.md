@@ -1,5 +1,8 @@
 # Project documentation structure and exact new-agent navigation
 
+> **2026-10-18 REUSABLE ORIGINAL STICKMAN ASSETS:** [STICKMAN_REUSABLE_ASSET_SYSTEM.md](STICKMAN_REUSABLE_ASSET_SYSTEM.md) is the latest mandatory design contract for cross-story, cross-format SVG art, character rigs, pose and expression sets, versioning, license/provenance, and approval gates. All future character and prop art must be reusable; no per-video one-off flat image disguised as a rig. The approved reference trace remains `reference_only` and neutral hero/zombie rigs are `draft`. For historical rendered outputs and visual decisions, consult [STICKMAN_SCRIPT_TO_VIDEO_PIPELINE.md](STICKMAN_SCRIPT_TO_VIDEO_PIPELINE.md) and the latest RUN benchmark ledger.
+
+
 > **2026-10-18 NEW NON-ANIME FUTURE LANE:** [STICKMAN_SCRIPT_TO_VIDEO_PIPELINE.md](STICKMAN_SCRIPT_TO_VIDEO_PIPELINE.md) is the canonical scope/decision/experimental result for a separate original stickman script-to-video pipeline (vertical Shorts and eventually landscape long-form). Its isolated 30.28s vertical V0 proof of concept has been rendered and probed, but is NOT a deployed production lane or accepted upload-ready deliverable. Anime Highlight/recap ownership and established P01–P07 contracts remain unchanged.
 
 
