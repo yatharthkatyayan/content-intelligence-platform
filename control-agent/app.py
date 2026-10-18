@@ -225,7 +225,6 @@ MUTATING_ACTIONS = {
     "media.stickman-zombie-v2.master-audio",
     "media.stickman-comic-v3.render",
     "media.stickman-svg-motion-v1.render",
-    "media.stickman-svg-motion-v1.preview",
     "media.stickman-motion-test-v1.render",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
