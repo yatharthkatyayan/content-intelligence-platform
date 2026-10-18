@@ -221,6 +221,7 @@ MUTATING_ACTIONS = {
     "media.sendai-recap-series-archive",
     "media.stickman-v0.render",
     "media.stickman-zombie-v1.render",
+    "media.stickman-zombie-v2.master-audio",
     "media.render-repo-file",
     "recap.series.register",
     "publication.prepare",
@@ -4994,6 +4995,15 @@ def command_to_call(
                 "/api/v1/media/visual-finish-benchmark"
             ),
             payload,
+        )
+
+    if action == "media.stickman-zombie-v2.master-audio":
+        if args:
+            raise ValueError("Zombie V2 audio master accepts no paths or options")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-zombie-v2/master-audio",
+            {},
         )
 
     if action == "media.stickman-zombie-v1.render":
