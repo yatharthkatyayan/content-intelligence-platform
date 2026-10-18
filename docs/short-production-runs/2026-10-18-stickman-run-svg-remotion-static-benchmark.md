@@ -25,3 +25,12 @@ Engineering deliverables:
 - Avoid creating a local PNG by simply copying the original raster into the worker and claiming the compositor generated the art; artwork must be in actual SVG path asset form.
 
 **Phase status:** user authorization and design confirmed, code/deployment/actual PNG proof pending. Keep this document updated after each material outcome (success/failure, exact artifacts, score, issue references, branch/commit).
+
+## 2026-10-18 implementation checkpoint (pre-deployment)
+
+- **Art-source fidelity experiment:** freely traced actual user-approved `run_from_the_zombie_horde.png` at 520px base width into multi-color SVG path contours. Locally decoded with CairoSVG. Structural similarity against resized original **0.905 SSIM**, PSNR ~19.2 dB. This is a reference-tracing test, not original autonomous character design. By comparison an independent hand-authored simple SVG representation reached ~0.748 SSIM; prioritize approved trace for the first user-requested same-image local preview.
+- **Art asset provenance:** `stickman-renderer/art/run-approved.svg.zlib.b64` stores compressed **text-based vector path data** derived from approved illustration, not a baked-in PNG. `scripts/materialize-art.mjs` reconstructs editable SVG under `public/run-approved.svg`.
+- **Separate service:** `stickman-renderer/` Node 22 Docker sidecar, Remotion React `Still` composition, deterministic zero-Chrome static `@resvg/resvg-js`, bounded HTTP service and read-only thumbnail metadata.
+- **Media integration:** Compose sidecar (no host port), worker fixed route in `media-worker/app/main.py`, bounded urllib proxy `media-worker/app/stickman_static_proxy.py`, new control-agent `media.stickman-run-reference.render` and read-only inspect/preview commands, targeted Python control and worker tests, Node still-render tests.
+- **Local runtime build/PNG visual verification:** PENDING. Sandbox-side tracing comparison only, not accepted user delivery.
+- **Scope truth:** successful static reference tracing is an artist-derived asset baseline. Reusable high-quality rig/segmentation/animation and new-prompt drawing remain separate future engineering steps requiring validation and the user's visual approval.
