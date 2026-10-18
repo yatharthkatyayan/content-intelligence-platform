@@ -17,3 +17,9 @@
 4. If listener is stopped, control unavailable, or render fails, explicitly report blocker. Never claim sandbox output is Windows delivery, never overwrite existing production files, and never use paid GPU or YouTube writes.
 
 **Current verified gate:** Local premium MP4 delivery NOT YET PROVEN; full two-minute film NOT RENDERED.
+
+## 2026-10-19 Windows execution receipts (work in progress)
+
+- GitHub PR #5069 merged into active updater ref `feature/engagement-bait-cross-episode-render` as commit `2355da12211726bd3138cdf35c84841c62f58a0b`. Internal **four-second POC only**; the art/pacing/story/full-film premium approval gate remains open.
+- GitHub control issue #5070 confirmed existing Windows updater listener **LISTENING**, pid 3928 at the observed heartbeat; #5071 confirmed prior deploy SHA `323ba029ad98cf127b335ba0cb12e83ed6ded578`, updater ref is `feature/engagement-bait-cross-episode-render`.
+- Control issue #5072 accepted bounded `control-agent.update` action with HTTP202 `UPDATE_REQUESTED`; this is not deployment success. Status issue #5073 showed updater log advancing to `building control-agent candidate 2355da122117` after fetching origin. Next MUST validate final updater result, issue new on-host render control, then independent review metadata/frames. This paragraph is a historic intermediate checkpoint until later evidence supersedes it.
