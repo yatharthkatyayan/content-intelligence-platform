@@ -1,5 +1,8 @@
 # Stickman script-to-video pipeline — future scope and V0 proof of concept
 
+> **2026-10-18 REAL STICKMAN KOKORO ZOMBIE PREVIEW:** Nine-scene 31.24s vertical zombie phone-escape animation **rendered on Windows** through local worker with Kokoro voice am_michael; independent SHA and audio/video probe verified (#4703/#4704). The attached old stickman V0 was reviewed first and scored 5.8/10; new V1 demonstrably contains a moving 2D city/zombie pursuit. **One block:** original soundtrack only -27.91 LUFS (#4705). The shared existing audio-only two-pass mastering was successfully previewed to -16.81 LUFS (#4708) without video re-encode; a bounded immutable V2 audio-master export is staged, not verified. See [zombie run ledger](short-production-runs/2026-10-18-stickman-zombie-kokoro-cinematic-v1.md). No claim of generic script-to-Short or long-form readiness.
+
+
 > **2026-10-18 NEXT VIEWER EXPERIMENT:** User uploaded and requested critical review of the existing local Windows stickman V0 before any modifications. The 30.075s V0 was inspected at 12 sampled timestamps across all six beats; viewer score **5.8/10**, particularly weak character movement (~4/10) and template-slide feeling. New explicitly authorized independent cinematic stickman zombie survival prototype uses the locked nine-beat script, real Kokoro, running/climbing and purposeful prop animation. Run ledger: [short-production-runs/2026-10-18-stickman-zombie-kokoro-cinematic-v1.md](short-production-runs/2026-10-18-stickman-zombie-kokoro-cinematic-v1.md). This remains an experimental vertical Short; integrated Shorts/long-form automation is still FUTURE SCOPE until separately implemented and tested.
 
 
