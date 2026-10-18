@@ -14,6 +14,25 @@
   "warning": "These are index-bound corrections candidates, NOT submitted original actor captions or P03 READY. 45 Pass1 ambiguous spans + omitted/overlapping actor speech remain. This file must not be consumed as verified captions or a render path. Twenty-three proper-name/term spellings are now independently reconciled at the orthographic level only; actor speech correctness remains unaccepted.",
   "correctionCandidates": [
     {
+      "startWordIndex": 17,
+      "endWordIndex": 22,
+      "candidateVerifiedWords": [
+        "I'll",
+        "pull",
+        "out",
+        "of",
+        "the",
+        "job,",
+        "I",
+        "swear!"
+      ],
+      "workingEvidenceStatus": "P03_ORIGINAL_DUB_GROQ_RECONCILED_EXPANDED_DRAFT",
+      "evidenceNote": "Original English audio Groq full #978 and scoped 12-58 #5022 both detect omitted I'll pull; translated subtitle says this job not the job, so retain source dub original wording and preserve raw clocks separately.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
       "startWordIndex": 83,
       "endWordIndex": 83,
       "candidateVerifiedWords": [
@@ -154,10 +173,11 @@
         "top",
         "of?"
       ],
-      "workingEvidenceStatus": "REOPENED_PASS2_CONFLICT_NOT_APPROVED",
-      "evidenceNote": "Both English dubbed ASRs writing versus translated-subtitle riding. Homophone context suggests riding but original source not yet audibly confirmed.",
+      "workingEvidenceStatus": "P03_CANONICAL_CONTEXT_RECONCILED_ORTHOGRAPHY_DRAFT",
+      "evidenceNote": "Riding vs writing is an auditory homophone. Actor is asking what Kuroi is riding atop, supported by actual video context and multiple episode text sources. No synthetic clocks; exact spelling correction of ambiguous homophone only.",
       "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
-      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "finalEnglishDubLexicalApproval": false
     },
     {
       "startWordIndex": 533,
@@ -488,10 +508,11 @@
         "long",
         "lashes!"
       ],
-      "workingEvidenceStatus": "REOPENED_PASS2_CONFLICT_NOT_APPROVED",
-      "evidenceNote": "Overlapping Riko classroom group speech and source-original Groq-unindexed words, some missing from WhisperX; no guessable final text without actor evidence.",
+      "workingEvidenceStatus": "P03_ORIGINAL_DUB_ASR_PLUS_CONTEXT_RECONCILED_DRAFT",
+      "evidenceNote": "Original dubbed Groq #978 recognized long lashes; independent Hidden Inventory 2025 dialogue subtitle context corroborates exact noun. Original raw tall clashes is false homophone. Source window selected clocks remain unapproved.",
       "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
-      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "finalEnglishDubLexicalApproval": false
     },
     {
       "startWordIndex": 1839,
@@ -499,10 +520,11 @@
       "candidateVerifiedWords": [
         "classmates"
       ],
-      "workingEvidenceStatus": "REOPENED_PASS2_CONFLICT_NOT_APPROVED",
-      "evidenceNote": "Overlapping Riko classroom group speech and source-original Groq-unindexed words, some missing from WhisperX; no guessable final text without actor evidence.",
+      "workingEvidenceStatus": "P03_ORIGINAL_DUB_ASR_AND_SCENE_SUPPORTED_NOUN_DRAFT",
+      "evidenceNote": "Original dubbing Groq full #978 and narrow 994-1007 #5020 recognize classmate grouping; raw class gates is lexically implausible ASR phrase. This resolves only this two-index noun, NOT other overlapping actor speech at1000–1005.",
       "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
-      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "finalEnglishDubLexicalApproval": false
     },
     {
       "startWordIndex": 1876,
@@ -689,7 +711,8 @@
     "dubAsr": 10,
     "newPass2": 1,
     "canonicalSpellingApprovals": 23,
-    "canonicalSpellingApprovalScope": "SPECIFIC_WORDS_ONLY_SOURCE87_OVERLAY_REMAINS_UNVERIFIED"
+    "canonicalSpellingApprovalScope": "SPECIFIC_WORDS_ONLY_SOURCE87_OVERLAY_REMAINS_UNVERIFIED",
+    "sourceGroundedNewOrReopenedSpansReconciledThisPass": 4
   },
   "evidenceBackedCanonicalSpellingApprovals": [
     {
@@ -922,5 +945,29 @@
       "doesNotCertifyAdjacentSpokenWords": true,
       "doesNotCreateNativeCaptionWordClock": true
     }
-  ]
+  ],
+  "latestLexicalReview": {
+    "newSourceGroundedIndexSpans": [
+      [
+        17,
+        22
+      ],
+      [
+        519,
+        525
+      ],
+      [
+        1753,
+        1754
+      ],
+      [
+        1839,
+        1840
+      ]
+    ],
+    "originalRawIndexesUnchanged": true,
+    "sourceEvidence": "#978 original full dub, #5022 opening, source episode contextual references, narrow classroom Groq #5020",
+    "remainingSpecificOpenPhonetic": "Fwoo/hyoi index425-428 and other authentic actor speech; no Spring READY",
+    "note": "Changes are source-grounded P03 working corrections only. Wording for all 2540 raw words plus unindexed actor inventory not fully approved."
+  }
 }
