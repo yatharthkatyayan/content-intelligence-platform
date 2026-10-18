@@ -4,6 +4,7 @@ import {loadLibrary} from './library/registry.mjs';
 import {renderPoseSet,inspectAllPoses,previewPose} from './render-hero-art.mjs';
 import {renderFrameSet,inspectFrames,frameSVG} from './svg-motion-v1.mjs';
 import {renderVectorArt} from './art-fonts.mjs';
+import {renderChunk,inspectChunk,previewStoryboard,CHUNKS} from './films/mirror-took-my-life/cinematic-chunks-v1.mjs';
 import {renderBenchmark,inspectBenchmark,sceneSVG,pngForFrame,filmPlanVerified} from './films/mirror-took-my-life/acting-benchmark-v1.mjs';
 
 // Validate all approved asset metadata before serving any render request.
@@ -24,6 +25,25 @@ const server=createServer(async(req,res)=>{
   try{
     if(req.method==='GET'&&req.url==='/health'){
       return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false,assetLibraryId:assetLibrary.libraryId,libraryVersion:assetLibrary.libraryVersion,approvedRigCount:assetLibrary.assets.filter(a=>a.kind==='character'&&a.status==='approved'&&a.poseRigComplete===true).length});
+    }
+    // Film01 P05 original story: bounded 2sec all-native SVG chunk, private network only.
+    if(req.method==='POST'&&req.url==='/api/v1/stickman/film01/cinematic-v1/render-chunk'){
+      let body='';
+      for await(const part of req){
+        body+=part.toString('utf8');
+        if(body.length>MAX_BODY)return send(res,413,{error:'Too large'});
+      }
+      let input;
+      try{input=JSON.parse(body);}
+      catch{return send(res,400,{error:'Invalid fixed internal chunk request'});}
+      if(!input||Object.keys(input).length!==1||!Number.isSafeInteger(input.chunkIndex)||
+        input.chunkIndex<0||input.chunkIndex>=CHUNKS.total){
+        return send(res,400,{error:'Only valid internal Film01 chunkIndex 0..59 is allowed'});
+      }
+      return send(res,200,await renderChunk(input.chunkIndex));
+    }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/film01/cinematic-v1/storyboard-preview'){
+      return send(res,200,previewStoryboard());
     }
     // Film 01 Phase 2 — bounded original SVG-acting benchmark only.
     // This is NOT the final 120-second film nor any generic arbitrary script route.
