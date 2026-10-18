@@ -1,5 +1,8 @@
 FROM node:22-bookworm-slim
 
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 # No Chrome, GPU, remote inference or per-frame AI: static RUN! art uses resvg.
@@ -12,7 +15,7 @@ COPY scripts ./scripts
 COPY src ./src
 COPY test ./test
 COPY library ./library
-COPY server.mjs render-lib.mjs ./
+COPY server.mjs render-lib.mjs render-hero-art.mjs ./
 RUN node scripts/materialize-art.mjs
 
 # Only internal Docker network. The user-facing action is strictly allowlisted
