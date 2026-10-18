@@ -1,0 +1,38 @@
+name: Validate reusable stickman art library
+
+on:
+  pull_request:
+    paths:
+      - "stickman-renderer/**"
+      - ".github/workflows/validate-stickman-art-library.yml"
+  push:
+    branches:
+      - "feature/engagement-bait-cross-episode-render"
+    paths:
+      - "stickman-renderer/**"
+      - ".github/workflows/validate-stickman-art-library.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  reusable-art-contract:
+    name: Reusable SVG and pose asset contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout actual repository revision
+        uses: actions/checkout@v4
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned renderer runtime dependencies
+        working-directory: stickman-renderer
+        run: npm install --omit=dev --no-audit --no-fund
+      - name: Materialize approved reference SVG from checked-in path data
+        working-directory: stickman-renderer
+        run: npm run materialize:art
+      - name: Validate versioned reusable registry, safe art, scenes and PNG output
+        working-directory: stickman-renderer
+        run: npm run check
