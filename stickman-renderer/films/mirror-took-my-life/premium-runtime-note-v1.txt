@@ -1,0 +1,1 @@
+Premium SVG puppet animation source exists; fixed media worker route still pending.
