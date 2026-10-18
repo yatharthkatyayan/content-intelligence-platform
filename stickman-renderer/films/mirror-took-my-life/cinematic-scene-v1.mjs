@@ -99,7 +99,7 @@ function actor({who,frame,t,x,y,scale=1,reach=0,point=0,knock=0,gesture=0,
   const worldX=x+lean*24*dir,worldY=y+breath;
   return '<g data-character="'+who+'" transform="translate('+st(worldX)+' '+st(worldY)+') scale('+st(scale)+')" opacity="'+st(opacity)+'">'+
     leg(-1)+leg(1)+armSVG({dir,rootY,side:'outer',reach:0,point:0,claw:0,knock:0,gesture:0,color:ink})+
-    chest+armSVG({dir,rootY,side:'toward',reach,point,knock,gesture,color:ink})+
+    chest+armSVG({dir,rootY,side:'toward',reach,point,claw,knock,gesture,color:ink})+
     actorHead+'</g>';
 }
 function cupSVG(x,y,angle,mirror=false){
