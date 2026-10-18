@@ -219,6 +219,7 @@ MUTATING_ACTIONS = {
     "media.sendai-recap-retention-fix",
     "media.sendai-recap-white-brand-finish",
     "media.sendai-recap-series-archive",
+    "media.episode-recap-archive",
     "media.stickman-v0.render",
     "media.stickman-zombie-v1.render",
     "media.stickman-zombie-v2.master-audio",
@@ -5077,6 +5078,21 @@ def command_to_call(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-v0/render",
             {},
+        )
+
+    if action == "media.episode-recap-archive":
+        repo_path = required_text(args, "repoFile")
+        if (not repo_path.startswith("docs/short-production-runs/")
+                or not repo_path.endswith(".json")
+                or ".." in repo_path or "\\" in repo_path):
+            raise ValueError("Archive accepts only an allowlisted repo manifest JSON")
+        payload = repo_file_json(repo_path, args.get("ref"))
+        if not isinstance(payload, dict) or not isinstance(payload.get("files"), list):
+            raise ValueError("Archive requires a fixed verified episode recap manifest")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/episode-recap/archive",
+            payload,
         )
 
     if action == "media.sendai-recap-series-archive":
