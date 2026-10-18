@@ -1,0 +1,113 @@
+{
+  "sceneSchemaVersion": 1,
+  "sceneId": "scene.zombie-chase-run",
+  "storyId": "zombie-phone-survival",
+  "format": "portrait",
+  "style": {
+    "assetId": "style.whiteboard-comic",
+    "version": "1.0.0"
+  },
+  "actors": [
+    {
+      "instanceId": "hero",
+      "asset": {
+        "assetId": "character.neutral-stick-hero",
+        "version": "0.1.0"
+      },
+      "pose": "panic-run",
+      "expression": "panic",
+      "position": {
+        "x": 0.39,
+        "y": 0.7
+      },
+      "scale": 1.25,
+      "rotationDeg": 0,
+      "zIndex": 10,
+      "flip": {
+        "x": true
+      }
+    },
+    {
+      "instanceId": "zombie-one",
+      "asset": {
+        "assetId": "character.ragged-zombie",
+        "version": "0.1.0"
+      },
+      "pose": "reach",
+      "expression": "hungry",
+      "position": {
+        "x": 0.62,
+        "y": 0.66
+      },
+      "scale": 0.84,
+      "rotationDeg": 0,
+      "zIndex": 7,
+      "flip": {
+        "x": false
+      }
+    },
+    {
+      "instanceId": "zombie-two",
+      "asset": {
+        "assetId": "character.ragged-zombie",
+        "version": "0.1.0"
+      },
+      "pose": "run",
+      "expression": "hungry",
+      "position": {
+        "x": 0.79,
+        "y": 0.69
+      },
+      "scale": 0.72,
+      "rotationDeg": 0,
+      "zIndex": 8,
+      "flip": {
+        "x": false
+      }
+    },
+    {
+      "instanceId": "zombie-three",
+      "asset": {
+        "assetId": "character.ragged-zombie",
+        "version": "0.1.0"
+      },
+      "pose": "stumble",
+      "expression": "hungry",
+      "position": {
+        "x": 0.92,
+        "y": 0.64
+      },
+      "scale": 0.66,
+      "rotationDeg": 0,
+      "zIndex": 6,
+      "flip": {
+        "x": false
+      }
+    }
+  ],
+  "props": [
+    {
+      "instanceId": "hero-phone",
+      "asset": {
+        "assetId": "prop.handheld-phone",
+        "version": "0.1.0"
+      },
+      "position": {
+        "x": 0.43,
+        "y": 0.52
+      },
+      "scale": 0.25,
+      "rotationDeg": 0,
+      "zIndex": 15
+    }
+  ],
+  "camera": {
+    "shot": "action-wide",
+    "allowPanZoomOnly": false
+  },
+  "qualityGate": {
+    "status": "PENDING_POSE_ART",
+    "comparisonAssetId": "reference.run-zombie-comic",
+    "comparisonVersion": "1.0.0"
+  }
+}
