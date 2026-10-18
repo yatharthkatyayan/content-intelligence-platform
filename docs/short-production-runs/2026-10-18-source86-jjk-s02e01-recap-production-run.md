@@ -1,3 +1,12 @@
+## 2026-10-18 10:15Z — control recovered; sanitized runtime diagnosis deployed
+
+**IMPORTANT supersedes preceding 'control side-channel silent' checkpoint:** Existing short audio probe #4787 eventually finished terminal **FAILED HTTP500**, same opaque response as #4770. Existing read-only proxy metadata #4788 returned HTTP200 healthy verified proxy 854×480, 1435.086 seconds, 140,002,410 bytes, audio track present. Priority control-agent listener #4790 independently returned HTTP200 `LISTENING`. So remote infrastructure is responsive once ASR control processing finishes. No need for Windows manual action/restart.
+
+The worker implementation previously did `except: fail_media_task(...); raise`, which emitted bare HTML HTTP500 despite specific internal WhisperX child error logs. New code now wraps only audio review failures in **sanitized HTTP503** with category, errorType, optional childReturnCode and a 300-char redacted message. It explicitly states no persisted review artifact/retry unsafe. URLs/secret-bearing keys/absolute paths redacted. Existing FastAPI HTTPException is propagated unchanged. Source: `media-worker/app/review_artifacts.py::_safe_audio_review_failure`; direct regression tests `media-worker/app/test_review_artifacts.py`. Guarded local update #4792 accepted and independently verified final deployed/healthy sha **`106762d9bfecb61fa3305569c1d675c4d90a48a7`** in #4796: Spring185/185 and media-worker review tests PASS. No ASR model/cache deletion, duplicate render, or preprocessing restart.
+
+One and only ONE new 6-second source86 proxy audio probe [#4797](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4797) started after deployment using large-v3 to trigger the more actionable error classification; currently PROCESSING. Wait for terminal, then choose narrowly justified recovery. **Do not launch a parallel WhisperX job during #4797**. Source86 strict current P03 verification still absent, no recap registered or rendered; all four storyboard files preserved. No Studio actions or calendar changes.
+
+
 ## 2026-10-18 10:02 UTC — autonomous continuation until authentic infrastructure blocker
 
 - Retried NO preprocessing and started NO renders. Initial source86 independent full audio-verification [#4770](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4770) terminal FAILED HTTP500. That response contains only `{"rawResponse":"Internal Server Error"}`, **not** an actionable stack trace, so cause is UNKNOWN; don't call it OOM, corrupt source, or an invalid model without logs.
