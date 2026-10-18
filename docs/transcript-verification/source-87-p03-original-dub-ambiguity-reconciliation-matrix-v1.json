@@ -1,0 +1,846 @@
+{
+  "version": "source87-P03-existing-disputes-original-dub-crosscheck-v1",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1",
+  "originalWordCount": 2540,
+  "cachedDubGroqWordCount": 2604,
+  "pass1AmbiguousRangeCount": 45,
+  "validation": "EVIDENCE_ONLY_NOT_P03_ACCEPTED_NO_SPRING_SUBMIT",
+  "purpose": "Nonduplicative window-index original English dub crosscheck sourced from prior source87 original media ASR (not Japanese subtitle script); restores concrete checkpoints per ambiguous range and narrows exact missing evidence.",
+  "ambigRanges": [
+    {
+      "rawIndexRange": [
+        0,
+        16
+      ],
+      "windowSeconds": [
+        13.826,
+        28.515
+      ],
+      "cue": "0:13",
+      "immutableRawText": "Please, please, please, listen to me. I was wrong. I'm sorry. I'm really sorry. I'm really sorry.",
+      "cachedEnglishDubGroqText": "",
+      "sourceDecision": "Opening apology sequence has conflicting duplication/omission evidence across WhisperX, Groq and subtitle/script references. Do not guess before proxy-window evidence.",
+      "existingRecoveryIssues": [
+        5022
+      ],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        17,
+        22
+      ],
+      "windowSeconds": [
+        42.338,
+        43.54
+      ],
+      "cue": "0:42",
+      "immutableRawText": "Out of the job, I swear!",
+      "cachedEnglishDubGroqText": "pull out of the job, I swear! I'll quit being",
+      "sourceDecision": "WhisperX appears to omit the opening words. Groq supports 'I'll pull out of the job'; multiple subtitle/script references support 'this job'. Article remains unresolved pending proxy-window evidence.",
+      "existingRecoveryIssues": [
+        5022
+      ],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        23,
+        28
+      ],
+      "windowSeconds": [
+        43.56,
+        45.362
+      ],
+      "cue": "0:43",
+      "immutableRawText": "I'll quit being a curse user!",
+      "cachedEnglishDubGroqText": "I'll quit being a curse user!",
+      "sourceDecision": "WhisperX and Groq agree on the core clause but supporting subtitle/script references include a trailing 'too'. Keep unresolved pending proxy-window evidence.",
+      "existingRecoveryIssues": [
+        5022
+      ],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        46,
+        47
+      ],
+      "windowSeconds": [
+        54.162,
+        56.136
+      ],
+      "cue": "0:54",
+      "immutableRawText": "Huh? Huh?",
+      "cachedEnglishDubGroqText": "rice! I know you",
+      "sourceDecision": "Two short interjections are not consistently corroborated by Groq/context references. Preserve timing/indexes but do not certify wording yet.",
+      "existingRecoveryIssues": [
+        5022
+      ],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        151,
+        159
+      ],
+      "windowSeconds": [
+        109.378,
+        110.658
+      ],
+      "cue": "1:49",
+      "immutableRawText": "I Just was trying to get some more money.",
+      "cachedEnglishDubGroqText": "Just trying to get some more money.",
+      "sourceDecision": "WhisperX inserts ultra-low/zero-confidence overlapping words 'I' and 'was' around 109.38-109.48s. Groq reads 'Just trying to get some more money.' and the surrounding phrase is coherent, but the direct proxy-audio verifier is currently failing, so do not finalize the suppression/correction yet.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        161,
+        162
+      ],
+      "windowSeconds": [
+        112.319,
+        112.6
+      ],
+      "cue": "1:52",
+      "immutableRawText": "gonna be",
+      "cachedEnglishDubGroqText": "That's going to be hard to do",
+      "sourceDecision": "WhisperX hears 'gonna be' while Groq normalizes the same interval as 'going to be'. Exact spoken contraction is not sufficiently certain without direct audio.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        176,
+        176
+      ],
+      "windowSeconds": [
+        117.904,
+        118.044
+      ],
+      "cue": "1:57",
+      "immutableRawText": "I'll",
+      "cachedEnglishDubGroqText": "Well, give it a",
+      "sourceDecision": "WhisperX has 'I'll'; Groq hears 'Well,' and multiple subtitle/script references use 'Oh,'. The remainder 'give it a rest' is stable. Exact interjection remains unresolved.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        237,
+        237
+      ],
+      "windowSeconds": [
+        136.736,
+        136.756
+      ],
+      "cue": "2:16",
+      "immutableRawText": "I",
+      "cachedEnglishDubGroqText": "I'll have to wear him down",
+      "sourceDecision": "WhisperX hears 'I have to wear...' while Groq hears 'I'll have to wear...'; external transcript references favor 'I have to'. Exact contraction remains unresolved pending direct audio.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        249,
+        252
+      ],
+      "windowSeconds": [
+        140.506,
+        141.347
+      ],
+      "cue": "2:20",
+      "immutableRawText": "your own damn job.",
+      "cachedEnglishDubGroqText": "Go do your own damn job. I",
+      "sourceDecision": "WhisperX starts at 'your own damn job' and clearly omits the beginning of the utterance. Groq captures 'Go do your own damn job'; multiple transcript/subtitle references contain 'You go do your own damn job'. Exact presence of the leading 'You' remains unresolved.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        314,
+        321
+      ],
+      "windowSeconds": [
+        162.358,
+        164.651
+      ],
+      "cue": "2:42",
+      "immutableRawText": "In fourth Which is number four. is number",
+      "cachedEnglishDubGroqText": "two, in fourth is number four, in fifth is number three.",
+      "sourceDecision": "WhisperX is malformed here. Groq supports the compact race-order wording without racer names, while subtitle/script references include Nakaoka and Tanaka. Exact English-dub wording is unresolved without direct audio.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        346,
+        348
+      ],
+      "windowSeconds": [
+        177.12,
+        190.13
+      ],
+      "cue": "2:57",
+      "immutableRawText": "Hmm? Who's Megami?",
+      "cachedEnglishDubGroqText": "Who's Megumi?",
+      "sourceDecision": "WhisperX contains 'Hmm? Who's Megami?'; Groq reads 'Who's Megumi?' while subtitle/script references use 'Who's that?'. Exact English-dub wording/interjection remains unresolved.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        498,
+        498
+      ],
+      "windowSeconds": [
+        334.546,
+        335.006
+      ],
+      "cue": "5:34",
+      "immutableRawText": "Ah!",
+      "cachedEnglishDubGroqText": "",
+      "sourceDecision": "WhisperX alone contains a short vocal exclamation here; Groq and subtitle/script references omit it. Keep unresolved until Pass 2/direct-audio evidence decides whether it is spoken lexical content or a non-speech vocalization.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        591,
+        591
+      ],
+      "windowSeconds": [
+        378.002,
+        378.262
+      ],
+      "cue": "6:18",
+      "immutableRawText": "because",
+      "cachedEnglishDubGroqText": "cause you really aren't",
+      "sourceDecision": "WhisperX reads 'because' while Groq reads 'cause' in 'That's ... you really aren't very sophisticated.' Exact contraction cannot be certified without direct audio.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        598,
+        600
+      ],
+      "windowSeconds": [
+        381.624,
+        383.298
+      ],
+      "cue": "6:21",
+      "immutableRawText": "Listen up. up.",
+      "cachedEnglishDubGroqText": "Listen up. up.",
+      "sourceDecision": "WhisperX has 'Listen up. up.' while Groq also duplicates the phrase timing. Multiple episode subtitle/script references support a single 'Listen up!'. Keep unresolved rather than silently suppressing the extra token without direct audio.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        698,
+        698
+      ],
+      "windowSeconds": [
+        417.876,
+        419.157
+      ],
+      "cue": "6:57",
+      "immutableRawText": "Uh...",
+      "cachedEnglishDubGroqText": "Oh!",
+      "sourceDecision": "Short realization/interjection between 'I am very popular at school!' and 'School!'. WhisperX and Groq disagree on the exact vocalization; subtitle/script references generally omit it.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        715,
+        715
+      ],
+      "windowSeconds": [
+        425.881,
+        426.121
+      ],
+      "cue": "7:05",
+      "immutableRawText": "Hat-a-da!",
+      "cachedEnglishDubGroqText": "Ah-tah-tah! I said I'm",
+      "sourceDecision": "WhisperX 'Hat-a-da!' and Groq 'Ah-tah-tah!' both represent the same rapid interruption vocalization. Supporting transcript sources render it differently or paraphrase it as 'Be quiet!'; exact English-dub syllables remain unresolved.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        724,
+        725
+      ],
+      "windowSeconds": [
+        431.844,
+        432.126
+      ],
+      "cue": "7:11",
+      "immutableRawText": "I'm I'm",
+      "cachedEnglishDubGroqText": "sure it's a lot",
+      "sourceDecision": "WhisperX contains overlapping duplicate 'I'm I'm' with the second token at zero confidence; Groq has a single 'I'm sure it's a lot safer...'. Do not suppress the duplicate until Pass 2/direct-audio evidence.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        822,
+        824
+      ],
+      "windowSeconds": [
+        474.45,
+        475.191
+      ],
+      "cue": "7:54",
+      "immutableRawText": "Yeah, me too!",
+      "cachedEnglishDubGroqText": "After Yeah, me too. all,",
+      "sourceDecision": "WhisperX and Groq both hear a short 'Yeah, me too!' overlap, while multiple episode transcript/subtitle references omit it. Keep unresolved until direct audio or Pass 2 evidence.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1033,
+        1043
+      ],
+      "windowSeconds": [
+        578.034,
+        580.196
+      ],
+      "cue": "9:38",
+      "immutableRawText": "I don't want my friends to see you, you, you stalkers!",
+      "cachedEnglishDubGroqText": "I me! don't want my friends to see you, you stalkers!",
+      "sourceDecision": "Low-confidence English-dub wording around Riko's complaint differs from supporting subtitle wording, and WhisperX contains repeated 'you' tokens. Groq supports the general 'friends ... stalkers' line but not every duplicate token. Preserve indexes and revisit in Pass 2/direct audio.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1087,
+        1088
+      ],
+      "windowSeconds": [
+        596.094,
+        596.471
+      ],
+      "cue": "9:56",
+      "immutableRawText": "What What",
+      "cachedEnglishDubGroqText": "you talking",
+      "sourceDecision": "WhisperX has overlapping duplicate 'What What'; Groq and supporting transcripts contain a single 'What?'. Keep unresolved until Pass 2/direct audio rather than silently suppressing one timed token.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1218,
+        1242
+      ],
+      "windowSeconds": [
+        648.056,
+        656.444
+      ],
+      "cue": "10:48",
+      "immutableRawText": "Number three is making a rushing comeback. He's pulled into first place. Well, who really knows? He's managed to take the lead twice now. For",
+      "cachedEnglishDubGroqText": "three is making a rushing comeback. He's pulled into first place. Well, who really knows. He's managed to take the lead twice now. For now,",
+      "sourceDecision": "Overlapping background boat-race announcer and dialogue; weak timing/words",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1315,
+        1318
+      ],
+      "windowSeconds": [
+        705.137,
+        706.218
+      ],
+      "cue": "11:45",
+      "immutableRawText": "Number three just lost",
+      "cachedEnglishDubGroqText": "three just lost his balance,",
+      "sourceDecision": "Boat-race voice overlap with duplicative words his its / is passing",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1321,
+        1324
+      ],
+      "windowSeconds": [
+        706.425,
+        707.705
+      ],
+      "cue": "11:46",
+      "immutableRawText": "balance, and number two",
+      "cachedEnglishDubGroqText": "his balance, and number two is passing",
+      "sourceDecision": "Boat-race voice overlap with duplicative words his its / is passing",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1329,
+        1329
+      ],
+      "windowSeconds": [
+        708.286,
+        708.486
+      ],
+      "cue": "11:48",
+      "immutableRawText": "him.",
+      "cachedEnglishDubGroqText": "passing him. I'll",
+      "sourceDecision": "Boat-race voice overlap with duplicative words his its / is passing",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1417,
+        1418
+      ],
+      "windowSeconds": [
+        761.559,
+        761.903
+      ],
+      "cue": "12:41",
+      "immutableRawText": "in front",
+      "cachedEnglishDubGroqText": "in front and behind.",
+      "sourceDecision": "in front end and behind: split/duplicate words",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1421,
+        1421
+      ],
+      "windowSeconds": [
+        762.143,
+        762.564
+      ],
+      "cue": "12:42",
+      "immutableRawText": "behind.",
+      "cachedEnglishDubGroqText": "and behind.",
+      "sourceDecision": "in front end and behind: split/duplicate words",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1607,
+        1609
+      ],
+      "windowSeconds": [
+        863.595,
+        864.216
+      ],
+      "cue": "14:23",
+      "immutableRawText": "of their time",
+      "cachedEnglishDubGroqText": "all of their time and money on my",
+      "sourceDecision": "Possible ASR hallucinated I'm in in parents' spending phrase",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1731,
+        1741
+      ],
+      "windowSeconds": [
+        956.259,
+        959.563
+      ],
+      "cue": "15:56",
+      "immutableRawText": "he's not my boyfriend. A high schooler? Oh, he's so tall.",
+      "cachedEnglishDubGroqText": "you he's not my boyfriend! A high schooler? He's so tall! Hey,",
+      "sourceDecision": "Missing school-scene interjections and unindexed speech",
+      "existingRecoveryIssues": [
+        4973,
+        5020
+      ],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1752,
+        1752
+      ],
+      "windowSeconds": [
+        968.031,
+        968.391
+      ],
+      "cue": "16:08",
+      "immutableRawText": "Such",
+      "cachedEnglishDubGroqText": "long",
+      "sourceDecision": "Such tall clashes likely long lashes, dubbed wording unverified",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1755,
+        1757
+      ],
+      "windowSeconds": [
+        969.032,
+        970.773
+      ],
+      "cue": "16:09",
+      "immutableRawText": "Believe it! Nice!",
+      "cachedEnglishDubGroqText": "Hi! For",
+      "sourceDecision": "Such tall clashes likely long lashes, dubbed wording unverified",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1763,
+        1766
+      ],
+      "windowSeconds": [
+        974.795,
+        975.615
+      ],
+      "cue": "16:14",
+      "immutableRawText": "All Alright, right, everyone,",
+      "cachedEnglishDubGroqText": "Alright, everyone, quiet",
+      "sourceDecision": "All Alright right overlap may be authentic or ASR duplication",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1770,
+        1777
+      ],
+      "windowSeconds": [
+        977.376,
+        980.097
+      ],
+      "cue": "16:17",
+      "immutableRawText": "is disgraceful. disgrace! You know you're curious about",
+      "cachedEnglishDubGroqText": "is disgraceful. You know you're curious about him too,",
+      "sourceDecision": "School crowd overlapping shouts and duplicated disgrace",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1813,
+        1817
+      ],
+      "windowSeconds": [
+        994.903,
+        996.464
+      ],
+      "cue": "16:34",
+      "immutableRawText": "Hey! Let's get his rules!",
+      "cachedEnglishDubGroqText": "Hey! Let's go to school!",
+      "sourceDecision": "Let's get his rules does not match subtitle school-rule exchange",
+      "existingRecoveryIssues": [
+        4977,
+        5020
+      ],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1820,
+        1838
+      ],
+      "windowSeconds": [
+        997.585,
+        1007.748
+      ],
+      "cue": "16:37",
+      "immutableRawText": "You don't get many chances to meet men in the school! You're older men. What a fascinating group of",
+      "cachedEnglishDubGroqText": "up! You don't get many chances to meet men in this school! Yeah, well, the same is true for us, I you can't know! believe you're into younger men! I want What? to see! You're into older men? What a fascinating group of classmates you",
+      "sourceDecision": "Schoolteacher/crowd wording highly uncertain; classmates spelling treated separately",
+      "existingRecoveryIssues": [
+        4977,
+        5020
+      ],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1879,
+        1881
+      ],
+      "windowSeconds": [
+        1025.598,
+        1026.019
+      ],
+      "cue": "17:05",
+      "immutableRawText": "You don't really",
+      "cachedEnglishDubGroqText": "You don't really want your friends caught",
+      "sourceDecision": "You don't really You want don't: duplicated and inverted source words",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1885,
+        1892
+      ],
+      "windowSeconds": [
+        1026.179,
+        1027.6
+      ],
+      "cue": "17:06",
+      "immutableRawText": "your friends caught up in this, do you?",
+      "cachedEnglishDubGroqText": "want your friends caught up in this, do you?",
+      "sourceDecision": "You don't really You want don't: duplicated and inverted source words",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        1945,
+        1948
+      ],
+      "windowSeconds": [
+        1048.008,
+        1049.489
+      ],
+      "cue": "17:28",
+      "immutableRawText": "Amazing. The members from",
+      "cachedEnglishDubGroqText": "Amazing. The members from Q wore even",
+      "sourceDecision": "Enemy 'Amazing' interjection differs between source refs",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        2145,
+        2175
+      ],
+      "windowSeconds": [
+        1155.548,
+        1173.507
+      ],
+      "cue": "19:15",
+      "immutableRawText": "What did you just do? They're not disappearing! Which is the real one? They're not Shikigami, they're clones. And each one is the real one! What the hell is this? Infinity.",
+      "cachedEnglishDubGroqText": "did you just do? They're not disappearing. Which is the real one? They're not Shikigami. They're clones. And each one is the real one. What the hell is Infinity. this? It's",
+      "sourceDecision": "Clone technique fight overlapping shouts and low-confidence lexemes",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        2364,
+        2376
+      ],
+      "windowSeconds": [
+        1238.454,
+        1241.994
+      ],
+      "cue": "20:38",
+      "immutableRawText": "the vectors. and then controlling the cursed energy just becomes a real pain",
+      "cachedEnglishDubGroqText": "about the vectors. And then controlling the cursed energy just becomes a real pain in the",
+      "sourceDecision": "Gojo vector explanation and deliberately jocular dub need actor verification",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        2378,
+        2384
+      ],
+      "windowSeconds": [
+        1242.114,
+        1243.379
+      ],
+      "cue": "20:42",
+      "immutableRawText": "the you know what, and I don't",
+      "cachedEnglishDubGroqText": "in the you-know-what, and I don't mean bad.",
+      "sourceDecision": "Gojo vector explanation and deliberately jocular dub need actor verification",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        2419,
+        2429
+      ],
+      "windowSeconds": [
+        1299.197,
+        1305.124
+      ],
+      "cue": "21:39",
+      "immutableRawText": "I failed! I really thought I was going to be able",
+      "cachedEnglishDubGroqText": "I failed! I",
+      "sourceDecision": "Failed reverse-cursed technique line garbled/missing verbs",
+      "existingRecoveryIssues": [
+        4976,
+        5021
+      ],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        2431,
+        2435
+      ],
+      "windowSeconds": [
+        1305.284,
+        1352.344
+      ],
+      "cue": "21:45",
+      "immutableRawText": "that time. In the life,",
+      "cachedEnglishDubGroqText": "really thought I was going to be able to do it that time. Is this guy for real? It's from Kuroi. Oh, no! Kuroi has... Kuroi has been... I love you.",
+      "sourceDecision": "Failed reverse-cursed technique line garbled/missing verbs",
+      "existingRecoveryIssues": [
+        4976,
+        5021
+      ],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        2436,
+        2489
+      ],
+      "windowSeconds": [
+        1352.524,
+        1418.766
+      ],
+      "cue": "22:32",
+      "immutableRawText": "in contact with a kind of aque-shundered, a-carry. If you can't gethacket, if there's no, if there's no, it's no, it can't be able to beckyre not. There's no more than I'm gonna'rude, I'm gonna'n't keeper in the hue and the sky-were-and-fright, hot-flight, today's to-go-mo-ne-ne-le-le-s, sleep, n'n-milly, I'm going to bea-mendoks of youngs, and",
+      "cachedEnglishDubGroqText": "I don't think it's a good idea to have a party. I don't have the energy. I don't have the energy. There's something like that everywhere. I realized that there's nothing but here. Even if it's a stupid story, I'm glad. Show me your red face again. The moon is dark at night. My head is light. Today I have a key. There's nothing to look for. A shaking wine. A hidden enemy. The moon is dark, my head is light, I can't go anywhere tonight I sleep, I sleep, in the morning of the new year Loneliness, underground, troublesome, without a thousand of them Memories are fleeting, yesterday was like a night The moon is dark, my head is light, where are we going?",
+      "sourceDecision": "Original 1340-1418 ending theme/credits: both WhisperX and original English dub Groq produce nonsensical English-like lyrics; frames #4970 show rolling ending credits. Quarantine as non-actor-caption candidate pending audio check.",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": true,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        2529,
+        2531
+      ],
+      "windowSeconds": [
+        1431.076,
+        1431.796
+      ],
+      "cue": "23:51",
+      "immutableRawText": "Exactly how old",
+      "cachedEnglishDubGroqText": "Exactly how old are you, Eli?",
+      "sourceDecision": "Preview joke about age includes garbled quoted words",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    },
+    {
+      "rawIndexRange": [
+        2533,
+        2537
+      ],
+      "windowSeconds": [
+        1432.136,
+        1433.537
+      ],
+      "cue": "23:52",
+      "immutableRawText": "you, right? It's a secret.",
+      "cachedEnglishDubGroqText": "are you, Eli? It's a secret. So cute!",
+      "sourceDecision": "Preview joke about age includes garbled quoted words",
+      "existingRecoveryIssues": [],
+      "nonActorMusicCandidate": false,
+      "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+    }
+  ]
+}
