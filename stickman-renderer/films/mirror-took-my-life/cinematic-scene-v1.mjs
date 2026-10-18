@@ -202,7 +202,7 @@ export function sceneSVG(frame){
   // Stage expansion at impact and gradual pullback at the final beat.
   if(v==='body-swap'){zoom+=p.flash*.07;}
   if(v==='empty-room-glass'){zoom=L(1.03,.78,p.exiting);fx=520;}
-  const anchorX=540-(fx-540)*zoom,anchorY=960-(fy-960)*zoom;
+  const anchorX=540,anchorY=960;
   const movingX=v==='body-swap'?p.swap*443:0;
   let mx=294+movingX,rx=785-movingX;
   if(v==='imposter-straightens'||v==='hero-knocks-behind'||v==='empty-room-glass'){mx=790+p.exiting*320;rx=292;}
