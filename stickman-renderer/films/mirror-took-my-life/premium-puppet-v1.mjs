@@ -59,3 +59,5 @@ export function premiumActor({x,y,scale=1,time=0,emotion='suspicious',reach=0,mi
 }
 
 export const PREMIUM_SAMPLE={frames:96,fps:24,width:1080,height:1920,durationSeconds:4};
+
+const filmEase=(t,a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)};
