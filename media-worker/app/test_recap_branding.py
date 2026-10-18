@@ -5,6 +5,7 @@ from pathlib import Path
 from .recap_branding import (
     CHANNEL_TITLE, INTRO_SECONDS, MAX_PARTS, RECAP_TITLE,
     render_recap_brand_ass,
+    render_episode_recap_brand_ass,
 )
 
 
@@ -35,6 +36,40 @@ class RecapBrandingTests(unittest.TestCase):
             self.assertIn(r"\move(", script)
             self.assertIn(r"\fad(250,400)", script)
             self.assertNotIn("0:03:00.00,AML", script)
+
+    def test_new_episode_branding_is_centered_eased_shadowed_and_transient(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = render_episode_recap_brand_ass(
+                1, 4, "JJK RECAP", Path(folder) / "s2e1.ass"
+            )
+            script = p.read_text(encoding="utf-8")
+            self.assertIn("JJK RECAP", script)
+            self.assertIn("PART 1 / 4", script)
+            self.assertIn(r"\pos(540,475)", script)
+            self.assertIn(r"\pos(540,556)", script)
+            self.assertIn(r"\t(0,580,1.8,", script)
+            self.assertIn(r"\t(2850,3500,1.7,", script)
+            self.assertIn("2.5,4,5", script)  # outline + shadow
+            self.assertEqual(script.count("0:00:03.50,AML"), 2)
+            self.assertNotIn("0:03:00.00,AML", script)
+            self.assertNotIn("drawbox", script)
+            self.assertIn("0:03:00.00,RecapName", script)
+
+    def test_new_episode_branding_validates_safe_title_and_part_limits(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "brand.ass"
+            for part, total, title in [
+                (0, 4, "JJK RECAP"), (5, 4, "JJK RECAP"),
+                (1, 1, "JJK RECAP"), (1, 13, "JJK RECAP"),
+                (1, 4, r"BAD{\\p1}"),
+                (1, 4, "Gojo recap"), (1, 4, "JJK/RECAP"),
+            ]:
+                with self.subTest(part=part, total=total, title=title):
+                    with self.assertRaises(ValueError):
+                        render_episode_recap_brand_ass(part,total,title,path)
+                    self.assertFalse(path.exists())
+            render_episode_recap_brand_ass(12,12,"JJK RECAP",path)
+            self.assertIn("PART 12 / 12",path.read_text())
 
     def test_invalid_part_values_rejected_before_disk_write(self):
         for bad in (-1, 0, 7, "4", True, 4.0, None):
