@@ -1,3 +1,12 @@
 # Local premium SVG animation test
 
 Four-second, 1080x1920, 24fps H264 local sandbox MP4 verified; SHA256 940f9e7b0b37702a523c04f8bdd788cb3121d3a451a1945a01309eb65f99098e. Windows worker and final 120-second film NOT rendered. This is an original animated vector proof, silent, not yet premium quality approved.
+
+## 2026-10-19 Windows POC run — INDEPENDENTLY VERIFIED
+
+- The user requested **to watch the existing premium 4s proof locally before any further story-film production**. Do not start the ~120s film until the user reviews this actual Windows artifact.
+- PR #5069 merged internal **POC-only** routes into the configured updater branch in commit `2355da12211726bd3138cdf35c84841c62f58a0b`. First guarded update #5072 FAILED CLOSED on one Java capability-index format test; exact route indexing was corrected in `ce361301593a8e0cf72cb77bf163bbf2013191d0`.
+- Retry #5076 and update-status #5082 VERIFIED full Spring **185/185 PASS**, worker unit tests, stickman SVG/PNG tests, healthy local containers, Windows deployed SHA `ce361301593a8e0cf72cb77bf163bbf2013191d0`.
+- **Real Windows render #5083 HTTP200 RENDERED**, native `generated/videos/stickman-film01-premium-mirror-motion-v1.mp4`, 1080x1920 H264, 24fps, 4.000s, silent; size **393920 bytes**, whole SHA256 `0b90cfa3fe45d7ded9ce25a08ca5c950e98257524ad7b1847a65b83a3113806a`. Original source SVG `generated/images/stickman-film01-premium-master-v1.svg` SHA256 `631fbb3a4c92175f00f6228b1cad34e164e3e4de335731f479adbf3f3937fa90` and PNG SHA256 `3e47c2ca8d0110f5cf78d12738b7040ac1b2538a29376479917b1f9c29dca165`.
+- **Independent on-host review.metadata #5084 HTTP200** read actual immutable Windows file: same whole SHA, byte size, 4.000s stream, 1080x1920, `24/1`, no audio. **review.frames #5085 HTTP200** decoded the actual MP4 at t=2.0s with valid original hero/reflection room frame, fingerprint `77525fbfaf2802c5de09c66dde70ca69572d0caf33d6f5ab4127dd38dec61829`; sampled frame shows reflection reaching earlier than the hero. This is sampled visual QA, not uninterrupted full playback.
+- This delivery is an **INTERNAL LOW-QUALITY/UNAPPROVED 4s POC**. The body proportions/screen presence remain too small, with limited cloth dimensionality. No film soundtrack, full film, quality approval, user playback confirmation or YouTube upload has happened. Next action is **USER WATCH/REVIEW of local MP4 only**. Keep Film01 full production blocked until feedback.
