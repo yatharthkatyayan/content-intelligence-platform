@@ -80,5 +80,40 @@ class ZombiePreviewTest(unittest.TestCase):
             self.assertEqual(b"immutable-existing-file",file.read_bytes())
 
 
+
+    def test_v2_audio_only_master_is_hash_pinned_and_preserves_v1(self):
+        from app import main
+        with tempfile.TemporaryDirectory() as temp:
+            base=Path(temp)
+            source=base/zombie.OUTPUT_NAME
+            source.write_bytes(b"original-unaltered-v1")
+            def inspect(file):
+                return {
+                    "sha256":zombie.V1_VERIFIED_SHA256 if file.name==zombie.OUTPUT_NAME else "b"*64,
+                    "durationSeconds":31.24,"width":1080,"height":1920,
+                    "fps":24,"audioPresent":True,
+                    "sizeBytes":file.stat().st_size,"ttsEngine":"kokoro",
+                }
+            def mastered(src,dst):
+                self.assertEqual(b"original-unaltered-v1",src.read_bytes())
+                dst.write_bytes(b"new-mastered-v2")
+                return ({"input_i":-27.91},{"input_i":-16.81,"input_tp":-4.89})
+            with patch.object(zombie,"inspect",side_effect=inspect), \
+                    patch.object(main,"remaster_video_audio_two_pass",side_effect=mastered):
+                r=zombie.master_audio(base)
+            self.assertEqual("MASTERED",r["status"])
+            self.assertEqual(b"original-unaltered-v1",source.read_bytes())
+            self.assertEqual(b"new-mastered-v2",(base/zombie.MASTER_NAME).read_bytes())
+
+    def test_v2_refuses_changed_source_digest(self):
+        with tempfile.TemporaryDirectory() as temp:
+            file=Path(temp)/zombie.OUTPUT_NAME
+            file.write_bytes(b"untrusted")
+            with patch.object(zombie,"inspect",return_value={
+                "sha256":"not-approved","durationSeconds":31.24,
+            }):
+                with self.assertRaisesRegex(RuntimeError,"source hash mismatch"):
+                    zombie.master_audio(Path(temp))
+
 if __name__=="__main__":
     unittest.main()

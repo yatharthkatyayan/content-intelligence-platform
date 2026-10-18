@@ -8990,3 +8990,24 @@ def render_stickman_zombie_v1():
     except Exception as error:
         fail_media_task(task_id,kind,started_at,error)
         raise
+
+
+@app.post("/api/v1/media/stickman-zombie-v2/master-audio")
+def master_local_stickman_zombie_v2():
+    from .stickman_zombie import master_audio
+
+    kind="STICKMAN_ZOMBIE_V2_AUDIO_MASTER"
+    task_id, started_at=start_media_task(kind, source="zombie-kokoro-v1")
+    try:
+        result=master_audio(VIDEO_DIR)
+        complete_media_task(
+            task_id,kind,started_at,
+            status=result["status"],
+            outputName="stickman-zombie-survival-kokoro-cinematic-mastered-v2.mp4",
+            durationSeconds=result["durationSeconds"],
+            fullSha256=result["sha256"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id,kind,started_at,error)
+        raise
