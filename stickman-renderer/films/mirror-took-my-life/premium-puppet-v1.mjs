@@ -79,3 +79,21 @@ function premiumRoom(){
  '<rect x="964" y="779" width="45" height="307" rx="18" fill="#354358"/>'+
  '<ellipse cx="985" cy="774" rx="65" ry="30" fill="#efbc8a"/>';
 }
+
+export function premiumSceneSVG(frame){
+ if(!Number.isInteger(frame)||frame<0||frame>=96)throw Error('Premium Film01 frame outside 0..95');
+ const t=frame/24,du=filmEase(t,1.08,2.57),he=filmEase(t,2.51,3.85),glow=filmEase(t,2.6,3.86);
+ const mirror=premiumActor({x:291,y:1517,scale:.84,time:t+.2,emotion:t<2.2?'suspicious':'predator',reach:du,mirror:true});
+ const real=premiumActor({x:785-12*he,y:1542,scale:.98,time:t,emotion:t<1.2?'suspicious':t<2.7?'fear':'suspicious',reach:he});
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">'+puppetDefs()+
+ '<defs><linearGradient id="premium-glass"><stop stop-color="#345b6a"/><stop offset=".5" stop-color="#182c44"/><stop offset="1" stop-color="#3d5d6d"/></linearGradient><clipPath id="premium-glass-cut"><rect x="76" y="307" width="456" height="1246" rx="221"/></clipPath></defs>'+
+ premiumRoom()+
+ '<g data-object="mirror"><rect x="42" y="273" width="516" height="1291" rx="255" fill="#0b1627" stroke="#7b8da5" stroke-width="23"/>'+
+ '<rect x="76" y="306" width="457" height="1249" rx="224" fill="url(#premium-glass)" stroke="#bbc9df" stroke-width="8"/>'+
+ '<g clip-path="url(#premium-glass-cut)"><path d="M76 1112Q279 995 533 1138V1553H76Z" fill="#1b344b" opacity=".54"/>'+mirror+
+ '<rect x="76" y="306" width="457" height="1249" rx="223" fill="#799dff" opacity="'+(.04+.16*glow)+'"/></g>'+
+ '<path d="M118 382Q97 658 143 839" stroke="#e1edff" opacity=".31" stroke-width="11" fill="none"/></g>'+
+ real+(glow>.01?'<g fill="none" stroke="#c5efff" opacity="'+(0.68*(1-glow))+'"><ellipse cx="520" cy="1150" rx="'+(18+100*glow)+'" ry="'+(20+150*glow)+'" stroke-width="8"/></g>':'')+'</svg>';
+ if(/<(?:text|image|script|foreignObject|use)\b/i.test(svg))throw Error('Only original vector and no text');
+ return svg;
+}
