@@ -3604,5 +3604,44 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.command_to_call("media.stickman-comic-v4.render",invalid)
 
+    @patch("app.endpoint_request")
+    def test_stickman_svg_run_reference_is_no_arg_local_only(self, endpoint):
+        self.assertIn("media.stickman-run-reference.render",app.MUTATING_ACTIONS)
+        self.assertNotIn("media.stickman-run-reference.render",
+                         app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        endpoint.return_value={
+            "httpStatus":200,
+            "body":{"status":"RENDERED",
+                    "filePath":"generated/images/stickman-run-reference-svg-benchmark-v1.png",
+                    "width":1080,"height":1920,"renderer":"resvg"}
+        }
+        actual=app.execute_action("media.stickman-run-reference.render",{})
+        self.assertEqual(1080,actual["body"]["width"])
+        call=endpoint.call_args.args[0]
+        self.assertEqual("POST",call.method)
+        self.assertTrue(call.url.endswith(
+            "/api/v1/media/stickman-run-reference/render"))
+        self.assertEqual({},call.body)
+        for invalid in (
+            {"path":"../../other.png"},
+            {"script":"arbitrary"},
+            {"imageUrl":"https://example.org"},
+            {"outputName":"override.png"},
+            {"youtubeUpload":True},
+        ):
+            with self.assertRaises(ValueError):
+                app.command_to_call("media.stickman-run-reference.render",invalid)
+
+        for action,suffix in (
+            ("media.stickman-run-reference.inspect","/inspect"),
+            ("media.stickman-run-reference.preview","/preview"),
+        ):
+            c=app.command_to_call(action,{})
+            self.assertEqual("GET",c.method)
+            self.assertTrue(c.url.endswith(
+                "/api/v1/media/stickman-run-reference"+suffix))
+            with self.assertRaises(ValueError):
+                app.command_to_call(action,{"artifactId":"../../secret"})
+
 if __name__ == "__main__":
     unittest.main()
