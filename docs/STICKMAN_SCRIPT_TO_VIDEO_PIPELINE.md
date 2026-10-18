@@ -58,3 +58,16 @@ Make **one actual vertical 9:16 MP4**, 24/30fps, containing at least:
 - **Evidence boundary:** This conversation's downloadable sandbox MP4 is available for user review but **was not copied into or verified at user's Windows `generated/videos/` directory**. The repository cannot by itself deliver an MP4 to the owner's local machine. Do not claim handoff to that folder or producer acceptance.
 - **Quality concerns / next work:** eSpeak narration is robotic compared to Kokoro; captions are static full-utterance blocks rather than word/phrase-timed chunks; some visual beats are simplistic; test actual phone Shorts UI safe-zone and listener comprehension; validate licensing if porting an external engine. No production score or YouTube upload approval yet.
 - **Status:** V0 local video creation and codec verification **PASS**; integration / optimized viewer quality / user acceptance / durable Windows delivery **NOT STARTED or pending**. Keep anime workflow untouched.
+
+## 2026-10-18 delivery correction — USER DEMANDS LOCAL WINDOWS VIDEO FOLDER
+
+User cannot use ChatGPT internal sandbox as a delivery destination. **The intended delivery location is their Windows host's actual `generated/videos/` bind mount, not sandbox links.** This request authorizes using the local media worker and the already-running local updater workflow. Do not mark delivery complete until runtime response plus independent local worker `review.metadata` confirms matching final filename/size/SHA, resolution and duration.
+
+Implementation staged under `feature/stickman-v0-local-media-worker-delivery`:
+- `media-worker/app/stickman_preview.py`: safe fixed 6-scene 2-D CPU generator, locally installed eSpeak, Pillow, NumPy and FFmpeg. No caller-provided code, URLs, file paths, topics, or output name. Single immutable output basename `stickman-two-minute-rule-vertical-worker-v1.mp4`. This regenerates the same six-scene **concept**, not byte-identical sandbox V0; exact digest may differ.
+- `media-worker/app/main.py`: independent `POST /api/v1/media/stickman-v0/render` route and observable media-task lifecycle.
+- `control-agent/app.py`: exactly allowlisted `media.stickman-v0.render` requiring an idempotency key and empty `args={}`, no Google Analytics, YouTube writes or arbitrary executable transport.
+- `media-worker/app/test_stickman_preview.py` and `control-agent/test_app.py`: isolated geometry/immutability/command-input tests.
+- `docs/PLATFORM_CAPABILITIES.md`: transport/action index.
+
+**Status as of staging:** Source modifications committed; local updater deployment, real local render, read-only worker metadata and Windows bind-mounted file hash all **pending**. The prior ChatGPT sandbox V0 remains a tested but not accessible final delivery. Preserve local anime jobs and require updater's render-aware gate; don't initiate a paid GPU or automatic YouTube upload.
