@@ -130,3 +130,29 @@ export async function premiumInspect(){
   svgSha256:hash(Buffer.from(svg)),pngSha256:hash(png),
   renderer:'ORIGINAL_PREMIUM_2P5D_SVG_RESVG',onScreenText:false,fullFilmRendered:false,productionReady:false};
 }
+
+export async function premiumRender(){
+ try{return {status:'ALREADY_PRESENT',...await premiumInspect()};}
+ catch(e){if(e?.code!=='ENOENT')throw e;}
+ await mkdir(premiumImages,{recursive:true});
+ const temporary=join(premiumRoot,'.premium-svg-'+randomUUID());
+ await mkdir(temporary);
+ let promoted=false;
+ try{
+  for(let i=0;i<96;i++){
+   const frame=premiumPng(i);
+   if(frame.length<12000||frame.readUInt32BE(16)!==1080||frame.readUInt32BE(20)!==1920)
+    throw Error('Premium native frame failed: '+i);
+   await writeFile(join(temporary,premiumName(i)),frame,{flag:'wx'});
+  }
+  for(const dest of [premiumDir,join(premiumImages,premiumSvgFile),join(premiumImages,premiumPngFile)]){
+   try{await stat(dest);throw Error('Existing premium art cannot be overwritten');}
+   catch(e){if(e?.code!=='ENOENT')throw e;}
+  }
+  await writeFile(join(premiumImages,premiumSvgFile),premiumSceneSVG(72),{flag:'wx'});
+  await writeFile(join(premiumImages,premiumPngFile),premiumPng(72),{flag:'wx'});
+  await rename(temporary,premiumDir);
+  promoted=true;
+  return {status:'RENDERED',...await premiumInspect()};
+ }finally{if(!promoted)await rm(temporary,{recursive:true,force:true});}
+}
