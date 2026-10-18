@@ -2,6 +2,8 @@ import {createServer} from 'node:http';
 import {renderRun,inspectExisting,previewRun} from './render-lib.mjs';
 import {loadLibrary} from './library/registry.mjs';
 import {renderPoseSet,inspectAllPoses,previewPose} from './render-hero-art.mjs';
+import {renderFrameSet,inspectFrames,frameSVG} from './svg-motion-v1.mjs';
+import {renderVectorArt} from './art-fonts.mjs';
 
 // Validate all approved asset metadata before serving any render request.
 // Draft, unsegmented actors remain explicitly NOT ready for animation.
@@ -21,6 +23,26 @@ const server=createServer(async(req,res)=>{
   try{
     if(req.method==='GET'&&req.url==='/health'){
       return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false,assetLibraryId:assetLibrary.libraryId,libraryVersion:assetLibrary.libraryVersion,approvedRigCount:assetLibrary.assets.filter(a=>a.kind==='character'&&a.status==='approved'&&a.poseRigComplete===true).length});
+    }
+    // Fixed, motion-only four-second full-resolution VECTOR raster sequence.
+    if(req.method==='POST'&&req.url==='/api/v1/stickman/svg-motion-v1/render-frames'){
+      let body='';
+      for await(const chunk of req){
+        body+=chunk.toString('utf8');
+        if(body.length>MAX_BODY)return send(res,413,{error:'Request too large'});
+      }
+      if(body.trim()&&body.trim()!=='{}')return send(res,400,{error:'Fixed empty payload only'});
+      return send(res,200,await renderFrameSet());
+    }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/svg-motion-v1/inspect'){
+      return send(res,200,await inspectFrames());
+    }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/svg-motion-v1/preview'){
+      const saved=await inspectFrames();
+      const png=Buffer.from(renderVectorArt(frameSVG(14),270).asPng());
+      if(png.length>100000)throw new Error('Bounded SVG motion preview too large');
+      return send(res,200,{...saved,previewMimeType:'image/png',
+        previewWidth:270,previewHeight:480,previewBase64:png.toString('base64')});
     }
     if(req.method==='POST'&&req.url==='/api/v1/stickman/hero-art/render'){
       let body='';
