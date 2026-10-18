@@ -9310,3 +9310,26 @@ def render_stickman_film01_mirror_acting_v1():
 def preview_stickman_film01_mirror_acting_v1():
     from .stickman_film01_mirror_benchmark import preview
     return preview()
+
+
+# Fixed POC only. Original premium 2.5D SVG frames, local H264; no film publication.
+@app.post("/api/v1/media/stickman-film01/premium-v1/render")
+def render_stickman_film01_premium_v1():
+    from .stickman_film01_premium_motion import render
+    kind = "STICKMAN_FILM01_PREMIUM_SVG_POC_V1"
+    task_id, started = start_media_task(kind, subject="original-film01-premium-mirror-motion-4sec")
+    try:
+        result = render(VIDEO_DIR)
+        complete_media_task(task_id, kind, started, status=result["status"],
+                            outputName="stickman-film01-premium-mirror-motion-v1.mp4",
+                            fullSha256=result["sha256"], durationSeconds=result["durationSeconds"])
+        return result
+    except Exception as error:
+        fail_media_task(task_id, kind, started, error)
+        raise
+
+
+@app.get("/api/v1/media/stickman-film01/premium-v1/preview")
+def preview_stickman_film01_premium_v1():
+    from .stickman_film01_premium_motion import preview
+    return preview()
