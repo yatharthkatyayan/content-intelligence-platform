@@ -10,7 +10,8 @@ RUN npm install --omit=dev --no-audit --no-fund
 COPY art ./art
 COPY scripts ./scripts
 COPY src ./src
-COPY server.mjs ./
+COPY test ./test
+COPY server.mjs render-lib.mjs ./
 RUN node scripts/materialize-art.mjs
 
 # Only internal Docker network. The user-facing action is strictly allowlisted
