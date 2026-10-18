@@ -14,10 +14,10 @@ from fastapi import HTTPException
 
 BASE=os.environ.get("STICKMAN_RENDERER_BASE_URL","http://stickman-renderer:8095").rstrip("/")
 KNOWN={
-    "run":("stickman-neutral-hero-run-zombie-v0-2.png",1080,1920),
-    "throw":("stickman-neutral-hero-throw-v0-2.png",1080,1920),
-    "bus":("stickman-neutral-hero-missed-bus-v0-2.png",1920,1080),
-    "sheet":("stickman-neutral-hero-pose-sheet-v0-2.png",1080,1920),
+    "run":("stickman-neutral-hero-run-zombie-v0-2-r2.png",1080,1920),
+    "throw":("stickman-neutral-hero-throw-v0-2-r2.png",1080,1920),
+    "bus":("stickman-neutral-hero-missed-bus-v0-2-r2.png",1920,1080),
+    "sheet":("stickman-neutral-hero-pose-sheet-v0-2-r2.png",1080,1920),
 }
 PATHS={
     "render":("POST","/api/v1/stickman/hero-art/render"),
