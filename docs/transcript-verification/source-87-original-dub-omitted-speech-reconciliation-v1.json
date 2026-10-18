@@ -1,0 +1,97 @@
+{
+  "version": "source87-original-actor-omission-reconciliation-v1",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "immutableRawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1",
+  "originalRawIndexedCount": 2540,
+  "status": "P03_WORKING_SOURCE_DUB_OMISSION_EVIDENCE_NOT_SUBMITTED_OR_RENDERABLE",
+  "nativeWordClockPolicy": "Do not copy Groq or local recovery clocks into original indexed word timeline. All newly unindexed actor native word timings remain independently pending selected-scene P05 QA.",
+  "originalDubCandidates": [
+    {
+      "region": "SCHOOL_COUSIN_SCENE",
+      "sourceRangeSeconds": [
+        949.926,
+        955.213
+      ],
+      "sourceGroundedText": "You have a boyfriend? No, he's a cousin! Just a cousin! You're a smooth operator.",
+      "evidence": [
+        "local original-dub medium.en #4973 (source AAC1, 25 word observations; first 15 actor words span 949.926–955.213)",
+        "original-dub full Groq #978 (same scene and wording)"
+      ],
+      "rawWordIndexReference": "Unindexed before next existing actor 'I told you...' starts raw index1728 at ~954.938; compare genuine scene utterance overlap carefully. Raw clock offset vs alternative small word timing is not proof that both texts overlap.",
+      "lexicalConfidenceCategory": "SUPPORTED_BY_TWO_DIFFERENT_ORIGINAL_DUB_DECODERS_WORDING_NEEDS_FINAL_PASS2_RECONCILIATION",
+      "narrativeSpeakerContext": "Riko classmates tease her about Gojo",
+      "springOriginalIndexAssignment": null,
+      "wordTimingApproval": false,
+      "publishable": false
+    },
+    {
+      "region": "SCHOOL_CROWD_OVERLAP",
+      "sourceRangeSeconds": [
+        999.7,
+        1006.62
+      ],
+      "sourceGroundedPartialPhrases": [
+        "Yeah, well the same is true for us, you know.",
+        "I can't believe you're into younger men.",
+        "You're into older men?"
+      ],
+      "unresolvedSpeech": "One short overlapping classroom line around 1003–1004s decoded as 'I'm one percent' by narrow Groq; do NOT verify or suppress without source audition/true dubbed CC.",
+      "evidence": [
+        "original-dub full Groq #978",
+        "original-dub narrow Groq #5020 48 words",
+        "local medium.en #4977 DID NOT recover overlap despite returning HTTP200; it misplaced other line timestamps"
+      ],
+      "rawWordIndexReference": "WhisperX 1830 ~999.5s then index1831 ~1005.1s; missing real actor speech occurs across 999.7–1005s; do not fabricate original indexes.",
+      "lexicalConfidenceCategory": "PARTIAL_MULTI_SPEAKER_WORDING_STRONGLY_SUPPORTED_BUT_ONE_UNRESOLVED_GARBLED_OVERLAP",
+      "springOriginalIndexAssignment": null,
+      "wordTimingApproval": false,
+      "publishable": false
+    },
+    {
+      "region": "POST_GOJO_RED_KUROI_WARNING",
+      "sourceRangeSeconds": [
+        1313,
+        1327.5
+      ],
+      "sourceGroundedText": "Is this guy for real? It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+      "evidence": [
+        "original-dub full Groq #978",
+        "source-audio narrow Groq #5021 15 words",
+        "source-audio local medium.en #4976 partially identifies It's from Kuroi but misses surrounding actor words"
+      ],
+      "rawWordIndexReference": "After raw idx2432 ~1310.6s and before ending-song index2436 ~1352s: genuine unindexed actor dialogue. NEVER treat absence from raw as actor silence.",
+      "lexicalConfidenceCategory": "SOURCE_GROQ_TWO_WINDOW_AGREEMENT_WITH_PARTIAL_INDEPENDENT_MEDIUM_EN_KUROI_CONFIRMATION_STILL_SOURCE_AUDIO_REVIEW_OPEN",
+      "springOriginalIndexAssignment": null,
+      "wordTimingApproval": false,
+      "publishable": false
+    },
+    {
+      "region": "OPENING_ABSENT_INDEXED_PHRASE",
+      "sourceRangeSeconds": [
+        41.9,
+        43.78
+      ],
+      "sourceGroundedText": "I'll pull out of the job, I swear!",
+      "evidence": [
+        "original-dub full Groq #978",
+        "original-dub scoped Groq #5022 12–58s"
+      ],
+      "rawWordIndexReference": "Original raw wordIndexes17–22 begin around 42.3s with 'Out of the job, I swear!'; 'I'll pull' starts before first raw index, so no created clocks.",
+      "lexicalConfidenceCategory": "TWO_SAME_GROQ_DECODER_WINDOWS_SUPPORT_DRAFT_EXPANDED_INDEXED_TEXT",
+      "springOriginalIndexAssignment": "CANDIDATE_VARIABLE_LENGTH_ORIGINAL_INDEX_17_TO_22_PENDING_FINAL_P03_PASS2",
+      "wordTimingApproval": false,
+      "publishable": false
+    }
+  ],
+  "requiredBeforeSpringReady": [
+    "Prove remaining overlapping classroom spoken words, or obtain authentic version-matched independent original-dub SDH/CC",
+    "Resolve original Pass1 45 ambiguity ranges and Pass2 conflicts on voice/written wording, distinguishing music and actor shouts",
+    "Exactly once complete raw 0–2539 index coverage with 2 integrated correcting passes, explicit separate genuine missing actor speech inventory",
+    "Persist complete Spring full-episode transcript verification, independent GET READY and ambiguousSpanCount 0; do not force/claim without true evidence"
+  ],
+  "historicalPrecedentRefs": [
+    "docs/transcript-verification/source-94-final-verification-submission.json",
+    "docs/transcript-verification/source-95-final-verification-submission.json"
+  ]
+}
