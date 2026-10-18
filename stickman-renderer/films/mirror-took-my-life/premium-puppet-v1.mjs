@@ -1,3 +1,7 @@
+import {createHash,randomUUID} from 'node:crypto';
+import {mkdir,readFile,readdir,rm,rename,stat,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {renderVectorArt} from '../../art-fonts.mjs';
 /** Original premium 2.5D SVG puppet: editable geometry, not the approved PNG concept. */
 export const PREMIUM_STYLE={ink:'#0c1323',cloth:'#39365e',rim:'#6a91ff',amber:'#e8ad77'};
 const N=n=>Number(n.toFixed(2));const E=(t,a,b)=>{let x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)};
@@ -96,4 +100,33 @@ export function premiumSceneSVG(frame){
  real+(glow>.01?'<g fill="none" stroke="#c5efff" opacity="'+(0.68*(1-glow))+'"><ellipse cx="520" cy="1150" rx="'+(18+100*glow)+'" ry="'+(20+150*glow)+'" stroke-width="8"/></g>':'')+'</svg>';
  if(/<(?:text|image|script|foreignObject|use)\b/i.test(svg))throw Error('Only original vector and no text');
  return svg;
+}
+
+const premiumRoot=resolve(process.env.STICKMAN_OUTPUT_DIR||'./out','..');
+const premiumDir=join(premiumRoot,'stickman-film01-premium-frames-v1');
+const premiumImages=join(premiumRoot,'images');
+const premiumName=i=>'frame-'+String(i).padStart(3,'0')+'.png';
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const premiumSvgFile='stickman-film01-premium-master-v1.svg',premiumPngFile='stickman-film01-premium-master-v1.png';
+export function premiumPng(frame,width=1080){return Buffer.from(renderVectorArt(premiumSceneSVG(frame),width).asPng());}
+export function premiumPreview(){
+ const samples=[11,50,87].map(frame=>{
+  const png=premiumPng(frame,270);
+  if(png.length>140000)throw Error('Premium preview exceeded safe size');
+  return {frame,width:270,height:480,mimeType:'image/png',previewBase64:png.toString('base64')};
+ });
+ return {filmId:'original.stickman.mirror-took-my-life.01',durationSeconds:4,fps:24,frames:96,
+  samples,onScreenText:false,productionReady:false,fullFilmRendered:false,originalVector:true};
+}
+export async function premiumInspect(){
+ const names=(await readdir(premiumDir)).filter(x=>/^frame-\d{3}\.png$/.test(x)).sort();
+ if(names.length!==96||names.some((x,i)=>x!==premiumName(i)))throw Error('Premium POC frames incomplete');
+ const svg=await readFile(join(premiumImages,premiumSvgFile),'utf8'),png=await readFile(join(premiumImages,premiumPngFile));
+ if(!svg.startsWith('<svg')||/<(?:text|image|script|foreignObject|use)\b/i.test(svg)||
+ png.readUInt32BE(16)!==1080||png.readUInt32BE(20)!==1920)throw Error('Premium editable SVG or native still bad');
+ return {frames:96,frameCount:96,width:1080,height:1920,fps:24,durationSeconds:4,
+  frameDir:'generated/stickman-film01-premium-frames-v1',
+  svgFile:'generated/images/'+premiumSvgFile,pngFile:'generated/images/'+premiumPngFile,
+  svgSha256:hash(Buffer.from(svg)),pngSha256:hash(png),
+  renderer:'ORIGINAL_PREMIUM_2P5D_SVG_RESVG',onScreenText:false,fullFilmRendered:false,productionReady:false};
 }
