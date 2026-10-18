@@ -1,0 +1,178 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E01%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B102AE8C4%5D.mkv",
+  "sourceContentId": 86,
+  "sourceFingerprint": "beff7bc3ad083e6b8d235351d93707010e0be344e8a8d88eeecba11c19bd5962",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "recapTotalParts": 4,
+  "recapSeriesTitle": "JJK RECAP",
+  "sourceDialogueWords": [],
+  "outputName": "source86-jjk-s02e01-recap-part4-toji-contract-finale-firstreview-v1.mp4",
+  "recapPartNumber": 4,
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1191,
+      "sourceEndTimeSeconds": 1211,
+      "voiceoverText": "Gojo and Geto finally arrive at the Star Plasma Vessel's location. And the mission goes wrong almost immediately.",
+      "captionText": "Gojo and Geto finally arrive at the Star Plasma Vessel's location. And the mission goes wrong almost immediately.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1212,
+      "sourceEndTimeSeconds": 1233,
+      "voiceoverText": "An attack erupts near Riko, turning a straightforward escort into a rescue. They haven't even introduced themselves yet.",
+      "captionText": "An attack erupts near Riko, turning a straightforward escort into a rescue. They haven't even introduced themselves yet.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1234,
+      "sourceEndTimeSeconds": 1251,
+      "voiceoverText": "Gojo and Geto reach her through the damage. The girl they're meant to protect is already being hunted.",
+      "captionText": "Gojo and Geto reach her through the damage. The girl they're meant to protect is already being hunted.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1252,
+      "sourceEndTimeSeconds": 1274,
+      "voiceoverText": "Then a Q attacker makes an even worse decision: he threatens the two students protecting her.",
+      "captionText": "Then a Q attacker makes an even worse decision: he threatens the two students protecting her.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1274,
+      "sourceEndTimeSeconds": 1292,
+      "voiceoverText": "Gojo doesn't look remotely intimidated. In fact, he offers his opponent a chance to cry and apologize before things get serious.",
+      "captionText": "Gojo doesn't look remotely intimidated. In fact, he offers his opponent a chance to cry and apologize before things get serious.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1293,
+      "sourceEndTimeSeconds": 1305,
+      "voiceoverText": "But the sorcerers aren't the only threat. The Star Religious side may not have fighters, but it has money.",
+      "captionText": "But the sorcerers aren't the only threat. The Star Religious side may not have fighters, but it has money.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1306,
+      "sourceEndTimeSeconds": 1317,
+      "voiceoverText": "Their recruiter offers a paid assassination. The man he's talking to is clearly not an ordinary hired hand.",
+      "captionText": "Their recruiter offers a paid assassination. The man he's talking to is clearly not an ordinary hired hand.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1318,
+      "sourceEndTimeSeconds": 1328,
+      "voiceoverText": "The recruiter calls him Zenin. He corrects that immediately: his surname is Fushiguro now.",
+      "captionText": "The recruiter calls him Zenin. He corrects that immediately: his surname is Fushiguro now.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1328,
+      "sourceEndTimeSeconds": 1338,
+      "voiceoverText": "Toji Fushiguro takes the contract. And that is the real cliffhanger: the strongest students don't know who is coming for Riko.",
+      "captionText": "Toji Fushiguro takes the contract. And that is the real cliffhanger: the strongest students don't know who is coming for Riko.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1295,
+      "sourceEndTimeSeconds": 1318,
+      "voiceoverText": "The mission is only beginning. That's the first Hidden Inventory recap—check the next episode on Anime Moment Lab.",
+      "captionText": "The mission is only beginning. That's the first Hidden Inventory recap—check the next episode on Anime Moment Lab.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
