@@ -9234,3 +9234,25 @@ def preview_local_stickman_layered_hero_bus():
 def preview_local_stickman_layered_hero_sheet():
     from .stickman_pose_proxy import call_hero_pose
     return call_hero_pose("preview-sheet")
+
+
+# Fixed, original six-second articulated stickman chase MOVEMENT ONLY benchmark.
+# No arbitrary caller paths, uploaded media, scripts, model inference or YouTube actions.
+@app.post("/api/v1/media/stickman-motion-test-v1/render")
+def render_local_stickman_motion_test_v1():
+    from .stickman_motion_benchmark import render
+
+    kind = "STICKMAN_MOTION_TEST_V1"
+    task_id, started = start_media_task(kind, subject="short-six-second-articulated-zombie-chase")
+    try:
+        result = render(VIDEO_DIR)
+        complete_media_task(
+            task_id, kind, started, status=result["status"],
+            outputName="stickman-zombie-chase-local-motion-v1.mp4",
+            fullSha256=result["sha256"],
+            durationSeconds=result["durationSeconds"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, kind, started, error)
+        raise
