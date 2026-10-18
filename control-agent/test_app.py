@@ -928,6 +928,23 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_asr_memory_diagnostics_is_no_args_read_only(self):
+        call = app.command_to_call("review.asr-runtime-diagnostics", {})
+        self.assertEqual(call.method, "GET")
+        self.assertTrue(
+            call.url.endswith("/api/v1/media/review/asr-runtime-diagnostics")
+        )
+        self.assertIsNone(call.body)
+        self.assertNotIn(
+            "review.asr-runtime-diagnostics", app.MUTATING_ACTIONS
+        )
+        self.assertNotIn(
+            "review.asr-runtime-diagnostics", app.NEXT_SHORT_START_GUARDED_ACTIONS
+        )
+        for args in ({"cmd": "docker logs"}, {"path": "/etc/shadow"}):
+            with self.assertRaises(ValueError):
+                app.command_to_call("review.asr-runtime-diagnostics", args)
+
     def test_review_metadata_maps_to_media_worker(self):
         call = app.command_to_call(
             "review.metadata",
