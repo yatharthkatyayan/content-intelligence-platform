@@ -11,10 +11,10 @@ test('approved RUN! illustration is truly vector SVG art, no raster embed',async
   assert.match(svg,/id="ink"/);
   assert.match(svg,/<path /);
   assert.doesNotMatch(svg,/<image[ >]/);
-  assert.doesNotMatch(svg,/<script\\b|<foreignObject\\b/i);
+  assert.doesNotMatch(svg,/<script\b|<foreignObject\b/i);
   // Namespace xmlns="http://www.w3.org/2000/svg" is mandatory/harmless.
   // Reject only EXTERNAL HTTP resource references, not the SVG namespace.
-  assert.doesNotMatch(svg,/(?:href|src)=["']https?:\\/\\//i);
+  assert.doesNotMatch(svg,/(?:href|src)=["']https?:\/\//i);
 });
 
 test('resvg renders complete 1080x1920 PNG',async()=>{
