@@ -629,5 +629,31 @@
       "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
     }
   ],
-  "readinessNote": "Stage only. The presence of words here does not approve source native selected-scene captions and not all variants of actor speech have been independently heard."
+  "readinessNote": "Stage only. The presence of words here does not approve source native selected-scene captions and not all variants of actor speech have been independently heard.",
+  "partiallyIndexedOverlappingDubSpeechCandidates": [
+    {
+      "startTimeSeconds": 990,
+      "endTimeSeconds": 1005,
+      "description": "School crowd reactions/teacher teasing, dubbed Groq #978 detects lines absent/merged in WhisperX; source proxy frame #4969 supports event not actor lexical truth",
+      "sourceEvidence": "#978 #4960 #4969",
+      "status": "SOURCE_DUB_SECOND_ASR_LEXICAL_CANDIDATE_NOT_FINAL"
+    }
+  ],
+  "nonActorEndingThemeQuarantine": {
+    "rawWordIndexStart": 2436,
+    "rawWordIndexEnd": 2489,
+    "sourceWindowSeconds": [
+      1340,
+      1418
+    ],
+    "frameEvidenceIssue": 4970,
+    "actorPreviewResumesWordIndex": 2490,
+    "actorPreviewStartTimeSeconds": 1420.608,
+    "status": "CREDITS_SONG_REQUIRES_AUDIO_CONFIRMATION_NOT_DUB_ACTOR_TEXT"
+  },
+  "additionalDubCCReference": {
+    "url": "https://subdl.com/s/info/wD0izYvVfk/jujutsu-kaisen",
+    "status": "CR_SYNCHRONIZED_ENGLISH_DUB_CC_LISTING_FOUND_BUT_CONTENT_NOT_RETRIEVED",
+    "comment": "Do not use public listing as actual checked dubbed words; free direct download attempt failed."
+  }
 }
