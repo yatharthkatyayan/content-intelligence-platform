@@ -1,0 +1,178 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E01%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B102AE8C4%5D.mkv",
+  "sourceContentId": 86,
+  "sourceFingerprint": "beff7bc3ad083e6b8d235351d93707010e0be344e8a8d88eeecba11c19bd5962",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "recapTotalParts": 4,
+  "recapSeriesTitle": "JJK RECAP",
+  "sourceDialogueWords": [],
+  "outputName": "source86-jjk-s02e01-recap-part3-star-plasma-riko-firstreview-v1.mp4",
+  "recapPartNumber": 3,
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 966,
+      "sourceEndTimeSeconds": 989,
+      "voiceoverText": "So why would a school send two students to escort a girl and then erase her? The answer is Master Tengen.",
+      "captionText": "So why would a school send two students to escort a girl and then erase her? The answer is Master Tengen.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 999,
+      "sourceEndTimeSeconds": 1024,
+      "voiceoverText": "Tengen is immortal, but immortality doesn't mean staying young forever. His body can change into something no longer human.",
+      "captionText": "Tengen is immortal, but immortality doesn't mean staying young forever. His body can change into something no longer human.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1027,
+      "sourceEndTimeSeconds": 1045,
+      "voiceoverText": "That transformation could erase who Tengen is and threaten the protective barriers that hold jujutsu society together.",
+      "captionText": "That transformation could erase who Tengen is and threaten the protective barriers that hold jujutsu society together.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1050,
+      "sourceEndTimeSeconds": 1067,
+      "voiceoverText": "That's why the Star Plasma Vessel exists: someone compatible with Tengen who can assimilate with him and reset the cycle.",
+      "captionText": "That's why the Star Plasma Vessel exists: someone compatible with Tengen who can assimilate with him and reset the cycle.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1075,
+      "sourceEndTimeSeconds": 1095,
+      "voiceoverText": "The vessel is Riko Amanai. Her own future is being sacrificed to preserve a system that everyone depends on.",
+      "captionText": "The vessel is Riko Amanai. Her own future is being sacrificed to preserve a system that everyone depends on.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1100,
+      "sourceEndTimeSeconds": 1122,
+      "voiceoverText": "Gojo and Geto have only two days to keep her alive, then deliver her to Tengen before his evolution becomes a catastrophe.",
+      "captionText": "Gojo and Geto have only two days to keep her alive, then deliver her to Tengen before his evolution becomes a catastrophe.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1123,
+      "sourceEndTimeSeconds": 1146,
+      "voiceoverText": "Two groups want Riko dead. First is Q, a curse-user organization that would love to destabilize the jujutsu world.",
+      "captionText": "Two groups want Riko dead. First is Q, a curse-user organization that would love to destabilize the jujutsu world.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1147,
+      "sourceEndTimeSeconds": 1168,
+      "voiceoverText": "The other is a religious faction devoted to Tengen. They worship his original form and see the vessel's assimilation as contamination.",
+      "captionText": "The other is a religious faction devoted to Tengen. They worship his original form and see the vessel's assimilation as contamination.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1168,
+      "sourceEndTimeSeconds": 1187,
+      "voiceoverText": "Geto knows that makes them enemies even when their reasons are different. Gojo remains ridiculously confident.",
+      "captionText": "Geto knows that makes them enemies even when their reasons are different. Gojo remains ridiculously confident.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1188,
+      "sourceEndTimeSeconds": 1206,
+      "voiceoverText": "After all, these are supposedly the strongest students around. What could go wrong? Part 4 starts with the answer.",
+      "captionText": "After all, these are supposedly the strongest students around. What could go wrong? Part 4 starts with the answer.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
