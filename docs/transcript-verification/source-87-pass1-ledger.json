@@ -2611,6 +2611,24 @@
       "source": "Original English dub MKV (not translated subtitles, not the low-res proxy). 10 multipart persisted control comments. These phonetic words have approximate/timing-unsafe Groq clocks and do not overwrite the immutable 2540 WhisperX source indexes.",
       "phaseEvidence": "Independent second ASR corroborates 11 additional lexical repairs and identifies speech missing entirely from indexed WhisperX. It is not a substitute for true dub CC or independently hearing the episode.",
       "status": "RECONCILED_AS_SECOND_OPINION_NOT_VERIFICATION_PASS"
+    },
+    "creditSequenceVisualConfirmation": {
+      "issue": 4970,
+      "samples": 18,
+      "creditsFrameTimeSeconds": [
+        1341.903,
+        1374.832,
+        1402.672,
+        1418.437
+      ],
+      "speakerTransitionTimeSeconds": 1420.608,
+      "notes": "Proxy frames verify 1342-1418 credits imagery and short conversational preview at 1420+. Do not suppress genuine actor voice beginning at word index 2490 or pass off Japanese ending-song ASR as English-dub actor captions; no raw audio direct listening claimed."
+    },
+    "englishDubClosedCaptionReferenceCandidate": {
+      "url": "https://subdl.com/s/info/wD0izYvVfk/jujutsu-kaisen",
+      "label": "Jujutsu kaisen S02 CR English Dub SDH CC -Ryanswan",
+      "availability": "UNVERIFIED_AND_NOT_INGESTED",
+      "observations": "Public page confirms Crunchyroll-synced English-dub full-season subtitle pack exists as of 2026-10-14 but preview/episode2-specific contents not exposed in page. Attempted download via public archive link, container download failed. Do NOT present it as original dubbed episode2 corroboration or a user-owned file."
     }
   },
   "decisions": [
@@ -4019,10 +4037,16 @@
     },
     {
       "startWordIndex": 2436,
-      "endWordIndex": 2490,
+      "endWordIndex": 2489,
       "status": "PASS1_AMBIGUOUS",
-      "reason": "Closing theme/song garbled English-like hallucination; do not call actor speech",
+      "reason": "Original 1340-1418 ending theme/credits: both WhisperX and original English dub Groq produce nonsensical English-like lyrics; frames #4970 show rolling ending credits. Quarantine as non-actor-caption candidate pending audio check.",
       "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 2490,
+      "endWordIndex": 2490,
+      "status": "PASS1_CONTEXT_REVIEWED_AUDIO_UNCONFIRMED",
+      "reason": "At 1420.608s a coherent voiced gag/preview discussion begins after the end credits; do NOT group the first spoken I've with the 1340-1418 ASR-hallucinated lyrics. Needs exact actor word verification."
     },
     {
       "startWordIndex": 2491,
@@ -4076,7 +4100,7 @@
     "phase": "PASS1_CONTEXT_PLUS_ENGLISH_DUB_ASR_RECONCILED_FULL_AUDITION_PENDING",
     "nextWordIndex": null,
     "nextAction": "Validate two unindexed dubbed-speech windows from original dub, resolve remaining ambiguity, independently finish second pass; do NOT submit Spring P03 READY until satisfied.",
-    "note": "Preserved existing verified and original word timings; used cached original English-dub Groq #978 without any new model call; 11 extra phonetic repairs proposed, 2 omission ranges identified; need original dub direct listening/CC to settle residual cases."
+    "note": "Preserved existing verified and original word timings; used cached original English-dub Groq #978 without any new model call; 11 extra phonetic repairs proposed, 2 omission ranges identified; need original dub direct listening/CC to settle residual cases. Added separate partial crowd dialogue window ~990-1005s. Precisely cut ending credits ASR quarantine to word2489; indexed preview actor resumes word2490 at1420.608s. Dub CC pack is publicly listed but inaccessible/unvalidated."
   },
   "unindexedActorSpeechCandidates": [
     {
@@ -4096,6 +4120,17 @@
       "candidateSummary": "Reaction to Gojo's failure, message from Kuroi, interrupted warning about Kuroi.",
       "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
       "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+    }
+  ],
+  "partiallyIndexedOverlappingDubSpeechCandidates": [
+    {
+      "startTimeSeconds": 990,
+      "endTimeSeconds": 1005,
+      "speakerContext": "Riko classroom crowd and teacher addressing Gojo",
+      "reason": "Original English-dub Groq #978 contains additional overlapping crowd banter after Gojo offers his phone number that raw WhisperX omits/collapses; sampled school frames #4969 confirm the group scene. Existing source indexes 1805-1840 are partially populated so this is a partial/overlap omission, not wholly unindexed.",
+      "candidateSummary": "Students react to Gojo's contact information, tease the teacher about younger men, and the teacher responds.",
+      "lexicalEvidenceStatus": "DUB_GROQ_ONLY_PARTIALLY_INDEXED_SPEAKER_OVERLAP_UNVERIFIED",
+      "nativeWordTimeStatus": "NEEDS_SOURCE_TIMING_IF_SELECTED"
     }
   ]
 }
