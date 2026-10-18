@@ -219,6 +219,7 @@ MUTATING_ACTIONS = {
     "media.sendai-recap-retention-fix",
     "media.sendai-recap-white-brand-finish",
     "media.sendai-recap-series-archive",
+    "media.stickman-v0.render",
     "media.render-repo-file",
     "recap.series.register",
     "publication.prepare",
@@ -4992,6 +4993,15 @@ def command_to_call(
                 "/api/v1/media/visual-finish-benchmark"
             ),
             payload,
+        )
+
+    if action == "media.stickman-v0.render":
+        if args:
+            raise ValueError("Stickman V0 render accepts no paths, commands, or options")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-v0/render",
+            {},
         )
 
     if action == "media.sendai-recap-series-archive":
