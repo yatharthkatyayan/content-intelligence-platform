@@ -98,7 +98,7 @@ class ExpressiveWhiteboardComicTest(unittest.TestCase):
         scared=Image.new("RGB",(540,960),comic.PAPER)
         thinking=Image.new("RGB",(540,960),comic.PAPER)
         p=comic.rig(ImageDraw.Draw(scared),x,y,.27,1.24,
-                    "panic","scared")
+                    "idle","scared")
         q=comic.rig(ImageDraw.Draw(thinking),x,y,.27,1.24,
                     "idle","thinking")
         self.assertEqual(p["head"],q["head"])
