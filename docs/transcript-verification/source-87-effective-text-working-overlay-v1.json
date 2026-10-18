@@ -1,0 +1,670 @@
+{
+  "version": "source87-whisperx-immutable-effective-text-working-overlay-v1",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
+  "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1",
+  "originalWordCount": 2540,
+  "originalWordTimestampsUntouched": true,
+  "status": "VERSIONED_WORKING_CORRECTION_DRAFT_NOT_SPRING_READY",
+  "reviewedFrom": [
+    "48cf676eef95aa6c1ae509176d955e8b47ceaf1d",
+    "70fa74a930fcb44d12601cc41da0b330561b3f15"
+  ],
+  "warning": "These are index-bound corrections candidates, NOT submitted original actor captions or P03 READY. 45 Pass1 ambiguous spans + omitted/overlapping actor speech remain. This file must not be consumed as verified captions or a render path.",
+  "correctionCandidates": [
+    {
+      "startWordIndex": 83,
+      "endWordIndex": 83,
+      "candidateVerifiedWords": [
+        "Bayer's"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Groq reads the named character possessive; nearby WhisperX index 101 independently recognizes Bayer; external episode references identify the character as Bayer.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 302,
+      "endWordIndex": 306,
+      "candidateVerifiedWords": [
+        "Number",
+        "one,",
+        "finishes",
+        "next."
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "WhisperX splits the phrase as 'Number one, finish his next.' Groq and independent episode transcript/subtitle evidence agree on 'Number one finishes next.'",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 344,
+      "endWordIndex": 344,
+      "candidateVerifiedWords": [
+        "Megumi"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name; Groq and independent episode references both read Megumi.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 409,
+      "endWordIndex": 409,
+      "candidateVerifiedWords": [
+        "Shoko."
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "WhisperX 'Shoko-Khan.' is a name error. Canonical character name and independent episode references support Shoko.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 425,
+      "endWordIndex": 428,
+      "candidateVerifiedWords": [
+        "You",
+        "go",
+        "fwoo,",
+        "then",
+        "hyoi.",
+        "Fwoo,",
+        "hyoi."
+      ],
+      "workingEvidenceStatus": "REOPENED_PASS2_CONFLICT_NOT_APPROVED",
+      "evidenceNote": "Fwoo/hyoi phonetics differ across sources and translated subtitle; form is only provisional.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 444,
+      "endWordIndex": 445,
+      "candidateVerifiedWords": [
+        "You",
+        "scum!"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Groq and multiple independent Episode 26 subtitle/script sources agree on 'You scum!'; WhisperX's 'You're scum!' is a lexical error.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 446,
+      "endWordIndex": 460,
+      "candidateVerifiedWords": [
+        "If",
+        "you",
+        "think",
+        "that",
+        "you're",
+        "gonna",
+        "kill",
+        "me,",
+        "you",
+        "better",
+        "be",
+        "ready",
+        "to",
+        "die",
+        "first!"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Groq reads 'If you think...' and an independently surfaced official/trailer transcript contains the same English-dub construction through 'you better be ready to die first'. WhisperX's opening 'When' is incorrect.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 466,
+      "endWordIndex": 466,
+      "candidateVerifiedWords": [
+        "Riko?"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name is Riko Amanai; WhisperX/Groq phonetic 'Rico' is a spelling error.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 491,
+      "endWordIndex": 497,
+      "candidateVerifiedWords": [
+        "And",
+        "what's",
+        "up",
+        "with",
+        "those",
+        "crazy",
+        "bangs?"
+      ],
+      "workingEvidenceStatus": "REOPENED_PASS2_CONFLICT_NOT_APPROVED",
+      "evidenceNote": "Japanese-subtitle crazy bangs vs BOTH English dubbed ASRs crazy things; Pass1 previously labeled VERIFIED, must not trust dub adjective absent direct audio/CC.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 519,
+      "endWordIndex": 525,
+      "candidateVerifiedWords": [
+        "What",
+        "are",
+        "you",
+        "riding",
+        "on",
+        "top",
+        "of?"
+      ],
+      "workingEvidenceStatus": "REOPENED_PASS2_CONFLICT_NOT_APPROVED",
+      "evidenceNote": "Both English dubbed ASRs writing versus translated-subtitle riding. Homophone context suggests riding but original source not yet audibly confirmed.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 533,
+      "endWordIndex": 533,
+      "candidateVerifiedWords": [
+        "Bangs'"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "The nickname is 'Crazy Bangs'; possessive caption form is therefore 'Crazy Bangs\\' technique'. Multiple scene references independently use that form.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 557,
+      "endWordIndex": 557,
+      "candidateVerifiedWords": [
+        "brat"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Groq and multiple Episode 26 transcript/script references read 'This brat is a lot more aggressive...'; WhisperX 'Brad' is a clear lexical error.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 758,
+      "endWordIndex": 758,
+      "candidateVerifiedWords": [
+        "Riko"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name is Riko Amanai. Groq and multiple independent Episode 26 references corroborate the spelling; WhisperX uppercase 'RICO' is a lexical/casing error.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 761,
+      "endWordIndex": 761,
+      "candidateVerifiedWords": [
+        "Tsk."
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "WhisperX 'Chuh.' is a vocalization misread; multiple episode transcript/subtitle references identify the utterance as 'Tsk.' immediately before 'Lax upbringing at its finest.'",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 771,
+      "endWordIndex": 771,
+      "candidateVerifiedWords": [
+        "Satoru."
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name; Groq and supporting episode transcripts agree on Satoru.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 810,
+      "endWordIndex": 810,
+      "candidateVerifiedWords": [
+        "Riko!"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name Riko Amanai; Groq and supporting episode transcripts agree.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 832,
+      "endWordIndex": 832,
+      "candidateVerifiedWords": [
+        "Riko"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name Riko Amanai; Groq and supporting episode transcripts agree.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 877,
+      "endWordIndex": 877,
+      "candidateVerifiedWords": [
+        "Suguru,"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name Suguru Geto; Groq and supporting episode transcripts agree.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 904,
+      "endWordIndex": 904,
+      "candidateVerifiedWords": [
+        "Mei"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name Mei Mei; Groq and supporting episode transcripts identify Mei.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 918,
+      "endWordIndex": 918,
+      "candidateVerifiedWords": [
+        "Satoru."
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name; Groq and supporting episode transcripts agree on Satoru.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 921,
+      "endWordIndex": 921,
+      "candidateVerifiedWords": [
+        "Riko"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name Riko Amanai; Groq supports Riko.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 927,
+      "endWordIndex": 927,
+      "candidateVerifiedWords": [
+        "exorcised."
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Jujutsu context and both Groq/supporting episode transcripts identify the cursed spirits as exorcised, not exercised.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 974,
+      "endWordIndex": 974,
+      "candidateVerifiedWords": [
+        "Amanai?"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical name Amanai; Groq and independent episode transcript sources identify Amanai.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1008,
+      "endWordIndex": 1008,
+      "candidateVerifiedWords": [
+        "Satoru,"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical character name Satoru; Groq and supporting episode transcript sources agree.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1026,
+      "endWordIndex": 1026,
+      "candidateVerifiedWords": [
+        "I"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "The speaker is Riko referring to her own prior instruction. Groq and supporting episode transcript sources both read first-person 'I told you not to follow me'.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1046,
+      "endWordIndex": 1046,
+      "candidateVerifiedWords": [
+        "I"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Kuroi is speaking about her own request to Riko. Groq independently reads 'I even asked her...' and supporting transcript sources also use first person.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1098,
+      "endWordIndex": 1101,
+      "candidateVerifiedWords": [
+        "Jujutsu",
+        "High?"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "WhisperX fragmented the canonical place name into 'Jujit Jiu-Jitsu too high?'. Groq recognizes the same utterance imperfectly, while episode transcript sources clearly read 'Jujutsu High?'.",
+      "nativeWordTimeStatus": "UNCHANGED_RAW_ANCHOR_BUT_ADDED_WORD_CLOCK_PENDING",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1153,
+      "endWordIndex": 1154,
+      "candidateVerifiedWords": [
+        "worst",
+        "case,"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Both original English-dub Groq #978 and episode contextual subtitle support worst case rather than WhisperX worse case.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1181,
+      "endWordIndex": 1181,
+      "candidateVerifiedWords": [
+        "Satoru"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical Satoru Gojo, not Sataru.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1290,
+      "endWordIndex": 1290,
+      "candidateVerifiedWords": [
+        "that"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Groq from original dub says that time limit, consistent with external episode subtitle.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1319,
+      "endWordIndex": 1320,
+      "candidateVerifiedWords": [
+        "his"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Groq English dub detects number three lost his balance; WhisperX duplicated his its.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1325,
+      "endWordIndex": 1328,
+      "candidateVerifiedWords": [
+        "is",
+        "passing"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Original dubbed Groq finds number two is passing him, removes duplicate is passing.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1419,
+      "endWordIndex": 1420,
+      "candidateVerifiedWords": [
+        "and"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Groq confirms shikigami in front and behind; WhisperX duplicated end and.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1491,
+      "endWordIndex": 1491,
+      "candidateVerifiedWords": [
+        "Shikigami"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canonical shikigami term, not Shikami.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1492,
+      "endWordIndex": 1492,
+      "candidateVerifiedWords": [
+        "Add"
+      ],
+      "workingEvidenceStatus": "NEW_PASS2_DOUBLE_ASR_PLUS_CONTEXT_LEXICAL_CANDIDATE",
+      "evidenceNote": "WhisperX Had his youth, but original dubbed Groq reads Add his youth, and supporting translated subtitle uses Add his youth. No changed word timing.",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+    },
+    {
+      "startWordIndex": 1596,
+      "endWordIndex": 1596,
+      "candidateVerifiedWords": [
+        "Tasuke?"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canon character name Tasuke from episode script.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1602,
+      "endWordIndex": 1602,
+      "candidateVerifiedWords": [
+        "Tasuke?"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canon character name Tasuke from episode script.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1610,
+      "endWordIndex": 1612,
+      "candidateVerifiedWords": [
+        "and"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Groq confirms parents spent all their time and money, without ASR-inserted I'm in.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1634,
+      "endWordIndex": 1634,
+      "candidateVerifiedWords": [
+        "Tasuke"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Canon character name Tasuke from episode script.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1753,
+      "endWordIndex": 1754,
+      "candidateVerifiedWords": [
+        "long",
+        "lashes!"
+      ],
+      "workingEvidenceStatus": "REOPENED_PASS2_CONFLICT_NOT_APPROVED",
+      "evidenceNote": "Overlapping Riko classroom group speech and source-original Groq-unindexed words, some missing from WhisperX; no guessable final text without actor evidence.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1839,
+      "endWordIndex": 1840,
+      "candidateVerifiedWords": [
+        "classmates"
+      ],
+      "workingEvidenceStatus": "REOPENED_PASS2_CONFLICT_NOT_APPROVED",
+      "evidenceNote": "Overlapping Riko classroom group speech and source-original Groq-unindexed words, some missing from WhisperX; no guessable final text without actor evidence.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1876,
+      "endWordIndex": 1876,
+      "candidateVerifiedWords": [
+        "Jujutsu"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Jujutsu High canonical institution, not Jiu-Jitsu.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1882,
+      "endWordIndex": 1884,
+      "candidateVerifiedWords": [
+        "want"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Groq original dub confirms don't really want your friends caught up, not duplicated You want don't.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 1991,
+      "endWordIndex": 1991,
+      "candidateVerifiedWords": [
+        "Riko?"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Riko Amanai official character spelling.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 2001,
+      "endWordIndex": 2001,
+      "candidateVerifiedWords": [
+        "Gojo."
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Gojo official character spelling.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 2028,
+      "endWordIndex": 2028,
+      "candidateVerifiedWords": [
+        "shikigami?"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Shikigami official term.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 2052,
+      "endWordIndex": 2052,
+      "candidateVerifiedWords": [
+        "Amanai's"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Riko Amanai official family name.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 2095,
+      "endWordIndex": 2096,
+      "candidateVerifiedWords": [
+        "Jujutsu"
+      ],
+      "workingEvidenceStatus": "PASS1_SOURCE_SUPPORTED_PASS2_REVIEWED_DRAFT",
+      "evidenceNote": "Split Gigi too corresponds to Jujutsu in Jujutsu sorcerers.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 2377,
+      "endWordIndex": 2377,
+      "candidateVerifiedWords": [
+        "in"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Groq original dub detects pain in the you-know-what; WhisperX of was incorrect.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 2430,
+      "endWordIndex": 2430,
+      "candidateVerifiedWords": [
+        "to",
+        "do",
+        "it"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Groq original dub recovers omitted to do it in Gojo failed Reverse Cursed Technique line; added words have no native WhisperX per-word clocks.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    },
+    {
+      "startWordIndex": 2532,
+      "endWordIndex": 2532,
+      "candidateVerifiedWords": [
+        "are"
+      ],
+      "workingEvidenceStatus": "ENGLISH_DUB_SECOND_ASR_CANDIDATE_NOT_INDEPENDENTLY_PHONETICALLY_VERIFIED",
+      "evidenceNote": "Groq original dubbed preview joke hears how old are you, not how old I'm you; addressed name remains unsettled.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
+    }
+  ],
+  "nonActorDialogueQuarantineCandidates": [
+    {
+      "startWordIndex": 349,
+      "endWordIndex": 389,
+      "source": "opening theme/title-card from Pass1; not actor captions"
+    },
+    {
+      "startWordIndex": 2436,
+      "endWordIndex": 2489,
+      "source": "ending song credits imagery control #4970; decoder lyric hallucination; distinct from true preview words >=2490"
+    }
+  ],
+  "unindexedActualDubUtteranceCandidates": [
+    {
+      "startTimeSeconds": 947.8,
+      "endTimeSeconds": 954.9,
+      "speakerContext": "Riko school entrance, peers and Gojo",
+      "reason": "WhisperX has a gap until idx1731 at t954.9; English-dub Groq #978 detects multi-speaker Riko boyfriend/cousin conversation before this. Need original dub CC/utterance and speaker validation; no WhisperX word indexes to overwrite.",
+      "candidateSummary": "Classmates ask about Riko's boyfriend; Riko calls him her cousin; Gojo is teased.",
+      "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+    },
+    {
+      "startTimeSeconds": 1314.5,
+      "endTimeSeconds": 1327.7,
+      "speakerContext": "Gojo technique-failure aftermath / Kuroi message",
+      "reason": "After WhisperX Gojo line idx2432 ending around 1310.6, English-dub Groq #978 detects actor lines about disbelief and Kuroi being taken. No corresponding immutable WhisperX actor word indexes; do not pass over as music.",
+      "candidateSummary": "Reaction to Gojo's failure, message from Kuroi, interrupted warning about Kuroi.",
+      "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+    }
+  ],
+  "overlappingSpeakerOmissionCandidates": [
+    {
+      "startTimeSeconds": 990,
+      "endTimeSeconds": 1005,
+      "speakerContext": "Riko classroom crowd and teacher addressing Gojo",
+      "reason": "Original English-dub Groq #978 contains additional overlapping crowd banter after Gojo offers his phone number that raw WhisperX omits/collapses; sampled school frames #4969 confirm the group scene. Existing source indexes 1805-1840 are partially populated so this is a partial/overlap omission, not wholly unindexed.",
+      "candidateSummary": "Students react to Gojo's contact information, tease the teacher about younger men, and the teacher responds.",
+      "lexicalEvidenceStatus": "DUB_GROQ_ONLY_PARTIALLY_INDEXED_SPEAKER_OVERLAP_UNVERIFIED",
+      "nativeWordTimeStatus": "NEEDS_SOURCE_TIMING_IF_SELECTED"
+    }
+  ],
+  "stats": {
+    "total": 51,
+    "reopened": 5,
+    "pass1Supported": 35,
+    "dubAsr": 10,
+    "newPass2": 1
+  }
+}
