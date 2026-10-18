@@ -225,6 +225,8 @@ MUTATING_ACTIONS = {
     "media.stickman-zombie-v1.render",
     "media.stickman-zombie-v2.master-audio",
     "media.stickman-comic-v3.render",
+    "media.stickman-film01.cinematic-v1.render-next",
+    "media.stickman-film01.cinematic-v1.assemble-internal",
     "media.stickman-film01.mirror-acting-v1.render",
     "media.stickman-svg-motion-v1.render",
     "media.stickman-motion-test-v1.render",
@@ -5075,6 +5077,40 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-run-reference/preview",
+        )
+
+    if action == "media.stickman-film01.cinematic-v1.storyboard-preview":
+        if args:
+            raise ValueError("Original Film01 storyboard fixed read-only preview accepts no options")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-film01/cinematic-v1/storyboard-preview",
+        )
+
+    if action == "media.stickman-film01.cinematic-v1.status":
+        if args:
+            raise ValueError("Original Film01 chunk checkpoint status accepts no options")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-film01/cinematic-v1/status",
+        )
+
+    if action == "media.stickman-film01.cinematic-v1.render-next":
+        if args:
+            raise ValueError("Original Film01 may only render the next fixed 2s segment")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-film01/cinematic-v1/render-next",
+            {},
+        )
+
+    if action == "media.stickman-film01.cinematic-v1.assemble-internal":
+        if args:
+            raise ValueError("Original Film01 internal silent assembly accepts no options")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-film01/cinematic-v1/assemble-internal",
+            {},
         )
 
     if action == "media.stickman-film01.mirror-acting-v1.render":
