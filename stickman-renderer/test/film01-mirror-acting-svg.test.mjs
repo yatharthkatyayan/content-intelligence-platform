@@ -15,9 +15,10 @@ test('native 8-second film acting keeps actual vector art and not text frames',(
 test('reflection blinks independently of real hero',()=>{
   const blink=sceneSVG(16),real=sceneSVG(34);
   assert.notEqual(blink,real);
-  const m=blink.match(/data-actor="reflection"[\s\S]*?(?=<\/g><g data-actor="real")/);
-  assert.ok(m);
-  assert.match(m[0],/data-part="head"/);
+  const reflectionStart=blink.indexOf('data-actor="reflection"');
+  const realStart=blink.indexOf('data-actor="real"');
+  assert.ok(reflectionStart>0 && realStart>reflectionStart);
+  assert.match(blink.slice(reflectionStart,realStart),/data-part="head"/);
   assert.doesNotMatch(real,/<text\b/);
 });
 test('hands reach at different time, yet actors retain same identifiers and proportions',()=>{
