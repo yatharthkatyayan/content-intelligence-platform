@@ -19,10 +19,10 @@ const xy=(point)=>point.map(v=>Math.round(v*1000)/1000);
 const arr=p=>Array.isArray(p)&&p.length===2&&p.every(finite);
 
 export const REVIEW_VARIANTS=Object.freeze({
-  run:{name:'stickman-neutral-hero-run-zombie-v0-2-r2.png',width:1080,height:1920},
-  throw:{name:'stickman-neutral-hero-throw-v0-2-r2.png',width:1080,height:1920},
-  bus:{name:'stickman-neutral-hero-missed-bus-v0-2-r2.png',width:1920,height:1080},
-  sheet:{name:'stickman-neutral-hero-pose-sheet-v0-2-r2.png',width:1080,height:1920},
+  run:{name:'stickman-neutral-hero-run-zombie-v0-2-r3.png',width:1080,height:1920},
+  throw:{name:'stickman-neutral-hero-throw-v0-2-r3.png',width:1080,height:1920},
+  bus:{name:'stickman-neutral-hero-missed-bus-v0-2-r3.png',width:1920,height:1080},
+  sheet:{name:'stickman-neutral-hero-pose-sheet-v0-2-r3.png',width:1080,height:1920},
 });
 
 const POSES=Object.freeze({
@@ -199,13 +199,30 @@ function description(main,sub,width,height){
     '" y="3" width="'+(width*.84)+'" height="120" rx="28" fill="#F3F3F0"/>'+
     title(main,width/2,69,42)+title(sub,width/2,108,23)+'</g>';
 }
+export function comicBurstFontSize(message){
+  // DejaVu Sans bold's wide caps (! and W in particular) must fit inside
+  // the irregular starburst's approximately 150px safe central span.
+  // Previous fixed 54px size escaped the border for 'THROW!'.
+  if(typeof message!=='string' || !/^[A-Z0-9!? ]{1,12}$/.test(message)){
+    throw new Error('Only bounded uppercase comic labels are allowed');
+  }
+  const normalized=message.trim();
+  const approximateEmWidth=normalized.split('').reduce((sum,ch)=>{
+    if(ch==='W'||ch==='M')return sum+1.08;
+    if(ch==='I'||ch==='!'||ch==='1')return sum+0.35;
+    if(ch===' ')return sum+0.4;
+    return sum+0.76;
+  },0);
+  return Math.max(19,Math.min(49,Math.floor(137/approximateEmWidth)));
+}
+
 function burst(x,y,text,color=INK){
   return '<g><path d="M'+(x-98)+' '+(y-36)+' L'+(x-72)+' '+(y-83)+
     ' L'+(x-35)+' '+(y-63)+' L'+x+' '+(y-104)+' L'+(x+24)+' '+(y-63)+
     ' L'+(x+76)+' '+(y-76)+' L'+(x+76)+' '+(y-23)+' L'+(x+116)+' '+(y+7)+
     ' L'+(x+62)+' '+(y+34)+' L'+(x+39)+' '+(y+84)+' L'+(x-4)+' '+(y+50)+
     ' L'+(x-56)+' '+(y+81)+' L'+(x-67)+' '+(y+28)+' L'+(x-115)+' '+(y+8)+'Z" fill="#fff" stroke="#18181A" stroke-width="9" stroke-linejoin="round"/>'+
-    '<text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="54" font-weight="900" fill="'+color+'">'+escapeXML(text)+'</text></g>';
+    '<text x="'+x+'" y="'+(y+Math.round(comicBurstFontSize(text)*.24))+'" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="'+comicBurstFontSize(text)+'" font-weight="900" fill="'+color+'">'+escapeXML(text)+'</text></g>';
 }
 function zombieDraft(pack,{x,y,s=.7,pose='lookback',expression='thinking',flip=false,tilt=0}){
   // Costume/monster treatment exists only in this draft look-development
