@@ -8234,6 +8234,64 @@ def sendai_recap_white_brand_finish(request: SendaiRecapRetentionFixRequest):
 
 # ============================================================
 
+# Read-only identity in review metadata is user/agent approved before this
+# separate hash-guarded local collection step. All files remain in videos/.
+class EpisodeRecapArchivePart(BaseModel):
+    partNumber: int = Field(ge=1, le=12)
+    fileName: str = Field(min_length=5, max_length=200)
+    expectedSha256: str = Field(min_length=64, max_length=64)
+
+
+class EpisodeRecapArchiveRequest(BaseModel):
+    animeTitle: str = Field(min_length=1, max_length=60)
+    season: int = Field(ge=1, le=99)
+    episode: int = Field(ge=1, le=999)
+    sourceContentId: int = Field(ge=1)
+    seriesRevision: str = Field(min_length=1, max_length=64)
+    files: list[EpisodeRecapArchivePart] = Field(min_length=2, max_length=12)
+
+
+@app.post("/api/v1/media/episode-recap/archive")
+def archive_verified_episode_recaps(request: EpisodeRecapArchiveRequest):
+    from .episode_recap_archive import archive_episode_recap
+
+    task_type = "VISUAL_FINISH_MASTER"
+    task_id, started_at = start_media_task(
+        task_type,
+        source=f"source{request.sourceContentId}",
+        operation="copy-exact-reviewed-recap-mp4s-to-episode-collection",
+        parts=len(request.files),
+    )
+    try:
+        result = archive_episode_recap(
+            VIDEO_DIR,
+            MEDIA_ROOT,
+            anime_title=request.animeTitle,
+            season=request.season,
+            episode=request.episode,
+            source_content_id=request.sourceContentId,
+            series_revision=request.seriesRevision,
+            files=[part.model_dump() for part in request.files],
+        )
+        complete_media_task(
+            task_id, task_type, started_at,
+            outputDirectory=result["outputDirectory"],
+            totalParts=result["totalParts"],
+            manifestSha256=result["manifestSha256"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        if isinstance(error, FileNotFoundError):
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        if isinstance(error, ValueError):
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        raise HTTPException(
+            status_code=500,
+            detail=f"Episode recap archive failed: {type(error).__name__}",
+        ) from error
+
+
 # No media processing or YouTube side effects: exact six already-accepted
 # Sendai recap MP4s copied to host-visible generated/recaps/source119-sendai-r2.
 @app.post("/api/v1/media/sendai-recap-series-archive")
