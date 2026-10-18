@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "filmId": "original.stickman.mirror-took-my-life.01",
+  "workingTitle": "What If Your Reflection Wanted Your Life?",
+  "niche": "PSYCHOLOGICAL_WHAT_IF_MINI_THRILLERS",
+  "genre": [
+    "psychological-thriller",
+    "paranormal",
+    "identity-horror"
+  ],
+  "logline": "A stickman trusts a mirror that appears to predict danger, then learns the reflection's warnings were a trap to steal his life.",
+  "audiencePromise": "One impossible rule. One human choice. One unexpected consequence.",
+  "totalFrames": 2880,
+  "fps": 24,
+  "durationSeconds": 120,
+  "canvas": {
+    "format": "portrait",
+    "width": 1080,
+    "height": 1920,
+    "background": "#101824"
+  },
+  "releaseStatus": "PREPRODUCTION_NOT_RENDERED",
+  "storyStatus": "DIRECTOR_SELECTED",
+  "sourceArtwork": "ORIGINAL_TRUE_SVG_NO_EXTERNAL_IP",
+  "textPolicy": {
+    "onScreenText": false,
+    "captions": false,
+    "titleCard": false,
+    "logo": false,
+    "hud": false
+  },
+  "visualBible": {
+    "actors": [
+      "hero.original.v1",
+      "hero.reflection.v1"
+    ],
+    "actorIdentity": "Same white/cream oval head, charcoal vector torso and stable facial landmarks on both sides; reflection differentiated by colder luminance, eye behavior and timing, NEVER replacing anatomy with a new character.",
+    "palette": {
+      "ink": "#11161e",
+      "heroHead": "#f8f5ee",
+      "darkRoom": "#101824",
+      "mirrorCyan": "#43bfc5",
+      "lampAmber": "#e0af72",
+      "warningCrimson": "#bc4f65"
+    },
+    "sets": [
+      "apartment.bathroom-and-mirror.v1",
+      "apartment.door.v1",
+      "apartment.room-and-cup.v1"
+    ],
+    "props": [
+      "mirror.arched.v1",
+      "cup.ceramic.v1",
+      "door.lock.v1",
+      "jacket.hero.v1"
+    ],
+    "animationRules": [
+      "true resvg SVG full-resolution native per sampled frame",
+      "body is articulated joints not raster panning",
+      "feet planted in stillness and reaching; explicit step and contact phases",
+      "facial gaze and brow shift before body motion when reacting",
+      "mirror geometry reflected with stable coordinate transform and deliberate delayed/advanced pose states",
+      "camera shot matching and eyeline directions must be coherent",
+      "no text or numbers anywhere on image",
+      "no copies of competitor characters or audio"
+    ]
+  },
+  "editorial": {
+    "openingHookEndFrame": 72,
+    "setupThenTwist": true,
+    "shotCount": 18,
+    "audioPolicy": "ORIGINAL_SOUND_DESIGN_WITH_SPARSE_KOKORO_VOICEOVER",
+    "soundtrackMood": "low suspense pulses, mostly restrained tonal pads, short glass/foley accents, breathing and decisive mirror hand-contact",
+    "masteringTarget": {
+      "integratedLufsRange": [
+        -16,
+        -14
+      ],
+      "maxTruePeakDbtp": -1
+    },
+    "narration": [
+      {
+        "atFrame": 20,
+        "spoken": "My reflection blinked before I did.",
+        "purpose": "open-anomaly"
+      },
+      {
+        "atFrame": 480,
+        "spoken": "Then it showed me what would happen next.",
+        "purpose": "establish-trust"
+      },
+      {
+        "atFrame": 890,
+        "spoken": "I thought it was trying to warn me.",
+        "purpose": "misdirection"
+      },
+      {
+        "atFrame": 2520,
+        "spoken": "It wasn't scared of something behind me.",
+        "purpose": "flip-interpretation"
+      },
+      {
+        "atFrame": 2650,
+        "spoken": "It was waiting for me to come closer.",
+        "purpose": "final-realization"
+      }
+    ],
+    "editingPrinciple": "Intentional varied durations 3–11s: 3s opening hook, rapid 4–5s action/cup/contact/crossing, longer 9–11s dread and aftermath; holds require meaningful changes in eyes, breath, hands, light or ambience and never freeze the whole composition."
+  },
+  "shots": [
+    {
+      "shotId": "s01-impossible-blink",
+      "startFrame": 0,
+      "endFrame": 72,
+      "durationFrames": 72,
+      "camera": "extreme-close",
+      "storyBeat": "The mirror's eyelids close first while the real hero remains wide-eyed",
+      "actorPerformance": "held-internal-act",
+      "visualEvent": "mirror-blink-early",
+      "lighting": "portrait-cream-eye",
+      "soundCue": "tiny-pulse",
+      "motionPolicy": "MEANINGFUL_INTERNAL_ACTING",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s02-test-the-blink",
+      "startFrame": 72,
+      "endFrame": 192,
+      "durationFrames": 120,
+      "camera": "close",
+      "storyBeat": "Hero blinks; mirror has already opened its eyes, then moves before the next gesture",
+      "actorPerformance": "eye-track-blink",
+      "visualEvent": "reflection-three-beats-ahead",
+      "lighting": "neutral-cool",
+      "soundCue": "soft-glass",
+      "motionPolicy": "MEANINGFUL_INTERNAL_ACTING",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s03-hand-out-of-sync",
+      "startFrame": 192,
+      "endFrame": 360,
+      "durationFrames": 168,
+      "camera": "medium",
+      "storyBeat": "Reflection places palm on the glass before the hero raises a hand",
+      "actorPerformance": "anticipate-lift-hand",
+      "visualEvent": "mirror-hand-precedes",
+      "lighting": "mirror-teal",
+      "soundCue": "skin-glass",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s04-glass-foretells",
+      "startFrame": 360,
+      "endFrame": 504,
+      "durationFrames": 144,
+      "camera": "insert",
+      "storyBeat": "In reflected world a cup tips and shatters; outside it is still upright",
+      "actorPerformance": "reflected-falling-cup",
+      "visualEvent": "cup-future",
+      "lighting": "cold-split",
+      "soundCue": "ghost-ceramic",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s05-the-cup-falls",
+      "startFrame": 504,
+      "endFrame": 600,
+      "durationFrames": 96,
+      "camera": "medium",
+      "storyBeat": "Actual cup starts to tip; hero lunges and saves it just before impact",
+      "actorPerformance": "hero-react-grab",
+      "visualEvent": "cup-save-contact",
+      "lighting": "teal-to-amber",
+      "soundCue": "ceramic-grab",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s06-relief-and-trust",
+      "startFrame": 600,
+      "endFrame": 768,
+      "durationFrames": 168,
+      "camera": "close",
+      "storyBeat": "Hero smiles nervously and sees reflection smile first; a subtle mirrored hand signals follow",
+      "actorPerformance": "uneasy-half-smile",
+      "visualEvent": "double-smiles-first",
+      "lighting": "warm-amber",
+      "soundCue": "heartbeat",
+      "motionPolicy": "MEANINGFUL_INTERNAL_ACTING",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s07-the-warning",
+      "startFrame": 768,
+      "endFrame": 888,
+      "durationFrames": 120,
+      "camera": "medium",
+      "storyBeat": "Reflection goes rigid and stares at the apartment door behind the hero",
+      "actorPerformance": "reflected-panic-point",
+      "visualEvent": "double-points-door",
+      "lighting": "cyan-darkening",
+      "soundCue": "distant-click",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s08-empty-hallway",
+      "startFrame": 888,
+      "endFrame": 1032,
+      "durationFrames": 144,
+      "camera": "wide",
+      "storyBeat": "Hero turns to door: nobody; on mirrored side a long shadow creeps over the floor",
+      "actorPerformance": "hero-turn-freeze",
+      "visualEvent": "shadow-only-in-reflection",
+      "lighting": "cold-dark",
+      "soundCue": "silence-drop",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s09-false-threat",
+      "startFrame": 1032,
+      "endFrame": 1200,
+      "durationFrames": 168,
+      "camera": "insert",
+      "storyBeat": "Hero locks door; mirrored door rattles without the real lock moving",
+      "actorPerformance": "hero-lock",
+      "visualEvent": "mirror-lock-moves",
+      "lighting": "cold-contrast",
+      "soundCue": "metal-rattle",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s10-beckoning",
+      "startFrame": 1200,
+      "endFrame": 1416,
+      "durationFrames": 216,
+      "camera": "close",
+      "storyBeat": "Reflection begs silently with its hand; hero hesitates and leans forward",
+      "actorPerformance": "double-pleading",
+      "visualEvent": "beckon-glass",
+      "lighting": "low-teal",
+      "soundCue": "breath",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s11-beg-for-help",
+      "startFrame": 1416,
+      "endFrame": 1584,
+      "durationFrames": 168,
+      "camera": "close",
+      "storyBeat": "Reflection pounds the glass soundlessly; a dark form approaches its shoulder, outside remains empty",
+      "actorPerformance": "double-pound-glass",
+      "visualEvent": "dark-approach-inside",
+      "lighting": "mirror-saturated",
+      "soundCue": "silent-thuds",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s12-hidden-intent",
+      "startFrame": 1584,
+      "endFrame": 1800,
+      "durationFrames": 216,
+      "camera": "detail",
+      "storyBeat": "For one moment the pleading fingers straighten into a grasping claw, then relax when hero looks",
+      "actorPerformance": "fingers-clench",
+      "visualEvent": "foreshadow-grab",
+      "lighting": "cyan-fade",
+      "soundCue": "high-tone",
+      "motionPolicy": "MEANINGFUL_INTERNAL_ACTING",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s13-hesitation",
+      "startFrame": 1800,
+      "endFrame": 1992,
+      "durationFrames": 192,
+      "camera": "medium",
+      "storyBeat": "Hero steps back, reflection shows despair; hero slowly offers a palm in compassion",
+      "actorPerformance": "hero-reach-internal",
+      "visualEvent": "reach-with-grounded-feet",
+      "lighting": "warm-to-cold",
+      "soundCue": "single-low-note",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s14-the-contact",
+      "startFrame": 1992,
+      "endFrame": 2088,
+      "durationFrames": 96,
+      "camera": "extreme-close",
+      "storyBeat": "Palms meet against glass; surface yields like water. The reflected hand seizes hero's wrist",
+      "actorPerformance": "palms-contact-pull",
+      "visualEvent": "mirror-liquid-grab",
+      "lighting": "teal-flash",
+      "soundCue": "glass-suction",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s15-the-swap",
+      "startFrame": 2088,
+      "endFrame": 2208,
+      "durationFrames": 120,
+      "camera": "dynamic-wide",
+      "storyBeat": "Bodies cross opposite sides of glass with a physically understandable rotation and one decisive cut",
+      "actorPerformance": "hero-pulled-through",
+      "visualEvent": "body-swap",
+      "lighting": "palette-inversion",
+      "soundCue": "impact-bass",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s16-trapped",
+      "startFrame": 2208,
+      "endFrame": 2424,
+      "durationFrames": 216,
+      "camera": "medium",
+      "storyBeat": "Hero now inside glass bangs on it. The other figure outside calmly tests its hands",
+      "actorPerformance": "hero-trapped-pound",
+      "visualEvent": "imposter-straightens",
+      "lighting": "mirror-isolation",
+      "soundCue": "muffled-knocks",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s17-identity-theft",
+      "startFrame": 2424,
+      "endFrame": 2688,
+      "durationFrames": 264,
+      "camera": "close",
+      "storyBeat": "Imposter adjusts hero's jacket, notices the trapped hero, and offers the same knowing smile",
+      "actorPerformance": "imposter-small-smile",
+      "visualEvent": "hero-knocks-behind",
+      "lighting": "cold-warm-split",
+      "soundCue": "footsteps-away",
+      "motionPolicy": "MEANINGFUL_INTERNAL_ACTING",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    },
+    {
+      "shotId": "s18-loop-closes",
+      "startFrame": 2688,
+      "endFrame": 2880,
+      "durationFrames": 192,
+      "camera": "wide",
+      "storyBeat": "Camera drifts back as imposter leaves apartment. Trapped hero is still moving silently inside mirror. The glass waits.",
+      "actorPerformance": "trapped-hand-remains",
+      "visualEvent": "empty-room-glass",
+      "lighting": "dim-teal-end",
+      "soundCue": "final-sustain",
+      "motionPolicy": "FULL_CHARACTER_AND_PROP_MOTION",
+      "qualityGate": "NO_STATIC_SLIDE_OR_RASTER_CHARACTER"
+    }
+  ],
+  "validationIntent": [
+    "assert 18 contiguous nonoverlapping shots 0 through 2880 frames",
+    "check native 1080x1920 per-frame resvg output no text nor embedded source PNG actors",
+    "render contact strips at key beats before whole-film output",
+    "check true arm/leg contact at cup catch and mirror swap",
+    "measured TTS before time locking; VO cannot overlap dialogue/action SFX improperly",
+    "preserve immutable output names and SHA with Windows host review metadata",
+    "do not claim continuous full AV QA from still samples"
+  ],
+  "targetWindowsOutput": "generated/videos/stickman-thriller-mirror-took-my-life-director-v1.mp4",
+  "rights": "All rendered characters, props and scoring generated originally/local; reference videos are study only, not production inputs."
+}

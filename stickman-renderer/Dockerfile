@@ -14,6 +14,8 @@ COPY art ./art
 COPY scripts ./scripts
 COPY src ./src
 COPY test ./test
+# Copy versioned narrative story plans and their validator for real image/build tests.
+COPY films ./films
 COPY library ./library
 COPY server.mjs render-lib.mjs render-hero-art.mjs art-fonts.mjs svg-motion-v1.mjs ./
 RUN node scripts/materialize-art.mjs
