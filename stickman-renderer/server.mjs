@@ -26,6 +26,15 @@ const server=createServer(async(req,res)=>{
     if(req.method==='GET'&&req.url==='/health'){
       return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false,assetLibraryId:assetLibrary.libraryId,libraryVersion:assetLibrary.libraryVersion,approvedRigCount:assetLibrary.assets.filter(a=>a.kind==='character'&&a.status==='approved'&&a.poseRigComplete===true).length});
     }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/film01/premium-v1/preview'){
+      return send(res,200,premiumPreview());
+    }
+    if(req.method==='POST'&&req.url==='/api/v1/stickman/film01/premium-v1/render-frames'){
+      let body='';
+      for await(const part of req){body+=part.toString('utf8');if(body.length>MAX_BODY)return send(res,413,{error:'Too large'});}
+      if(body.trim()&&body.trim()!=='{}')return send(res,400,{error:'Fixed empty JSON only'});
+      return send(res,200,await premiumRender());
+    }
     // Film 01 Phase 2 — bounded original SVG-acting benchmark only.
     // This is NOT the final 120-second film nor any generic arbitrary script route.
     if(req.method==='POST'&&req.url==='/api/v1/stickman/film01/mirror-acting-v1/render-frames'){
