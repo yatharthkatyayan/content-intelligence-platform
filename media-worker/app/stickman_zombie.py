@@ -582,3 +582,50 @@ def render(video_dir: Path):
                 "filePath":f"generated/videos/{OUTPUT_NAME}",**meta}
     finally:
         release_tts_resources()
+
+
+# V1 is immutable. V2 is a stream-copy audio-only revision justified by the
+# measured -27.91 LUFS source and independently positive two-pass preview.
+MASTER_NAME = "stickman-zombie-survival-kokoro-cinematic-mastered-v2.mp4"
+V1_VERIFIED_SHA256 = (
+    "be7c3c8cbc81d18b35ec8251ffac4583a5ac6578cd741d8f0bbdf4e19d9298d8"
+)
+
+
+def master_audio(video_dir: Path):
+    """Only remaster this SHA-verified generated Short, no arbitrary file access."""
+    src = video_dir / OUTPUT_NAME
+    dst = video_dir / MASTER_NAME
+    if not src.is_file():
+        raise FileNotFoundError(f"Required zombie preview is absent: {OUTPUT_NAME}")
+    original = inspect(src)
+    if original["sha256"] != V1_VERIFIED_SHA256:
+        raise RuntimeError("Zombie V1 source hash mismatch; refusing unverified remaster")
+    if dst.exists():
+        final = inspect(dst)
+        if abs(final["durationSeconds"]-original["durationSeconds"])>.12:
+            raise RuntimeError("Existing mastered V2 duration differs from source")
+        return {"status":"ALREADY_PRESENT","filePath":f"generated/videos/{MASTER_NAME}",
+                "sourceSha256":V1_VERIFIED_SHA256,**final}
+
+    # Reuse the exact local worker's established tested EBU-R128 two-pass
+    # master implementation. This copies the H.264 bitstream unchanged.
+    from .main import remaster_video_audio_two_pass
+    with tempfile.TemporaryDirectory(prefix="stickman-zombie-master-",dir=video_dir) as temp:
+        target = Path(temp)/MASTER_NAME
+        source_loudness, mastered_loudness = remaster_video_audio_two_pass(src,target)
+        actual = float(mastered_loudness["input_i"])
+        true_peak = float(mastered_loudness["input_tp"])
+        if not (-18.5 <= actual <= -14.0 and true_peak <= -1.2):
+            raise RuntimeError(
+                f"Zombie audio mastering missed safe loudness/peak gate: {actual}, {true_peak}"
+            )
+        final = inspect(target)
+        if abs(final["durationSeconds"]-original["durationSeconds"])>.12:
+            raise RuntimeError("Audio mastering unexpectedly changed video duration")
+        os.replace(target,dst)
+    return {"status":"MASTERED","filePath":f"generated/videos/{MASTER_NAME}",
+            "sourceSha256":V1_VERIFIED_SHA256,
+            "sourceIntegratedLufs":float(source_loudness["input_i"]),
+            "outputIntegratedLufs":actual,
+            "outputTruePeakDbtp":true_peak,**final}
