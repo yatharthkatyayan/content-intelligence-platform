@@ -40,4 +40,8 @@ Format: vertical 1080x1920, approximate 30–48 seconds, 24fps, H.264/AAC. Styli
 
 ## Status / history
 - Critical visual review **COMPLETE** before this plan.
-- Editorial/script **LOCKED FOR V1** as above; implementation, test, local deployment and actual video **PENDING**.
+- Editorial/script **LOCKED FOR V1** as above.
+- **Implementation staged, NOT deployed:** `media-worker/app/stickman_zombie.py`, `media-worker/app/test_stickman_zombie.py`, local worker route `media-worker/app/main.py`, allowlisted `control-agent/app.py` and its unit test; docs capability index. Uses Kokoro direct, no fallback, and measured per-scene narration/caption windows.
+- **P06 tests/deployment:** PENDING until guarded local updater finishes with healthy SHA. Render output, review.metadata full SHA and viewer sample frames also PENDING. Do not mark accepted ahead of evidence.
+- **Phase read manifest:** 2026-10-18 active branch at initial `b27f51c8d1f42db74670e23117f2ccf2cb751881`; inspected root `AGENTS.md`, `docs/AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, `docs/PHASE_RULES/INDEX.md`, `docs/PHASE_RULES/00_GLOBAL_EXECUTION_CONTRACT.md`, current `docs/STICKMAN_SCRIPT_TO_VIDEO_PIPELINE.md`, `docs/PLATFORM_CAPABILITIES.md`, and `docs/PHASE_RULES/06_RENDER_FINISH_QA.md`. Standalone separate non-anime experiment, owner=current chat, loop 1.
+
