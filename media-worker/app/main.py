@@ -9085,3 +9085,41 @@ def render_local_whiteboard_stickman_comic_v4():
     except Exception as exc:
         fail_media_task(task_id,task_type,started,exc)
         raise
+
+
+# ---------------------------------------------------------------------------
+# Independent original SVG stickman still renderer, not anime production.
+# Exactly one fixed 1080x1920 vector-art benchmark, zero caller options.
+# ---------------------------------------------------------------------------
+@app.post("/api/v1/media/stickman-run-reference/render")
+def render_local_stickman_run_reference():
+    from .stickman_static_proxy import call_stickman
+
+    task_type = "STICKMAN_RUN_STATIC_SVG"
+    task_id, started_at = start_media_task(task_type, subject="RUN zombie vector artwork")
+    try:
+        result = call_stickman("render")
+        complete_media_task(
+            task_id, task_type, started_at, status=result["status"],
+            outputName="stickman-run-reference-svg-benchmark-v1.png",
+            fullSha256=result["sha256"],
+            width=result["width"], height=result["height"],
+            sizeBytes=result["sizeBytes"],
+            poseRigComplete=False,
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        raise
+
+
+@app.get("/api/v1/media/stickman-run-reference/inspect")
+def inspect_local_stickman_run_reference():
+    from .stickman_static_proxy import call_stickman
+    return call_stickman("inspect")
+
+
+@app.get("/api/v1/media/stickman-run-reference/preview")
+def preview_local_stickman_run_reference():
+    from .stickman_static_proxy import call_stickman
+    return call_stickman("preview")
