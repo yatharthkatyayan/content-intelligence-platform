@@ -78,7 +78,7 @@ def storyboard_preview() -> dict:
 def _chunk_file(index: int, root: Path) -> Path:
     if not type(index) is int or not 0<=index<TOTAL_CHUNKS:
         raise ValueError("Film01 chunk index outside controlled range")
-    return root / PART_ROOT / ("part-"+str(index).zfill(3)+".mp4")
+    return root / "videos" / PART_ROOT / ("part-"+str(index).zfill(3)+".mp4")
 
 def _ffprobe(path: Path, duration: float) -> dict:
     task = subprocess.run(
