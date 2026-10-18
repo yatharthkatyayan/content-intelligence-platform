@@ -3442,5 +3442,38 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 app.command_to_call("youtube.analytics.live-preflight", args)
 
+
+    @patch("app.endpoint_request")
+    def test_stickman_v0_local_render_is_bounded_and_has_no_youtube_dependency(
+        self, endpoint,
+    ):
+        self.assertIn("media.stickman-v0.render", app.MUTATING_ACTIONS)
+        self.assertNotIn(
+            "media.stickman-v0.render",
+            app.NEXT_SHORT_START_GUARDED_ACTIONS,
+        )
+        endpoint.return_value = {
+            "httpStatus": 200,
+            "body": {
+                "filePath": "generated/videos/stickman-two-minute-rule-vertical-worker-v1.mp4",
+                "status": "RENDERED",
+            },
+        }
+        actual = app.execute_action("media.stickman-v0.render", {})
+        self.assertEqual("RENDERED", actual["body"]["status"])
+        self.assertEqual(1, endpoint.call_count)
+        call = endpoint.call_args.args[0]
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith("/api/v1/media/stickman-v0/render"))
+        self.assertEqual({}, call.body)
+        for bad in (
+            {"path": "../other.mp4"},
+            {"outputName": "override.mp4"},
+            {"script": "arbitrary"},
+            {"youtubeUpload": True},
+        ):
+            with self.assertRaises(ValueError):
+                app.command_to_call("media.stickman-v0.render", bad)
+
 if __name__ == "__main__":
     unittest.main()

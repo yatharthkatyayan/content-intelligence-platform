@@ -8940,3 +8940,29 @@ def promote_qa_approved_source119_uro_v1_direct_review(
     )
 
 
+
+
+# ---------------------------------------------------------------------------
+# Bounded, original stickman proof-of-concept. Deliberately separate from
+# anime ingestion, queue, recap/highlight rendering and publication.
+# No caller-supplied paths, script, code, URL or output filename.
+# ---------------------------------------------------------------------------
+@app.post("/api/v1/media/stickman-v0/render")
+def render_local_stickman_v0():
+    from .stickman_preview import render_stickman_preview
+
+    task_type = "STICKMAN_V0_PREVIEW"
+    task_id, started_at = start_media_task(task_type, subject="two-minute-rule")
+    try:
+        response = render_stickman_preview(VIDEO_DIR)
+        complete_media_task(
+            task_id, task_type, started_at,
+            status=response["status"],
+            outputName="stickman-two-minute-rule-vertical-worker-v1.mp4",
+            fullSha256=response["sha256"],
+            durationSeconds=response["durationSeconds"],
+        )
+        return response
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        raise
