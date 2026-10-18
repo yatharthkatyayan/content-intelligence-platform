@@ -107,3 +107,10 @@ With Episode 2 P02 assets confirmed ready, use the same cached proxy and dub for
 
 - Actual one **18-second** local CPU `WHISPER_X medium.en` source dub diagnostic requested as [control #4973](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4973) for **942–960s**, one of two already detected absent-WhisperX actor-dialogue windows. GitHub control had reached `CONTENT CONTROL PROCESSING` at checkpoint, but no success/failure/actual transcript receipt yet: **DO NOT present unobserved words as recovered**. The command is a bounded ephemeral `local-media.dub-transcript-window` diagnostic, not a whole-episode cache import, original 2540-word index replacement, deployment, GPU launch, or Java Spring READY submission. No second overlapping repair job launched.
 - Intended second **1308–1332s** bounded diagnostic was NOT acknowledged by a GitHub control receipt (tool request rejected before creation). Existing original audio Groq #978 already supplies hypotheses about Kuroi; avoid creating duplicate speculative controls without checking real listener state and prior issue. No job launch/processing claim for that window.
+
+
+### Consolidated P03 Telegram milestone — delivery independently confirmed
+
+- Consolidated accurate `notification.send` INFO [#4974](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4974) returned **HTTP202 / eventId=1384 / PENDING**, not falsely called delivered at send time.
+- Independent `notification.event` [#4975](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4975) returned **HTTP200 / deliveryStatus=DELIVERED / deliveryAttemptCount=1** at **2026-10-18T16:05:47.571116Z**, no error. Notification distinguishes 46 provisional text substitutions from incomplete P03 READY, and explicitly asks for no new user decision.
+- Scoping of one in-flight 942–960s local medium.en CPU diagnostic [#4973](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4973) unchanged. **No terminal word evidence was received at this checkpoint.**
