@@ -1,0 +1,258 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E01%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B102AE8C4%5D.mkv",
+  "sourceContentId": 86,
+  "sourceFingerprint": "beff7bc3ad083e6b8d235351d93707010e0be344e8a8d88eeecba11c19bd5962",
+  "outputName": "source86-jjk-s02e01-recap-part1-haunted-house-native-square-firstreview-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "recapPartNumber": 1,
+  "recapTotalParts": 4,
+  "recapSeriesTitle": "JJK RECAP",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 636,
+      "sourceEndTimeSeconds": 651,
+      "voiceoverText": "This haunted mansion was supposed to be routine. Then teenage Gojo shows up like subtlety has personally offended him.",
+      "captionText": "This haunted mansion was supposed to be routine. Then teenage Gojo shows up like subtlety has personally offended him.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 5,
+      "sourceEndTimeSeconds": 28,
+      "voiceoverText": "But rewind. Geto starts this story with a warning: he keeps exorcising and swallowing curses, and nobody understands what that does to him.",
+      "captionText": "But rewind. Geto starts this story with a warning: he keeps exorcising and swallowing curses, and nobody understands what that does to him.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 85,
+      "sourceEndTimeSeconds": 113,
+      "voiceoverText": "The immediate case belongs to Utahime and Mei Mei. An abandoned mansion has become a destination for people chasing ghost stories.",
+      "captionText": "The immediate case belongs to Utahime and Mei Mei. An abandoned mansion has become a destination for people chasing ghost stories.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 115,
+      "sourceEndTimeSeconds": 155,
+      "voiceoverText": "After its owner died with his family, visitors began disappearing. Every new rumor sent more people into the same trap.",
+      "captionText": "After its owner died with his family, visitors began disappearing. Every new rumor sent more people into the same trap.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 158,
+      "sourceEndTimeSeconds": 197,
+      "voiceoverText": "Even the people searching for the missing could become victims. So headquarters pays the two sorcerers to find the cause.",
+      "captionText": "Even the people searching for the missing could become victims. So headquarters pays the two sorcerers to find the cause.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 211,
+      "sourceEndTimeSeconds": 235,
+      "voiceoverText": "Outside the house, Utahime barely senses a curse. Which is exactly why walking in feels like a terrible idea.",
+      "captionText": "Outside the house, Utahime barely senses a curse. Which is exactly why walking in feels like a terrible idea.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 240,
+      "sourceEndTimeSeconds": 263,
+      "voiceoverText": "Inside, the rooms look ordinary enough. Mei Mei sends Utahime to search another floor by herself.",
+      "captionText": "Inside, the rooms look ordinary enough. Mei Mei sends Utahime to search another floor by herself.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.48
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 276,
+      "sourceEndTimeSeconds": 305,
+      "voiceoverText": "But the building starts playing tricks. Doors lead somewhere that makes no sense, and Utahime's confidence disappears.",
+      "captionText": "But the building starts playing tricks. Doors lead somewhere that makes no sense, and Utahime's confidence disappears.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 318,
+      "sourceEndTimeSeconds": 355,
+      "voiceoverText": "She thinks she's been upstairs. Mei Mei says she's been on the first floor the whole time. That should be impossible.",
+      "captionText": "She thinks she's been upstairs. Mei Mei says she's been on the first floor the whole time. That should be impossible.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 395,
+      "sourceEndTimeSeconds": 430,
+      "voiceoverText": "Then they recognize the same scattered belongings again. The hallway is repeating, and their marks are everywhere.",
+      "captionText": "Then they recognize the same scattered belongings again. The hallway is repeating, and their marks are everywhere.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 448,
+      "sourceEndTimeSeconds": 489,
+      "voiceoverText": "This isn't an endless maze. A curse is patching different spaces together inside a barrier, the way a broken hallway might loop.",
+      "captionText": "This isn't an endless maze. A curse is patching different spaces together inside a barrier, the way a broken hallway might loop.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 505,
+      "sourceEndTimeSeconds": 544,
+      "voiceoverText": "Utahime notices that the distance between repeated sections keeps changing. If the seams aren't fixed, they might be able to break them.",
+      "captionText": "Utahime notices that the distance between repeated sections keeps changing. If the seams aren't fixed, they might be able to break them.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 547,
+      "sourceEndTimeSeconds": 579,
+      "voiceoverText": "The escape plan? Run in opposite directions at the same moment and force the barrier to hold two impossible paths.",
+      "captionText": "The escape plan? Run in opposite directions at the same moment and force the barrier to hold two impossible paths.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_VIVID",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 13,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 599,
+      "sourceEndTimeSeconds": 631,
+      "voiceoverText": "It's a clever answer. But this story has one more surprise: someone outside is about to solve the problem with overwhelming force.",
+      "captionText": "It's a clever answer. But this story has one more surprise: someone outside is about to solve the problem with overwhelming force.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 14,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 637,
+      "sourceEndTimeSeconds": 655,
+      "voiceoverText": "And that's Gojo's entrance. Part 2 explains why this rescue gets him in trouble, and why Geto sees power very differently.",
+      "captionText": "And that's Gojo's entrance. Part 2 explains why this rescue gets him in trouble, and why Geto sees power very differently.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
