@@ -23,6 +23,28 @@ services:
       retries: 10
 
 
+  # Independent CPU-only SVG/Remotion-art renderer for original stickman stills.
+  # No published host port, no anime queue dependency, no paid GPU.
+  stickman-renderer:
+    image: content-platform-stickman-renderer:local
+    build:
+      context: ./stickman-renderer
+    container_name: content-platform-stickman-renderer
+    restart: unless-stopped
+
+    environment:
+      STICKMAN_OUTPUT_DIR: /app/generated/images
+      STICKMAN_PORT: "8095"
+
+    volumes:
+      - "${CONTENT_PLATFORM_GENERATED_HOST_PATH:-./generated}:/app/generated"
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8095/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
   media-worker:
     image: content-platform-media-worker:local
 
@@ -37,6 +59,7 @@ services:
 
     environment:
       MEDIA_ROOT: /app/generated
+      STICKMAN_RENDERER_BASE_URL: http://stickman-renderer:8095
 
       GEMINI_API_KEY: ${GEMINI_API_KEY}
       GEMINI_API_BASE_URL: ${GEMINI_API_BASE_URL:-https://generativelanguage.googleapis.com}
