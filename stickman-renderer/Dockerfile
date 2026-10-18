@@ -15,7 +15,7 @@ COPY scripts ./scripts
 COPY src ./src
 COPY test ./test
 COPY library ./library
-COPY server.mjs render-lib.mjs render-hero-art.mjs ./
+COPY server.mjs render-lib.mjs render-hero-art.mjs art-fonts.mjs ./
 RUN node scripts/materialize-art.mjs
 
 # Only internal Docker network. The user-facing action is strictly allowlisted

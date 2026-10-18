@@ -19,10 +19,10 @@ const xy=(point)=>point.map(v=>Math.round(v*1000)/1000);
 const arr=p=>Array.isArray(p)&&p.length===2&&p.every(finite);
 
 export const REVIEW_VARIANTS=Object.freeze({
-  run:{name:'stickman-neutral-hero-run-zombie-v0-2.png',width:1080,height:1920},
-  throw:{name:'stickman-neutral-hero-throw-v0-2.png',width:1080,height:1920},
-  bus:{name:'stickman-neutral-hero-missed-bus-v0-2.png',width:1920,height:1080},
-  sheet:{name:'stickman-neutral-hero-pose-sheet-v0-2.png',width:1080,height:1920},
+  run:{name:'stickman-neutral-hero-run-zombie-v0-2-r2.png',width:1080,height:1920},
+  throw:{name:'stickman-neutral-hero-throw-v0-2-r2.png',width:1080,height:1920},
+  bus:{name:'stickman-neutral-hero-missed-bus-v0-2-r2.png',width:1920,height:1080},
+  sheet:{name:'stickman-neutral-hero-pose-sheet-v0-2-r2.png',width:1080,height:1920},
 });
 
 const POSES=Object.freeze({

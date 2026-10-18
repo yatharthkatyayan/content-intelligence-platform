@@ -5,7 +5,7 @@
  *
  * DRAFT_REVIEW_ONLY is intentional: high-fidelity art acceptance is human.
  */
-import {Resvg} from '@resvg/resvg-js';
+import {renderVectorArt,assertComicTextGlyphs} from './art-fonts.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {readFile,mkdir,rename,rm,stat,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -42,6 +42,8 @@ export async function inspectAllPoses() {
 }
 export async function renderPoseSet() {
   const pack=await loadHeroDraft();
+  // Mandatory no-invisible-labels QA before writing any new image.
+  assertComicTextGlyphs();
   await mkdir(ART_PREVIEW_DIR,{recursive:true});
   const results=[];
   for(const key of KEY_SET) {
@@ -52,10 +54,7 @@ export async function renderPoseSet() {
       continue;
     }catch(e){if(e?.code!=='ENOENT')throw e;}
     const content=sceneSVG(pack,key);
-    const png=Buffer.from(new Resvg(content,{
-      fitTo:{mode:'width',value:REVIEW_VARIANTS[key].width},
-      font:{fontFiles:[],loadSystemFonts:true,defaultFontFamily:'DejaVu Sans'}
-    }).render().asPng());
+    const png=Buffer.from(renderVectorArt(content,REVIEW_VARIANTS[key].width).asPng());
     const meta=inspectPng(key,png);
     if(meta.sizeBytes<12000)throw new Error('Pose art frame abnormally empty: '+key);
     const temp=join(ART_PREVIEW_DIR,'.'+REVIEW_VARIANTS[key].name+'.'+randomUUID()+'.tmp');
@@ -83,10 +82,7 @@ export async function previewPose(key) {
   const full=await inspectPose(key);
   const pack=await loadHeroDraft();
   const raw=sceneSVG(pack,key);
-  const thumbnail=Buffer.from(new Resvg(raw,{
-    fitTo:{mode:'width',value:key==='bus'?380:270},
-    font:{fontFiles:[],loadSystemFonts:true,defaultFontFamily:'DejaVu Sans'}
-  }).render().asPng());
+  const thumbnail=Buffer.from(renderVectorArt(raw,key==='bus'?380:270).asPng());
   if(thumbnail.length>120000)throw new Error('Bounded PNG thumbnail exceeds review limit');
   return {...full,previewWidth:key==='bus'?380:270,
     previewHeight:key==='bus'?214:480,previewMimeType:'image/png',
