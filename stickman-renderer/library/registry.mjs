@@ -4,8 +4,9 @@
  */
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {readFile as loadArtFile} from 'node:fs/promises';
-import {assertRigReady,resolveAsset,validateLibrary} from './schema-v1.mjs';
+import {readFile as loadArtFile, realpath} from 'node:fs/promises';
+import {relative as relativePath, isAbsolute} from 'node:path';
+import {assertRigReady,resolveAsset,validateAssetPath,validateLibrary} from './schema-v1.mjs';
 import {assertSceneRenderable,validateScene} from './scenes.mjs';
 
 export const MANIFEST_FILE=resolve(import.meta.dirname,'manifest-v1.json');
@@ -53,13 +54,15 @@ export async function assertApprovedArtFiles(asset, root=resolve(import.meta.dir
   for(const relative of files) {
     // Regex and realpath containment are deliberately both checked:
     // filenames in a manifest are untrusted until validated.
-    const {validateAssetPath}=await import('./schema-v1.mjs');
     validateAssetPath(relative);
     const full=resolve(root,relative);
-    if(!full.startsWith(resolve(root,'art')+'/')) {
+    const artRoot=await realpath(resolve(root,'art'));
+    const resolved=await realpath(full);
+    const within=relativePath(artRoot,resolved);
+    if(isAbsolute(within) || within==='..' || within.startsWith('..'+(process.platform==='win32'?'\\':'/'))) {
       throw new Error('SVG source escapes the artwork root');
     }
-    const svg=await loadArtFile(full,'utf8');
+    const svg=await loadArtFile(resolved,'utf8');
     if(!/^\s*<svg\b/.test(svg) ||
        !/(?:<path\b|<circle\b|<ellipse\b|<rect\b)/.test(svg) ||
        /<script\b|<foreignObject\b|<image\b|javascript:|data:|(?:href|src)\s*=\s*["']https?:\/\//i.test(svg)) {
