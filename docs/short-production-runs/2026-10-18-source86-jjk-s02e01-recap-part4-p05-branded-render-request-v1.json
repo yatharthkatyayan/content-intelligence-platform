@@ -147,30 +147,14 @@
       "type": "NARRATION_OVER_SOURCE",
       "sourceStartTimeSeconds": 1328,
       "sourceEndTimeSeconds": 1338,
-      "voiceoverText": "Toji Fushiguro takes the contract. And that is the real cliffhanger: the strongest students don't know who is coming for Riko.",
-      "captionText": "Toji Fushiguro takes the contract. And that is the real cliffhanger: the strongest students don't know who is coming for Riko.",
+      "voiceoverText": "Toji Fushiguro takes the contract. Gojo thinks nobody can threaten his escort, but the real danger is just getting started. More JJK recaps on Anime Moment Lab.",
+      "captionText": "Toji Fushiguro takes the contract. Gojo thinks nobody can threaten his escort, but the real danger is just getting started. More JJK recaps on Anime Moment Lab.",
       "captionStyle": "EMPHASIS",
       "visual": {
         "type": "VIDEO",
         "framing": "SQUARE_CINEMA",
         "motion": "STATIC",
         "pictureGrade": "PREMIUM_SDR_BOLD",
-        "focusX": 0.5
-      }
-    },
-    {
-      "order": 9,
-      "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 1295,
-      "sourceEndTimeSeconds": 1318,
-      "voiceoverText": "The mission is only beginning. That's the first Hidden Inventory recap—check the next episode on Anime Moment Lab.",
-      "captionText": "The mission is only beginning. That's the first Hidden Inventory recap—check the next episode on Anime Moment Lab.",
-      "captionStyle": "NORMAL",
-      "visual": {
-        "type": "VIDEO",
-        "framing": "SQUARE_CINEMA",
-        "motion": "STATIC",
-        "pictureGrade": "PREMIUM_SDR_RICH",
         "focusX": 0.5
       }
     }
