@@ -676,7 +676,10 @@
       "lexicalEvidenceStatus": "DUB_GROQ_ONLY_PARTIALLY_INDEXED_SPEAKER_OVERLAP_UNVERIFIED",
       "nativeWordTimeStatus": "NEEDS_SOURCE_TIMING_IF_SELECTED",
       "pendingBoundedRecoveryIssue": 4977,
-      "pendingRecoveryState": "PROCESSING_NO_TERMINAL_RESULT_YET"
+      "pendingRecoveryState": "TERMINAL_HTTP200_BUT_OVERLAPPING_ACTOR_LEXEMES_UNRESOLVED",
+      "scopedRecoveryOutcome": "14 local medium.en tokens, all essentially existing dialogue; erroneously aligned 'A fascinating class' around 995–998s instead of related phrase ~1006s; do not trust generated clock or suppress Groq-attested extra overlapping actors",
+      "scopedRecoveryArtifact": "docs/transcript-verification/source-87-scoped-dub-recovery-evidence-2026-10-18.json",
+      "lexicalApproval": false
     }
   ],
   "stats": {
