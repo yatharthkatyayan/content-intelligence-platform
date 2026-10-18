@@ -3531,5 +3531,36 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.command_to_call("media.stickman-zombie-v2.master-audio",args)
 
+
+    @patch("app.endpoint_request")
+    def test_whiteboard_stickman_comic_v3_only_fixed_safe_local_render(self, endpoint):
+        self.assertIn("media.stickman-comic-v3.render",app.MUTATING_ACTIONS)
+        self.assertNotIn(
+            "media.stickman-comic-v3.render",
+            app.NEXT_SHORT_START_GUARDED_ACTIONS,
+        )
+        endpoint.return_value={"httpStatus":200,"body":{
+            "status":"RENDERED",
+            "filePath":"generated/videos/stickman-zombie-whiteboard-comic-action-v3.mp4",
+            "visualStyle":"WHITEBOARD_BLACK_INK",
+            "ttsEngine":"kokoro",
+        }}
+        result=app.execute_action("media.stickman-comic-v3.render",{})
+        self.assertEqual("WHITEBOARD_BLACK_INK",result["body"]["visualStyle"])
+        self.assertEqual(1,endpoint.call_count)
+        call=endpoint.call_args.args[0]
+        self.assertEqual("POST",call.method)
+        self.assertTrue(call.url.endswith("/api/v1/media/stickman-comic-v3/render"))
+        self.assertEqual({},call.body)
+        for invalid in (
+            {"script":"override"},
+            {"command":"rm -rf /"},
+            {"path":"../../other.mp4"},
+            {"imageUrl":"https://example.com"},
+            {"uploadToYouTube":True},
+        ):
+            with self.assertRaises(ValueError):
+                app.command_to_call("media.stickman-comic-v3.render",invalid)
+
 if __name__ == "__main__":
     unittest.main()

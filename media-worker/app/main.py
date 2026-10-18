@@ -9011,3 +9011,27 @@ def master_local_stickman_zombie_v2():
     except Exception as error:
         fail_media_task(task_id,kind,started_at,error)
         raise
+
+
+# ---------------------------------------------------------------------------
+# Fixed original stickman whiteboard comic V3. Isolated from episode AI,
+# pre-processing, serialized anime queue, and all publication endpoints.
+# ---------------------------------------------------------------------------
+@app.post("/api/v1/media/stickman-comic-v3/render")
+def render_local_whiteboard_stickman_comic_v3():
+    from .stickman_comic_v3 import render
+
+    kind="STICKMAN_WHITEBOARD_COMIC_V3"
+    task_id,started=start_media_task(kind,subject="zombie-phone-survival-original")
+    try:
+        answer=render(VIDEO_DIR)
+        complete_media_task(
+            task_id,kind,started,status=answer["status"],
+            outputName="stickman-zombie-whiteboard-comic-action-v3.mp4",
+            durationSeconds=answer["durationSeconds"],
+            fullSha256=answer["sha256"],ttsEngine=answer["ttsEngine"],
+        )
+        return answer
+    except Exception as error:
+        fail_media_task(task_id,kind,started,error)
+        raise
