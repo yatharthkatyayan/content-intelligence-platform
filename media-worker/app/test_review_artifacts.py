@@ -13,6 +13,35 @@ from app import review_artifacts
 
 class ReviewArtifactTests(unittest.TestCase):
 
+
+    def test_audio_review_failure_categories(self):
+        cases = [
+            ("WhisperX subprocess exited without writing a result payload (childReturnCode=-9)", "ASR_CHILD_NO_RESULT", -9),
+            ("WhisperX subprocess exceeded 7200 seconds and was terminated", "ASR_CHILD_TIMEOUT", None),
+            ("WhisperX alignment returned no timed words", "ASR_NO_TIMED_WORDS", None),
+            ("CUDA out of memory", "ASR_MEMORY_EXHAUSTED", None),
+            ("File model.bin is incomplete", "ASR_MODEL_CACHE_READ_FAILURE", None),
+        ]
+        for message, category, code in cases:
+            with self.subTest(category=category):
+                result = review_artifacts._safe_audio_review_failure(RuntimeError(message))
+                self.assertEqual(result.status_code, 503)
+                self.assertEqual(result.detail["category"], category)
+                self.assertEqual(result.detail["childReturnCode"], code)
+                self.assertFalse(result.detail["audioReviewArtifactPersisted"])
+                self.assertFalse(result.detail["retryRecommendedWithoutRepair"])
+        original = HTTPException(status_code=422, detail="No audio")
+        self.assertIs(review_artifacts._safe_audio_review_failure(original), original)
+
+    def test_audio_review_failure_redacts_sensitive_information(self):
+        error = review_artifacts._safe_audio_review_failure(
+            RuntimeError("Problem at /app/generated/foo.wav https://example.com/path api_key=not-safe token=not-safe")
+        )
+        self.assertNotIn("/app/", error.detail["message"])
+        self.assertNotIn("https://", error.detail["message"])
+        self.assertNotIn("not-safe", error.detail["message"])
+        self.assertLessEqual(len(error.detail["message"]), 300)
+
     def test_review_frames_request_allows_sixty_samples(self):
         request = review_artifacts.ReviewFramesRequest(
             artifactType="GENERATED_VIDEO",
