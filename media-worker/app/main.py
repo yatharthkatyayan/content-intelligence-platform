@@ -9310,3 +9310,53 @@ def render_stickman_film01_mirror_acting_v1():
 def preview_stickman_film01_mirror_acting_v1():
     from .stickman_film01_mirror_benchmark import preview
     return preview()
+
+
+# Original SVG Film01 cinematic 18-shot internal stage.
+# 60 bounded 2s CPU resvg/FFmpeg chunks. No final-film/publication claim.
+@app.get("/api/v1/media/stickman-film01/cinematic-v1/storyboard-preview")
+def preview_stickman_film01_cinema_v1():
+    from .stickman_film01_cinematic import storyboard_preview
+    return storyboard_preview()
+
+
+@app.get("/api/v1/media/stickman-film01/cinematic-v1/status")
+def status_stickman_film01_cinema_v1():
+    from .stickman_film01_cinematic import status
+    return status()
+
+
+@app.post("/api/v1/media/stickman-film01/cinematic-v1/render-next")
+def render_next_stickman_film01_cinema_v1():
+    from .stickman_film01_cinematic import render_next
+    kind = "ORIGINAL_FILM01_SILENT_CINEMATIC_SEGMENT"
+    task_id, started = start_media_task(kind, subject="original-mirror-cinematic-next-two-second-chunk")
+    try:
+        result = render_next()
+        complete_media_task(
+            task_id, kind, started, status=result["status"],
+            outputName="stickman-film01-cinematic-segments-v1",
+            durationSeconds=result.get("completedSeconds", 0),
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, kind, started, error)
+        raise
+
+
+@app.post("/api/v1/media/stickman-film01/cinematic-v1/assemble-internal")
+def assemble_internal_stickman_film01_cinema_v1():
+    from .stickman_film01_cinematic import assemble_internal_silent
+    kind = "ORIGINAL_FILM01_SILENT_CINEMATIC_ASSEMBLY"
+    task_id, started = start_media_task(kind, subject="original-mirror-cinematic-silent-only-checkpoint")
+    try:
+        result = assemble_internal_silent()
+        complete_media_task(
+            task_id, kind, started, status=result["status"],
+            outputName="stickman-film01-cinematic-silent-internal-v1.mp4",
+            fullSha256=result["sha256"],durationSeconds=result["durationSeconds"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, kind, started, error)
+        raise
