@@ -222,6 +222,7 @@ MUTATING_ACTIONS = {
     "media.stickman-v0.render",
     "media.stickman-zombie-v1.render",
     "media.stickman-zombie-v2.master-audio",
+    "media.stickman-comic-v3.render",
     "media.render-repo-file",
     "recap.series.register",
     "publication.prepare",
@@ -4995,6 +4996,15 @@ def command_to_call(
                 "/api/v1/media/visual-finish-benchmark"
             ),
             payload,
+        )
+
+    if action == "media.stickman-comic-v3.render":
+        if args:
+            raise ValueError("Stickman comic V3 accepts no script, paths, URLs, files or options")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-comic-v3/render",
+            {},
         )
 
     if action == "media.stickman-zombie-v2.master-audio":
