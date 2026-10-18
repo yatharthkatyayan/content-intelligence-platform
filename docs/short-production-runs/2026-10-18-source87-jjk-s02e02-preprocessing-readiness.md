@@ -77,3 +77,8 @@ With Episode 2 P02 assets confirmed ready, use the same cached proxy and dub for
 
 - New separate active [JJK S02E02 source87 owner issue #4968](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4968) records authoritative **P02 COMPLETE**/P03 OPEN status, source fingerprint, validation receipts and no-duplicate-processing rule. This is not owner transfer of source86/source119 media.
 - **Final phase disposition:** user-requested original English-dub audio and video preprocessing already finished and are independently verified on the local worker; further work would be P03 **original dub linguistic correction**, not more audio/video preprocessing. Advance to P03 only from the verified indexed WhisperX baseline, preserve clocks and source fingerprint, and require real Spring current verification to reach READY. Status remains `WAITING_FOR_CAPTION_VALIDATION` until that evidence exists.
+
+## P03 consolidated Telegram event — verified DELIVERED
+
+- User-visible milestone was sent **once** as INFO (no artificial user action request) through [control #4971](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4971). Spring returned HTTP202 `eventId=1383,status=PENDING`; **this alone is not delivery**.
+- Independently queried [control #4972](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4972): HTTP200, `eventId=1383,deliveryStatus=DELIVERED,deliveryAttemptCount=1`, delivered **2026-10-18T15:33:59.100764Z**, no last error. Notification explicitly stated correction draft progress and **P03 NOT READY**, separated `HELP / ASK / PERMISSION` as none now, no video publication actions.
