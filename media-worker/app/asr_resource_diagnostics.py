@@ -67,6 +67,8 @@ def audio_asr_runtime_diagnostics() -> dict[str, object]:
         "deviceRequested": os.getenv("WHISPERX_DEVICE", "auto"),
         "computeTypeRequested": os.getenv("WHISPERX_COMPUTE_TYPE", "auto"),
         "batchSizeConfigured": _number(os.getenv("WHISPERX_BATCH_SIZE", "8")),
+        "groqFreeKeyConfigured": bool(os.getenv("GROQ_API_KEY", "").strip()),
+        "dubTranscriptionProviderConfigured": os.getenv("ANIME_DUB_TRANSCRIPTION_PROVIDER", "local_whisperx").strip().lower(),
         "cgroupMemoryLimitBytes": memory_limit,
         "cgroupMemoryCurrentBytes": memory_usage,
         "cgroupMemoryPeakBytes": peak,
