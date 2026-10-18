@@ -1417,6 +1417,16 @@ def _safe_audio_review_failure(error: Exception) -> HTTPException:
 
 
 
+
+@router.get("/api/v1/media/review/asr-runtime-diagnostics")
+def review_audio_asr_runtime_diagnostics():
+    # Read-only Linux memory metadata; no model imports or ASR, media untouched.
+    from .asr_resource_diagnostics import audio_asr_runtime_diagnostics
+
+    return audio_asr_runtime_diagnostics()
+
+
+
 @router.post(
     "/api/v1/media/review/audio-transcript",
     response_model=ReviewAudioTranscriptResponse,
