@@ -363,6 +363,7 @@ function Test-PlatformStackHealthy {
     return (
         (Test-ContainerRunning "content-platform-postgres") -and
         (Test-ContainerRunning "content-platform-media-worker") -and
+        (Test-ContainerRunning "content-platform-stickman-renderer") -and
         $bridgeReady -and
         (Test-ContainerRunning "content-platform-api") -and
         (Test-ContainerRunning "content-platform-control-agent") -and
@@ -570,6 +571,7 @@ function Start-PlatformStackFromStableImages {
         }
 
         $applicationArgs += @(
+            "stickman-renderer",
             "media-worker",
             "content-api",
             "content-control-agent"
@@ -635,6 +637,10 @@ $apiRollback = "content-platform-api:rollback"
 $mediaCandidate = "content-platform-media-worker:candidate-$shortSha"
 $mediaStable = "content-platform-media-worker:local"
 $mediaRollback = "content-platform-media-worker:rollback"
+
+$stickmanCandidate = "content-platform-stickman-renderer:candidate-$shortSha"
+$stickmanStable = "content-platform-stickman-renderer:local"
+$stickmanRollback = "content-platform-stickman-renderer:rollback"
 
 $bridgeCandidate = "content-platform-media-bridge:candidate-$shortSha"
 $bridgeStable = "content-platform-media-bridge:local"
@@ -824,14 +830,40 @@ Invoke-Checked "docker" @(
     "test_app"
 )
 
+# V1 original-art renderer is an independent service. Build it using the
+# SAME local updater safety gate and test BEFORE changing stable tags.
+# No Chrome browser or paid GPU is required for the static image phase.
+if (Test-CanReuseDeployedComponentImage "stickman-renderer" $stickmanStable) {
+    Write-UpdaterLog "stickman SVG renderer unchanged; reusing tested image"
+    Invoke-Checked "docker" @("tag", $stickmanStable, $stickmanCandidate)
+}
+else {
+    Write-UpdaterLog "building standalone stickman SVG/Remotion still renderer candidate $shortSha"
+    Invoke-Checked "docker" @(
+        "build",
+        "-t", $stickmanCandidate,
+        (Join-Path $deployRepo "stickman-renderer")
+    )
+}
+
+Write-UpdaterLog "running local stickman SVG vector render/geometry tests"
+Invoke-Checked "docker" @(
+    "run", "--rm",
+    "--entrypoint", "npm",
+    $stickmanCandidate,
+    "run", "check"
+)
+
 $controlRollbackAvailable = Save-RollbackImage $controlStable $controlRollback "content-platform-control-agent"
 $apiRollbackAvailable = Save-RollbackImage $apiStable $apiRollback "content-platform-api"
 $mediaRollbackAvailable = Save-RollbackImage $mediaStable $mediaRollback "content-platform-media-worker"
+$stickmanRollbackAvailable = Save-RollbackImage $stickmanStable $stickmanRollback "content-platform-stickman-renderer"
 $bridgeRollbackAvailable = Save-RollbackImage $bridgeStable $bridgeRollback "content-platform-media-bridge"
 
 Invoke-Checked "docker" @("tag", $controlCandidate, $controlStable)
 Invoke-Checked "docker" @("tag", $apiCandidate, $apiStable)
 Invoke-Checked "docker" @("tag", $mediaCandidate, $mediaStable)
+Invoke-Checked "docker" @("tag", $stickmanCandidate, $stickmanStable)
 Invoke-Checked "docker" @("tag", $bridgeCandidate, $bridgeStable)
 
 try {
@@ -868,6 +900,9 @@ catch {
     if ($mediaRollbackAvailable) {
         Invoke-Checked "docker" @("tag", $mediaRollback, $mediaStable)
     }
+    if ($stickmanRollbackAvailable) {
+        Invoke-Checked "docker" @("tag", $stickmanRollback, $stickmanStable)
+    }
 
     if ($bridgeRollbackAvailable) {
         Invoke-Checked "docker" @("tag", $bridgeRollback, $bridgeStable)
@@ -897,6 +932,7 @@ finally {
         $controlCandidate,
         $apiCandidate,
         $mediaCandidate,
+        $stickmanCandidate,
         $bridgeCandidate
     )) {
         & docker image rm $image 2>$null | Out-Null
