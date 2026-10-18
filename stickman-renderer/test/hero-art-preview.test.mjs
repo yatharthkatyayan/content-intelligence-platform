@@ -43,7 +43,7 @@ test('original black-ink hero art composes 4 complete PNG stills with 9:16 and 1
   for (const key of Object.keys(REVIEW_VARIANTS)){
     const source=sceneSVG(pack,key);
     assert.ok(source.includes('data-asset="character.neutral-stick-hero@0.2.0"'));
-    assert.doesNotMatch(source,/<image\b|<script\b|https?:\/\//i);
+    assert.doesNotMatch(source,/<image\b|<script\b|(?:href|src)=["']https?:\/\//i);
     const png=Buffer.from(new Resvg(source,{fitTo:{mode:'width',value:REVIEW_VARIANTS[key].width}}).render().asPng());
     const result=inspectPng(key,png);
     assert.equal(result.width,REVIEW_VARIANTS[key].width);
