@@ -10,7 +10,7 @@ test('premium POC is four seconds of original no-text dimensional vectors',()=>{
    assert.match(s,/data-character="mirror-double"/);
    assert.match(s,/data-part="jacket"/);
    assert.match(s,/data-part="head"/);
-   assert.doesNotMatch(s,/<(?:text|image|script|foreignObject|use)\\b/i);
+   assert.doesNotMatch(s,/<(?:text|image|script|foreignObject|use)\b/i);
    assert.equal(premiumSceneSVG(i),s);
  }
  assert.notEqual(premiumSceneSVG(30),premiumSceneSVG(83));
