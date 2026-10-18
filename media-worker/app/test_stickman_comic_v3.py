@@ -26,7 +26,10 @@ class WhiteboardComicTest(unittest.TestCase):
             self.assertEqual((540,960),frame.size)
             self.assertEqual("RGB",frame.mode)
             self.assertEqual(comic.PAPER,frame.getpixel((510,101)))
-            self.assertNotEqual(comic.PAPER,frame.getpixel((60,59)))
+            # Header text paints non-white pixels but one exact glyph pixel
+            # would be font-rasterization dependent on the worker image.
+            title=frame.crop((30,38,220,78))
+            self.assertTrue(any(pixel != comic.PAPER for pixel in title.getdata()))
 
     def test_true_joints_change_even_when_world_camera_is_fixed(self):
         im=Image.new("RGB",(540,960),comic.PAPER)
