@@ -23,6 +23,7 @@ from urllib.request import Request, urlopen
 from whisperx_recovery import recover_window, recovery_status, import_recovery
 from whisperx_episode_job import start_episode, job_status, pause_episode
 from whisperx_scoped_repair import stage_window_result, preview_repair, import_repair
+from subdl_caption_probe import inspect_subdl_cc_archive
 
 
 GITHUB_API_BASE = os.getenv("CONTENT_CONTROL_GITHUB_API_BASE", "https://api.github.com").rstrip("/")
@@ -3725,6 +3726,12 @@ def execute_action(
             action,
             args,
         )
+
+    if action == "local-media.subdl-cc-package-inspect":
+        return {
+            "httpStatus": 200,
+            "body": inspect_subdl_cc_archive(args),
+        }
 
     if action == "local-media.search":
         return {
