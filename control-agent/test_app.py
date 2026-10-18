@@ -2934,6 +2934,37 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
     @patch("app.endpoint_request")
+    @patch.object(app, "repo_file_json")
+    def test_generic_episode_recap_archive_is_guarded_source_manifest_not_analytics(
+        self, repo_file,
+    ):
+        manifest = {
+            "animeTitle": "JJK", "season": 2, "episode": 1,
+            "sourceContentId": 86,
+            "seriesRevision": "jjk-s02e01-hidden-inventory-recap-r1",
+            "files": [
+                {"partNumber": n,
+                 "fileName": f"source86-jjk-s02e01-recap-part{n}-accepted.mp4",
+                 "expectedSha256": "a"*64}
+                for n in range(1, 5)
+            ],
+        }
+        repo_file.return_value = manifest
+        action = "media.episode-recap-archive"
+        self.assertIn(action, app.MUTATING_ACTIONS)
+        self.assertNotIn(action, app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        call = app.command_to_call(
+            action,
+            {"repoFile": "docs/short-production-runs/verified-s02e01-recap-manifest.json"},
+        )
+        self.assertEqual(call.method, "POST")
+        self.assertTrue(call.url.endswith("/api/v1/media/episode-recap/archive"))
+        self.assertEqual(call.body, manifest)
+        for path in ("../../secret.json", "docs/short-production-runs/evil.py",
+                     "https://example.com/manifest.json"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                app.command_to_call(action, {"repoFile": path})
+
     def test_sendai_recap_archive_is_no_arg_local_write_without_analytics(
         self, request,
     ):
