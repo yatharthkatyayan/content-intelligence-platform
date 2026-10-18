@@ -1,0 +1,56 @@
+{
+  "sceneSchemaVersion": 1,
+  "sceneId": "scene.missed-bus-reaction",
+  "storyId": "late-for-bus-everyday-comedy",
+  "format": "landscape",
+  "style": {
+    "assetId": "style.whiteboard-comic",
+    "version": "1.0.0"
+  },
+  "actors": [
+    {
+      "instanceId": "hero",
+      "asset": {
+        "assetId": "character.neutral-stick-hero",
+        "version": "0.1.0"
+      },
+      "pose": "panic-run",
+      "expression": "panic",
+      "position": {
+        "x": 0.31,
+        "y": 0.75
+      },
+      "scale": 1.1,
+      "rotationDeg": 0,
+      "zIndex": 10,
+      "flip": {
+        "x": false
+      }
+    }
+  ],
+  "props": [
+    {
+      "instanceId": "hero-phone",
+      "asset": {
+        "assetId": "prop.handheld-phone",
+        "version": "0.1.0"
+      },
+      "position": {
+        "x": 0.33,
+        "y": 0.55
+      },
+      "scale": 0.24,
+      "rotationDeg": 0,
+      "zIndex": 15
+    }
+  ],
+  "camera": {
+    "shot": "comedy-reaction",
+    "allowPanZoomOnly": false
+  },
+  "qualityGate": {
+    "status": "PENDING_POSE_ART",
+    "comparisonAssetId": "reference.run-zombie-comic",
+    "comparisonVersion": "1.0.0"
+  }
+}
