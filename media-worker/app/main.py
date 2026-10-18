@@ -9181,3 +9181,56 @@ def inspect_local_stickman_run_reference():
 def preview_local_stickman_run_reference():
     from .stickman_static_proxy import call_stickman
     return call_stickman("preview")
+
+
+# ---------------------------------------------------------------------------
+# Isolated, original SVG layered-hero art pose review: STILL PNGs ONLY.
+# Existing anime media queue / YouTube publication remain unchanged.
+# ---------------------------------------------------------------------------
+@app.post("/api/v1/media/stickman-hero-art/render")
+def render_local_stickman_layered_hero_art():
+    from .stickman_pose_proxy import call_hero_pose
+
+    kind = "STICKMAN_ORIGINAL_ART_POSES_DRAFT"
+    task_id, started = start_media_task(kind, subject="neutral-hero-multi-story-draft-0.2")
+    try:
+        result = call_hero_pose("render")
+        complete_media_task(
+            task_id, kind, started, status=result["status"],
+            outputName="stickman-neutral-hero-pose-sheet-v0-2.png",
+            count=result["count"], poseRigComplete=False,
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, kind, started, error)
+        raise
+
+
+@app.get("/api/v1/media/stickman-hero-art/inspect")
+def inspect_local_stickman_layered_hero_art():
+    from .stickman_pose_proxy import call_hero_pose
+    return call_hero_pose("inspect")
+
+
+@app.get("/api/v1/media/stickman-hero-art/preview-run")
+def preview_local_stickman_layered_hero_run():
+    from .stickman_pose_proxy import call_hero_pose
+    return call_hero_pose("preview-run")
+
+
+@app.get("/api/v1/media/stickman-hero-art/preview-throw")
+def preview_local_stickman_layered_hero_throw():
+    from .stickman_pose_proxy import call_hero_pose
+    return call_hero_pose("preview-throw")
+
+
+@app.get("/api/v1/media/stickman-hero-art/preview-bus")
+def preview_local_stickman_layered_hero_bus():
+    from .stickman_pose_proxy import call_hero_pose
+    return call_hero_pose("preview-bus")
+
+
+@app.get("/api/v1/media/stickman-hero-art/preview-sheet")
+def preview_local_stickman_layered_hero_sheet():
+    from .stickman_pose_proxy import call_hero_pose
+    return call_hero_pose("preview-sheet")
