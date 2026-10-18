@@ -643,12 +643,20 @@
     {
       "startWordIndex": 349,
       "endWordIndex": 389,
-      "source": "opening theme/title-card from Pass1; not actor captions"
+      "source": "opening theme/title-card from Pass1; not actor captions",
+      "p03NonActorAudioLexicalDecision": "EVIDENCE_SUPPORTED_ORIGINAL_SOURCE_OPENING_OR_ENDING_SONG_NOT_ENGLISH_ACTOR_DIALOGUE",
+      "proof": "Original 204.7–235.7 source opening-theme imagery and older first-pass episode-level music classification; does not mean silent video.",
+      "originalRawIndexesSuppressedOnlyFromActorCaptionWorkingPreview": true,
+      "finalWholeEpisodeLexicalApproval": false
     },
     {
       "startWordIndex": 2436,
       "endWordIndex": 2489,
-      "source": "ending song credits imagery control #4970; decoder lyric hallucination; distinct from true preview words >=2490"
+      "source": "ending song credits imagery control #4970; decoder lyric hallucination; distinct from true preview words >=2490",
+      "p03NonActorAudioLexicalDecision": "EVIDENCE_SUPPORTED_ORIGINAL_SOURCE_OPENING_OR_ENDING_SONG_NOT_ENGLISH_ACTOR_DIALOGUE",
+      "proof": "Actual original source proxy ending credits imagery #4970 from 1342–1418, raw unintelligible pseudo-English ASR lyrics, cached alternate dub transcript distinct from episode actor speech; raw idx2490 resumes real preview voice 1420.608s.",
+      "originalRawIndexesSuppressedOnlyFromActorCaptionWorkingPreview": true,
+      "finalWholeEpisodeLexicalApproval": false
     }
   ],
   "unindexedActualDubUtteranceCandidates": [
@@ -969,5 +977,20 @@
     "sourceEvidence": "#978 original full dub, #5022 opening, source episode contextual references, narrow classroom Groq #5020",
     "remainingSpecificOpenPhonetic": "Fwoo/hyoi index425-428 and other authentic actor speech; no Spring READY",
     "note": "Changes are source-grounded P03 working corrections only. Wording for all 2540 raw words plus unindexed actor inventory not fully approved."
+  },
+  "latestMusicDialogueSeparation": {
+    "sourceRawWordsPreserved": true,
+    "openingRawIndices": [
+      349,
+      389
+    ],
+    "closingRawIndices": [
+      2436,
+      2489
+    ],
+    "actorPreviewRestart": 2490,
+    "openingEvidence": "Source87 Pass1 + source opening theme chronology",
+    "closingEvidence": "Original episode analysis proxy #4970 and credits/song context",
+    "status": "SOURCE_VIDEO_SUPPORTED_NON_ACTOR_ASR_QUARANTINE_P03_DRAFT_NOT_SPRING_VERIFIED"
   }
 }
