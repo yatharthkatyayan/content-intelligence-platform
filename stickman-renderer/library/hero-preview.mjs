@@ -82,7 +82,7 @@ async function readLayer(relativePath, root) {
     throw new Error('Art asset resolves outside approved art folder');
   }
   const xml=await readFile(actual,'utf8');
-  if (/<!--|<script\b|<foreignObject\b|<image\b|<use\b|<!DOCTYPE|<!ENTITY|https?:\/\/|url\s*\(/i.test(xml)) {
+  if (/<!--|<script\b|<foreignObject\b|<image\b|<use\b|<!DOCTYPE|<!ENTITY|(?:href|src)\s*=\s*["']https?:\/\/|url\s*\(/i.test(xml)) {
     throw new Error('Unsafe SVG layer: '+relativePath);
   }
   const m=xml.match(/^\s*<svg\b[^>]*viewBox="0 0 (\d+) (\d+)"[^>]*>([\s\S]*?)<\/svg>\s*$/);
