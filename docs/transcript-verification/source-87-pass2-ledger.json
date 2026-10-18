@@ -1,0 +1,630 @@
+{
+  "version": "source-87-pass2-contextual-audio-asr-reconciliation-v1",
+  "sourceContentId": 87,
+  "pass": 2,
+  "status": "IN_PROGRESS_NOT_SPRING_READY",
+  "capturedAt": "2026-10-18",
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "transcriptionConfigFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
+  "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1",
+  "authoritativeWordCount": 2540,
+  "authoritativeClockEngine": "WHISPER_X",
+  "authoritativeClockModel": "distil-large-v3",
+  "preservedOriginalClockAndIndexes": true,
+  "sourceEvidence": [
+    {
+      "kind": "CACHED_ORIGINAL_DUB_SECOND_ASR",
+      "controlIssue": 978,
+      "engine": "GROQ_WHISPER",
+      "language": "en",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "role": "independent decoder on same original English dub; second opinion only, timing NOT authoritative"
+    },
+    {
+      "kind": "AUTHORITATIVE_ASR_CONTEXT",
+      "controlIssue": 4960,
+      "engine": "WHISPER_X",
+      "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1",
+      "role": "unchanged word and timing base"
+    },
+    {
+      "kind": "EXTERNAL_JAPANESE_AUDIO_ENGLISH_SUBTITLE_CONTEXT",
+      "url": "https://subs.yakuaru.com/books/jujutsu-kaisen/page/e26-hidden-inventory-2",
+      "role": "speaker/scene/canon cross-check; NOT evidence of exact English-dub actor words"
+    },
+    {
+      "kind": "EXTERNAL_TRANSLATED_SUBTITLE_CONTEXT",
+      "url": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e02&tv-show=jujutsu-kaisen-2020",
+      "role": "supporting scene wording only; several direct lexical contradictions with actual English-dub ASR"
+    },
+    {
+      "kind": "PROVIDER_DUB_METADATA",
+      "url": "https://www.crunchyroll.com/watch/G7PU4MKQ3/hidden-inventory-2",
+      "role": "episode identity and availability, not a retrieved exact English dub closed-caption track"
+    },
+    {
+      "kind": "CANONICAL_CONTEXT",
+      "url": "https://jujutsu-kaisen.fandom.com/wiki/Episode_26",
+      "role": "character spelling/story context, not exact dubbed actor wording"
+    }
+  ],
+  "textualReview": {
+    "comparisonMode": "second independent text-level WhisperX-vs-original-dub-Groq window-by-window comparison, with source-specific external scene references",
+    "intervalSeconds": [
+      0,
+      1435.04
+    ],
+    "indexRange": [
+      0,
+      2539
+    ],
+    "contextComparedWordCount": 2540,
+    "independentlyListenedActualDubAudio": false,
+    "fullUnindexedActorSpeechAuditComplete": false,
+    "lexicalApproval": false,
+    "note": "All indexed words reviewed contextually across contiguous source sections; no claim every original utterance is phonetically confirmed. Source-native audio/CC audition remains outstanding. Do not count this contextual comparison as P03 accepted second pass."
+  },
+  "recheckedCorrectionCandidates": [
+    {
+      "start": 83,
+      "end": 83,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Bayer's; original Groq hears Bayer's.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 302,
+      "end": 306,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "Boat race number one finishes next, not 'finish his next'.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 344,
+      "end": 344,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Megumi; official character spelling.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 409,
+      "end": 409,
+      "status": "CANONICAL_PHONETIC_ONLY",
+      "note": "Shoko canonical; Whisper Shoko-Khan garbled.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 425,
+      "end": 428,
+      "status": "SPELLING_NOT_NATIVE_PHONETICALLY_VERIFIED",
+      "note": "The dub ASRs render Shoko's mannerisms differently; official spelling fwoo/hyoi, native syllables not independently auditioned.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 444,
+      "end": 445,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "You scum; Whisper erroneously contracted You are.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 446,
+      "end": 460,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "If you think, actor wording corroborated by second English-dub ASR.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 466,
+      "end": 466,
+      "status": "CANONICAL_PHONETIC_ONLY",
+      "note": "Riko; original English-dub recognizers hear Rico (same pronunciation).",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 491,
+      "end": 497,
+      "status": "REOPEN_AUDIO_DISAGREEMENT",
+      "note": "Pass1 proposed crazy bangs, but BOTH WhisperX and Groq read crazy things; Japanese subtitle context names bangs. Do not assert actor spoke bangs without actual dub/CC.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 519,
+      "end": 525,
+      "status": "REOPEN_AUDIO_DISAGREEMENT",
+      "note": "Pass1 proposed riding; BOTH WhisperX and Groq read writing, translated subtitles favor riding. Homophone may be genuine ASR error; exact actor audio unresolved.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 533,
+      "end": 533,
+      "status": "CONTEXT_ONLY",
+      "note": "Crazy Bang's/Bangs' spelling follows nickname but no exact dubbed punctuation speech exists.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 557,
+      "end": 557,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "This brat is more aggressive, Whisper heard Brad.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 758,
+      "end": 758,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Riko Amanai not uppercase RICO.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 771,
+      "end": 771,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Satoru spelling.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 810,
+      "end": 810,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Riko name.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 877,
+      "end": 877,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Suguru name.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 904,
+      "end": 904,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Mei name.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 918,
+      "end": 918,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Satoru name.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 921,
+      "end": 921,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Riko name.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 927,
+      "end": 927,
+      "status": "DUB_ASR_AND_CONTEXT_CORROBORATED",
+      "note": "Exorcised vs exercised, curse context + original Groq.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 974,
+      "end": 974,
+      "status": "CANONICAL_AUDIO_PRONUNCIATION_UNRESOLVED",
+      "note": "Amanai name; Groq hears Amun-Ai.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1008,
+      "end": 1008,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Satoru name.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1026,
+      "end": 1026,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "I told you not to follow me, not he told you.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1046,
+      "end": 1046,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "I even asked her, not he even asked.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1098,
+      "end": 1101,
+      "status": "CANONICAL_WITH_ASR_VARIANT",
+      "note": "Jujutsu High; Groq phonetically garbles Juju too high; neither ASR exact spelling.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1153,
+      "end": 1154,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "Worst case, not worse case.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1181,
+      "end": 1181,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Satoru Gojo.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1290,
+      "end": 1290,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "That time limit, not their.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1319,
+      "end": 1320,
+      "status": "DUB_ASR_CORROBORATED_OVERLAPPING_ANNOUNCER",
+      "note": "Lost his balance, doubled his its by Whisper; race voice overlaps dub.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1325,
+      "end": 1328,
+      "status": "DUB_ASR_CORROBORATED_OVERLAPPING_ANNOUNCER",
+      "note": "Number two is passing him; duplicate is passing from Whisper.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1419,
+      "end": 1420,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "In front and behind not in front end and.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1491,
+      "end": 1491,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Shikigami user.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1492,
+      "end": 1492,
+      "status": "NEW_PASS2_CORRECTION_DUB_ASR_PLUS_SUBTITLE",
+      "candidateVerifiedWords": [
+        "Add"
+      ],
+      "note": "WhisperX Had his youth, but original dubbed Groq reads Add his youth, and supporting translated subtitle uses Add his youth. No changed word timing.",
+      "pass1Status": "RANGE_NOT_IDENTICAL_TO_PASS1",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1596,
+      "end": 1596,
+      "status": "CANONICAL_DUB_ASR_PHONETIC_VARIANT",
+      "note": "Tasuke official spelling; Groq hears Tosuke, not independent spell authority.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1602,
+      "end": 1602,
+      "status": "CANONICAL_DUB_ASR_PHONETIC_VARIANT",
+      "note": "Tasuke official spelling; Groq Tosuke.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1610,
+      "end": 1612,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "Parents spent all their time and money, not I'm in and.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1634,
+      "end": 1634,
+      "status": "CANONICAL_DUB_ASR_PHONETIC_VARIANT",
+      "note": "Tasuke official spelling; Groq Tosuke.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1753,
+      "end": 1754,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "Long lashes, not tall clashes.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1839,
+      "end": 1840,
+      "status": "CONTEXT_DUB_ASR_CORROBORATED",
+      "note": "Classmates instead of class gates.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1876,
+      "end": 1876,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Jujutsu High, not Jiu-Jitsu.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1882,
+      "end": 1884,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "You don't really want your friends caught up..., Whisper duplicate inversion.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 1991,
+      "end": 1991,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Riko name.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 2001,
+      "end": 2001,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Gojo name.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 2028,
+      "end": 2028,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Shikigami term.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 2052,
+      "end": 2052,
+      "status": "CANONICAL_AND_DUB_ASR_CORROBORATED",
+      "note": "Amanai name.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 2095,
+      "end": 2096,
+      "status": "CANONICAL_PHONETIC_VARIANT",
+      "note": "Jujutsu sorcerers, original Groq transcribes Chichitu's, not exact phonetics.",
+      "pass1Status": "PASS1_VERIFIED_CORRECTED",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 2377,
+      "end": 2377,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "Pain in the you-know-what.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 2430,
+      "end": 2430,
+      "status": "DUB_ASR_OMITTED_TOKENS_CANDIDATE",
+      "note": "Groq recovers to do it, but native inserted word onset/clocks need later P05.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
+      "start": 2532,
+      "end": 2532,
+      "status": "DUB_ASR_CORROBORATED",
+      "note": "How old are you, not how old I'm you; later speaker name remains unresolved.",
+      "pass1Status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "originalIndexedWords": "see immutable source87 Spring verification-context control #4960",
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    }
+  ],
+  "reopenedFirstPassConflicts": [
+    {
+      "startWordIndex": 491,
+      "endWordIndex": 497,
+      "reason": "Japanese-subtitle crazy bangs vs BOTH English dubbed ASRs crazy things; Pass1 previously labeled VERIFIED, must not trust dub adjective absent direct audio/CC."
+    },
+    {
+      "startWordIndex": 519,
+      "endWordIndex": 525,
+      "reason": "Both English dubbed ASRs writing versus translated-subtitle riding. Homophone context suggests riding but original source not yet audibly confirmed."
+    },
+    {
+      "startWordIndex": 425,
+      "endWordIndex": 428,
+      "reason": "Fwoo/hyoi phonetics differ across sources and translated subtitle; form is only provisional."
+    },
+    {
+      "startWordIndex": 1731,
+      "endWordIndex": 1840,
+      "reason": "Overlapping Riko classroom group speech and source-original Groq-unindexed words, some missing from WhisperX; no guessable final text without actor evidence."
+    },
+    {
+      "startWordIndex": 2436,
+      "endWordIndex": 2489,
+      "reason": "Song/credits produces nonsensical decoder lyrics. Do not present as dubbed dialogue; exact nonactor filter needs final scoped proof."
+    }
+  ],
+  "unindexedDubActorSpeechCandidates": [
+    {
+      "startTimeSeconds": 947.8,
+      "endTimeSeconds": 954.9,
+      "speakerContext": "Riko school entrance, peers and Gojo",
+      "reason": "WhisperX has a gap until idx1731 at t954.9; English-dub Groq #978 detects multi-speaker Riko boyfriend/cousin conversation before this. Need original dub CC/utterance and speaker validation; no WhisperX word indexes to overwrite.",
+      "candidateSummary": "Classmates ask about Riko's boyfriend; Riko calls him her cousin; Gojo is teased.",
+      "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+    },
+    {
+      "startTimeSeconds": 1314.5,
+      "endTimeSeconds": 1327.7,
+      "speakerContext": "Gojo technique-failure aftermath / Kuroi message",
+      "reason": "After WhisperX Gojo line idx2432 ending around 1310.6, English-dub Groq #978 detects actor lines about disbelief and Kuroi being taken. No corresponding immutable WhisperX actor word indexes; do not pass over as music.",
+      "candidateSummary": "Reaction to Gojo's failure, message from Kuroi, interrupted warning about Kuroi.",
+      "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+    }
+  ],
+  "partiallyIndexedOverlappingDubSpeechCandidates": [
+    {
+      "startTimeSeconds": 990,
+      "endTimeSeconds": 1005,
+      "speakerContext": "Riko classroom crowd and teacher addressing Gojo",
+      "reason": "Original English-dub Groq #978 contains additional overlapping crowd banter after Gojo offers his phone number that raw WhisperX omits/collapses; sampled school frames #4969 confirm the group scene. Existing source indexes 1805-1840 are partially populated so this is a partial/overlap omission, not wholly unindexed.",
+      "candidateSummary": "Students react to Gojo's contact information, tease the teacher about younger men, and the teacher responds.",
+      "lexicalEvidenceStatus": "DUB_GROQ_ONLY_PARTIALLY_INDEXED_SPEAKER_OVERLAP_UNVERIFIED",
+      "nativeWordTimeStatus": "NEEDS_SOURCE_TIMING_IF_SELECTED"
+    }
+  ],
+  "sourceCaptionHardGate": {
+    "currentSpringVerification": "HTTP404_NO_CURRENT_FULL_EPISODE_VERIFICATION",
+    "firstPass": "CONTIGUOUS_CONTEXT_REVIEW_0_2539_WITH_45_AMBIGUITIES",
+    "secondPass": "CONTEXTUAL_RECONCILIATION_ONLY_NATIVE_ACTOR_DUB_NOT_FULLY_ADJUDICATED",
+    "verifiedEffectiveTranscriptPersisted": false,
+    "sourceClipCaptionPublishable": false,
+    "whisperxTimestampRewriteAllowed": false,
+    "springVerificationSubmissionAuthorized": false,
+    "next": "Independently corroborate unindexed original-dub spoken phrases at 947.8-954.9s and 1314.5-1327.7s and crowd 990-1005s, resolve first-pass contradictions, then finish complete evidence-supported second pass and Spring READY readback."
+  }
+}
