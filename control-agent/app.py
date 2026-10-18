@@ -224,6 +224,7 @@ MUTATING_ACTIONS = {
     "media.stickman-zombie-v2.master-audio",
     "media.stickman-comic-v3.render",
     "media.stickman-comic-v4.render",
+    "media.stickman-run-reference.render",
     "media.render-repo-file",
     "recap.series.register",
     "publication.prepare",
@@ -4997,6 +4998,31 @@ def command_to_call(
                 "/api/v1/media/visual-finish-benchmark"
             ),
             payload,
+        )
+
+    if action == "media.stickman-run-reference.render":
+        if args:
+            raise ValueError("Stickman RUN still accepts no script, path, URL or options")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-run-reference/render",
+            {},
+        )
+
+    if action == "media.stickman-run-reference.inspect":
+        if args:
+            raise ValueError("Stickman still inspection accepts no options")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-run-reference/inspect",
+        )
+
+    if action == "media.stickman-run-reference.preview":
+        if args:
+            raise ValueError("Stickman still preview accepts no options")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-run-reference/preview",
         )
 
     if action == "media.stickman-comic-v4.render":
