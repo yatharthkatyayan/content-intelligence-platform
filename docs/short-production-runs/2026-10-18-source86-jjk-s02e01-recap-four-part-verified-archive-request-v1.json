@@ -1,0 +1,29 @@
+{
+  "animeTitle": "JJK",
+  "season": 2,
+  "episode": 1,
+  "sourceContentId": 86,
+  "seriesRevision": "jjk-s02e01-hidden-inventory-recap-r1",
+  "files": [
+    {
+      "partNumber": 1,
+      "fileName": "source86-jjk-s02e01-recap-part1-haunted-house-native-square-firstreview-v1.mp4",
+      "expectedSha256": "13c945ccf303a6b6d146d306bf4d1cfea361b1373606642f9fc5c19bf4a48a3a"
+    },
+    {
+      "partNumber": 2,
+      "fileName": "source86-jjk-s02e01-recap-part2-gojo-geto-beliefs-firstreview-v1.mp4",
+      "expectedSha256": "589c2dc42ea66af299a3bdafe6e56301254142bb82b6a54f78e7c7ec8745a372"
+    },
+    {
+      "partNumber": 3,
+      "fileName": "source86-jjk-s02e01-recap-part3-star-plasma-riko-firstreview-v1.mp4",
+      "expectedSha256": "5cc1509e7f26c862d94971474224260ad6eb3849dcd22edc86f5e8c47af2416e"
+    },
+    {
+      "partNumber": 4,
+      "fileName": "source86-jjk-s02e01-recap-part4-toji-contract-finale-firstreview-v1.mp4",
+      "expectedSha256": "d052a9eef728cef6c22e397361deb4fb8b9cc178ea00ec554d2ffea27d657d66"
+    }
+  ]
+}
