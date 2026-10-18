@@ -2598,8 +2598,20 @@
       "Episode 26 subtitle/script references around 378-443s corroborate the scene order, 'Huh?! Listen up!', school/Jujutsu High context, and Riko Amanai spelling; they are supporting lexical/context evidence only and differ from the English dub in several lines.",
       "Episode 26 transcript/subtitle references around 446-535s were used only as supporting lexical/context evidence; where they conflict with both WhisperX and Groq English-dub wording, the two ASR streams were not silently overridden.",
       "Episode 26 English transcript/subtitle references were used as supporting lexical/context evidence for the 557-614s school-search/Toji phone-call block; WhisperX timing/indexes remain authoritative.",
-      "2026-10-18: current 2540-word immutable WhisperX #4960 and episode contextual transcript https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e02&tv-show=jujutsu-kaisen-2020; subtitle translation is NOT proven to be exact English dub. Official episode identity https://www.crunchyroll.com/watch/G7PU4MKQ3/hidden-inventory-2 . No source audio claimed auditioned."
-    ]
+      "2026-10-18: current 2540-word immutable WhisperX #4960 and episode contextual transcript https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e02&tv-show=jujutsu-kaisen-2020; subtitle translation is NOT proven to be exact English dub. Official episode identity https://www.crunchyroll.com/watch/G7PU4MKQ3/hidden-inventory-2 . No source audio claimed auditioned.",
+      "Original English dub second-opinion Groq stored GitHub issue #978 (2604 words) differs from Japanese-subtitle scripts and should take precedence as acoustic evidence when resolving variant-specific words; confidence remains non-final unless corroborated. Identified two concrete unindexed real-dialogue candidate windows 947.8–954.9 and 1314.5–1327.7."
+    ],
+    "englishDubSecondOpinion": {
+      "controlIssue": 978,
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "engine": "GROQ_WHISPER",
+      "model": "whisper-large-v3",
+      "audioStreamIndex": 1,
+      "wordCount": 2604,
+      "source": "Original English dub MKV (not translated subtitles, not the low-res proxy). 10 multipart persisted control comments. These phonetic words have approximate/timing-unsafe Groq clocks and do not overwrite the immutable 2540 WhisperX source indexes.",
+      "phaseEvidence": "Independent second ASR corroborates 11 additional lexical repairs and identifies speech missing entirely from indexed WhisperX. It is not a substitute for true dub CC or independently hearing the episode.",
+      "status": "RECONCILED_AS_SECOND_OPINION_NOT_VERIFICATION_PASS"
+    }
   },
   "decisions": [
     {
@@ -3413,12 +3425,15 @@
     {
       "startWordIndex": 1153,
       "endWordIndex": 1154,
-      "status": "PASS1_AMBIGUOUS",
-      "reason": "worst-case vs worse case spelling/acoustics",
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
       "candidateVerifiedWords": [
-        "worst-case,"
+        "worst",
+        "case,"
       ],
-      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Both original English-dub Groq #978 and episode contextual subtitle support worst case rather than WhisperX worse case.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
     },
     {
       "startWordIndex": 1155,
@@ -3460,9 +3475,14 @@
     {
       "startWordIndex": 1290,
       "endWordIndex": 1290,
-      "status": "PASS1_AMBIGUOUS",
-      "reason": "their time limit vs that time limit: exact dub unknown",
-      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "that"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Groq from original dub says that time limit, consistent with external episode subtitle.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
     },
     {
       "startWordIndex": 1291,
@@ -3472,6 +3492,45 @@
     },
     {
       "startWordIndex": 1315,
+      "endWordIndex": 1318,
+      "status": "PASS1_AMBIGUOUS",
+      "reason": "Boat-race voice overlap with duplicative words his its / is passing",
+      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 1319,
+      "endWordIndex": 1320,
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "his"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Groq English dub detects number three lost his balance; WhisperX duplicated his its.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+    },
+    {
+      "startWordIndex": 1321,
+      "endWordIndex": 1324,
+      "status": "PASS1_AMBIGUOUS",
+      "reason": "Boat-race voice overlap with duplicative words his its / is passing",
+      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 1325,
+      "endWordIndex": 1328,
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "is",
+        "passing"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Original dubbed Groq finds number two is passing him, removes duplicate is passing.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+    },
+    {
+      "startWordIndex": 1329,
       "endWordIndex": 1329,
       "status": "PASS1_AMBIGUOUS",
       "reason": "Boat-race voice overlap with duplicative words his its / is passing",
@@ -3485,6 +3544,25 @@
     },
     {
       "startWordIndex": 1417,
+      "endWordIndex": 1418,
+      "status": "PASS1_AMBIGUOUS",
+      "reason": "in front end and behind: split/duplicate words",
+      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 1419,
+      "endWordIndex": 1420,
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "and"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Groq confirms shikigami in front and behind; WhisperX duplicated end and.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+    },
+    {
+      "startWordIndex": 1421,
       "endWordIndex": 1421,
       "status": "PASS1_AMBIGUOUS",
       "reason": "in front end and behind: split/duplicate words",
@@ -3552,10 +3630,22 @@
     },
     {
       "startWordIndex": 1607,
-      "endWordIndex": 1612,
+      "endWordIndex": 1609,
       "status": "PASS1_AMBIGUOUS",
       "reason": "Possible ASR hallucinated I'm in in parents' spending phrase",
       "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 1610,
+      "endWordIndex": 1612,
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "and"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Groq confirms parents spent all their time and money, without ASR-inserted I'm in.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
     },
     {
       "startWordIndex": 1613,
@@ -3596,6 +3686,31 @@
     },
     {
       "startWordIndex": 1752,
+      "endWordIndex": 1752,
+      "status": "PASS1_AMBIGUOUS",
+      "reason": "Such tall clashes likely long lashes, dubbed wording unverified",
+      "candidateVerifiedWords": [
+        "Such",
+        "long",
+        "lashes!"
+      ],
+      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 1753,
+      "endWordIndex": 1754,
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "long",
+        "lashes!"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Groq on original English dub independently detects long lashes; WhisperX tall clashes false homophones.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+    },
+    {
+      "startWordIndex": 1755,
       "endWordIndex": 1757,
       "status": "PASS1_AMBIGUOUS",
       "reason": "Such tall clashes likely long lashes, dubbed wording unverified",
@@ -3696,6 +3811,25 @@
     },
     {
       "startWordIndex": 1879,
+      "endWordIndex": 1881,
+      "status": "PASS1_AMBIGUOUS",
+      "reason": "You don't really You want don't: duplicated and inverted source words",
+      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 1882,
+      "endWordIndex": 1884,
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "want"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Groq original dub confirms don't really want your friends caught up, not duplicated You want don't.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+    },
+    {
+      "startWordIndex": 1885,
       "endWordIndex": 1892,
       "status": "PASS1_AMBIGUOUS",
       "reason": "You don't really You want don't: duplicated and inverted source words",
@@ -3825,6 +3959,25 @@
     },
     {
       "startWordIndex": 2364,
+      "endWordIndex": 2376,
+      "status": "PASS1_AMBIGUOUS",
+      "reason": "Gojo vector explanation and deliberately jocular dub need actor verification",
+      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 2377,
+      "endWordIndex": 2377,
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "in"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Groq original dub detects pain in the you-know-what; WhisperX of was incorrect.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+    },
+    {
+      "startWordIndex": 2378,
       "endWordIndex": 2384,
       "status": "PASS1_AMBIGUOUS",
       "reason": "Gojo vector explanation and deliberately jocular dub need actor verification",
@@ -3838,6 +3991,27 @@
     },
     {
       "startWordIndex": 2419,
+      "endWordIndex": 2429,
+      "status": "PASS1_AMBIGUOUS",
+      "reason": "Failed reverse-cursed technique line garbled/missing verbs",
+      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 2430,
+      "endWordIndex": 2430,
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "to",
+        "do",
+        "it"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Groq original dub recovers omitted to do it in Gojo failed Reverse Cursed Technique line; added words have no native WhisperX per-word clocks.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+    },
+    {
+      "startWordIndex": 2431,
       "endWordIndex": 2435,
       "status": "PASS1_AMBIGUOUS",
       "reason": "Failed reverse-cursed technique line garbled/missing verbs",
@@ -3858,6 +4032,25 @@
     },
     {
       "startWordIndex": 2529,
+      "endWordIndex": 2531,
+      "status": "PASS1_AMBIGUOUS",
+      "reason": "Preview joke about age includes garbled quoted words",
+      "provenance": "WhisperX raw + episode-specific translated script; actor dubbed audio unresolved"
+    },
+    {
+      "startWordIndex": 2532,
+      "endWordIndex": 2532,
+      "status": "PASS1_DUB_ASR_CORROBORATED_CORRECTION",
+      "candidateVerifiedWords": [
+        "are"
+      ],
+      "confidenceStatus": "PHONETIC_SECOND_ASR_CORROBORATED_NOT_FINAL_P03",
+      "sourceAudioEvidence": "original English dub full WAV Groq large-v3 control #978 2026-10-06, versus original WhisperX #4960 (same sourceFingerprint, independent decoder)",
+      "reason": "Groq original dubbed preview joke hears how old are you, not how old I'm you; addressed name remains unsettled.",
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+    },
+    {
+      "startWordIndex": 2533,
       "endWordIndex": 2537,
       "status": "PASS1_AMBIGUOUS",
       "reason": "Preview joke about age includes garbled quoted words",
@@ -3880,9 +4073,29 @@
   ],
   "checkpoint": {
     "completedAt": "2026-10-18",
-    "phase": "PASS1_CONTEXT_SCAN_2540_WORDS_AUDIO_REMAINING",
+    "phase": "PASS1_CONTEXT_PLUS_ENGLISH_DUB_ASR_RECONCILED_FULL_AUDITION_PENDING",
     "nextWordIndex": null,
-    "nextAction": "Corroborate all raw-context-only/AMBIGUOUS spans with genuine English-dub evidence; resolve original actor omitted speech; then independent Pass2 and Spring verification.",
-    "note": "Preserved prior 0-1140. Examined raw 1141-2539; appended 61 ranges including 12 named/term corrections and 19 ambiguities. None represented as direct dub audition."
-  }
+    "nextAction": "Validate two unindexed dubbed-speech windows from original dub, resolve remaining ambiguity, independently finish second pass; do NOT submit Spring P03 READY until satisfied.",
+    "note": "Preserved existing verified and original word timings; used cached original English-dub Groq #978 without any new model call; 11 extra phonetic repairs proposed, 2 omission ranges identified; need original dub direct listening/CC to settle residual cases."
+  },
+  "unindexedActorSpeechCandidates": [
+    {
+      "startTimeSeconds": 947.8,
+      "endTimeSeconds": 954.9,
+      "speakerContext": "Riko school entrance, peers and Gojo",
+      "reason": "WhisperX has a gap until idx1731 at t954.9; English-dub Groq #978 detects multi-speaker Riko boyfriend/cousin conversation before this. Need original dub CC/utterance and speaker validation; no WhisperX word indexes to overwrite.",
+      "candidateSummary": "Classmates ask about Riko's boyfriend; Riko calls him her cousin; Gojo is teased.",
+      "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+    },
+    {
+      "startTimeSeconds": 1314.5,
+      "endTimeSeconds": 1327.7,
+      "speakerContext": "Gojo technique-failure aftermath / Kuroi message",
+      "reason": "After WhisperX Gojo line idx2432 ending around 1310.6, English-dub Groq #978 detects actor lines about disbelief and Kuroi being taken. No corresponding immutable WhisperX actor word indexes; do not pass over as music.",
+      "candidateSummary": "Reaction to Gojo's failure, message from Kuroi, interrupted warning about Kuroi.",
+      "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+    }
+  ]
 }
