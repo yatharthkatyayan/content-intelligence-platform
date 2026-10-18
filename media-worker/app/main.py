@@ -9061,3 +9061,27 @@ def render_local_whiteboard_stickman_comic_v3():
     except Exception as error:
         fail_media_task(task_id,kind,started,error)
         raise
+
+
+# ---------------------------------------------------------------------------
+# Immutable V4 original hand-inked whiteboard Short; fixed route with no
+# path, user script, external media, anime queue or YouTube side effects.
+# ---------------------------------------------------------------------------
+@app.post("/api/v1/media/stickman-comic-v4/render")
+def render_local_whiteboard_stickman_comic_v4():
+    from .stickman_comic_v4 import render
+
+    task_type="STICKMAN_WHITEBOARD_EXPRESSIVE_V4"
+    task_id,started=start_media_task(task_type,subject="zombie-phone-expressive-v4")
+    try:
+        result=render(VIDEO_DIR)
+        complete_media_task(
+            task_id,task_type,started,status=result["status"],
+            outputName="stickman-zombie-whiteboard-expressive-comic-v4.mp4",
+            fullSha256=result["sha256"],
+            durationSeconds=result["durationSeconds"],
+        )
+        return result
+    except Exception as exc:
+        fail_media_task(task_id,task_type,started,exc)
+        raise
