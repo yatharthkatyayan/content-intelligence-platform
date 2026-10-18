@@ -25,6 +25,11 @@ const n=i=>String(i).padStart(3,'0');
 const frameFile=i=>'frame-'+n(i)+'.png';
 const folder=i=>'chunk-'+n(i);
 const hash=b=>createHash('sha256').update(b).digest('hex');
+const SOURCE_FINGERPRINT=hash(Buffer.concat([
+  await readFile(new URL('./cinematic-scene-v1.mjs',import.meta.url)),
+  await readFile(new URL('./film-plan-v1.json',import.meta.url)),
+  await readFile(import.meta.url),
+]));
 const pngDims=p=>[p.readUInt32BE(16),p.readUInt32BE(20)];
 function checkIndex(index){
   if(!Number.isSafeInteger(index)||index<0||index>=CHUNKS.total)throw new Error('Unsupported absolute film01 chunkIndex');
@@ -45,7 +50,7 @@ export async function inspectChunk(index) {
     fps:24,width:1080,height:1920,
     relativeFrameDir:'generated/'+CHUNKS.rootName+'/'+folder(index),
     firstFrameSha256:hash(first),lastFrameSha256:hash(last),
-    renderer:'ORIGINAL_RESVG_CINEMATIC_FILM01',
+    renderer:'ORIGINAL_RESVG_CINEMATIC_FILM01',sourceFingerprint:SOURCE_FINGERPRINT,
     inFrameText:false,fullFilmRendered:false,productionReady:false
   };
 }
@@ -85,5 +90,5 @@ export function previewStoryboard(){
   });
   return {filmId:'original.stickman.mirror-took-my-life.01',previewType:'FULL_STORY_EDITORIAL_STILLS_NOT_RENDER',
     totalFilmFrames:CINEMA.frames,shotCount:CINEMA.shots,previews:images,
-    inFrameText:false,fullFilmRendered:false,productionReady:false};
+    inFrameText:false,fullFilmRendered:false,productionReady:false,sourceFingerprint:SOURCE_FINGERPRINT};
 }
