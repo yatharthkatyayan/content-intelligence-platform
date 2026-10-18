@@ -1,0 +1,21 @@
+FROM node:22-bookworm-slim
+
+WORKDIR /app
+
+# No Chrome, GPU, remote inference or per-frame AI: static RUN! art uses resvg.
+# Pin versions in package.json and cache npm dependency layer.
+COPY package.json ./
+RUN npm install --omit=dev --no-audit --no-fund
+
+COPY art ./art
+COPY scripts ./scripts
+COPY src ./src
+COPY server.mjs ./
+RUN node scripts/materialize-art.mjs
+
+# Only internal Docker network. The user-facing action is strictly allowlisted
+# in control-agent -> media-worker, never exposed on a host port.
+ENV STICKMAN_ART_DIR=/app/public
+ENV STICKMAN_OUTPUT_DIR=/app/generated/images
+EXPOSE 8095
+CMD ["node","server.mjs"]
