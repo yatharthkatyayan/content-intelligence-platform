@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import tempfile
 import uuid
@@ -1363,6 +1364,59 @@ def review_artifact_audio(
             shutil.rmtree(work_dir, ignore_errors=True)
 
 
+
+def _safe_audio_review_failure(error: Exception) -> HTTPException:
+    """Expose bounded non-secret WhisperX failure diagnostics to control-agent.
+
+    Previously both full and short lexical reviews swallowed all exception
+    detail into bare HTTP500, causing expensive blind retrials. This keeps
+    original failures in media logs and sends only a sanitized classification.
+    Successful reviews and cache behavior are unchanged.
+    """
+    if isinstance(error, HTTPException):
+        return error
+    raw = str(error)
+    marker = re.search(r"childReturnCode=(-?\d+)", raw)
+    exit_code = int(marker.group(1)) if marker else None
+    lowered = raw.lower()
+    if "subprocess exited without writing" in lowered:
+        category = "ASR_CHILD_NO_RESULT"
+    elif "subprocess exceeded" in lowered:
+        category = "ASR_CHILD_TIMEOUT"
+    elif "no timed words" in lowered:
+        category = "ASR_NO_TIMED_WORDS"
+    elif "cuda out of memory" in lowered or "out of memory" in lowered:
+        category = "ASR_MEMORY_EXHAUSTED"
+    elif "model.bin" in lowered or "failed to read a buffer" in lowered:
+        category = "ASR_MODEL_CACHE_READ_FAILURE"
+    elif "failed to download" in lowered or "connection" in lowered:
+        category = "ASR_MODEL_NETWORK_FAILURE"
+    elif "ffmpeg" in lowered:
+        category = "AUDIO_EXTRACTION_FAILED"
+    else:
+        category = "ASR_OTHER_RUNTIME_ERROR"
+    # Never expose absolute host/container paths, tokens, URLs or secrets.
+    safe_message = re.sub(r"https?://\S+", "[URL]", raw)
+    safe_message = re.sub(
+        r"(?i)(authorization|api[_-]?key|token|secret)\s*[:=]\s*\S+",
+        r"\1=[REDACTED]",
+        safe_message,
+    )
+    safe_message = re.sub(r"(?:[A-Za-z]:[\\/]|/)[^\s,;:)]+", "[PATH]", safe_message)
+    return HTTPException(
+        status_code=503,
+        detail={
+            "category": category,
+            "errorType": type(error).__name__,
+            "childReturnCode": exit_code,
+            "message": safe_message[:300],
+            "audioReviewArtifactPersisted": False,
+            "retryRecommendedWithoutRepair": False,
+        },
+    )
+
+
+
 @router.post(
     "/api/v1/media/review/audio-transcript",
     response_model=ReviewAudioTranscriptResponse,
@@ -1526,7 +1580,7 @@ def review_artifact_audio_transcript(
             task_started_at,
             exception,
         )
-        raise
+        raise _safe_audio_review_failure(exception) from exception
     finally:
         if work_dir is not None:
             shutil.rmtree(work_dir, ignore_errors=True)
@@ -1675,7 +1729,7 @@ def review_artifact_full_audio_transcript(
             task_started_at,
             exception,
         )
-        raise
+        raise _safe_audio_review_failure(exception) from exception
     finally:
         if work_dir is not None:
             shutil.rmtree(work_dir, ignore_errors=True)
