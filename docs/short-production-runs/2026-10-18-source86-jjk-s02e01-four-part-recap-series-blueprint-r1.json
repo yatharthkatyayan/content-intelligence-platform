@@ -1,0 +1,78 @@
+{
+  "sourceFingerprint": "beff7bc3ad083e6b8d235351d93707010e0be344e8a8d88eeecba11c19bd5962",
+  "seriesRevision": "jjk-s02e01-hidden-inventory-recap-r1",
+  "requiredBeatIds": [
+    "S86-H01",
+    "S86-H02",
+    "S86-H03",
+    "S86-H04",
+    "S86-H05",
+    "S86-H06",
+    "S86-H07",
+    "S86-H08",
+    "S86-H09",
+    "S86-H10",
+    "S86-H11",
+    "S86-H12",
+    "S86-H13"
+  ],
+  "parts": [
+    {
+      "partNumber": 1,
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 644,
+      "targetDurationSeconds": 110,
+      "title": "The Haunted House That Broke Reality — Part 1/4",
+      "narrationOutline": "Geto's troubled opening meditation briefly hints at a darker future; the episode rewinds to young Utahime and Mei Mei investigating missing visitors at a former barbecue-company owner's cursed mansion. The suicides/rumors draw more victims, so HQ dispatches the pair; Utahime first thinks there's no curse outside. Inside, distorted space makes the upstairs and downstairs become the same endlessly repeating hall. Mei Mei identifies a curse-created barrier/mindscape, not a Domain Expansion, and Utahime deduces irregular stitched hallway segments. Explain their counterplan to sprint in opposite directions to overload the patched space. Preserve actual mystery, investigation, clues, and clever local breakthrough with moving mansion/corridor visuals rather than 100s of dialogue. End on the sudden exterior intervention about to break the mission open; source around 635–645.",
+      "endingHook": "Their solution should have gotten them out. But the person who crashes the investigation is far stronger than the curse itself. Watch Part 2.",
+      "beatIds": [
+        "S86-H01",
+        "S86-H02",
+        "S86-H03",
+        "S86-H04"
+      ]
+    },
+    {
+      "partNumber": 2,
+      "sourceStartSeconds": 634,
+      "sourceEndSeconds": 965,
+      "targetDurationSeconds": 105,
+      "title": "Before Their Fallout: Gojo and Geto — Part 2/4",
+      "narrationOutline": "Gojo's explosive arrival breaks the cursed barrier as Utahime and Mei Mei escape, Gojo teases Utahime, Geto and Shoko appear; note the two-day elapsed-time surprise and Mei Mei billing joke. Transition to Yaga's admonishment for the giant Shizuoka blast, absent veil and assistant supervisor; distinguish Geto's discipline from Gojo's careless power. Gojo thinks concealing sorcery and protecting ordinary people is pointless, while Geto insists jujutsu strength should protect non-sorcerers. Build sincere early contrast in two friends whose beliefs will be tested, not falsely claim their actual final breakup happens now. End as Yaga hands them a mission too important to laugh off.",
+      "endingHook": "The strongest students just got ordered to escort a girl. Then their teacher says they must also erase her. Part 3 explains the contradiction.",
+      "beatIds": [
+        "S86-H05",
+        "S86-H06",
+        "S86-H07"
+      ]
+    },
+    {
+      "partNumber": 3,
+      "sourceStartSeconds": 955,
+      "sourceEndSeconds": 1195,
+      "targetDurationSeconds": 100,
+      "title": "The Girl Who Has to Disappear — Part 3/4",
+      "narrationOutline": "Yaga explains Master Tengen's immortality without eternal youth, how evolution could strip personal identity and jeopardize protective barriers and society, and the Star Plasma Vessel ritual of assimilating compatible girl Riko Amanai. Clarify that 'erase' means sacrifice via assimilation, not the students immediately murdering her. In two days the students must escort her to Tengen. Two separate threats: Q seeks to destabilize jujutsu order by preventing the ritual; Star Religious Group / Time Vessel Association worship Tengen's unaltered pure form and also opposes blending. Explain their different motivations and finances, Gojo's supreme confidence and Geto's concern. End with the first direct attack against Riko approaching.",
+      "endingHook": "Gojo says they're the strongest. The moment they find the girl, someone tries to kill her. Part 4 is where confidence meets a real contract.",
+      "beatIds": [
+        "S86-H08",
+        "S86-H09",
+        "S86-H10"
+      ]
+    },
+    {
+      "partNumber": 4,
+      "sourceStartSeconds": 1185,
+      "sourceEndSeconds": 1340,
+      "targetDurationSeconds": 95,
+      "title": "The Contract on Riko — Finale 4/4",
+      "narrationOutline": "The sudden attack on Riko Amanai at her location: Gojo and Geto see that she's caught in the crossfire, Gojo intervenes, a Q attacker challenges Gojo who remains absurdly confident. Meanwhile the Star Religious faction lacks sorcerers but has funds and approaches a dangerous man for an assassination. The contractor addresses him as Zenin, but the man calmly corrects the surname to Fushiguro—Toji Fushiguro takes the job. Ending is a threatening paid assassination setup, NOT a completed attack or a victory over Toji in this episode. Provide concise whole-episode context callbacks without rehashing the entire haunted house.",
+      "endingHook": "Gojo thinks nobody can touch his escort. But Toji Fushiguro just accepted the contract. The mission has only begun. Explore the next JJK episode recap on Anime Moment Lab.",
+      "beatIds": [
+        "S86-H11",
+        "S86-H12",
+        "S86-H13"
+      ]
+    }
+  ]
+}
