@@ -9283,3 +9283,30 @@ def render_local_stickman_svg_motion_v1():
 def preview_local_stickman_svg_motion_v1():
     from .stickman_svg_motion_v1 import inspect_preview
     return inspect_preview()
+
+
+# Original Stickman Film01 mirror acting benchmark — 8sec only.
+# Does NOT create the full 120sec film or approve YouTube publication.
+@app.post("/api/v1/media/stickman-film01/mirror-acting-v1/render")
+def render_stickman_film01_mirror_acting_v1():
+    from .stickman_film01_mirror_benchmark import render
+    kind = "STICKMAN_FILM01_MIRROR_ACTING_BENCHMARK_V1"
+    task_id, started = start_media_task(kind, subject="original-film01-mirror-acting-8sec")
+    try:
+        result = render(VIDEO_DIR)
+        complete_media_task(
+            task_id, kind, started, status=result["status"],
+            outputName="stickman-film01-mirror-acting-benchmark-v1.mp4",
+            fullSha256=result["sha256"],
+            durationSeconds=result["durationSeconds"]
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, kind, started, error)
+        raise
+
+
+@app.get("/api/v1/media/stickman-film01/mirror-acting-v1/preview")
+def preview_stickman_film01_mirror_acting_v1():
+    from .stickman_film01_mirror_benchmark import preview
+    return preview()
