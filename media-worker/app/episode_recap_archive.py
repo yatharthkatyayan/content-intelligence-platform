@@ -94,7 +94,7 @@ def archive_episode_recap(
         "season": season,
         "episode": episode,
         "totalParts": len(files),
-        "status": "REVIEWED_HASH_VERIFIED_LOCAL_COLLECTION_NOT_PUBLISHED",
+        "status": "HASH_VERIFIED_LOCAL_REVIEW_COLLECTION_NOT_PUBLISH_READY",
         "outputDirectory": f"generated/recaps/{folder}",
         "youtubeUploaded": False,
         "existingVideosPreserved": True,
