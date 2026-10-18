@@ -1,3 +1,7 @@
+### 2026-10-19 consolidated P03 external-evidence blocker notification delivered
+
+- One consolidated action-needed message [#5065](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5065) `notification.send` HTTP202 emitted `eventId=1392`, containing P03 open truthful status and segregated orange `HELP / ASK / PERMISSION` request for **actual S02E02 original English-dub CC/SDH file if already accessible** or a limited genuine spoken-word adjudication (school crowd 16:41–16:46); no password/cookie, paid purchase or YouTube action requested. Independent [#5066](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5066) `notification.event` HTTP200 returned `DELIVERED`, attempt1, delivered `2026-10-18T19:21:57.724261Z`. Delivery proves notice only, not Spring P03 status or episode2 Short availability. Source87 owner #4968 remains active.
+
 ## 2026-10-19 — Independent final Spring readback, P03 genuine remaining blocker
 
 - After preserving source94/source95 accepted methods and source87 real lexical corrections, fresh strict `episode.transcript-verification` [#5063](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5063) returned **HTTP404** precisely `No current full-episode transcript verification exists for sourceContentId=87`. This means no Spring verification submission occurred; GitHub draft/working lexical text (even with actual fixes) is NOT a replacement for persisted `READY`. No fake zero ambiguous spans.
