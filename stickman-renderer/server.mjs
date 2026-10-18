@@ -1,0 +1,46 @@
+import {createServer} from 'node:http';
+import {renderRun,inspectExisting,previewRun} from './render-lib.mjs';
+
+const PORT=Number(process.env.STICKMAN_PORT||8095);
+const MAX_BODY=1024;
+
+function send(res,status,value){
+  const bytes=Buffer.from(JSON.stringify(value));
+  res.writeHead(status,{'content-type':'application/json; charset=utf-8',
+    'content-length':bytes.length,'cache-control':'no-store'});
+  res.end(bytes);
+}
+
+const server=createServer(async(req,res)=>{
+  try{
+    if(req.method==='GET'&&req.url==='/health'){
+      return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false});
+    }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/run-still-inspect'){
+      return send(res,200,await inspectExisting());
+    }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/run-still-preview'){
+      return send(res,200,await previewRun());
+    }
+    if(req.method==='POST'&&req.url==='/api/v1/stickman/render-run-still'){
+      // No caller-supplied script, path, URL, prompts or overwrite options.
+      let size=0;
+      for await(const chunk of req){
+        size+=chunk.length;
+        if(size>MAX_BODY) return send(res,413,{error:'Payload too large'});
+        if(size>0 && chunk.toString('utf8').trim()!=='{}') {
+          return send(res,400,{error:'Only an empty JSON object is allowed'});
+        }
+      }
+      return send(res,200,await renderRun());
+    }
+    return send(res,404,{error:'Unknown fixed route'});
+  }catch(error){
+    const code=error?.code==='ENOENT'?404:500;
+    console.error('stickman renderer error',error?.message||String(error));
+    return send(res,code,{error:String(error?.message||error).slice(0,500)});
+  }
+});
+server.requestTimeout=15000;
+server.headersTimeout=12000;
+server.listen(PORT,'0.0.0.0',()=>console.log(`Stickman SVG renderer listening ${PORT}`));
