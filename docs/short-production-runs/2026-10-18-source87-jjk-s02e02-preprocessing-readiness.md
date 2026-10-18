@@ -1,3 +1,29 @@
+## 2026-10-19 — User-directed P03 historical-recipe recovery checkpoint
+
+User requested to investigate source94/source95 successful transcript routes and exhaust independent resources before asking for help. Current branch feature/engagement-bait-cross-episode-render; same source87 hash 942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5 and raw transcript 2540-word fingerprint 71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1. P02 cached. P03 OPEN. No Episode2 recap MP4 generated.
+
+### Historical successful approaches, directly read
+
+- docs/transcript-verification/source-94-final-verification-submission.json: two passes, 1877 immutable original WhisperX indexes, 123 correction spans, original English dub Groq Free local audio windows (#1245–1257) plus source-variant text context, Spring READY after 15 ambiguities resolved.
+- docs/transcript-verification/source-95-final-verification-submission.json: two passes, 1925 immutable indexed WhisperX words, 119 submitted spans, authentic original English-dub CC from source subtitle stream (#2080), plus scoped small.en audio recovery. Spring READY later; P05 per-selected-scene word clocks still separate.
+- Source87 original H264/AAC MKV has NO subtitle/CC stream (#4962): cannot simply copy source95 approach without acquiring a genuinely version-matched external English dub CC source. Source94's targeted original audio Groq plus original clocks is immediately reusable.
+
+### New real original dubbed dialogue evidence (all sourceFingerprint-checked, local English AAC stream1, no baseline rewrite)
+
+- Groq Free window #5020 original 994–1007s HTTP200: 48 word hypotheses with previously missing classroom reaction/teacher overlapping words at ~999.7–1005.6, whereas medium.en #4977 had only 14 mostly existing words. One short phrase is garbled/overlapped; do not auto-approve it or Groq word clocks.
+- Groq Free #5021 original 1313–1330s HTTP200: 15 words recovering previously unindexed post-Gojo Kuroi scene, including distinct actor reaction and incomplete alarm: 'Is this guy for real?', 'It's from Kuroi', 'Oh no', 'Kuroi has ... Kuroi has been'. Independently supported by full dubbed Groq #978, partially by medium.en #4976, but any exact omitted overlapping voice still needs reconciliation.
+- Groq Free #5022 original 12–58s HTTP200: 53 words for opening with missing phrase 'I'll pull out of the job'; first token has obvious 12–30s inflated timestamp; lexical candidates only, immutable WhisperX timing never replaced.
+- Full JSON of #5020/#5021 saved with clock/evidence caveats in docs/transcript-verification/source-87-scoped-dub-recovery-evidence-2026-10-18.json commit 054366d1; #5022 additionally preserved by its control issue. Existing 23 spelling-only name approvals and 46 provisional effective text corrections retained. No fake verified source captions.
+
+### New option previously overlooked: public variant-labelled original dub SDH package
+
+- Public SubDL listing https://subdl.com/s/info/wD0izYvVfk/jujutsu-kaisen dated October14 labels Season2 CR English Dub SDH CC, crunchyroll_synced; link https://dl.subdl.com/subtitle/3723545-8644817 returns unsupported application/zip in web. This chat container DNS and download also failed, so actual E02 content not yet seen.
+- Apple TV official Hidden Inventory2 page https://tv.apple.com/us/episode/hidden-inventory-2/umc.cmc.3z2elvi163aalxpb5nyq0ixfp lists original English audio and English US CC but no publicly readable original CC file. Japanese English-translated episode script mirrors are not exact dubbed actor evidence.
+- To exhaust access without user manual file handling, added safe read-only allowlisted ZIP inspector control-agent/subdl_caption_probe.py and action local-media.subdl-cc-package-inspect. It fixes host to dl.subdl.com, validates numeric archive ID, HTTPS redirects and zip-entry sizes/counts, performs no extraction/writes, filters unique S02E02 file and explicitly prevents automatic lexical approval. Files added/changed in commits cd8f93d,07bdc8e,d030184,c849209, including six regression unit tests.
+- Preflight media.jobs PROCESSING #5023 returned empty; old deployment SHA 61830503d91c from #5024. Guarded updater requested in #5025 HTTP202, status #5026 later showed candidate SHA c8492099fcf2 under tests. Not an actual new deploy yet; #5027 pending follow-up. No second updater queued.
+
+Next: independently verify guarded deployment. Only if current deployed SHA is new, call local-media.subdl-cc-package-inspect args releaseId 3723545-8644817, seasonNumber2, episodeNumber2, maxChars100000 and compare any returned original dub CC to the source audio/Groq, never blindly trust external subtitles. Resolve genuinely spoken omissions, finish Pass2 and source-fingerprinted Spring READY/zero ambiguous before Episode2 recap rendering. No paid GPU and no YouTube writes.
+
 ### Telegram milestone readback — independently delivered
 
 - [#4978](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4978) `notification.send` HTTP202 queued `eventId=1385` (pending is not delivery). Independent [#4979](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/4979) `notification.event` HTTP200 returned `deliveryStatus=DELIVERED`, attempt1, delivered `2026-10-18T16:34:18.266098Z` for original-dub caption recovery milestone. **P03 stage remains OPEN** and user has not been asked to review or publish an unverified Episode2 Short.
