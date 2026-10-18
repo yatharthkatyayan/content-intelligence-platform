@@ -132,6 +132,22 @@ def _render_node_chunk(index: int, root: Path) -> Path:
     if any(not re.fullmatch("[a-f0-9]{64}",str(out.get(key,""))) for key in
            ["firstFrameSha256","lastFrameSha256"]):
         raise HTTPException(status_code=502,detail="Missing per-chunk source evidence")
+    fingerprint=str(out.get("sourceFingerprint",""))
+    if not re.fullmatch("[a-f0-9]{64}",fingerprint):
+        raise HTTPException(status_code=502,detail="Missing exact renderer/plan/source fingerprint")
+    source_manifest=root/"videos"/PART_ROOT/"source-fingerprint-v1.json"
+    if source_manifest.exists():
+        prior=json.loads(source_manifest.read_text(encoding="utf-8"))
+        if prior.get("sourceFingerprint")!=fingerprint:
+            raise HTTPException(status_code=409,detail="Renderer or story changed mid-film; preserve old parts and stop")
+    else:
+        if index!=0:
+            raise HTTPException(status_code=409,detail="No authoritative first-segment source fingerprint")
+        source_manifest.parent.mkdir(parents=True,exist_ok=True)
+        with source_manifest.open("x",encoding="utf-8") as sink:
+            json.dump({"filmId":"original.stickman.mirror-took-my-life.01",
+                       "sourceFingerprint":fingerprint,
+                       "nativeResolution":[WIDTH,HEIGHT],"fps":24},sink)
     folder=root/FRAME_ROOT/("chunk-"+str(index).zfill(3))
     if folder.resolve().parent!=(root/FRAME_ROOT).resolve():
         raise HTTPException(status_code=502,detail="Unsafe native frame folder")
@@ -147,6 +163,8 @@ def status(root: Path | None=None) -> dict:
     present=[i for i,f in enumerate(files) if f.is_file()]
     if present != list(range(len(present))):
         raise RuntimeError("Film01 chunk checkpoint is not prefix contiguous")
+    if present and not (root/"videos"/PART_ROOT/"source-fingerprint-v1.json").exists():
+        raise RuntimeError("Cannot trust existing Film01 parts without source manifest")
     # Remaining in-progress state is never advertised as completed.
     return {
         "filmId":"original.stickman.mirror-took-my-life.01",
