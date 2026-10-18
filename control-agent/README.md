@@ -91,6 +91,7 @@ allowlisted action or important operational capability changes.
 - moment.final-plan.submit
 - media.render
 - media.render-repo-file
+- media.stickman-motion-test-v1.render (no args, 6-second original motion only; immutable host MP4)
 
 Large JSON payloads should use repoFile. The agent fetches that JSON from the
 private repository using the configured GitHub token and ref.
