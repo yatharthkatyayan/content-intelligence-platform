@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Resvg} from '@resvg/resvg-js';
+import {renderVectorArt,assertComicTextGlyphs,resolvedFontFile} from '../art-fonts.mjs';
 import {readFile,rm,mkdtemp} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -44,7 +44,7 @@ test('original black-ink hero art composes 4 complete PNG stills with 9:16 and 1
     const source=sceneSVG(pack,key);
     assert.ok(source.includes('data-asset="character.neutral-stick-hero@0.2.0"'));
     assert.doesNotMatch(source,/<image\b|<script\b|(?:href|src)=["']https?:\/\//i);
-    const png=Buffer.from(new Resvg(source,{fitTo:{mode:'width',value:REVIEW_VARIANTS[key].width}}).render().asPng());
+    const png=Buffer.from(renderVectorArt(source,REVIEW_VARIANTS[key].width).asPng());
     const result=inspectPng(key,png);
     assert.equal(result.width,REVIEW_VARIANTS[key].width);
     assert.equal(result.height,REVIEW_VARIANTS[key].height);
@@ -64,4 +64,20 @@ test('fixed still renderer refuses wrong image pixels and unknown frame keys',as
   assert.throws(()=>inspectPng('not-an-image',Buffer.alloc(200)),/Incomplete|wrong-sized/);
   const pack=await loadHeroDraft();
   assert.throws(()=>sceneSVG(pack,'../any-path'),/Unknown fixed pose review/);
+});
+
+
+test('comic typography is nonblank in rendered pixels with free local DejaVu font',()=>{
+  const file=resolvedFontFile();
+  assert.match(file,/DejaVuSans/);
+  const proof=assertComicTextGlyphs();
+  assert.equal(proof.fontFileResolved,true);
+  assert.ok(proof.glyphInkPixels>1100);
+});
+
+test('R2 PNG output names are immutable and distinct from original V0.2 art',()=>{
+  const files=Object.values(REVIEW_VARIANTS).map(x=>x.name);
+  assert.equal(new Set(files).size,4);
+  assert.ok(files.every(f=>f.endsWith('-v0-2-r2.png')));
+  assert.ok(files.every(f=>!f.includes('run-reference-svg-benchmark-v1')));
 });
