@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 
 import {loadLibrary,requireApprovedRig} from '../library/registry.mjs';
-import {getPose,loadHeroDraft,sceneSVG,REVIEW_VARIANTS} from '../library/hero-preview.mjs';
+import {getPose,loadHeroDraft,sceneSVG,REVIEW_VARIANTS,comicBurstFontSize} from '../library/hero-preview.mjs';
 import {inspectPng} from '../render-hero-art.mjs';
 
 const sha=(x)=>x.length;
@@ -78,6 +78,30 @@ test('comic typography is nonblank in rendered pixels with free local DejaVu fon
 test('R2 PNG output names are immutable and distinct from original V0.2 art',()=>{
   const files=Object.values(REVIEW_VARIANTS).map(x=>x.name);
   assert.equal(new Set(files).size,4);
-  assert.ok(files.every(f=>f.endsWith('-v0-2-r2.png')));
+  assert.ok(files.every(f=>f.endsWith('-v0-2-r3.png')));
   assert.ok(files.every(f=>!f.includes('run-reference-svg-benchmark-v1')));
+});
+
+
+test('real DejaVu text pixels fit inside comic burst safe width',()=>{
+  const label='THROW!';
+  const size=comicBurstFontSize(label);
+  assert.ok(size<40 && size>=24);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" '+
+    'viewBox="0 0 400 120"><rect width="400" height="120" fill="#ffffff"/>'+
+    '<text x="200" y="85" text-anchor="middle" font-family="DejaVu Sans" '+
+    'font-weight="900" font-size="'+size+'" fill="#18181A">'+label+'</text></svg>';
+  const pixels=renderVectorArt(svg,400).pixels;
+  assert.ok(pixels instanceof Uint8Array);
+  let ink=0,outside=0;
+  for(let y=18;y<115;y++)for(let x=0;x<400;x++){
+    const offset=(y*400+x)*4;
+    if(pixels[offset]<110&&pixels[offset+1]<110&&pixels[offset+2]<110&&pixels[offset+3]>240){
+      ink++;
+      if(x<123||x>277)outside++;
+    }
+  }
+  assert.ok(ink>300,'THROW! glyphs must actually be visible');
+  assert.equal(outside,0,'no comic glyph may overrun the interior starburst safe area');
+  assert.throws(()=>comicBurstFontSize('OVERSIZE INTERVIEWED WORDS'),/bounded uppercase/);
 });
