@@ -1,0 +1,29 @@
+{
+  "animeTitle": "JJK",
+  "season": 2,
+  "episode": 2,
+  "sourceContentId": 87,
+  "seriesRevision": "jjk-s02e02-recap-r1",
+  "files": [
+    {
+      "partNumber": 1,
+      "fileName": "source87-jjk-s02e02-recap-part1-toji-first-2sec-real-face-retention-v2.mp4",
+      "expectedSha256": "c0a02d1c0b7ef21cb22b3ce3f3f721d21354814f83b178fa10c59e8294e1bd93"
+    },
+    {
+      "partNumber": 2,
+      "fileName": "source87-jjk-s02e02-recap-part2-riko-toji-school-to-geto-hunter-continuation-v3.mp4",
+      "expectedSha256": "260e84df0f9f11e4d80b4382d13d28cff550fca0a4eed5de1079dc11e0390a60"
+    },
+    {
+      "partNumber": 3,
+      "fileName": "source87-jjk-s02e02-recap-part3-geto-visible-first-two-seconds-retention-v3.mp4",
+      "expectedSha256": "fdc8732723726cb159d58bb8288417ea586318bec058f8af3c6c182ceb98497e"
+    },
+    {
+      "partNumber": 4,
+      "fileName": "source87-jjk-s02e02-recap-part4-gojo-clones-kuroi-kidnapped-high-retention-source-matched-firstreview-v2.mp4",
+      "expectedSha256": "729a4c6bf7940f3d381d757fcab9b8037933b7f4f392713b9484548e2e593566"
+    }
+  ]
+}
