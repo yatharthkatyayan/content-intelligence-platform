@@ -1,6 +1,6 @@
 {
   "version": "source88-p03-extra-actor-speech-sidecar-v1",
-  "status": "P03_MISSED_SPEECH_RECOVERED_AS_INDEPENDENT_ASR_HYPOTHESIS_PENDING_DUB_LEXICAL_RECONCILIATION",
+  "status": "P03_OWNER_LISTENBACK_APPROVED_ORIGINAL_DUB_LEXICAL_EXCHANGE_PASS1_INTEGRATION_PENDING_PASS2",
   "sourceContentId": 88,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
   "authoritativeOriginalRawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
@@ -199,15 +199,27 @@
       }
     ],
     "speakerAttribution": "Riko/Kuroi conversation (speaker per phrase requires corroboration)",
-    "estimatedLexicalConfidence": "GROQ_WHISPER_TWO_DIFFERENT_WINDOWS_AGREE_IN_BASE_SENTENCE_WHISPERX_OMITS_DO_NOT_CLAIM_VERIFIED_ACTOR_WORDING",
+    "estimatedLexicalConfidence": "OWNER_APPROVED_GROQ_5285_CANONICAL_VARIANT_SOURCE_ASR_MODELS_MISSED",
     "originalWhisperxWordTimeStatus": "NO_NATIVE_WORD_INDEX_FOR_MISSED_UTTERANCE",
-    "lexicalApproval": "PASS1_ORIGINAL_ENGLISH_DUB_SAME_PROVIDER_TWO_WINDOWS_CORROBORATED_BUT_EXACT_ACTOR_LINE_AND_REPEATED_REPLY_PENDING_INDEPENDENT_DUB_EVIDENCE",
-    "timeApproval": "PENDING_SELECTED_SCENE_NATIVE_ALIGNMENT_IF_USED_FOR_SOURCE_DIALOGUE_CAPTIONS"
+    "lexicalApproval": "OWNER_CONFIRMED_EXACT_EXCHANGE_INCLUDING_BOTH_I_LOVE_YOU_TOO_PHRASES",
+    "timeApproval": "SELECTED_SCENE_NATIVE_P05_ALIGNMENT_NOT_PERFORMED"
   },
   "secondOpinionInProgressControlIssue": 5286,
-  "doNotUseAs": "Do not label source-indexed, Spring READY, exact actor timing, final original-dub CC or user-human-heard proof. Pass2 must confirm disputed reply.",
+  "doNotUseAs": "Do not claim independent WhisperX audio recognition, authenticated CC, Spring READY or native accurate word/speaker timing. Text is owner-approved from actual English-dub listenback; P03 independent full-episode Pass2 and selected-scene P05 timing still required.",
   "noContextSecondGroqIssue": 5288,
   "notes": [
-    "Original WHISPER_X medium.en independent pass #5286 omitted exchange, illustrating model recall failure rather than disproving actual dialogue. Groq window #5285 with context and #5288 without both report love exchange including repeated 'I love you too' output, but same provider. Do not invent one vs two actual speaker responses without authentic dub CC/audition."
-  ]
+    "Original WHISPER_X medium.en independent pass #5286 omitted exchange, illustrating model recall failure rather than disproving actual dialogue. Groq window #5285 with context and #5288 without both report love exchange including repeated 'I love you too' output, but same provider. Do not invent one vs two actual speaker responses without authentic dub CC/audition.",
+    "2026-10-20 explicit user confirmation settles Groq #5285 full wording and both repeated 'I love you too.' replies. Retain #5288 alternate and inability of separate ASR models to detect exchange as historical evidence, not a continuing human lexical blocker."
+  ],
+  "userAudioConfirmation": {
+    "date": "2026-10-20",
+    "confirmation": "User states 'for section two as well - groq is correct' after presentation of #5285 version A vs B/C, thereby approving A including BOTH instances of 'I love you too.'",
+    "canonicalOriginalEnglishDubExchange": "Kuroi, I love you. I always have, and I always will. I love you too. I love you too.",
+    "acceptedRepeatedReplyCount": 2,
+    "canonicalOpening": "Kuroi, I love you.",
+    "alternateNoContextGroq5288": "Girl, I... I love you.",
+    "alternateStatus": "model-window alternate, preserved in evidence, not selected canonical dub wording",
+    "lexicalStatus": "OWNER_APPROVED_FROM_ORIGINAL_ENGLISH_DUB",
+    "actorTurnTimingStatus": "NO_ASSIGNED_NATIVE_PER_WORD_CLOCKS_OR_SPEAKER_TURN_INVENTION"
+  }
 }
