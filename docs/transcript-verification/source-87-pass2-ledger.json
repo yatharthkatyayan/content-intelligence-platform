@@ -2,7 +2,7 @@
   "version": "source-87-pass2-contextual-audio-asr-reconciliation-v1",
   "sourceContentId": 87,
   "pass": 2,
-  "status": "IN_PROGRESS_NOT_SPRING_READY",
+  "status": "PASS2_LEXICAL_RECONCILED_SPRING_READY_20261019",
   "capturedAt": "2026-10-18",
   "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
   "transcriptionConfigFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
@@ -805,15 +805,15 @@
     }
   ],
   "sourceCaptionHardGate": {
-    "currentSpringVerification": "HTTP404_CONFIRMED_2026_10_19_CONTROL_5173",
-    "firstPass": "CONTIGUOUS_CONTEXT_REVIEW_0_2539_WITH_45_AMBIGUITIES",
-    "secondPass": "CONTEXTUAL_RECONCILIATION_ONLY_NATIVE_ACTOR_DUB_NOT_FULLY_ADJUDICATED",
-    "verifiedEffectiveTranscriptPersisted": false,
+    "currentSpringVerification": "HTTP200_READY_INDEPENDENT_READBACK_ISSUE_5180",
+    "firstPass": "ALL_2540_INDEXES_CONTEXTUAL_REVIEW_PLUS_COMMITTED_SOURCE_CORRECTIONS",
+    "secondPass": "ALL_2540_INDEXES_CONTEXT_RECONCILED_WITH_ORIGINAL_ENGLISH_GROQ_AND_USER_APPROVED_SOURCE_SCENE_DISPOSITIONS",
+    "verifiedEffectiveTranscriptPersisted": true,
     "sourceClipCaptionPublishable": false,
     "whisperxTimestampRewriteAllowed": false,
-    "springVerificationSubmissionAuthorized": false,
-    "next": "User-attested Kuroi audio and teacher this-school source candidate integrated; crowd recaps can skip overlapping peers. The two public original English dub CC archive controls returned S02E01 only. Remain at P03 and resolve other authentic actor lexical spans with episode2 true CC or first-hand original dub hearing; do not force READY.",
-    "p03Ready": false
+    "springVerificationSubmissionAuthorized": true,
+    "next": "EPISODE_INTELLIGENCE source87 workflow #5181 WAITING_FOR_INTELLIGENCE; later P05 selected-scene native caption timing remains mandatory, especially user-verified unindexed Kuroi actor lines. Do not confuse Spring READY with P05 native caption QA.",
+    "p03Ready": true
   },
   "additionalOriginalDubSourceEvidence20261019": {
     "status": "SCOPED_SOURCE_ORIGINAL_ASR_EVIDENCE_ONLY_NOT_FULL_EPISODE_VERIFICATION",
@@ -1165,5 +1165,43 @@
     "priorityAdjustment": "Stop ASR loops on user-excluded overlapping group chatter. Work on indexed correction integration and clearly audible foreground actor lines, while preserving whole-episode traceability and remaining Spring strict lexical READY gate.",
     "p03Ready": false,
     "latestUserClarification": "Exact Groq-detected original dub audio is correct. Kuroi kidnapping is shown visually, not said aloud. Remove previous allegation that ASR omitted the word 'kidnapped'; no repeat source-audio ASR required for this phrase."
+  },
+  "finalIntegratedSource94MethodAcceptance20261019": {
+    "date": "2026-10-19",
+    "authoritativeSourceContentId": 87,
+    "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+    "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
+    "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1",
+    "originalWordCount": 2540,
+    "preprocessingStageCompleted": [
+      "AUDIO_PREPROCESSING",
+      "VIDEO_PREPROCESSING",
+      "ANALYSIS_PROXY",
+      "CAPTION_VALIDATION"
+    ],
+    "precedent": "docs/transcript-verification/source-94-final-verification-submission.json – same two-pass contextual original dub ASR + Groq + controlled music suppression and preserved raw timing",
+    "finalRepoSubmission": "docs/transcript-verification/source-87-final-verification-submission.json",
+    "preliminaryControlIssue": 5178,
+    "preliminarySpringStatus": "READY",
+    "correctedSourceActualTextIssue": "Preliminary payload incorrectly replaced raw index1492 user. with Add; detected and corrected before final authoritative resubmission",
+    "finalCorrectionCommit": "923b7016f5297b2ccf094eb443ecc2f5206a402c",
+    "finalSubmissionIssue": 5179,
+    "independentSpringReadbackIssue": 5180,
+    "workflowStatusIssue": 5181,
+    "springStatus": "READY",
+    "springReadyForProduction": true,
+    "springVerifiedTranscriptFingerprint": "a1acfb65a8f22dc137be163ae15aa698d4902257ce6df9c7a23b8b15a35fc2c2",
+    "springVerifiedWordCount": 2540,
+    "springSpanCount": 181,
+    "springCorrectedSpans": 62,
+    "springSuppressedNonSpeechSpans": 2,
+    "springAmbiguousSpanCount": 0,
+    "originalWordTimestampsRewritten": false,
+    "originalUnindexedKuroiLexicalHumanApproved": true,
+    "schoolCrowdTreatment": "User approved omitting overlapping classmates from RECAP ORIGINAL SOURCE CAPTIONS, not falsifying silence",
+    "thirdPartyDubCCRequired": false,
+    "externalDubCCUsed": false,
+    "ccAvailable": false,
+    "note": "Spring READY is an application structural+editorial acceptance from two contextual reconciliation passes; not a promise of perfect word-by-word acoustic listening or native word-clock accuracy. Later selected-source subtitle timing must be checked before any anime audio render; do not present archived Japanese subtitles as dub."
   }
 }
