@@ -6765,17 +6765,29 @@
         "user."
       ],
       "verifiedWords": [
-        "Add"
+        "user."
       ],
-      "status": "VERIFIED_CORRECTED",
-      "confidence": 0.95,
-      "reason": "Source87 existing two-pass working evidence; WhisperX Had his youth, but original dubbed Groq reads Add his youth, and supporting translated subtitle uses Add his youth. No changed word timing.. Original 2540 WhisperX indexes/clocks unchanged. Correction supported as original dubbed lexical candidate, not independent user by-ear confirmation unless source87 Kuroi sidecar."
+      "status": "VERIFIED_UNCHANGED",
+      "confidence": 0.99,
+      "reason": "Correction-integration audit: source original Groq #978 and immutable idx1492 say typical Shikigami user. Prior overlay attempted to change idx1492 to Add, accidentally deleting the genuine word user. Restore idx1492 original lexical value."
     },
     {
       "startWordIndex": 1493,
+      "endWordIndex": 1493,
+      "originalWords": [
+        "Had"
+      ],
+      "verifiedWords": [
+        "Add"
+      ],
+      "status": "VERIFIED_CORRECTED",
+      "confidence": 0.98,
+      "reason": "Correct actual English dub original Groq #978 phrase 'typical Shikigami user. Add his youth on top of that'. Raw idx1493 'Had' is phonetic recognition error, not idx1492 'user.'; original word clock unchanged."
+    },
+    {
+      "startWordIndex": 1494,
       "endWordIndex": 1595,
       "originalWords": [
-        "Had",
         "his",
         "youth",
         "on",
@@ -6880,7 +6892,6 @@
         "Huh?"
       ],
       "verifiedWords": [
-        "Had",
         "his",
         "youth",
         "on",
