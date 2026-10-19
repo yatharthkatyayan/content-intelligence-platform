@@ -576,7 +576,13 @@
       "existingRecoveryIssues": [],
       "nonActorMusicCandidate": false,
       "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
-      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE",
+      "userCaptionReview20261019": {
+        "treatment": "DO_NOT_FORCE_CROWD_WORD_TRANSCRIPTION; TEACHER_FOREGROUND_ONLY_WHERE_AUDIBLE",
+        "context": "User confirms teacher voice clear and rest overlapping complaining; preserve clear raw foreground as separate cue, don't machine-caption undecipherable group",
+        "sourceWordApproval": false,
+        "actorAudioAbsenceNotClaimed": true
+      }
     },
     {
       "rawIndexRange": [
@@ -594,7 +600,13 @@
       "existingRecoveryIssues": [],
       "nonActorMusicCandidate": false,
       "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
-      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE",
+      "userCaptionReview20261019": {
+        "treatment": "DO_NOT_FORCE_CROWD_WORD_TRANSCRIPTION; TEACHER_FOREGROUND_ONLY_WHERE_AUDIBLE",
+        "context": "User confirms teacher voice clear and rest overlapping complaining; preserve clear raw foreground as separate cue, don't machine-caption undecipherable group",
+        "sourceWordApproval": false,
+        "actorAudioAbsenceNotClaimed": true
+      }
     },
     {
       "rawIndexRange": [
@@ -615,7 +627,13 @@
       ],
       "nonActorMusicCandidate": false,
       "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
-      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE",
+      "userCaptionReview20261019": {
+        "treatment": "DO_NOT_FORCE_CROWD_WORD_TRANSCRIPTION; TEACHER_FOREGROUND_ONLY_WHERE_AUDIBLE",
+        "context": "User confirms teacher voice clear and rest overlapping complaining; preserve clear raw foreground as separate cue, don't machine-caption undecipherable group",
+        "sourceWordApproval": false,
+        "actorAudioAbsenceNotClaimed": true
+      }
     },
     {
       "rawIndexRange": [
@@ -636,7 +654,13 @@
       ],
       "nonActorMusicCandidate": false,
       "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
-      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
+      "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE",
+      "userCaptionReview20261019": {
+        "treatment": "DO_NOT_FORCE_CROWD_WORD_TRANSCRIPTION; TEACHER_FOREGROUND_ONLY_WHERE_AUDIBLE",
+        "context": "User confirms teacher voice clear and rest overlapping complaining; preserve clear raw foreground as separate cue, don't machine-caption undecipherable group",
+        "sourceWordApproval": false,
+        "actorAudioAbsenceNotClaimed": true
+      }
     },
     {
       "rawIndexRange": [
@@ -842,5 +866,12 @@
       "lexicalApproval": "UNRESOLVED_DO_NOT_USE_AS_SOURCE_AUDIO_CAPTIONS",
       "sourceSpeechOmissionCheck": "PENDING_INTEGRATION_WITH_INDEX_FREE_SPEECH_EVIDENCE"
     }
-  ]
+  ],
+  "latestUserReview20261019": {
+    "userConfirmedKuroiKidnappedEvent": true,
+    "originalEnglishActorFinalWordKidnappedCapturedInASR": false,
+    "freshRealEnglishAudioControlIssue": 5171,
+    "sourceReadbackQuote": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+    "note": "User-approved recap caption triage; 45 raw ambiguity matrix rows still require independent episode-wide P03 integration. No invented source audio captions or Spring READY."
+  }
 }
