@@ -449,6 +449,19 @@
       "readyForSpringVerifiedStatus": false
     },
     {
+      "start": 1829,
+      "end": 1829,
+      "status": "ORIGINAL_ENGLISH_DUB_GROQ_MULTICROP_SOURCE_SUPPORTED_CORRECTION_DRAFT",
+      "note": "Teacher original actor foreground: You don't get many chances to meet men in this school! Original raw index1829 from Spring #4960 'the' @999.325–999.425; original Groq long source #978, old #5020 and newly isolated #5176 [996,1001.3] all hear 'this'. User says teacher voice is clear, not an exact article attestation. Prompt-free bounded new Groq not a new model identity. No further classroom chatter ASR.",
+      "pass1Status": "PASS1_AMBIGUOUS_TEACHER_OVERLAP",
+      "originalIndexedWords": "the",
+      "proposedVerifiedWords": [
+        "this"
+      ],
+      "confidenceNotFabricated": true,
+      "readyForSpringVerifiedStatus": false
+    },
+    {
       "start": 1839,
       "end": 1840,
       "status": "CONTEXT_DUB_ASR_CORROBORATED",
@@ -792,14 +805,14 @@
     }
   ],
   "sourceCaptionHardGate": {
-    "currentSpringVerification": "HTTP404_NO_CURRENT_FULL_EPISODE_VERIFICATION",
+    "currentSpringVerification": "HTTP404_CONFIRMED_2026_10_19_CONTROL_5173",
     "firstPass": "CONTIGUOUS_CONTEXT_REVIEW_0_2539_WITH_45_AMBIGUITIES",
     "secondPass": "CONTEXTUAL_RECONCILIATION_ONLY_NATIVE_ACTOR_DUB_NOT_FULLY_ADJUDICATED",
     "verifiedEffectiveTranscriptPersisted": false,
     "sourceClipCaptionPublishable": false,
     "whisperxTimestampRewriteAllowed": false,
     "springVerificationSubmissionAuthorized": false,
-    "next": "Independently corroborate unindexed original-dub spoken phrases at 947.8-954.9s and 1314.5-1327.7s and crowd 990-1005s, resolve first-pass contradictions, then finish complete evidence-supported second pass and Spring READY readback.",
+    "next": "User-attested Kuroi audio and teacher this-school source candidate integrated; crowd recaps can skip overlapping peers. The two public original English dub CC archive controls returned S02E01 only. Remain at P03 and resolve other authentic actor lexical spans with episode2 true CC or first-hand original dub hearing; do not force READY.",
     "p03Ready": false
   },
   "additionalOriginalDubSourceEvidence20261019": {
@@ -1052,6 +1065,50 @@
         }
       ],
       "assessment": "Groq prompted variants are actual original-English-dub audio calls at deployed worker, not post-hoc context comparisons. They do not resolve contested overlapping speech. Exact leading phrase repeated by wider and tighter Groq models remains partial candidate. Preserve full-episode 2540 raw WhisperX timing, complete Pass2 requirement, 404 Spring READY and original English actor CC distinction. Stop repeating equivalent prompt/model loops."
+    },
+    "teacherForegroundArticle": {
+      "controlIssue": 5176,
+      "httpStatus": 200,
+      "windowSeconds": [
+        996,
+        1001.3
+      ],
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "recognizedText": "Shut up! You don't get many chances to meet men in this school! Yeah, well, the same as triple!",
+      "teacherOnlyLine": "Shut up! You don't get many chances to meet men in this school!",
+      "whisperxWordIndex": 1829,
+      "originalWord": "the",
+      "candidateWord": "this",
+      "repeatedOriginalDubGroqControls": [
+        978,
+        5020
+      ],
+      "sameProviderVariantsNotIndependentActorAudioApproval": true,
+      "trailingLine": "Yeah, well, the same as triple!",
+      "trailingLineStatus": "UNVERIFIABLE_OVERLAPPED_CLASSMATES_USER_WANTS_OMITTED_FOR_RECAP",
+      "correctedOverlayCommit": "eeb00059edde7f2d00aefbc7a4ff99fb84d9c1de",
+      "renderPreviewCommit": "ce27a207917ca820eb5d24073db298554325f1b4",
+      "springApproval": false
+    },
+    "actualCaptionFileSearch": {
+      "controlIssues": [
+        5174,
+        5175
+      ],
+      "crPack": {
+        "releaseId": "3723545-8644817",
+        "episode2Match": 0,
+        "onlyArchiveEntry": "Jujutsu Kaisen - S02E01.English[SDH].ass"
+      },
+      "bdPack": {
+        "releaseId": "3722586-8643850",
+        "episode2Match": 0,
+        "onlyArchiveEntry": "Jujutsu Kaisen - S02E01.English[SDH].ass"
+      },
+      "actualE02ActorDubCCObtained": false,
+      "verifiedSource": "https://subdl.com/u/Ryan-Swan-Anime-English-Dub-CC",
+      "providerCondition": "Creator advertises access to full dub CC collection through separate purchase. No user permission or valid connected source, so no paid action performed.",
+      "externalSourceIsOriginalDubNotGuaranteed": "Provider labels CR/BD English Dub SDH; files only Ep1 not Ep2."
     }
   },
   "userActorAudioReview20261019": {
