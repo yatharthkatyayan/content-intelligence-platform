@@ -91,8 +91,7 @@ class DubTranscriberTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             audio = Path(temp_dir) / "window.wav"
             audio.write_bytes(b"wav")
-            with patch.dict(os.environ, {"ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq"}), \\
-                    patch("app.dub_transcriber.groq_transcribe_aligned") as groq_mock:
+            with patch.dict(os.environ, {"ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq"}), patch("app.dub_transcriber.groq_transcribe_aligned") as groq_mock:
                 dub_transcriber.transcribe_aligned(
                     audio, "en", context_prompt="Riko Amanai and her school classmates."
                 )
