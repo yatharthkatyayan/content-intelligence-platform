@@ -9312,6 +9312,36 @@ def preview_stickman_film01_mirror_acting_v1():
     return preview()
 
 
+# Film01 hybrid-premium V2: ONE fixed original SVG vector base -> CPU composite PNG.
+# Never invoke H264/video, no arbitrary paths, paid inference or user asset.
+@app.post("/api/v1/media/stickman-film01/premium-reference-still-v2/render")
+def render_stickman_film01_premium_reference_still_v2():
+    from .stickman_film01_premium_reference_still_v2 import render
+    kind="STICKMAN_FILM01_PREMIUM_REFERENCE_STILL_V2"
+    task_id,started=start_media_task(kind,subject="original-film01-premium-cinematic-still-v2")
+    try:
+        result=render(IMAGE_DIR)
+        complete_media_task(task_id,kind,started,status=result["status"],
+                            outputName="stickman-film01-premium-reference-still-v2.png",
+                            fullSha256=result["pngSha256"],durationSeconds=0)
+        return result
+    except Exception as error:
+        fail_media_task(task_id,kind,started,error)
+        raise
+
+
+@app.get("/api/v1/media/stickman-film01/premium-reference-still-v2/inspect")
+def inspect_stickman_film01_premium_reference_still_v2():
+    from .stickman_film01_premium_reference_still_v2 import inspect
+    return inspect(IMAGE_DIR)
+
+
+@app.get("/api/v1/media/stickman-film01/premium-reference-still-v2/preview")
+def preview_stickman_film01_premium_reference_still_v2():
+    from .stickman_film01_premium_reference_still_v2 import preview
+    return preview(IMAGE_DIR)
+
+
 # User-approved look gate: render ONE original native SVG PNG, NEVER video.
 @app.post("/api/v1/media/stickman-film01/premium-reference-still-v1/render")
 def render_stickman_film01_premium_reference_still_v1():
