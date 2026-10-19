@@ -372,7 +372,7 @@
       "gapDuration": 25.759,
       "precedingContext": "all kinds of things. Rico, let's go home.",
       "followingContext": "Rico? Okay, job's done. You're free to go",
-      "actorSpeechInventoryStatus": "ORIGINAL_ACTOR_REACTION_POSSIBLE_WORDING_PENDING_SMALL_EN",
+      "actorSpeechInventoryStatus": "ORIGINAL_SOURCE_RIKO_YEAH_RECOVERED_CROSS_MODEL_NATIVE_CAPTION_CLOCK_PENDING",
       "existingEvidence": [
         {
           "issues": [
@@ -385,6 +385,12 @@
             5313
           ],
           "claim": "Original audio Groq #5306 and #5313 show short reactions ('Ah!'/ 'Yeah.' around1260–61 and unclear 'Mia!' ~1266); source actual frames #5312 prove Riko crying and Geto reaching for her before sudden Toji intervention. Raw Geto 'Rico?' index1690 around1283.7 already represented. See sidecar source-88-riko-final-decision-impact-actor-utterance-candidate-v1.json, do not duplicate word and do not invent Mia as verified actor word. Independent CPU small.en #5318 pending."
+        },
+        {
+          "issues": [
+            5318
+          ],
+          "claim": "Independent local CPU WHISPER_X small.en source English audio 1260–1269s returned exactly 'Yeah!' aligned approximately1265.767–1266.229, matching Groq source #5313 near1266 model hallucination 'Mia!' and actual Riko/Geto visuals #5312. Lexical candidate accepted for P03 working sidecar, no raw word index or full Pass2 READY, exact native audio caption safety deferred P05."
         }
       ]
     },
@@ -451,5 +457,5 @@
       "status": "P03_LEXICAL_PENDING"
     }
   ],
-  "next": "Source-native speech-inventory review across all gaps (not just >5s), apply two correction-integrated whole-episode passes, verify Spring READY 0 ambiguous; no user upload or paid full ASR. 2026-10-19 follow-up: Groq original-source windows #5303–#5306 and independent medium.en #5307–#5309 target isolated opening/Toji combat/Riko final lines; no safe silence/actor lexeme proof claimed from a single generative ASR."
+  "next": "Source-native speech-inventory review across all gaps (not just >5s), apply two correction-integrated whole-episode passes, verify Spring READY 0 ambiguous; no user upload or paid full ASR. 2026-10-19 follow-up: Groq original-source windows #5303–#5306 and independent medium.en #5307–#5309 target isolated opening/Toji combat/Riko final lines; no safe silence/actor lexeme proof claimed from a single generative ASR. Source88 Riko after-decision affirmative Yeah confirmed across different model families and corrected in separate sidecar; #5317 small.en Kuroi farewell transcribed only 'Wait!' and does not resolve the love exchange. Native word timing and original actor phrase count remain separate open gates."
 }
