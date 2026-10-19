@@ -614,7 +614,74 @@
       "reason": "Original English-dub Groq #978 contains additional overlapping crowd banter after Gojo offers his phone number that raw WhisperX omits/collapses; sampled school frames #4969 confirm the group scene. Existing source indexes 1805-1840 are partially populated so this is a partial/overlap omission, not wholly unindexed.",
       "candidateSummary": "Students react to Gojo's contact information, tease the teacher about younger men, and the teacher responds.",
       "lexicalEvidenceStatus": "DUB_GROQ_ONLY_PARTIALLY_INDEXED_SPEAKER_OVERLAP_UNVERIFIED",
-      "nativeWordTimeStatus": "NEEDS_SOURCE_TIMING_IF_SELECTED"
+      "nativeWordTimeStatus": "NEEDS_SOURCE_TIMING_IF_SELECTED",
+      "latestSourceDubProbe20261019": {
+        "controlIssue": 5150,
+        "scopeSeconds": [
+          1000,
+          1005.5
+        ],
+        "engine": "GROQ_WHISPER",
+        "model": "whisper-large-v3",
+        "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+        "fullText": "Yeah, well, the same is true for us, you know. I can't believe you're the younger men. I've lost for sure. So what? You're an adult.",
+        "evidenceCrossCheck": [
+          {
+            "earlierControlIssue": 5020,
+            "windowSeconds": [
+              994,
+              1007
+            ],
+            "matchingSpeech": "Yeah, well the same is true for us, you know.",
+            "outcome": "TWO_BOUNDARY_VARIANTS_LEXICAL_AGREEMENT_SAME_PROVIDER_NOT_INDEPENDENT_ACTOR_CC"
+          },
+          {
+            "earlierControlIssue": 978,
+            "matchingSpeech": "Yeah, well, the same is true for us",
+            "outcome": "FULL_DUB_CACHED_GROQ_AGREEMENT"
+          },
+          {
+            "earlierControlIssue": 4977,
+            "windowSeconds": [
+              988,
+              1008
+            ],
+            "outcome": "LOCAL_MEDIUM_EN_MISSED_OVERLAPPING_VOICES"
+          },
+          {
+            "earlierControlIssue": 5136,
+            "windowSeconds": [
+              997,
+              1007
+            ],
+            "outcome": "LOCAL_MEDIUM_EN_REMOTE_DISCONNECTED_NO_TRANSCRIPT"
+          }
+        ],
+        "stablePartiallyIndexedSpeech": [
+          {
+            "text": "Yeah, well, the same is true for us, you know.",
+            "status": "ORIGINAL_ENGLISH_DUB_SAME_PROVIDER_REPEATED_LEXICAL_SUPPORT",
+            "sourceIndexEvidence": "UNINDEXED_WHISPERX_CROWD_OVERLAP_1000_TO_1002",
+            "nativeWordClockApproved": false
+          },
+          {
+            "text": "I can't believe you're into younger men.",
+            "status": "UNVERIFIED_CANDIDATE_VARIANT",
+            "variants": [
+              "I can't believe you're into younger men.",
+              "I can't believe you're the younger men."
+            ],
+            "nativeWordClockApproved": false
+          },
+          {
+            "text": "I've lost for sure. So what? You're an adult.",
+            "status": "UNVERIFIED_NARROW_ONLY_CONFLICTS_WITH_WIDER_SCOPE",
+            "nativeWordClockApproved": false
+          }
+        ],
+        "analysis": "All three cropped Groq runs (full episode and two windows) support exact core 'Yeah, well, the same is true for us, you know.' Both narrow/wide runs detect at least the younger-men exchange but differ on preposition and endings. WhisperX baseline lacks the overlap entirely, and Groq word timestamps are neither original indexed times nor independently verified. Do not invent raw index or certify the full overlap solely by same model across crops.",
+        "episodeTranscriptReady": false
+      }
     }
   ],
   "sourceCaptionHardGate": {
@@ -720,6 +787,73 @@
       "interpretation": "Not evidence that speech is silent/absent. Existing cached source-original Groq #978 and #5020 remain only partial evidence; do not retry identical local medium.en without diagnosing worker stability. Original 2540 full episode timings and raw text unchanged.",
       "nextWorkerHealthIssue": 5140,
       "p03Ready": false
+    },
+    "groqNarrowOriginalDubWindow1000to1005": {
+      "controlIssue": 5150,
+      "scopeSeconds": [
+        1000,
+        1005.5
+      ],
+      "engine": "GROQ_WHISPER",
+      "model": "whisper-large-v3",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "fullText": "Yeah, well, the same is true for us, you know. I can't believe you're the younger men. I've lost for sure. So what? You're an adult.",
+      "evidenceCrossCheck": [
+        {
+          "earlierControlIssue": 5020,
+          "windowSeconds": [
+            994,
+            1007
+          ],
+          "matchingSpeech": "Yeah, well the same is true for us, you know.",
+          "outcome": "TWO_BOUNDARY_VARIANTS_LEXICAL_AGREEMENT_SAME_PROVIDER_NOT_INDEPENDENT_ACTOR_CC"
+        },
+        {
+          "earlierControlIssue": 978,
+          "matchingSpeech": "Yeah, well, the same is true for us",
+          "outcome": "FULL_DUB_CACHED_GROQ_AGREEMENT"
+        },
+        {
+          "earlierControlIssue": 4977,
+          "windowSeconds": [
+            988,
+            1008
+          ],
+          "outcome": "LOCAL_MEDIUM_EN_MISSED_OVERLAPPING_VOICES"
+        },
+        {
+          "earlierControlIssue": 5136,
+          "windowSeconds": [
+            997,
+            1007
+          ],
+          "outcome": "LOCAL_MEDIUM_EN_REMOTE_DISCONNECTED_NO_TRANSCRIPT"
+        }
+      ],
+      "stablePartiallyIndexedSpeech": [
+        {
+          "text": "Yeah, well, the same is true for us, you know.",
+          "status": "ORIGINAL_ENGLISH_DUB_SAME_PROVIDER_REPEATED_LEXICAL_SUPPORT",
+          "sourceIndexEvidence": "UNINDEXED_WHISPERX_CROWD_OVERLAP_1000_TO_1002",
+          "nativeWordClockApproved": false
+        },
+        {
+          "text": "I can't believe you're into younger men.",
+          "status": "UNVERIFIED_CANDIDATE_VARIANT",
+          "variants": [
+            "I can't believe you're into younger men.",
+            "I can't believe you're the younger men."
+          ],
+          "nativeWordClockApproved": false
+        },
+        {
+          "text": "I've lost for sure. So what? You're an adult.",
+          "status": "UNVERIFIED_NARROW_ONLY_CONFLICTS_WITH_WIDER_SCOPE",
+          "nativeWordClockApproved": false
+        }
+      ],
+      "analysis": "All three cropped Groq runs (full episode and two windows) support exact core 'Yeah, well, the same is true for us, you know.' Both narrow/wide runs detect at least the younger-men exchange but differ on preposition and endings. WhisperX baseline lacks the overlap entirely, and Groq word timestamps are neither original indexed times nor independently verified. Do not invent raw index or certify the full overlap solely by same model across crops.",
+      "episodeTranscriptReady": false
     }
   }
 }
