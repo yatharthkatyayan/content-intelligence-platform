@@ -71,3 +71,25 @@ Use the user's portrait target image for **style quality reference** with a clea
 Check ChatGPT Settings -> Plugins -> Runway **Installed** and Runway account **signed in** (or mention **@Runway** in this chat so the app is activated). If user confirms and Runway generation actions become actually callable, run one still-only test, inspect output, and then decide Runway vs Google Flow on **real generated pixels**, not vendor promotional photos. No arbitrary paid API calls or GPU rental if only a local sign-in was performed.
 
 **Status:** RESEARCH/TEST PLAN COMPLETE, RUNWAY CONNECTION **NOT AVAILABLE TO THIS SESSION**. Premium V3 plate NOT GENERATED, original local V2 preserved, no MP4. Blocking dependency: ChatGPT Runway plugin installation/session availability or alternative accessible image generation provider.
+
+## 2026-10-19 Flow credit research for user: actual original still + video costs
+
+This responds to the user's direct question: how many **Google Flow** credits are required per image and per video. This is **Google Flow product pricing**, not Gemini API/AI Studio token billing and not ChatGPT/Runway credit units.
+
+**Official image credits:** Google's own launch post confirms **Nano Banana 2 image creation in Flow is 0 credits** (https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/). Google Flow help currently calls **Nano Banana 2 Lite** the model available at no charge; Nano Banana 2/2.1 and Nano Banana Pro exist but model access varies by plan. Google's *current* official credit table does not publish a separate Pro image-generation per-image number, so do not invent one. Check Settings->model's actual credit display; zero-credit generation can still be rate-limited. Sources: https://support.google.com/flow/answer/16352836 ; https://support.google.com/flow/answer/16526234 ; https://support.google.com/flow/answer/16353333 .
+
+**Official video credit costs (as of 2026-10-19)**, per generated clip, not per prompt/request:
+- Veo 3.1 Lite **10 credits for non-Ultra**, **5 for Ultra**; 4/6/8 second clips. Ultra family manager lower-priority Lite can be **0**.
+- Veo 3.1 Fast **20 non-Ultra**, **10 Ultra**, 4/6/8-second clips.
+- Veo 3.1 Quality **100 all plans** for an 8-second clip (confirm mode support).
+- Gemini Omni Flash 720p **7 (4s) / 10 (6s) / 12 (8s) / 15 (10s)**.
+- Gemini Omni Flash 360p **4 (4s) / 5 (6s) / 6 (8s) / 7 (10s)**; upscaling may depend on subscription.
+- Gemini Omni edits video **40**; 1080p upscale **0** for Plus/Pro/Ultra; 4K upscale **50** for Ultra.
+Source: https://support.google.com/flow/answer/16526234 . Costs can change; user should check Flow prompt->Settings.
+
+**Flow credits granted:** 50 free daily Flow credits even without subscription (unused expire each day), plus Google AI Plus **200 monthly**, Google AI Pro **1,000 monthly**, Google AI Ultra $100 **10,000 monthly** and $200 **25,000 monthly** per current official page. Monthly allocation refreshes each billing cycle, unused doesn't roll over. 1 request can generate 2 clips and consume twice the credits.
+For a rough user Film01 ~120s storyboard made of **15 x 8-second clips, one successful attempt per clip**, costs **150 Lite (non-Ultra), 300 Fast, 1,500 Quality, 180 Omni Flash 720p**, before failed takes/retries, extra clips, or edits. Final 18-shot production may need different clip count than 15; this is an illustrative budget, not a film promise. Two output generations per shot doubles the video credit requirement.
+
+**IMPORTANT INDIA PUBLISHING GATE:** Google's official Flow FAQ says visible watermark is automatically applied for users **in India, South Korea and Vietnam unless on Google One AI Ultra 20x plan**. Invisible SynthID is universal. Check actual preview and license/branding before selecting Flow for a monetizable video; do not claim all plans watermark-free. Same FAQ explicitly says zero-credit image models may be throttled as volume increases. Source: https://support.google.com/flow/answer/16353333 .
+
+**Director recommendation:** create and compare a premium original character/scene image in ChatGPT or zero-credit Flow model first; preserve approved image with provenance; test at most one 4–8-second reference-driven Veo Lite/Fast clip before allocating 120-sec storyboard spend. The current blocker (Runway plugin not installed in this ChatGPT tool session; no Flow interactive app control) remains; no credits used or generation run in this research step. Keep existing local V1/V2 original assets and quality-gate requirements.
