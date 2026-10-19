@@ -661,6 +661,49 @@
     "otherIssue": 5114,
     "otherIssueStateAtCheckpoint": "PROCESSING_RESULT_UNAVAILABLE",
     "fullPass2Ready": false,
-    "springSubmissionAuthorized": false
+    "springSubmissionAuthorized": false,
+    "followUpSchoolWindow": {
+      "controlIssue": 5114,
+      "httpStatus": 200,
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "windowSeconds": [
+        963,
+        977
+      ],
+      "audioStreamIndex": 1,
+      "model": "WHISPER_X medium.en",
+      "recognizedText": "All right, everyone quiet down",
+      "observedWords": 5,
+      "alignedHypothesesNotAuthoritative": [
+        {
+          "text": "All",
+          "start": 968.435,
+          "end": 968.575
+        },
+        {
+          "text": "right",
+          "start": 968.615,
+          "end": 969.536
+        },
+        {
+          "text": "everyone",
+          "start": 970.498,
+          "end": 973.121
+        },
+        {
+          "text": "quiet",
+          "start": 973.201,
+          "end": 973.402
+        },
+        {
+          "text": "down",
+          "start": 973.422,
+          "end": 973.522
+        }
+      ],
+      "interpretation": "This new independent source-audio local decode recognizes a classroom quiet-down phrase, but catches only five words in 14s and misses/overlaps other known Riko-classroom dialogue (including the disputed long lashes exchange). Its reported intervals are stretched and inconsistent with baseline indexes 1752–1766 (e.g. 'everyone' 2.62s). Do not map these five scoped indexes to immutable full-episode indexes or approve missing dialog; use as limited original-audio lexical evidence only.",
+      "resolvesFullSpeech": false,
+      "p03Approval": false
+    }
   }
 }
