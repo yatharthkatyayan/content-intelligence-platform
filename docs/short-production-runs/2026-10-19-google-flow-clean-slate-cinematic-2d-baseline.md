@@ -1,3 +1,5 @@
+> **2026-10-19 FOLLOW-UP CONTINUATION (G0/G1, NOT APPROVED GENERATION):** With the clean-slate reference adopted, user said "lets continue" but did not explicitly choose the old mirror story; assistant has proposed a fresh mini-thriller `Every Time He Blinked, Another Door Appeared` as a REVERSIBLE creative default. Exactly one cinematic 2D original hallway image prompt and quality gate are saved in [first Flow hallway still G0/G1](2026-10-19-flow-fresh-hallway-2d-style-frame-g0-g1.md). Style remains flat round-headed tiny-ivory-eye characters plus detailed geometric light/shadow environments. No new still/image or Google Flow credit usage has occurred; actual story choice and image look await user approval. This follow-up does not reinstate archived NOX, the mirror screenplay, 18-shot timeline or 3D art.
+
 # New Google Flow start — original cinematic 2D shape-animation baseline
 
 **Decision date:** 2026-10-19  
