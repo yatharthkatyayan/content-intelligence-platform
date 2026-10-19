@@ -59,7 +59,7 @@
         "framing": "SQUARE_CINEMA",
         "motion": "STATIC",
         "pictureGrade": "PREMIUM_SDR_RICH",
-        "focusX": 0.5
+        "focusX": 0.72
       }
     },
     {
@@ -187,7 +187,7 @@
         "framing": "SQUARE_CINEMA",
         "motion": "STATIC",
         "pictureGrade": "PREMIUM_SDR_RICH",
-        "focusX": 0.5
+        "focusX": 0.7
       }
     },
     {
@@ -203,7 +203,7 @@
         "framing": "SQUARE_CINEMA",
         "motion": "STATIC",
         "pictureGrade": "PREMIUM_SDR_BOLD",
-        "focusX": 0.5
+        "focusX": 0.7
       }
     },
     {
