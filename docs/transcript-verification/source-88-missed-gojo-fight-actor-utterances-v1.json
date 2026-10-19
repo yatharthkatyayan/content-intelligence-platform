@@ -1,0 +1,64 @@
+{
+  "version": "source88-p03-gojo-toji-original-dub-missed-utterance-sidecar-v1",
+  "status": "P03_SOURCE_DUB_SCOPED_ASR_CANDIDATES_LEXICAL_PASS2_PENDING_NATIVE_WORD_TIMES_UNVERIFIED",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "immutableRawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
+  "rawWordCount": 1828,
+  "sourceAudioStreamIndex": 1,
+  "items": [
+    {
+      "actor": "Satoru Gojo",
+      "localOriginalAudioControl": 5295,
+      "spokenLexicalCandidate": "He's fast!",
+      "windowSeconds": [
+        783.8,
+        791.26
+      ],
+      "previousRawIndex": 1096,
+      "nextRawIndex": 1097,
+      "confidenceClass": "ORIGINAL_DUB_GROQ_LEXICAL_PLUS_EPISODE_SCRIPT_VARIANT_CONTEXT",
+      "nonIndexedWordTimeStatus": "GROQ_ESTIMATED_TIME_ONLY_NOT_EXECUTABLE_NATIVE_WORD_CLOCK",
+      "originalIndex": null,
+      "evidence": "Original English stream GROQ_WHISPER #5295 (779-805s) 'Is that su- He's fast. And not just that'. Raw WHISPER_X skips directly from index1096 'suck?' end784.026 to index1097 'And' start791.266. External episode subtitle context has 'He's fast!' but not authenticated same dub actor audio. Do not suppress genuine speech or fabricate indexed word timing."
+    },
+    {
+      "actor": "Satoru Gojo",
+      "localOriginalAudioControl": 5296,
+      "spokenLexicalCandidate": "I can't imagine anyone who knows my technique coming without a plan.",
+      "windowSeconds": [
+        813,
+        837.93
+      ],
+      "previousRawIndex": 1125,
+      "nextRawIndex": 1126,
+      "confidenceClass": "ORIGINAL_DUB_GROQ_LEXICAL_PLUS_EPISODE_SCRIPT_VARIANT_CONTEXT",
+      "nonIndexedWordTimeStatus": "GROQ_ESTIMATED_TIME_BEGINS_PRE_WINDOW_SILENCE_NOT_EXECUTABLE_NATIVE_WORD_CLOCK",
+      "originalIndex": null,
+      "evidence": "Original English stream GROQ_WHISPER #5296 814-842s explicitly detects complete sentence preceding 'Is that cursed tool your precious trump card?'. Raw WHISPER_X omits all dialogue after 'physical prowess' at raw1125 end801.125 before raw1126 'Curse' start837.926. Scoped Groq timestamps have impossible multi-second first-word alignment, do not treat as word-level authoritative. External episode subtitle context supports line but is not exact original dub CC."
+    }
+  ],
+  "gapInventory": [
+    {
+      "windowSeconds": [
+        472,
+        522
+      ],
+      "control": 5291,
+      "modelResult": "Thank you. © transcript Emily Beynon",
+      "interpretation": "ASR-generated credits-like text; no independently verified actor dialog or real silence claim."
+    },
+    {
+      "windowSeconds": [
+        522,
+        575
+      ],
+      "control": 5292,
+      "modelResult": "Thank you. ¶¶",
+      "interpretation": "ASR-generated credits-like text; neither literal source actor words nor proof of silent scene. Original WHISPER_X raw has no indexes from about t459 to t~586. P03 needs actual actor-speech inventory evidence."
+    }
+  ],
+  "lexicalGate": "Additional original actor lines need corroborating actual English-dub evidence in independent Pass2 and omission inventory. They are not in raw indexed Spring submit and cannot be papered over with invented index/time.",
+  "renderGate": "If either line is selected as native source audio in eventual P05, independently establish accurate original word onsets and subtitles.",
+  "noGlobalWhisperxRepeat": true
+}
