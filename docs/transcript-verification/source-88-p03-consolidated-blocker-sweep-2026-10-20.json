@@ -5,8 +5,8 @@
   "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
   "integrity": {
     "indexedWords": 1828,
-    "proposedCorrections": 56,
-    "affectedIndexedWords": 147,
+    "proposedCorrections": 57,
+    "affectedIndexedWords": 148,
     "longGaps": 25,
     "shortGaps": 30,
     "unchangedLowConfidence": 75
@@ -1121,6 +1121,20 @@
       "status": "PASS1_ORIGINAL_DUB_GROQ_PHONETIC_REPAIR_PENDING_PASS2"
     },
     {
+      "n": 57,
+      "range": [
+        1209,
+        1209
+      ],
+      "time": [
+        909.758,
+        910.418
+      ],
+      "from": "Flyheads?",
+      "to": "Fly Heads?",
+      "status": "PASS1_CORRECTED_CANONICAL_TERM_ORIGINAL_AUDIO_CONTEXT_PENDING_FULL_PASS2"
+    },
+    {
       "n": 43,
       "range": [
         1221,
@@ -1788,5 +1802,15 @@
     5341
   ],
   "rejectedProbe": 5334,
-  "notes": "This ledger is a comprehensive mechanical scan of all indexed words, all proposed replacements, every >2s raw gap and low-confidence unchanged words. A raw gap/low-confidence flag is not necessarily audible missing dialogue. No direct whole-episode audition or completed correcting Pass1/Pass2 is claimed."
+  "notes": "This ledger is a comprehensive mechanical scan of all indexed words, all proposed replacements, every >2s raw gap and low-confidence unchanged words. A raw gap/low-confidence flag is not necessarily audible missing dialogue. No direct whole-episode audition or completed correcting Pass1/Pass2 is claimed.",
+  "auditUpdate": {
+    "date": "2026-10-20",
+    "newIndexedCorrection": "1209 Flyheads? to Fly Heads? from same original English source term #5320; no raw index or clock change",
+    "ownerConfirmsGojo": "gifting him physical prowess. 799.762-800.284",
+    "rikoFirstStammer": "5335 small.en original dub confirms the genuine 'I don't want to' first fragment; preserve as spoken",
+    "tojiReply": "5336 independent small.en agrees Groq #5297 'How? What do you mean, how?'; deduplicate raw1710-1716 once",
+    "liveWorkflowIssue5342": "HTTP200 WAITING_FOR_CAPTION_VALIDATION",
+    "springCurrentIssue5343": "CHECK_RESULT_NOT_ASSUME_READY",
+    "cpuLongWindow5344": "Issue5334 rejected <=30s guard; replaced by5340/5341"
+  }
 }
