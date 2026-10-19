@@ -1,3 +1,20 @@
+## 2026-10-19 — User-requested exact original-episode missing-dub audio timecodes
+
+User asked for precise time stamps to find the untranslated/unindexed English-dub actor speech. Source87 original 1435.04s Jujutsu Kaisen S02E02, not recap MP4. Checked 2026-10-19 active feature branch P03 ambiguity matrix (45 disputed raw-index ranges) and latest lexical overlay with 2 wholly unindexed speaker sections plus 1 partially indexed overlapped section. All 3 refer to real missing raw actor coverage, not a claim Groq has no guesses.
+
+| Priority | Exact missing/overlapped original episode time | Friendly mm:ss | Suggested padded listening/export segment | Source situation |
+| --- | --- | --- | --- | --- |
+| 1 | 947.8–954.9s | 15:47.8–15:54.9 | 15:45–15:58 (945–958s) | Wholly unindexed Riko school entrance classmate boyfriend/cousin speech; original Groq + bounded local medium.en partial agreement |
+| 2 | 990.0–1005.0s | 16:30.0–16:45.0 | 16:28–16:48 (988–1008s) | Partially indexed overlapping teacher/classmate speech, unprompted Groq #5020/#5150 disagree; in-request context Groq #5167 hallucinated repeated Hey and #5169 reproduced same disputed tight-window version |
+| 3 | 1314.5–1327.7s | 21:54.5–22:07.7 | 21:52–22:10 (1312–1330s) | Wholly unindexed Gojo technique-failure reaction and Kuroi kidnapping message; Groq #5151 recognized partial phrase, local original medium.en independently identified only 'It's from Kuroi' |
+
+**Other incomplete/genuinely disputed original actor speech not wholly unindexed**: 00:13.8–00:28.5 opening repeated apology (indexes0–16); 00:42.3–00:45.4 opening escape/curse-user vow missing lead; 02:20.5–02:21.4 missing sentence lead; 02:42.4–02:44.7 race order; 02:57.1–03:10.1 Megumi interjection (broad matrix interval, actual speech may be shorter); 05:33–05:36 'crazy things/bangs' exclamation; 06:21.6–06:23.3 doubled 'Listen up'; 10:48.1–10:56.4 race announcer overlap; 11:45.1–11:48.5 race announcer overlap; 15:56.3–16:20.1 school classmates interjections/phonetic disagreements; 16:34.9–16:47.8 classroom teacher/speaker index wording; 17:05.6–17:07.6 question duplicate; 19:15.5–19:33.5 fight/clone speakers; 20:38.5–20:43.4 Gojo vector explanation; 21:39.2–21:46.4 failed Reverse Cursed Technique Red line; 23:51.1–23:53.5 next-episode preview joke. See full original [45-range P03 matrix](../transcript-verification/source-87-p03-original-dub-ambiguity-reconciliation-matrix-v1.json) for verbatim exact-index ranges; these are lexical uncertainty, NOT all missing audio.
+
+**Exclude theme from actor gap requests:** roughly 22:32.5–23:38.8 is English-like hallucinated lyric transcription of original ending song/credits, not an original-English dubbed actor-voice omission requiring spoken-line verification.
+
+All transcript/word timing status remains NOT Spring READY. Human listening should report verbatim spoken English, overlapping speakers separately if possible, and no guessed milliseconds. The timecode list is only a practical navigation aid; playback at surrounding 1–2 seconds preserves conversational context.
+
+---
 ## 2026-10-19 — Actual prompted Groq original-dub A/B finished
 
 User asked: did Groq receive the exact original English audio AND surrounding context? Previous #5020/#5150 audio-window calls did not include the multipart prompt; their context comparisons were after-the-fact. Groq official API supports prompt up to 224 tokens (https://console.groq.com/docs/speech-to-text). We implemented an opt-in diagnostic-only contextPrompt over the same original source audio, limited to <=30s, English/Groq-only, <=480 chars/75 words, preserving unprompted legacy and authoritative 2540-word WhisperX baseline.
