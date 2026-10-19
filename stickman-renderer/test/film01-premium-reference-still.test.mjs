@@ -10,7 +10,7 @@ test('Premium mirror still is original, text-free and made of addressable actors
  assert.match(s,/data-prop="sink"/);
  assert.match(s,/rectangular-mirror/);
  assert.match(s,/glass-condensation|condensation/);
- assert.doesNotMatch(s,/<(?:text|image|foreignObject|script|use)\\b/i);
+ assert.doesNotMatch(s,/<(?:text|image|foreignObject|script|use)\b/i);
  assert.ok(s.length>18000,'Layered vector art must not be trivial schematic geometry');
  assert.match(STILL.png,/\.png$/);
  assert.match(STILL.svg,/\.svg$/);
