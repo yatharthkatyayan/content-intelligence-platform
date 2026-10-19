@@ -12,7 +12,7 @@
   "sourceLanguage": "en",
   "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
   "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
-  "pass1Coverage": "PARTIAL_40_PROPOSED_INDEX_SPANS_ACROSS_CANONICAL_DEDUPE_AND_SCOPED_ACOUSTIC; TWO_OST_QUARANTINE_WINDOWS; MISSING_GOJO_HE_IS_FAST_AND_TECHNIQUE_PLAN_UNINDEXED_SIDECARS_ADDED; NOT_COMPLETE_1828_WORD_PASS1_PASS2_OR_ACTUAL_ACTOR_SPEECH_INVENTORY",
+  "pass1Coverage": "PARTIAL_42_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
   "reviewPassCountAccepted": 0,
   "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
   "proposedEdits": [
@@ -167,6 +167,20 @@
       ],
       "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
       "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 140,
+      "endWordIndex": 140,
+      "sourceTimeStartSeconds": 82.446,
+      "sourceTimeEndSeconds": 82.666,
+      "originalIndexedText": "doll.",
+      "proposedEffectiveWords": [
+        "double."
+      ],
+      "decision": "PASS1_SOURCE_ORIGINAL_DUB_TRUNCATED_SOUND_AND_CANON_CONTEXT_PENDING_PASS2",
+      "lexicalEvidence": "Raw #1075 index140 'doll.' after 'Shoko or someone stand in as her body'; actual original-dub Groq #5298 hears speech cut at 'body-' before Riko interrupts, and source-derived English dialogue context supports 'body double'. Proposed word double, exact punctuation/interrupt remains Pass2 unresolved.",
       "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
       "finalEnglishDubLexicalApproval": false
     },
@@ -450,6 +464,20 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 1312,
+      "endWordIndex": 1312,
+      "sourceTimeStartSeconds": 1004.192,
+      "sourceTimeEndSeconds": 1004.413,
+      "originalIndexedText": "heads",
+      "proposedEffectiveWords": [
+        "edge"
+      ],
+      "decision": "PASS1_ORIGINAL_DUB_GROQ_LEXICAL_CORRECTION_PENDING_PASS2",
+      "lexicalEvidence": "Original raw index1312 'heads' near 1004.19s in Toji 'getting my heads back now'; actual scoped same-source English dub #5300 reports 'I think I'm getting my edge back now'; external episode translated script agrees Toji regaining edge. Original word index/time preserved.",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
       "startWordIndex": 1315,
       "endWordIndex": 1315,
       "sourceTimeStartSeconds": 1044.146,
@@ -630,7 +658,10 @@
     },
     "Original Gojo nonindexed actor lines 'He's fast!' ~790s and 'I can't imagine anyone who knows my technique coming without a plan' before 838s: lexical candidate source88 missing-Gojo-fight sidecar, need independent pass2 and native P05 timing.",
     "Original 480–570s gap scoped Groq outputs 'Thank you' credit artifacts, not admissible actor words nor proof no dialogue (#5291,#5292).",
-    "At Riko tearful 1239–1249s original raw first partial 'I don't want to' followed by 5-second pause and later full 'I don't want to go'; scoped #5294 collapses to one. DO NOT suppress without actor original-audio corroboration."
+    "At Riko tearful 1239–1249s original raw first partial 'I don't want to' followed by 5-second pause and later full 'I don't want to go'; scoped #5294 collapses to one. DO NOT suppress without actor original-audio corroboration.",
+    "Missing Riko original English actor line after source index142 'Hold on!' before index143 'yet.' original ~82.85–87.43s: local Groq #5298 'I'm going to be part of this deal too! I still can't trust you two yet!' captured in separate source88 Riko sidecar; preserve raw overlap and do not invent word timestamps.",
+    "Okinawa 377–379s native actor beach line 'There's a sea cucumber!' from original #5299 vs corrupt raw 'It's a CQaeda! Chucat butter!'; need original utterance/possible repeat or multiple speakers verification before deciding whether to suppress raw indexes578–582.",
+    "Riko original emotional speech 1239–1248 contains acoustic pauses; #5294 collapses repetitions. Need independent verification before removing possible original performance."
   ],
   "nextSteps": [
     "Complete full 0..1827 original word evidence-based correcting Pass1 with genuine source actor omitted speech sidecar; don't invent actor lines",
@@ -641,6 +672,7 @@
     "Preserve all original indexes/clocks, versioned overlay not applied to Spring.",
     "Previously claimed source88 pass1 ledger had no reviewed indexes; no fake prior pass count.",
     "Added two provisional opening/ending theme/credits ASR non-actor quarantine spans #5281/#5284. Do not conflate song with actor speech, or discard real episode4-preview original dub at indexes1771–1827. Still requires independent actor-audio approval.",
-    "2026-10-19 continued: added 3 distinct original-index provisional source-scoped lexical spans 1121-1123,1133,1710-1716; total40; no Spring submission or false final verification. Corrected natural actor utterances not inferred from Japanese translation alone."
+    "2026-10-19 continued: added 3 distinct original-index provisional source-scoped lexical spans 1121-1123,1133,1710-1716; total40; no Spring submission or false final verification. Corrected natural actor utterances not inferred from Japanese translation alone.",
+    "2026-10-19 continued: original-dub source-window checks #5298 (#Riko exchange), #5299 (sea cucumber), #5300 ('edge back now') were real HTTP200; preserved unindexed hostage-line sidecar and added two lexical draft repairs, 42 total. No false Spring readiness."
   ]
 }
