@@ -202,7 +202,7 @@ def render(images_dir: Path) -> dict:
         out.write(png)
     with manifest.open("x",encoding="utf-8") as out:
         json.dump(info,out,sort_keys=True)
-    return {"status":"RENDERED",**inspect(images_dir)}
+    return {**inspect(images_dir), "status":"RENDERED"}
 
 def preview(images_dir: Path) -> dict:
     result=inspect(images_dir)
