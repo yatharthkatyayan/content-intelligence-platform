@@ -626,5 +626,41 @@
     "whisperxTimestampRewriteAllowed": false,
     "springVerificationSubmissionAuthorized": false,
     "next": "Independently corroborate unindexed original-dub spoken phrases at 947.8-954.9s and 1314.5-1327.7s and crowd 990-1005s, resolve first-pass contradictions, then finish complete evidence-supported second pass and Spring READY readback."
+  },
+  "additionalOriginalDubSourceEvidence20261019": {
+    "status": "SCOPED_SOURCE_ORIGINAL_ASR_EVIDENCE_ONLY_NOT_FULL_EPISODE_VERIFICATION",
+    "controlIssue": 5113,
+    "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+    "relativeWindowSeconds": [
+      327,
+      357
+    ],
+    "model": "WHISPER_X medium.en",
+    "audioStreamIndex": 1,
+    "scopedObservedWordCount": 57,
+    "httpStatus": 200,
+    "verifiedIndependentDubObservation": [
+      {
+        "wordRange": [
+          491,
+          497
+        ],
+        "sourceObservation": "Then what's up with those crazy things?",
+        "interpretation": "Another original-English-dub ASR hears 'crazy things' instead of the translated-Japanese-scene inferred 'crazy bangs'. Do not promote the inferred words to accepted English dubbing. Remains reopen source-audio disagreement; word498 'Ah!' not independently resolved."
+      },
+      {
+        "wordRange": [
+          519,
+          525
+        ],
+        "sourceObservation": "Kuroi, what are you riding on top of?",
+        "interpretation": "First successful extra bounded local original-dub medium.en source model explicitly recognizes 'riding', independently supporting the context-driven riding-vs-writing orthographic proposal. Still needs proper full-word index/timing and pass2 certification."
+      }
+    ],
+    "timingWarning": "New scoped tokens are NOT authoritative: e.g. 'things?' returned stretched from 335.390 to 340.292 seconds; several words report confidence near zero. Do not substitute any scoped word clock for immutable indexed distil-large-v3 timing.",
+    "otherIssue": 5114,
+    "otherIssueStateAtCheckpoint": "PROCESSING_RESULT_UNAVAILABLE",
+    "fullPass2Ready": false,
+    "springSubmissionAuthorized": false
   }
 }
