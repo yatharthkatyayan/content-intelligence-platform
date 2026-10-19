@@ -711,6 +711,7 @@ class LocalEpisodeDubTranscriptWindowRequest(LocalEpisodeDubTranscriptRequest):
     # short CPU probe never persists a partial transcript as an episode baseline.
     localWhisperxOnly: bool = False
     modelOverride: Optional[str] = None
+    contextPrompt: Optional[str] = Field(default=None, max_length=480)
 
     @model_validator(mode="after")
     def validate_local_probe(self):
@@ -721,6 +722,13 @@ class LocalEpisodeDubTranscriptWindowRequest(LocalEpisodeDubTranscriptRequest):
                 raise ValueError("Unsupported local WhisperX diagnostic model")
         elif self.modelOverride is not None:
             raise ValueError("modelOverride requires localWhisperxOnly=true")
+        if self.contextPrompt is not None:
+            if self.localWhisperxOnly:
+                raise ValueError("contextPrompt is not supported for local WhisperX")
+            if self.language != "en" or not self.contextPrompt.strip() or len(self.contextPrompt.split()) > 75:
+                raise ValueError("contextPrompt requires English and 1..75 words")
+            if not 0 < self.endTimeSeconds - self.startTimeSeconds <= 30.0:
+                raise ValueError("Context-guided transcription must be <=30 seconds")
         return self
 
 
@@ -6866,7 +6874,12 @@ def extract_local_episode_dub_transcript_window(
                 if request.localWhisperxOnly
                 else transcribe_aligned(
                     audio_path,
-                    request.language or "en"
+                    request.language or "en",
+                    context_prompt=request.contextPrompt,
+                ) if request.contextPrompt is not None
+                else transcribe_aligned(
+                    audio_path,
+                    request.language or "en",
                 )
             )
         except RuntimeError as exception:
