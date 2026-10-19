@@ -1,0 +1,65 @@
+# JJK S02E03 / source88 — consolidated blocker and evidence closure report
+
+**Date:** 2026-10-20. **Active owner:** [GitHub #5277](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5277). **Scope:** P03 original Yameii English dub and its downstream recap-series implications. **Truthfulness:** This is an audit of *currently identifiable* issues from persisted words, source diagnostics and control results, NOT a complete first/second physical original-audio review or claim that no other short missed sounds exist. Full episode source duration1435.132 seconds, immutable source fingerprint `fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8`, original raw transcript hash `e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279`.
+
+## Owner-confirmed actor words — DO NOT REOPEN
+
+| Source time | Original raw/probe ambiguity | Final owner English-dub lexical decision | Safety |
+| --- | --- | --- | --- |
+| 01:23–01:28 / 82.85–87.43 | Raw missed middle after `Hold on!`, retained index143 `yet.`; Groq #5298 recovered | `I'm going to be part of this deal too! I still can't trust you two yet!` | Source-original indexed `yet` never inserted twice; new native word times **P05 pending** |
+| 13:19–13:21 / 799.762–800.284 | Raw1121–1123 and Groq #5293/#5328 `Give me new`; small.en #5327 and medium.en #5329 `Give me your` | **`gifting him`**, in complete source line `He has a heavenly pact gifting him physical prowess.` | Owner corrected actual lexical words 2026-10-20; model disagreement preserved, original index/timestamps unchanged |
+| 17:38–17:49 / 1057.88–1069.36 | Original raw absent; Groq #5285/#5288 reports farewell but local ASR missed | `Kuroi, I love you. I always have, and I always will. I love you too. I love you too.` | **Two** repeated replies are canonically owner-approved; original word times and exact actor-turn boundaries **P05 pending** |
+
+These three user decisions are persisted in source88 overlay, full indexed draft, missing-dialogue sidecars and the user/agent standing P03 workflow instructions.
+
+## What the complete index inventory proves, and does NOT prove
+
+Rebuilt all original #1075 16 result parts. **1,828** original raw word indexes kept 0..1827 with unchanged source clocks/config/raw hash. **57** nonoverlapping indexed text/suppression proposals (56 initial, plus raw1209 `Flyheads?`→`Fly Heads?` canonical written-term repair), impacting **148** original raw indexes; **1,680** unmodified indexed words. Detected all **25** adjacent raw word gaps longer than 5 seconds, plus **30** additional distinct gaps 2–5 seconds — crucially the confirmed Riko 4.584s missing phrase appears only in the short-gap class. Found **75** original sub-0.34-confidence words **outside** all proposed indexed repairs; low confidence alone is not an incorrect actor word, but every one remains in source audit backlog. [Complete per-index list, exact gap boundaries, 57 proposals and 75 low-confidence indexes](source-88-p03-consolidated-blocker-sweep-2026-10-20.json).
+
+**No raw data integrity problem.** This is machine validated draft integration, **not** evidence that every original actor sound has been heard, that 57 edits are finally approved, or that the two whole-episode source-audio correcting passes are completed.
+
+## Remaining original-English-dub source questions — group before user ask
+
+| Source audio window | What is known | Exact unresolved evidence / next action |
+| --- | --- | --- |
+| ~06:15–06:25 (375–385s), Okinawa sea cucumber | Original corrupted 578–582; source original Groq #5299 says **`There's a sea cucumber!`**, separate #5314 says **`It's a sea cucumber!`**; original local small.en #5339 HTTP200 misses this line and returns only prior dialogue. Both Groq readings agree on **`a sea cucumber`**. | The contraction **There's / It's** is not source-confirmed. Keep proposal and variants, decide from actual original dub/variant-matched CC or independent valid audio model. Do not invent repeated actor speech from overlap. |
+| ~06:31–06:37 (390–397s), Geto's beach transition | Raw and #5314 Groq yield strange **`though he should all get going`**; story context suggests **`though we should all get going`**, but fan/translated materials are not authoritative English dub. | Await original audio independent small/medium #5344; if missing, keep precise pronoun uncertainty, don't rewrite silently. |
+| ~07:24–07:28 (444–448s), Gojo MMO comparison | Original raw index727 and original English audio #5315 both hear **`far more training`**; prose meaning might suggest **`far more draining`**; this is a homophone, not an automatically approved edit. | Await separate original English source medium.en #5345; treat source-aligned phonetics as stronger than contextual translation. |
+| ~20:40–20:49 (1240–1249s), Riko emotional words | Raw has initial `I don't want to` and later `Everyone. I don't want to go`; independent small.en #5335 hears initial `Honestly, I want to stay with everyone. I don't want to.`. Groq #5294 collapses the earlier interrupted sentence. | **Keep initial real hesitation**, do not blindly deduplicate. Only possible remaining actor issue is the raw isolated `Everyone.` after a long emotional pause and exact number of genuine repeats. |
+| ~21:40–21:48 (1300–1308s), Toji explaining access | Raw1710–1716 duplicated `What What do you mean? mean how?`, original source Groq #5297 and independent local small.en #5336 give `How? What do you mean how?` then `Oh, I get what you're asking me`. | Cross-decoder dedup supported; existing raw1709 `How?` retained once; final P03 Pass2 checks actual edit, no extra user question needed from this evidence. |
+| ~15:09 (909.758–910.418s), Fly Heads word form | Raw `Flyheads?`; source #5320 and other raw term around 920s support cursed spirits named `Fly Heads`. | Correct written form `Fly Heads?` in new indexed proposal, no guessed separate original word clock. |
+
+**Important separation:** These are *localized source lexeme/disambiguation candidates*, not all proven mandatory human requests. Many can be resolved from the already scheduled source diagnostics. The user explicitly asked to find them together instead of stopping to ask line by line.
+
+## Genuine actor speech omitted by original aligned WHISPER_X — reconcile once
+
+- Riko hostage full sentence and Kuroi/Riko goodbye are already owner-confirmed in their source88 omitted-utterance sidecars. Store them as separate original-dub spoken phrases, preventing original index143 `yet.` double count; align selected native caption words later in P05.
+- Gojo combat `He's fast!` around ~784–791s and longer `I can't imagine anyone who knows my technique coming without a plan` before ~838s were recovered via actual original-English-dub Groq #5295/#5296 and saved in `source-88-missed-gojo-fight-actor-utterances-v1.json`; independent Pass2/source scene positioning remains required.
+- Gojo `Blue!` around ~884.64–885s recovered original dubbed #5287; raw indexed word clocks missing; do not align to original preceding `output.` as if source index already contains word.
+- Geto `Satoru!` around ~682–684s appears inside corrupt repeated Toji raw864–868 span; original English dub #5319/#5322 supports correction; ensure no phantom second Toji phrase and exact one Geto shout.
+- Riko `Yeah!` around 1265.767–1266.229s independently source corroborated by local small.en #5318 vs original Groq `Mia!` phonetic error. Keep true actor affirmative once before Toji's shot, but P05 native word-clock validity separate.
+
+## Long source gaps — risk prioritization, not blanket silence
+
+- Opening 0–25.982s: original ASR begins at26s; scoped Groq #5303 isolated `I` at very start looks like onset hallucination, not an independently authenticated original actor line. Preserve evidence.
+- Original opening/title theme approx184–266s and ending theme ~1350–1410s: original frames #5281/#5284 strongly support **OST/credits**, raw indexed lyric-like nonsense flagged for **nonactor soundtrack suppression** (249–282 and1735–1770). Preview ACTOR dub raw1771–1827 ~1410–1434 must **remain** included in whole-episode speech coverage (but excluded from current-episode recap storyline).
+- Transition ~462.7–576.5s: no raw actors; Groq #5291/#5292 returns implausible `Thank you / © transcript...` artifacts. Independent original-source local small.en #5337 (495–518s) and #5338 (539–566s) are **both HTTP200 with empty speech**. This supports no English actor sentence at those sampled windows, **not** proven entire114s continuous silence. Physical source frames #5282 show transition/montage; retain any unexamined subwindows as source inventory check, don't manufacture words.
+- Original 640–660 and957–991s: #5304/#5305 generic `I'm sorry` on unrelated quiet gaps was NOT corroborated by #5308/#5309 independent medium.en. **Do not promote** hallucinated actor dialogue just because Groq output words.
+- Original ~1004.99–1044.15s (late Toji to Kuroi scene): independent local small.en #5340 (1004–1025) returns `It's back now.`; #5341 (1025–1046) returns `There you go.` as isolated generic unindexed phrases. No full matching original actor sentence or source speaker independently verified; quarantine these as hypotheses instead of inserting into captions. Initial #5334 1004–1046 was rejected by deployed <=30s CPU guard and was split into #5340/#5341; no paid worker/source re-ingest.
+- Other >2s raw gaps (55 total), including several normal speaker pauses and Riko's now verified hostage 4.584s gap, are itemized exactly in machine ledger. Most **are not proven actor omissions**; full original source audio/speech inventory is the binding P03 gate.
+
+## Gate-by-gate production status and remaining blockers
+
+| Gate | Grounded status | Remaining work / allowed next action |
+| --- | --- | --- |
+| P02 source audio, video, analyzed proxy | **CACHED COMPLETE**, source88 1435.132s; no reprocess | Keep cache and immutable identity. |
+| P03 whole-episode original English-dub lexical Pass1 | **NOT COMPLETE**, original source-audio reviewedWordCount truthfully0; contextual full-index pass recorded separately | Actually correct/check all 1,828 original actor-index lexical words and 55 >2s gaps/short missing actor phrases vs real source evidence, reconcile proposed 57 spans. |
+| P03 independently correcting Pass2 | **NOT COMPLETE** | Challenge every corrected/unchanged original dubbed actor phrase + nonindexed real speech; suppress only true soundtrack/ASR artifacts, preserve performance and credible evidence. |
+| P03 Spring persistence / independent READY | **NOT READY**; last read-only [#5343](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5343) returned **HTTP404 no persisted verification**; episode workflow [#5342](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5342) HTTP200 `WAITING_FOR_CAPTION_VALIDATION`. | After real Pass1/2 closure, create exact original-index validated `episode.transcript-verification.submit` payload + missing-actor sidecar; GET persisted same fingerprint `READY`, zero ambiguous. Do not submit false verified. |
+| P04 episode recap Part1..N story/CreativePlan | **NOT ENTERED**; provisional transcript/context-based chronology saved [here](../short-production-runs/2026-10-20-source88-jjk-s02e03-provisional-recap-chronology-pre-P04.md), not locked/verified full moving video watch | Post-P03: complete source full moving/audio beat evidence, read-only fresh direct YouTube analytics for *new* editorial plan, lock coherent chronological series beats/scripts, true episode ending, high-retention original commentary. |
+| P05 source actor-caption clocks / source shot QA | **NOT ENTERED** | Align only selected original-audio words (especially previously unindexed), creator TTS phrase=caption sync, safe native-square framing, original scene/audio clip QA; do not require full-episode inserted-word clocks for P03. |
+| P06 actual recap rendering / final | **NOT ENTERED** | Serial persistent media worker, individual and cross-part viewer QA, 1080×1080, AML opening, original source scene/no black-frame, final episode Part N cliffhanger, archive only accepted masters in `generated/recaps/JJK - Season 02 - Episode 03/`. User handles Studio; Episode2 Highlights explicitly deferred. |
+
+## Continuation rule
+
+The request **“do not stop until you find all blockers”** means use all available current context and tools and **do not terminate merely because one new disputed actor word is found**. It does NOT grant permission to bypass P03, pretend direct audio listening, perform future asynchronous work, repeat expensive GPU or paid APIs, run blindly unsafe retries, spam multiple Telegram asks, or silently authorize YouTube writes. If original audio cannot genuinely distinguish a word after distinct cached/free scope checks, preserve the **smallest grouped original dub word request** and list it only in the final consolidated report. This file must be updated after pending #5344/#5345/#5346 terminal results; do not claim those before checking.
