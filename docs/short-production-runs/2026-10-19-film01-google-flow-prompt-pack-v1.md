@@ -44,7 +44,7 @@ Inputs HERO_MASTER_V3 + ROOM_MASTER_V3 (or HERO_ID and ROOM) and optional MIRROR
 Save as COMPOSITION_MASTER_V3. Visual-quality gate: as close to uploaded target as possible, not V1/V2 flat vector. No video before approved.
 
 ### IMG-04 — Neutral beginning pose (two-sides same person)
-Input COMPOSITION_MASTER_V3. Image-edit to hero and double looking neutrally at each other, no lifted hands, hero's right palm braced sink, left hand relaxed. Preserve all geometry, bathroom layout and outfit. Save as SHOT01_START.
+Input COMPOSITION_MASTER_V3. Image-edit to hero and double looking neutrally at each other, no lifted hands, hero's right palm braced sink, left hand relaxed. Preserve all geometry, bathroom layout and outfit. Save as SHOT01_START. Generate SHOT01_END using this exact same still as reference: one REFLECTED ivory eyelid (right of mirror seam) closed while the real hero's ivory eye on left stays fully open, every object/camera/framing pixel otherwise unchanged. Save SHOT01_END. If image model cannot edit only the reflection eye, make the reflection-eye change a separate masked layer in editing instead of regenerating all geometry.
 
 ### IMG-05 — Mirror grasp before and after
 Input COMPOSITION_MASTER_V3. Make two stills (different requests if needed): BEFORE = both left palms nearly touching rectangular glass, heroine outside; AFTER = reflected hand firmly grasping the physical hero's left wrist across dimpled blue glass, no extra fingers, camera same crop. Save as SHOT14_BEFORE and SHOT14_AFTER. Do NOT ask video model to infer hand anatomy and liquid crossing from only text.
