@@ -4,7 +4,7 @@
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
   "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
   "sourceEnglishAudioStreamIndex": 1,
-  "status": "P03_ACTOR_REACTION_EXISTS_AS_PROVISIONAL_ASR_HYPOTHESIS_EXACT_ORIGINAL_DUB_WORDING_NOT_VERIFIED",
+  "status": "P03_SOURCE_ENGLISH_DUB_CROSS_MODEL_LEXICAL_YEAH_CORROBORATED_PASS2_NOT_COMPLETE",
   "rawWordContext": {
     "lastIndexedBefore": {
       "wordIndex": 1689,
@@ -74,11 +74,45 @@
       "source": "INDEPENDENT_LOCAL_CPU_WHISPERX_MEDIUM_EN_ATTEMPT",
       "status": "FAILED_HTTP500_SUBPROCESS_RETURN_CODE_MINUS9",
       "evidenceNotAvailable": true
+    },
+    {
+      "issue": 5318,
+      "source": "INDEPENDENT_ORIGINAL_ENGLISH_DUB_CPU_WHISPERX_SMALL_EN_9S",
+      "windowSeconds": [
+        1260,
+        1269
+      ],
+      "httpStatus": 200,
+      "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+      "model": "small.en",
+      "words": [
+        {
+          "text": "Yeah!",
+          "startTimeSeconds": 1265.767,
+          "endTimeSeconds": 1266.229,
+          "modelConfidence": 0.579
+        }
+      ],
+      "role": "Different ASR model from GROQ_WHISPER, agrees with approximately1266 vocal reaction; contradicts Groq lexical hallucination 'Mia!'. Source word clock is model-estimated, final native caption safety belongs to P05."
     }
   ],
-  "interpretation": "Probable genuine short post-decision Riko response during long raw ASR gap, but actual actor lexeme count and English dub words are unapproved. The model may duplicate existing Geto 'Riko?' at index1690. Do not write 'Mia!' as approved actor dialogue. Distinguish instrumental impact/vocal cry from speech.",
-  "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA_NOT_ALIGNED",
-  "lexicalApproval": "OPEN_P03_PASS1_AND_PASS2_REQUIRED",
+  "interpretation": "Riko speaks a genuine affirmative 'Yeah!' around1266 seconds after Geto offers to go home. Original dub WHISPER_X small.en #5318 returns exact 'Yeah!' at 1265.767–1266.229 while earlier source GROQ model misheard 'Mia!' at the same time; translated scene subtitles give context only. Earlier Groq 'Yeah.' near1261 and doubled 'Rika?' near1283 are not independently corroborated; do not add duplicates or phantom words. Existing raw Geto index1690 'Rico?' remains represented once, indexed correction 'Riko?' separate.",
+  "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_P05_ALIGNMENT_NOT_CLEARED",
+  "lexicalApproval": "CROSS_MODEL_CANDIDATE_STRONG_P03_PASS2_FINAL_NOT_YET",
   "noPretendAudition": true,
-  "noRenderingOrPublication": true
+  "noRenderingOrPublication": true,
+  "reconciledOriginalActorUtterance": {
+    "speaker": "Riko Amanai",
+    "sourceAudioSeconds": [
+      1265.767,
+      1266.229
+    ],
+    "candidateEnglishDubWords": [
+      "Yeah!"
+    ],
+    "lexicalEvidenceStatus": "TWO_INDEPENDENT_MODEL_FAMILIES_AND_ACTUAL_EPISODE_VISUAL_CONTEXT_CORROBORATED",
+    "pass1Decision": "RETAIN_AS_UNINDEXED_ORIGINAL_ACTOR_SPEECH_PENDING_INDEPENDENT_PASS2_CROSSCHECK",
+    "originalWordIndex": null,
+    "nativeWordTimeStatus": "SMALL_EN_ESTIMATE_ONLY_P05_NATIVE_ALIGN_REQUIRED"
+  }
 }
