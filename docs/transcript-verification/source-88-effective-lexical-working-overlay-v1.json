@@ -1,6 +1,6 @@
 {
   "version": "source88-working-lexical-overlay-v1",
-  "status": "P03_PASS1_PARTIAL_CORRECTIONS_NOT_READY",
+  "status": "P03_PASS1_PARTIAL_CORRECTIONS_AND_SOUNDTRACK_QUARANTINE_NOT_READY",
   "sourceContentId": 88,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
   "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
@@ -12,7 +12,7 @@
   "sourceLanguage": "en",
   "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
   "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
-  "pass1Coverage": "PARTIAL_CANONICAL_PROPER_NOUNS_AND_THREE_DUPLICATIONS_ACROSS_EPISODE_ONLY; NOT_COMPLETE_1828_WORD_REVIEW",
+  "pass1Coverage": "PARTIAL_CANONICAL/DEDUPE_35_SPANS_AND_TWO_OST_NONACTOR_CREDIT_WINDOWS; NOT_COMPLETE_1828_WORD_REVIEW_OR_ASR_MISSING_ACTOR_SPEECH",
   "reviewPassCountAccepted": 0,
   "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
   "proposedEdits": [
@@ -168,6 +168,18 @@
       "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
       "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
       "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 249,
+      "endWordIndex": 282,
+      "sourceTimeStartSeconds": 184.786,
+      "sourceTimeEndSeconds": 212.84,
+      "originalIndexedText": "ASR-distorted opening song/credits candidate (34 raw indexes)",
+      "proposedEffectiveWords": [],
+      "decision": "PASS1_EVIDENCE_SUPPORTED_NONACTOR_THEME_QUARANTINE_PENDING_INDEPENDENT_PASS2",
+      "lexicalEvidence": "Physical original proxy #5281 182.495–266.245s displays title credits/opening music montage with characters and lyric-like ASR nonsense at 184.8–212.8; not substantiated original dubbed actor dialogue. Keep raw indexed tokens untouched, exclude from proposed actor text pending acoustic cross-check.",
+      "wordTimeStatus": "IMMUTABLE_ORIGINAL_WINDOW_NON_ACTOR_CANDIDATE",
       "finalEnglishDubLexicalApproval": false
     },
     {
@@ -505,6 +517,18 @@
       "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
       "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
       "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1735,
+      "endWordIndex": 1770,
+      "sourceTimeStartSeconds": 1350.39,
+      "sourceTimeEndSeconds": 1409.86,
+      "originalIndexedText": "ASR-distorted ending song/credits candidate (36 raw indexes)",
+      "proposedEffectiveWords": [],
+      "decision": "PASS1_EVIDENCE_SUPPORTED_NONACTOR_THEME_QUARANTINE_PENDING_INDEPENDENT_PASS2",
+      "lexicalEvidence": "Original proxy #5284 1340–1405s confirms ending credits/song montage; WhisperX words1350–1409 are unintelligible lyric-like phonetics. DO NOT suppress the readable actor episode-preview words at original index1771 onward ~1409.88–1434.05.",
+      "wordTimeStatus": "IMMUTABLE_ORIGINAL_WINDOW_NON_ACTOR_CANDIDATE",
+      "finalEnglishDubLexicalApproval": false
     }
   ],
   "unresolvedP03ActorsOrSpeech": [
@@ -513,7 +537,7 @@
         175,
         270
       ],
-      "reason": "Raw ASR has distorted/missing Okinawa opening/intro and may include song or greetings; original English dub missing-utterance source inventory required."
+      "reason": "184–213s raw indexes249–282 are OST/credits based on actual proxy #5281; proposed nonactor quarantine. Potential surrounding original voice unknown, verify acoustic independently."
     },
     {
       "intervalSeconds": [
@@ -555,7 +579,7 @@
         1350,
         1410
       ],
-      "reason": "Ending-theme music transcription garbage, must quarantine non-actor lyrics without losing post-credits actual English narrated preview."
+      "reason": "1350–1409.86 raw indexes1735–1770 are OST/credits based on actual proxy #5284; proposed nonactor quarantine, while clear postcredits actor preview at indexes1771–1827 preserved."
     }
   ],
   "nextSteps": [
@@ -565,6 +589,7 @@
   ],
   "notes": [
     "Preserve all original indexes/clocks, versioned overlay not applied to Spring.",
-    "Previously claimed source88 pass1 ledger had no reviewed indexes; no fake prior pass count."
+    "Previously claimed source88 pass1 ledger had no reviewed indexes; no fake prior pass count.",
+    "Added two provisional opening/ending theme/credits ASR non-actor quarantine spans #5281/#5284. Do not conflate song with actor speech, or discard real episode4-preview original dub at indexes1771–1827. Still requires independent actor-audio approval."
   ]
 }
