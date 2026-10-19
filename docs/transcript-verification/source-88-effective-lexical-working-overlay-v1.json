@@ -12,7 +12,7 @@
   "sourceLanguage": "en",
   "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
   "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
-  "pass1Coverage": "PARTIAL_42_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
+  "pass1Coverage": "PARTIAL_43_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
   "reviewPassCountAccepted": 0,
   "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
   "proposedEdits": [
@@ -365,6 +365,20 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 816,
+      "endWordIndex": 816,
+      "sourceTimeStartSeconds": 634.898,
+      "sourceTimeEndSeconds": 635.038,
+      "originalIndexedText": "Gone",
+      "proposedEffectiveWords": [
+        "On"
+      ],
+      "decision": "PASS1_SOURCE_DUB_GROQ_LEXICAL_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "lexicalEvidence": "Original English audio stream 1 GROQ_WHISPER scoped 625–665s #5304 returns 'On a lark, I once went to see the little brat of the Gojo clan' and source indexed words 816–818 were 'Gone a lark'. Same source fingerprint fa0c5d4d... and context make this a high-confidence proposed initial-word repair; second independent original-dub lexical pass not yet complete.",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
       "startWordIndex": 925,
       "endWordIndex": 926,
       "sourceTimeStartSeconds": 706.136,
@@ -673,6 +687,7 @@
     "Previously claimed source88 pass1 ledger had no reviewed indexes; no fake prior pass count.",
     "Added two provisional opening/ending theme/credits ASR non-actor quarantine spans #5281/#5284. Do not conflate song with actor speech, or discard real episode4-preview original dub at indexes1771–1827. Still requires independent actor-audio approval.",
     "2026-10-19 continued: added 3 distinct original-index provisional source-scoped lexical spans 1121-1123,1133,1710-1716; total40; no Spring submission or false final verification. Corrected natural actor utterances not inferred from Japanese translation alone.",
-    "2026-10-19 continued: original-dub source-window checks #5298 (#Riko exchange), #5299 (sea cucumber), #5300 ('edge back now') were real HTTP200; preserved unindexed hostage-line sidecar and added two lexical draft repairs, 42 total. No false Spring readiness."
+    "2026-10-19 continued: original-dub source-window checks #5298 (#Riko exchange), #5299 (sea cucumber), #5300 ('edge back now') were real HTTP200; preserved unindexed hostage-line sidecar and added two lexical draft repairs, 42 total. No false Spring readiness.",
+    "2026-10-19 continuation #5304 confirmed a previously unproposed likely actor phrase repair at original index816 'Gone'→'On' in 'On a lark'; full P03 Pass1/source-speech inventory and independent correcting Pass2 remain OPEN; scope probes #5303–#5306 must not be mistaken for actor-silent proof, notably generic 'I'm sorry' is suspicious in disjoint quiet gaps."
   ]
 }
