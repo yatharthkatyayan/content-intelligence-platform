@@ -4,7 +4,7 @@
   "seasonNumber": 2,
   "episodeNumber": 3,
   "pass": 1,
-  "status": "IN_PROGRESS_P03_PASS1_PARTIAL_56_EDIT_SPANS_AND_FIVE_SOURCE_ACTOR_SIDECARS",
+  "status": "IN_PROGRESS_P03_OWNER_CONFIRMED_2_OMISSIONS_FULL_INDEX_MATERIALIZATION_READY_FOR_CONTEXT_REVIEW_NO_PASS1_AUDIO_SIGNOFF",
   "claimedAt": "2026-10-06T10:16:00Z",
   "workflow": {
     "status": "WAITING_FOR_CAPTION_VALIDATION",
@@ -44,7 +44,9 @@
     "Original visual source #5312 was physically sampled at 1259.072,1264.452,1272.231,1279.175,1283.826 and shows Riko/Toji/Geto staging; small short original-dub model #5313 produced 'Yeah.' ~1261, 'Mia!' ~1266 while longer original dub #5306 had 'Ah!' and 'Mia!'. This is unapproved actor wording. Separate 5th actor sidecar preserves provenance and avoids duplicating existing indexed Geto 'Riko?' 1690.",
     "2026-10-19 continuation phase after user instruction to keep working: original-dub scopes #5319 and #5322 corroborate one Toji 'until his senses dulled' and genuine omitted Geto shout 'Satoru!' around682–684s; raw862–868 ASR incorrectly duplicated Toji phrase over the shout. Source #5320 confirms Fly Heads and correct Gojo 'Now I can't tell' and 'He's after... Amanai' instead of raw false 'him'; #5321 source confirms Gojo 'gets called off' not raw 'gets cold off'. Six new indexed lexical corrections bring overlay to 56 non-overlapping proposed spans, all raw-index texts/timings independently machine matched against original #1075; do not claim all original actor words verified.",
     "Independent small.en source audio #5317 1057–1070 returns only 'Wait!' and does NOT disambiguate emotional Kuroi/Riko 1058–1069 love-exchange; do not replace Groq with unsupported exact dubbed words or assume silence. Independent small.en source audio #5318 1260–1269 returned 'Yeah!' ~1265.767–1266.229, corroborating Riko's genuine omitted affirmative reaction, now source-grounded in separate 5th actor-speech sidecar, still Pass2 and native caption P05 pending.",
-    "Two further distinct independent original-source small.en scoped checks #5323 (81–90 Riko hostage negotiation) and #5324 (780–786 Gojo 'Is that so?') dispatched to resolve remaining genuine actor wording; do not duplicate while queued. Whole correction Pass1 and Pass2 still not accepted, reviewedWordCount stays 0, Spring READY not claimed."
+    "Two further distinct independent original-source small.en scoped checks #5323 (81–90 Riko hostage negotiation) and #5324 (780–786 Gojo 'Is that so?') dispatched to resolve remaining genuine actor wording; do not duplicate while queued. Whole correction Pass1 and Pass2 still not accepted, reviewedWordCount stays 0, Spring READY not claimed.",
+    "2026-10-20 user confirmed both exact Groq original-English-dub actress passages, including two repeated 'I love you too' utterances; no repeat owner ask.",
+    "2026-10-20 reconstructed original immutable 1828 raw words from 16 chunks of #1075, validated all 56 source-indexed correction proposals against exact original indexed text, time envelopes and nonoverlap, materialized 1737 integration ranges into source-88-full-episode-integrated-effective-text-draft-v1.json. This is programmatic integration ONLY; reviewedWordCount stays ZERO until actual correction-integrated whole-episode lexical Pass1 is honestly performed. Independent correcting Pass2, Spring submit/READY and native P05 word timing NOT performed."
   ],
   "currentOwningIssue": 5277,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
@@ -124,5 +126,40 @@
     5323,
     5324
   ],
-  "immutableRawGapInventoryPath": "docs/transcript-verification/source-88-original-index-gap-inventory-v1.json"
+  "immutableRawGapInventoryPath": "docs/transcript-verification/source-88-original-index-gap-inventory-v1.json",
+  "integratedEffectiveDraftPath": "docs/transcript-verification/source-88-full-episode-integrated-effective-text-draft-v1.json",
+  "integratedDraftMachineValidation": {
+    "rawWordCount": 1828,
+    "orderedIntegratedRanges": 1737,
+    "proposedIndexedSpans": 56,
+    "correctedRawIndexCoverage": 147,
+    "unalteredRawIndexes": 1681,
+    "noOverlaps": true,
+    "originalIndexedTextMatchesSource": true,
+    "originalTimingEnvelopesMatchSource": true,
+    "sourceContextControlIssue": 1075,
+    "checkType": "DETERMINISTIC_INTEGRITY_ONLY_NOT_ACTOR_AUDIO_REVIEW"
+  },
+  "userConfirmedLexicalLines": [
+    {
+      "seconds": [
+        82.8,
+        87.7
+      ],
+      "text": "I'm going to be part of this deal too! I still can't trust you two yet!",
+      "sourceIssue": 5298,
+      "sidecar": "source-88-missed-riko-exchange-actor-dub-sidecar-v1.json",
+      "rawOverlapIndex": 143
+    },
+    {
+      "seconds": [
+        1057.88,
+        1069.36
+      ],
+      "text": "Kuroi, I love you. I always have, and I always will. I love you too. I love you too.",
+      "sourceIssue": 5285,
+      "acceptedRepeatedReplies": 2,
+      "sidecar": "source-88-missed-kuroi-farewell-actor-dub-sidecar-v1.json"
+    }
+  ]
 }
