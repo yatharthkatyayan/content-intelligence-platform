@@ -1,6 +1,6 @@
 {
   "version": "source88-p03-riko-hostage-exchange-missing-speech-v1",
-  "status": "P03_ORIGINAL_DUB_SCOPED_ASR_RETRIEVED_PASS2_LEXICAL_AND_NATIVE_WORD_CLOCK_PENDING",
+  "status": "P03_ORIGINAL_SOURCE_RECOVERED_ACTOR_CANDIDATE_IND_SOURCE_SMALL_EN_OMITS_SPEECH_PASS2_PENDING",
   "sourceContentId": 88,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
   "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
@@ -27,6 +27,18 @@
   "lexicalEvidence": "Actual local source English dub stream1 Groq #5298 specifically recovered intervening Riko dialogue missing from 1828 raw WhisperX indexes. The published Japanese-translated episode subtitle has different wording 'I want to go to the trading site' and is NOT used as exact original English dub.",
   "originalActorWordIndex": null,
   "exactSourceNativeWordClockStatus": "UNALIGNED_UTTERANCE_ENVELOPE_ONLY_NO_FAKE_NATIVE_WORD_TIMESTAMPS",
-  "pass2Open": "Verify words and actor voice with additional independent, source-variant-evidenced material; decide if original 'yet' is included once, keep raw hashes/clock and correct truncated preceding 'body double' separately. Whole-episode Spring READY still absent.",
-  "noYouTubeUpload": true
+  "pass2Open": "Original English-dub #5298 Groq wording plausible ('I'm going to be part of this deal too! I still can't trust you two yet!'), and source subtitle translation context corroborates topic but not exact dubbed lexical variant. Independent small.en #5323 omits the middle line. Human original-dub listenback or authentic matching English dubbed CC needed for authoritative words. Do not duplicate raw indexed 'yet.' at index143.",
+  "noYouTubeUpload": true,
+  "independentLocalSmallEnglishSecondOpinion": {
+    "issue": 5323,
+    "sourceAudioWindowSeconds": [
+      81,
+      90
+    ],
+    "engine": "WHISPER_X",
+    "model": "small.en",
+    "httpStatus": 200,
+    "transcript": "Someone's standing as her body don't You're still saying that",
+    "interpretation": "Small.en failed to detect the entirely unindexed Riko middle hostage-negotiation line that Groq original source #5298 detects. Absence cannot refute source actor speech and does not independently verify its exact English-dub words; has ASR blended context and missing actress. P03 lexical remains open."
+  }
 }
