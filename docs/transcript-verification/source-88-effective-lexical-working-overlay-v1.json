@@ -1,0 +1,570 @@
+{
+  "version": "source88-working-lexical-overlay-v1",
+  "status": "P03_PASS1_PARTIAL_CORRECTIONS_NOT_READY",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
+  "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
+  "currentEffectiveTranscriptFingerprintBefore": "3c062b660cb0ef5600234dcf7bd07a56bcec6c18265c40683a4ab4c5ac8d9804",
+  "rawWordCount": 1828,
+  "originalWordIndexAuthority": "Immutable WHISPER_X distil-large-v3 #1075",
+  "sourceAudioStreamIndex": 1,
+  "sourceLanguage": "en",
+  "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
+  "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
+  "pass1Coverage": "PARTIAL_CANONICAL_PROPER_NOUNS_AND_THREE_DUPLICATIONS_ACROSS_EPISODE_ONLY; NOT_COMPLETE_1828_WORD_REVIEW",
+  "reviewPassCountAccepted": 0,
+  "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
+  "proposedEdits": [
+    {
+      "startWordIndex": 3,
+      "endWordIndex": 3,
+      "sourceTimeStartSeconds": 30.403,
+      "sourceTimeEndSeconds": 30.683,
+      "originalIndexedText": "Kourai",
+      "proposedEffectiveWords": [
+        "Kuroi"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 6,
+      "endWordIndex": 6,
+      "sourceTimeStartSeconds": 31.764,
+      "sourceTimeEndSeconds": 32.204,
+      "originalIndexedText": "Kourai,",
+      "proposedEffectiveWords": [
+        "Kuroi,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 9,
+      "endWordIndex": 9,
+      "sourceTimeStartSeconds": 33.504,
+      "sourceTimeEndSeconds": 33.964,
+      "originalIndexedText": "Kourai",
+      "proposedEffectiveWords": [
+        "Kuroi"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 33,
+      "endWordIndex": 33,
+      "sourceTimeStartSeconds": 42.947,
+      "sourceTimeEndSeconds": 43.387,
+      "originalIndexedText": "Rico!",
+      "proposedEffectiveWords": [
+        "Riko!"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 52,
+      "endWordIndex": 53,
+      "sourceTimeStartSeconds": 53.814,
+      "sourceTimeEndSeconds": 54.475,
+      "originalIndexedText": "underestimated estimated",
+      "proposedEffectiveWords": [
+        "underestimated"
+      ],
+      "decision": "PASS1_INTEGRATED_DEDUPLICATION_PENDING_PASS2",
+      "lexicalEvidence": "WhisperX 'underestimated estimated' false duplicated morpheme. Meaning and independent subtitle/context both contain a single 'underestimated'.",
+      "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_NO_NEW_WORD_TIMES",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 77,
+      "endWordIndex": 77,
+      "sourceTimeStartSeconds": 62.618,
+      "sourceTimeEndSeconds": 62.998,
+      "originalIndexedText": "Amini",
+      "proposedEffectiveWords": [
+        "Amanai"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 79,
+      "endWordIndex": 79,
+      "sourceTimeStartSeconds": 63.178,
+      "sourceTimeEndSeconds": 63.638,
+      "originalIndexedText": "Koroi,",
+      "proposedEffectiveWords": [
+        "Kuroi,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 84,
+      "endWordIndex": 84,
+      "sourceTimeStartSeconds": 64.878,
+      "sourceTimeEndSeconds": 65.299,
+      "originalIndexedText": "Koroi",
+      "proposedEffectiveWords": [
+        "Kuroi"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 89,
+      "endWordIndex": 89,
+      "sourceTimeStartSeconds": 65.999,
+      "sourceTimeEndSeconds": 66.399,
+      "originalIndexedText": "Amini.",
+      "proposedEffectiveWords": [
+        "Amanai."
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 101,
+      "endWordIndex": 101,
+      "sourceTimeStartSeconds": 70.761,
+      "sourceTimeEndSeconds": 71.161,
+      "originalIndexedText": "Amini.",
+      "proposedEffectiveWords": [
+        "Amanai."
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 123,
+      "endWordIndex": 123,
+      "sourceTimeStartSeconds": 77.924,
+      "sourceTimeEndSeconds": 78.244,
+      "originalIndexedText": "Amini",
+      "proposedEffectiveWords": [
+        "Amanai"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 298,
+      "endWordIndex": 299,
+      "sourceTimeStartSeconds": 273.13,
+      "sourceTimeEndSeconds": 273.953,
+      "originalIndexedText": "non-sourcerer. non-sourcercerer.",
+      "proposedEffectiveWords": [
+        "non-sorcerer."
+      ],
+      "decision": "PASS1_INTEGRATED_DEDUPLICATION_PENDING_PASS2",
+      "lexicalEvidence": "Two near-identical overlapping indexed phonetic hypotheses @273.13s for a single 'non-sorcerer' term; original subtitles and contextual sentence use one.",
+      "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_NO_NEW_WORD_TIMES",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 368,
+      "endWordIndex": 368,
+      "sourceTimeStartSeconds": 304.416,
+      "sourceTimeEndSeconds": 304.836,
+      "originalIndexedText": "Sataru",
+      "proposedEffectiveWords": [
+        "Satoru"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 448,
+      "endWordIndex": 448,
+      "sourceTimeStartSeconds": 333.987,
+      "sourceTimeEndSeconds": 334.307,
+      "originalIndexedText": "Rico,",
+      "proposedEffectiveWords": [
+        "Riko,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 529,
+      "endWordIndex": 529,
+      "sourceTimeStartSeconds": 361.847,
+      "sourceTimeEndSeconds": 362.287,
+      "originalIndexedText": "Gaito.",
+      "proposedEffectiveWords": [
+        "Geto."
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 607,
+      "endWordIndex": 607,
+      "sourceTimeStartSeconds": 390.565,
+      "sourceTimeEndSeconds": 391.025,
+      "originalIndexedText": "Rico",
+      "proposedEffectiveWords": [
+        "Riko"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 618,
+      "endWordIndex": 618,
+      "sourceTimeStartSeconds": 395.407,
+      "sourceTimeEndSeconds": 395.987,
+      "originalIndexedText": "Sataru,",
+      "proposedEffectiveWords": [
+        "Satoru,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 629,
+      "endWordIndex": 629,
+      "sourceTimeStartSeconds": 404.909,
+      "sourceTimeEndSeconds": 405.549,
+      "originalIndexedText": "Sugaru,",
+      "proposedEffectiveWords": [
+        "Suguru,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 663,
+      "endWordIndex": 663,
+      "sourceTimeStartSeconds": 422.872,
+      "sourceTimeEndSeconds": 423.473,
+      "originalIndexedText": "Sataru.",
+      "proposedEffectiveWords": [
+        "Satoru."
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 679,
+      "endWordIndex": 679,
+      "sourceTimeStartSeconds": 428.995,
+      "sourceTimeEndSeconds": 429.576,
+      "originalIndexedText": "Saturu,",
+      "proposedEffectiveWords": [
+        "Satoru,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 736,
+      "endWordIndex": 736,
+      "sourceTimeStartSeconds": 458.664,
+      "sourceTimeEndSeconds": 458.924,
+      "originalIndexedText": "Nanymi,",
+      "proposedEffectiveWords": [
+        "Nanami,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 768,
+      "endWordIndex": 768,
+      "sourceTimeStartSeconds": 589.673,
+      "sourceTimeEndSeconds": 590.214,
+      "originalIndexedText": "Sataru,",
+      "proposedEffectiveWords": [
+        "Satoru,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 792,
+      "endWordIndex": 792,
+      "sourceTimeStartSeconds": 615.282,
+      "sourceTimeEndSeconds": 615.542,
+      "originalIndexedText": "Ha's",
+      "proposedEffectiveWords": [
+        "High's"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 925,
+      "endWordIndex": 926,
+      "sourceTimeStartSeconds": 706.136,
+      "sourceTimeEndSeconds": 706.481,
+      "originalIndexedText": "Amanai Amina",
+      "proposedEffectiveWords": [
+        "Amanai"
+      ],
+      "decision": "PASS1_INTEGRATED_DEDUPLICATION_PENDING_PASS2",
+      "lexicalEvidence": "Overlapping near-simultaneous Amanai/Amina tokens @706.136s correspond to one canonical named referent, not two spoken names.",
+      "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_NO_NEW_WORD_TIMES",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 936,
+      "endWordIndex": 936,
+      "sourceTimeStartSeconds": 711.458,
+      "sourceTimeEndSeconds": 711.938,
+      "originalIndexedText": "Sugeru.",
+      "proposedEffectiveWords": [
+        "Suguru."
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 946,
+      "endWordIndex": 946,
+      "sourceTimeStartSeconds": 714.399,
+      "sourceTimeEndSeconds": 714.819,
+      "originalIndexedText": "Tangan.",
+      "proposedEffectiveWords": [
+        "Tengen."
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 947,
+      "endWordIndex": 947,
+      "sourceTimeStartSeconds": 716.5,
+      "sourceTimeEndSeconds": 717.06,
+      "originalIndexedText": "Sataru.",
+      "proposedEffectiveWords": [
+        "Satoru."
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1008,
+      "endWordIndex": 1008,
+      "sourceTimeStartSeconds": 754.915,
+      "sourceTimeEndSeconds": 755.275,
+      "originalIndexedText": "Amini",
+      "proposedEffectiveWords": [
+        "Amanai"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1315,
+      "endWordIndex": 1315,
+      "sourceTimeStartSeconds": 1044.146,
+      "sourceTimeEndSeconds": 1044.487,
+      "originalIndexedText": "Rico,",
+      "proposedEffectiveWords": [
+        "Riko,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1327,
+      "endWordIndex": 1327,
+      "sourceTimeStartSeconds": 1051.499,
+      "sourceTimeEndSeconds": 1051.859,
+      "originalIndexedText": "Rico.",
+      "proposedEffectiveWords": [
+        "Riko."
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1474,
+      "endWordIndex": 1474,
+      "sourceTimeStartSeconds": 1157.206,
+      "sourceTimeEndSeconds": 1157.686,
+      "originalIndexedText": "Saturu",
+      "proposedEffectiveWords": [
+        "Satoru"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1545,
+      "endWordIndex": 1545,
+      "sourceTimeStartSeconds": 1188.861,
+      "sourceTimeEndSeconds": 1189.381,
+      "originalIndexedText": "Saturu",
+      "proposedEffectiveWords": [
+        "Satoru"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1686,
+      "endWordIndex": 1686,
+      "sourceTimeStartSeconds": 1256.345,
+      "sourceTimeEndSeconds": 1256.786,
+      "originalIndexedText": "Rico,",
+      "proposedEffectiveWords": [
+        "Riko,"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1690,
+      "endWordIndex": 1690,
+      "sourceTimeStartSeconds": 1283.666,
+      "sourceTimeEndSeconds": 1284.006,
+      "originalIndexedText": "Rico?",
+      "proposedEffectiveWords": [
+        "Riko?"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1724,
+      "endWordIndex": 1724,
+      "sourceTimeStartSeconds": 1308.187,
+      "sourceTimeEndSeconds": 1308.668,
+      "originalIndexedText": "Saturu",
+      "proposedEffectiveWords": [
+        "Satoru"
+      ],
+      "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
+      "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    }
+  ],
+  "unresolvedP03ActorsOrSpeech": [
+    {
+      "intervalSeconds": [
+        175,
+        270
+      ],
+      "reason": "Raw ASR has distorted/missing Okinawa opening/intro and may include song or greetings; original English dub missing-utterance source inventory required."
+    },
+    {
+      "intervalSeconds": [
+        480,
+        570
+      ],
+      "reason": "Raw WhisperX indexes no speech ~90s; check whether score/music or real original actor dialogue omitted."
+    },
+    {
+      "intervalSeconds": [
+        780,
+        840
+      ],
+      "reason": "Large lull plus possible Gojo/Toji fighter dialogue omitted around fight; raw text omits selected line(s), source confirmation required."
+    },
+    {
+      "intervalSeconds": [
+        870,
+        1020
+      ],
+      "reason": "Gojo 'Maximum Output Blue' and Toji combat lines; WhisperX appears to omit Blue and has a 30-second word-index gap; lexical native actor source inventory required."
+    },
+    {
+      "intervalSeconds": [
+        1020,
+        1080
+      ],
+      "reason": "Kuroi/Riko farewell lines: raw lists only 'Rico, this is as far as I go' but episode-specific subtitles list longer Kuroi/Riko exchange; must determine actual English dub."
+    },
+    {
+      "intervalSeconds": [
+        1257,
+        1292
+      ],
+      "reason": "After Riko consent, impact and Toji's 'job's done' sequence; dialogue and speaker/visual identity separately verify."
+    },
+    {
+      "intervalSeconds": [
+        1350,
+        1410
+      ],
+      "reason": "Ending-theme music transcription garbage, must quarantine non-actor lyrics without losing post-credits actual English narrated preview."
+    }
+  ],
+  "nextSteps": [
+    "Complete full 0..1827 original word evidence-based correcting Pass1 with genuine source actor omitted speech sidecar; don't invent actor lines",
+    "Complete independent correction-integrated full-index Pass2 and reconcile disputed phonetics/short words against source audio/correctly identified original-English-dub CC",
+    "Build actual complete Spring submission only after evidence approved and independently GET READY/zero ambiguous"
+  ],
+  "notes": [
+    "Preserve all original indexes/clocks, versioned overlay not applied to Spring.",
+    "Previously claimed source88 pass1 ledger had no reviewed indexes; no fake prior pass count."
+  ]
+}
