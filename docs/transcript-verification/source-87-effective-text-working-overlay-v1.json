@@ -447,15 +447,16 @@
       "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5"
     },
     {
-      "startWordIndex": 1492,
-      "endWordIndex": 1492,
+      "startWordIndex": 1493,
+      "endWordIndex": 1493,
       "candidateVerifiedWords": [
         "Add"
       ],
       "workingEvidenceStatus": "NEW_PASS2_DOUBLE_ASR_PLUS_CONTEXT_LEXICAL_CANDIDATE",
-      "evidenceNote": "WhisperX Had his youth, but original dubbed Groq reads Add his youth, and supporting translated subtitle uses Add his youth. No changed word timing.",
+      "evidenceNote": "Correction alignment repaired: original English-dub Groq #978 says 'typical Shikigami user. Add his youth ...'. Preserve immutable idx1492 'user.' and correct original idx1493 raw 'Had' to 'Add'. Prior index1492 patch created false phrase 'Shikigami Add Had'; it was repaired in full Spring-submission draft 923b7016.",
       "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
-      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA"
+      "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+      "nativeOriginalWordClockStillUntouched": true
     },
     {
       "startWordIndex": 1596,
@@ -1195,7 +1196,14 @@
     "note": "Changes are source-grounded P03 working corrections only. Wording for all 2540 raw words plus unindexed actor inventory not fully approved.",
     "latestClassroomDubRecoveryIssue": 5150,
     "latestClassroomDubRecoverySummary": "Source-original narrow Groq recovered one repeated stable omitted phrase, but model variants conflict for remainder and Groq timestamps not certified; overlap remains unsafe for source captions",
-    "fullReadyStillBlocked": true
+    "fullReadyStillBlocked": true,
+    "originalActorCorrectionIndexFix20261019": {
+      "wrongIndex": 1492,
+      "actualIndex": 1493,
+      "source": "Groq full original dubbed audio issue978",
+      "meaning": "Shikigami user. Add his youth",
+      "source87SubmissionRepairCommit": "923b7016f5297b2ccf094eb443ecc2f5206a402c"
+    }
   },
   "latestMusicDialogueSeparation": {
     "sourceRawWordsPreserved": true,
