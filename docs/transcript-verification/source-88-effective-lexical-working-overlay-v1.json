@@ -292,8 +292,8 @@
         "sea",
         "cucumber!"
       ],
-      "lexicalEvidence": "Two separately bounded actual source-original English-dub Groq transcript windows #5299 (370–385) and #5314 (375–393) consistently identify 'sea cucumber' during Okinawa beach scene, while original raw 580–582 are gibberish. #5314 independently corroborates initial 'It's a' matching raw indexes578–579. No individual new word clock manufactured.",
-      "decision": "PASS1_SOURCE_ENGLISH_DUB_TWO_SCOPED_WINDOWS_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "lexicalEvidence": "Two separately bounded actual source-original English-dub Groq transcript windows #5299 (370–385) and #5314 (375–393) consistently identify 'sea cucumber' during Okinawa beach scene, while original raw 580–582 are gibberish. #5314 independently corroborates initial 'It's a' matching raw indexes578–579. No individual new word clock manufactured. | Batch original-dub comparison 2026-10-20: actual Groq source #5299 370–385 hears 'There's a sea cucumber!' while independent different Groq window #5314 375 onward hears 'It's a sea cucumber!'; local original WHISPER_X small.en #5339 375–385 HTTP200 misses sea cucumber and only decodes prior 'will be for naught.' Underlying actor says a sea cucumber, opening contraction exact dub needs honest corroboration; do not label small.en silence as speech absence.",
+      "decision": "PASS1_ORIGINAL_DUB_GROQ_SOURCE_VARIANT_DISPUTE_ITS_VS_THERES_PASS2_OPEN",
       "wordTimeStatus": "IMMUTABLE_ORIGINAL_RAW_5_WORD_SPAN; VARIABLE_LENGTH_CORRECTED_WORDS_NATIVE_CLOCK_PENDING_SELECTED_P05"
     },
     {
@@ -908,7 +908,8 @@
     "2026-10-20 source original medium.en #5329 HTTP200 'Give me your physical prowess', agrees small.en #5327; source Groq #5293 and #5328 and distil large disagree 'Give me new'. Three original tokens 1121–1123 ~799.76-800.28 remain genuine ambiguous actor phonetics, 56-slot draft maintained without transcript override. No pointless identical paid or full ASR repeat. User-confirmed Riko/Kuroi dialogs remain settled.",
     "2026-10-20: OWNER EXPLICITLY APPROVED index1121-1123 as 'gifting him' (phrase 'gifting him physical prowess.'); overrides model vote for lexical text, retains acoustic divergence provenance; exact native clocks deferred P05. User instructs continuous blocker sweep, no serial stop/ask per one short phrase, report consolidated list only at end.",
     "2026-10-20 #5336 original English small.en independently corroborates #5297 actor phrasing and deduplicates original raw1710–1716; separate raw1709 How? retained. #5335 independent CPU Riko 1237–1254 explicitly detects first emotional 'I don't want to' fragment: preserve original hesitation at raw1655–1658 despite #5294 broader Groq omission. P03 two complete passes still open.",
-    "2026-10-20 full whole-index audit detected a missing canonical written-term split raw1209 Flyheads?→Fly Heads?; already source corroborated term #5320 and raw1221 same term. 57 nonoverlap indexed proposals now; no extra audio job, original clocks unchanged."
+    "2026-10-20 full whole-index audit detected a missing canonical written-term split raw1209 Flyheads?→Fly Heads?; already source corroborated term #5320 and raw1221 same term. 57 nonoverlap indexed proposals now; no extra audio job, original clocks unchanged.",
+    "2026-10-20 consolidated potential short actor-word issues not yet source-adjudicated (NOT silently changed): beach sea cucumber 'There's' vs 'It's' #5299/#5314/#5339; Geto beach 'though he/we should all get going' ~390–396; Gojo MMO 'training/draining' ~444–448 both original ASRs say training; Riko 'Everyone.' after real first interrupted I don't want to ~1245. These are batched for source evidence/one possible end-of-sweep ask."
   ],
   "userConfirmedOriginalDubOmissions": [
     {
@@ -947,6 +948,56 @@
       "approvalDate": "2026-10-20",
       "approvedBy": "USER",
       "wordClocks": "UNCHANGED_ORIGINAL_INDEX_ENVELOPE_NO_NEW_WORD_ALIGNMENT"
+    }
+  ],
+  "additionalPotentialOriginalDubLexicalChecks": [
+    {
+      "seconds": [
+        375,
+        382
+      ],
+      "category": "P03_LEXICAL_VARIANT",
+      "rawIndexes": [
+        578,
+        582
+      ],
+      "issue": "Opening contraction 'There's a sea cucumber!' (#5299) vs 'It's a sea cucumber!' (#5314); independent small.en #5339 missed; user not yet asked."
+    },
+    {
+      "seconds": [
+        390,
+        396
+      ],
+      "category": "P03_CONTEXT_VS_ORIGINAL_ASR",
+      "rawIndexes": [
+        611,
+        615
+      ],
+      "issue": "Original raw and Groq #5314 have 'though he should all get going'; contextual alternative 'though we should all get going' may be an asr pronoun error; do not silently change."
+    },
+    {
+      "seconds": [
+        444,
+        448
+      ],
+      "category": "P03_HOMOPHONE_CONTEXT",
+      "rawIndexes": [
+        725,
+        727
+      ],
+      "issue": "Original and Groq #5315 transcribe 'far more training'; semantically 'far more draining' plausible but uncorroborated as dubbed actor; retain actual two-ASR version pending true source."
+    },
+    {
+      "seconds": [
+        1240,
+        1248
+      ],
+      "category": "P03_EMOTIONAL_REPETITION",
+      "rawIndexes": [
+        1655,
+        1664
+      ],
+      "issue": "Original Riko actor starts 'I don't want to...' independently confirmed via small.en #5335, broader #5294 collapses line, raw includes intervening 'Everyone.' near1245; literal extra word/stutter count still source-sensitive."
     }
   ]
 }
