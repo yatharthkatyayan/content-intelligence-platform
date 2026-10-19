@@ -1,0 +1,44 @@
+{
+  "version": "source88-p03-unindexed-original-dub-voice-line-v1",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
+  "sourceAudioStreamIndex": 1,
+  "evidence": [
+    {
+      "issue": 5287,
+      "action": "local-media.dub-transcript-window",
+      "engine": "GROQ_WHISPER",
+      "model": "whisper-large-v3",
+      "windowSeconds": [
+        870,
+        912
+      ],
+      "sourceEnglishDub": "[Yameii] Jujutsu Kaisen - S02E03 [English Dub] [CR WEB-DL 1080p] [4F28667B].mkv",
+      "result": "HTTP200 source fingerprint match; independently scoped second-opinion hears Blue! after Maximum output."
+    },
+    {
+      "url": "https://transcripts.foreverdreaming.org/viewtopic.php?t=130082",
+      "variant": "Translated English subtitle/transcript NOT authenticated source original dub CC",
+      "note": "confirms technical story context only, not exact dub lexical words"
+    }
+  ],
+  "unindexedUtterance": {
+    "sourceTimeHypothesisStartSeconds": 884.64,
+    "sourceTimeHypothesisEndSeconds": 885,
+    "originalWhisperxIndex": null,
+    "firstOriginalIndexAfter": null,
+    "firstOriginalIndexBefore": 1187,
+    "lexicalCandidate": [
+      "Blue!"
+    ],
+    "speaker": "Satoru Gojo (visual/scene contextual, original dub local ASR)",
+    "lexicalStatus": "SOURCE_DUB_ASR_CANDIDATE_FURTHER_P03_PASS2_CONFIRMATION_NEEDED",
+    "nativeWordTimeStatus": "GROQ_APPROXIMATE_NOT_ORIGINAL_WHISPERX_WORD_CLOCK",
+    "qualityGate": "Do not treat a cached model word time as executable caption boundary; verify P05 with original dubbed speech if chosen."
+  },
+  "notes": [
+    "Original source WHISPER_X index 1187 ends 'output.' around 878.56s while word index1188 begins 'There's' after ~900s, omitting spoken attack call. Never remap raw indexes or force through index1187 as if its original word clock includes 'Blue'.",
+    "This recovered actor word is distinct from the main 37 original-index proposals and from Kuroi farewell 19-word candidate. Full-episode spoken-word inventory still open; Spring READY absent."
+  ]
+}
