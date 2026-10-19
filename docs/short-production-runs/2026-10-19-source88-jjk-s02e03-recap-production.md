@@ -1,3 +1,13 @@
+## 2026-10-20 — Newly isolated original-Gojo-dub word query delivered; no premature recap rendering
+
+After receiving **both** original-dub actress lines from user (already durably approved), a separate Gojo actor phrase at 799.7–800.3s remained lexically ambiguous despite **original source** Groq #5293/#5328 and independent local CPU small.en #5327/medium.en #5329. **Request only** the narrowly specified source-English-dub words between `He has a heavenly pact` and `physical prowess`, not the previously resolved two sections; exact episode playback window **13:19–13:21**.
+
+A new consolidated action-needed request was **actually sent** to Telegram through [control issue #5332](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5332): `notification.send(kind=ACTION_REQUIRED)`, HTTP202 event **1459**. Independently [verified via issue #5333](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5333): HTTP200 `deliveryStatus=DELIVERED`, one attempt, `2026-10-19T19:21:01.690618Z` = **2026-10-20 00:51:01 IST**. Help/Ask/Permission visually isolated and limited to genuinely unresolved original Gojo words. Earlier INFO delivery event1458 also independently confirmed. **No future processing was scheduled or promised in background.**
+
+No full source actor-audio correction Pass1/Pass2 nor independent Spring READY/0 ambiguous was achieved. Machine-integrated effective index draft and owner-confirmed two actor passages are persistent, and no P04 script/P05/P06 recap MP4/YouTube writes were made. No duplicated paid-GPU/source-preprocessing work. The full episode P03 source-audio gate remains authoritative.
+
+---
+
 ## 2026-10-20 — Post-confirmation independent Gojo acoustic check finished; Telegram milestone delivered (source88 P03 OPEN)
 
 ### Genuine original-English-dub scoped acoustic comparison around source 13:19–13:21 / 799.7–800.3s
