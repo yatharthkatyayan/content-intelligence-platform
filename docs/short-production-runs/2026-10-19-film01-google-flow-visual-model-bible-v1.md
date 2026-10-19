@@ -1,3 +1,5 @@
+> **SUPERSEDED VISUAL ART DIRECTION — 2026-10-19.** The newest user-uploaded 525.3-second high-IQ What-If video and explicit feedback authorize **premium flat 2D character / layered 2.5D environment style**, NOT high-budget CGI model/realistic cloth/3D anatomy described below. The character, environment and expressions below should inform only continuity/story, never be pasted into image generation as a style specification. See [2026-10-19 full-source 2D-style lock](2026-10-19-film01-2d-shape-reference-full-video-style-lock.md). New original NOX model must have simple charcoal round head, small cream eyes, flat geometric distinctive plum garment, thin pivoted dark arms/legs and limited planar shade shapes; richness comes from 2D composited light and layered sets. Mirror double SAME actor independently animated; existing 18-shot script remains.
+
 # Film01 Google Flow visual-model and reusable asset bible
 
 ## State
