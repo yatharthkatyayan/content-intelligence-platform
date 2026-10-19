@@ -1,0 +1,76 @@
+{
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "seriesRevision": "jjk-s02e02-recap-r1",
+  "requiredBeatIds": [
+    "S87-E02-B01",
+    "S87-E02-B02",
+    "S87-E02-B03",
+    "S87-E02-B04",
+    "S87-E02-B05",
+    "S87-E02-B06",
+    "S87-E02-B07",
+    "S87-E02-B08",
+    "S87-E02-B09",
+    "S87-E02-B10",
+    "S87-E02-B11",
+    "S87-E02-B12"
+  ],
+  "parts": [
+    {
+      "partNumber": 1,
+      "sourceStartSeconds": 13.826,
+      "sourceEndSeconds": 350,
+      "targetDurationSeconds": 101,
+      "title": "Toji's Plan Starts Before the Fight — JJK S2E2 Recap 1/4",
+      "narrationOutline": "Open on source-backed Toji gambling/intent to exhaust Gojo, then explicitly rewind: defeated Q's fighters plead, reveal Gojo and Geto's power and their rescue charge, Toji's Six Eyes/Limitless fatigue strategy and gambler mindset, and Riko's early abrasive response to her protectors. Keep race narration compressed. Original character dialogue captions optional and cannot be falsely timed. Format native 1080x1080 square and casual humor only on Toji's swagger.",
+      "endingHook": "Toji has a plan to burn the escorts out. In Part 2, Riko reveals why she wants to go to school even though there is a contract on her life.",
+      "beatIds": [
+        "S87-E02-B01",
+        "S87-E02-B02",
+        "S87-E02-B03"
+      ]
+    },
+    {
+      "partNumber": 2,
+      "sourceStartSeconds": 350,
+      "sourceEndSeconds": 720,
+      "targetDurationSeconds": 104,
+      "title": "Riko's Last Normal Day — JJK S2E2 Recap 2/4",
+      "narrationOutline": "Cover Riko's Star Plasma Vessel/Tengen assimilation position without portraying voluntary suicide, her school request and guardian Kuroi's family role, Geto listening while Gojo jokes, source cursed sentries attacked, the Toji-endorsed bounty and deadline bringing many attackers. User-authored source narration carries contextual bridges; do not falsely caption incidental speech or spoil Kuroi visual capture.",
+      "endingHook": "The hunters have two days and an enormous payout. Next part: the school itself becomes the battleground.",
+      "beatIds": [
+        "S87-E02-B04",
+        "S87-E02-B05",
+        "S87-E02-B06"
+      ]
+    },
+    {
+      "partNumber": 3,
+      "sourceStartSeconds": 720,
+      "sourceEndSeconds": 1040,
+      "targetDurationSeconds": 104,
+      "title": "The School Became the Battlefield — JJK S2E2 Recap 3/4",
+      "narrationOutline": "Establish the real Geto versus experienced shikigami user setup, counterstrategy/reversal and win before transitioning to vulnerable Riko at school; show Gojo's crowd-pleasing entrance and teacher foreground while compressing overlapping classmate boyfriend/cousin speculation with original narration and NO invented original actor dialogue captions. Then rapidly extract Riko when the bounty attack escalates.",
+      "endingHook": "Gojo gets Riko away from school, but a clone-using fighter is still coming for them. Part 4 is the fight.",
+      "beatIds": [
+        "S87-E02-B07",
+        "S87-E02-B08",
+        "S87-E02-B09"
+      ]
+    },
+    {
+      "partNumber": 4,
+      "sourceStartSeconds": 1040,
+      "sourceEndSeconds": 1330,
+      "targetDurationSeconds": 104,
+      "title": "Gojo Won the Fight. Kuroi Was Taken. — JJK S2E2 Recap 4/4",
+      "narrationOutline": "Protect the exact paid-attacker source context, Gojo and Riko confronted by five real clones, explain correct Limitless/Blue and Gojo's failed Red with original commentary; preserve final Kuroi 'It's from Kuroi. Oh no! Kuroi has... Kuroi has been...' as user-verified original source speech if and only if supplementary native P05 word times are obtained, otherwise narrator bridges and visuals tell the abduction. Kidnapped is VISUAL not spoken, never invent original actor word. End with story-local reversal: victory over visible attacker does not save Kuroi.",
+      "endingHook": "Kuroi has been kidnapped. Next episode's rescue is the unresolved continuation; this four-part episode recap is finished.",
+      "beatIds": [
+        "S87-E02-B10",
+        "S87-E02-B11",
+        "S87-E02-B12"
+      ]
+    }
+  ]
+}
