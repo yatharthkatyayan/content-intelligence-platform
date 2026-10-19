@@ -1,3 +1,9 @@
+### 2026-10-19 — Read-only notification infrastructure health confirmed, not per-event delivery
+
+- [#5117](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5117) terminal `notification.status` **HTTP200**: Telegram enabled/configured, pending0, retry0, failed historical count1, delivered cumulative count1365, oldest undelivered null. The historical latest failure eventId1332/Telegram HTTP400 predates this stage; its existence is not evidence that this phase's message failed or delivered.
+- The stage `notification.send` #5115 replied `TimeoutError` and the same-key retry #5116 replied `UNCERTAIN_PREVIOUS_ATTEMPT`. The outbox status alone does **not** identify an event for #5115 and cannot prove **per-message delivery**; avoid asserting delivered or retrying an unverified mutating event. Handoff remains saved in repo/chat and existing source87 original-dub ACTION_REQUIRED notification was already delivered before this phase (#5065/#5066).
+- Additional original dub #5114 963–977s remained `PROCESSING` at final scoped read; the result must be read at next continuation. Audio source/transcript stored artifact and no Epis2 output changed.
+
 ### 2026-10-19 — Notification idempotency uncertainty handled safely
 
 - Independent [#5116](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5116) returned `CONTENT CONTROL NOT REPLAYED`, `UNCERTAIN_PREVIOUS_ATTEMPT` twice for the **same original idempotencyKey** after #5115's TimeoutError. This explicitly means the notification control could have begun a write before its reply was lost; do not retry the same mutating key or invent a fresh-key duplicate without confirming the outbox first. Notification **delivery has not been proved**.
