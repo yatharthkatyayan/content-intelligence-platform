@@ -4,7 +4,7 @@
   "seasonNumber": 2,
   "episodeNumber": 3,
   "pass": 1,
-  "status": "IN_PROGRESS_CORRECTION_INTEGRATED_PARTIAL_NOT_SPRING_READY",
+  "status": "IN_PROGRESS_P03_PASS1_PARTIAL_37_EDITS_AND_SOURCE_BACKED_19_WORDS_UNINDEXED",
   "claimedAt": "2026-10-06T10:16:00Z",
   "workflow": {
     "status": "WAITING_FOR_CAPTION_VALIDATION",
@@ -24,7 +24,9 @@
     "2026-10-19 user directed this chat to own S02E03 recap and defer Episode2 Highlights. Old 2026-10-06 context-claim was zero-word and is preserved as historical; never count it as pass or retry.",
     "Current effective correction proposal: 35 indexed spans, 32 1-word phonetic/canonical replacements plus 3 overlapping ASR duplicate consolidations. Not a complete lexical Pass1, not yet presented as Spring payload.",
     "Online episode script supports canonical character names/scene anchors but is not authenticated Yameii English-dub CC; Apple TV English (CC) exists but the exact track has not been obtained. Never convert Japanese subtitles directly into verbatim dubbed actor wording.",
-    "Raw 1828 indexes include closing-theme ASR garbage and major candidate missing actor utterances: their genuine speech status is unresolved and P03 remains OPEN."
+    "Raw 1828 indexes include closing-theme ASR garbage and major candidate missing actor utterances: their genuine speech status is unresolved and P03 remains OPEN.",
+    "2026-10-19 new source88 visual original proxy: #5281 confirmed opening credits/music montage~182–266s and first Okinawa scene 269s; #5282 480–570s Okinawa visual montage/transition with no WhisperX actor indexes, original sound unverified; #5283 actual Toji/Gojo serious action~970–1020 and Riko/Kuroi hug~1058; #5284 ending credits song 1350–1410 and actor next episode preview~1410–1434. Preserve 1771–1827 preview speech.",
+    "P03 original actor missed-utterance sidecar 1057.88–1069.36 obtained via real English audio (GROQ_WHISPER whisper-large-v3 free scoped 1045–1075). Secondary original-dub source, not fake direct hearing or source-native accurate word clock. User need not adjudicate yet. Local medium.en independent scoped followup #5286 is processing; Gojo technique missing-word bounded Groq check #5287 queued; neither should be duplicated."
   ],
   "currentOwningIssue": 5277,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
@@ -33,8 +35,8 @@
   "liveWorkflowControlIssue": 5275,
   "springReadinessCheckIssue": 5276,
   "lexicalOverlayPath": "docs/transcript-verification/source-88-effective-lexical-working-overlay-v1.json",
-  "partialIntegratedPass1Edits": 35,
-  "reviewScopeNote": "35 distinct nonoverlapping canonical/duplicate correction spans actually SAVED in the overlay across full episode. 0 contiguous whole-episode original word indexes individually source-verified; PASS1 NOT COMPLETED; raw timestamps/fingerprints unchanged; final lexical approval false. Gross transcript 30-second intervals reviewed for conspicuous defects, not word-by-word source audio proof.",
+  "partialIntegratedPass1Edits": 37,
+  "reviewScopeNote": "37 saved correction spans: 32 single-word name/term normalizations, 3 overlapping duplicate collapses, and 2 source-visible OST/music-credit quarantine proposals. Direct original English-dub Groq #5285 independently identified 19 unindexed words at1057.88–1069.36s in Riko/Kuroi farewell; exact reply/speaker and native timestamps remain unverified pending distinct scoped local WhisperX #5286. No full 0..1827 word-by-word verified Pass1, no independent complete Pass2 or Spring READY.",
   "unresolvedIntervalsSeconds": [
     [
       175,
@@ -60,5 +62,9 @@
       1350,
       1410
     ]
-  ]
+  ],
+  "unindexedActorSpeechEvidencePath": "docs/transcript-verification/source-88-missed-kuroi-farewell-actor-dub-sidecar-v1.json",
+  "boundedOriginalEnglishDubGroqIssue": 5285,
+  "independentOriginalDubWhisperxSecondOpinionIssue": 5286,
+  "nextTargetedCombatGroqIssue": 5287
 }
