@@ -11,7 +11,7 @@
     "48cf676eef95aa6c1ae509176d955e8b47ceaf1d",
     "70fa74a930fcb44d12601cc41da0b330561b3f15"
   ],
-  "warning": "These are index-bound corrections candidates, NOT submitted original actor captions or P03 READY. 45 Pass1 ambiguous spans + omitted/overlapping actor speech remain. This file must not be consumed as verified captions or a render path. Twenty-three proper-name/term spellings are now independently reconciled at the orthographic level only; actor speech correctness remains unaccepted.",
+  "warning": "Working indexed correction candidates are NOT full-episode Spring READY. User has now directly confirmed the unindexed Kuroi dialogue as exact and separated its visual kidnapping reveal; other indexed and overlapping actor issues remain. Original raw word indexes and timestamps stay untouched.",
   "correctionCandidates": [
     {
       "startWordIndex": 17,
@@ -687,16 +687,16 @@
       "speakerContext": "Gojo technique-failure aftermath / Kuroi message",
       "reason": "After WhisperX Gojo line idx2432 ending around 1310.6, English-dub Groq #978 detects actor lines about disbelief and Kuroi being taken. No corresponding immutable WhisperX actor word indexes; do not pass over as music.",
       "candidateSummary": "Reaction to Gojo's failure, message from Kuroi, interrupted warning about Kuroi.",
-      "lexicalEvidenceStatus": "PARTIAL_MULTI_DECODER_CORE_VERIFIED_REMAINDER_ORIGINAL_DUB_GROQ_FULL_AND_NARROW_CORROBORATION",
-      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS",
+      "lexicalEvidenceStatus": "USER_AUDIO_REVIEW_CONFIRMED_GROQ_ORIGINAL_ACTOR_PHRASE_1318_TO_1328",
+      "nativeWordTimeStatus": "UNINDEXED_IN_IMMUTABLE_WHISPERX_BASELINE_SELECTED_SCENE_CAPTION_TIMING_STILL_PENDING",
       "independentLocalAudioEvidenceIssue": 4976,
       "independentDecoder": "WHISPER_X_medium.en_local_1311_1329_original_English_dub",
       "independentDecoderCoreObserved": "It's from kuroi",
       "incompleteEvidenceWarning": "Groq #978 also finds Is this guy for real, Oh no, Kuroi has been; medium.en omitted lines and misaligned long Kuroi token; use both without assuming silence",
       "provenanceFile": "docs/transcript-verification/source-87-scoped-dub-recovery-evidence-2026-10-18.json",
-      "lexicalApproval": false,
+      "lexicalApproval": true,
       "nativeSelectedSceneTimingApproved": false,
-      "evidenceStatusUpdate": "PARTIAL_SOURCE_DUB_CONFIRMATION_MISSING_ACTOR_PHRASES_REMAIN",
+      "evidenceStatusUpdate": "USER_CONFIRMED_EXACT_GROQ_ACTOR_WORDS; KIDNAPPING_REVEALED_VISUALLY_NOT_SPOKEN",
       "latestSourceOriginalDub20261019": {
         "controlIssue": 5151,
         "windowSeconds": [
@@ -718,21 +718,21 @@
           },
           {
             "phrase": "Is this guy for real?",
-            "status": "DUB_GROQ_FULL_AND_SCOPED_CORROBORATED_SAME_PROVIDER",
+            "status": "ORIGINAL_GROQ_CANDIDATE_NOT_INCLUDED_IN_USER_QUOTED_ATTESTATION",
             "lexicalApproval": false,
             "nativeWordTimesApproved": false
           },
           {
             "phrase": "Oh no! Kuroi has... Kuroi has been...",
-            "status": "DUB_GROQ_FULL_AND_SCOPED_CORROBORATED_SAME_PROVIDER",
-            "lexicalApproval": false,
+            "status": "DIRECT_USER_ORIGINAL_DUB_AUDIO_ATTESTED_VERBATIM_INTERRUPTED_LINE",
+            "lexicalApproval": true,
             "nativeWordTimesApproved": false
           }
         ],
         "timingWarning": "The Groq returned model-local alignment includes boundary expansion ('Is' 1313–1314.64) and cannot replace the immutable 2540 word baseline; no raw word indexes cover this section. Real supplementary source-clock words need separate selected-scene alignment later.",
         "sourceReady": false
       },
-      "userReviewDisposition": "USER_CONFIRMED_KUROI_KIDNAPPED_EVENT_FOREGROUND_MESSAGE_REQUIRED",
+      "userReviewDisposition": "USER_CONFIRMED_ORIGINAL_GROQ_PHRASE_EXACT; NO_ADDITIONAL_KIDNAPPED_WORD",
       "userConfirmedStoryEvent": "Kuroi has been kidnapped",
       "recappableNarrationFactApproved": true,
       "freshExtendedSourceWindow": {
@@ -745,8 +745,17 @@
         "speech": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
         "nonSpeechOrUnreliableASRTail": "Kuroi's Story",
         "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
-        "approval": "STORY_FACT_USER_CONFIRMED_SOURCE_ACTOR_KIDNAPPED_WORD_STILL_NOT_ACOUSTICALLY_ESTABLISHED"
-      }
+        "approval": "USER_AUDIO_REVIEW_CONFIRMS_EXACT_ACTOR_LINE_ENDS_AT_KUROI_HAS_BEEN; VISUAL_REVEAL_IS_KIDNAPPING_AND_NOT_SPOKEN; GROQ_TAIL_KUROIS_STORY_IS_NOT_USER_APPROVED"
+      },
+      "userConfirmedSourceActorWords": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+      "userConfirmedVisualOutcome": "Kuroi has been kidnapped",
+      "spokenKidnappedWord": false,
+      "recapNarrationFactApproved": true,
+      "sourceActorLexicalIssueResolvedForAttestedSpan": true,
+      "sourceActorLexicalApprovalScopeSeconds": [
+        1318,
+        1328
+      ]
     }
   ],
   "overlappingSpeakerOmissionCandidates": [
@@ -1222,22 +1231,43 @@
           1327.7
         ],
         "mmss": "21:54.5–22:07.7",
-        "userDecision": "Kuroi has been kidnapped; this scene should be comprehensibly transcribed.",
-        "handling": "PRESERVE_CLEAR_FOREGROUND_ENGLISH_DIALOGUE_PLUS_CONFIRMED_KIDNAPPING_PLOT",
+        "userDecision": "Groq original actor line is correct verbatim: It's from Kuroi. Oh no! Kuroi has... Kuroi has been...; Kuroi's kidnapping is only a visual reveal, NOT a spoken word.",
+        "handling": "USER_CONFIRMED_SOURCE_ACTOR_VERBATIM_AND_VISUAL_ONLY_KIDNAPPING_REVEAL",
         "storyFactUserConfirmed": "Kuroi has been kidnapped",
         "expectedForRecapNarration": "Kuroi has been kidnapped",
-        "sourceAudioRecognized": "Is this guy for real? It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+        "sourceAudioRecognized": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
         "freshSourceAudioIssue": 5171,
         "freshSourceAudioWindowSeconds": [
           1318,
           1334
         ],
         "freshSourceAudioText": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been... Kuroi's Story",
-        "spokenKidnappedTokenStatus": "USER_CONFIRMED_KIDNAPPING_CONTENT_BUT_NOT_ASR_CONFIRMED_EXACT_ACTOR_WORD; DO_NOT_INVENT_NATIVE_WORD_TIMING",
-        "sourceLexicalApproval": false
+        "spokenKidnappedTokenStatus": "CONFIRMED_NOT_SPOKEN_BY_DIRECT_USER_SCENE_AUDIO_REVIEW",
+        "sourceLexicalApproval": true,
+        "sourceLexicalApprovalScopeSeconds": [
+          1318,
+          1328
+        ],
+        "stillMissingNativeWordTimes": true
       }
     ],
     "sourceTimingPolicy": "Original 2540 WhisperX word index + timestamps immutable. User scene exclusions are for recap source captions and lexical-review triage, not a fabricated Spring full-episode READY.",
-    "recapNarrationPolicy": "May state that Kuroi has been kidnapped as user-confirmed episode fact. Do not manufacture a source-audio caption timed to kidnapped until word is independently heard or the user explicitly attests that exact spoken token."
+    "recapNarrationPolicy": "May state that Kuroi has been kidnapped as user-confirmed episode fact. Do not manufacture a source-audio caption timed to kidnapped until word is independently heard or the user explicitly attests that exact spoken token.",
+    "latestClarification": {
+      "type": "HUMAN_DIRECT_LISTENING_VERIFICATION_OF_SOURCE_DIALOGUE_AND_SEPARATE_VISUAL_REVEAL",
+      "userVerbatimConfirmation": "this is correct, kuroi got kidnapped is visual, not spoken. the caption groq gave is correct",
+      "originalActorAudioExact": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+      "userVerified": true,
+      "visualOnlyEvent": "Kuroi kidnapped",
+      "confirmedWordNotSpoken": "kidnapped",
+      "sourceAudioControlIssues": [
+        5151,
+        5171
+      ],
+      "resolution": "END_OF_AUDIBLE_PHRASE_IS_INTENTIONAL_INTERRUPTION; DON'T_RETRY_TO_TRANSCRIBE_KIDNAPPED",
+      "timeBoundsNote": "Original Groq word times are observational only; no immutable original indexed words for this actor phrase",
+      "p03OtherEpisodeIssuesStillOpen": true,
+      "springReadyNotInferred": true
+    }
   }
 }
