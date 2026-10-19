@@ -1,3 +1,5 @@
+> **ARCHIVED / OPTIONAL CREATIVE HISTORY (2026-10-19 USER GOOGLE FLOW RESTART):** The 18-shot, 120s mirror-film screenplay below is retained for possible reuse but is **not the new active story**. User asked to start fresh with a universal 2D cutout look. See [new clean-slate Flow baseline](2026-10-19-google-flow-clean-slate-cinematic-2d-baseline.md). Only reselect this story explicitly when user requests; no locked old voiceover/shot plan is assumed.
+
 # Film 01 — WHAT IF YOUR REFLECTION WANTED YOUR LIFE?
 ## Locked, production-ready editorial screenplay for Google Flow
 
