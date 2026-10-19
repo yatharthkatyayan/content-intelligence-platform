@@ -1,0 +1,242 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "outputName": "source87-jjk-s02e02-recap-part4-gojo-clones-kuroi-kidnapped-high-retention-firstreview-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "recapPartNumber": 4,
+  "recapTotalParts": 4,
+  "recapSeriesTitle": "JJK RECAP",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1195,
+      "sourceEndTimeSeconds": 1217,
+      "voiceoverText": "This assassin can be five people at once. And Gojo is about to explain why that still isn't enough to touch him.",
+      "captionText": "This assassin can be five people at once. And Gojo is about to explain why that still isn't enough to touch him.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1041,
+      "sourceEndTimeSeconds": 1067,
+      "voiceoverText": "Back at the school, the bounty hunters finally catch up. One attacker thinks killing Riko will be easy money.",
+      "captionText": "Back at the school, the bounty hunters finally catch up. One attacker thinks killing Riko will be easy money.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1071,
+      "sourceEndTimeSeconds": 1092,
+      "voiceoverText": "Except Geto is dealing with attackers too, and Gojo has already made it clear nobody is getting a free shot at his assignment.",
+      "captionText": "Except Geto is dealing with attackers too, and Gojo has already made it clear nobody is getting a free shot at his assignment.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1100,
+      "sourceEndTimeSeconds": 1128,
+      "voiceoverText": "Then the real problem appears: an old curse user who can create up to five identical bodies, each one completely real.",
+      "captionText": "Then the real problem appears: an old curse user who can create up to five identical bodies, each one completely real.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1129,
+      "sourceEndTimeSeconds": 1154,
+      "voiceoverText": "Riko can't even tell which one to watch. The man switches his main body whenever a clone is threatened.",
+      "captionText": "Riko can't even tell which one to watch. The man switches his main body whenever a clone is threatened.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1158,
+      "sourceEndTimeSeconds": 1186,
+      "voiceoverText": "And Gojo is still barely taking him seriously. That's the part that makes his confidence feel almost unfair.",
+      "captionText": "And Gojo is still barely taking him seriously. That's the part that makes his confidence feel almost unfair.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1191,
+      "sourceEndTimeSeconds": 1213,
+      "voiceoverText": "One clone after another comes at him, but Limitless makes every attack crawl to a stop before it can land.",
+      "captionText": "One clone after another comes at him, but Limitless makes every attack crawl to a stop before it can land.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1215,
+      "sourceEndTimeSeconds": 1235,
+      "voiceoverText": "Gojo figures out the rule. Five bodies, one man choosing where the real danger is. The trick isn't bad. The opponent is.",
+      "captionText": "Gojo figures out the rule. Five bodies, one man choosing where the real danger is. The trick isn't bad. The opponent is.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1237,
+      "sourceEndTimeSeconds": 1255,
+      "voiceoverText": "Now Gojo starts lecturing him about infinity, numbers, and everything else nobody asked for mid-fight. Bro brought a whole textbook.",
+      "captionText": "Now Gojo starts lecturing him about infinity, numbers, and everything else nobody asked for mid-fight. Bro brought a whole textbook.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1257,
+      "sourceEndTimeSeconds": 1273,
+      "voiceoverText": "Then he switches from defense to attack. Blue drags the battlefield apart, and the clone strategy starts looking pretty irrelevant.",
+      "captionText": "Then he switches from defense to attack. Blue drags the battlefield apart, and the clone strategy starts looking pretty irrelevant.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1274,
+      "sourceEndTimeSeconds": 1292,
+      "voiceoverText": "He even announces an attempt at Red, the reverse cursed technique that would take this to a different level.",
+      "captionText": "He even announces an attempt at Red, the reverse cursed technique that would take this to a different level.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1294,
+      "sourceEndTimeSeconds": 1310,
+      "voiceoverText": "And then... it fails. Gojo actually admits he couldn't pull it off. That tiny mistake is nothing compared to the real disaster.",
+      "captionText": "And then... it fails. Gojo actually admits he couldn't pull it off. That tiny mistake is nothing compared to the real disaster.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1313,
+      "sourceEndTimeSeconds": 1325,
+      "voiceoverText": "A message from Kuroi arrives. Riko realizes something is wrong, and the warning doesn't even get to finish.",
+      "captionText": "A message from Kuroi arrives. Riko realizes something is wrong, and the warning doesn't even get to finish.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 13,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1325,
+      "sourceEndTimeSeconds": 1330,
+      "voiceoverText": "Gojo won his fight. But Kuroi has been kidnapped. The next part of this story starts with a rescue, not a victory.",
+      "captionText": "Gojo won his fight. But Kuroi has been kidnapped. The next part of this story starts with a rescue, not a victory.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
