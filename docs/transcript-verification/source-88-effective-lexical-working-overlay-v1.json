@@ -193,7 +193,7 @@
         "Kuroi's"
       ],
       "lexicalEvidence": "Riko/Gojo scene discusses captive Kuroi and her chances of survival. Original phonetic WhisperX index210 'Karoy's' is a distorted character name; canonical Kuroi is confirmed from original scene/episode context and multiple adjacent original-dub mentions.",
-      "sourceTimeEndSeconds": 125.982,
+      "sourceTimeEndSeconds": 126.202,
       "decision": "PASS1_ORIGINAL_SOURCE_CONTEXT_AND_CANONICAL_ORTHOGRAPHY_PROPOSAL_PENDING_PASS2",
       "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
       "finalEnglishDubLexicalApproval": false
@@ -207,7 +207,7 @@
         "scared"
       ],
       "lexicalEvidence": "Gojo conditional 'If you get scary part way through and want to go home' is an ASR grammatical/phonetic error; contemporary episode translated subtitle also has 'get scared', corroborating semantic context, not claimed verbatim dub CC.",
-      "sourceTimeEndSeconds": 147.343,
+      "sourceTimeEndSeconds": 147.524,
       "decision": "PASS1_ORIGINAL_SOURCE_CONTEXT_AND_CANONICAL_ORTHOGRAPHY_PROPOSAL_PENDING_PASS2",
       "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
       "finalEnglishDubLexicalApproval": false
@@ -289,7 +289,7 @@
         "Satoru's"
       ],
       "lexicalEvidence": "Canonical Gojo Satoru proper name and source utterance context regarding the Okinawa vacation; original ASR phonetic name distortion.",
-      "sourceTimeEndSeconds": 386.46400000000006,
+      "sourceTimeEndSeconds": 386.764,
       "decision": "PASS1_ORIGINAL_SOURCE_CONTEXT_AND_CANONICAL_ORTHOGRAPHY_PROPOSAL_PENDING_PASS2",
       "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
       "finalEnglishDubLexicalApproval": false
@@ -373,7 +373,7 @@
         "Grinding"
       ],
       "lexicalEvidence": "Original indexed English slang gaming phrase 'Griding to Endgame in an MMO'; orthographic correction of transcribed English 'Grinding' without changing word count/clock; other gaming wording remains separately pending #5315.",
-      "sourceTimeEndSeconds": 444.252,
+      "sourceTimeEndSeconds": 444.392,
       "decision": "PASS1_ORIGINAL_SOURCE_CONTEXT_AND_CANONICAL_ORTHOGRAPHY_PROPOSAL_PENDING_PASS2",
       "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
       "finalEnglishDubLexicalApproval": false
@@ -745,6 +745,7 @@
     "2026-10-19 continued: added 3 distinct original-index provisional source-scoped lexical spans 1121-1123,1133,1710-1716; total40; no Spring submission or false final verification. Corrected natural actor utterances not inferred from Japanese translation alone.",
     "2026-10-19 continued: original-dub source-window checks #5298 (#Riko exchange), #5299 (sea cucumber), #5300 ('edge back now') were real HTTP200; preserved unindexed hostage-line sidecar and added two lexical draft repairs, 42 total. No false Spring readiness.",
     "2026-10-19 continuation #5304 confirmed a previously unproposed likely actor phrase repair at original index816 'Gone'→'On' in 'On a lark'; full P03 Pass1/source-speech inventory and independent correcting Pass2 remain OPEN; scope probes #5303–#5306 must not be mistaken for actor-silent proof, notably generic 'I'm sorry' is suspicious in disjoint quiet gaps.",
-    "2026-10-19 continuation: +4 conservative indexed canonical/phonetic proposals from actual original #1075 words: Kuroi's at210, scared at231, Satoru's at596 and Grinding at718. Original clocks/hashes intact; scene/acoustic Pass2 and actual full Pass1 still required. The other disputed Okinawa/Gojo exact phrasing remains unmodified pending scoped source results."
+    "2026-10-19 continuation: +4 conservative indexed canonical/phonetic proposals from actual original #1075 words: Kuroi's at210, scared at231, Satoru's at596 and Grinding at718. Original clocks/hashes intact; scene/acoustic Pass2 and actual full Pass1 still required. The other disputed Okinawa/Gojo exact phrasing remains unmodified pending scoped source results.",
+    "Exact sourceTimeStart/EndSeconds fields of the four new lexical proposals were corrected to the immutable original #1075 word times immediately in the same continuation; they are raw indexed source clocks, not new guessed timings."
   ]
 }
