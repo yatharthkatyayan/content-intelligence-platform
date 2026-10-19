@@ -227,6 +227,7 @@ MUTATING_ACTIONS = {
     "media.stickman-comic-v3.render",
     "media.stickman-film01.mirror-acting-v1.render",
     "media.stickman-film01.premium-v1.render",
+    "media.stickman-film01.premium-reference-still-v1.render",
     "media.stickman-svg-motion-v1.render",
     "media.stickman-motion-test-v1.render",
     "media.stickman-comic-v4.render",
@@ -5076,6 +5077,21 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-run-reference/preview",
+        )
+
+    if action in {
+        "media.stickman-film01.premium-reference-still-v1.render",
+        "media.stickman-film01.premium-reference-still-v1.inspect",
+        "media.stickman-film01.premium-reference-still-v1.preview",
+    }:
+        if args:
+            raise ValueError("Film01 premium art POC takes no paths, scripts or options")
+        operation = action.rsplit(".", 1)[-1]
+        method = "POST" if operation == "render" else "GET"
+        return HttpCall(
+            method,
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-film01/premium-reference-still-v1/{operation}",
+            {} if operation == "render" else None,
         )
 
     if action == "media.stickman-film01.premium-v1.render":
