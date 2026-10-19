@@ -1,6 +1,6 @@
 {
   "version": "source88-working-lexical-overlay-v1",
-  "status": "P03_PASS1_PARTIAL_CORRECTIONS_AND_SOUNDTRACK_QUARANTINE_NOT_READY",
+  "status": "P03_OWNER_CONFIRMED_ACTOR_DIALOGUE_AND_FULL_INDEX_DRAFT_MATERIALIZED_NOT_READY",
   "sourceContentId": 88,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
   "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
@@ -12,7 +12,7 @@
   "sourceLanguage": "en",
   "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
   "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
-  "pass1Coverage": "PARTIAL_56_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
+  "pass1Coverage": "FULL_1828_INDEX_DETERMINISTIC_DRAFT_BUILT_AND_56_PROPOSALS_VALIDATED; 0_AUDIO_CONTEXT_REVIEWED_WORDS_IN_ORIGINAL_LEDGER; P03_SOURCE_CORRECTING_PASS1_AND_PASS2_NOT_ACCEPTED",
   "reviewPassCountAccepted": 0,
   "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
   "proposedEdits": [
@@ -837,7 +837,7 @@
         1020,
         1080
       ],
-      "reason": "Kuroi/Riko farewell lines: raw lists only 'Rico, this is as far as I go' but episode-specific subtitles list longer Kuroi/Riko exchange; must determine actual English dub."
+      "reason": "USER-RESOLVED EXACT FAREWELL DUB TEXT: 'Kuroi, I love you. I always have, and I always will. I love you too. I love you too.' Both repetitions accepted 2026-10-20. Full source pass2 and native alignment still pending, not an outstanding human lexical request."
     },
     {
       "intervalSeconds": [
@@ -856,7 +856,7 @@
     "Original Gojo nonindexed actor lines 'He's fast!' ~790s and 'I can't imagine anyone who knows my technique coming without a plan' before 838s: lexical candidate source88 missing-Gojo-fight sidecar, need independent pass2 and native P05 timing.",
     "Original 480–570s gap scoped Groq outputs 'Thank you' credit artifacts, not admissible actor words nor proof no dialogue (#5291,#5292).",
     "At Riko tearful 1239–1249s original raw first partial 'I don't want to' followed by 5-second pause and later full 'I don't want to go'; scoped #5294 collapses to one. DO NOT suppress without actor original-audio corroboration.",
-    "Missing Riko original English actor line after source index142 'Hold on!' before index143 'yet.' original ~82.85–87.43s: local Groq #5298 'I'm going to be part of this deal too! I still can't trust you two yet!' captured in separate source88 Riko sidecar; preserve raw overlap and do not invent word timestamps.",
+    "RESOLVED BY USER ORIGINAL DUB WORDING (2026-10-20): Riko ~82.85-87.43s exact Groq #5298 line accepted, deduplicate raw indexed 143 'yet.'; native selected-scene word timing remains P05.",
     "Okinawa 377–379s native actor beach line 'There's a sea cucumber!' from original #5299 vs corrupt raw 'It's a CQaeda! Chucat butter!'; need original utterance/possible repeat or multiple speakers verification before deciding whether to suppress raw indexes578–582.",
     "Riko original emotional speech 1239–1248 contains acoustic pauses; #5294 collapses repetitions. Need independent verification before removing possible original performance."
   ],
@@ -877,6 +877,32 @@
     "2026-10-19 live original audio #5314/#5316 and earlier #5299/#5295 -> proposed span578–582 sea cucumber, index969 Where, index1096 so? (last only low confidence phonetic, not claimed actor verified). Raw hash and clocks intact. Original dub model #5315 corroborated 'Grinding ... training' so do not convert 'training' to 'draining' without actor evidence.",
     "2026-10-19 original audio new #5320/#5321 supports four indexed draft corrections: flyheads→Fly Heads index1221, No You know→Now index1224–1226, omit raw hallucinated him index1247, cold→called index1497. All original clocks from #1075, P03 Pass2 pending and no invented native inserted-word alignments.",
     "2026-10-19 #5319 and #5322 original source two Groq windows each show Toji 'until his senses dulled' followed by Geto 'Satoru!' and Gojo 'Don't worry I'm fine'. Raw index864–868 repeated phantom 'that his sense is dulled' spans around actor shout; inserted lexical actor Satoru into corrupt indexed window, native word clocks unresolved P05, first Toji until stutter preserved pending review.",
-    "2026-10-19 independent CPU WHISPER_X small.en #5324 780–786s HTTP200 resolves index1096 original Gojo 'Is that so?', contradicts raw 'Is that suck?' and corroborates source Groq #5295 clipped fragment. This index candidate now cross-model grounded, not entire P03 PASS."
-  ]
+    "2026-10-19 independent CPU WHISPER_X small.en #5324 780–786s HTTP200 resolves index1096 original Gojo 'Is that so?', contradicts raw 'Is that suck?' and corroborates source Groq #5295 clipped fragment. This index candidate now cross-model grounded, not entire P03 PASS.",
+    "2026-10-20 owner approved two original English-dub missing-utterance sidecars, corrected old exact-human-lexical-blocker statement; full 1828 indexed integrated draft constructed, 56 proposed edits index/time/text validated, no fake 2-pass READY."
+  ],
+  "userConfirmedOriginalDubOmissions": [
+    {
+      "intervalSeconds": [
+        82.8,
+        87.7
+      ],
+      "actor": "Riko Amanai",
+      "text": "I'm going to be part of this deal too! I still can't trust you two yet!",
+      "confirmation": "2026-10-20 user confirmed Groq #5298",
+      "alreadyIndexedTrailingWordIndex": 143,
+      "timingStatus": "UNALIGNED_OMISSION_ONLY"
+    },
+    {
+      "intervalSeconds": [
+        1057.88,
+        1069.36
+      ],
+      "actors": "Riko / Kuroi",
+      "text": "Kuroi, I love you. I always have, and I always will. I love you too. I love you too.",
+      "confirmedRepeatCount": 2,
+      "confirmation": "2026-10-20 user confirmed Groq #5285",
+      "timingStatus": "NO_NATIVE_WORD_OR_SPEAKER_TURN_CLOCKS"
+    }
+  ],
+  "integratedDraftPath": "docs/transcript-verification/source-88-full-episode-integrated-effective-text-draft-v1.json"
 }
