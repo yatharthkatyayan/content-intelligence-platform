@@ -1,0 +1,1792 @@
+{
+  "version": "source88-p03-consolidated-blocker-sweep-2026-10-20",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
+  "integrity": {
+    "indexedWords": 1828,
+    "proposedCorrections": 56,
+    "affectedIndexedWords": 147,
+    "longGaps": 25,
+    "shortGaps": 30,
+    "unchangedLowConfidence": 75
+  },
+  "ownerConfirmed": [
+    {
+      "range": [
+        82.85,
+        87.43
+      ],
+      "words": "I'm going to be part of this deal too! I still can't trust you two yet!",
+      "dedupIndex": 143
+    },
+    {
+      "range": [
+        1057.88,
+        1069.36
+      ],
+      "words": "Kuroi, I love you. I always have, and I always will. I love you too. I love you too."
+    },
+    {
+      "range": [
+        799.762,
+        800.284
+      ],
+      "originalIndexRange": [
+        1121,
+        1123
+      ],
+      "corrected": "gifting him",
+      "source": "User 2026-10-20, despite ASR disagreement"
+    }
+  ],
+  "longGaps": [
+    {
+      "n": 1,
+      "range": [
+        0,
+        25.982
+      ],
+      "rawLeft": null,
+      "rawRight": 0,
+      "status": "UNVERIFIED_PROBE_HAS_POSSIBLE_OPENING_ASR_HALLUCINATION",
+      "evidenceIssues": [
+        5303
+      ]
+    },
+    {
+      "n": 2,
+      "range": [
+        104.882,
+        116.394
+      ],
+      "rawLeft": 182,
+      "rawRight": 183,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 3,
+      "range": [
+        152.394,
+        184.786
+      ],
+      "rawLeft": 248,
+      "rawRight": 249,
+      "status": "OPENING_MUSIC_TRANSITION_NOT_FULL_ACTOR_AUDIT",
+      "evidenceIssues": [
+        5281
+      ]
+    },
+    {
+      "n": 4,
+      "range": [
+        203.152,
+        210.694
+      ],
+      "rawLeft": 271,
+      "rawRight": 272,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 5,
+      "range": [
+        212.84,
+        269.378
+      ],
+      "rawLeft": 282,
+      "rawRight": 283,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 6,
+      "range": [
+        398.908,
+        404.909
+      ],
+      "rawLeft": 628,
+      "rawRight": 629,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 7,
+      "range": [
+        451.538,
+        458.484
+      ],
+      "rawLeft": 734,
+      "rawRight": 735,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 8,
+      "range": [
+        462.701,
+        576.546
+      ],
+      "rawLeft": 746,
+      "rawRight": 747,
+      "status": "NO_RELIABLE_ACTOR_TEXT_FOUND_IN_SCOPED_GROQ_UNVERIFIED_SPEECH_GAP",
+      "evidenceIssues": [
+        5282,
+        5291,
+        5292
+      ]
+    },
+    {
+      "n": 9,
+      "range": [
+        625.346,
+        634.898
+      ],
+      "rawLeft": 815,
+      "rawRight": 816,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 10,
+      "range": [
+        640.974,
+        660.522
+      ],
+      "rawLeft": 837,
+      "rawRight": 838,
+      "status": "GROQ_GENERIC_IM_SORRY_NOT_CORROBORATED_INDEPENDENT_CPU_EMPTY",
+      "evidenceIssues": [
+        5304,
+        5308
+      ]
+    },
+    {
+      "n": 11,
+      "range": [
+        717.06,
+        723.343
+      ],
+      "rawLeft": 947,
+      "rawRight": 948,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 12,
+      "range": [
+        729.906,
+        737.286
+      ],
+      "rawLeft": 959,
+      "rawRight": 960,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 13,
+      "range": [
+        784.026,
+        791.266
+      ],
+      "rawLeft": 1096,
+      "rawRight": 1097,
+      "status": "RECOVERED_UNINDEXED_ACTOR_CANDIDATE_PENDING_PASS2",
+      "evidenceIssues": [
+        5295
+      ]
+    },
+    {
+      "n": 14,
+      "range": [
+        801.125,
+        837.926
+      ],
+      "rawLeft": 1125,
+      "rawRight": 1126,
+      "status": "RECOVERED_UNINDEXED_ACTOR_CANDIDATE_PENDING_PASS2",
+      "evidenceIssues": [
+        5296
+      ]
+    },
+    {
+      "n": 15,
+      "range": [
+        878.726,
+        900.77
+      ],
+      "rawLeft": 1187,
+      "rawRight": 1188,
+      "status": "RECOVERED_UNINDEXED_ACTOR_CANDIDATE_PENDING_PASS2",
+      "evidenceIssues": [
+        5287
+      ]
+    },
+    {
+      "n": 16,
+      "range": [
+        910.418,
+        915.923
+      ],
+      "rawLeft": 1209,
+      "rawRight": 1210,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 17,
+      "range": [
+        933.724,
+        940.268
+      ],
+      "rawLeft": 1248,
+      "rawRight": 1249,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 18,
+      "range": [
+        956.89,
+        990.85
+      ],
+      "rawLeft": 1287,
+      "rawRight": 1288,
+      "status": "GROQ_GENERIC_IM_SORRY_NOT_CORROBORATED_INDEPENDENT_CPU_EMPTY",
+      "evidenceIssues": [
+        5305,
+        5309
+      ]
+    },
+    {
+      "n": 19,
+      "range": [
+        1004.994,
+        1044.146
+      ],
+      "rawLeft": 1314,
+      "rawRight": 1315,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 20,
+      "range": [
+        1053.262,
+        1091.394
+      ],
+      "rawLeft": 1329,
+      "rawRight": 1330,
+      "status": "OWNER_APPROVED_ORIGINAL_ENGLISH_DUB_KUROI_RIKO_LOVE_EXCHANGE_NATIVE_TIMING_P05",
+      "evidenceIssues": [
+        5285,
+        5286,
+        5288
+      ]
+    },
+    {
+      "n": 21,
+      "range": [
+        1128.828,
+        1134.854
+      ],
+      "rawLeft": 1420,
+      "rawRight": 1421,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 22,
+      "range": [
+        1257.907,
+        1283.666
+      ],
+      "rawLeft": 1689,
+      "rawRight": 1690,
+      "status": "ORIGINAL_SOURCE_RIKO_YEAH_RECOVERED_CROSS_MODEL_NATIVE_CAPTION_CLOCK_PENDING",
+      "evidenceIssues": [
+        5306,
+        5313,
+        5318
+      ]
+    },
+    {
+      "n": 23,
+      "range": [
+        1291.753,
+        1297.057
+      ],
+      "rawLeft": 1699,
+      "rawRight": 1700,
+      "status": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "evidenceIssues": []
+    },
+    {
+      "n": 24,
+      "range": [
+        1311.11,
+        1350.386
+      ],
+      "rawLeft": 1734,
+      "rawRight": 1735,
+      "status": "CREDITS_TRANSITION_OR_SOURCE_MUSIC_NO_ACTOR_PROOF",
+      "evidenceIssues": [
+        5284
+      ]
+    },
+    {
+      "n": 25,
+      "range": [
+        1357.512,
+        1396.69
+      ],
+      "rawLeft": 1743,
+      "rawRight": 1744,
+      "status": "CREDITS_MUSIC_NONACTOR_WINDOW",
+      "evidenceIssues": [
+        5284
+      ]
+    }
+  ],
+  "shortGaps": [
+    {
+      "from": 26.44,
+      "to": 29.32,
+      "left": 0,
+      "right": 1
+    },
+    {
+      "from": 34.51,
+      "to": 37.41,
+      "left": 11,
+      "right": 12
+    },
+    {
+      "from": 43.39,
+      "to": 46.87,
+      "left": 33,
+      "right": 34
+    },
+    {
+      "from": 82.85,
+      "to": 87.43,
+      "left": 142,
+      "right": 143
+    },
+    {
+      "from": 99.7,
+      "to": 103,
+      "left": 174,
+      "right": 175
+    },
+    {
+      "from": 283.56,
+      "to": 286.52,
+      "left": 331,
+      "right": 332
+    },
+    {
+      "from": 305.84,
+      "to": 307.92,
+      "left": 374,
+      "right": 375
+    },
+    {
+      "from": 322.52,
+      "to": 324.62,
+      "left": 417,
+      "right": 418
+    },
+    {
+      "from": 351.02,
+      "to": 354.08,
+      "left": 504,
+      "right": 505
+    },
+    {
+      "from": 407.33,
+      "to": 410.59,
+      "left": 635,
+      "right": 636
+    },
+    {
+      "from": 440.11,
+      "to": 442.19,
+      "left": 713,
+      "right": 714
+    },
+    {
+      "from": 447.11,
+      "to": 449.32,
+      "left": 727,
+      "right": 728
+    },
+    {
+      "from": 577.69,
+      "to": 580.53,
+      "left": 750,
+      "right": 751
+    },
+    {
+      "from": 587.27,
+      "to": 589.67,
+      "left": 767,
+      "right": 768
+    },
+    {
+      "from": 593.78,
+      "to": 597.81,
+      "left": 775,
+      "right": 776
+    },
+    {
+      "from": 608.26,
+      "to": 611.02,
+      "left": 786,
+      "right": 787
+    },
+    {
+      "from": 668.61,
+      "to": 671.11,
+      "left": 857,
+      "right": 858
+    },
+    {
+      "from": 950.96,
+      "to": 953.83,
+      "left": 1276,
+      "right": 1277
+    },
+    {
+      "from": 1000.17,
+      "to": 1003.25,
+      "left": 1306,
+      "right": 1307
+    },
+    {
+      "from": 1044.49,
+      "to": 1046.89,
+      "left": 1315,
+      "right": 1316
+    },
+    {
+      "from": 1048.13,
+      "to": 1050.76,
+      "left": 1322,
+      "right": 1323
+    },
+    {
+      "from": 1121.86,
+      "to": 1125.26,
+      "left": 1408,
+      "right": 1409
+    },
+    {
+      "from": 1150.7,
+      "to": 1155.13,
+      "left": 1468,
+      "right": 1469
+    },
+    {
+      "from": 1167.37,
+      "to": 1169.95,
+      "left": 1498,
+      "right": 1499
+    },
+    {
+      "from": 1191.2,
+      "to": 1195.7,
+      "left": 1551,
+      "right": 1552
+    },
+    {
+      "from": 1240.26,
+      "to": 1245.15,
+      "left": 1658,
+      "right": 1659
+    },
+    {
+      "from": 1284.01,
+      "to": 1286.53,
+      "left": 1690,
+      "right": 1691
+    },
+    {
+      "from": 1287.99,
+      "to": 1290.19,
+      "left": 1693,
+      "right": 1694
+    },
+    {
+      "from": 1304.85,
+      "to": 1308.19,
+      "left": 1723,
+      "right": 1724
+    },
+    {
+      "from": 1418.86,
+      "to": 1421.64,
+      "left": 1783,
+      "right": 1784
+    }
+  ],
+  "lexicalProposals": [
+    {
+      "n": 1,
+      "range": [
+        3,
+        3
+      ],
+      "time": [
+        30.403,
+        30.683
+      ],
+      "from": "Kourai",
+      "to": "Kuroi",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 2,
+      "range": [
+        6,
+        6
+      ],
+      "time": [
+        31.764,
+        32.204
+      ],
+      "from": "Kourai,",
+      "to": "Kuroi,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 3,
+      "range": [
+        9,
+        9
+      ],
+      "time": [
+        33.504,
+        33.964
+      ],
+      "from": "Kourai",
+      "to": "Kuroi",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 4,
+      "range": [
+        33,
+        33
+      ],
+      "time": [
+        42.947,
+        43.387
+      ],
+      "from": "Rico!",
+      "to": "Riko!",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 5,
+      "range": [
+        52,
+        53
+      ],
+      "time": [
+        53.814,
+        54.475
+      ],
+      "from": "underestimated estimated",
+      "to": "underestimated",
+      "status": "PASS1_INTEGRATED_DEDUPLICATION_PENDING_PASS2"
+    },
+    {
+      "n": 6,
+      "range": [
+        77,
+        77
+      ],
+      "time": [
+        62.618,
+        62.998
+      ],
+      "from": "Amini",
+      "to": "Amanai",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 7,
+      "range": [
+        79,
+        79
+      ],
+      "time": [
+        63.178,
+        63.638
+      ],
+      "from": "Koroi,",
+      "to": "Kuroi,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 8,
+      "range": [
+        84,
+        84
+      ],
+      "time": [
+        64.878,
+        65.299
+      ],
+      "from": "Koroi",
+      "to": "Kuroi",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 9,
+      "range": [
+        89,
+        89
+      ],
+      "time": [
+        65.999,
+        66.399
+      ],
+      "from": "Amini.",
+      "to": "Amanai.",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 10,
+      "range": [
+        101,
+        101
+      ],
+      "time": [
+        70.761,
+        71.161
+      ],
+      "from": "Amini.",
+      "to": "Amanai.",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 11,
+      "range": [
+        123,
+        123
+      ],
+      "time": [
+        77.924,
+        78.244
+      ],
+      "from": "Amini",
+      "to": "Amanai",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 12,
+      "range": [
+        140,
+        140
+      ],
+      "time": [
+        82.446,
+        82.666
+      ],
+      "from": "doll.",
+      "to": "double.",
+      "status": "PASS1_SOURCE_ORIGINAL_DUB_TRUNCATED_SOUND_AND_CANON_CONTEXT_PENDING_PASS2"
+    },
+    {
+      "n": 13,
+      "range": [
+        210,
+        210
+      ],
+      "time": [
+        125.762,
+        126.202
+      ],
+      "from": "Karoy's",
+      "to": "Kuroi's",
+      "status": "PASS1_ORIGINAL_SOURCE_CONTEXT_AND_CANONICAL_ORTHOGRAPHY_PROPOSAL_PENDING_PASS2"
+    },
+    {
+      "n": 14,
+      "range": [
+        231,
+        231
+      ],
+      "time": [
+        147.123,
+        147.524
+      ],
+      "from": "scary",
+      "to": "scared",
+      "status": "PASS1_ORIGINAL_SOURCE_CONTEXT_AND_CANONICAL_ORTHOGRAPHY_PROPOSAL_PENDING_PASS2"
+    },
+    {
+      "n": 15,
+      "range": [
+        249,
+        282
+      ],
+      "time": [
+        184.786,
+        212.84
+      ],
+      "from": "ASR-distorted opening song/credits candidate (34 raw indexes)",
+      "to": "",
+      "status": "PASS1_EVIDENCE_SUPPORTED_NONACTOR_THEME_QUARANTINE_PENDING_INDEPENDENT_PASS2"
+    },
+    {
+      "n": 16,
+      "range": [
+        298,
+        299
+      ],
+      "time": [
+        273.13,
+        273.953
+      ],
+      "from": "non-sourcerer. non-sourcercerer.",
+      "to": "non-sorcerer.",
+      "status": "PASS1_INTEGRATED_DEDUPLICATION_PENDING_PASS2"
+    },
+    {
+      "n": 17,
+      "range": [
+        368,
+        368
+      ],
+      "time": [
+        304.416,
+        304.836
+      ],
+      "from": "Sataru",
+      "to": "Satoru",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 18,
+      "range": [
+        448,
+        448
+      ],
+      "time": [
+        333.987,
+        334.307
+      ],
+      "from": "Rico,",
+      "to": "Riko,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 19,
+      "range": [
+        529,
+        529
+      ],
+      "time": [
+        361.847,
+        362.287
+      ],
+      "from": "Gaito.",
+      "to": "Geto.",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 20,
+      "range": [
+        578,
+        582
+      ],
+      "time": [
+        377.256,
+        379.282
+      ],
+      "from": "It's a CQaeda! Chucat butter!",
+      "to": "It's a sea cucumber!",
+      "status": "PASS1_SOURCE_ENGLISH_DUB_TWO_SCOPED_WINDOWS_CORRECTION_PENDING_INDEPENDENT_PASS2"
+    },
+    {
+      "n": 21,
+      "range": [
+        596,
+        596
+      ],
+      "time": [
+        386.244,
+        386.764
+      ],
+      "from": "Sautaru's",
+      "to": "Satoru's",
+      "status": "PASS1_ORIGINAL_SOURCE_CONTEXT_AND_CANONICAL_ORTHOGRAPHY_PROPOSAL_PENDING_PASS2"
+    },
+    {
+      "n": 22,
+      "range": [
+        607,
+        607
+      ],
+      "time": [
+        390.565,
+        391.025
+      ],
+      "from": "Rico",
+      "to": "Riko",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 23,
+      "range": [
+        618,
+        618
+      ],
+      "time": [
+        395.407,
+        395.987
+      ],
+      "from": "Sataru,",
+      "to": "Satoru,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 24,
+      "range": [
+        629,
+        629
+      ],
+      "time": [
+        404.909,
+        405.549
+      ],
+      "from": "Sugaru,",
+      "to": "Suguru,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 25,
+      "range": [
+        663,
+        663
+      ],
+      "time": [
+        422.872,
+        423.473
+      ],
+      "from": "Sataru.",
+      "to": "Satoru.",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 26,
+      "range": [
+        679,
+        679
+      ],
+      "time": [
+        428.995,
+        429.576
+      ],
+      "from": "Saturu,",
+      "to": "Satoru,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 27,
+      "range": [
+        718,
+        718
+      ],
+      "time": [
+        444.032,
+        444.392
+      ],
+      "from": "Griding",
+      "to": "Grinding",
+      "status": "PASS1_ORIGINAL_SOURCE_CONTEXT_AND_CANONICAL_ORTHOGRAPHY_PROPOSAL_PENDING_PASS2"
+    },
+    {
+      "n": 28,
+      "range": [
+        736,
+        736
+      ],
+      "time": [
+        458.664,
+        458.924
+      ],
+      "from": "Nanymi,",
+      "to": "Nanami,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 29,
+      "range": [
+        768,
+        768
+      ],
+      "time": [
+        589.673,
+        590.214
+      ],
+      "from": "Sataru,",
+      "to": "Satoru,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 30,
+      "range": [
+        792,
+        792
+      ],
+      "time": [
+        615.282,
+        615.542
+      ],
+      "from": "Ha's",
+      "to": "High's",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 31,
+      "range": [
+        816,
+        816
+      ],
+      "time": [
+        634.898,
+        635.038
+      ],
+      "from": "Gone",
+      "to": "On",
+      "status": "PASS1_SOURCE_DUB_GROQ_LEXICAL_CORRECTION_PENDING_INDEPENDENT_PASS2"
+    },
+    {
+      "n": 32,
+      "range": [
+        861,
+        863
+      ],
+      "time": [
+        675.032,
+        675.852
+      ],
+      "from": "sense is dulled.",
+      "to": "senses dulled.",
+      "status": "PASS1_SOURCE_ORIGINAL_DUB_TWO_SCOPED_ASR_PROPOSAL_NATIVE_CLOCK_NOT_ALIGNED_PASS2_PENDING"
+    },
+    {
+      "n": 33,
+      "range": [
+        864,
+        868
+      ],
+      "time": [
+        675.872,
+        687.2
+      ],
+      "from": "...that his sense is dulled.",
+      "to": "Satoru!",
+      "status": "PASS1_SOURCE_ORIGINAL_DUB_TWO_SCOPED_ASR_PROPOSAL_NATIVE_CLOCK_NOT_ALIGNED_PASS2_PENDING"
+    },
+    {
+      "n": 34,
+      "range": [
+        925,
+        926
+      ],
+      "time": [
+        706.136,
+        706.481
+      ],
+      "from": "Amanai Amina",
+      "to": "Amanai",
+      "status": "PASS1_INTEGRATED_DEDUPLICATION_PENDING_PASS2"
+    },
+    {
+      "n": 35,
+      "range": [
+        936,
+        936
+      ],
+      "time": [
+        711.458,
+        711.938
+      ],
+      "from": "Sugeru.",
+      "to": "Suguru.",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 36,
+      "range": [
+        946,
+        946
+      ],
+      "time": [
+        714.399,
+        714.819
+      ],
+      "from": "Tangan.",
+      "to": "Tengen.",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 37,
+      "range": [
+        947,
+        947
+      ],
+      "time": [
+        716.5,
+        717.06
+      ],
+      "from": "Sataru.",
+      "to": "Satoru.",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 38,
+      "range": [
+        969,
+        969
+      ],
+      "time": [
+        739.367,
+        740.868
+      ],
+      "from": "When",
+      "to": "Where",
+      "status": "PASS1_SOURCE_ENGLISH_DUB_SCOPED_ASR_CORRECTION_PENDING_PASS2"
+    },
+    {
+      "n": 39,
+      "range": [
+        1008,
+        1008
+      ],
+      "time": [
+        754.915,
+        755.275
+      ],
+      "from": "Amini",
+      "to": "Amanai",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 40,
+      "range": [
+        1096,
+        1096
+      ],
+      "time": [
+        783.726,
+        784.026
+      ],
+      "from": "suck?",
+      "to": "so?",
+      "status": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_CROSS_MODEL_GOJO_SO_CONFIRMED_PENDING_FINAL_PASS2"
+    },
+    {
+      "n": 41,
+      "range": [
+        1121,
+        1123
+      ],
+      "time": [
+        799.762,
+        800.284
+      ],
+      "from": "Give me new",
+      "to": "gifting him",
+      "status": "OWNER_CONFIRMED_ENGLISH_DUB_LEXICAL_CORRECTION_PENDING_FULL_EPISODE_PASS2"
+    },
+    {
+      "n": 42,
+      "range": [
+        1133,
+        1133
+      ],
+      "time": [
+        840.088,
+        840.208
+      ],
+      "from": "ain't",
+      "to": "hate",
+      "status": "PASS1_ORIGINAL_DUB_GROQ_PHONETIC_REPAIR_PENDING_PASS2"
+    },
+    {
+      "n": 43,
+      "range": [
+        1221,
+        1221
+      ],
+      "time": [
+        920.207,
+        920.728
+      ],
+      "from": "flyheads",
+      "to": "Fly Heads",
+      "status": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_GROQ_SCOPED_REPAIR_PENDING_INDEPENDENT_PASS2"
+    },
+    {
+      "n": 44,
+      "range": [
+        1224,
+        1226
+      ],
+      "time": [
+        921.288,
+        922.156
+      ],
+      "from": "No, You know,",
+      "to": "Now",
+      "status": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_GROQ_SCOPED_REPAIR_PENDING_INDEPENDENT_PASS2"
+    },
+    {
+      "n": 45,
+      "range": [
+        1247,
+        1247
+      ],
+      "time": [
+        931.402,
+        931.482
+      ],
+      "from": "him.",
+      "to": "",
+      "status": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_GROQ_SCOPED_REPAIR_PENDING_INDEPENDENT_PASS2"
+    },
+    {
+      "n": 46,
+      "range": [
+        1312,
+        1312
+      ],
+      "time": [
+        1004.192,
+        1004.413
+      ],
+      "from": "heads",
+      "to": "edge",
+      "status": "PASS1_ORIGINAL_DUB_GROQ_LEXICAL_CORRECTION_PENDING_PASS2"
+    },
+    {
+      "n": 47,
+      "range": [
+        1315,
+        1315
+      ],
+      "time": [
+        1044.146,
+        1044.487
+      ],
+      "from": "Rico,",
+      "to": "Riko,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 48,
+      "range": [
+        1327,
+        1327
+      ],
+      "time": [
+        1051.499,
+        1051.859
+      ],
+      "from": "Rico.",
+      "to": "Riko.",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 49,
+      "range": [
+        1474,
+        1474
+      ],
+      "time": [
+        1157.206,
+        1157.686
+      ],
+      "from": "Saturu",
+      "to": "Satoru",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 50,
+      "range": [
+        1497,
+        1497
+      ],
+      "time": [
+        1166.911,
+        1167.171
+      ],
+      "from": "cold",
+      "to": "called",
+      "status": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_GROQ_SCOPED_REPAIR_PENDING_INDEPENDENT_PASS2"
+    },
+    {
+      "n": 51,
+      "range": [
+        1545,
+        1545
+      ],
+      "time": [
+        1188.861,
+        1189.381
+      ],
+      "from": "Saturu",
+      "to": "Satoru",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 52,
+      "range": [
+        1686,
+        1686
+      ],
+      "time": [
+        1256.345,
+        1256.786
+      ],
+      "from": "Rico,",
+      "to": "Riko,",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 53,
+      "range": [
+        1690,
+        1690
+      ],
+      "time": [
+        1283.666,
+        1284.006
+      ],
+      "from": "Rico?",
+      "to": "Riko?",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 54,
+      "range": [
+        1710,
+        1716
+      ],
+      "time": [
+        1300.8,
+        1302.543
+      ],
+      "from": "What What do you mean? mean how?",
+      "to": "What do you mean, how?",
+      "status": "PASS1_SOURCE_DUB_OVERLAP_REPAIR_PENDING_PASS2_ACTOR_STUTTER"
+    },
+    {
+      "n": 55,
+      "range": [
+        1724,
+        1724
+      ],
+      "time": [
+        1308.187,
+        1308.668
+      ],
+      "from": "Saturu",
+      "to": "Satoru",
+      "status": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2"
+    },
+    {
+      "n": 56,
+      "range": [
+        1735,
+        1770
+      ],
+      "time": [
+        1350.39,
+        1409.86
+      ],
+      "from": "ASR-distorted ending song/credits candidate (36 raw indexes)",
+      "to": "",
+      "status": "PASS1_EVIDENCE_SUPPORTED_NONACTOR_THEME_QUARANTINE_PENDING_INDEPENDENT_PASS2"
+    }
+  ],
+  "lowConfidenceUncorrected": [
+    {
+      "index": 5,
+      "at": 31.584,
+      "text": "It's",
+      "confidence": 0.205
+    },
+    {
+      "index": 7,
+      "at": 32.224,
+      "text": "she",
+      "confidence": 0.326
+    },
+    {
+      "index": 11,
+      "at": 34.324,
+      "text": "been...",
+      "confidence": 0.258
+    },
+    {
+      "index": 18,
+      "at": 38.746,
+      "text": "could",
+      "confidence": 0.148
+    },
+    {
+      "index": 23,
+      "at": 40.326,
+      "text": "you're",
+      "confidence": 0.121
+    },
+    {
+      "index": 26,
+      "at": 41.106,
+      "text": "me.",
+      "confidence": 0.322
+    },
+    {
+      "index": 41,
+      "at": 50.089,
+      "text": "I",
+      "confidence": 0.001
+    },
+    {
+      "index": 48,
+      "at": 52.11,
+      "text": "as",
+      "confidence": 0.238
+    },
+    {
+      "index": 107,
+      "at": 73.282,
+      "text": "up",
+      "confidence": 0.246
+    },
+    {
+      "index": 141,
+      "at": 82.686,
+      "text": "Hold",
+      "confidence": 0.013
+    },
+    {
+      "index": 142,
+      "at": 82.786,
+      "text": "on!",
+      "confidence": 0.329
+    },
+    {
+      "index": 151,
+      "at": 90.632,
+      "text": "of",
+      "confidence": 0
+    },
+    {
+      "index": 169,
+      "at": 96.316,
+      "text": "I",
+      "confidence": 0.096
+    },
+    {
+      "index": 171,
+      "at": 96.977,
+      "text": "with",
+      "confidence": 0.338
+    },
+    {
+      "index": 173,
+      "at": 99.078,
+      "text": "Maybe",
+      "confidence": 0.327
+    },
+    {
+      "index": 283,
+      "at": 269.378,
+      "text": "I",
+      "confidence": 0
+    },
+    {
+      "index": 300,
+      "at": 273.932,
+      "text": "I'm",
+      "confidence": 0.323
+    },
+    {
+      "index": 379,
+      "at": 308.957,
+      "text": "he",
+      "confidence": 0.002
+    },
+    {
+      "index": 393,
+      "at": 313.818,
+      "text": "of",
+      "confidence": 0
+    },
+    {
+      "index": 394,
+      "at": 313.878,
+      "text": "the",
+      "confidence": 0.156
+    },
+    {
+      "index": 420,
+      "at": 324.982,
+      "text": "I'm",
+      "confidence": 0.208
+    },
+    {
+      "index": 440,
+      "at": 331.244,
+      "text": "would",
+      "confidence": 0.052
+    },
+    {
+      "index": 487,
+      "at": 345.237,
+      "text": "here.",
+      "confidence": 0.163
+    },
+    {
+      "index": 491,
+      "at": 347.178,
+      "text": "but",
+      "confidence": 0.178
+    },
+    {
+      "index": 492,
+      "at": 347.299,
+      "text": "we're",
+      "confidence": 0.332
+    },
+    {
+      "index": 493,
+      "at": 347.459,
+      "text": "going",
+      "confidence": 0.146
+    },
+    {
+      "index": 583,
+      "at": 379.342,
+      "text": "Gross!",
+      "confidence": 0.166
+    },
+    {
+      "index": 585,
+      "at": 380.222,
+      "text": "that's",
+      "confidence": 0.089
+    },
+    {
+      "index": 622,
+      "at": 397.447,
+      "text": "I",
+      "confidence": 0.001
+    },
+    {
+      "index": 675,
+      "at": 426.514,
+      "text": "while",
+      "confidence": 0.21
+    },
+    {
+      "index": 743,
+      "at": 461.59,
+      "text": "You",
+      "confidence": 0.17
+    },
+    {
+      "index": 805,
+      "at": 621.804,
+      "text": "don't",
+      "confidence": 0.303
+    },
+    {
+      "index": 811,
+      "at": 624.005,
+      "text": "at",
+      "confidence": 0.004
+    },
+    {
+      "index": 850,
+      "at": 666.126,
+      "text": "them,",
+      "confidence": 0.196
+    },
+    {
+      "index": 851,
+      "at": 667.287,
+      "text": "which",
+      "confidence": 0.309
+    },
+    {
+      "index": 854,
+      "at": 667.807,
+      "text": "I",
+      "confidence": 0.16
+    },
+    {
+      "index": 856,
+      "at": 668.107,
+      "text": "him",
+      "confidence": 0.194
+    },
+    {
+      "index": 869,
+      "at": 689.021,
+      "text": "...don't",
+      "confidence": 0.121
+    },
+    {
+      "index": 871,
+      "at": 689.701,
+      "text": "I'm",
+      "confidence": 0.186
+    },
+    {
+      "index": 883,
+      "at": 692.985,
+      "text": "I",
+      "confidence": 0
+    },
+    {
+      "index": 891,
+      "at": 695.608,
+      "text": "with",
+      "confidence": 0.335
+    },
+    {
+      "index": 901,
+      "at": 699.032,
+      "text": "It",
+      "confidence": 0.298
+    },
+    {
+      "index": 911,
+      "at": 701.375,
+      "text": "through",
+      "confidence": 0.297
+    },
+    {
+      "index": 912,
+      "at": 701.715,
+      "text": "a",
+      "confidence": 0
+    },
+    {
+      "index": 930,
+      "at": 708.217,
+      "text": "deal",
+      "confidence": 0.191
+    },
+    {
+      "index": 931,
+      "at": 708.377,
+      "text": "with",
+      "confidence": 0.336
+    },
+    {
+      "index": 955,
+      "at": 728.905,
+      "text": "let's",
+      "confidence": 0.333
+    },
+    {
+      "index": 960,
+      "at": 737.286,
+      "text": "That's",
+      "confidence": 0.01
+    },
+    {
+      "index": 1086,
+      "at": 780.185,
+      "text": "have",
+      "confidence": 0.3
+    },
+    {
+      "index": 1102,
+      "at": 793.15,
+      "text": "had",
+      "confidence": 0.333
+    },
+    {
+      "index": 1103,
+      "at": 793.37,
+      "text": "a",
+      "confidence": 0.007
+    },
+    {
+      "index": 1140,
+      "at": 841.869,
+      "text": "it",
+      "confidence": 0.216
+    },
+    {
+      "index": 1144,
+      "at": 857.86,
+      "text": "Since",
+      "confidence": 0.28
+    },
+    {
+      "index": 1145,
+      "at": 858.08,
+      "text": "he",
+      "confidence": 0.318
+    },
+    {
+      "index": 1155,
+      "at": 861.603,
+      "text": "and",
+      "confidence": 0.315
+    },
+    {
+      "index": 1159,
+      "at": 862.443,
+      "text": "on",
+      "confidence": 0.314
+    },
+    {
+      "index": 1188,
+      "at": 900.77,
+      "text": "There's",
+      "confidence": 0
+    },
+    {
+      "index": 1281,
+      "at": 954.828,
+      "text": "to",
+      "confidence": 0.218
+    },
+    {
+      "index": 1309,
+      "at": 1003.591,
+      "text": "I'm",
+      "confidence": 0.246
+    },
+    {
+      "index": 1332,
+      "at": 1091.934,
+      "text": "is...",
+      "confidence": 0.283
+    },
+    {
+      "index": 1352,
+      "at": 1101.16,
+      "text": "of",
+      "confidence": 0.298
+    },
+    {
+      "index": 1370,
+      "at": 1107.984,
+      "text": "to",
+      "confidence": 0.326
+    },
+    {
+      "index": 1385,
+      "at": 1112.647,
+      "text": "is",
+      "confidence": 0.285
+    },
+    {
+      "index": 1565,
+      "at": 1202.7,
+      "text": "me",
+      "confidence": 0.314
+    },
+    {
+      "index": 1570,
+      "at": 1204.621,
+      "text": "But",
+      "confidence": 0.26
+    },
+    {
+      "index": 1596,
+      "at": 1214.605,
+      "text": "I",
+      "confidence": 0.019
+    },
+    {
+      "index": 1608,
+      "at": 1218.546,
+      "text": "don't",
+      "confidence": 0.292
+    },
+    {
+      "index": 1643,
+      "at": 1234.154,
+      "text": "feeling",
+      "confidence": 0.203
+    },
+    {
+      "index": 1649,
+      "at": 1236.695,
+      "text": "I",
+      "confidence": 0.007
+    },
+    {
+      "index": 1665,
+      "at": 1249.058,
+      "text": "I'm",
+      "confidence": 0.214
+    },
+    {
+      "index": 1669,
+      "at": 1250.64,
+      "text": "I",
+      "confidence": 0.037
+    },
+    {
+      "index": 1672,
+      "at": 1251.42,
+      "text": "travel",
+      "confidence": 0.102
+    },
+    {
+      "index": 1673,
+      "at": 1251.621,
+      "text": "and",
+      "confidence": 0.238
+    },
+    {
+      "index": 1685,
+      "at": 1256.045,
+      "text": "things.",
+      "confidence": 0.335
+    },
+    {
+      "index": 1814,
+      "at": 1429.608,
+      "text": "look",
+      "confidence": 0.245
+    }
+  ],
+  "remainingGates": [
+    "P03 full source English dub missing-actor inventory and short/long gaps",
+    "P03 source-audio correcting Pass1",
+    "P03 independent correcting Pass2",
+    "P03 source fingerprinted Spring submit/independent READY 0 ambiguous",
+    "P04 episode chronological recap series and scripts after READY",
+    "P05 selected scene native dialogue captions/safe framing/audio",
+    "P06 serialized render and QA/release archive; user publishes manually"
+  ],
+  "pendingProbes": [
+    5335,
+    5336,
+    5337,
+    5338,
+    5339,
+    5340,
+    5341
+  ],
+  "rejectedProbe": 5334,
+  "notes": "This ledger is a comprehensive mechanical scan of all indexed words, all proposed replacements, every >2s raw gap and low-confidence unchanged words. A raw gap/low-confidence flag is not necessarily audible missing dialogue. No direct whole-episode audition or completed correcting Pass1/Pass2 is claimed."
+}
