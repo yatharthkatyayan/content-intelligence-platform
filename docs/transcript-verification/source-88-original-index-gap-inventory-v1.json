@@ -20,8 +20,15 @@
       "gapDuration": 25.982,
       "precedingContext": "",
       "followingContext": "Kuroi! Oh no! Kourai has... It's Kourai, she",
-      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
-      "existingEvidence": []
+      "actorSpeechInventoryStatus": "UNVERIFIED_PROBE_HAS_POSSIBLE_OPENING_ASR_HALLUCINATION",
+      "existingEvidence": [
+        {
+          "issues": [
+            5303
+          ],
+          "claim": "Groq 0–31s returned isolated unindexed 'I' timestamp 0–1.48 before dialogue at ~25.98; likely model onset artefact, not source-proven actor line; no actor words approved."
+        }
+      ]
     },
     {
       "lastRawWordBefore": 182,
@@ -153,8 +160,15 @@
       "gapDuration": 19.548,
       "precedingContext": "clan, who'd been born with the six eye.",
       "followingContext": "Never before or after that had anyone ever",
-      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
-      "existingEvidence": []
+      "actorSpeechInventoryStatus": "ISOLATED_ASR_CANDIDATE_IM_SORRY_UNVERIFIED",
+      "existingEvidence": [
+        {
+          "issues": [
+            5304
+          ],
+          "claim": "Groq 625–665s confirms 'On a lark' first raw 'Gone' at index816 (new proposed lexical repair); it also inserts isolated 'I'm sorry' ~655s without original WhisperX anchor. Same generic line appears in unrelated Toji/Gojo combat probe #5305 and needs independent audio confirmation, not actor-approved."
+        }
+      ]
     },
     {
       "lastRawWordBefore": 947,
@@ -278,8 +292,15 @@
       "gapDuration": 33.96,
       "precedingContext": "you to focus on defense with your technique.",
       "followingContext": "Special grade cursed tool, inverted spear of heaven.",
-      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
-      "existingEvidence": []
+      "actorSpeechInventoryStatus": "ISOLATED_ASR_CANDIDATE_IM_SORRY_UNVERIFIED",
+      "existingEvidence": [
+        {
+          "issues": [
+            5305
+          ],
+          "claim": "Groq 952–990s reproduces indexed Toji original speech through ~956.8 and isolated 'I'm sorry' ~982–986s; exactly same generic line appears in separate scene #5304, strong generic ASR hallucination risk; independent local CPU probe #5309 submitted; do not invent actor speech."
+        }
+      ]
     },
     {
       "lastRawWordBefore": 1314,
@@ -339,8 +360,15 @@
       "gapDuration": 25.759,
       "precedingContext": "all kinds of things. Rico, let's go home.",
       "followingContext": "Rico? Okay, job's done. You're free to go",
-      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
-      "existingEvidence": []
+      "actorSpeechInventoryStatus": "POSSIBLE_UNINDEXED_ACTOR_REACTION_PENDING_INDEPENDENT_PROOF",
+      "existingEvidence": [
+        {
+          "issues": [
+            5306
+          ],
+          "claim": "Original dub Groq 1254–1286s has after 'Riko, let's go home' short 'Ah!' ~1260, 'Mia!' ~1266 and two alleged 'Rika?' around1282; one raw 'Rico?' is indexed at1283.7. A genuine shout/actor line may be missing, but phonetics/overlap/clock are not approved; independent CPU #5307 submitted, avoid duplicate indexed word."
+        }
+      ]
     },
     {
       "lastRawWordBefore": 1699,
@@ -401,5 +429,5 @@
     "source-88-missed-gojo-blue-actor-dub-sidecar-v1.json",
     "source-88-missed-gojo-fight-actor-utterances-v1.json"
   ],
-  "next": "Source-native speech-inventory review across all gaps (not just >5s), apply two correction-integrated whole-episode passes, verify Spring READY 0 ambiguous; no user upload or paid full ASR."
+  "next": "Source-native speech-inventory review across all gaps (not just >5s), apply two correction-integrated whole-episode passes, verify Spring READY 0 ambiguous; no user upload or paid full ASR. 2026-10-19 follow-up: Groq original-source windows #5303–#5306 and independent medium.en #5307–#5309 target isolated opening/Toji combat/Riko final lines; no safe silence/actor lexeme proof claimed from a single generative ASR."
 }
