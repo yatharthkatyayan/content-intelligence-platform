@@ -6,6 +6,7 @@ import {renderFrameSet,inspectFrames,frameSVG} from './svg-motion-v1.mjs';
 import {renderVectorArt} from './art-fonts.mjs';
 import {premiumPreview,premiumRender,premiumInspect} from './films/mirror-took-my-life/premium-puppet-v1.mjs';
 import {renderPremiumReferenceStill,inspectPremiumReferenceStill,previewPremiumReferenceStill} from './films/mirror-took-my-life/premium-reference-still-v1.mjs';
+import {renderV2Base,inspectV2Base} from './films/mirror-took-my-life/premium-reference-still-v2.mjs';
 import {renderBenchmark,inspectBenchmark,sceneSVG,pngForFrame,filmPlanVerified} from './films/mirror-took-my-life/acting-benchmark-v1.mjs';
 
 // Validate all approved asset metadata before serving any render request.
@@ -26,6 +27,16 @@ const server=createServer(async(req,res)=>{
   try{
     if(req.method==='GET'&&req.url==='/health'){
       return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false,assetLibraryId:assetLibrary.libraryId,libraryVersion:assetLibrary.libraryVersion,approvedRigCount:assetLibrary.assets.filter(a=>a.kind==='character'&&a.status==='approved'&&a.poseRigComplete===true).length});
+    }
+    // V2 single-frame 2.5D vector BASE only; final pixels from local media worker compositor.
+    if(req.method==='POST'&&req.url==='/api/v1/stickman/film01/premium-reference-still-v2/render'){
+      let body='';
+      for await(const part of req){body+=part.toString('utf8');if(body.length>MAX_BODY)return send(res,413,{error:'Too large'});}
+      if(body.trim()&&body.trim()!=='{}')return send(res,400,{error:'Fixed empty JSON only'});
+      return send(res,200,await renderV2Base());
+    }
+    if(req.method==='GET'&&req.url==='/api/v1/stickman/film01/premium-reference-still-v2/inspect'){
+      return send(res,200,await inspectV2Base());
     }
     // Still-only visual-art approval gate; no arbitrary SVG or video frame payload.
     if(req.method==='POST'&&req.url==='/api/v1/stickman/film01/premium-reference-still-v1/render'){
