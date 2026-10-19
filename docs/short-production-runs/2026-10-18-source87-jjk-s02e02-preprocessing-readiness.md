@@ -1,3 +1,12 @@
+## 2026-10-19 — DIRECT USER AUDIO APPROVAL closes Kuroi actor lexical question: kidnapped is visual, NOT spoken
+
+**New explicit user correction:** After reviewing the exact Groq/source audio quote, user confirms: **“It's from Kuroi. Oh no! Kuroi has... Kuroi has been...” — this is correct, Kuroi got kidnapped is visual, not spoken. The caption Groq gave is correct.** Treat as authoritative first-hand lexical confirmation of the *quoted exact phrase*. The actor sentence ends unfinished ON PURPOSE; no audio word 'kidnapped' was missed; do not try to recover it with more Groq, manual interpolation, ASR retries, or synthesized actor words. Visuals deliver the kidnapping fact. Existing genuine source audio #5151 and #5171 support the quoted utterance; source clips 1318–1328s carry no original indexed WhisperX raw words. The Groq extended-window unreliable tail “Kuroi's Story” is not included in the user's attested quote and stays excluded from captions.
+
+**P03 vs P05:** Mark those human-attested actor words **lexically confirmed** in both source87 owning Pass2 and effective overlay, alongside source fingerprint. **Per-word native source clocks are still unavailable** in the original indexed baseline; verify exact selected-scene caption clocks only if this original-audio region is selected in P05. This resolved **one specific** unindexed spoken-line dispute and does not grant Spring whole-episode `READY` because other raw-span disputes remain. No false source-dialogue captions for the visual kidnapping fact; episode Part4 preproduction updated to preserve the interrupted real line and show the kidnapping visual as narrative payoff. User previous classroom crowd-ignore, teacher-foreground-only instructions remain intact.
+
+**Commits:** [effective original-dub overlay](https://github.com/yatharthkatyayan/content-intelligence-platform/commit/8f068df79aee51df7b212eb4172404553fa972f4), [Pass2 reconciled ledger](https://github.com/yatharthkatyayan/content-intelligence-platform/commit/329502e759ad8519def41c881685974f0f98ec98), [Episode2 4-part recap plan](https://github.com/yatharthkatyayan/content-intelligence-platform/commit/6845635b87f952bb4743257aa3a41eadbab9d4af). Do not overwrite immutable raw WhisperX index or claim a new Spring verified state based solely on GitHub docs.
+
+---
 ## 2026-10-19 — USER ORIGINAL-AUDIO REVIEW: Ignore indistinct crowds, focus teacher and preserve Kuroi kidnapping
 
 **Direct user decisions after listening to the exact episode2 English-dub audio (timestamps are original source, NOT recap):**
