@@ -603,7 +603,42 @@
       "reason": "After WhisperX Gojo line idx2432 ending around 1310.6, English-dub Groq #978 detects actor lines about disbelief and Kuroi being taken. No corresponding immutable WhisperX actor word indexes; do not pass over as music.",
       "candidateSummary": "Reaction to Gojo's failure, message from Kuroi, interrupted warning about Kuroi.",
       "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
-      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS",
+      "latestSourceOriginalDub20261019": {
+        "controlIssue": 5151,
+        "windowSeconds": [
+          1313,
+          1328
+        ],
+        "status": "HTTP200_GROQ_ORIGINAL_ENGLISH_AAC_STREAM_1",
+        "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+        "recognizedText": "Is this guy for real? It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+        "sourceDubPreviousWholeIssue": 978,
+        "sourceDubPreviousOriginalModelIssue": 4976,
+        "independentModelPortion": "It's from Kuroi.",
+        "lexicalReconciliation": [
+          {
+            "phrase": "It's from Kuroi.",
+            "status": "DUB_GROQ_FULL_AND_SCOPED_PLUS_MEDIUM_EN_1311_1329_CORROBORATED",
+            "lexicalApproval": true,
+            "nativeWordTimesApproved": false
+          },
+          {
+            "phrase": "Is this guy for real?",
+            "status": "DUB_GROQ_FULL_AND_SCOPED_CORROBORATED_SAME_PROVIDER",
+            "lexicalApproval": false,
+            "nativeWordTimesApproved": false
+          },
+          {
+            "phrase": "Oh no! Kuroi has... Kuroi has been...",
+            "status": "DUB_GROQ_FULL_AND_SCOPED_CORROBORATED_SAME_PROVIDER",
+            "lexicalApproval": false,
+            "nativeWordTimesApproved": false
+          }
+        ],
+        "timingWarning": "The Groq returned model-local alignment includes boundary expansion ('Is' 1313–1314.64) and cannot replace the immutable 2540 word baseline; no raw word indexes cover this section. Real supplementary source-clock words need separate selected-scene alignment later.",
+        "sourceReady": false
+      }
     }
   ],
   "partiallyIndexedOverlappingDubSpeechCandidates": [
@@ -681,6 +716,13 @@
         ],
         "analysis": "All three cropped Groq runs (full episode and two windows) support exact core 'Yeah, well, the same is true for us, you know.' Both narrow/wide runs detect at least the younger-men exchange but differ on preposition and endings. WhisperX baseline lacks the overlap entirely, and Groq word timestamps are neither original indexed times nor independently verified. Do not invent raw index or certify the full overlap solely by same model across crops.",
         "episodeTranscriptReady": false
+      },
+      "transformedFanFictionCrossCheck": {
+        "url": "https://www.fanfiction.net/s/14529390/42/The-Dragon-Lady",
+        "sourceType": "TRANSFORMATIVE_FANFICTION_NOT_CANONICAL_CAPTIONS",
+        "section": "Chapter42 school scene lines 400-406",
+        "finding": "Fictional adaptation contains unusually close line-specific parallels to original English Groq windows #5020 and #5150, especially classroom teacher's remark about meeting men, girl's 'same is true for us, you know', the younger-men accusation, and older-men retort; unlike official source it adds Noriko and rewrites some anime scenes, so it is weak corroboration only, not original English-dub CC or independent proof of all wording.",
+        "lexicalApprovalValue": "SUPPORT_ONLY_NEVER_DIRECT_ACTOR_CC"
       }
     }
   ],
@@ -854,6 +896,41 @@
       ],
       "analysis": "All three cropped Groq runs (full episode and two windows) support exact core 'Yeah, well, the same is true for us, you know.' Both narrow/wide runs detect at least the younger-men exchange but differ on preposition and endings. WhisperX baseline lacks the overlap entirely, and Groq word timestamps are neither original indexed times nor independently verified. Do not invent raw index or certify the full overlap solely by same model across crops.",
       "episodeTranscriptReady": false
+    },
+    "kuroiKidnappingMessageShortGroq": {
+      "controlIssue": 5151,
+      "windowSeconds": [
+        1313,
+        1328
+      ],
+      "status": "HTTP200_GROQ_ORIGINAL_ENGLISH_AAC_STREAM_1",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "recognizedText": "Is this guy for real? It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+      "sourceDubPreviousWholeIssue": 978,
+      "sourceDubPreviousOriginalModelIssue": 4976,
+      "independentModelPortion": "It's from Kuroi.",
+      "lexicalReconciliation": [
+        {
+          "phrase": "It's from Kuroi.",
+          "status": "DUB_GROQ_FULL_AND_SCOPED_PLUS_MEDIUM_EN_1311_1329_CORROBORATED",
+          "lexicalApproval": true,
+          "nativeWordTimesApproved": false
+        },
+        {
+          "phrase": "Is this guy for real?",
+          "status": "DUB_GROQ_FULL_AND_SCOPED_CORROBORATED_SAME_PROVIDER",
+          "lexicalApproval": false,
+          "nativeWordTimesApproved": false
+        },
+        {
+          "phrase": "Oh no! Kuroi has... Kuroi has been...",
+          "status": "DUB_GROQ_FULL_AND_SCOPED_CORROBORATED_SAME_PROVIDER",
+          "lexicalApproval": false,
+          "nativeWordTimesApproved": false
+        }
+      ],
+      "timingWarning": "The Groq returned model-local alignment includes boundary expansion ('Is' 1313–1314.64) and cannot replace the immutable 2540 word baseline; no raw word indexes cover this section. Real supplementary source-clock words need separate selected-scene alignment later.",
+      "sourceReady": false
     }
   }
 }
