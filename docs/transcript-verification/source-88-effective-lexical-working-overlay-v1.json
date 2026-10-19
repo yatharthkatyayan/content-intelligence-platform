@@ -571,9 +571,10 @@
       "proposedEffectiveWords": [
         "so?"
       ],
-      "lexicalEvidence": "Gojo's raw English utterance 'Is that suck?' is ungrammatical; original English Groq #5295 at 779–805s produces clipped 'Is that su-' before recoverable 'He's fast!' and episode script/translated subtitle context provides the conversational 'That so?' response. Original actor phonetics remain uncertain; speculative context repair only pending independent Pass2 actor-word validation.",
-      "decision": "PASS1_CONTEXTUAL_PHONETIC_REPAIR_UNCONFIRMED_ACTOR_ENDING_PENDING_PASS2",
-      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK"
+      "lexicalEvidence": "Original dubbed Groq #5295 779–805 has truncated 'Is that su-' after Toji warning. Crucially independent CPU WHISPER_X small.en #5324 source audio 780–786 HTTP200 explicitly decodes 'Is that so?' from same source, verifying final lexical 'so?' against distorted raw1096 'suck?'. Native raw WhisperX index time unaffected. Whole episode Pass2 still pending.",
+      "decision": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_CROSS_MODEL_GOJO_SO_CONFIRMED_PENDING_FINAL_PASS2",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
     },
     {
       "startWordIndex": 1121,
@@ -875,6 +876,7 @@
     "Exact sourceTimeStart/EndSeconds fields of the four new lexical proposals were corrected to the immutable original #1075 word times immediately in the same continuation; they are raw indexed source clocks, not new guessed timings.",
     "2026-10-19 live original audio #5314/#5316 and earlier #5299/#5295 -> proposed span578–582 sea cucumber, index969 Where, index1096 so? (last only low confidence phonetic, not claimed actor verified). Raw hash and clocks intact. Original dub model #5315 corroborated 'Grinding ... training' so do not convert 'training' to 'draining' without actor evidence.",
     "2026-10-19 original audio new #5320/#5321 supports four indexed draft corrections: flyheads→Fly Heads index1221, No You know→Now index1224–1226, omit raw hallucinated him index1247, cold→called index1497. All original clocks from #1075, P03 Pass2 pending and no invented native inserted-word alignments.",
-    "2026-10-19 #5319 and #5322 original source two Groq windows each show Toji 'until his senses dulled' followed by Geto 'Satoru!' and Gojo 'Don't worry I'm fine'. Raw index864–868 repeated phantom 'that his sense is dulled' spans around actor shout; inserted lexical actor Satoru into corrupt indexed window, native word clocks unresolved P05, first Toji until stutter preserved pending review."
+    "2026-10-19 #5319 and #5322 original source two Groq windows each show Toji 'until his senses dulled' followed by Geto 'Satoru!' and Gojo 'Don't worry I'm fine'. Raw index864–868 repeated phantom 'that his sense is dulled' spans around actor shout; inserted lexical actor Satoru into corrupt indexed window, native word clocks unresolved P05, first Toji until stutter preserved pending review.",
+    "2026-10-19 independent CPU WHISPER_X small.en #5324 780–786s HTTP200 resolves index1096 original Gojo 'Is that so?', contradicts raw 'Is that suck?' and corroborates source Groq #5295 clipped fragment. This index candidate now cross-model grounded, not entire P03 PASS."
   ]
 }
