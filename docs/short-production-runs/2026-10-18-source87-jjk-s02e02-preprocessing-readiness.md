@@ -1,3 +1,9 @@
+### 2026-10-19 — Notification idempotency uncertainty handled safely
+
+- Independent [#5116](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5116) returned `CONTENT CONTROL NOT REPLAYED`, `UNCERTAIN_PREVIOUS_ATTEMPT` twice for the **same original idempotencyKey** after #5115's TimeoutError. This explicitly means the notification control could have begun a write before its reply was lost; do not retry the same mutating key or invent a fresh-key duplicate without confirming the outbox first. Notification **delivery has not been proved**.
+- Requested independent, read-only [#5117](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5117) `notification.status` to assess Telegram/outbox health; terminal result not yet returned at checkpoint. That status may confirm service health but cannot by itself prove delivery of the #5115 event without exact event identity/readback. The phase handoff and ACTION_REQUIRED are visible in this chat and persisted here; user may resume from #4968 and #5114 without a Telegram delivery claim.
+- Source87 #5114 supplemental medium.en 963–977s remained `CONTENT CONTROL PROCESSING` at latest check. Do not launch a second copy in this turn or misstate lexical output.
+
 ### 2026-10-19 — Telegram phase notification first attempt failed; safe idempotent retry submitted
 
 - The first phase ACTION_REQUIRED notification [#5115](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5115) **terminally failed `TimeoutError timed out`**, NOT accepted/queued/delivered. Do not represent notification as delivered. Do not infer the worker audio job failed from notification request timeout.
