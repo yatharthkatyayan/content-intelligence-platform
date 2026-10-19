@@ -704,6 +704,22 @@
       "interpretation": "This new independent source-audio local decode recognizes a classroom quiet-down phrase, but catches only five words in 14s and misses/overlaps other known Riko-classroom dialogue (including the disputed long lashes exchange). Its reported intervals are stretched and inconsistent with baseline indexes 1752–1766 (e.g. 'everyone' 2.62s). Do not map these five scoped indexes to immutable full-episode indexes or approve missing dialog; use as limited original-audio lexical evidence only.",
       "resolvesFullSpeech": false,
       "p03Approval": false
+    },
+    "classroomOverlapShortCrop": {
+      "controlIssue": 5136,
+      "status": "FAILED_REMOTE_DISCONNECTED_NO_TRANSCRIPT_EVIDENCE",
+      "windowSeconds": [
+        997,
+        1007
+      ],
+      "model": "WHISPER_X medium.en",
+      "sourcePath": "[Yameii] Jujutsu Kaisen - S02E02 [English Dub] [CR WEB-DL 1080p] [3A63997E].mkv",
+      "purpose": "Use nonidentical shorter audio crop to seek an independent decoding of overlapping classroom original dub voices at approximately 1001–1005 seconds, after previous 988–1008 medium.en omitted them and 994–1007 Groq only partially recovered them.",
+      "observedError": "RemoteDisconnected: Remote end closed connection without response",
+      "recoveryStatus": "FAIL_CLOSED_NO_ACTOR_WORDS_RETURNED",
+      "interpretation": "Not evidence that speech is silent/absent. Existing cached source-original Groq #978 and #5020 remain only partial evidence; do not retry identical local medium.en without diagnosing worker stability. Original 2540 full episode timings and raw text unchanged.",
+      "nextWorkerHealthIssue": 5140,
+      "p03Ready": false
     }
   }
 }
