@@ -41,6 +41,27 @@ class LocalEpisodeTest(unittest.TestCase):
                 modelOverride="medium.en",
             )
 
+    def test_contextual_groq_probe_enforces_safe_bounded_diagnostic(self):
+        params = {
+            "relativePath": "JJK/S02E02.mkv",
+            "startTimeSeconds": 995.0,
+            "endTimeSeconds": 1007.0,
+            "language": "en",
+            "contextPrompt": "Riko Amanai, Gojo, school classmates and a teacher.",
+        }
+        request = main.LocalEpisodeDubTranscriptWindowRequest(**params)
+        self.assertTrue(request.contextPrompt)
+        for invalid in (
+            {**params, "contextPrompt": " "},
+            {**params, "contextPrompt": "x" * 481},
+            {**params, "contextPrompt": "word " * 76},
+            {**params, "localWhisperxOnly": True},
+            {**params, "language": "ja"},
+            {**params, "endTimeSeconds": 1030.0},
+        ):
+            with self.assertRaises(ValueError):
+                main.LocalEpisodeDubTranscriptWindowRequest(**invalid)
+
     def test_resolve_local_episode_rejects_path_escape(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             original_root = main.LOCAL_MEDIA_ROOT
