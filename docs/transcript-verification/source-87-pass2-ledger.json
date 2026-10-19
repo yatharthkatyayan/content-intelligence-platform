@@ -594,7 +594,8 @@
       "reason": "WhisperX has a gap until idx1731 at t954.9; English-dub Groq #978 detects multi-speaker Riko boyfriend/cousin conversation before this. Need original dub CC/utterance and speaker validation; no WhisperX word indexes to overwrite.",
       "candidateSummary": "Classmates ask about Riko's boyfriend; Riko calls him her cousin; Gojo is teased.",
       "lexicalEvidenceStatus": "GROQ_ONLY_UNINDEXED_ACTOR_SPEECH_AUDIO_NOT_INDEPENDENTLY_VERIFIED",
-      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS"
+      "nativeWordTimeStatus": "MISSING_WHISPERX_ANCHORS",
+      "userDisposition": "SKIP_OVERLAPPED_CLASSMATES_AS_RECAP_DIALOGUE_PER_USER; NO FALSE SILENCE"
     },
     {
       "startTimeSeconds": 1314.5,
@@ -638,7 +639,10 @@
         ],
         "timingWarning": "The Groq returned model-local alignment includes boundary expansion ('Is' 1313–1314.64) and cannot replace the immutable 2540 word baseline; no raw word indexes cover this section. Real supplementary source-clock words need separate selected-scene alignment later.",
         "sourceReady": false
-      }
+      },
+      "userDisposition": "PRESERVE_SOURCE_FOREGROUND_LINE_AND_USER_CONFIRMED_KUROI_KIDNAPPING_NARRATIVE",
+      "newWindowIssue": 5171,
+      "newWindowText": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been... Kuroi's Story"
     }
   ],
   "partiallyIndexedOverlappingDubSpeechCandidates": [
@@ -778,7 +782,8 @@
           }
         ],
         "assessment": "Groq prompted variants are actual original-English-dub audio calls at deployed worker, not post-hoc context comparisons. They do not resolve contested overlapping speech. Exact leading phrase repeated by wider and tighter Groq models remains partial candidate. Preserve full-episode 2540 raw WhisperX timing, complete Pass2 requirement, 404 Spring READY and original English actor CC distinction. Stop repeating equivalent prompt/model loops."
-      }
+      },
+      "userDisposition": "TEACHER_ONLY; DISCARD_INAUDIBLE_OVERLAPPING_CLASSMATE_GUESSES_FROM_CAPTION_CANDIDATES"
     }
   ],
   "sourceCaptionHardGate": {
@@ -1042,5 +1047,54 @@
       ],
       "assessment": "Groq prompted variants are actual original-English-dub audio calls at deployed worker, not post-hoc context comparisons. They do not resolve contested overlapping speech. Exact leading phrase repeated by wider and tighter Groq models remains partial candidate. Preserve full-episode 2540 raw WhisperX timing, complete Pass2 requirement, 404 Spring READY and original English actor CC distinction. Stop repeating equivalent prompt/model loops."
     }
+  },
+  "userActorAudioReview20261019": {
+    "reviewAuthority": "User directly reviewed episode English-dub source clip at real original episode timecodes; editor decisions supersede earlier request to exhaust all attempts at unintelligible crowd lexical recovery FOR RECAP CAPTIONS ONLY.",
+    "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+    "windows": [
+      {
+        "seconds": [
+          947.8,
+          954.9
+        ],
+        "decision": "DEFER_BACKGROUND_CLASSMATES",
+        "content": "overlapping boyfriend/cousin talk about Gojo",
+        "notSilent": true,
+        "noCaptionsForOverlappedClassmates": true,
+        "needRepeatGroq": false
+      },
+      {
+        "seconds": [
+          990,
+          1005
+        ],
+        "decision": "TEACHER_FOREGROUND_ONLY",
+        "content": "Other voices overlap and complain; omit their source-dialogue captions, preserve teacher intelligible words",
+        "notSilent": true,
+        "knownTeacherLine": "You don't get many chances to meet men in this school!",
+        "wordVariant": "the school/this school; existing raw and Groq disagree",
+        "needRepeatGroq": false
+      },
+      {
+        "seconds": [
+          1314.5,
+          1327.7
+        ],
+        "decision": "KUROI_KIDNAPPED_EVENT_REQUIRES_INCLUSION",
+        "sourceAudible": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+        "originalGroqIssue": 5151,
+        "extendedGroqIssue": 5171,
+        "extendedWindowSeconds": [
+          1318,
+          1334
+        ],
+        "userConfirmedPlotFact": "Kuroi has been kidnapped",
+        "kidnappedWordInNativeActorAudio": "NOT_IDENTIFIED_BY_GROQ_5151_OR_5171; no per-word timing approved",
+        "recapNarrationFactApproved": true,
+        "transcriptQuoteNotInvented": true
+      }
+    ],
+    "priorityAdjustment": "Stop ASR loops on user-excluded overlapping group chatter. Work on indexed correction integration and clearly audible foreground actor lines, while preserving whole-episode traceability and remaining Spring strict lexical READY gate.",
+    "p03Ready": false
   }
 }
