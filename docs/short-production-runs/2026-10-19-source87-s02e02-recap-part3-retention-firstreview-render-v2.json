@@ -1,0 +1,226 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "outputName": "source87-jjk-s02e02-recap-part3-geto-fight-and-gojo-school-high-retention-source-matched-firstreview-v2.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "recapPartNumber": 3,
+  "recapTotalParts": 4,
+  "recapSeriesTitle": "JJK RECAP",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 826,
+      "sourceEndTimeSeconds": 846,
+      "voiceoverText": "Someone hunting the Star Plasma Vessel just learned the hard way that Geto is not the easy escort.",
+      "captionText": "Someone hunting the Star Plasma Vessel just learned the hard way that Geto is not the easy escort.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 749.2,
+      "sourceEndTimeSeconds": 763.5,
+      "voiceoverText": "Rewind a little. Geto finds one of the attackers and immediately clocks the technique: this guy sends shikigami out to fight for him.",
+      "captionText": "Rewind a little. Geto finds one of the attackers and immediately clocks the technique: this guy sends shikigami out to fight for him.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 763.5,
+      "sourceEndTimeSeconds": 780.5,
+      "voiceoverText": "The attacker thinks he can win from a safe distance. Geto watches the setup and realizes the man is making a huge assumption.",
+      "captionText": "The attacker thinks he can win from a safe distance. Geto watches the setup and realizes the man is making a huge assumption.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 780,
+      "sourceEndTimeSeconds": 805,
+      "voiceoverText": "A veteran curse user with a clever ability can still lose if he assumes the other person fights by the same rules.",
+      "captionText": "A veteran curse user with a clever ability can still lose if he assumes the other person fights by the same rules.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 812,
+      "sourceEndTimeSeconds": 839,
+      "voiceoverText": "Geto lets him get comfortable, closes the distance, and turns the trap back on him. All that planning just got speedrun.",
+      "captionText": "Geto lets him get comfortable, closes the distance, and turns the trap back on him. All that planning just got speedrun.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 886,
+      "sourceEndTimeSeconds": 905.2,
+      "voiceoverText": "That close-range counter ends the fight, but it doesn't stop the other hired sorcerers. The danger is still converging on Riko's school.",
+      "captionText": "That close-range counter ends the fight, but it doesn't stop the other hired sorcerers. The danger is still converging on Riko's school.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 910,
+      "sourceEndTimeSeconds": 932,
+      "voiceoverText": "Riko is outside with her caretaker, still trying to squeeze one ordinary moment out of this ridiculous mission.",
+      "captionText": "Riko is outside with her caretaker, still trying to squeeze one ordinary moment out of this ridiculous mission.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 939,
+      "sourceEndTimeSeconds": 954,
+      "voiceoverText": "Gojo finally catches up. And instantly her classmates become more interested in the tall stranger than the emergency.",
+      "captionText": "Gojo finally catches up. And instantly her classmates become more interested in the tall stranger than the emergency.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 960,
+      "sourceEndTimeSeconds": 980,
+      "voiceoverText": "He's supposed to be on escort duty. Instead he walks into the kind of classroom chaos that no cursed technique can fix.",
+      "captionText": "He's supposed to be on escort duty. Instead he walks into the kind of classroom chaos that no cursed technique can fix.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 987,
+      "sourceEndTimeSeconds": 1001,
+      "voiceoverText": "Even the teacher gets involved. The only clear voice cuts through the shouting, but the rest is one giant chorus of complaints.",
+      "captionText": "Even the teacher gets involved. The only clear voice cuts through the shouting, but the rest is one giant chorus of complaints.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1007,
+      "sourceEndTimeSeconds": 1020,
+      "voiceoverText": "Gojo plays along for about a second, then Riko reminds him she's not a fan of her friends seeing this circus.",
+      "captionText": "Gojo plays along for about a second, then Riko reminds him she's not a fan of her friends seeing this circus.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1021,
+      "sourceEndTimeSeconds": 1039,
+      "voiceoverText": "But this isn't a harmless visit. There are real attackers nearby, and Gojo has to move her before anyone else gets hurt.",
+      "captionText": "But this isn't a harmless visit. There are real attackers nearby, and Gojo has to move her before anyone else gets hurt.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1039,
+      "sourceEndTimeSeconds": 1050,
+      "voiceoverText": "The school day is officially over. Part four shows what happens when five copies of one enemy try to stop the strongest sorcerer.",
+      "captionText": "The school day is officially over. Part four shows what happens when five copies of one enemy try to stop the strongest sorcerer.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
