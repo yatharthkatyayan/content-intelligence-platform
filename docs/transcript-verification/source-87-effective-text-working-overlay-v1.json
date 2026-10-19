@@ -515,6 +515,27 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 1829,
+      "endWordIndex": 1829,
+      "candidateVerifiedWords": [
+        "this"
+      ],
+      "workingEvidenceStatus": "P03_ORIGINAL_DUB_GROQ_MULTIPLE_SCOPED_WINDOWS_SOURCE_SUPPORTED_DRAFT_NOT_HUMAN_VERBATIM_APPROVED",
+      "evidenceNote": "Source87 original idx1829 'the' @999.325–999.425s. Original English dubbed Groq #978 full, #5020 994–1007s and independently cropped #5176 996–1001.3s each say 'this school'; raw WhisperX instead says 'the school'. #5176 recognizes full teacher clause plus 'Shut up!' while subsequent peers are highly overlapped. Repeated evidence is same Groq provider; user confirms teacher foreground intelligible, but has not explicitly judged 'this/the'. Full actor lexical approval should not be faked.",
+      "nativeWordTimeStatus": "ORIGINAL_WORD_INDEX_AND_TIME_PRESERVED_EXACT_ACTOR_ARTICLE_NOT_USER_VERIFIED",
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "sourceAudioIssues": [
+        978,
+        5020,
+        5176
+      ],
+      "nativeOriginalClockSeconds": [
+        999.325,
+        999.425
+      ],
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
       "startWordIndex": 1839,
       "endWordIndex": 1840,
       "candidateVerifiedWords": [
@@ -908,7 +929,7 @@
     }
   ],
   "stats": {
-    "total": 51,
+    "total": 53,
     "reopened": 5,
     "pass1Supported": 35,
     "dubAsr": 10,
@@ -1269,5 +1290,28 @@
       "p03OtherEpisodeIssuesStillOpen": true,
       "springReadyNotInferred": true
     }
+  },
+  "latestTeacherSpeechEvidence20261019": {
+    "issue": 5176,
+    "windowSeconds": [
+      996,
+      1001.3
+    ],
+    "sourceOriginalEnglishStreamIndex": 1,
+    "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+    "groqText": "Shut up! You don't get many chances to meet men in this school! Yeah, well, the same as triple!",
+    "teacherForeground": "Shut up! You don't get many chances to meet men in this school!",
+    "rawArticle": {
+      "index": 1829,
+      "start": 999.325,
+      "end": 999.425,
+      "original": "the",
+      "proposal": "this"
+    },
+    "teacherLastWordEnd": 999.78,
+    "overlappingCrowdFollowup": "Yeah, well, the same as triple!",
+    "speechAttributionForLast": "DO_NOT_APPROVE_GARBLING_OVERLAP",
+    "modelProvenance": "whisper-large-v3, original English AAC, same-model corroboration #978 and #5020",
+    "status": "NEW_SAFE_RECONCILED_LEXICAL_PROPOSAL_NOT_SUBMITTED_SPRING"
   }
 }
