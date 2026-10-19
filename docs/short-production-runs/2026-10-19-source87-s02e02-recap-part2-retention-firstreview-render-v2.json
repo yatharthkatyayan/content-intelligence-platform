@@ -75,7 +75,7 @@
         "framing": "SQUARE_CINEMA",
         "motion": "STATIC",
         "pictureGrade": "PREMIUM_SDR_RICH",
-        "focusX": 0.5
+        "focusX": 0.62
       }
     },
     {
@@ -123,7 +123,7 @@
         "framing": "SQUARE_CINEMA",
         "motion": "STATIC",
         "pictureGrade": "PREMIUM_SDR_BOLD",
-        "focusX": 0.5
+        "focusX": 0.41
       }
     },
     {
@@ -155,7 +155,7 @@
         "framing": "SQUARE_CINEMA",
         "motion": "STATIC",
         "pictureGrade": "PREMIUM_SDR_RICH",
-        "focusX": 0.5
+        "focusX": 0.39
       }
     },
     {
@@ -187,7 +187,7 @@
         "framing": "SQUARE_CINEMA",
         "motion": "STATIC",
         "pictureGrade": "PREMIUM_SDR_BOLD",
-        "focusX": 0.5
+        "focusX": 0.31
       }
     },
     {
