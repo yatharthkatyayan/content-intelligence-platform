@@ -676,7 +676,10 @@
       "provenanceFile": "docs/transcript-verification/source-87-scoped-dub-recovery-evidence-2026-10-18.json",
       "lexicalApproval": false,
       "nativeSelectedSceneTimingApproved": false,
-      "evidenceStatusUpdate": "PARTIAL_ACTUAL_SOURCE_DUB_BOUNDED_MEDIUM_EN_PLUS_CACHED_GROQ_CORROBORATION_RAW_OMISSION_STILL_UNRECONCILED"
+      "evidenceStatusUpdate": "PARTIAL_ACTUAL_SOURCE_DUB_BOUNDED_MEDIUM_EN_PLUS_CACHED_GROQ_CORROBORATION_RAW_OMISSION_STILL_UNRECONCILED",
+      "userReviewDisposition": "USER_APPROVED_IGNORE_OVERLAPPED_RIKO_BOYFRIEND_COUSIN_CROWD_FOR_RECAP_CAPTIONS",
+      "userReviewReason": "Voices overlap and content already understood from narrative; not an active repeat-ASR escalation. Actor speech remains inventoried, not declared silent.",
+      "blockRecapForThisOverlappedDialogue": false
     },
     {
       "startTimeSeconds": 1314.5,
@@ -728,6 +731,21 @@
         ],
         "timingWarning": "The Groq returned model-local alignment includes boundary expansion ('Is' 1313–1314.64) and cannot replace the immutable 2540 word baseline; no raw word indexes cover this section. Real supplementary source-clock words need separate selected-scene alignment later.",
         "sourceReady": false
+      },
+      "userReviewDisposition": "USER_CONFIRMED_KUROI_KIDNAPPED_EVENT_FOREGROUND_MESSAGE_REQUIRED",
+      "userConfirmedStoryEvent": "Kuroi has been kidnapped",
+      "recappableNarrationFactApproved": true,
+      "freshExtendedSourceWindow": {
+        "issue": 5171,
+        "seconds": [
+          1318,
+          1334
+        ],
+        "engine": "GROQ_WHISPER whisper-large-v3",
+        "speech": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+        "nonSpeechOrUnreliableASRTail": "Kuroi's Story",
+        "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+        "approval": "STORY_FACT_USER_CONFIRMED_SOURCE_ACTOR_KIDNAPPED_WORD_STILL_NOT_ACOUSTICALLY_ESTABLISHED"
       }
     }
   ],
@@ -873,7 +891,11 @@
           }
         ],
         "assessment": "Groq prompted variants are actual original-English-dub audio calls at deployed worker, not post-hoc context comparisons. They do not resolve contested overlapping speech. Exact leading phrase repeated by wider and tighter Groq models remains partial candidate. Preserve full-episode 2540 raw WhisperX timing, complete Pass2 requirement, 404 Spring READY and original English actor CC distinction. Stop repeating equivalent prompt/model loops."
-      }
+      },
+      "userReviewDisposition": "TEACHER_ONLY_SOURCE_DIALOGUE_CAPTIONS_IGNORE_OTHER_OVERLAPPED_CLASSMATE_COMPLAINTS",
+      "teacherForegroundLexicalCandidate": "You don't get many chances to meet men in this school!",
+      "teacherForegroundLexicalDecision": "RAW_AND_GROQ_CORE_CORROBORATED; THE/THIS VARIANT_CANNOT_BE_MARKED_FULL_ASR_VERIFIED_BY_HUMAN_STATEMENT_ALONE",
+      "blockRecapForUnintelligibleCrowd": false
     }
   ],
   "stats": {
@@ -1159,5 +1181,63 @@
     "openingEvidence": "Source87 Pass1 + source opening theme chronology",
     "closingEvidence": "Original episode analysis proxy #4970 and credits/song context",
     "status": "SOURCE_VIDEO_SUPPORTED_NON_ACTOR_ASR_QUARANTINE_P03_DRAFT_NOT_SPRING_VERIFIED"
+  },
+  "userSceneReview20261019": {
+    "provenance": "direct user observation and explicit editing preference in current conversation, 2026-10-19",
+    "episodeSourceContentId": 87,
+    "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+    "reviewedScenes": [
+      {
+        "windowSeconds": [
+          947.8,
+          954.9
+        ],
+        "mmss": "15:47.8–15:54.9",
+        "userDecision": "Ignore the overlapping classmates for now; they are discussing whether Gojo is Riko's boyfriend/cousin.",
+        "handling": "USER_APPROVED_SKIP_OVERLAPPED_CROWD_CAPTIONS_IN_RECAP",
+        "preserveAudibleAudio": true,
+        "whisperxIndexesNotModified": true,
+        "sourceLexicalApproval": false,
+        "notSpeechAbsent": true,
+        "exclusionScope": "overlapping classmates only; not permission to drop clearly audible lead actor lines"
+      },
+      {
+        "windowSeconds": [
+          990,
+          1005
+        ],
+        "mmss": "16:30–16:45",
+        "userDecision": "Only the teacher's voice is clear; the remainder is overlapping complaints.",
+        "handling": "CAPTION_TEACHER_ONLY_SKIP_UNINTELLIGIBLE_CLASSROOM_COMPLAINTS",
+        "preserveAudibleAudio": true,
+        "whisperxIndexesNotModified": true,
+        "teacherLineDraft": "You don't get many chances to meet men in this school!",
+        "teacherLexicalStatus": "RAW_WORDS_AND_GROQ_BOTH_SUPPORT_CORE_TEACHER_LINE_THE_VS_THIS_NEEDS_NORMALIZATION_OR_USER_AUDIO_CONFIRMATION",
+        "sourceLexicalApproval": false,
+        "notSpeechAbsent": true
+      },
+      {
+        "windowSeconds": [
+          1314.5,
+          1327.7
+        ],
+        "mmss": "21:54.5–22:07.7",
+        "userDecision": "Kuroi has been kidnapped; this scene should be comprehensibly transcribed.",
+        "handling": "PRESERVE_CLEAR_FOREGROUND_ENGLISH_DIALOGUE_PLUS_CONFIRMED_KIDNAPPING_PLOT",
+        "storyFactUserConfirmed": "Kuroi has been kidnapped",
+        "expectedForRecapNarration": "Kuroi has been kidnapped",
+        "sourceAudioRecognized": "Is this guy for real? It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+        "freshSourceAudioIssue": 5171,
+        "freshSourceAudioWindowSeconds": [
+          1318,
+          1334
+        ],
+        "freshSourceAudioText": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been... Kuroi's Story",
+        "spokenKidnappedTokenStatus": "USER_CONFIRMED_KIDNAPPING_CONTENT_BUT_NOT_ASR_CONFIRMED_EXACT_ACTOR_WORD; DO_NOT_INVENT_NATIVE_WORD_TIMING",
+        "sourceLexicalApproval": false
+      }
+    ],
+    "sourceTimingPolicy": "Original 2540 WhisperX word index + timestamps immutable. User scene exclusions are for recap source captions and lexical-review triage, not a fabricated Spring full-episode READY.",
+    "recapNarrationPolicy": "May state that Kuroi has been kidnapped as user-confirmed episode fact. Do not manufacture a source-audio caption timed to kidnapped until word is independently heard or the user explicitly attests that exact spoken token."
   }
 }
