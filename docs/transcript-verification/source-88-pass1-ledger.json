@@ -4,7 +4,7 @@
   "seasonNumber": 2,
   "episodeNumber": 3,
   "pass": 1,
-  "status": "IN_PROGRESS_P03_PASS1_PARTIAL_50_EDIT_SPANS_AND_FIVE_SOURCE_ACTOR_SIDECARS",
+  "status": "IN_PROGRESS_P03_PASS1_PARTIAL_56_EDIT_SPANS_AND_FIVE_SOURCE_ACTOR_SIDECARS",
   "claimedAt": "2026-10-06T10:16:00Z",
   "workflow": {
     "status": "WAITING_FOR_CAPTION_VALIDATION",
@@ -41,7 +41,10 @@
     "2026-10-19 continuation: original-source scoped Groq 625–665s #5304 finds actor phrase 'On a lark' at index816, fixing raw 'Gone'; source88 working overlay now 43 provisional indexed spans. Other novel probed windows #5303 (0–31), #5305 (952–990) and #5306 (1254–1286): apparent bare initial 'I' near t0 and identical 'I'm sorry' across two unrelated long silent gaps are hallucination risks, NOT approved actor speech. #5306 may contain unindexed genuine shouts ~1260–1284; independent CPU original-medium.en controls #5307–5309 were requested, results to inspect before any lexical approval. All Spring indexes remain unchanged, Pass1 and Pass2 not accepted, Spring NOT READY, no scripts/renders.",
     "2026-10-19 continued autonomous original English-dub word review: indexed proposals grew to 50 spans. New source-audio words: Okinawa original English sea cucumber recovery 578–582 (#5299/#5314); Gojo 'Where did...' index969 (#5316); contextual Gojo 'Is that so?' index1096 remains phonetic unresolved; earlier canonical Kuroi's / scared / Satoru's / Grinding proposals retained. 50 spans ALL pass static index-text/time matching, non-overlap. Original 1828 source indexes/hash/timestamps unchanged. No spoken original word is incorrectly labelled verified from text-only inference; contiguous audio-audited reviewedWordCount remains 0, P03 Pass2 not yet accepted.",
     "Independent original English-dub CPU medium.en negative windows 645–659 #5308 and 975–989 #5309 both HTTP200 EMPTY: two unrelated generic Groq 'I'm sorry' candidates from prior #5304/#5305 are NOT accepted actor lines, while lack of ASR words alone is not proof of silence. CPU medium.en source Riko 1258–1286 #5307 failed HTTP500 WhisperX childReturnCode -9; no ASR evidence produced. Small.en original source targeted Kuroi farewell #5317 and Riko answer #5318 pending.",
-    "Original visual source #5312 was physically sampled at 1259.072,1264.452,1272.231,1279.175,1283.826 and shows Riko/Toji/Geto staging; small short original-dub model #5313 produced 'Yeah.' ~1261, 'Mia!' ~1266 while longer original dub #5306 had 'Ah!' and 'Mia!'. This is unapproved actor wording. Separate 5th actor sidecar preserves provenance and avoids duplicating existing indexed Geto 'Riko?' 1690."
+    "Original visual source #5312 was physically sampled at 1259.072,1264.452,1272.231,1279.175,1283.826 and shows Riko/Toji/Geto staging; small short original-dub model #5313 produced 'Yeah.' ~1261, 'Mia!' ~1266 while longer original dub #5306 had 'Ah!' and 'Mia!'. This is unapproved actor wording. Separate 5th actor sidecar preserves provenance and avoids duplicating existing indexed Geto 'Riko?' 1690.",
+    "2026-10-19 continuation phase after user instruction to keep working: original-dub scopes #5319 and #5322 corroborate one Toji 'until his senses dulled' and genuine omitted Geto shout 'Satoru!' around682–684s; raw862–868 ASR incorrectly duplicated Toji phrase over the shout. Source #5320 confirms Fly Heads and correct Gojo 'Now I can't tell' and 'He's after... Amanai' instead of raw false 'him'; #5321 source confirms Gojo 'gets called off' not raw 'gets cold off'. Six new indexed lexical corrections bring overlay to 56 non-overlapping proposed spans, all raw-index texts/timings independently machine matched against original #1075; do not claim all original actor words verified.",
+    "Independent small.en source audio #5317 1057–1070 returns only 'Wait!' and does NOT disambiguate emotional Kuroi/Riko 1058–1069 love-exchange; do not replace Groq with unsupported exact dubbed words or assume silence. Independent small.en source audio #5318 1260–1269 returned 'Yeah!' ~1265.767–1266.229, corroborating Riko's genuine omitted affirmative reaction, now source-grounded in separate 5th actor-speech sidecar, still Pass2 and native caption P05 pending.",
+    "Two further distinct independent original-source small.en scoped checks #5323 (81–90 Riko hostage negotiation) and #5324 (780–786 Gojo 'Is that so?') dispatched to resolve remaining genuine actor wording; do not duplicate while queued. Whole correction Pass1 and Pass2 still not accepted, reviewedWordCount stays 0, Spring READY not claimed."
   ],
   "currentOwningIssue": 5277,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
@@ -50,7 +53,7 @@
   "liveWorkflowControlIssue": 5275,
   "springReadinessCheckIssue": 5276,
   "lexicalOverlayPath": "docs/transcript-verification/source-88-effective-lexical-working-overlay-v1.json",
-  "partialIntegratedPass1Edits": 50,
+  "partialIntegratedPass1Edits": 56,
   "reviewScopeNote": "Current 40-span proposal is partial correcting Pass1 draft with raw full1828 indexes unchanged; model/scene analysis is not a source-original-actor 1828-word by-ear audit. Pass2 and Spring full episode READY/0 ambiguous remain missing; never present verified text count as 1828.",
   "unresolvedIntervalsSeconds": [
     [
@@ -113,7 +116,13 @@
     5315,
     5316,
     5317,
-    5318
+    5318,
+    5319,
+    5320,
+    5321,
+    5322,
+    5323,
+    5324
   ],
   "immutableRawGapInventoryPath": "docs/transcript-verification/source-88-original-index-gap-inventory-v1.json"
 }
