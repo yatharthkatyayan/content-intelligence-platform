@@ -1,0 +1,405 @@
+{
+  "version": "source88-full-immutable-index-over-5s-gap-inventory-v1",
+  "status": "P03_PARTIAL_ASR_GAP_SCAN_NOT_FULL_ACTOR_SPEECH_VERIFICATION",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
+  "rawWordCount": 1828,
+  "totalLongGaps": 25,
+  "minimumGapSeconds": 5,
+  "derivedFrom": "Original #1075 immutable timed word index sequence; no word times altered.",
+  "gapMeaning": "A raw ASR word gap is not necessarily silence. A source actor may speak even without original WHISPER_X index, or action/music may be silent. Physical source frames cannot certify lexical speech.",
+  "gaps": [
+    {
+      "lastRawWordBefore": null,
+      "firstRawWordAfter": 0,
+      "window": [
+        0,
+        25.982
+      ],
+      "gapDuration": 25.982,
+      "precedingContext": "",
+      "followingContext": "Kuroi! Oh no! Kourai has... It's Kourai, she",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 182,
+      "firstRawWordAfter": 183,
+      "window": [
+        104.882,
+        116.394
+      ],
+      "gapDuration": 11.512,
+      "precedingContext": "I haven't even said goodbye to her yet.",
+      "followingContext": "The kidnapper will reach out to us eventually.",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 248,
+      "firstRawWordAfter": 249,
+      "window": [
+        152.394,
+        184.786
+      ],
+      "gapDuration": 32.392,
+      "precedingContext": "just ignore you. So keep that in mind.",
+      "followingContext": "Every more, but still, that all of the",
+      "actorSpeechInventoryStatus": "OPENING_MUSIC_TRANSITION_NOT_FULL_ACTOR_AUDIT",
+      "existingEvidence": [
+        {
+          "issues": [
+            5281
+          ],
+          "claim": "Original song/credits begins, no actor text asserted"
+        }
+      ]
+    },
+    {
+      "lastRawWordBefore": 271,
+      "firstRawWordAfter": 272,
+      "window": [
+        203.152,
+        210.694
+      ],
+      "gapDuration": 7.542,
+      "precedingContext": "so-egri-lid-lid-lid-oes-oen-oen-oen-hulled. Aesphalte, semi-sigurel, and I can't hear-n't hear-n-n-can-oen-can-oes.",
+      "followingContext": "I don't know what I've got you knowy",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 282,
+      "firstRawWordAfter": 283,
+      "window": [
+        212.84,
+        269.378
+      ],
+      "gapDuration": 56.538,
+      "precedingContext": "what I've got you knowy of you knowy",
+      "followingContext": "I believe I got captured by the Star",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 628,
+      "firstRawWordAfter": 629,
+      "window": [
+        398.908,
+        404.909
+      ],
+      "gapDuration": 6.001,
+      "precedingContext": "Yo, I didn't realize it was that late.",
+      "followingContext": "Sugaru, let's head back tomorrow morning instead. We",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 734,
+      "firstRawWordAfter": 735,
+      "window": [
+        451.538,
+        458.484
+      ],
+      "gapDuration": 6.946,
+      "precedingContext": "training. And besides, you're here with me too.",
+      "followingContext": "Hmm. Nanymi, they said they're staying another day.",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 746,
+      "firstRawWordAfter": 747,
+      "window": [
+        462.701,
+        576.546
+      ],
+      "gapDuration": 113.845,
+      "precedingContext": "they're staying another day. You think something happened?",
+      "followingContext": "Very good work, everyone. We're now inside Jujutsu",
+      "actorSpeechInventoryStatus": "NO_RELIABLE_ACTOR_TEXT_FOUND_IN_SCOPED_GROQ_UNVERIFIED_SPEECH_GAP",
+      "existingEvidence": [
+        {
+          "issues": [
+            5282,
+            5291,
+            5292
+          ],
+          "claim": "Visual montage; two local scoped Groq results contained credits-like hallucinated thanks, not reliable actor speech."
+        }
+      ]
+    },
+    {
+      "lastRawWordBefore": 815,
+      "firstRawWordAfter": 816,
+      "window": [
+        625.346,
+        634.898
+      ],
+      "gapDuration": 9.552,
+      "precedingContext": "it. I'm terrible at remembering guys' names too.",
+      "followingContext": "Gone a lark. I once went to see",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 837,
+      "firstRawWordAfter": 838,
+      "window": [
+        640.974,
+        660.522
+      ],
+      "gapDuration": 19.548,
+      "precedingContext": "clan, who'd been born with the six eye.",
+      "followingContext": "Never before or after that had anyone ever",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 947,
+      "firstRawWordAfter": 948,
+      "window": [
+        717.06,
+        723.343
+      ],
+      "gapDuration": 6.283,
+      "precedingContext": "sure you two get her to Tangan. Sataru.",
+      "followingContext": "Just be careful. Follow me. Right! Alright, let's",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 959,
+      "firstRawWordAfter": 960,
+      "window": [
+        729.906,
+        737.286
+      ],
+      "gapDuration": 7.38,
+      "precedingContext": "me. Right! Alright, let's get this over with.",
+      "followingContext": "That's different from the blade he stabbed me",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 1096,
+      "firstRawWordAfter": 1097,
+      "window": [
+        784.026,
+        791.266
+      ],
+      "gapDuration": 7.24,
+      "precedingContext": "technique until the very end. Is that suck?",
+      "followingContext": "And not just that. I had a feeling",
+      "actorSpeechInventoryStatus": "RECOVERED_UNINDEXED_ACTOR_CANDIDATE_PENDING_PASS2",
+      "existingEvidence": [
+        {
+          "issues": [
+            5295
+          ],
+          "claim": "Original English-dub second-opinion detected unindexed Gojo 'He's fast!'"
+        }
+      ]
+    },
+    {
+      "lastRawWordBefore": 1125,
+      "firstRawWordAfter": 1126,
+      "window": [
+        801.125,
+        837.926
+      ],
+      "gapDuration": 36.801,
+      "precedingContext": "a heavenly pact. Give me new physical prowess.",
+      "followingContext": "Curse tool, your precious trump card? I ain't",
+      "actorSpeechInventoryStatus": "RECOVERED_UNINDEXED_ACTOR_CANDIDATE_PENDING_PASS2",
+      "existingEvidence": [
+        {
+          "issues": [
+            5296
+          ],
+          "claim": "Original dub scoped Gojo 'I can't imagine anyone who knows my technique coming without a plan' before cursed tool."
+        }
+      ]
+    },
+    {
+      "lastRawWordBefore": 1187,
+      "firstRawWordAfter": 1188,
+      "window": [
+        878.726,
+        900.77
+      ],
+      "gapDuration": 22.044,
+      "precedingContext": "too damn fast. Curse technique amplification. Maximum output.",
+      "followingContext": "There's no cover. From now on, he can't",
+      "actorSpeechInventoryStatus": "RECOVERED_UNINDEXED_ACTOR_CANDIDATE_PENDING_PASS2",
+      "existingEvidence": [
+        {
+          "issues": [
+            5287
+          ],
+          "claim": "Gojo 'Blue!' unindexed source English-dub model candidate."
+        }
+      ]
+    },
+    {
+      "lastRawWordBefore": 1209,
+      "firstRawWordAfter": 1210,
+      "window": [
+        910.418,
+        915.923
+      ],
+      "gapDuration": 5.505,
+      "precedingContext": "he hide in the woods? Are those? Flyheads?",
+      "followingContext": "Was he keeping them inside that cursed spirit?",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 1248,
+      "firstRawWordAfter": 1249,
+      "window": [
+        933.724,
+        940.268
+      ],
+      "gapDuration": 6.544,
+      "precedingContext": "blue again. No, wait. He's after him. Amanai!",
+      "followingContext": "His intuition is keen enough to sense me",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 1287,
+      "firstRawWordAfter": 1288,
+      "window": [
+        956.89,
+        990.85
+      ],
+      "gapDuration": 33.96,
+      "precedingContext": "you to focus on defense with your technique.",
+      "followingContext": "Special grade cursed tool, inverted spear of heaven.",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 1314,
+      "firstRawWordAfter": 1315,
+      "window": [
+        1004.994,
+        1044.146
+      ],
+      "gapDuration": 39.152,
+      "precedingContext": "I think I'm getting my heads back now.",
+      "followingContext": "Rico, this is as far as I go.",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 1329,
+      "firstRawWordAfter": 1330,
+      "window": [
+        1053.262,
+        1091.394
+      ],
+      "gapDuration": 38.132,
+      "precedingContext": "go. I wish you luck, Rico. Please be...",
+      "followingContext": "So this is... Yeah. Right now we're in",
+      "actorSpeechInventoryStatus": "RECOVERED_UNINDEXED_ACTOR_CANDIDATE_LEXICAL_DISAGREEMENT",
+      "existingEvidence": [
+        {
+          "issues": [
+            5285,
+            5286,
+            5288
+          ],
+          "claim": "Real Kuroi/Riko farewell actor candidate recovered in scoped original dub Groq; local medium.en missed, exact repeated answer unresolved."
+        }
+      ]
+    },
+    {
+      "lastRawWordBefore": 1420,
+      "firstRawWordAfter": 1421,
+      "window": [
+        1128.828,
+        1134.854
+      ],
+      "gapDuration": 6.026,
+      "precedingContext": "turn back around and go home with Kuroi.",
+      "followingContext": "When our teacher told us about this mission,",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 1689,
+      "firstRawWordAfter": 1690,
+      "window": [
+        1257.907,
+        1283.666
+      ],
+      "gapDuration": 25.759,
+      "precedingContext": "all kinds of things. Rico, let's go home.",
+      "followingContext": "Rico? Okay, job's done. You're free to go",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 1699,
+      "firstRawWordAfter": 1700,
+      "window": [
+        1291.753,
+        1297.057
+      ],
+      "gapDuration": 5.304,
+      "precedingContext": "job's done. You're free to go now. Bye.",
+      "followingContext": "How were you able to get to this",
+      "actorSpeechInventoryStatus": "NOT_PROVEN_SILENT_NO_HUMAN_AUDIO_AUDITION",
+      "existingEvidence": []
+    },
+    {
+      "lastRawWordBefore": 1734,
+      "firstRawWordAfter": 1735,
+      "window": [
+        1311.11,
+        1350.386
+      ],
+      "gapDuration": 39.276,
+      "precedingContext": "stopping me, so I had to kill him.",
+      "followingContext": "In the life, in contact, kind of a",
+      "actorSpeechInventoryStatus": "CREDITS_TRANSITION_OR_SOURCE_MUSIC_NO_ACTOR_PROOF",
+      "existingEvidence": [
+        {
+          "issues": [
+            5284
+          ],
+          "claim": "Original source ending/credits song and episode preview later; no pre-credit spoken assertion."
+        }
+      ]
+    },
+    {
+      "lastRawWordBefore": 1743,
+      "firstRawWordAfter": 1744,
+      "window": [
+        1357.512,
+        1396.69
+      ],
+      "gapDuration": 39.178,
+      "precedingContext": "the life, in contact, kind of a kiddocksed.",
+      "followingContext": "I don't know, you're gonna white, I'm gonna,",
+      "actorSpeechInventoryStatus": "CREDITS_MUSIC_NONACTOR_WINDOW",
+      "existingEvidence": [
+        {
+          "issues": [
+            5284
+          ],
+          "claim": "Original ending credits/music source frames. Actual actor preview follows ~1410 and remains raw indexed."
+        }
+      ]
+    }
+  ],
+  "knownMissedActorSidecars": [
+    "source-88-missed-kuroi-farewell-actor-dub-sidecar-v1.json",
+    "source-88-missed-gojo-blue-actor-dub-sidecar-v1.json",
+    "source-88-missed-gojo-fight-actor-utterances-v1.json"
+  ],
+  "next": "Source-native speech-inventory review across all gaps (not just >5s), apply two correction-integrated whole-episode passes, verify Spring READY 0 ambiguous; no user upload or paid full ASR."
+}
