@@ -1,6 +1,6 @@
 {
   "version": "source88-working-lexical-overlay-v1",
-  "status": "P03_OWNER_CONFIRMED_ACTOR_DIALOGUE_AND_FULL_INDEX_DRAFT_MATERIALIZED_NOT_READY",
+  "status": "P03_THREE_USER_APPROVED_ACTOR_EXCHANGES_FULL_SOURCE_AUDIT_AND_PASS2_OUTSTANDING",
   "sourceContentId": 88,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
   "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
@@ -586,10 +586,21 @@
         "gifting",
         "him"
       ],
-      "decision": "PASS1_UNRESOLVED_ACTOR_PHONETICS_ORIGINAL_DUB_MODELS_DISAGREE_DO_NOT_PROMOTE_TRANSLATED_CAPTION",
-      "lexicalEvidence": "Original stream #1075 and scoped same-source Groq #5293/#5295 phonetic 'Give me new'; external English-caption variant (compiled Hidden Inventory Premature Death 2025) and anime episode transcript have exact 'He has a Heavenly Pact gifting him physical prowess'. Strong phrase meaning but not authenticated exact same dub lexical CC. Provisional only. | 2026-10-20 followup: distinct original audio CPU WHISPER_X small.en #5327 793–806s returns 'Give me your physical prowess' (NOT 'gifting him'), while no-context tighter original English Groq whisper-large-v3 #5328 796–804s still returns 'Give me new physical prowess' (NOT a source-accurate phrase). External subtitles repeatedly have 'gifting him', but sources may be translated and are not authenticated exact version-matched dubbed CC. Both original audio models phonetic on the same 799.7–800.3 source actor span; semantic translation alone cannot certify verbatim dub. No unauthorized fabricated lexical approval. | 2026-10-20 independent second CPU WHISPER_X medium.en original source #5329 (797–803, HTTP200, same local audio source fingerprint) ALSO gives 'Give me your physical prowess', matching local small.en #5327 exact phrase, differing from original distil-large-v3 and two original source Groq windows #5293/#5328 'Give me new'. Neither phonetic decoding proves the subtitle's 'gifting him' original dub. Acoustic uncertainty is localized to 799.746–800.249s, original 1121–1123. Do not falsely accept translated subtitle as same dub or native word clocks.",
+      "decision": "OWNER_CONFIRMED_ENGLISH_DUB_LEXICAL_CORRECTION_PENDING_FULL_EPISODE_PASS2",
+      "lexicalEvidence": "Original stream #1075 and scoped same-source Groq #5293/#5295 phonetic 'Give me new'; external English-caption variant (compiled Hidden Inventory Premature Death 2025) and anime episode transcript have exact 'He has a Heavenly Pact gifting him physical prowess'. Strong phrase meaning but not authenticated exact same dub lexical CC. Provisional only. | 2026-10-20 followup: distinct original audio CPU WHISPER_X small.en #5327 793–806s returns 'Give me your physical prowess' (NOT 'gifting him'), while no-context tighter original English Groq whisper-large-v3 #5328 796–804s still returns 'Give me new physical prowess' (NOT a source-accurate phrase). External subtitles repeatedly have 'gifting him', but sources may be translated and are not authenticated exact version-matched dubbed CC. Both original audio models phonetic on the same 799.7–800.3 source actor span; semantic translation alone cannot certify verbatim dub. No unauthorized fabricated lexical approval. | 2026-10-20 independent second CPU WHISPER_X medium.en original source #5329 (797–803, HTTP200, same local audio source fingerprint) ALSO gives 'Give me your physical prowess', matching local small.en #5327 exact phrase, differing from original distil-large-v3 and two original source Groq windows #5293/#5328 'Give me new'. Neither phonetic decoding proves the subtitle's 'gifting him' original dub. Acoustic uncertainty is localized to 799.746–800.249s, original 1121–1123. Do not falsely accept translated subtitle as same dub or native word clocks. | AUTHORITATIVE DECISION 2026-10-20: user directly confirms exact 'gifting him physical prowess.' after being shown conflicting original-source ASR votes and translated-subtitle variant. Hence the selected English-dub lexical replacement 'gifting him' for original raw 1121–1123 is owner-approved despite small/medium/Groq phonetic disagreement; recorded raw evidence remains unchanged. Owner lexical confirmation does NOT mean direct ChatGPT acoustic listening, per-new-word timestamps, two-pass review or Spring READY.",
       "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_NO_PER_WORD_RETIMING",
-      "finalEnglishDubLexicalApproval": false
+      "finalEnglishDubLexicalApproval": true,
+      "userConfirmedOriginalEnglishDubWords": {
+        "date": "2026-10-20",
+        "text": "gifting him",
+        "quote": "External subtitle translation 'gifting him physical prowess.' this is correct",
+        "evidenceType": "DIRECT_OWNER_LEXICAL_ADJUDICATION",
+        "rawOriginalIndexSpan": [
+          1121,
+          1123
+        ],
+        "nativeWordTimeStatus": "P05_SOURCE_SCENE_ALIGNMENT_NOT_DONE"
+      }
     },
     {
       "startWordIndex": 1133,
@@ -880,7 +891,8 @@
     "2026-10-19 independent CPU WHISPER_X small.en #5324 780–786s HTTP200 resolves index1096 original Gojo 'Is that so?', contradicts raw 'Is that suck?' and corroborates source Groq #5295 clipped fragment. This index candidate now cross-model grounded, not entire P03 PASS.",
     "2026-10-20 owner approved two original English-dub missing-utterance sidecars, corrected old exact-human-lexical-blocker statement; full 1828 indexed integrated draft constructed, 56 proposed edits index/time/text validated, no fake 2-pass READY.",
     "2026-10-20 short source88 original dub two acoustic models #5327 small.en and #5328 short no-context large-v3 do NOT independently confirm edited index1121–1123 'gifting him', so retained explicitly as PROPOSED rather than source-certified. Medium.en narrower #5329 pending. No P03 READY.",
-    "2026-10-20 source original medium.en #5329 HTTP200 'Give me your physical prowess', agrees small.en #5327; source Groq #5293 and #5328 and distil large disagree 'Give me new'. Three original tokens 1121–1123 ~799.76-800.28 remain genuine ambiguous actor phonetics, 56-slot draft maintained without transcript override. No pointless identical paid or full ASR repeat. User-confirmed Riko/Kuroi dialogs remain settled."
+    "2026-10-20 source original medium.en #5329 HTTP200 'Give me your physical prowess', agrees small.en #5327; source Groq #5293 and #5328 and distil large disagree 'Give me new'. Three original tokens 1121–1123 ~799.76-800.28 remain genuine ambiguous actor phonetics, 56-slot draft maintained without transcript override. No pointless identical paid or full ASR repeat. User-confirmed Riko/Kuroi dialogs remain settled.",
+    "2026-10-20: OWNER EXPLICITLY APPROVED index1121-1123 as 'gifting him' (phrase 'gifting him physical prowess.'); overrides model vote for lexical text, retains acoustic divergence provenance; exact native clocks deferred P05. User instructs continuous blocker sweep, no serial stop/ask per one short phrase, report consolidated list only at end."
   ],
   "userConfirmedOriginalDubOmissions": [
     {
@@ -906,5 +918,19 @@
       "timingStatus": "NO_NATIVE_WORD_OR_SPEAKER_TURN_CLOCKS"
     }
   ],
-  "integratedDraftPath": "docs/transcript-verification/source-88-full-episode-integrated-effective-text-draft-v1.json"
+  "integratedDraftPath": "docs/transcript-verification/source-88-full-episode-integrated-effective-text-draft-v1.json",
+  "userConfirmedOriginalDubSpans": [
+    {
+      "originalIndexes": [
+        1121,
+        1123
+      ],
+      "original": "Give me new",
+      "corrected": "gifting him",
+      "surrounding": "He has a heavenly pact gifting him physical prowess.",
+      "approvalDate": "2026-10-20",
+      "approvedBy": "USER",
+      "wordClocks": "UNCHANGED_ORIGINAL_INDEX_ENVELOPE_NO_NEW_WORD_ALIGNMENT"
+    }
+  ]
 }
