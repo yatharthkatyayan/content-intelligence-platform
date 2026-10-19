@@ -12,7 +12,7 @@
   "sourceLanguage": "en",
   "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
   "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
-  "pass1Coverage": "PARTIAL_54_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
+  "pass1Coverage": "PARTIAL_56_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
   "reviewPassCountAccepted": 0,
   "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
   "proposedEdits": [
@@ -451,6 +451,35 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 861,
+      "endWordIndex": 863,
+      "sourceTimeStartSeconds": 675.032,
+      "sourceTimeEndSeconds": 675.852,
+      "originalIndexedText": "sense is dulled.",
+      "proposedEffectiveWords": [
+        "senses",
+        "dulled."
+      ],
+      "decision": "PASS1_SOURCE_ORIGINAL_DUB_TWO_SCOPED_ASR_PROPOSAL_NATIVE_CLOCK_NOT_ALIGNED_PASS2_PENDING",
+      "lexicalEvidence": "Two original-source Groq acoustic probes #5319 665–690 and #5322 682–692 plus source subtitle scene context have Toji narration 'until his senses dulled' once. Original WhisperX 'sense is dulled' at675–675.85 is phonetic/segment error. Preceding duplicate until at858–859 not removed pending literal actor speech confirmation.",
+      "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_PRESERVED; SOURCE_ACTOR_WORD_REQUIRES_SELECTED_SCENE_NATIVE_ALIGN",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 864,
+      "endWordIndex": 868,
+      "sourceTimeStartSeconds": 675.872,
+      "sourceTimeEndSeconds": 687.2,
+      "originalIndexedText": "...that his sense is dulled.",
+      "proposedEffectiveWords": [
+        "Satoru!"
+      ],
+      "decision": "PASS1_SOURCE_ORIGINAL_DUB_TWO_SCOPED_ASR_PROPOSAL_NATIVE_CLOCK_NOT_ALIGNED_PASS2_PENDING",
+      "lexicalEvidence": "Original raw transcript #1075 has second '...that his sense is dulled.' stretched across 675.87–687.2 including implausible 9.9s alignment of first token. Original source Groq #5319 665–690 and separate scoped #5322 682–692 both hear Geto shout 'Satoru!' around682–684, followed by Gojo 'Don't worry I'm fine'; original indexed actor shout omitted by raw model and false repeated Toji text appears instead. This proposal moves Geto's lexical shout into existing corrupted original indexed span; exact per-word timing native P05 required. Do not suppress original Toji first 'until' stammer without actor proof.",
+      "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_PRESERVED; SOURCE_ACTOR_WORD_REQUIRES_SELECTED_SCENE_NATIVE_ALIGN",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
       "startWordIndex": 925,
       "endWordIndex": 926,
       "sourceTimeStartSeconds": 706.136,
@@ -845,6 +874,7 @@
     "2026-10-19 continuation: +4 conservative indexed canonical/phonetic proposals from actual original #1075 words: Kuroi's at210, scared at231, Satoru's at596 and Grinding at718. Original clocks/hashes intact; scene/acoustic Pass2 and actual full Pass1 still required. The other disputed Okinawa/Gojo exact phrasing remains unmodified pending scoped source results.",
     "Exact sourceTimeStart/EndSeconds fields of the four new lexical proposals were corrected to the immutable original #1075 word times immediately in the same continuation; they are raw indexed source clocks, not new guessed timings.",
     "2026-10-19 live original audio #5314/#5316 and earlier #5299/#5295 -> proposed span578–582 sea cucumber, index969 Where, index1096 so? (last only low confidence phonetic, not claimed actor verified). Raw hash and clocks intact. Original dub model #5315 corroborated 'Grinding ... training' so do not convert 'training' to 'draining' without actor evidence.",
-    "2026-10-19 original audio new #5320/#5321 supports four indexed draft corrections: flyheads→Fly Heads index1221, No You know→Now index1224–1226, omit raw hallucinated him index1247, cold→called index1497. All original clocks from #1075, P03 Pass2 pending and no invented native inserted-word alignments."
+    "2026-10-19 original audio new #5320/#5321 supports four indexed draft corrections: flyheads→Fly Heads index1221, No You know→Now index1224–1226, omit raw hallucinated him index1247, cold→called index1497. All original clocks from #1075, P03 Pass2 pending and no invented native inserted-word alignments.",
+    "2026-10-19 #5319 and #5322 original source two Groq windows each show Toji 'until his senses dulled' followed by Geto 'Satoru!' and Gojo 'Don't worry I'm fine'. Raw index864–868 repeated phantom 'that his sense is dulled' spans around actor shout; inserted lexical actor Satoru into corrupt indexed window, native word clocks unresolved P05, first Toji until stutter preserved pending review."
   ]
 }
