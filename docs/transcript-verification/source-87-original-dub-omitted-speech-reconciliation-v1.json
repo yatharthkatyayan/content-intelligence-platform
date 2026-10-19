@@ -23,7 +23,9 @@
       "narrativeSpeakerContext": "Riko classmates tease her about Gojo",
       "springOriginalIndexAssignment": null,
       "wordTimingApproval": false,
-      "publishable": false
+      "publishable": false,
+      "userReview": "SOURCE87_ORIGINAL_15_45_15_58_IGNORE_OVERLAPPING_BOYFRIEND_COUSIN_CROWD_FOR_RECAP_CAPTIONS_NO_FAKE_SILENCE_OR_FULL_EPISODE_LINGUISTIC_APPROVAL",
+      "targetForRecapNativeCaptions": false
     },
     {
       "region": "SCHOOL_CROWD_OVERLAP",
@@ -46,7 +48,21 @@
       "lexicalConfidenceCategory": "PARTIAL_MULTI_SPEAKER_WORDING_STRONGLY_SUPPORTED_BUT_ONE_UNRESOLVED_GARBLED_OVERLAP",
       "springOriginalIndexAssignment": null,
       "wordTimingApproval": false,
-      "publishable": false
+      "publishable": false,
+      "userReview": "SOURCE87_16_28_16_48_CLASSMATES_OVERLAP_UNINTELLIGIBLE_TEACHER_ONLY",
+      "targetForRecapNativeCaptions": false,
+      "teacherSpeechCorrection": {
+        "rawOriginalIndex": 1829,
+        "sourceSeconds": [
+          999.325,
+          999.425
+        ],
+        "sourceWord": "the",
+        "sourceDubGroqRepeatedWord": "this",
+        "boundedOriginalSourceControlIssue": 5176,
+        "lexicalStatus": "RECONCILED_ORIGINAL_DUB_GROQ_MULTICROP_DRAFT",
+        "humanVerbatimTeacherWordApproval": false
+      }
     },
     {
       "region": "POST_GOJO_RED_KUROI_WARNING",
@@ -61,10 +77,20 @@
         "source-audio local medium.en #4976 partially identifies It's from Kuroi but misses surrounding actor words"
       ],
       "rawWordIndexReference": "After raw idx2432 ~1310.6s and before ending-song index2436 ~1352s: genuine unindexed actor dialogue. NEVER treat absence from raw as actor silence.",
-      "lexicalConfidenceCategory": "SOURCE_GROQ_TWO_WINDOW_AGREEMENT_WITH_PARTIAL_INDEPENDENT_MEDIUM_EN_KUROI_CONFIRMATION_STILL_SOURCE_AUDIO_REVIEW_OPEN",
+      "lexicalConfidenceCategory": "USER_DIRECTLY_VERIFIED_QUOTED_GROQ_ORIGINAL_DUB_ACTOR_LINE",
       "springOriginalIndexAssignment": null,
       "wordTimingApproval": false,
-      "publishable": false
+      "publishable": false,
+      "userApprovedVerbatimActorLine": "It's from Kuroi. Oh no! Kuroi has... Kuroi has been...",
+      "userConfirmedSpokenWordsVerified": true,
+      "confirmationScope": "USER_EXACT_QUOTE_FROM_ORIGINAL_DUB_GROQ_APPROVED_NOT_UNQUOTED_LEADING_LINE",
+      "kidnappingFactStatus": "VISUAL_REVEAL_ONLY_NOT_SPOKEN",
+      "missingKidnappedWordClaim": "RETRACTED_FALSE_GAP",
+      "supplementaryOriginalDubControls": [
+        5151,
+        5171
+      ],
+      "nextStep": "If selected for source-original-audio scene, P05 align these real spoken words to native source audio; no need new lexical ASR."
     },
     {
       "region": "OPENING_ABSENT_INDEXED_PHRASE",
@@ -93,5 +119,31 @@
   "historicalPrecedentRefs": [
     "docs/transcript-verification/source-94-final-verification-submission.json",
     "docs/transcript-verification/source-95-final-verification-submission.json"
-  ]
+  ],
+  "latestLiveSubtitleCaptionSearch20261019": {
+    "sourceContentId": 87,
+    "crReleaseId": "3723545-8644817",
+    "crControlIssue": 5174,
+    "crArchiveSha256": "3db43345ce97ff92fc820e2da28728c4019a62c24028a72fddc32d520679a83e",
+    "crArchiveS02E02MatchCount": 0,
+    "crOnlyEntry": "Jujutsu Kaisen - S02E01.English[SDH].ass",
+    "bdReleaseId": "3722586-8643850",
+    "bdControlIssue": 5175,
+    "bdArchiveS02E02MatchCount": 0,
+    "bdOnlyEntry": "Jujutsu Kaisen - S02E01.English[SDH].ass",
+    "episode2NativeDubCCObtained": false,
+    "fullDubCCPaywallIndicatedByAuthorPage": true,
+    "webProvider": "https://subdl.com/u/Ryan-Swan-Anime-English-Dub-CC",
+    "otherNetflixEnglishSubs": "JAPANESE_SUB_ORIGIN_NOT_ACTOR_VERIFIED",
+    "result": "VERSION_MATCHED_ACTOR_E02_CC_STILL_MISSING"
+  },
+  "pendingAcceptance": {
+    "currentRuntimeStatus": "WAITING_FOR_CAPTION_VALIDATION",
+    "runtimeWorkflowIssue": 5172,
+    "strictSpringReadbackIssue": 5173,
+    "springReadback": "HTTP404_NO_CURRENT_VERIFICATION",
+    "wholeEpisodeLexicalApproval": false,
+    "nativeSelectedSceneTimeApproval": false,
+    "explanation": "The cached original dub WhisperX/visual preprocessing are complete. Human approves exact Kuroi phrase, excludes crowd only for recap captions; teacher article revised using source Groq. Further unsolved actor lexical spans remain and the only available CR/BD CC archive entries are S02E01. No forced Spring READY."
+  }
 }
