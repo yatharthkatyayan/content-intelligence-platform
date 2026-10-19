@@ -65,9 +65,17 @@ def transcription_config_fingerprint() -> str:
     return hashlib.sha256("|".join(values).encode("utf-8")).hexdigest()
 
 
-def transcribe_aligned(audio_path: Path, language: str | None = None):
+def transcribe_aligned(
+    audio_path: Path,
+    language: str | None = None,
+    context_prompt: str | None = None,
+):
     if transcription_provider() == GROQ_PROVIDER:
+        if context_prompt is not None:
+            return groq_transcribe_aligned(audio_path, language, context_prompt=context_prompt)
         return groq_transcribe_aligned(audio_path, language)
+    if context_prompt is not None:
+        raise ValueError("Context prompt is supported only by Groq transcription")
     return whisperx_transcribe_aligned(audio_path, language)
 
 
