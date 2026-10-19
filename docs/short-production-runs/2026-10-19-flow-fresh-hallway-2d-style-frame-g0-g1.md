@@ -49,3 +49,25 @@ Approve only if:
 5. Original design is not a traced copy of third-party reference costumes or frames.
 
 If it looks 3D or boring/flat, retry only ONE revised still before expanding to character sheets, room plates or video. User's visual approval is needed. No actual Google Flow generation has yet occurred.
+
+## 2026-10-19 19:21 IST — G1 done: two actual ChatGPT images, not Flow uploads
+
+The user previously showed three Google Flow candidate hallway images and specifically preferred the **middle** version with **no eyebrows and no mouth**. The assistant subsequently generated **two distinct original reference images** using ChatGPT image generation, in response to the user's explicit request to generate reusable reference images locally in chat:
+- **CHARACTER_REF_2D_01**: `faceless_shadow_in_coral_hoodie.png` (generated/current-chat user asset path `/mnt/data/faceless_shadow_in_coral_hoodie.png`). One slim stylized flat-2D graphite-dark round-headed humanoid with **exactly two small ivory eyes, no eyebrows, no mouth**, muted coral hoodie with dark-purple hood lining, charcoal trousers, black simplistic hands and shoes. Clean studio backdrop, warm/cool rim. This replaces the proposed older actor image and supersedes any wording in initial G1 prompt allowing an eyebrow/mouth.
+- **HALLWAY_BG_2D_01**: `cyan_door_in_a_midnight_corridor.png` (generated/current-chat user asset path `/mnt/data/cyan_door_in_a_midnight_corridor.png`). One **empty** high-quality graphic flat-2D corridor scene: purple-blue geometric architectural perspective, dark tiled floor, amber wall lamps and warm graphic shadow slabs, successive doors down **both sides**, single uncanny turquoise/cyan outlined far door. No characters or text. This is the reusable location base.
+These are **actual generated image outputs in this ChatGPT conversation**, but not yet user-uploaded to Google Flow, saved in the GitHub repository, verified as shared Windows worker outputs or baked into a movie. Do not fabricate Flow asset IDs or generated-video status. Their original in-chat attachments (not guessed GitHub paths) are the input references.
+
+**New G1 status:** TWO REFERENCE IMAGES GENERATED; style direction promising; combined action image not yet created, user visual approval of exact combined staging still pending. Latest user asks "what's the next step after this?" — respond with the next exact phase rather than blindly generating all storyboard images and video.
+
+### Immediate G2: ONE composited story frame, using both images as locked references
+
+Produce one **HALLWAY_SCENE_MASTER_2D_01** image (9:16) featuring exactly the existing hero in left foreground inside exactly the existing empty corridor. Preservation constraints:
+1. Keep actor silhouette/head size/proportions, two tiny ivory eyes ONLY, **no eyebrows, mouth, nose, teeth, ears**, no realistic 3D face/texturing. Preserve same coral jacket cut, burgundy/plum hood lining, trouser length, black gloves, simple shoes and 1–3 broad flat shade planes.
+2. Keep existing corridor geometry, wall sconces and their shadows, tile planes, door repetition, cyan far doorway and camera vanishing point; no new windows/props, additional figures, random door numbers, text or supernatural monster.
+3. Character standing in LEFT foreground in soft side/three-quarter pose, turned toward far door, feet grounded, one hand cautiously raised, his eyes aimed down hall; show enough scale and contrast for mobile viewing. Keep architecture occupying RIGHT / central visual path.
+4. This MUST read as **premium flat 2D cutout/shape animation with composited warm/cool light**. No 3D modeled sphere, realistic fabric/realistic hands, photo depth-of-field, anime facial lines or 3D camera moves.
+5. Since the user wants assistant-generated image references and Flow for motion, prefer generating this composition in ChatGPT from the two prior attached originals when requested/authorized; if Flow-side image editor used instead, attach both refs, choose Image edit and no video model.
+6. Inspect actual combined frame for duplicate bodies, facial drift (eyebrows/mouth), architecture drift and extra doors before approval. Save as a single reusable motion-start image.
+
+### G3 first high-retention motion pilot, AFTER G2 image approval
+Next create **HALLWAY_SCENE_BEFORE_BLINK_01** and **HALLWAY_SCENE_AFTER_BLINK_01** as matched-position stills: same hero/camera/hallway, difference ONLY an additional cyan-outlined door appearing in the hall immediately after a controlled blink (hero's ivory eyes close then open). Avoid trying to show a door spawning through uncontrolled camera transformation in one prompt. If exact appearance is ambiguous, do a deterministic hard-cut / mirror-plane compositing between two otherwise identical stills. Run one 4–8-second Flow image-to-video pilot, inspect actual appearance of shape-based motion and clean blink. Do NOT batch render full film or assert credits used before quality approval. The full story and final narration remain provisional.
