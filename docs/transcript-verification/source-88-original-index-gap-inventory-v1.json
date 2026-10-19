@@ -337,7 +337,7 @@
       "gapDuration": 38.132,
       "precedingContext": "go. I wish you luck, Rico. Please be...",
       "followingContext": "So this is... Yeah. Right now we're in",
-      "actorSpeechInventoryStatus": "RECOVERED_UNINDEXED_ACTOR_CANDIDATE_LEXICAL_DISAGREEMENT",
+      "actorSpeechInventoryStatus": "OWNER_APPROVED_ORIGINAL_ENGLISH_DUB_KUROI_RIKO_LOVE_EXCHANGE_NATIVE_TIMING_P05",
       "existingEvidence": [
         {
           "issues": [
@@ -346,6 +346,15 @@
             5288
           ],
           "claim": "Real Kuroi/Riko farewell actor candidate recovered in scoped original dub Groq; local medium.en missed, exact repeated answer unresolved."
+        },
+        {
+          "type": "DIRECT_USER_ORIGINAL_DUB_CONFIRMATION",
+          "date": "2026-10-20",
+          "canonicalText": "Kuroi, I love you. I always have, and I always will. I love you too. I love you too.",
+          "repeatedReplyCount": 2,
+          "sidecar": "source-88-missed-kuroi-farewell-actor-dub-sidecar-v1.json",
+          "lexicalResolved": true,
+          "nativeTimingResolved": false
         }
       ]
     },
@@ -457,5 +466,8 @@
       "status": "P03_LEXICAL_PENDING"
     }
   ],
-  "next": "Source-native speech-inventory review across all gaps (not just >5s), apply two correction-integrated whole-episode passes, verify Spring READY 0 ambiguous; no user upload or paid full ASR. 2026-10-19 follow-up: Groq original-source windows #5303–#5306 and independent medium.en #5307–#5309 target isolated opening/Toji combat/Riko final lines; no safe silence/actor lexeme proof claimed from a single generative ASR. Source88 Riko after-decision affirmative Yeah confirmed across different model families and corrected in separate sidecar; #5317 small.en Kuroi farewell transcribed only 'Wait!' and does not resolve the love exchange. Native word timing and original actor phrase count remain separate open gates."
+  "next": "Source-native speech-inventory review across all gaps (not just >5s), apply two correction-integrated whole-episode passes, verify Spring READY 0 ambiguous; no user upload or paid full ASR. 2026-10-19 follow-up: Groq original-source windows #5303–#5306 and independent medium.en #5307–#5309 target isolated opening/Toji combat/Riko final lines; no safe silence/actor lexeme proof claimed from a single generative ASR. Source88 Riko after-decision affirmative Yeah confirmed across different model families and corrected in separate sidecar; #5317 small.en Kuroi farewell transcribed only 'Wait!' and does not resolve the love exchange. Native word timing and original actor phrase count remain separate open gates.",
+  "notes": [
+    "2026-10-20 owner approved Groq original English dub Riko/Kuroi farewell with repeated reply twice. This upgrades exact actor lexemes for gap at 1053–1091 without claiming whole gap silent or native P05 word timing. Separate shorter hostage line at 82.85–87.43 is below this >5-second inventory threshold; see Riko hostage actor sidecar."
+  ]
 }
