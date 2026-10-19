@@ -1,21 +1,18 @@
-# JJK Season 2 Episode 2 — four-part recap preproduction only (NOT render-authorized)
+# JJK Season 2 Episode 2 — four-part recap preproduction (P03 READY; P04 creative pending)
 
 Updated: 2026-10-19
 Owner: sourceContentId 87 / P03 transcript verification, issue #4968
 Branch: feature/engagement-bait-cross-episode-render
 
-## Authority and safety boundary
+## Authority and current phase
 
-User asked to continue recap generation after accepting the four Episode 1 review MP4s. This is an **offline, text-only story outline** to avoid losing time while source87 remains blocked in mandatory `CAPTION_VALIDATION`; it is NOT an approved P04 creative plan, not an executable render request, not a native-English-dub transcript, and is NOT permission to bypass the Episode 2 P03 gate.
+**Latest source87 2026-10-19 P03 FINISHED and independently verified.** Earlier text-only story outline was authored while whole-episode transcript approval was blocked; this status is superseded by the ACTUAL [final 2,540-word Spring verification submission #5179](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5179), [independent persisted READY/zero ambiguous readback #5180](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5180), and actual [episode.status #5181](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5181) = `WAITING_FOR_INTELLIGENCE`, stage `EPISODE_INTELLIGENCE`. Audio/video/analysis proxy remain complete. Final effective source fingerprint `a1acfb65a8f22dc137be163ae15aa698d4902257ce6df9c7a23b8b15a35fc2c2`.
 
-Fresh source87 episode.status #5111: workflow3 WAITING_FOR_CAPTION_VALIDATION, audio/video/proxy complete. Strict episode.transcript-verification #5112: HTTP404, no accepted Spring full-episode transcript. Original 2,540 word indexes and all correction evidence remain authoritative/cached. The only outstanding targeted local speech check is #5113 327–357s medium.en retry; inspect its terminal status before any dependent decision.
+P03 lexical validation is **READY**; the following remains a story outline, **NOT YET a locked four-part P04 CreativePlan or render approval**. The user intends to continue the four Episode2 recaps; final P04 must build proper separated narration, source visuals, shots and timings. P05 must separately QA original dialogue caption word timing and omitted-index source speech before any original-audio scene is assembled. In particular, user directly confirmed Kuroi English dubbed original line “It's from Kuroi. Oh no! Kuroi has... Kuroi has been...” and visually communicated kidnapping, NOT a spoken “kidnapped” word; classroom peer overlap should have NO guessed captions, and the teacher line is clear.
 
-Cross-check: Episode1 successful user-liked first-review series is four 1080×1080 narrated parts (108.608s, 82.790s, 72.989s, 63.021s), with upper-left JJK recap/Part N/4 identity, orange/yellow readable narration captions, centered AML brand, clean original scene selection and ~−14 LUFS. Preserve the established house style; individual source87 part runtime remains an editorial choice, not a promise.
+Episode1 successful and user-liked first-review series is four 1080×1080 narrated parts (108.608s, 82.790s, 72.989s, 63.021s), upper-left JJK recap/Part N/4 identity, orange/yellow captions, AML branding, clean original source selection and ~−14 LUFS. Preserve the accepted visual/audio format. Episode1 accepted MP4s unchanged.
 
-Episode2 factual story spine is also supported by published official episode metadata and independent contemporaneous summaries; these are narrative checks, NOT actor-word or timestamp authority:
-- https://www.crunchyroll.com/watch/G14U49P9G/hidden-inventory-2
-- https://www.crunchyroll.com/news/features/2023/8/29/jujutsu-kaisen-season-2-gojo-past-recap
-- https://www.thereviewgeek.com/jujutsukaisen-s2e2review/
+Narrative basis is the actual source episode, its cached analysis proxy, original-English-dub WhisperX and Groq, now corrected with the source94-style evidence-based two-pass method. Episode2 publicly available Japanese-original translations are storyline context only, never automatic authentic actor-caption replacements.
 
 ## Tentative four-part story cut
 
@@ -61,12 +58,12 @@ Episode2 factual story spine is also supported by published official episode met
 
 ## Non-renderable next steps and gates
 
-1. Finish original-English-dub P03 contextual/full two-pass review against source-fingerprinted existing WhisperX word order and clocks; preserve ambiguities when not audibly or otherwise reliably settled. Never write fabricated raw timed words.
-2. Independently verify Spring transcript `READY` and zero ambiguous spans after submission. No direct render requests or episode advancement before that milestone.
+1. **COMPLETED 2026-10-19:** original-English-dub P03 two-pass contextual/ASR reconciliation, immutable word clocks, Spring READY/0 ambiguities independently read back #5180.
+2. **COMPLETED 2026-10-19:** Spring READY verification and actual advancement to EPISODE_INTELLIGENCE #5181.
 3. Export source87 editorial context and locally review actual original 1435.04s video to map these story beats to real video/shot clock intervals. **No source start/end numbers are asserted by this document.**
 4. Convert the approved structure to a four-part runnable CreativePlan and preflight source dialogue caption semantics, narration-to-source visual fit, safe 1080×1080 composition, branded card/Part N/4 identity, AAC clocks and copyright/YouTube manual release controls.
 5. Render one review part on the local worker; independently inspect actual MP4 duration, SHA, audio integrity, framing, caption clips and mobile watchability, then render and hash-archive all four in `generated/recaps/JJK - Season 02 - Episode 02/` only after quality acceptance.
 
 **User 2026-10-19 scene QA:** source87 15:45–15:58 classmates omitted from recap captions; 16:28–16:48 only teacher foreground captioned; 21:52–22:10 user directly confirms the original Groq actor wording through 'Kuroi has been...' **IS ACCURATE**, and 'Kuroi was kidnapped' is communicated **only visually** (not a missed actor word). Only selected-scene genuine caption timing remains unverified, not lexical phrasing for this attested line. Full source evidence at control #5171 and source87 P03 effective overlay. No repeated crowd ASR retries unless user reopens it.
 
-**Status:** STORY OUTLINE ONLY; zero newly rendered Episode 2 parts. P03 owner issue #4968 remains active. No production queue, paid GPU or YouTube changes.
+**Status:** P03 FULL SOURCE87 SPRING READY (independently verified #5180); P04 EPISODE_INTELLIGENCE and four-part recap plan/render still pending. Zero Episode2 MP4s rendered here, no paid GPU or YouTube changes. Source87 owner issue #4968 has evidence and P03 closure.
