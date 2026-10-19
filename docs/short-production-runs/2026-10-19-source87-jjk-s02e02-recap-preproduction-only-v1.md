@@ -41,17 +41,17 @@ Episode2 factual story spine is also supported by published official episode met
 
 ### Part 3/4 — The School Turns into a Hunt
 
-**Story objective:** Rebuild the spatial sequence: cursed sentries around Riko go down, Gojo/Geto/Kuroi separate to find her, Geto encounters an attacker, and Gojo unexpectedly becomes the center of Riko's classroom attention. Retain a little source comedy, but compress low-information classroom overlap with original narration if actor dialogue remains unreconciled.
+**Story objective:** Rebuild the spatial sequence: cursed sentries around Riko go down, Gojo/Geto/Kuroi separate to find her, Geto encounters an attacker, and Gojo unexpectedly becomes the center of Riko's classroom attention. Retain brief source comedy and the clearly audible teacher's foreground dialogue; the user explicitly requests skipping overlapping classmates' boyfriend/cousin discussion at 15:45–15:58 and unintelligible classmates' complaining at 16:28–16:48. Compress those overlaps using original narration rather than fabricated group-dialogue captions.
 
 **Viewer promise:** The bounty has transformed an ordinary school day into a public, vulnerable security breach.
 
 **Possible outgoing hook:** Gojo finds Riko. But the enemy they thought they'd left behind isn't finished.
 
-**Do not:** Invent exact group banter at ~1003–1005s, or insert fake word-clock captions for overlapping English voices.
+**Do not:** Invent exact group banter at ~1003–1005s, or insert fake word-clock captions for overlapping English voices. Preserve the teacher as the only caption-eligible intelligible foreground line in that overlap; verify whether she says 'the school' or 'this school' before treating that small disputed word as verified.
 
 ### Part 4/4 — The Kidnapping Text
 
-**Story objective:** Preserve the payoff of the pursuit: Geto/Kuroi encounter bounty hunters; the clone-using curse user catches up to Gojo and Riko; Gojo wins while trying and failing to pull off the Reverse Cursed Technique: Red; then Riko receives the image/message proving Kuroi has been kidnapped.
+**Story objective:** Preserve the payoff of the pursuit: Geto/Kuroi encounter bounty hunters; the clone-using curse user catches up to Gojo and Riko; Gojo wins while trying and failing to pull off the Reverse Cursed Technique: Red; then Riko receives the message establishing that Kuroi has been kidnapped. The user confirmed the kidnapping outcome from the episode directly. The source-dub voice actually decoded by three local checks says 'It's from Kuroi. Oh no! Kuroi has... Kuroi has been...', not an independently audible 'kidnapped' token. Deliver the complete plot fact in ORIGINAL NARRATION; retain source dialogue only for genuinely confirmed words, and do not create a fictional caption clock for 'kidnapped'.
 
 **Viewer promise:** Gojo wins the visible fight, but the enemy's trap creates a human cost he cannot punch away.
 
@@ -66,5 +66,7 @@ Episode2 factual story spine is also supported by published official episode met
 3. Export source87 editorial context and locally review actual original 1435.04s video to map these story beats to real video/shot clock intervals. **No source start/end numbers are asserted by this document.**
 4. Convert the approved structure to a four-part runnable CreativePlan and preflight source dialogue caption semantics, narration-to-source visual fit, safe 1080×1080 composition, branded card/Part N/4 identity, AAC clocks and copyright/YouTube manual release controls.
 5. Render one review part on the local worker; independently inspect actual MP4 duration, SHA, audio integrity, framing, caption clips and mobile watchability, then render and hash-archive all four in `generated/recaps/JJK - Season 02 - Episode 02/` only after quality acceptance.
+
+**User 2026-10-19 scene QA:** source87 15:45–15:58 classmates omitted from recap captions; 16:28–16:48 only teacher foreground captioned; 21:52–22:10 Kuroi kidnapping confirmed narratively, while the original actor line cuts off in Groq at 'been'. Full source evidence at control #5171 and source87 P03 effective overlay. No repeated crowd ASR retries unless user reopens it.
 
 **Status:** STORY OUTLINE ONLY; zero newly rendered Episode 2 parts. P03 owner issue #4968 remains active. No production queue, paid GPU or YouTube changes.
