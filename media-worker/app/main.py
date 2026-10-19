@@ -9312,6 +9312,35 @@ def preview_stickman_film01_mirror_acting_v1():
     return preview()
 
 
+# User-approved look gate: render ONE original native SVG PNG, NEVER video.
+@app.post("/api/v1/media/stickman-film01/premium-reference-still-v1/render")
+def render_stickman_film01_premium_reference_still_v1():
+    from .stickman_film01_premium_reference_still import render
+    kind = "STICKMAN_FILM01_PREMIUM_REFERENCE_STILL_V1"
+    task_id, started = start_media_task(kind, subject="original-film01-reference-art-single-frame")
+    try:
+        result = render(VIDEO_DIR.parent / "images")
+        complete_media_task(task_id, kind, started, status=result["status"],
+                            outputName="stickman-film01-premium-reference-still-v1.png",
+                            fullSha256=result["pngSha256"], durationSeconds=0)
+        return result
+    except Exception as error:
+        fail_media_task(task_id, kind, started, error)
+        raise
+
+
+@app.get("/api/v1/media/stickman-film01/premium-reference-still-v1/inspect")
+def inspect_stickman_film01_premium_reference_still_v1():
+    from .stickman_film01_premium_reference_still import inspect
+    return inspect(VIDEO_DIR.parent / "images")
+
+
+@app.get("/api/v1/media/stickman-film01/premium-reference-still-v1/preview")
+def preview_stickman_film01_premium_reference_still_v1():
+    from .stickman_film01_premium_reference_still import preview
+    return preview()
+
+
 # Fixed POC only. Original premium 2.5D SVG frames, local H264; no film publication.
 @app.post("/api/v1/media/stickman-film01/premium-v1/render")
 def render_stickman_film01_premium_v1():
