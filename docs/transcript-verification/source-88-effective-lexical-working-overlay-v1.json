@@ -1,6 +1,6 @@
 {
   "version": "source88-working-lexical-overlay-v1",
-  "status": "P03_THREE_USER_APPROVED_ACTOR_EXCHANGES_FULL_SOURCE_AUDIT_AND_PASS2_OUTSTANDING",
+  "status": "P03_SOURCE88_57_SOURCE_INDEX_PROPOSALS_THREE_OWNER_APPROVED_LEXEMES_PASS2_OPEN",
   "sourceContentId": 88,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
   "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
@@ -12,7 +12,7 @@
   "sourceLanguage": "en",
   "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
   "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
-  "pass1Coverage": "FULL_1828_INDEX_DETERMINISTIC_DRAFT_BUILT_AND_56_PROPOSALS_VALIDATED; 0_AUDIO_CONTEXT_REVIEWED_WORDS_IN_ORIGINAL_LEDGER; P03_SOURCE_CORRECTING_PASS1_AND_PASS2_NOT_ACCEPTED",
+  "pass1Coverage": "FULL_1828_INDEX_DETERMINISTIC_DRAFT_EVIDENCE_SUPPORTED_57_SPANS; ORIGINAL_AUDIO_CORRECTING_PASS1_AND_PASS2_NOT_ACCEPTED",
   "reviewPassCountAccepted": 0,
   "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
   "proposedEdits": [
@@ -617,6 +617,20 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 1209,
+      "endWordIndex": 1209,
+      "sourceTimeStartSeconds": 909.758,
+      "sourceTimeEndSeconds": 910.418,
+      "originalIndexedText": "Flyheads?",
+      "proposedEffectiveWords": [
+        "Fly",
+        "Heads?"
+      ],
+      "decision": "PASS1_CORRECTED_CANONICAL_TERM_ORIGINAL_AUDIO_CONTEXT_PENDING_FULL_PASS2",
+      "lexicalEvidence": "Original source #1075 word1209 Flyheads? (high confidence .923) at909.758–910.418 and independent original-dub #5320 plus raw indexed word1221 already recognized the exact same cursed-spirit term Fly Heads. This is canonical written two-word orthography, not an acoustic claim about a newly spoken actor word. Preserve original single-index native envelope; any per-expanded-word timing belongs to P05.",
+      "wordTimeStatus": "IMMUTABLE_ORIGINAL_INDEX_ENVELOPE_EXPANDED_WORD_TIMING_P05"
+    },
+    {
       "startWordIndex": 1221,
       "endWordIndex": 1221,
       "sourceTimeStartSeconds": 920.207,
@@ -893,7 +907,8 @@
     "2026-10-20 short source88 original dub two acoustic models #5327 small.en and #5328 short no-context large-v3 do NOT independently confirm edited index1121–1123 'gifting him', so retained explicitly as PROPOSED rather than source-certified. Medium.en narrower #5329 pending. No P03 READY.",
     "2026-10-20 source original medium.en #5329 HTTP200 'Give me your physical prowess', agrees small.en #5327; source Groq #5293 and #5328 and distil large disagree 'Give me new'. Three original tokens 1121–1123 ~799.76-800.28 remain genuine ambiguous actor phonetics, 56-slot draft maintained without transcript override. No pointless identical paid or full ASR repeat. User-confirmed Riko/Kuroi dialogs remain settled.",
     "2026-10-20: OWNER EXPLICITLY APPROVED index1121-1123 as 'gifting him' (phrase 'gifting him physical prowess.'); overrides model vote for lexical text, retains acoustic divergence provenance; exact native clocks deferred P05. User instructs continuous blocker sweep, no serial stop/ask per one short phrase, report consolidated list only at end.",
-    "2026-10-20 #5336 original English small.en independently corroborates #5297 actor phrasing and deduplicates original raw1710–1716; separate raw1709 How? retained. #5335 independent CPU Riko 1237–1254 explicitly detects first emotional 'I don't want to' fragment: preserve original hesitation at raw1655–1658 despite #5294 broader Groq omission. P03 two complete passes still open."
+    "2026-10-20 #5336 original English small.en independently corroborates #5297 actor phrasing and deduplicates original raw1710–1716; separate raw1709 How? retained. #5335 independent CPU Riko 1237–1254 explicitly detects first emotional 'I don't want to' fragment: preserve original hesitation at raw1655–1658 despite #5294 broader Groq omission. P03 two complete passes still open.",
+    "2026-10-20 full whole-index audit detected a missing canonical written-term split raw1209 Flyheads?→Fly Heads?; already source corroborated term #5320 and raw1221 same term. 57 nonoverlap indexed proposals now; no extra audio job, original clocks unchanged."
   ],
   "userConfirmedOriginalDubOmissions": [
     {
