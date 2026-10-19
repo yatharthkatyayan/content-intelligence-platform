@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 1,
+  "filmId": "original.stickman.mirror-took-my-life.01",
+  "title": "What If Your Reflection Wanted Your Life?",
+  "medium": "GOOGLE_FLOW_REFERENCE_GUIDED_VIDEO",
+  "status": "PREPRODUCTION_ASSETS_AND_PROMPTS_GENERATED_FLOW_VIDEO_NOT_RENDERED",
+  "durationSeconds": 120,
+  "deliverable": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "aspectRatio": "9:16",
+    "onScreenText": false,
+    "generatedDialogue": false
+  },
+  "sourceLineage": {
+    "sourcePlanPath": "stickman-renderer/films/mirror-took-my-life/film-plan-v1.json",
+    "screenplay": "docs/short-production-runs/2026-10-19-film01-google-flow-screenplay-v1.md",
+    "prompts": "docs/short-production-runs/2026-10-19-film01-google-flow-prompt-pack-v1.md",
+    "model": "docs/short-production-runs/2026-10-19-film01-google-flow-visual-model-bible-v1.md"
+  },
+  "assets": [
+    {
+      "key": "HERO_EXPR",
+      "conversationFileName": "a_clean_character_reference_turnaround_style_compo.png",
+      "status": "GENERATED_IN_CHAT_NOT_IN_FLOW"
+    },
+    {
+      "key": "HERO_ID",
+      "conversationFileName": "a_clean_studio_portrait_scene_with_a_single_styliz.png",
+      "status": "GENERATED_IN_CHAT_NOT_IN_FLOW_LOGO_CHECK_REQUIRED"
+    },
+    {
+      "key": "ROOM",
+      "conversationFileName": "a_moody_cinematic_photoreal_cgi_stylized_interio.png",
+      "status": "GENERATED_IN_CHAT_NOT_IN_FLOW"
+    },
+    {
+      "key": "MIRROR_MASTER",
+      "conversationFileName": "a_cinematic_moody_highly_detailed_3d_cgi_illustr.png",
+      "status": "GENERATED_IN_CHAT_NOT_IN_FLOW"
+    }
+  ],
+  "plannedImageAssetKeys": [
+    "HERO_MASTER_V3",
+    "ROOM_MASTER_V3",
+    "COMPOSITION_MASTER_V3",
+    "SHOT01_START",
+    "SHOT01_END",
+    "SHOT14_BEFORE",
+    "SHOT14_AFTER",
+    "SHOT15_BEFORE",
+    "SHOT15_AFTER",
+    "CUP_REAL",
+    "CUP_FUTURE",
+    "DOOR_REAL",
+    "DOOR_FALSE_SHADOW"
+  ],
+  "voiceover": [
+    {
+      "timeSeconds": 0.8333333333333334,
+      "line": "My reflection blinked before I did.",
+      "purpose": "open-anomaly"
+    },
+    {
+      "timeSeconds": 20,
+      "line": "Then it showed me what would happen next.",
+      "purpose": "establish-trust"
+    },
+    {
+      "timeSeconds": 37.083333333333336,
+      "line": "I thought it was trying to warn me.",
+      "purpose": "misdirection"
+    },
+    {
+      "timeSeconds": 105,
+      "line": "It wasn't scared of something behind me.",
+      "purpose": "flip-interpretation"
+    },
+    {
+      "timeSeconds": 110.41666666666667,
+      "line": "It was waiting for me to come closer.",
+      "purpose": "final-realization"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s01-impossible-blink",
+      "number": 1,
+      "startsAtSeconds": 0,
+      "endsAtSeconds": 3,
+      "editorialDurationSeconds": 3,
+      "description": "The mirror's eyelids close first while the real hero remains wide-eyed",
+      "acting": "held-internal-act",
+      "camera": "extreme-close",
+      "soundCue": "tiny-pulse",
+      "referenceAssetKeys": [
+        "SHOT01_START",
+        "SHOT01_END"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 3,
+          "requestedGenerationSeconds": 4,
+          "trimToSeconds": 3,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s02-test-the-blink",
+      "number": 2,
+      "startsAtSeconds": 3,
+      "endsAtSeconds": 8,
+      "editorialDurationSeconds": 5,
+      "description": "Hero blinks; mirror has already opened its eyes, then moves before the next gesture",
+      "acting": "eye-track-blink",
+      "camera": "close",
+      "soundCue": "soft-glass",
+      "referenceAssetKeys": [
+        "COMPOSITION_MASTER_V3"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 5,
+          "requestedGenerationSeconds": 6,
+          "trimToSeconds": 5,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s03-hand-out-of-sync",
+      "number": 3,
+      "startsAtSeconds": 8,
+      "endsAtSeconds": 15,
+      "editorialDurationSeconds": 7,
+      "description": "Reflection places palm on the glass before the hero raises a hand",
+      "acting": "anticipate-lift-hand",
+      "camera": "medium",
+      "soundCue": "skin-glass",
+      "referenceAssetKeys": [
+        "HERO_MASTER_V3",
+        "COMPOSITION_MASTER_V3"
+      ],
+      "preferredMode": "INGREDIENTS",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 7,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 7,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s04-glass-foretells",
+      "number": 4,
+      "startsAtSeconds": 15,
+      "endsAtSeconds": 21,
+      "editorialDurationSeconds": 6,
+      "description": "In reflected world a cup tips and shatters; outside it is still upright",
+      "acting": "reflected-falling-cup",
+      "camera": "insert",
+      "soundCue": "ghost-ceramic",
+      "referenceAssetKeys": [
+        "CUP_REAL",
+        "CUP_FUTURE"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 6,
+          "requestedGenerationSeconds": 6,
+          "trimToSeconds": 6,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s05-the-cup-falls",
+      "number": 5,
+      "startsAtSeconds": 21,
+      "endsAtSeconds": 25,
+      "editorialDurationSeconds": 4,
+      "description": "Actual cup starts to tip; hero lunges and saves it just before impact",
+      "acting": "hero-react-grab",
+      "camera": "medium",
+      "soundCue": "ceramic-grab",
+      "referenceAssetKeys": [
+        "HERO_MASTER_V3",
+        "CUP_REAL"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 4,
+          "requestedGenerationSeconds": 4,
+          "trimToSeconds": 4,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s06-relief-and-trust",
+      "number": 6,
+      "startsAtSeconds": 25,
+      "endsAtSeconds": 32,
+      "editorialDurationSeconds": 7,
+      "description": "Hero smiles nervously and sees reflection smile first; a subtle mirrored hand signals follow",
+      "acting": "uneasy-half-smile",
+      "camera": "close",
+      "soundCue": "heartbeat",
+      "referenceAssetKeys": [
+        "COMPOSITION_MASTER_V3"
+      ],
+      "preferredMode": "INGREDIENTS",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 7,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 7,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s07-the-warning",
+      "number": 7,
+      "startsAtSeconds": 32,
+      "endsAtSeconds": 37,
+      "editorialDurationSeconds": 5,
+      "description": "Reflection goes rigid and stares at the apartment door behind the hero",
+      "acting": "reflected-panic-point",
+      "camera": "medium",
+      "soundCue": "distant-click",
+      "referenceAssetKeys": [
+        "COMPOSITION_MASTER_V3",
+        "DOOR_REAL"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 5,
+          "requestedGenerationSeconds": 6,
+          "trimToSeconds": 5,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s08-empty-hallway",
+      "number": 8,
+      "startsAtSeconds": 37,
+      "endsAtSeconds": 43,
+      "editorialDurationSeconds": 6,
+      "description": "Hero turns to door: nobody; on mirrored side a long shadow creeps over the floor",
+      "acting": "hero-turn-freeze",
+      "camera": "wide",
+      "soundCue": "silence-drop",
+      "referenceAssetKeys": [
+        "DOOR_REAL",
+        "DOOR_FALSE_SHADOW"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 6,
+          "requestedGenerationSeconds": 6,
+          "trimToSeconds": 6,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s09-false-threat",
+      "number": 9,
+      "startsAtSeconds": 43,
+      "endsAtSeconds": 50,
+      "editorialDurationSeconds": 7,
+      "description": "Hero locks door; mirrored door rattles without the real lock moving",
+      "acting": "hero-lock",
+      "camera": "insert",
+      "soundCue": "metal-rattle",
+      "referenceAssetKeys": [
+        "DOOR_REAL",
+        "ROOM_MASTER_V3"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 7,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 7,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s10-beckoning",
+      "number": 10,
+      "startsAtSeconds": 50,
+      "endsAtSeconds": 59,
+      "editorialDurationSeconds": 9,
+      "description": "Reflection begs silently with its hand; hero hesitates and leans forward",
+      "acting": "double-pleading",
+      "camera": "close",
+      "soundCue": "breath",
+      "referenceAssetKeys": [
+        "COMPOSITION_MASTER_V3"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 8,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 8,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        },
+        {
+          "part": "B",
+          "editorialDurationSeconds": 1,
+          "requestedGenerationSeconds": 4,
+          "trimToSeconds": 1,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s11-beg-for-help",
+      "number": 11,
+      "startsAtSeconds": 59,
+      "endsAtSeconds": 66,
+      "editorialDurationSeconds": 7,
+      "description": "Reflection pounds the glass soundlessly; a dark form approaches its shoulder, outside remains empty",
+      "acting": "double-pound-glass",
+      "camera": "close",
+      "soundCue": "silent-thuds",
+      "referenceAssetKeys": [
+        "COMPOSITION_MASTER_V3",
+        "DOOR_FALSE_SHADOW"
+      ],
+      "preferredMode": "INGREDIENTS",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 7,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 7,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s12-hidden-intent",
+      "number": 12,
+      "startsAtSeconds": 66,
+      "endsAtSeconds": 75,
+      "editorialDurationSeconds": 9,
+      "description": "For one moment the pleading fingers straighten into a grasping claw, then relax when hero looks",
+      "acting": "fingers-clench",
+      "camera": "detail",
+      "soundCue": "high-tone",
+      "referenceAssetKeys": [
+        "COMPOSITION_MASTER_V3"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 8,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 8,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        },
+        {
+          "part": "B",
+          "editorialDurationSeconds": 1,
+          "requestedGenerationSeconds": 4,
+          "trimToSeconds": 1,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s13-hesitation",
+      "number": 13,
+      "startsAtSeconds": 75,
+      "endsAtSeconds": 83,
+      "editorialDurationSeconds": 8,
+      "description": "Hero steps back, reflection shows despair; hero slowly offers a palm in compassion",
+      "acting": "hero-reach-internal",
+      "camera": "medium",
+      "soundCue": "single-low-note",
+      "referenceAssetKeys": [
+        "COMPOSITION_MASTER_V3",
+        "SHOT14_BEFORE"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 8,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 8,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s14-the-contact",
+      "number": 14,
+      "startsAtSeconds": 83,
+      "endsAtSeconds": 87,
+      "editorialDurationSeconds": 4,
+      "description": "Palms meet against glass; surface yields like water. The reflected hand seizes hero's wrist",
+      "acting": "palms-contact-pull",
+      "camera": "extreme-close",
+      "soundCue": "glass-suction",
+      "referenceAssetKeys": [
+        "SHOT14_BEFORE",
+        "SHOT14_AFTER"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 4,
+          "requestedGenerationSeconds": 4,
+          "trimToSeconds": 4,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s15-the-swap",
+      "number": 15,
+      "startsAtSeconds": 87,
+      "endsAtSeconds": 92,
+      "editorialDurationSeconds": 5,
+      "description": "Bodies cross opposite sides of glass with a physically understandable rotation and one decisive cut",
+      "acting": "hero-pulled-through",
+      "camera": "dynamic-wide",
+      "soundCue": "impact-bass",
+      "referenceAssetKeys": [
+        "SHOT15_BEFORE",
+        "SHOT15_AFTER"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 5,
+          "requestedGenerationSeconds": 6,
+          "trimToSeconds": 5,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s16-trapped",
+      "number": 16,
+      "startsAtSeconds": 92,
+      "endsAtSeconds": 101,
+      "editorialDurationSeconds": 9,
+      "description": "Hero now inside glass bangs on it. The other figure outside calmly tests its hands",
+      "acting": "hero-trapped-pound",
+      "camera": "medium",
+      "soundCue": "muffled-knocks",
+      "referenceAssetKeys": [
+        "SHOT15_AFTER",
+        "COMPOSITION_MASTER_V3"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 8,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 8,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        },
+        {
+          "part": "B",
+          "editorialDurationSeconds": 1,
+          "requestedGenerationSeconds": 4,
+          "trimToSeconds": 1,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s17-identity-theft",
+      "number": 17,
+      "startsAtSeconds": 101,
+      "endsAtSeconds": 112,
+      "editorialDurationSeconds": 11,
+      "description": "Imposter adjusts hero's jacket, notices the trapped hero, and offers the same knowing smile",
+      "acting": "imposter-small-smile",
+      "camera": "close",
+      "soundCue": "footsteps-away",
+      "referenceAssetKeys": [
+        "SHOT15_AFTER",
+        "HERO_MASTER_V3"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 8,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 8,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        },
+        {
+          "part": "B",
+          "editorialDurationSeconds": 3,
+          "requestedGenerationSeconds": 4,
+          "trimToSeconds": 3,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    },
+    {
+      "shotId": "s18-loop-closes",
+      "number": 18,
+      "startsAtSeconds": 112,
+      "endsAtSeconds": 120,
+      "editorialDurationSeconds": 8,
+      "description": "Camera drifts back as imposter leaves apartment. Trapped hero is still moving silently inside mirror. The glass waits.",
+      "acting": "trapped-hand-remains",
+      "camera": "wide",
+      "soundCue": "final-sustain",
+      "referenceAssetKeys": [
+        "SHOT15_AFTER",
+        "ROOM_MASTER_V3"
+      ],
+      "preferredMode": "FRAMES",
+      "generations": [
+        {
+          "part": "A",
+          "editorialDurationSeconds": 8,
+          "requestedGenerationSeconds": 8,
+          "trimToSeconds": 8,
+          "model": "Veo 3.1 Lite",
+          "estimatedCredits": 10
+        }
+      ],
+      "qaStatus": "NOT_GENERATED",
+      "editorialStatus": "READY_FOR_FLOW"
+    }
+  ],
+  "credits": {
+    "plan": "Google AI Pro (user reported)",
+    "liteCreditsPerVideo": 10,
+    "fastCreditsPerVideo": 20,
+    "plannedGeneratedClips": 22,
+    "baselineLiteCredits": 220,
+    "baselineFastCredits": 440,
+    "initialPilotShots": [
+      "s01-impossible-blink",
+      "s03-hand-out-of-sync",
+      "s14-the-contact",
+      "s15-the-swap"
+    ],
+    "initialPilotLiteCredits": 40,
+    "notes": "These are per-generation estimates from Google Flow official Oct 2026 table. Model availability, account credits, watermarks, repeated tries, and output resolution are not verified in user account. Settings overrides."
+  },
+  "integrity": {
+    "editorialDurationVerified": true,
+    "originalShots": 18,
+    "plannedGenerations": 22,
+    "prematureVideoRendering": false
+  },
+  "security": {
+    "noPublicUserReferencePixels": true,
+    "noAiBrandMarks": true,
+    "avoidWatermarkCircumvention": true
+  },
+  "nextStage": "Upload/approve ref ingredients in Google Flow; run 4 high-risk pilot clips; evaluate on real video; only then generate remaining 18 logical shot units."
+}
