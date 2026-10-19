@@ -9,9 +9,9 @@
   "sourceAudioStreamIndex": 1,
   "originalWordCount": 1828,
   "coveredOriginalWordIndexes": 1828,
-  "validatedProposedCorrectionSpanCount": 56,
-  "originalIndexesChangedByProposals": 147,
-  "originalIndexesUnchanged": 1681,
+  "validatedProposedCorrectionSpanCount": 57,
+  "originalIndexesChangedByProposals": 148,
+  "originalIndexesUnchanged": 1680,
   "requiresIndependentSourceWordPass1": true,
   "requiresIndependentSourceWordPass2": true,
   "verificationSubmitPerformed": false,
@@ -14060,12 +14060,14 @@
       "endWordIndex": 1209,
       "rawIndexedText": "Flyheads?",
       "effectiveTokens": [
-        "Flyheads?"
+        "Fly",
+        "Heads?"
       ],
       "sourceTimeStartSeconds": 909.758,
       "sourceTimeEndSeconds": 910.418,
-      "kind": "UNCHANGED_CONTEXTUAL_DRAFT_NOT_SOURCE_AUDIT_APPROVED",
-      "whisperConfidence": 0.923
+      "kind": "PROPOSED_EVIDENCE_BACKED_CORRECTION_NOT_PASS2_ACCEPTED",
+      "lexicalEvidence": "Original English dub Fly Heads term confirmed in source #5320, raw1209 phonetics, canonical spelling.",
+      "originalWordClockStatus": "ORIGINAL_INDEX_ENVELOPE_NO_SPLIT_WORD_CLOCK"
     },
     {
       "startWordIndex": 1210,
