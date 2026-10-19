@@ -1,0 +1,188 @@
+{
+  "version": "source88-p03-extra-actor-speech-sidecar-v1",
+  "status": "P03_MISSED_SPEECH_RECOVERED_AS_INDEPENDENT_ASR_HYPOTHESIS_PENDING_DUB_LEXICAL_RECONCILIATION",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "authoritativeOriginalRawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
+  "immutableRawWordCount": 1828,
+  "sourceAudioStreamIndex": 1,
+  "originalMissedRawIndexEnvelope": {
+    "lastIndexedWordBeforeGap": 1329,
+    "nextIndexedWordAfterGap": 1330,
+    "gapStartTimeSeconds": 1053.76,
+    "gapEndTimeSeconds": 1080
+  },
+  "evidence": [
+    {
+      "issue": 5285,
+      "sourceType": "ORIGINAL_LOCAL_ENGLISH_DUB_SECOND_OPINION",
+      "engine": "GROQ_WHISPER",
+      "model": "whisper-large-v3",
+      "rangeSeconds": [
+        1045,
+        1075
+      ],
+      "text": "This is as far as I go. I wish you luck, Riko. Please be... Kuroi, I love you. I always have, and I always will. I love you too. I love you too.",
+      "verifiedSourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8"
+    },
+    {
+      "issue": 5283,
+      "sourceType": "PHYSICAL_ORIGINAL_SOURCE_FRAMES",
+      "visualEvidence": "Original Kuroi/Riko embrace visible 1058.120, not reliable actor word identity or voice timetext"
+    },
+    {
+      "sourceType": "EXTERNAL_EPISODE_SCRIPT",
+      "url": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
+      "variant": "NOT_PROVEN_ENGLISH_DUB_CC",
+      "note": "supports Riko-Kuroi love exchange but differs on exact response wording"
+    }
+  ],
+  "unindexedHypothesis": {
+    "startTimeSeconds": 1057.88,
+    "endTimeSeconds": 1069.36,
+    "originalWhisperxIndex": null,
+    "text": "Kuroi, I love you. I always have, and I always will. I love you too. I love you too.",
+    "modelWordHypotheses": [
+      {
+        "hypothesisText": "Kuroi,",
+        "estimatedStartTimeSeconds": 1057.88,
+        "estimatedEndTimeSeconds": 1058.5,
+        "transcriptWindowRelativeWordIndex": 14,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "I",
+        "estimatedStartTimeSeconds": 1058.5,
+        "estimatedEndTimeSeconds": 1059.6,
+        "transcriptWindowRelativeWordIndex": 15,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "love",
+        "estimatedStartTimeSeconds": 1059.6,
+        "estimatedEndTimeSeconds": 1059.94,
+        "transcriptWindowRelativeWordIndex": 16,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "you.",
+        "estimatedStartTimeSeconds": 1059.94,
+        "estimatedEndTimeSeconds": 1060.18,
+        "transcriptWindowRelativeWordIndex": 17,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "I",
+        "estimatedStartTimeSeconds": 1061.8,
+        "estimatedEndTimeSeconds": 1061.96,
+        "transcriptWindowRelativeWordIndex": 18,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "always",
+        "estimatedStartTimeSeconds": 1061.96,
+        "estimatedEndTimeSeconds": 1062.34,
+        "transcriptWindowRelativeWordIndex": 19,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "have,",
+        "estimatedStartTimeSeconds": 1062.34,
+        "estimatedEndTimeSeconds": 1062.78,
+        "transcriptWindowRelativeWordIndex": 20,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "and",
+        "estimatedStartTimeSeconds": 1062.78,
+        "estimatedEndTimeSeconds": 1063.22,
+        "transcriptWindowRelativeWordIndex": 21,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "I",
+        "estimatedStartTimeSeconds": 1063.22,
+        "estimatedEndTimeSeconds": 1063.32,
+        "transcriptWindowRelativeWordIndex": 22,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "always",
+        "estimatedStartTimeSeconds": 1063.32,
+        "estimatedEndTimeSeconds": 1063.74,
+        "transcriptWindowRelativeWordIndex": 23,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "will.",
+        "estimatedStartTimeSeconds": 1063.74,
+        "estimatedEndTimeSeconds": 1064.1,
+        "transcriptWindowRelativeWordIndex": 24,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "I",
+        "estimatedStartTimeSeconds": 1064.76,
+        "estimatedEndTimeSeconds": 1065.06,
+        "transcriptWindowRelativeWordIndex": 25,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "love",
+        "estimatedStartTimeSeconds": 1065.06,
+        "estimatedEndTimeSeconds": 1065.38,
+        "transcriptWindowRelativeWordIndex": 26,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "you",
+        "estimatedStartTimeSeconds": 1065.38,
+        "estimatedEndTimeSeconds": 1065.56,
+        "transcriptWindowRelativeWordIndex": 27,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "too.",
+        "estimatedStartTimeSeconds": 1065.56,
+        "estimatedEndTimeSeconds": 1065.8,
+        "transcriptWindowRelativeWordIndex": 28,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "I",
+        "estimatedStartTimeSeconds": 1068.4,
+        "estimatedEndTimeSeconds": 1068.62,
+        "transcriptWindowRelativeWordIndex": 29,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "love",
+        "estimatedStartTimeSeconds": 1068.62,
+        "estimatedEndTimeSeconds": 1068.94,
+        "transcriptWindowRelativeWordIndex": 30,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "you",
+        "estimatedStartTimeSeconds": 1068.94,
+        "estimatedEndTimeSeconds": 1069.1,
+        "transcriptWindowRelativeWordIndex": 31,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      },
+      {
+        "hypothesisText": "too.",
+        "estimatedStartTimeSeconds": 1069.1,
+        "estimatedEndTimeSeconds": 1069.36,
+        "transcriptWindowRelativeWordIndex": 32,
+        "alignmentStatus": "GROQ_APPROXIMATE_NOT_WHISPERX_NATIVE_WORD_TIME"
+      }
+    ],
+    "speakerAttribution": "Riko/Kuroi conversation (speaker per phrase requires corroboration)",
+    "estimatedLexicalConfidence": "SOURCE_BACKED_MULTIPLE_WORDS_GROQ_ONLY_NOT_INDEPENDENT_DUB_CONFIRMED",
+    "originalWhisperxWordTimeStatus": "NO_NATIVE_WORD_INDEX_FOR_MISSED_UTTERANCE",
+    "lexicalApproval": "PENDING_SECOND_INDEPENDENT_AUDIO_CORRECTION_PASS",
+    "timeApproval": "PENDING_SELECTED_SCENE_NATIVE_ALIGNMENT_IF_USED_FOR_SOURCE_DIALOGUE_CAPTIONS"
+  },
+  "secondOpinionInProgressControlIssue": 5286,
+  "doNotUseAs": "Do not label source-indexed, Spring READY, exact actor timing, final original-dub CC or user-human-heard proof. Pass2 must confirm disputed reply."
+}
