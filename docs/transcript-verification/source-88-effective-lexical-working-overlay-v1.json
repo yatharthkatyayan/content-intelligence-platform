@@ -586,8 +586,8 @@
         "gifting",
         "him"
       ],
-      "decision": "PASS1_SOURCE_DUB_PHONETIC_RECONCILIATION_PENDING_VARIANT_MATCHED_PASS2",
-      "lexicalEvidence": "Original stream #1075 and scoped same-source Groq #5293/#5295 phonetic 'Give me new'; external English-caption variant (compiled Hidden Inventory Premature Death 2025) and anime episode transcript have exact 'He has a Heavenly Pact gifting him physical prowess'. Strong phrase meaning but not authenticated exact same dub lexical CC. Provisional only.",
+      "decision": "PASS1_CONTINUED_SOURCE_DUB_CROSS_MODEL_PHONETIC_DISPUTE_PENDING_MEDIUM_EN_AND_RECONCILIATION",
+      "lexicalEvidence": "Original stream #1075 and scoped same-source Groq #5293/#5295 phonetic 'Give me new'; external English-caption variant (compiled Hidden Inventory Premature Death 2025) and anime episode transcript have exact 'He has a Heavenly Pact gifting him physical prowess'. Strong phrase meaning but not authenticated exact same dub lexical CC. Provisional only. | 2026-10-20 followup: distinct original audio CPU WHISPER_X small.en #5327 793–806s returns 'Give me your physical prowess' (NOT 'gifting him'), while no-context tighter original English Groq whisper-large-v3 #5328 796–804s still returns 'Give me new physical prowess' (NOT a source-accurate phrase). External subtitles repeatedly have 'gifting him', but sources may be translated and are not authenticated exact version-matched dubbed CC. Both original audio models phonetic on the same 799.7–800.3 source actor span; semantic translation alone cannot certify verbatim dub. No unauthorized fabricated lexical approval.",
       "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_NO_PER_WORD_RETIMING",
       "finalEnglishDubLexicalApproval": false
     },
@@ -878,7 +878,8 @@
     "2026-10-19 original audio new #5320/#5321 supports four indexed draft corrections: flyheads→Fly Heads index1221, No You know→Now index1224–1226, omit raw hallucinated him index1247, cold→called index1497. All original clocks from #1075, P03 Pass2 pending and no invented native inserted-word alignments.",
     "2026-10-19 #5319 and #5322 original source two Groq windows each show Toji 'until his senses dulled' followed by Geto 'Satoru!' and Gojo 'Don't worry I'm fine'. Raw index864–868 repeated phantom 'that his sense is dulled' spans around actor shout; inserted lexical actor Satoru into corrupt indexed window, native word clocks unresolved P05, first Toji until stutter preserved pending review.",
     "2026-10-19 independent CPU WHISPER_X small.en #5324 780–786s HTTP200 resolves index1096 original Gojo 'Is that so?', contradicts raw 'Is that suck?' and corroborates source Groq #5295 clipped fragment. This index candidate now cross-model grounded, not entire P03 PASS.",
-    "2026-10-20 owner approved two original English-dub missing-utterance sidecars, corrected old exact-human-lexical-blocker statement; full 1828 indexed integrated draft constructed, 56 proposed edits index/time/text validated, no fake 2-pass READY."
+    "2026-10-20 owner approved two original English-dub missing-utterance sidecars, corrected old exact-human-lexical-blocker statement; full 1828 indexed integrated draft constructed, 56 proposed edits index/time/text validated, no fake 2-pass READY.",
+    "2026-10-20 short source88 original dub two acoustic models #5327 small.en and #5328 short no-context large-v3 do NOT independently confirm edited index1121–1123 'gifting him', so retained explicitly as PROPOSED rather than source-certified. Medium.en narrower #5329 pending. No P03 READY."
   ],
   "userConfirmedOriginalDubOmissions": [
     {
