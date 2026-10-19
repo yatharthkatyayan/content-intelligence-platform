@@ -1,7 +1,7 @@
 {
   "version": "source88-full-episode-effective-indexed-word-materialization-v1",
   "date": "2026-10-20",
-  "status": "P03_MACHINE_VALIDATED_CORRECTION_INTEGRATION_DRAFT_FULL_PASS1_AND_PASS2_NOT_ACCEPTED",
+  "status": "P03_FULL_INDEX_INTEGRATION_DRAFT_OWNER_CONFIRMED_1121_1123_SOURCE_PASS1_PASS2_NOT_READY",
   "sourceContentId": 88,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
   "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
@@ -61,7 +61,8 @@
     "56 proposed edit source text and indexed time envelopes validated against original stored output",
     "No overlapping proposed spans",
     "Speaker/phrase native word clocks for omitted actress lines are NOT invented",
-    "Source actual audio two complete correction-integrated passes remain outstanding"
+    "Source actual audio two complete correction-integrated passes remain outstanding",
+    "2026-10-20 user lexical confirmation at 1121–1123 overrides discordant ASR, without changing raw word clocks or full-episode verification status"
   ],
   "orderedIntegratedRawIndexRanges": [
     {
@@ -13016,9 +13017,22 @@
       ],
       "sourceTimeStartSeconds": 799.762,
       "sourceTimeEndSeconds": 800.284,
-      "kind": "PROPOSED_EVIDENCE_BACKED_CORRECTION_NOT_PASS2_ACCEPTED",
-      "lexicalEvidence": "Original stream #1075 and scoped same-source Groq #5293/#5295 phonetic 'Give me new'; external English-caption variant (compiled Hidden Inventory Premature Death 2025) and anime episode transcript have exact 'He has a Heavenly Pact gifting him physical prowess'. Strong phrase meaning but not authenticated exact same dub lexical CC. Provisional only.",
-      "originalWordClockStatus": "ORIGINAL_INDEX_ENVELOPE_NO_PER_WORD_RETIMING"
+      "kind": "USER_OWNER_CONFIRMED_LEXICAL_CORRECTION_PENDING_GLOBAL_PASS2_AND_SPRING_SUBMISSION",
+      "lexicalEvidence": "Original stream #1075 and scoped same-source Groq #5293/#5295 phonetic 'Give me new'; external English-caption variant (compiled Hidden Inventory Premature Death 2025) and anime episode transcript have exact 'He has a Heavenly Pact gifting him physical prowess'. Strong phrase meaning but not authenticated exact same dub lexical CC. Provisional only. | 2026-10-20 direct owner adjudication: 'gifting him physical prowess.' confirmed as correct after original source ASR disagreement (#5293, #5327, #5328, #5329). These indexed effective tokens explicitly approved, original times unchanged.",
+      "originalWordClockStatus": "ORIGINAL_INDEX_ENVELOPE_NO_PER_WORD_RETIMING",
+      "ownerConfirmed": {
+        "date": "2026-10-20",
+        "originalEnglishDubEffectiveTokens": [
+          "gifting",
+          "him"
+        ],
+        "source": "direct user lexical adjudication after verbatim model contrast",
+        "originalIndexEnvelope": [
+          1121,
+          1123
+        ],
+        "nativeWordTimeStatus": "P05_PENDING_ONLY"
+      }
     },
     {
       "startWordIndex": 1124,
@@ -20967,6 +20981,21 @@
       "sourceTimeEndSeconds": 1434.05,
       "kind": "UNCHANGED_CONTEXTUAL_DRAFT_NOT_SOURCE_AUDIT_APPROVED",
       "whisperConfidence": 0.537
+    }
+  ],
+  "ownerConfirmedIndexedCorrections": [
+    {
+      "startWordIndex": 1121,
+      "endWordIndex": 1123,
+      "originalIndexedText": "Give me new",
+      "approvedEffectiveTokens": [
+        "gifting",
+        "him"
+      ],
+      "sourceTimeStartSeconds": 799.762,
+      "sourceTimeEndSeconds": 800.284,
+      "nativeWordTimeStatus": "P05_ONLY",
+      "originalDubAudioModelConflictPreserved": true
     }
   ]
 }
