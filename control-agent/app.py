@@ -3951,6 +3951,18 @@ def command_to_call(
                 raise ValueError("Unsupported local WhisperX diagnostic model")
         elif model_override is not None:
             raise ValueError("modelOverride requires localWhisperxOnly=true")
+        context_prompt = args.get("contextPrompt")
+        if context_prompt is not None:
+            if (local_whisperx_only or language != "en"
+                    or not isinstance(context_prompt, str)
+                    or not context_prompt.strip()
+                    or len(context_prompt) > 480
+                    or len(context_prompt.split()) > 75
+                    or end_time - start_time > 30.0):
+                raise ValueError(
+                    "contextPrompt requires <=480 chars, <=75 English words, "
+                    "<=30sec Groq-only audio window"
+                )
         payload = {
             "relativePath": relative_path,
             "language": language,
@@ -3960,6 +3972,8 @@ def command_to_call(
         if local_whisperx_only:
             payload["localWhisperxOnly"] = True
             payload["modelOverride"] = model_override or "medium.en"
+        if context_prompt is not None:
+            payload["contextPrompt"] = context_prompt.strip()
         return HttpCall(
             "POST",
             (
