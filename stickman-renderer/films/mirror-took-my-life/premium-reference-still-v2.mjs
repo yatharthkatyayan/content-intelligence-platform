@@ -138,7 +138,8 @@ export function premiumReferenceStillV2SVG(){
  s=s.replace('<g data-part="reflection-head">',reflectionGarment()+'<g data-part="reflection-head">');
  s=s.replace('<g data-part="hero-head">',frontGarment()+'<g data-part="hero-head">');
  // head finishing must not cover the essential acting eyes: insert behind the iris features
- s=s.replace('fill="url(#head)" stroke="#050b19"', 'fill="url(#head)" stroke="#050b19"');
+ const heroBase='<circle cx="317" cy="468" r="192" fill="url(#head)" stroke="#050b19" stroke-width="8"/>';
+ s=s.replace(heroBase,heroBase+headFinishes());
  s=s.replace('<g data-prop="sink" data-layer="foreground">', '<g data-prop="sink" data-layer="foreground">');
  s=s.replace('</svg>',materialProps()+roomDetails()+'</svg>');
  // Smaller double proportions with matching mirror plane
