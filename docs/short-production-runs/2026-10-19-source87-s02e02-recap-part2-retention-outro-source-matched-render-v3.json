@@ -1,0 +1,226 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "outputName": "source87-jjk-s02e02-recap-part2-riko-toji-school-to-geto-hunter-continuation-v3.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "recapPartNumber": 2,
+  "recapTotalParts": 4,
+  "recapSeriesTitle": "JJK RECAP",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 398.5,
+      "sourceEndTimeSeconds": 411,
+      "voiceoverText": "Riko is told merging with Tengen doesn't mean her soul vanishes. Except her friends, her school, and her life as she knows it will.",
+      "captionText": "Riko is told merging with Tengen doesn't mean her soul vanishes. Except her friends, her school, and her life as she knows it will.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 363,
+      "sourceEndTimeSeconds": 389,
+      "voiceoverText": "And Riko is absolutely not letting two strange sorcerers talk down to her. She keeps arguing, even after they saved her.",
+      "captionText": "And Riko is absolutely not letting two strange sorcerers talk down to her. She keeps arguing, even after they saved her.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 404,
+      "sourceEndTimeSeconds": 423,
+      "voiceoverText": "Gojo jokes about how impossible her attitude is. Geto actually listens. That's important, because she isn't just a mission objective.",
+      "captionText": "Gojo jokes about how impossible her attitude is. Geto actually listens. That's important, because she isn't just a mission objective.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 425,
+      "sourceEndTimeSeconds": 447,
+      "voiceoverText": "Riko has one request: she wants to go back to school. Right now. Of every possible demand, she picks the ordinary day.",
+      "captionText": "Riko has one request: she wants to go back to school. Right now. Of every possible demand, she picks the ordinary day.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.62
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 449,
+      "sourceEndTimeSeconds": 468,
+      "voiceoverText": "Gojo thinks that's a terrible security plan. Geto reminds him Tengen's order was to honor her wishes. They can't just lock her up.",
+      "captionText": "Gojo thinks that's a terrible security plan. Geto reminds him Tengen's order was to honor her wishes. They can't just lock her up.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 464.5,
+      "sourceEndTimeSeconds": 474.8,
+      "voiceoverText": "And there's a heartbreaking reason. After the merger, Riko won't be returning to the friends she's trying so hard to see.",
+      "captionText": "And there's a heartbreaking reason. After the merger, Riko won't be returning to the friends she's trying so hard to see.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 501,
+      "sourceEndTimeSeconds": 529,
+      "voiceoverText": "Kuroi has raised her since she lost her parents. For Riko, this mission doesn't just threaten freedom. It threatens her only family.",
+      "captionText": "Kuroi has raised her since she lost her parents. For Riko, this mission doesn't just threaten freedom. It threatens her only family.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.41
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 535,
+      "sourceEndTimeSeconds": 558,
+      "voiceoverText": "The escort lets her go to school, but Geto's protective cursed spirits start getting exorcised. Someone is already closing in.",
+      "captionText": "The escort lets her go to school, but Geto's protective cursed spirits start getting exorcised. Someone is already closing in.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 573,
+      "sourceEndTimeSeconds": 597,
+      "voiceoverText": "Riko's friends are the reason this matters so much. She wants to see them without two famous sorcerers making her whole school day a spectacle.",
+      "captionText": "Riko's friends are the reason this matters so much. She wants to see them without two famous sorcerers making her whole school day a spectacle.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.39
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 608,
+      "sourceEndTimeSeconds": 634,
+      "voiceoverText": "And meanwhile Toji takes that danger and turns it into a business model: a massive bounty on a girl who can't defend herself.",
+      "captionText": "And meanwhile Toji takes that danger and turns it into a business model: a massive bounty on a girl who can't defend herself.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 642,
+      "sourceEndTimeSeconds": 667,
+      "voiceoverText": "The hit doesn't need to succeed. Every curse user who tries is another distraction for Gojo. Toji is outsourcing the exhaustion.",
+      "captionText": "The hit doesn't need to succeed. Every curse user who tries is another distraction for Gojo. Toji is outsourcing the exhaustion.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.31
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 671,
+      "sourceEndTimeSeconds": 698,
+      "voiceoverText": "He even gives the bounty a deadline. Two days for the whole underground world to pile on, while he watches the clock.",
+      "captionText": "He even gives the bounty a deadline. Two days for the whole underground world to pile on, while he watches the clock.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 744.5,
+      "sourceEndTimeSeconds": 762,
+      "voiceoverText": "Toji's deadline is already working. One bounty hunter has found Geto at the school, and this guy genuinely thinks he's about to collect. Part three proves how wrong he is.",
+      "captionText": "Toji's deadline is already working. One bounty hunter has found Geto at the school, and this guy genuinely thinks he's about to collect. Part three proves how wrong he is.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
