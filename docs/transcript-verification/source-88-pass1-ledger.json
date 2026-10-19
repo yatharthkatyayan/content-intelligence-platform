@@ -46,7 +46,8 @@
     "Independent small.en source audio #5317 1057–1070 returns only 'Wait!' and does NOT disambiguate emotional Kuroi/Riko 1058–1069 love-exchange; do not replace Groq with unsupported exact dubbed words or assume silence. Independent small.en source audio #5318 1260–1269 returned 'Yeah!' ~1265.767–1266.229, corroborating Riko's genuine omitted affirmative reaction, now source-grounded in separate 5th actor-speech sidecar, still Pass2 and native caption P05 pending.",
     "Two further distinct independent original-source small.en scoped checks #5323 (81–90 Riko hostage negotiation) and #5324 (780–786 Gojo 'Is that so?') dispatched to resolve remaining genuine actor wording; do not duplicate while queued. Whole correction Pass1 and Pass2 still not accepted, reviewedWordCount stays 0, Spring READY not claimed.",
     "2026-10-20 user confirmed both exact Groq original-English-dub actress passages, including two repeated 'I love you too' utterances; no repeat owner ask.",
-    "2026-10-20 reconstructed original immutable 1828 raw words from 16 chunks of #1075, validated all 56 source-indexed correction proposals against exact original indexed text, time envelopes and nonoverlap, materialized 1737 integration ranges into source-88-full-episode-integrated-effective-text-draft-v1.json. This is programmatic integration ONLY; reviewedWordCount stays ZERO until actual correction-integrated whole-episode lexical Pass1 is honestly performed. Independent correcting Pass2, Spring submit/READY and native P05 word timing NOT performed."
+    "2026-10-20 reconstructed original immutable 1828 raw words from 16 chunks of #1075, validated all 56 source-indexed correction proposals against exact original indexed text, time envelopes and nonoverlap, materialized 1737 integration ranges into source-88-full-episode-integrated-effective-text-draft-v1.json. This is programmatic integration ONLY; reviewedWordCount stays ZERO until actual correction-integrated whole-episode lexical Pass1 is honestly performed. Independent correcting Pass2, Spring submit/READY and native P05 word timing NOT performed.",
+    "2026-10-20 completed context-only chronological text-level review of 12 two-minute sections of the 1,828 source words, source actor sidecars, low-confidence unchanged tokens and acoustic comparison. This does not pass the user-locked true two-pass original actor lexical gate, so reviewedWordCount remains 0 and no Spring READY."
   ],
   "currentOwningIssue": 5277,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
@@ -161,5 +162,42 @@
       "acceptedRepeatedReplies": 2,
       "sidecar": "source-88-missed-kuroi-farewell-actor-dub-sidecar-v1.json"
     }
-  ]
+  ],
+  "fullContextualTextReview": {
+    "date": "2026-10-20",
+    "reviewType": "EPISODE_WIDE_AUTHORITATIVE_RAW_WHISPERX_TEXT_AND_EXISTING_ORIGINAL_DUB_EVIDENCE_CONTEXTUAL_REVIEW",
+    "indexRange": [
+      0,
+      1827
+    ],
+    "rawIndexedWordCountRead": 1828,
+    "originalWordCountsVerified": 1828,
+    "completeChronologicalSectionsReviewed": 12,
+    "sectionWidthSeconds": 120,
+    "originalAudioDirectHumanOrChatGPTAudition": false,
+    "extraUntouchedWordsBelow034WhisperConfidenceInspected": 75,
+    "acceptedEditorialConfidence": "TEXTUAL_SOURCE_CONTEXT_ONLY_NOT_APPROVED_WHOLE_ACTOR_LEXICAL_PASS1",
+    "sourceAcousticProvenance": "WHISPERX #1075 full base, prior source-scoped original-English Groq/WhisperX (#5285, #5288, #5293, #5295, #5298, #5318, #5319, #5320, #5321, #5322, #5323, #5324 and further #5327/#5328), source scenes proxy, owner confirmed two original-dub sections",
+    "titleNameCorrections": "56 indexed proposals remain subject to genuine actor acoustic evidence and independent Pass2, not final user-approved as a whole",
+    "segments": [
+      "0–120s: Kuroi hostage, Riko user-confirmed missing actor sentence, source index143 yet exactly once",
+      "120–240s: hostage conditions and opening song/credits raw index249–282 quarantine candidate",
+      "240–360s: Okinawa rescue/exchange and protective flight/Star Religious Group stakes",
+      "360–480s: Okinawa vacation, sea-cucumber, Gojo exhausted Six Eyes, Nanami/Haibara transition",
+      "480–600s: long montage gap original dub ASR sparse; Groq Thank You likely decoder credit artifact, not invented actor",
+      "600–720s: barrier entry, Toji-Gojo ambush, Geto Satoru shout vs phantom duplicated Toji text",
+      "720–840s: Gojo-Toji showdown, shadow of Heavenly Pact and possible 799s disputed phonetics",
+      "840–960s: Blue, source chase and Fly Heads, omitted Gojo battle actor lines",
+      "960–1080s: Toji tactic and Riko-Kuroi farewell fully user-approved",
+      "1080–1200s: Tengen tombs, Geto choice, Gojo partnership and Riko emotional setup",
+      "1200–1320s: Riko life-choice/survival tragedy, independently detected Yeah, Toji payoff",
+      "1320–1440s: ending song/credits quarantine and actual dubbed next-episode preview retained"
+    ],
+    "openActorLexicalConflicts": [
+      "799.7–800.3s Gojo heavenly pact modifier: original WhisperX/Groq 'Give me new'; independent local small.en #5327 'Give me your'; English subtitle 'gifting him' is not authenticated original-dub exact wording; narrow medium.en #5329 outstanding",
+      "Potential actual Riko emotional hesitation around 1239–1249: retain repetition rather than suppress without acoustic certainty",
+      "Some quiet source gaps cannot be proven to contain no speech from ASR omission alone"
+    ],
+    "producerGate": "P03 Pass1 real correcting source actor audit and Pass2 remain OPEN, no Spring submission, P04 blocked"
+  }
 }
