@@ -4,7 +4,7 @@
   "seasonNumber": 2,
   "episodeNumber": 3,
   "pass": 1,
-  "status": "CLAIMED_WAITING_FOR_CONTEXT",
+  "status": "IN_PROGRESS_CORRECTION_INTEGRATED_PARTIAL_NOT_SPRING_READY",
   "claimedAt": "2026-10-06T10:16:00Z",
   "workflow": {
     "status": "WAITING_FOR_CAPTION_VALIDATION",
@@ -12,7 +12,7 @@
     "statusControlIssue": 1047
   },
   "analysisProxyArtifactId": "anime-analysis-fa0c5d4d5581ff2b-7c80c32d4d.mp4",
-  "verificationContextControlIssue": 1073,
+  "verificationContextControlIssue": 1075,
   "reviewedThroughWordIndex": null,
   "reviewedWordCount": 0,
   "reviewedWordIndexes": [],
@@ -20,6 +20,45 @@
   "notes": [
     "Claimed by this caption-validation session so parallel chats must not duplicate source 88.",
     "Source 87/S02E02 already has an in-progress Pass 1 ledger and is intentionally excluded.",
-    "Begin deterministic contiguous Pass 1 review only after issue 1073 returns the immutable timing-authoritative verification context."
+    "Begin deterministic contiguous Pass 1 review only after issue 1073 returns the immutable timing-authoritative verification context.",
+    "2026-10-19 user directed this chat to own S02E03 recap and defer Episode2 Highlights. Old 2026-10-06 context-claim was zero-word and is preserved as historical; never count it as pass or retry.",
+    "Current effective correction proposal: 35 indexed spans, 32 1-word phonetic/canonical replacements plus 3 overlapping ASR duplicate consolidations. Not a complete lexical Pass1, not yet presented as Spring payload.",
+    "Online episode script supports canonical character names/scene anchors but is not authenticated Yameii English-dub CC; Apple TV English (CC) exists but the exact track has not been obtained. Never convert Japanese subtitles directly into verbatim dubbed actor wording.",
+    "Raw 1828 indexes include closing-theme ASR garbage and major candidate missing actor utterances: their genuine speech status is unresolved and P03 remains OPEN."
+  ],
+  "currentOwningIssue": 5277,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
+  "authoritativeRawWordCount": 1828,
+  "liveWorkflowControlIssue": 5275,
+  "springReadinessCheckIssue": 5276,
+  "lexicalOverlayPath": "docs/transcript-verification/source-88-effective-lexical-working-overlay-v1.json",
+  "partialIntegratedPass1Edits": 35,
+  "reviewScopeNote": "35 distinct nonoverlapping canonical/duplicate correction spans actually SAVED in the overlay across full episode. 0 contiguous whole-episode original word indexes individually source-verified; PASS1 NOT COMPLETED; raw timestamps/fingerprints unchanged; final lexical approval false. Gross transcript 30-second intervals reviewed for conspicuous defects, not word-by-word source audio proof.",
+  "unresolvedIntervalsSeconds": [
+    [
+      175,
+      270
+    ],
+    [
+      480,
+      570
+    ],
+    [
+      780,
+      840
+    ],
+    [
+      870,
+      1020
+    ],
+    [
+      1020,
+      1080
+    ],
+    [
+      1350,
+      1410
+    ]
   ]
 }
