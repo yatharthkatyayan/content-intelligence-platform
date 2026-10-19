@@ -4,7 +4,7 @@
   "seasonNumber": 2,
   "episodeNumber": 3,
   "pass": 1,
-  "status": "IN_PROGRESS_P03_PASS1_PARTIAL_40_SPANS_AND_THREE_UNINDEXED_ACTOR_SPEECH_SIDECARS",
+  "status": "IN_PROGRESS_P03_PASS1_PARTIAL_42_EDIT_SPANS_AND_FOUR_SOURCE_ACTOR_SIDECAR_FILES",
   "claimedAt": "2026-10-06T10:16:00Z",
   "workflow": {
     "status": "WAITING_FOR_CAPTION_VALIDATION",
@@ -33,7 +33,11 @@
     "#5295 original dub recovers genuinely omitted Gojo reaction 'He's fast!' at gap after raw idx1096 before1097 (~784–791s). #5296 recovers omitted Gojo technique explanation 'I can't imagine anyone who knows my technique coming without a plan' before raw1126 (~814–838s); saved unindexed actor sidecar without manufactured native words/time.",
     "#5297 source actual original audio Toji 'How? What do you mean, how?'; raw idx1710–1716 overlapping duplicates provisionally consolidated; possible actor stutter to verify independently in Pass2.",
     "Updated lexical working overlay now contains 40 nonoverlap candidate spans after three newly source-reconciled Toji/Gojo/finale edits; NO Spring submit or READY claim.",
-    "True pending exit: complete correction-integrated Pass1 and independent Pass2 against all actor speech and 1828 original indexes including unindexed utterances; actual self-contained recaps remain gated P04 until source-fingerprint-matched Spring READY."
+    "True pending exit: complete correction-integrated Pass1 and independent Pass2 against all actor speech and 1828 original indexes including unindexed utterances; actual self-contained recaps remain gated P04 until source-fingerprint-matched Spring READY.",
+    "2026-10-19 next chat continuation: source88 raw gap inventory #1075 analyzed all 1828 indexed words and found 25 adjacent gaps >5s (not actor silence proof); saved immutable non-reindexed inventory at commit0ee925f8, four long gaps yielded new Gojo/Kuroi actor candidates; shorter Riko hostage speech gap detected manually #5298.",
+    "Riko critical omitted voice #5298: 'I'm going to be part of this deal too! I still can't trust you two yet!' between original index142 'on!' and index143 'yet.'; source original English-dub Groq 75–90s. Separate real-actor sidecar committed #049f2699 without duplicating indexed yet.",
+    "Original dub #5299 sea cucumber line disambiguates obvious raw gibberish around indices578–582 but actor repeats/word choice unresolved; do not force a dubious silence or replacement. #5300 verifies Toji says 'edge back now', correction candidate raw1312 heads→edge.",
+    "Indexed correction overlay 42 non-overlapping draft spans after Toji phonetic Gojo line and body-double/toji-edge corrections. No word index has been falsely marked SOURCE_AUDIO_VERIFIED; first real fully integrated Pass1 and second independent pass remain open, Spring status is 404/no verification."
   ],
   "currentOwningIssue": 5277,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
@@ -42,7 +46,7 @@
   "liveWorkflowControlIssue": 5275,
   "springReadinessCheckIssue": 5276,
   "lexicalOverlayPath": "docs/transcript-verification/source-88-effective-lexical-working-overlay-v1.json",
-  "partialIntegratedPass1Edits": 40,
+  "partialIntegratedPass1Edits": 42,
   "reviewScopeNote": "Current 40-span proposal is partial correcting Pass1 draft with raw full1828 indexes unchanged; model/scene analysis is not a source-original-actor 1828-word by-ear audit. Pass2 and Spring full episode READY/0 ambiguous remain missing; never present verified text count as 1828.",
   "unresolvedIntervalsSeconds": [
     [
@@ -77,7 +81,8 @@
   "unindexedActorSpeechEvidencePaths": [
     "docs/transcript-verification/source-88-missed-kuroi-farewell-actor-dub-sidecar-v1.json",
     "docs/transcript-verification/source-88-missed-gojo-blue-actor-dub-sidecar-v1.json",
-    "docs/transcript-verification/source-88-missed-gojo-fight-actor-utterances-v1.json"
+    "docs/transcript-verification/source-88-missed-gojo-fight-actor-utterances-v1.json",
+    "docs/transcript-verification/source-88-missed-riko-exchange-actor-dub-sidecar-v1.json"
   ],
   "newScopedOriginalDubControlIssues": [
     5291,
@@ -86,6 +91,10 @@
     5294,
     5295,
     5296,
-    5297
-  ]
+    5297,
+    5298,
+    5299,
+    5300
+  ],
+  "immutableRawGapInventoryPath": "docs/transcript-verification/source-88-original-index-gap-inventory-v1.json"
 }
