@@ -12,7 +12,7 @@
   "sourceLanguage": "en",
   "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
   "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
-  "pass1Coverage": "PARTIAL_50_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
+  "pass1Coverage": "PARTIAL_54_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
   "reviewPassCountAccepted": 0,
   "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
   "proposedEdits": [
@@ -576,6 +576,47 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 1221,
+      "endWordIndex": 1221,
+      "sourceTimeStartSeconds": 920.207,
+      "sourceTimeEndSeconds": 920.728,
+      "originalIndexedText": "flyheads",
+      "proposedEffectiveWords": [
+        "Fly",
+        "Heads"
+      ],
+      "decision": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_GROQ_SCOPED_REPAIR_PENDING_INDEPENDENT_PASS2",
+      "lexicalEvidence": "Actual original-English-dub Groq #5320 and raw WhisperX phonetic at 920.21s identify Toji fly-head cursed spirits; canonical name is 'Fly Heads' (two words), raw single token 'flyheads' needs expanded written form. Word timings for new segmentation not asserted.",
+      "wordTimeStatus": "IMMUTABLE_ORIGINAL_WHISPERX_INDEX_ENVELOPE_INSERTED_WORD_CLOCK_PENDING_P05",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1224,
+      "endWordIndex": 1226,
+      "sourceTimeStartSeconds": 921.288,
+      "sourceTimeEndSeconds": 922.156,
+      "originalIndexedText": "No, You know,",
+      "proposedEffectiveWords": [
+        "Now"
+      ],
+      "decision": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_GROQ_SCOPED_REPAIR_PENDING_INDEPENDENT_PASS2",
+      "lexicalEvidence": "Actual original English dub Groq #5320 915–938 detects Gojo saying 'Now I can't tell where he is' following Fly Heads, replacing original phonetic 'No, You know,' duplicated/distorted around 921–922s. Independent translated subtitle supports the causal 'now' context but is not verbatim dub CC.",
+      "wordTimeStatus": "IMMUTABLE_ORIGINAL_WHISPERX_INDEX_ENVELOPE_INSERTED_WORD_CLOCK_PENDING_P05",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1247,
+      "endWordIndex": 1247,
+      "sourceTimeStartSeconds": 931.402,
+      "sourceTimeEndSeconds": 931.482,
+      "originalIndexedText": "him.",
+      "proposedEffectiveWords": [],
+      "decision": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_GROQ_SCOPED_REPAIR_PENDING_INDEPENDENT_PASS2",
+      "lexicalEvidence": "Original-English-dub Groq #5320 hears 'No wait, he's after... Amanai!' omitting a spoken 'him'; raw index1247 'him.' low-confidence0.25 conflicts with speaker targeting Amanai and source segment context. Proposed suppress ASR phantom token while preserving authentic raw index/clock and real Amanai word index1248.",
+      "wordTimeStatus": "IMMUTABLE_ORIGINAL_WHISPERX_INDEX_ENVELOPE_INSERTED_WORD_CLOCK_PENDING_P05",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
       "startWordIndex": 1312,
       "endWordIndex": 1312,
       "sourceTimeStartSeconds": 1004.192,
@@ -629,6 +670,20 @@
       "decision": "PASS1_INTEGRATED_CANONICAL_FIX_PENDING_PASS2",
       "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
       "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1497,
+      "endWordIndex": 1497,
+      "sourceTimeStartSeconds": 1166.911,
+      "sourceTimeEndSeconds": 1167.171,
+      "originalIndexedText": "cold",
+      "proposedEffectiveWords": [
+        "called"
+      ],
+      "decision": "PASS1_SOURCE_ORIGINAL_ENGLISH_DUB_GROQ_SCOPED_REPAIR_PENDING_INDEPENDENT_PASS2",
+      "lexicalEvidence": "Original-English-dub Groq #5321 1155–1183 confirms Gojo 'Then the whole thing... gets called off!', raw 'cold' at index1497 phonetic error, context fully supports.",
+      "wordTimeStatus": "IMMUTABLE_ORIGINAL_WHISPERX_INDEX_ENVELOPE_INSERTED_WORD_CLOCK_PENDING_P05",
       "finalEnglishDubLexicalApproval": false
     },
     {
@@ -789,6 +844,7 @@
     "2026-10-19 continuation #5304 confirmed a previously unproposed likely actor phrase repair at original index816 'Gone'→'On' in 'On a lark'; full P03 Pass1/source-speech inventory and independent correcting Pass2 remain OPEN; scope probes #5303–#5306 must not be mistaken for actor-silent proof, notably generic 'I'm sorry' is suspicious in disjoint quiet gaps.",
     "2026-10-19 continuation: +4 conservative indexed canonical/phonetic proposals from actual original #1075 words: Kuroi's at210, scared at231, Satoru's at596 and Grinding at718. Original clocks/hashes intact; scene/acoustic Pass2 and actual full Pass1 still required. The other disputed Okinawa/Gojo exact phrasing remains unmodified pending scoped source results.",
     "Exact sourceTimeStart/EndSeconds fields of the four new lexical proposals were corrected to the immutable original #1075 word times immediately in the same continuation; they are raw indexed source clocks, not new guessed timings.",
-    "2026-10-19 live original audio #5314/#5316 and earlier #5299/#5295 -> proposed span578–582 sea cucumber, index969 Where, index1096 so? (last only low confidence phonetic, not claimed actor verified). Raw hash and clocks intact. Original dub model #5315 corroborated 'Grinding ... training' so do not convert 'training' to 'draining' without actor evidence."
+    "2026-10-19 live original audio #5314/#5316 and earlier #5299/#5295 -> proposed span578–582 sea cucumber, index969 Where, index1096 so? (last only low confidence phonetic, not claimed actor verified). Raw hash and clocks intact. Original dub model #5315 corroborated 'Grinding ... training' so do not convert 'training' to 'draining' without actor evidence.",
+    "2026-10-19 original audio new #5320/#5321 supports four indexed draft corrections: flyheads→Fly Heads index1221, No You know→Now index1224–1226, omit raw hallucinated him index1247, cold→called index1497. All original clocks from #1075, P03 Pass2 pending and no invented native inserted-word alignments."
   ]
 }
