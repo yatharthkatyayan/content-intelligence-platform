@@ -87,6 +87,19 @@ class DubTranscriberTest(unittest.TestCase):
         )
 
 
+    def test_groq_context_hint_only_changes_diagnostic_call(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            audio = Path(temp_dir) / "window.wav"
+            audio.write_bytes(b"wav")
+            with patch.dict(os.environ, {"ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq"}), \\
+                    patch("app.dub_transcriber.groq_transcribe_aligned") as groq_mock:
+                dub_transcriber.transcribe_aligned(
+                    audio, "en", context_prompt="Riko Amanai and her school classmates."
+                )
+                groq_mock.assert_called_once_with(
+                    audio, "en", context_prompt="Riko Amanai and her school classmates."
+                )
+
     def test_groq_dispatches_without_loading_local_whisper(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             audio = Path(temp_dir) / "window.wav"
