@@ -1,3 +1,5 @@
+> **CURRENT 2D STYLE CORRECTION (2026-10-19):** Google's product/UI steps below remain useful, but any character/image prompts describing sculpted 3D/CGI anatomical/hyperreal cloth are superseded. This user now requires polished **2D shape-based character motion with layered graphic environment lighting** matching general qualities of reuploaded high-IQ What-If video. Do NOT upload old photoreal-3D-looking character sheet as the final artistic identity; make new original 2D actor reference and room composition first. Treat every image/video prompt link to earlier pack as an action/timing scaffold requiring 2D style rewrite. See [new full-source 2D lock](2026-10-19-film01-2d-shape-reference-full-video-style-lock.md). Keep original 18 shots and no-screen-text rule.
+
 # Film 01 — Exact desktop Google Flow click-by-click operator guide
 
 **2026-10-19 / original psychological stickman mini-thriller.** Primary production pack:
