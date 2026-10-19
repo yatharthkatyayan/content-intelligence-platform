@@ -1,3 +1,9 @@
+## 2026-10-19 final P04 checkpoint: independently verified persistent four-part DRAFT
+
+[Spring independent GET #5209](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5209) returned **HTTP200** for `jjk-s02e02-recap-r1`, confirms **seriesId3**, source87 exact SHA, `status=DRAFT`, **four** parts 13–16, all **12** required unique coverage beats and matching end-hooks. This closes the persistence/readback uncertainty from #5196. The V1 physical Part1 still REJECTED for retention/visual mismatch; V2 physical rendering NOT started, and no Episodes2 recap video accepted/archived/published.
+
+---
+
 ## 2026-10-19 P04/P05-first-review PART1 PHYSICAL QA: AUDIO PASS, VISUAL RETENTION V1 REJECTED; V2 ready for next phase
 
 **PHYSICAL V1 MP4 exists** despite the previous in-progress phase checkpoint: [actual render #5193](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5193) terminal HTTP200, saved `generated/videos/source87-jjk-s02e02-recap-part1-toji-wont-fight-gojo-fair-high-retention-firstreview-v1.mp4` (NOT yet user approved, NOT published/archived). Independent physical [review.metadata #5199](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5199) HTTP200 `SHA256=7e99e9cbd9b3473c326c4b093667dae1b2c087277da954a1c6a5cb50137fdc63`, 32,453,886 bytes, **94.385 sec**, true **1080×1080**, 24000/1001 FPS, AAC present. [AAC packet QA #5200](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5200): 48kHz AAC, 4415 encoded packets, 0 positive gaps /0 negative overlaps, one harmless last packet shortened by0.000333 sec, non-silent tail. [Loudness #5201](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5201): **−14.36 LUFS, −1.79dBTP**, passes accepted S02E01 technical audio standard. This is a clean REAL file, not a content-quality certificate.
