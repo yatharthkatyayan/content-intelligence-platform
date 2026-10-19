@@ -35,6 +35,27 @@
       "url": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
       "variant": "NOT_PROVEN_ENGLISH_DUB_CC",
       "note": "supports Riko-Kuroi love exchange but differs on exact response wording"
+    },
+    {
+      "issue": 5286,
+      "sourceType": "INDEPENDENT_LOCAL_CPU_ORIGINAL_DUB_ASR",
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "rangeSeconds": [
+        1049,
+        1071
+      ],
+      "result": "HTTP200 but transcription only 'I wish you luck, Rico. Please be...' then omits original actor love exchange 1058–1069; cannot be used to independently verify it."
+    },
+    {
+      "issue": 5288,
+      "sourceType": "GROQ_WHISPER_DIFFERENT_WINDOW_NO_CONTEXT_PROMPT",
+      "engine": "GROQ_WHISPER",
+      "rangeSeconds": [
+        1056,
+        1071
+      ],
+      "result": "HTTP200: 'Girl, I... I love you. I always have, and I always will. I love you too. I love you too.' This removes named Kuroi recognition but reproduces exchange. Same backend/provider as #5285, so NOT independent model-native lexical proof."
     }
   ],
   "unindexedHypothesis": {
@@ -178,11 +199,15 @@
       }
     ],
     "speakerAttribution": "Riko/Kuroi conversation (speaker per phrase requires corroboration)",
-    "estimatedLexicalConfidence": "SOURCE_BACKED_MULTIPLE_WORDS_GROQ_ONLY_NOT_INDEPENDENT_DUB_CONFIRMED",
+    "estimatedLexicalConfidence": "GROQ_WHISPER_TWO_DIFFERENT_WINDOWS_AGREE_IN_BASE_SENTENCE_WHISPERX_OMITS_DO_NOT_CLAIM_VERIFIED_ACTOR_WORDING",
     "originalWhisperxWordTimeStatus": "NO_NATIVE_WORD_INDEX_FOR_MISSED_UTTERANCE",
-    "lexicalApproval": "PENDING_SECOND_INDEPENDENT_AUDIO_CORRECTION_PASS",
+    "lexicalApproval": "PASS1_ORIGINAL_ENGLISH_DUB_SAME_PROVIDER_TWO_WINDOWS_CORROBORATED_BUT_EXACT_ACTOR_LINE_AND_REPEATED_REPLY_PENDING_INDEPENDENT_DUB_EVIDENCE",
     "timeApproval": "PENDING_SELECTED_SCENE_NATIVE_ALIGNMENT_IF_USED_FOR_SOURCE_DIALOGUE_CAPTIONS"
   },
   "secondOpinionInProgressControlIssue": 5286,
-  "doNotUseAs": "Do not label source-indexed, Spring READY, exact actor timing, final original-dub CC or user-human-heard proof. Pass2 must confirm disputed reply."
+  "doNotUseAs": "Do not label source-indexed, Spring READY, exact actor timing, final original-dub CC or user-human-heard proof. Pass2 must confirm disputed reply.",
+  "noContextSecondGroqIssue": 5288,
+  "notes": [
+    "Original WHISPER_X medium.en independent pass #5286 omitted exchange, illustrating model recall failure rather than disproving actual dialogue. Groq window #5285 with context and #5288 without both report love exchange including repeated 'I love you too' output, but same provider. Do not invent one vs two actual speaker responses without authentic dub CC/audition."
+  ]
 }
