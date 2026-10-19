@@ -12,7 +12,7 @@
   "sourceLanguage": "en",
   "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
   "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
-  "pass1Coverage": "PARTIAL_CANONICAL/DEDUPE_35_SPANS_AND_TWO_OST_NONACTOR_CREDIT_WINDOWS; NOT_COMPLETE_1828_WORD_REVIEW_OR_ASR_MISSING_ACTOR_SPEECH",
+  "pass1Coverage": "PARTIAL_40_PROPOSED_INDEX_SPANS_ACROSS_CANONICAL_DEDUPE_AND_SCOPED_ACOUSTIC; TWO_OST_QUARANTINE_WINDOWS; MISSING_GOJO_HE_IS_FAST_AND_TECHNIQUE_PLAN_UNINDEXED_SIDECARS_ADDED; NOT_COMPLETE_1828_WORD_PASS1_PASS2_OR_ACTUAL_ACTOR_SPEECH_INVENTORY",
   "reviewPassCountAccepted": 0,
   "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
   "proposedEdits": [
@@ -421,6 +421,35 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 1121,
+      "endWordIndex": 1123,
+      "sourceTimeStartSeconds": 799.762,
+      "sourceTimeEndSeconds": 800.284,
+      "originalIndexedText": "Give me new",
+      "proposedEffectiveWords": [
+        "gifting",
+        "him"
+      ],
+      "decision": "PASS1_SOURCE_DUB_PHONETIC_RECONCILIATION_PENDING_VARIANT_MATCHED_PASS2",
+      "lexicalEvidence": "Original stream #1075 and scoped same-source Groq #5293/#5295 phonetic 'Give me new'; external English-caption variant (compiled Hidden Inventory Premature Death 2025) and anime episode transcript have exact 'He has a Heavenly Pact gifting him physical prowess'. Strong phrase meaning but not authenticated exact same dub lexical CC. Provisional only.",
+      "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_NO_PER_WORD_RETIMING",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1133,
+      "endWordIndex": 1133,
+      "sourceTimeStartSeconds": 840.088,
+      "sourceTimeEndSeconds": 840.208,
+      "originalIndexedText": "ain't",
+      "proposedEffectiveWords": [
+        "hate"
+      ],
+      "decision": "PASS1_ORIGINAL_DUB_GROQ_PHONETIC_REPAIR_PENDING_PASS2",
+      "lexicalEvidence": "Original WHISPER_X 'I ain't to disappoint' index1132..1135 low confidence at 1133; actual English-source Groq #5296 identifies 'I hate to disappoint'; grammatical and acoustic context support hate. Unchanged source word clock.",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
       "startWordIndex": 1315,
       "endWordIndex": 1315,
       "sourceTimeStartSeconds": 1044.146,
@@ -505,6 +534,24 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 1710,
+      "endWordIndex": 1716,
+      "sourceTimeStartSeconds": 1300.8,
+      "sourceTimeEndSeconds": 1302.543,
+      "originalIndexedText": "What What do you mean? mean how?",
+      "proposedEffectiveWords": [
+        "What",
+        "do",
+        "you",
+        "mean,",
+        "how?"
+      ],
+      "decision": "PASS1_SOURCE_DUB_OVERLAP_REPAIR_PENDING_PASS2_ACTOR_STUTTER",
+      "lexicalEvidence": "Original WHISPER_X 'What What do you mean? mean how?' with actual overlapping duplicate 1710/1711 and 1714/1715, original stream scoped Groq #5297 'How? What do you mean, how?'. Retains independent 'How?' raw index1709 and correct canonical end; exact natural first word reiteration/stutter still Pass2 uncertainty.",
+      "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_NO_NEW_PER_WORD_TIMES",
+      "finalEnglishDubLexicalApproval": false
+    },
+    {
       "startWordIndex": 1724,
       "endWordIndex": 1724,
       "sourceTimeStartSeconds": 1308.187,
@@ -580,7 +627,10 @@
         1410
       ],
       "reason": "1350–1409.86 raw indexes1735–1770 are OST/credits based on actual proxy #5284; proposed nonactor quarantine, while clear postcredits actor preview at indexes1771–1827 preserved."
-    }
+    },
+    "Original Gojo nonindexed actor lines 'He's fast!' ~790s and 'I can't imagine anyone who knows my technique coming without a plan' before 838s: lexical candidate source88 missing-Gojo-fight sidecar, need independent pass2 and native P05 timing.",
+    "Original 480–570s gap scoped Groq outputs 'Thank you' credit artifacts, not admissible actor words nor proof no dialogue (#5291,#5292).",
+    "At Riko tearful 1239–1249s original raw first partial 'I don't want to' followed by 5-second pause and later full 'I don't want to go'; scoped #5294 collapses to one. DO NOT suppress without actor original-audio corroboration."
   ],
   "nextSteps": [
     "Complete full 0..1827 original word evidence-based correcting Pass1 with genuine source actor omitted speech sidecar; don't invent actor lines",
@@ -590,6 +640,7 @@
   "notes": [
     "Preserve all original indexes/clocks, versioned overlay not applied to Spring.",
     "Previously claimed source88 pass1 ledger had no reviewed indexes; no fake prior pass count.",
-    "Added two provisional opening/ending theme/credits ASR non-actor quarantine spans #5281/#5284. Do not conflate song with actor speech, or discard real episode4-preview original dub at indexes1771–1827. Still requires independent actor-audio approval."
+    "Added two provisional opening/ending theme/credits ASR non-actor quarantine spans #5281/#5284. Do not conflate song with actor speech, or discard real episode4-preview original dub at indexes1771–1827. Still requires independent actor-audio approval.",
+    "2026-10-19 continued: added 3 distinct original-index provisional source-scoped lexical spans 1121-1123,1133,1710-1716; total40; no Spring submission or false final verification. Corrected natural actor utterances not inferred from Japanese translation alone."
   ]
 }
