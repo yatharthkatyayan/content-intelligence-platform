@@ -1,3 +1,21 @@
+## 2026-10-20 — Post-confirmation independent Gojo acoustic check finished; Telegram milestone delivered (source88 P03 OPEN)
+
+### Genuine original-English-dub scoped acoustic comparison around source 13:19–13:21 / 799.7–800.3s
+
+- Original immutable WHISPER_X `distil-large-v3` indexed words **1121–1123**: `Give me new`. Existing #5293 English-source Groq and fresh tighter no-context [#5328](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5328), actual original audio HTTP200, reproduce **`Give me new physical prowess.`**
+- Independent [#5327](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5327) **WHISPER_X small.en** original audio 793–806s HTTP200: **`Give me your physical prowess.`** Same local source fingerprint.
+- Additional independent [#5329](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5329) **WHISPER_X medium.en** original audio 797–803s **HTTP200**: **`He has a heavenly pact. Give me your physical prowess.`** Corroborates small.en but contradicts Groq/distil at last pronoun. This is **not** an independently recovered `gifting him`.
+- The existing proposed repair at raw index span1121–1123 `Give me new`→`gifting him` is derived from English translated script/caption context, which **is not authenticated original Yameii English dubbed closed captions**. Do not promote to verified actor dub text based on story grammar alone; keep it **PROPOSED/LEXICALLY AMBIGUOUS** pending exact source-native listenback or truly variant-matched original-English CC. Original indexed times, distinct model evidence and overall 56-span draft preserved. No more redundant ASR for the same ~0.5s sound without material new signal.
+
+### Notification delivery proof and current gate
+
+- One consolidated **INFO** owner confirmation + full index materialization message submitted by [notification.send issue #5330](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5330), accepted HTTP202 with **eventId 1458**.
+- Independently confirmed through [notification.event issue #5331](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5331): HTTP200, **deliveryStatus=DELIVERED**, one delivery attempt, server `2026-10-19T19:14:51.413065Z` = **2026-10-20 00:44:51 IST**. This delivery does **not** mean P03 verification is READY.
+- Riko negotiation and Kuroi/Riko farewell lexemes remain **user-confirmed/closed**, including the two `I love you too.` replies. **Real original-English-dub full-episode audio-correcting Pass1 and independent Pass2 have NOT been completed**, Pass1 original-audio reviewed index count is still zero (full-contextual text-only draft is separate), source inventory gaps remain to be established as speech vs sound/music, Spring has **not been submitted / independently observed READY**, so P04 scripts, P05 exact native dialogue timing, P06 rendered Episode3 recap MP4 and YouTube activity remain blocked under the standing contract. Existing cached P02 and Episode2 four-part recaps untouched; Episode2 Highlights deferred.
+- One genuine newly narrowed source-word ambiguity to adjudicate **only if indispensable**: original English-dub Gojo at ~13:19–13:21, line after `He has a heavenly pact.` before `physical prowess.`. Available native ASR alternatives are `Give me your` vs `Give me new` and external translated context `gifting him`. User's prior two answers do not settle this third phrase. Preserve it as an honest unresolved actor lexical span, don't silently change the script or force fake zero ambiguity. Scope any help request to actual English-dub hearing at ~13:19–13:21; ask nothing further for the two resolved actress passages.
+
+---
+
 ## 2026-10-20 — P03 source88 owner confirmation integrated into both sidecars and full original-index deterministic materialization
 
 **Actual new commits / machine-derived checks:**
