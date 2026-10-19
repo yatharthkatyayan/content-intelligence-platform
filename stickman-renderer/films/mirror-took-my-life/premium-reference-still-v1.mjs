@@ -42,7 +42,7 @@ function set(){
  // towel / painting / interior plant
  rect(303,160,115,248,'#1f1a27','stroke="#4b3537" stroke-width="12" transform="rotate(-9 303 160)"')+
  path('M337 346Q341 248 393 222L359 366Z','#454742','opacity=".54"')+
- path('M61 415Q81 524 10 664L-1 630L35 436Z','#877472','#2d242e')+
+ path('M61 415Q81 524 10 664L-1 630L35 436Z','#877472','stroke="#2d242e" stroke-width="3"')+
  line('M75 424L39 576','#a9958c',5,.4);
  for(let i=0;i<13;i++){const x=80+i*11,y=264+Math.sin(i*2.22)*47;
  s+=line('M120 345Q'+x+' '+y+' '+(x+7)+' '+(y-87),'#2c3827',6,.45)+
