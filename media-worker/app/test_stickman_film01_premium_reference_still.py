@@ -49,7 +49,7 @@ def test_reject_mismatched_sidecar(corruption):
 
 def test_local_png_and_svg_hash_verification(tmp_path):
     svg = b'<svg xmlns="http://www.w3.org/2000/svg"></svg>'
-    png = b"\\x89PNG\\r\\n\\x1a\\n" + b"\\0"*8 + (1080).to_bytes(4,"big") + (1920).to_bytes(4,"big") + b"\\0"*18500
+    png = b"\x89PNG\r\n\x1a\n" + b"\0"*8 + (1080).to_bytes(4,"big") + (1920).to_bytes(4,"big") + b"\0"*18500
     (tmp_path / still.SVG).write_bytes(svg)
     (tmp_path / still.PNG).write_bytes(png)
     p = still.inspect(tmp_path)
