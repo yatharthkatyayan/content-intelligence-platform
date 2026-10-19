@@ -723,6 +723,61 @@
         "section": "Chapter42 school scene lines 400-406",
         "finding": "Fictional adaptation contains unusually close line-specific parallels to original English Groq windows #5020 and #5150, especially classroom teacher's remark about meeting men, girl's 'same is true for us, you know', the younger-men accusation, and older-men retort; unlike official source it adds Noriko and rewrites some anime scenes, so it is weak corroboration only, not original English-dub CC or independent proof of all wording.",
         "lexicalApprovalValue": "SUPPORT_ONLY_NEVER_DIRECT_ACTOR_CC"
+      },
+      "contextPromptedGroqComparison": {
+        "status": "LIVE_TESTED_NOT_ACCEPTED_SOURCE_AUDIO_CAPTIONS",
+        "sourceContentId": 87,
+        "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+        "latestSourceRepoSha": "66490358e76da15c1e921b694995adcc3221c508",
+        "guardedLocalDeployVerificationIssue": 5166,
+        "localTests": "Spring 185/185 plus media-worker, control-agent, media bridge and stickman test stages succeeded; healthy deployment confirmed on Windows; this is NOT transcript validation",
+        "officialProviderDocumentation": "https://console.groq.com/docs/speech-to-text",
+        "apiSupport": "Transcriptions optional English-language prompt, maximum 224 tokens; diagnostic route enforces 480 chars and <=75 words and <=30s; no change to full baseline",
+        "baseline": [
+          {
+            "controlIssue": 5020,
+            "seconds": [
+              994,
+              1007
+            ],
+            "prompt": null,
+            "transcriptExcerpt": "Here's my phone number. Hey! Hey, that's the school! Shut up, you don't get many chances to meet men in this school. Yeah, well the same is true for us, you know. I can't believe you're into younger men. I'm one percent. You're what, you're into older men?"
+          },
+          {
+            "controlIssue": 5150,
+            "seconds": [
+              1000,
+              1005.5
+            ],
+            "prompt": null,
+            "transcript": "Yeah, well, the same is true for us, you know. I can't believe you're the younger men. I've lost for sure. So what? You're an adult."
+          }
+        ],
+        "promptedExperiments": [
+          {
+            "controlIssue": 5167,
+            "seconds": [
+              994,
+              1007
+            ],
+            "prompt": "English-dub Jujutsu Kaisen classroom dialogue. Riko Amanai introduces Satoru Gojo at her school. The classmates and teacher react to Gojo and a phone number, with several people talking over each other. Proper names: Satoru Gojo, Riko Amanai.",
+            "status": "REJECT_AS_HALLUCINATION",
+            "observedText": "Here's my phone number. Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey!",
+            "reason": "Repeated twelve Hey! tokens erase attested classroom voices; last returned word ends1007.5s past requested1007s. Prompt biases toward repetitions; do not import or certify."
+          },
+          {
+            "controlIssue": 5169,
+            "seconds": [
+              1000,
+              1005.5
+            ],
+            "prompt": "Riko Amanai, Satoru Gojo. Here's my phone number.",
+            "status": "EXACT_SAME_LEXICAL_HYPOTHESIS_AS_UNPROMPTED_5150",
+            "observedText": "Yeah, well, the same is true for us, you know. I can't believe you're the younger men. I've lost for sure. So what? You're an adult.",
+            "reason": "No substantive improvement on disputed words despite lexical/preceding-dialogue hint; 26 Groq tokens and out-of-window end1005.98s. Same Groq model, NOT independent audio proof."
+          }
+        ],
+        "assessment": "Groq prompted variants are actual original-English-dub audio calls at deployed worker, not post-hoc context comparisons. They do not resolve contested overlapping speech. Exact leading phrase repeated by wider and tighter Groq models remains partial candidate. Preserve full-episode 2540 raw WhisperX timing, complete Pass2 requirement, 404 Spring READY and original English actor CC distinction. Stop repeating equivalent prompt/model loops."
       }
     }
   ],
@@ -931,6 +986,61 @@
       ],
       "timingWarning": "The Groq returned model-local alignment includes boundary expansion ('Is' 1313–1314.64) and cannot replace the immutable 2540 word baseline; no raw word indexes cover this section. Real supplementary source-clock words need separate selected-scene alignment later.",
       "sourceReady": false
+    },
+    "contextPromptedGroqComparison": {
+      "status": "LIVE_TESTED_NOT_ACCEPTED_SOURCE_AUDIO_CAPTIONS",
+      "sourceContentId": 87,
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "latestSourceRepoSha": "66490358e76da15c1e921b694995adcc3221c508",
+      "guardedLocalDeployVerificationIssue": 5166,
+      "localTests": "Spring 185/185 plus media-worker, control-agent, media bridge and stickman test stages succeeded; healthy deployment confirmed on Windows; this is NOT transcript validation",
+      "officialProviderDocumentation": "https://console.groq.com/docs/speech-to-text",
+      "apiSupport": "Transcriptions optional English-language prompt, maximum 224 tokens; diagnostic route enforces 480 chars and <=75 words and <=30s; no change to full baseline",
+      "baseline": [
+        {
+          "controlIssue": 5020,
+          "seconds": [
+            994,
+            1007
+          ],
+          "prompt": null,
+          "transcriptExcerpt": "Here's my phone number. Hey! Hey, that's the school! Shut up, you don't get many chances to meet men in this school. Yeah, well the same is true for us, you know. I can't believe you're into younger men. I'm one percent. You're what, you're into older men?"
+        },
+        {
+          "controlIssue": 5150,
+          "seconds": [
+            1000,
+            1005.5
+          ],
+          "prompt": null,
+          "transcript": "Yeah, well, the same is true for us, you know. I can't believe you're the younger men. I've lost for sure. So what? You're an adult."
+        }
+      ],
+      "promptedExperiments": [
+        {
+          "controlIssue": 5167,
+          "seconds": [
+            994,
+            1007
+          ],
+          "prompt": "English-dub Jujutsu Kaisen classroom dialogue. Riko Amanai introduces Satoru Gojo at her school. The classmates and teacher react to Gojo and a phone number, with several people talking over each other. Proper names: Satoru Gojo, Riko Amanai.",
+          "status": "REJECT_AS_HALLUCINATION",
+          "observedText": "Here's my phone number. Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey! Hey!",
+          "reason": "Repeated twelve Hey! tokens erase attested classroom voices; last returned word ends1007.5s past requested1007s. Prompt biases toward repetitions; do not import or certify."
+        },
+        {
+          "controlIssue": 5169,
+          "seconds": [
+            1000,
+            1005.5
+          ],
+          "prompt": "Riko Amanai, Satoru Gojo. Here's my phone number.",
+          "status": "EXACT_SAME_LEXICAL_HYPOTHESIS_AS_UNPROMPTED_5150",
+          "observedText": "Yeah, well, the same is true for us, you know. I can't believe you're the younger men. I've lost for sure. So what? You're an adult.",
+          "reason": "No substantive improvement on disputed words despite lexical/preceding-dialogue hint; 26 Groq tokens and out-of-window end1005.98s. Same Groq model, NOT independent audio proof."
+        }
+      ],
+      "assessment": "Groq prompted variants are actual original-English-dub audio calls at deployed worker, not post-hoc context comparisons. They do not resolve contested overlapping speech. Exact leading phrase repeated by wider and tighter Groq models remains partial candidate. Preserve full-episode 2540 raw WhisperX timing, complete Pass2 requirement, 404 Spring READY and original English actor CC distinction. Stop repeating equivalent prompt/model loops."
     }
   }
 }
