@@ -496,6 +496,27 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_groq_window_context_prompt_has_bounded_contract(self):
+        args = {
+            "relativePath": "JJK/S02E02.mkv",
+            "startTimeSeconds": 994.0,
+            "endTimeSeconds": 1007.0,
+            "language": "en",
+            "contextPrompt": "Riko Amanai, Satoru Gojo, school classmates, teacher.",
+        }
+        call = app.command_to_call("local-media.dub-transcript-window", args)
+        self.assertEqual(args["contextPrompt"], call.body["contextPrompt"])
+        invalid_cases = (
+            {**args, "contextPrompt": " "},
+            {**args, "contextPrompt": "a" * 481},
+            {**args, "localWhisperxOnly": True},
+            {**args, "endTimeSeconds": 1025.0},
+            {**args, "language": "ja"},
+        )
+        for invalid in invalid_cases:
+            with self.assertRaises(ValueError):
+                app.command_to_call("local-media.dub-transcript-window", invalid)
+
     def test_local_media_visual_context_maps_to_media_worker(self):
         call = app.command_to_call(
             "local-media.visual-context",
