@@ -78,6 +78,7 @@ def _timeout_seconds() -> int:
 def transcribe_aligned(
     audio_path: Path,
     language: str | None = None,
+    context_prompt: str | None = None,
 ) -> GroqTranscriptResult:
     audio_path = Path(audio_path).resolve()
     if not audio_path.is_file():
@@ -92,17 +93,20 @@ def transcribe_aligned(
     model = configured_model()
     requested_language = (language or DEFAULT_LANGUAGE).strip()
     boundary = f"----content-platform-{uuid.uuid4().hex}"
-    body = _multipart_body(
-        boundary,
-        {
-            "model": model,
-            "language": requested_language,
-            "response_format": "verbose_json",
-            "temperature": "0",
-            "timestamp_granularities[]": "word",
-        },
-        audio_path,
-    )
+    fields = {
+        "model": model,
+        "language": requested_language,
+        "response_format": "verbose_json",
+        "temperature": "0",
+        "timestamp_granularities[]": "word",
+    }
+    # A short vocabulary/context hint is diagnostic-only, never a verified
+    # transcription or a substitute for listening to the real source audio.
+    if context_prompt is not None:
+        if not context_prompt.strip() or len(context_prompt) > 480 or len(context_prompt.split()) > 75:
+            raise ValueError("Groq context prompt must be 1..480 chars and <=75 words")
+        fields["prompt"] = context_prompt.strip()
+    body = _multipart_body(boundary, fields, audio_path)
 
     request = Request(
         f"{_api_base_url()}/audio/transcriptions",
