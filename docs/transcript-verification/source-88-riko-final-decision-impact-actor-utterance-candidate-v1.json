@@ -1,0 +1,84 @@
+{
+  "version": "source88-riko-final-decision-impact-actor-dub-candidate-v1",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
+  "sourceEnglishAudioStreamIndex": 1,
+  "status": "P03_ACTOR_REACTION_EXISTS_AS_PROVISIONAL_ASR_HYPOTHESIS_EXACT_ORIGINAL_DUB_WORDING_NOT_VERIFIED",
+  "rawWordContext": {
+    "lastIndexedBefore": {
+      "wordIndex": 1689,
+      "text": "home.",
+      "endTimeSeconds": 1257.907
+    },
+    "firstIndexedAfter": {
+      "wordIndex": 1690,
+      "text": "Rico?",
+      "startTimeSeconds": 1283.666,
+      "endTimeSeconds": 1284.006,
+      "proposedCorrection": "Riko?"
+    },
+    "rawIndexedGapSeconds": [
+      1257.907,
+      1283.666
+    ]
+  },
+  "evidence": [
+    {
+      "issue": 5306,
+      "source": "ORIGINAL_ENGLISH_DUB_SCOPED_GROQ_WHISPER",
+      "windowSeconds": [
+        1254,
+        1286
+      ],
+      "textSummary": "Includes a vocal reaction represented as 'Ah!' around 1260s, a phonetic 'Mia!' ~1266s and approximately two 'Rika?' predictions overlapping existing original raw 'Rico?' near 1283s.",
+      "actorTextApproval": false,
+      "clockStatus": "GROQ_SECONDARY_ESTIMATES_NOT_NATIVE"
+    },
+    {
+      "issue": 5313,
+      "source": "SAME_ORIGINAL_ENGLISH_DUB_SCOPED_GROQ_WHISPER_DIFFERENT_WINDOW",
+      "windowSeconds": [
+        1261,
+        1273
+      ],
+      "textSummary": "Model gives 'Yeah.' ~1261–1261.6s and 'Mia!' ~1266.46–1266.9s. Same model family as #5306; not independent lexical verification. The second short exclamation could be distorted 'Yeah!' or another nonlexical vocalization.",
+      "actorTextApproval": false,
+      "clockStatus": "GROQ_SECONDARY_ESTIMATES_NOT_NATIVE"
+    },
+    {
+      "issue": 5312,
+      "source": "REAL_SOURCE_VISUAL_CONTEXT_FRAMES",
+      "sampleSeconds": [
+        1259.072,
+        1264.452,
+        1272.231,
+        1279.175,
+        1283.826
+      ],
+      "observations": [
+        "Geto extends hand toward crying Riko at ~1259–1264 while Riko reacts.",
+        "At ~1272 Geto registers Toji's violent intervention.",
+        "At ~1279 Riko has fallen and Geto is standing; ~1283 visible tragic aftermath."
+      ],
+      "audioConclusion": "Frames do not establish original English-dub words or distinguish two model exclamation candidates."
+    },
+    {
+      "url": "https://subs.yakuaru.com/books/jujutsu-kaisen/page/e27-hidden-inventory-3",
+      "source": "CRUNCHYROLL_ENGLISH_SUBTITLE_TRANSLATION_CONTEXT_ONLY",
+      "subtitleVariant": "Not authenticated as original English dubbed CC",
+      "notes": "Shows one brief Riko affirmative reaction around episode 21:06 and Geto addressing her around 21:23, but these cannot replace the dub wording."
+    },
+    {
+      "issue": 5307,
+      "source": "INDEPENDENT_LOCAL_CPU_WHISPERX_MEDIUM_EN_ATTEMPT",
+      "status": "FAILED_HTTP500_SUBPROCESS_RETURN_CODE_MINUS9",
+      "evidenceNotAvailable": true
+    }
+  ],
+  "interpretation": "Probable genuine short post-decision Riko response during long raw ASR gap, but actual actor lexeme count and English dub words are unapproved. The model may duplicate existing Geto 'Riko?' at index1690. Do not write 'Mia!' as approved actor dialogue. Distinguish instrumental impact/vocal cry from speech.",
+  "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA_NOT_ALIGNED",
+  "lexicalApproval": "OPEN_P03_PASS1_AND_PASS2_REQUIRED",
+  "noPretendAudition": true,
+  "noRenderingOrPublication": true
+}
