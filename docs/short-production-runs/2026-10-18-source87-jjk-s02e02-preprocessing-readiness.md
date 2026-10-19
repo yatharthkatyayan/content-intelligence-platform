@@ -1,3 +1,9 @@
+### 2026-10-19 — Telegram phase notification first attempt failed; safe idempotent retry submitted
+
+- The first phase ACTION_REQUIRED notification [#5115](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5115) **terminally failed `TimeoutError timed out`**, NOT accepted/queued/delivered. Do not represent notification as delivered. Do not infer the worker audio job failed from notification request timeout.
+- Submitted exactly one safe reduced-body notification reattempt [#5116](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5116) using **the identical `idempotencyKey`** as #5115, to protect against hidden first-call completion. This request has no terminal result at this checkpoint; independently inspect #5116 comments and any `eventId`/`notification.event` delivery before claiming success. All factual work is already durable in this GitHub source87 run and owner issue #4968.
+- Source-original #5114 remains `CONTENT CONTROL PROCESSING` at last read. Avoid duplicate paid/local transcription or false lexical claims; next continuation must inspect its terminal result before proceeding.
+
 ### 2026-10-19 — Phase end / owner handoff and actual original-dub source check
 
 - #5113 terminal original-English-dub `medium.en` recovered an actual 57-word source clip at 327–357s; separate original audio source strengthens candidate `riding` while still hearing `crazy things` rather than text-reference `crazy bangs`. Existing indexed source clocks remain authoritative and multiple word lexical disputes still open. Exact source-fingerprinted proof, uncertainty, and current second scoped probe recorded without any false acceptance in [source87 Pass2 ledger](../transcript-verification/source-87-pass2-ledger.json) [commit 1325088](https://github.com/yatharthkatyayan/content-intelligence-platform/commit/13250885119dec233e301743ce68ecd464213a3b).
