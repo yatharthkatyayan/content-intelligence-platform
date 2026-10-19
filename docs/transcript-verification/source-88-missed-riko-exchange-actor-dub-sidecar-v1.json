@@ -1,0 +1,32 @@
+{
+  "version": "source88-p03-riko-hostage-exchange-missing-speech-v1",
+  "status": "P03_ORIGINAL_DUB_SCOPED_ASR_RETRIEVED_PASS2_LEXICAL_AND_NATIVE_WORD_CLOCK_PENDING",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "rawTranscriptFingerprint": "e5f45b6b9449ca45a296eddb51952def6b48227aedc313634fcede1fcbc88279",
+  "immutableRawWordCount": 1828,
+  "sourceAudioStreamIndex": 1,
+  "actor": "Riko Amanai",
+  "sourceEnglishDubControlIssue": 5298,
+  "sourceWindowSeconds": [
+    75,
+    90
+  ],
+  "sourceModel": "GROQ_WHISPER whisper-large-v3",
+  "rawLeftContext": "We can have Shoko or someone stand in as her body doll. Hold on!",
+  "rawRightContext": "yet. Huh? You're still saying that after all of this?",
+  "lastRawIndexBeforeGap": 142,
+  "nextRawIndexAfterGap": 143,
+  "rawTimingGapSeconds": [
+    82.85,
+    87.43
+  ],
+  "scopedOriginalDubResult": "... Hold on! I'm going to be part of this deal too! I still can't trust you two yet! Huh? You're still saying that?",
+  "candidateActorUtterance": "I'm going to be part of this deal too! I still can't trust you two yet!",
+  "rawLexicalOverlapWarning": "Original wordIndex=143 already contains 'yet.' at approx 87.43–87.67, so do not double-insert the trailing 'yet' when materializing revised indexed words/sidecar.",
+  "lexicalEvidence": "Actual local source English dub stream1 Groq #5298 specifically recovered intervening Riko dialogue missing from 1828 raw WhisperX indexes. The published Japanese-translated episode subtitle has different wording 'I want to go to the trading site' and is NOT used as exact original English dub.",
+  "originalActorWordIndex": null,
+  "exactSourceNativeWordClockStatus": "UNALIGNED_UTTERANCE_ENVELOPE_ONLY_NO_FAKE_NATIVE_WORD_TIMESTAMPS",
+  "pass2Open": "Verify words and actor voice with additional independent, source-variant-evidenced material; decide if original 'yet' is included once, keep raw hashes/clock and correct truncated preceding 'body double' separately. Whole-episode Spring READY still absent.",
+  "noYouTubeUpload": true
+}
