@@ -83,8 +83,7 @@ class GroqTranscriberTest(unittest.TestCase):
                     "words": [{"word": "Some", "start": 0.1, "end": 0.3}],
                 })
 
-            with patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}, clear=False), \\
-                    patch("app.groq_transcriber.urlopen", side_effect=fake_urlopen):
+            with patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}, clear=False), patch("app.groq_transcriber.urlopen", side_effect=fake_urlopen):
                 groq_transcriber.transcribe_aligned(
                     audio, "en", context_prompt="Gojo, Riko Amanai, English-dub school classmates."
                 )
