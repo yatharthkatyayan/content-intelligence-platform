@@ -12,7 +12,7 @@
   "sourceLanguage": "en",
   "secondaryReference": "https://www.springfieldspringfield.co.uk/view_episode_scripts.php?episode=s02e03&tv-show=jujutsu-kaisen-2020",
   "secondaryReferenceDisclaimer": "Episode-level script/subtitle variant not authenticated as original English-dub CC. Canonical names strongly grounded; lexical source lines must be crosschecked before final Spring READY. No human/audio listening claimed.",
-  "pass1Coverage": "PARTIAL_47_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
+  "pass1Coverage": "PARTIAL_50_PROPOSED_ORIGINAL_INDEX_SPANS_WITH_ADDITIONAL_SCOPED_GROQ_EVIDENCE; TWO_OST_NONACTOR_WINDOWS; ORIGINAL_SOURCE88_GOJO_BLUE_GOJO_FIGHT_KUROI_AND_RIKO_MISSING_SPEECH_SIDECARS; COMPLETE_RAW1828_SPEECH_AND_PASS2_REVIEW_NOT_DONE",
   "reviewPassCountAccepted": 0,
   "preexistingSpringVerification": "HTTP404_NO_CURRENT_VERIFICATION_ISSUE5276",
   "proposedEdits": [
@@ -281,6 +281,22 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 578,
+      "endWordIndex": 582,
+      "sourceTimeStartSeconds": 377.256,
+      "sourceTimeEndSeconds": 379.282,
+      "originalIndexedText": "It's a CQaeda! Chucat butter!",
+      "proposedEffectiveWords": [
+        "It's",
+        "a",
+        "sea",
+        "cucumber!"
+      ],
+      "lexicalEvidence": "Two separately bounded actual source-original English-dub Groq transcript windows #5299 (370–385) and #5314 (375–393) consistently identify 'sea cucumber' during Okinawa beach scene, while original raw 580–582 are gibberish. #5314 independently corroborates initial 'It's a' matching raw indexes578–579. No individual new word clock manufactured.",
+      "decision": "PASS1_SOURCE_ENGLISH_DUB_TWO_SCOPED_WINDOWS_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "wordTimeStatus": "IMMUTABLE_ORIGINAL_RAW_5_WORD_SPAN; VARIABLE_LENGTH_CORRECTED_WORDS_NATIVE_CLOCK_PENDING_SELECTED_P05"
+    },
+    {
       "startWordIndex": 596,
       "endWordIndex": 596,
       "sourceTimeStartSeconds": 386.244,
@@ -491,6 +507,19 @@
       "finalEnglishDubLexicalApproval": false
     },
     {
+      "startWordIndex": 969,
+      "endWordIndex": 969,
+      "sourceTimeStartSeconds": 739.367,
+      "sourceTimeEndSeconds": 740.868,
+      "originalIndexedText": "When",
+      "proposedEffectiveWords": [
+        "Where"
+      ],
+      "lexicalEvidence": "Actual source original-English-dub Groq #5316 hears 'Where did that cursed spirit come from?' immediately after sword reaction; original raw index969 wrongly says 'When'. Raw indexed timing unchanged and other model tail mistranscription not imported.",
+      "decision": "PASS1_SOURCE_ENGLISH_DUB_SCOPED_ASR_CORRECTION_PENDING_PASS2",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK"
+    },
+    {
       "startWordIndex": 1008,
       "endWordIndex": 1008,
       "sourceTimeStartSeconds": 754.915,
@@ -503,6 +532,19 @@
       "lexicalEvidence": "Original English-source WhisperX phonetics/context #1075; canonical character/setting name; episode-specific subtitle/actor-context cross-check, not independently authenticated original dub CC",
       "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK",
       "finalEnglishDubLexicalApproval": false
+    },
+    {
+      "startWordIndex": 1096,
+      "endWordIndex": 1096,
+      "sourceTimeStartSeconds": 783.726,
+      "sourceTimeEndSeconds": 784.026,
+      "originalIndexedText": "suck?",
+      "proposedEffectiveWords": [
+        "so?"
+      ],
+      "lexicalEvidence": "Gojo's raw English utterance 'Is that suck?' is ungrammatical; original English Groq #5295 at 779–805s produces clipped 'Is that su-' before recoverable 'He's fast!' and episode script/translated subtitle context provides the conversational 'That so?' response. Original actor phonetics remain uncertain; speculative context repair only pending independent Pass2 actor-word validation.",
+      "decision": "PASS1_CONTEXTUAL_PHONETIC_REPAIR_UNCONFIRMED_ACTOR_ENDING_PENDING_PASS2",
+      "wordTimeStatus": "IMMUTABLE_WHISPERX_INDEX_AND_CLOCK"
     },
     {
       "startWordIndex": 1121,
@@ -746,6 +788,7 @@
     "2026-10-19 continued: original-dub source-window checks #5298 (#Riko exchange), #5299 (sea cucumber), #5300 ('edge back now') were real HTTP200; preserved unindexed hostage-line sidecar and added two lexical draft repairs, 42 total. No false Spring readiness.",
     "2026-10-19 continuation #5304 confirmed a previously unproposed likely actor phrase repair at original index816 'Gone'→'On' in 'On a lark'; full P03 Pass1/source-speech inventory and independent correcting Pass2 remain OPEN; scope probes #5303–#5306 must not be mistaken for actor-silent proof, notably generic 'I'm sorry' is suspicious in disjoint quiet gaps.",
     "2026-10-19 continuation: +4 conservative indexed canonical/phonetic proposals from actual original #1075 words: Kuroi's at210, scared at231, Satoru's at596 and Grinding at718. Original clocks/hashes intact; scene/acoustic Pass2 and actual full Pass1 still required. The other disputed Okinawa/Gojo exact phrasing remains unmodified pending scoped source results.",
-    "Exact sourceTimeStart/EndSeconds fields of the four new lexical proposals were corrected to the immutable original #1075 word times immediately in the same continuation; they are raw indexed source clocks, not new guessed timings."
+    "Exact sourceTimeStart/EndSeconds fields of the four new lexical proposals were corrected to the immutable original #1075 word times immediately in the same continuation; they are raw indexed source clocks, not new guessed timings.",
+    "2026-10-19 live original audio #5314/#5316 and earlier #5299/#5295 -> proposed span578–582 sea cucumber, index969 Where, index1096 so? (last only low confidence phonetic, not claimed actor verified). Raw hash and clocks intact. Original dub model #5315 corroborated 'Grinding ... training' so do not convert 'training' to 'draining' without actor evidence."
   ]
 }
