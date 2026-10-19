@@ -4,7 +4,7 @@
   "seasonNumber": 2,
   "episodeNumber": 3,
   "pass": 1,
-  "status": "IN_PROGRESS_P03_OWNER_CONFIRMED_2_OMISSIONS_FULL_INDEX_MATERIALIZATION_READY_FOR_CONTEXT_REVIEW_NO_PASS1_AUDIO_SIGNOFF",
+  "status": "IN_PROGRESS_P03_THREE_OWNER_APPROVED_DUB_SPANS_BATCH_AUDIT_IN_PROGRESS_NOT_READY",
   "claimedAt": "2026-10-06T10:16:00Z",
   "workflow": {
     "status": "WAITING_FOR_CAPTION_VALIDATION",
@@ -48,7 +48,8 @@
     "2026-10-20 user confirmed both exact Groq original-English-dub actress passages, including two repeated 'I love you too' utterances; no repeat owner ask.",
     "2026-10-20 reconstructed original immutable 1828 raw words from 16 chunks of #1075, validated all 56 source-indexed correction proposals against exact original indexed text, time envelopes and nonoverlap, materialized 1737 integration ranges into source-88-full-episode-integrated-effective-text-draft-v1.json. This is programmatic integration ONLY; reviewedWordCount stays ZERO until actual correction-integrated whole-episode lexical Pass1 is honestly performed. Independent correcting Pass2, Spring submit/READY and native P05 word timing NOT performed.",
     "2026-10-20 completed context-only chronological text-level review of 12 two-minute sections of the 1,828 source words, source actor sidecars, low-confidence unchanged tokens and acoustic comparison. This does not pass the user-locked true two-pass original actor lexical gate, so reviewedWordCount remains 0 and no Spring READY.",
-    "2026-10-20 #5329 medium.en original dubbed CPU HTTP200: 'He has a heavenly pact. Give me your physical prowess.' Confirms #5327 small.en at raw indices1121–1123 but original distil/Groq #5293/#5328 differs ('Give me new'). Active genuine lexical ambiguity localized ~799.75-800.25 original dub, keep as proposed not accepted. User's original two Riko/Kuroi disputes are settled."
+    "2026-10-20 #5329 medium.en original dubbed CPU HTTP200: 'He has a heavenly pact. Give me your physical prowess.' Confirms #5327 small.en at raw indices1121–1123 but original distil/Groq #5293/#5328 differs ('Give me new'). Active genuine lexical ambiguity localized ~799.75-800.25 original dub, keep as proposed not accepted. User's original two Riko/Kuroi disputes are settled.",
+    "2026-10-20 user confirms 'gifting him physical prowess.' as correct despite model disagreement, marked owner-approved original dub lexeme at indexes1121-1123. User requests all-blocker audit in one uninterrupted continuation and consolidated final list, not stopping repeatedly for one disputed phrase. Full audio-correction Pass1/Pass2 still pending, reviewedWordCount intentionally 0."
   ],
   "currentOwningIssue": 5277,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
@@ -162,6 +163,27 @@
       "sourceIssue": 5285,
       "acceptedRepeatedReplies": 2,
       "sidecar": "source-88-missed-kuroi-farewell-actor-dub-sidecar-v1.json"
+    },
+    {
+      "seconds": [
+        799.762,
+        800.284
+      ],
+      "rawIndexes": [
+        1121,
+        1123
+      ],
+      "originalText": "Give me new",
+      "userConfirmedCorrectText": "gifting him",
+      "spokenContext": "He has a heavenly pact gifting him physical prowess.",
+      "acousticConflictControls": [
+        5293,
+        5327,
+        5328,
+        5329
+      ],
+      "source": "User direct correction 2026-10-20",
+      "nativeWordTimings": "P05_PENDING_NO_ADDED_PER_WORD_CLOCKS"
     }
   ],
   "fullContextualTextReview": {
@@ -195,7 +217,7 @@
       "1320–1440s: ending song/credits quarantine and actual dubbed next-episode preview retained"
     ],
     "openActorLexicalConflicts": [
-      "799.7–800.3s Gojo heavenly pact phrase genuinely unresolved in original English dub: source distil-large-v3 + original Groq #5293/#5328 'Give me new'; distinct local CPU WhisperX small.en #5327 and medium.en #5329 'Give me your'; translated English subtitle 'gifting him' unproven as same original dub. Preserve original indexes 1121–1123 and optional draft, do not certify one exact actor wording from context alone.",
+      "RESOLVED BY DIRECT USER 2026-10-20: Gojo heavenly pact 799.762–800.284s original indexes 1121–1123 = 'gifting him' exactly; ASR alternatives #5293/#5327/#5328/#5329 preserved as historical conflict, no per-new-word native clocks; full-episode Pass1/Pass2 still outstanding.",
       "Potential actual Riko emotional hesitation around 1239–1249: retain repetition rather than suppress without acoustic certainty",
       "Some quiet source gaps cannot be proven to contain no speech from ASR omission alone"
     ],
