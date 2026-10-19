@@ -1,3 +1,14 @@
+## 2026-10-20 — OWNER VERIFIED the two remaining JJK S02E03 source88 original-English-dub exchanges; resume P03
+
+**Direct user audio-listening confirmation received in conversation:** The owner confirms **GROQ is correct for both sections**, resolving the two precise actor-English wording requests raised after the documented ASR comparison. Treat this as **USER-CONFIRMED ORIGINAL-DUB LEXICAL TEXT**, not a claim that the independent WhisperX models decoded it or that word-level audio alignment was completed.
+
+1. **01:23–01:28 (82.8–87.7s), Riko insisting on joining the Kuroi hostage exchange:** approved spoken dialogue: `I'm going to be part of this deal too! I still can't trust you two yet!` (Groq #5298). Raw immutable index 143 already records the trailing `yet.` near 87.43s: **do not duplicate** this existing token when representing the missing center utterance; use a separate missing-spoken-dialogue/source sidecar pending native caption timing.
+2. **17:38–17:49 (1058–1069s), Riko/Kuroi goodbye:** approved Groq #5285 complete wording: `Kuroi, I love you. I always have, and I always will. I love you too. I love you too.` User approved the Groq section, including the **two** `I love you too.` replies as the accepted lexical transcript. Groq #5288's clipped `Girl, I...` is a variant window/model artifact, **not** the selected canonical opening; preserve the original alternate model output in evidence. Speaker attribution/native per-word clocks require later selected-scene checks, not invented positions now.
+
+**Immediate next stage:** Continue existing original-source P03 Pass1 correcting and validating the 1,828 indexed WHISPER_X source records plus missing-utterance sidecars, then independent correction-integrated Pass2, then submit fingerprint-matched corrections via existing Spring verification API and independently confirm `READY` / zero ambiguous before P04 episode recap beat/story/series plan, scripts, P05 exact caption timings and P06 render. Preserve existing cached P02 proxy/audio/video, 56 non-overlap *proposed* indexed spans, immutable raw index/timestamp/source fingerprints, Episode2 four-part archive, and defer Episode2 Highlights. Owner approval **unblocks the two specified human lexical disputes but does not itself assert full transcript verification or READY**. No fresh paid GPU/whole-episode ASR and no YouTube writes. Latest source actual runtime status must be independently checked.
+
+---
+
 ## 2026-10-20 — User requested side-by-side verbatim ASR comparison for two remaining source88 dubbed actor windows (documentation-only)
 
 This turn **read actual prior original-English-dub control results** without rerunning ASR, creating footage or accepting disputed actor text. Latest active feature branch checked. All source observations derive from source88 original Yameii English dub; subtitle translations are NOT source-dub transcript evidence.
