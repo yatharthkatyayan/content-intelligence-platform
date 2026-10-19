@@ -161,10 +161,10 @@
     {
       "order": 9,
       "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 1271.8,
-      "sourceEndTimeSeconds": 1279.5,
-      "voiceoverText": "Now he turns defense into an attack, and Blue rips through everything the clones thought would protect them.",
-      "captionText": "Now he turns defense into an attack, and Blue rips through everything the clones thought would protect them.",
+      "sourceStartTimeSeconds": 1255.5,
+      "sourceEndTimeSeconds": 1268,
+      "voiceoverText": "Then Gojo stops playing defense. Blue twists the space around his opponent and drags everything toward the point he chooses.",
+      "captionText": "Then Gojo stops playing defense. Blue twists the space around his opponent and drags everything toward the point he chooses.",
       "captionStyle": "EMPHASIS",
       "visual": {
         "type": "VIDEO",
@@ -177,7 +177,7 @@
     {
       "order": 10,
       "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 1279.5,
+      "sourceStartTimeSeconds": 1274.9,
       "sourceEndTimeSeconds": 1293.3,
       "voiceoverText": "He even announces an attempt at Red, the reverse cursed technique that would take this to a different level.",
       "captionText": "He even announces an attempt at Red, the reverse cursed technique that would take this to a different level.",
