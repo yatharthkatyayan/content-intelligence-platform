@@ -70,6 +70,29 @@ class GroqTranscriberTest(unittest.TestCase):
         self.assertIn(b"whisper-large-v3", captured["request"].data)
         self.assertIn(b"timestamp_granularities[]", captured["request"].data)
 
+    def test_context_prompt_is_sent_only_when_opted_in(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            audio = Path(temp_dir) / "window.wav"
+            audio.write_bytes(b"RIFFtest")
+            captured = {}
+
+            def fake_urlopen(request, timeout):
+                captured["request"] = request
+                return _FakeResponse({
+                    "language": "en", "text": "Some dialogue",
+                    "words": [{"word": "Some", "start": 0.1, "end": 0.3}],
+                })
+
+            with patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}, clear=False), \\
+                    patch("app.groq_transcriber.urlopen", side_effect=fake_urlopen):
+                groq_transcriber.transcribe_aligned(
+                    audio, "en", context_prompt="Gojo, Riko Amanai, English-dub school classmates."
+                )
+            self.assertIn(b'name="prompt"', captured["request"].data)
+            self.assertIn(b"Gojo, Riko Amanai", captured["request"].data)
+            with self.assertRaisesRegex(ValueError, "Groq context prompt"):
+                groq_transcriber.transcribe_aligned(audio, "en", context_prompt="x" * 481)
+
     def test_missing_api_key_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             audio = Path(temp_dir) / "window.wav"
