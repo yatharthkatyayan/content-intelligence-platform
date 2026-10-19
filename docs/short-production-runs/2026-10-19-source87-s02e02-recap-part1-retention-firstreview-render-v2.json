@@ -1,0 +1,226 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "outputName": "source87-jjk-s02e02-recap-part1-toji-first-2sec-real-face-retention-v2.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "recapPartNumber": 1,
+  "recapTotalParts": 4,
+  "recapSeriesTitle": "JJK RECAP",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 132.7,
+      "sourceEndTimeSeconds": 142.8,
+      "voiceoverText": "The sorcerer killer was already planning around Gojo. Not because Gojo was weak. Because attacking him directly would be stupid.",
+      "captionText": "The sorcerer killer was already planning around Gojo. Not because Gojo was weak. Because attacking him directly would be stupid.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.36
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 42,
+      "sourceEndTimeSeconds": 56,
+      "voiceoverText": "Rewind. Q's first attacker is already begging to be spared. It's not exactly how you'd expect an elite sorcerer mission to start.",
+      "captionText": "Rewind. Q's first attacker is already begging to be spared. It's not exactly how you'd expect an elite sorcerer mission to start.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.61
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 59,
+      "sourceEndTimeSeconds": 71,
+      "voiceoverText": "He even offers to quit being a curse user. That is what happens when you pick a fight without checking the power rankings.",
+      "captionText": "He even offers to quit being a curse user. That is what happens when you pick a fight without checking the power rankings.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.6
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 73.5,
+      "sourceEndTimeSeconds": 84,
+      "voiceoverText": "Geto looks completely unfazed, and a photo of Gojo barely selling the emergency says everything about how strong this pair is.",
+      "captionText": "Geto looks completely unfazed, and a photo of Gojo barely selling the emergency says everything about how strong this pair is.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.55
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 91.8,
+      "sourceEndTimeSeconds": 111,
+      "voiceoverText": "Toji is at the boat races, treating real people's lives like another bet. He already has a much bigger gamble in mind.",
+      "captionText": "Toji is at the boat races, treating real people's lives like another bet. He already has a much bigger gamble in mind.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 122.5,
+      "sourceEndTimeSeconds": 135,
+      "voiceoverText": "His contact asks for results. Toji knows Gojo has the Six Eyes and Limitless. Charging at him fresh isn't a plan.",
+      "captionText": "His contact asks for results. Toji knows Gojo has the Six Eyes and Limitless. Charging at him fresh isn't a plan.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 145,
+      "sourceEndTimeSeconds": 155.7,
+      "voiceoverText": "So he plans to wear Gojo down with other people's mistakes. Send enough attackers, and even the strongest escort has to stay alert.",
+      "captionText": "So he plans to wear Gojo down with other people's mistakes. Send enough attackers, and even the strongest escort has to stay alert.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.37
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 156.9,
+      "sourceEndTimeSeconds": 169.5,
+      "voiceoverText": "Toji talks about getting his money back through the races. But the dangerous bet is how long he can keep Gojo busy.",
+      "captionText": "Toji talks about getting his money back through the races. But the dangerous bet is how long he can keep Gojo busy.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 174,
+      "sourceEndTimeSeconds": 185,
+      "voiceoverText": "Then he gets asked about Megumi. Toji's response is so casual it tells you exactly how detached he is.",
+      "captionText": "Then he gets asked about Megumi. Toji's response is so casual it tells you exactly how detached he is.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.45
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 269.5,
+      "sourceEndTimeSeconds": 278.5,
+      "voiceoverText": "Meanwhile the escort finally meets the Star Plasma Vessel. It's an awkward introduction, and that girl's temper is already on full display.",
+      "captionText": "Meanwhile the escort finally meets the Star Plasma Vessel. It's an awkward introduction, and that girl's temper is already on full display.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 294,
+      "sourceEndTimeSeconds": 307,
+      "voiceoverText": "And that vessel is Riko Amanai. She has a lot more personality than anyone in charge of this mission was prepared for.",
+      "captionText": "And that vessel is Riko Amanai. She has a lot more personality than anyone in charge of this mission was prepared for.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 307.1,
+      "sourceEndTimeSeconds": 321.5,
+      "voiceoverText": "Gojo tries to understand her; Riko immediately makes it clear she won't politely play the helpless princess.",
+      "captionText": "Gojo tries to understand her; Riko immediately makes it clear she won't politely play the helpless princess.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 341,
+      "sourceEndTimeSeconds": 352,
+      "voiceoverText": "Protecting Riko already looks exhausting. And Toji hasn't even started his real strategy. Part two is where the price gets dangerous.",
+      "captionText": "Protecting Riko already looks exhausting. And Toji hasn't even started his real strategy. Part two is where the price gets dangerous.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
