@@ -782,8 +782,8 @@
         "mean,",
         "how?"
       ],
-      "decision": "PASS1_SOURCE_DUB_OVERLAP_REPAIR_PENDING_PASS2_ACTOR_STUTTER",
-      "lexicalEvidence": "Original WHISPER_X 'What What do you mean? mean how?' with actual overlapping duplicate 1710/1711 and 1714/1715, original stream scoped Groq #5297 'How? What do you mean, how?'. Retains independent 'How?' raw index1709 and correct canonical end; exact natural first word reiteration/stutter still Pass2 uncertainty.",
+      "decision": "PASS1_SOURCE_ORIGINAL_DUB_GROQ_AND_SMALL_EN_CORROBORATED_DEDUPLICATION_PASS2_OPEN",
+      "lexicalEvidence": "Original WHISPER_X 'What What do you mean? mean how?' with actual overlapping duplicate 1710/1711 and 1714/1715, original stream scoped Groq #5297 'How? What do you mean, how?'. Retains independent 'How?' raw index1709 and correct canonical end; exact natural first word reiteration/stutter still Pass2 uncertainty. | 2026-10-20 original English-dub CPU WHISPER_X small.en independent #5336 scoped1295–1313 HTTP200 says 'How were you able to get to this place? How? What do you mean how? Oh, I get what you're asking me. Satoru Gojo tried stopping me, so I had to kill him.' Corroborates independent GROQ original dub #5297 one 'How?' then one 'What do you mean, how?' sequence. Raw1710-1716 duplicate 'What What ... mean? mean how?' is overlapping decoder rather than evidence of doubled actual utterance. Preserve distinct preceding raw index1709 'How?' once.",
       "wordTimeStatus": "ORIGINAL_INDEX_ENVELOPE_NO_NEW_PER_WORD_TIMES",
       "finalEnglishDubLexicalApproval": false
     },
@@ -866,7 +866,7 @@
     },
     "Original Gojo nonindexed actor lines 'He's fast!' ~790s and 'I can't imagine anyone who knows my technique coming without a plan' before 838s: lexical candidate source88 missing-Gojo-fight sidecar, need independent pass2 and native P05 timing.",
     "Original 480–570s gap scoped Groq outputs 'Thank you' credit artifacts, not admissible actor words nor proof no dialogue (#5291,#5292).",
-    "At Riko tearful 1239–1249s original raw first partial 'I don't want to' followed by 5-second pause and later full 'I don't want to go'; scoped #5294 collapses to one. DO NOT suppress without actor original-audio corroboration.",
+    "SOURCE-RECONCILED FIRST FRAGMENT: 2026-10-20 original dubbed small.en #5335 independently hears 'I don't want to' at 1237–1254, matching initial raw1655–1658. Preserve it; larger #5294 omits this fragment, not proof false ASR. Whether 'Everyone.' at1245s is actor speech requires separate source evidence.",
     "RESOLVED BY USER ORIGINAL DUB WORDING (2026-10-20): Riko ~82.85-87.43s exact Groq #5298 line accepted, deduplicate raw indexed 143 'yet.'; native selected-scene word timing remains P05.",
     "Okinawa 377–379s native actor beach line 'There's a sea cucumber!' from original #5299 vs corrupt raw 'It's a CQaeda! Chucat butter!'; need original utterance/possible repeat or multiple speakers verification before deciding whether to suppress raw indexes578–582.",
     "Riko original emotional speech 1239–1248 contains acoustic pauses; #5294 collapses repetitions. Need independent verification before removing possible original performance."
@@ -892,7 +892,8 @@
     "2026-10-20 owner approved two original English-dub missing-utterance sidecars, corrected old exact-human-lexical-blocker statement; full 1828 indexed integrated draft constructed, 56 proposed edits index/time/text validated, no fake 2-pass READY.",
     "2026-10-20 short source88 original dub two acoustic models #5327 small.en and #5328 short no-context large-v3 do NOT independently confirm edited index1121–1123 'gifting him', so retained explicitly as PROPOSED rather than source-certified. Medium.en narrower #5329 pending. No P03 READY.",
     "2026-10-20 source original medium.en #5329 HTTP200 'Give me your physical prowess', agrees small.en #5327; source Groq #5293 and #5328 and distil large disagree 'Give me new'. Three original tokens 1121–1123 ~799.76-800.28 remain genuine ambiguous actor phonetics, 56-slot draft maintained without transcript override. No pointless identical paid or full ASR repeat. User-confirmed Riko/Kuroi dialogs remain settled.",
-    "2026-10-20: OWNER EXPLICITLY APPROVED index1121-1123 as 'gifting him' (phrase 'gifting him physical prowess.'); overrides model vote for lexical text, retains acoustic divergence provenance; exact native clocks deferred P05. User instructs continuous blocker sweep, no serial stop/ask per one short phrase, report consolidated list only at end."
+    "2026-10-20: OWNER EXPLICITLY APPROVED index1121-1123 as 'gifting him' (phrase 'gifting him physical prowess.'); overrides model vote for lexical text, retains acoustic divergence provenance; exact native clocks deferred P05. User instructs continuous blocker sweep, no serial stop/ask per one short phrase, report consolidated list only at end.",
+    "2026-10-20 #5336 original English small.en independently corroborates #5297 actor phrasing and deduplicates original raw1710–1716; separate raw1709 How? retained. #5335 independent CPU Riko 1237–1254 explicitly detects first emotional 'I don't want to' fragment: preserve original hesitation at raw1655–1658 despite #5294 broader Groq omission. P03 two complete passes still open."
   ],
   "userConfirmedOriginalDubOmissions": [
     {
