@@ -1,3 +1,5 @@
+> **NEWER DECISION 2026-10-19:** The 2D benchmark and actual-video analysis below remain valid, but user explicitly **reset Google Flow creative production across future films**. This Film01-specific story/prompt/script timeline is not automatically active. Use [clean-slate cross-film baseline](2026-10-19-google-flow-clean-slate-cinematic-2d-baseline.md) as current source of truth; retain this file as empirical visual evidence. No new generation has occurred.
+
 # Film01 — LOCKED reference-accurate 2D shape-animation art direction (2026-10-19)
 
 ## Owner instruction and priority
