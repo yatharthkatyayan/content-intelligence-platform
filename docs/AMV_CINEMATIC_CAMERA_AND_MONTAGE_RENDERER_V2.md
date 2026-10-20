@@ -1,0 +1,119 @@
+# AMV cinematic square renderer V2 — implementation and validation ledger
+
+**Date:** 2026-10-20. **Status:** source code and regression tests committed on `feature/amv-cinematic-camera-montage-20261020`; isolated equivalent FFmpeg filtergraph smoke-tested, **not deployed to the owner's Windows media worker, not run on a real anime episode and not an approved final AMV output**. Every unverified gate is recorded below. No existing V7/V8 or recap MP4 is altered.
+
+## Why this change exists / accepted source
+
+The owner approved Geto V7's coherent pacing but asked whether we had real subject pans, zooms, push-ins and multi-shot visual rhythm. The truthful [V7/V8 as-built audit](short-production-runs/2026-10-20-v7-v8-actual-camera-motion-capability-audit.md) showed **one 1.06× push-in / 14 scenes, 13 static crop settings, zero programmed pans or reaction inserts**. Source86 prior episodic recap Shorts used 45 narrator-over-source static square scenes. Current owner intent: new Highlight/Recap Shorts show only main events, start with original dub/action or a concise narrator hook, retain original native acting at 1×, use narrator for short connective gaps, deliberately select source-true cuts and reactions, and use a **single global `PREMIUM_SDR_BOLD` grade**. See [recap contract](RECAP_SHORTS_AMV_RETENTION_AND_SOURCE_VOICE_CONTRACT.md) and [canonical cross-format policy](SOURCE_FIRST_NATIVE_AUDIO_AND_EDITORIAL_RETENTION_CONTRACT.md).
+
+## Prior implementation/history inspected first
+
+- Latest relevant owner source branch `feature/engagement-bait-cross-episode-render`, HEAD at implementation branch fork `e4396b150c323a07c6b7a03256efb75de11fd3b8`; stale `main` was NOT the starting source. Read `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, P05/P06, `docs/PHASE_RULES/OPERATIONS_AND_CONTROL_SAFETY.md`, source86 actual four-recap media audit, accepted Geto V7 geometry/actor frames, V8 all-BOLD job/receipt and [issue #5447](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5447).
+- Reused the existing FFmpeg `_cover_crop_filter`, subtitle-safe `_apply_creative_finish_and_caption`, verified native-dialogue `PLAY_SOURCE`, native 1080-square CAS018 and source-audio reaction-overlay machinery. Reused/extended existing `test_visual_camera_motion.py`/ `test_creative_renderer.py` precedent rather than building a new separate renderer/queue.
+- Project hosted CI is `workflow_dispatch` only because of cost policy; no automatic run/deployment or YouTube write was requested. Preserved original self-contained Java scene timing and DB-backed serial media worker architecture.
+
+## Exact edited paths and opt-in API
+
+**Production:** `media-worker/app/main.py`.
+**New regression suite:** `media-worker/app/test_amv_cinematic_editor.py` (16 specific behavioral tests staged, not independently executed against the full repository environment in this chat).
+
+### 1. Smooth subject-bound 1080-square source VIDEO pans
+
+Existing `CreativeVisual` gains optional `focusEndX` (normalized 0–1) for a true `COVER_CROP` `PAN_LEFT` or `PAN_RIGHT`. A scene may now set:
+
+```json
+{
+  "type": "PLAY_SOURCE",
+  "sourceStartTimeSeconds": 100.0,
+  "sourceEndTimeSeconds": 104.0,
+  "visual": {
+    "type": "VIDEO",
+    "framing": "COVER_CROP",
+    "motion": "PAN_RIGHT",
+    "focusX": 0.35,
+    "focusEndX": 0.52
+  }
+}
+```
+
+- Uses smoothstep easing `u*u*(3-2*u)` over **actual scene duration**, with direct scaled full-bleed source crop and no FIT_BLUR. Pan is limited to source-true `focusX→focusEndX` directional displacement `<=0.35` normalized frame units. No pan claims on unrelated `SQUARE_CINEMA`; portrait old pan branch remains intact.
+- The existing `PUSH_IN/PULL_OUT` using bounded `zoomScale>1.0` remains backward-compatible. No source footage speed or native dubbed audio clocks changed.
+- Focus fields are editorial source-truth inputs; **no new face/subject-detection inference** or automatic true body tracking. The director must inspect source at start/mid/end for subject safety.
+
+### 2. Independent selected source shots under ONE creator narration/caption track
+
+An opt-in `NARRATION_OVER_SOURCE` scene may now include 2–8 `narrationVideoBeats` (bounded to its source window), each an exact approved source clip with camera treatment:
+
+```json
+{
+  "type": "NARRATION_OVER_SOURCE",
+  "sourceStartTimeSeconds": 110.0,
+  "sourceEndTimeSeconds": 135.0,
+  "voiceoverText": "The enemies regrouped. Then his expression changed.",
+  "captionText": "The enemies regrouped. Then his expression changed.",
+  "visual": {
+    "type": "VIDEO",
+    "framing": "COVER_CROP",
+    "motion": "STATIC"
+  },
+  "narrationVideoBeats": [
+    {
+      "sourceStartTimeSeconds": 110.5,
+      "sourceEndTimeSeconds": 112.0,
+      "motion": "PAN_RIGHT",
+      "focusX": 0.35,
+      "focusEndX": 0.52
+    },
+    {
+      "sourceStartTimeSeconds": 120.0,
+      "sourceEndTimeSeconds": 122.0,
+      "motion": "PUSH_IN",
+      "focusX": 0.55,
+      "zoomScale": 1.06
+    }
+  ]
+}
+```
+
+*Illustrative structural example ONLY* (not a full valid request; actual TTS and beat duration need review). Selected source clips are individually fast-seeked, played at native speed with **source audio excluded**, independently `COVER_CROP` graded/framed, cut together with FFmpeg concat and aligned to one **measured Kokoro narration** track with one original caption file. All beat durations combined must differ by at most 1.25s from measured voice audio: no source loop, no 1× speech speeding, and only short last-frame hold or final video trim to fit creator-voice clock. Source beats must be source-chronological within the authorized scene envelope; 0.25–12s each and <=40s total. Explicit failure on a gross TTS/visual timing mismatch instead of pretending continuity.
+
+**Important compatibility fix:** generic source-boundary padding/overlap normalization skips montage-scene envelopes, because an envelope does NOT represent one continuous moving source clip. Otherwise the old normalizer could wrongly trim selected beats or suppress following real original-audio anchors.
+
+**Request gates:** a montage requires native-square `NATIVE_SQUARE_1080` or `NATIVE_SQUARE_1080_CAS018`, `videoFramingPolicy=SCENE` or `COVER_CROP`, `visual.framing=COVER_CROP`, and cannot combine with legacy `videoShotEdits` for that scene. This is opt-in; a scene without `narrationVideoBeats` renders through its untouched legacy path.
+
+### 3. Real full-bleed square reaction insert under untouched original dub
+
+`videoReactionInserts` now permits independent source-true VIDEO reaction inserts (one per `PLAY_SOURCE` scene; up to eight total across different scenes) that set `framing=COVER_CROP`, explicit `focusX` and optional `PAN_LEFT/PAN_RIGHT/PUSH_IN/PULL_OUT`. The existing reaction compositor continues to take original actor audio **only from input 0**, preserves verified captions, and overlays source VIDEO from input 1 for one prevalidated 0.2–6s original-source-timed interval. As with montage/pan, this does not infer the reaction automatically. Existing legacy `PORTRAIT_CENTER` response shape remains valid.
+
+```json
+{
+  "sceneOrder": 2,
+  "destinationStartTimeSeconds": 104.5,
+  "destinationEndTimeSeconds": 105.7,
+  "visualSourceStartTimeSeconds": 99.0,
+  "framing": "COVER_CROP",
+  "motion": "PAN_LEFT",
+  "focusX": 0.60,
+  "focusEndX": 0.45
+}
+```
+
+An insert is sourced from the same authoritative scene VIDEO backing file; do not use another episode without a new constrained source identity contract. This JSON is an example list ITEM, not an entire render request. Validate source identity, speaker/reaction honesty and native dialogue at boundaries before production.
+
+### 4. Whole-film look and legacy safety
+
+For new AMVs/recaps set root `pictureGrade="PREMIUM_SDR_BOLD"` and **omit** per-scene pictureGrade overrides; the worker still supports older manifests' intentional per-scene grades, preserving V7 and V8. The actual `NATIVE_SQUARE_1080_CAS018` profile applies its CAS sharpening after grade, before ASS captions. `PLAY_SOURCE` continues to map 1× original audio with source word-aligned white captions; `NARRATION_OVER_SOURCE` only maps one generated narration track with matching creator ASS captions. Other portrait/image/freeze paths remain unchanged.
+
+## Validation performed vs not performed
+
+- **Repository source committed:** yes; feature branch has new worker code + 16 targeted regression cases. Static readback confirms pan propagation through source scene, narration legacy and source-camera filter, explicit validation and new narration route.
+- **Actual equivalent isolated FFmpeg smoke tests in local execution container:** **PASS.** Generated original 640×360 H.264/AAC moving source plus synthetic tones, authored two 1.0s source subclips; applied pan/crop then zoom/crop, FFmpeg concat + CAS018 + ASS caption burn, mapped only 440Hz creator-audio input. `ffprobe` independently returned 320×320 / 48 video frames at 24fps / 2.000s / audio present. Separate synthetic original-audio reaction overlay passed: 320×320 / 2.000s / audio preserved from source input. **Smoke size is 320-square, not a real 1080-square worker host output**; the actual production code uses the 1080-square profile.
+- **Full repository Python suite (`python -m unittest ...`)**: NOT RUN here. The connected Windows/GPU media worker runtime and its repository checkout weren't exposed to this chat's container, and repo-hosted workflows are manual-only; do not misstate that as tests passing.
+- **Compile/start/health gate in real deployed worker**: NOT RUN. The running service still uses its currently deployed baseline until a separately controlled update. No rerender request, source episode GPU processing or automatically generated film submitted.
+- **Performance, full source-dub audio comparison, phone-scale output and YouTube retention**: NOT VALIDATED; require a bounded representative local validation run using the existing source fingerprint/cache and actual rendered audio/frames. No copyright clearance inferred.
+
+## Exact next technical verification gate
+
+With explicit owner-directed continuation/deployment, run the local worker repo's `python -m unittest app.test_amv_cinematic_editor app.test_visual_camera_motion app.test_creative_renderer app.test_picture_grading` from the `media-worker` directory, then compile `app/main.py`, validate the local worker health and execute **one** small, new uniquely named, nonpublication native-square smoke render featuring a source-dub line, full-bleed pan, a muted two-shot narration bridge, and one full-bleed video-only reaction insert. Independently inspect real output first/mid/end decoded frames (actor focus and pan movement), no FIT_BLUR, voice/caption alignment, original audio handoff, AAC timing, loudness, duration, and uniform BOLD. Do not replace V7/V8 or any accepted recap or restart episode ASR.
+
+Current implementation is a **usable opt-in camera/editing infrastructure change**, not automatic AI camera-shot selection. Follow-up P04/P05 integration should have editorial AI emit source-approved focusStart/End and exact montage beat ranges; Java/source-grounding owns source fingerprint/region/timeline invariants before sending media worker JSON.
