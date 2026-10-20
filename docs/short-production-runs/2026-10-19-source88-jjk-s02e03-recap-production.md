@@ -1,3 +1,9 @@
+### 2026-10-20 — Third scoped CPU original-source gap check #5354 terminal
+
+[#5354](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5354) now actual HTTP200 original-dub `medium.en` source1287–1299s: `Job's done. You're free to go now. Bye. How were you able to get to this place?` (17 tokens). Independent audio model mirrors original indexed Toji/Geto dialogue raw source1287–1291.75s and1297–1299s; no independently recovered new actor sentence in raw1291.753–1297.057s gap, **but does not positively establish that every SFX, reaction or indistinct actor syllable in that interval was silent**. Preserve original clocks, no indexed correction/change. Together with #5352 and #5353, all three novel short probes are now terminal with matching indexed outer dialogue and no newly established omitted actor sentence. Reuse these results in full contextual Pass1/independent Pass2, not a fresh transcription duplicate.
+
+---
+
 ## 2026-10-20 — PRIOR SUCCESSFUL EPISODE METHODS CHECKED: correction to the blocker assessment
 
 The owner asked whether older episodes were truly checked; the earlier turn only read their high-level roadmap/phase descriptions, **not** the actual final accepted source87/94/95 ledgers/submission files. Completed that missing examination, including source87 actual 2,540-word P03 Pass1/Pass2 and181-span Spring accepted submission with no dubbed CC and no ChatGPT direct listening; source94 1,877 words/123 spans without direct audio; source95 1,925 words/119 spans with its own true English dubbed CC (which source88 lacks). All three used two evidence-based contextual original-index review passes, actual source dub diagnostics and final Spring READY; source87 is closest Season2 matched precedent. Saved [detailed source88 prior-method comparison and corrected execution contract](../transcript-verification/source-88-p03-prior-successful-episode-method-comparison-2026-10-20.md).
