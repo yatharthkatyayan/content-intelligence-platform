@@ -655,8 +655,8 @@
   "scenes": [
     {
       "type": "PLAY_SOURCE",
-      "sourceStartTimeSeconds": 1243.701,
-      "sourceEndTimeSeconds": 1250.9,
+      "sourceStartTimeSeconds": 1125.264,
+      "sourceEndTimeSeconds": 1128.95,
       "visual": {
         "type": "VIDEO",
         "framing": "COVER_CROP",
@@ -682,18 +682,6 @@
     },
     {
       "type": "PLAY_SOURCE",
-      "sourceStartTimeSeconds": 1125.264,
-      "sourceEndTimeSeconds": 1128.95,
-      "visual": {
-        "type": "VIDEO",
-        "framing": "COVER_CROP",
-        "motion": "STATIC",
-        "focusX": 0.5
-      },
-      "order": 2
-    },
-    {
-      "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 1155.125,
       "sourceEndTimeSeconds": 1167.371,
       "visual": {
@@ -702,7 +690,7 @@
         "motion": "STATIC",
         "focusX": 0.49
       },
-      "order": 3
+      "order": 2
     },
     {
       "type": "NARRATION_OVER_SOURCE",
@@ -717,7 +705,7 @@
       "voiceoverText": "For the first time, she could admit what she really wanted.",
       "captionText": "For the first time, she could admit what she really wanted.",
       "captionStyle": "NORMAL",
-      "order": 4
+      "order": 3
     },
     {
       "type": "PLAY_SOURCE",
@@ -729,7 +717,7 @@
         "motion": "STATIC",
         "focusX": 0.49
       },
-      "order": 5
+      "order": 4
     }
   ]
 }
