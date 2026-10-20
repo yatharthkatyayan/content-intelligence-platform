@@ -2986,6 +2986,41 @@ class ContentControlAgentTest(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 app.command_to_call(action, {"repoFile": path})
 
+
+    @patch.object(app, "repo_file_json")
+    def test_episode_highlight_archive_source_only_and_no_extra_final_copy(self, repo_file):
+        payload = {
+            "animeTitle": "JJK", "season": 2, "episode": 3,
+            "sourceContentId": 88,
+            "collectionRevision": "source88-jjk-s02e03-highlights-r1",
+            "files": [
+                {"highlightNumber": n,
+                 "fileName": f"source88-jjk-s02e03-highlight-{n:02d}-real-amv.mp4",
+                 "expectedSha256": "a" * 64}
+                for n in range(1, 5)
+            ],
+        }
+        repo_file.return_value = payload
+        action = "media.episode-highlight-archive"
+        self.assertIn(action, app.MUTATING_ACTIONS)
+        self.assertNotIn(action, app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        call = app.command_to_call(
+            action,
+            {"repoFile": "docs/short-production-runs/source88-highlights-qa-archive-v1.json"},
+        )
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith("/api/v1/media/episode-highlight/archive"))
+        self.assertEqual(payload, call.body)
+        for invalid_path in ("../../secrets.json", "docs/short-production-runs/evil.py",
+                             "https://example.com/manifest.json"):
+            with self.subTest(path=invalid_path), self.assertRaises(ValueError):
+                app.command_to_call(action, {"repoFile": invalid_path})
+        repo_file.return_value = dict(payload, destination="generated/final")
+        with self.assertRaises(ValueError):
+            app.command_to_call(action, {
+                "repoFile": "docs/short-production-runs/source88-highlights-qa-archive-v1.json"
+            })
+
     @patch("app.endpoint_request")
     def test_sendai_recap_archive_is_no_arg_local_write_without_analytics(
         self, request,
