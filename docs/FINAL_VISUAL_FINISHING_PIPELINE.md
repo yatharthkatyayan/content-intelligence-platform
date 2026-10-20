@@ -1,3 +1,5 @@
+> **2026-10-20 PERMANENT NEW AMV-QUALITY CROSS-REFERENCE:** The older 2026-10-15 scene-vibrancy A/B requirement is **still binding** and now paired with exact source-verified **visual-beat** selection, actor-first hard cuts, safe 1:1 push/pan engineering, low-information >4s challenge / >5s default FAIL, first-second hook, authentic source/VO-caption preservation and full finished-video QA. Read the full [AMV Shorts pacing and cinematic-grade contract](AMV_SHORTS_EDITORIAL_PACING_AND_VISUAL_FINISHING_CONTRACT.md) and physical [JJK source86 frame audit](short-production-runs/2026-10-20-source86-episode1-recap-amv-pacing-grading-visual-audit.md) before choosing new visual looks or approving a future Short. RICH/BOLD/VIVID labels do not prove perceptual improvement. The native-square STATIC restriction is real; documentation cannot implement a missing square zoom, pan or one-VO source montage. Preserve source86 previously accepted renders unchanged.
+
 # Final Visual Finishing Pipeline
 
 ## 2026-10-15 — BINDING USER FINISHING REQUIREMENT: scene grades must visibly improve vibrancy (source119 v5.5 independent viewer review)
