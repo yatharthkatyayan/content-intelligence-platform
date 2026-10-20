@@ -2017,8 +2017,8 @@
   "reviewMethod": "Read full immutable raw transcript in 15 chronological 100s sections; independently read actual source-matched full Groq English dub 2075 words #5377, algorithmically checked 107 differential spans, manually selected only anchored actor/orthographic repairs and physically checked source original opening/end theme frames #5379/#5380. No Japanese-translated subtitle used as exact English dub. Uncertain lexemes awaiting bounded CPU probes are NOT force-corrected.",
   "sourceOriginalGroqControlIssue": 5377,
   "previousSuccessSource87And88": true,
-  "correctionProposalCount": 36,
-  "originalIndexedWordsAltered": 115,
+  "correctionProposalCount": 37,
+  "originalIndexedWordsAltered": 116,
   "sourceActorNonIndexedSidecars": [
     {
       "sourceSeconds": [
@@ -2085,8 +2085,8 @@
         513,
         525
       ],
-      "status": "SOURCE_ACTOR_NAME_AND_REFERENT_PENDING",
-      "evidence": "Original raw and source Groq both 'named my cursed spirit Megami', canon son is Megumi. Original CPU #5382 pending; do not create false actor sentence from fan script."
+      "status": "ACTUAL_ENGLISH_DUB_WORDING_PRESERVED; PROPER_NAME_MEGUMI_FIXED",
+      "evidence": "Independent same-source CPU medium.en #5382 + Groq #5377 agree actual dubbed 'I named my cursed spirit Megami'; contemporaneous original English dub discussion confirms awkward dub reference to 'cursed spirit' despite lore's son Megumi. Correct written proper name only; preserve actor expression; not native new time."
     },
     {
       "range": [
@@ -3644,7 +3644,7 @@
     },
     {
       "startWordIndex": 625,
-      "endWordIndex": 678,
+      "endWordIndex": 667,
       "originalWords": [
         "But,",
         "even",
@@ -3688,18 +3688,7 @@
         "named",
         "my",
         "cursed",
-        "spirit,",
-        "Megami.",
-        "Go",
-        "on",
-        "now.",
-        "The",
-        "corpse",
-        "of",
-        "the",
-        "star",
-        "plasma",
-        "vessel,"
+        "spirit,"
       ],
       "proposedVerifiedWords": [
         "But,",
@@ -3744,8 +3733,44 @@
         "named",
         "my",
         "cursed",
-        "spirit,",
-        "Megami.",
+        "spirit,"
+      ],
+      "classification": "PASS1_CONTEXTUAL_UNCHANGED_NO_NEW_SOURCE_BACKED_CORRECTION",
+      "reason": "Compared original actor WhisperX against 100-second whole episode original English transcript context, full independently decoded same-source English dubbed Groq #5377, and source proxy; where neither grounded original model nor canonical name establishes a safe lexical correction, retain raw original indexed actor hypothesis without claiming direct source listening."
+    },
+    {
+      "startWordIndex": 668,
+      "endWordIndex": 668,
+      "originalWords": [
+        "Megami."
+      ],
+      "proposedVerifiedWords": [
+        "Megumi."
+      ],
+      "classification": "P03_ORIGINAL_DUB_PROPER_NAME_ONLY_LORE_DISCREPANCY_PRESERVED",
+      "reason": "Source English-dub original WhisperX #5374, original English dub full Groq #5377, and CPU medium #5382 all acoustically recognize 'I named my cursed spirit Megami', while Geto/Toji character name is canonical 'Megumi'. Keep actual English dub 'my cursed spirit' despite its lore inconsistency; NEVER replace actor words with translated Japanese subtitle 'I named him Megumi'. Real contemporaneous dub viewer also independently noted this dub mistranslation (reddit.com/r/Animedubs 2023 Episode4 discussion). Name written form Megumi only.",
+      "sourceEnvelopeSeconds": [
+        523.6,
+        523.93
+      ],
+      "nativeWordTimeStatus": "ORIGINAL_RAW_NAME_INDEX_CLOCK_ONLY"
+    },
+    {
+      "startWordIndex": 669,
+      "endWordIndex": 678,
+      "originalWords": [
+        "Go",
+        "on",
+        "now.",
+        "The",
+        "corpse",
+        "of",
+        "the",
+        "star",
+        "plasma",
+        "vessel,"
+      ],
+      "proposedVerifiedWords": [
         "Go",
         "on",
         "now.",
