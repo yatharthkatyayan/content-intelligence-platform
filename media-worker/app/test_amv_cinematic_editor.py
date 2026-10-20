@@ -217,6 +217,65 @@ class AmvCinematicEditorTest(unittest.TestCase):
         with self.assertRaises(HTTPException):
             main.validate_creative_scene(scene)
 
+    def test_full_bleed_square_reaction_preserves_original_actor_audio(self):
+        from app.main import SourceVideoReactionInsert
+        scene = CreativeScene(
+            order=0,
+            type="PLAY_SOURCE",
+            sourceStartTimeSeconds=4.0,
+            sourceEndTimeSeconds=8.0,
+            visual=CreativeVisual(
+                type="VIDEO", framing="COVER_CROP", focusX=0.50,
+            ),
+        )
+        insert = SourceVideoReactionInsert(
+            sceneOrder=0,
+            destinationStartTimeSeconds=5.0,
+            destinationEndTimeSeconds=6.0,
+            visualSourceStartTimeSeconds=1.0,
+            framing="COVER_CROP",
+            motion="PAN_LEFT",
+            focusX=0.62,
+            focusEndX=0.45,
+        )
+        self.assertAlmostEqual(
+            1.0, main._validate_original_audio_reaction_insert(scene, insert),
+        )
+        with patch.object(main, "run_command") as runner:
+            main.render_play_source_scene(
+                Path("/tmp/episode.mkv"), scene,
+                Path("/tmp/out.mp4"), Path("/tmp"),
+                video_framing_policy="SCENE",
+                render_profile="NATIVE_SQUARE_1080_CAS018",
+                picture_grade="PREMIUM_SDR_BOLD",
+                video_reaction_inserts=[insert],
+            )
+        cmd = runner.call_args.args[0]
+        graph = cmd[cmd.index("-filter_complex") + 1]
+        self.assertIn("crop=1080:1080", graph)
+        self.assertIn("t/1.000000", graph)
+        self.assertIn("reaction-composite", graph)
+        self.assertNotIn("boxblur", graph)
+        self.assertEqual("0:a:0?", cmd[cmd.index("-af") - 1])
+
+    def test_reaction_requires_verified_focal_x_in_square(self):
+        from app.main import SourceVideoReactionInsert
+        scene = CreativeScene(
+            order=0,
+            type="PLAY_SOURCE",
+            sourceStartTimeSeconds=4,
+            sourceEndTimeSeconds=8,
+        )
+        insert = SourceVideoReactionInsert(
+            sceneOrder=0,
+            destinationStartTimeSeconds=5,
+            destinationEndTimeSeconds=6,
+            visualSourceStartTimeSeconds=2,
+            framing="COVER_CROP",
+        )
+        with self.assertRaises(HTTPException):
+            main._validate_original_audio_reaction_insert(scene, insert)
+
     def test_scene_with_no_visual_beats_remains_unaffected(self):
         scene = CreativeScene(
             order=0,
