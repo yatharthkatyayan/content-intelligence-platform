@@ -48,6 +48,61 @@ class AmvCinematicEditorTest(unittest.TestCase):
             narrationVideoBeats=beats,
         )
 
+    def test_new_native_square_short_defaults_to_one_sdr_bold_grade(self):
+        from app.main import CreativeRenderRequest
+        request = CreativeRenderRequest(
+            sourceUrl="episode.mp4",
+            scenes=[CreativeScene(
+                order=0, type="PLAY_SOURCE",
+                sourceStartTimeSeconds=1, sourceEndTimeSeconds=2,
+                visual=CreativeVisual(type="VIDEO", framing="COVER_CROP"),
+            )],
+            outputName="square-new.mp4",
+            renderProfile="NATIVE_SQUARE_1080_CAS018",
+        )
+        self.assertEqual("PREMIUM_SDR_BOLD", request.pictureGrade)
+        self.assertIsNone(request.scenes[0].visual.pictureGrade)
+
+    def test_old_explicit_scene_grade_stays_parseable_without_new_default(self):
+        from app.main import CreativeRenderRequest
+        request = CreativeRenderRequest(
+            sourceUrl="local-media:///old-source.mkv",
+            scenes=[CreativeScene(
+                order=0, type="PLAY_SOURCE",
+                sourceStartTimeSeconds=1, sourceEndTimeSeconds=2,
+                visual=CreativeVisual(
+                    type="VIDEO", framing="COVER_CROP",
+                    pictureGrade="PREMIUM_SDR_RICH",
+                ),
+            )],
+            outputName="archived-legacy.mp4",
+            renderProfile="NATIVE_SQUARE_1080_CAS018",
+            pictureGrade="NONE",
+        )
+        self.assertEqual("NONE", request.pictureGrade)
+        self.assertEqual(
+            "PREMIUM_SDR_RICH", request.scenes[0].visual.pictureGrade,
+        )
+
+    def test_new_square_bold_rejects_scene_color_grade_mixing(self):
+        from app.main import CreativeRenderRequest
+        request = CreativeRenderRequest(
+            sourceUrl="episode.mp4",
+            scenes=[CreativeScene(
+                order=0, type="PLAY_SOURCE",
+                sourceStartTimeSeconds=1, sourceEndTimeSeconds=3,
+                visual=CreativeVisual(
+                    type="VIDEO", framing="COVER_CROP",
+                    pictureGrade="PREMIUM_SDR_VIVID",
+                ),
+            )],
+            outputName="mixed-grade-rejected.mp4",
+            videoFramingPolicy="SCENE",
+            renderProfile="NATIVE_SQUARE_1080_CAS018",
+        )
+        with self.assertRaisesRegex(HTTPException, "whole-film SDR BOLD"):
+            main.render_creative(request)
+
     def test_full_bleed_square_pan_is_smooth_and_no_blurred_background(self):
         graph = main._vertical_video_filter(
             "COVER_CROP",
