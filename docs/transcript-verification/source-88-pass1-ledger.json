@@ -51,7 +51,8 @@
     "2026-10-20 #5329 medium.en original dubbed CPU HTTP200: 'He has a heavenly pact. Give me your physical prowess.' Confirms #5327 small.en at raw indices1121–1123 but original distil/Groq #5293/#5328 differs ('Give me new'). Active genuine lexical ambiguity localized ~799.75-800.25 original dub, keep as proposed not accepted. User's original two Riko/Kuroi disputes are settled.",
     "2026-10-20 user confirms 'gifting him physical prowess.' as correct despite model disagreement, marked owner-approved original dub lexeme at indexes1121-1123. User requests all-blocker audit in one uninterrupted continuation and consolidated final list, not stopping repeatedly for one disputed phrase. Full audio-correction Pass1/Pass2 still pending, reviewedWordCount intentionally 0.",
     "2026-10-20 whole source transcript indexed sweep added raw1209 Flyheads? to Fly Heads? =>57 proposed nonoverlapping indexed spans across148 original source indexes; owner Gojo gifting him approved; no raw clock/index/fingerprint changes.",
-    "Original source CPU #5335 confirms Riko initial interrupted I don't want to fragment; #5336 independently corroborates deduping Toji How? What do you mean how?; original #5337/#5338 return EMPTY on two snippets from long 462–576 transition, but not complete sound-proof; #5340/5341 only isolated generic phrases in 1005–1044 gap, unverified as actor. #5344 original medium.en hears 'Though he should all get going', corroborates original raw he and original Groq; do not silently replace with context-only we. Source88 Spring #5343 verified HTTP404; live #5342 waiting for caption validation. No P03 pass ready."
+    "Original source CPU #5335 confirms Riko initial interrupted I don't want to fragment; #5336 independently corroborates deduping Toji How? What do you mean how?; original #5337/#5338 return EMPTY on two snippets from long 462–576 transition, but not complete sound-proof; #5340/5341 only isolated generic phrases in 1005–1044 gap, unverified as actor. #5344 original medium.en hears 'Though he should all get going', corroborates original raw he and original Groq; do not silently replace with context-only we. Source88 Spring #5343 verified HTTP404; live #5342 waiting for caption validation. No P03 pass ready.",
+    "2026-10-20 #5344/#5345/#5346/#5347 independently final: prefer source raw/Groq It's cucumber (preserve differing There's), keep source he in beach, keep source training in MMO, confirm Riko Everybody? NO: exact word is 'Everyone' at1245.177 matching raw1659 and initial genuine 'I don't want to...' preceding. All 57 original indexed correction candidates triaged, no unsupported new owner requests; full correction-integrated P03 Pass1/Pass2 and Spring READY still NOT achieved."
   ],
   "currentOwningIssue": 5277,
   "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
@@ -226,5 +227,57 @@
     "producerGate": "P03 Pass1 real correcting source actor audit and Pass2 remain OPEN, no Spring submission, P04 blocked"
   },
   "consolidatedBlockerInventoryPath": "docs/transcript-verification/source-88-p03-consolidated-blocker-sweep-2026-10-20.json",
-  "consolidatedBlockerReportPath": "docs/transcript-verification/source-88-p03-consolidated-blocker-report-2026-10-20.md"
+  "consolidatedBlockerReportPath": "docs/transcript-verification/source-88-p03-consolidated-blocker-report-2026-10-20.md",
+  "fullScopedOriginalDubEvidenceClosure20261020": {
+    "status": "BOUNDED_DIAGNOSTICS_TERMINAL_NOT_FULL_ACTOR_AUDIO_PASS1_OR_PASS2",
+    "originalAudioStreamIndex": 1,
+    "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+    "results": {
+      "seaCucumber": "Original WHISPERX raw578 It's (0.518) and original Groq #5314 It's match; original Groq #5299 There's differs, medium.en #5346 misses actual line. Keep existing Pass1 'It's a sea cucumber!' candidate; independent full Pass2 required.",
+      "beachPronoun": "Original raw and original Groq #5314 and original medium.en #5344 all transcribe 'Though he should all get going'; keep 'he' until authentic original source disconfirms.",
+      "mmoHomophone": "Original raw and Groq #5315 and medium.en #5345 all transcribe 'far more training'; medium original word confidence about .906. No edit 'draining'.",
+      "rikoHesitation": "Original raw1655–1658 I don't want to (1239.197–1240.257) independent small.en #5335 hears this separate actor fragment; original raw1659 Everyone (1245.154–1245.655) independent medium.en #5347 maps 1245.177–1245.649 .786; raw1660–1664 I don't want to go original; keep all.",
+      "tojiHow": "Original Groq #5297 and original small.en #5336 independently support 'How? What do you mean how?', dedup original raw1710–1716; raw1709 How once.",
+      "longTransition": "495–518 and539–566 original small.en #5337/#5338 empty, no actor text proven for sampled windows; no proof the entire114s transition is silent.",
+      "originalCombat": "Unindexed Gojo He's fast/plan/Blue and Riko Yeah remain source-backed sidecars awaiting actual whole-source speech audit; no counterfeit native word clocks.",
+      "liveSpring": "#5342 episode.status WAITING_FOR_CAPTION_VALIDATION; #5343 Spring episode.transcript-verification HTTP404 no persisted record"
+    },
+    "userConfirmed": [
+      {
+        "t": [
+          82.85,
+          87.43
+        ],
+        "text": "I'm going to be part of this deal too! I still can't trust you two yet!"
+      },
+      {
+        "t": [
+          799.762,
+          800.284
+        ],
+        "originalRawIndexes": [
+          1121,
+          1123
+        ],
+        "text": "gifting him"
+      },
+      {
+        "t": [
+          1057.88,
+          1069.36
+        ],
+        "text": "Kuroi, I love you. I always have, and I always will. I love you too. I love you too."
+      }
+    ],
+    "completeIndexCount": 1828,
+    "proposedIndexSpans": 57,
+    "changedOriginalIndexCount": 148,
+    "gapsOver2Seconds": 55,
+    "lowConfidenceNotAlreadyCorrected": 75,
+    "originalSourceAudioReviewedWordCountInLedger": 0,
+    "sourceAudioCorrectionIntegratedPass1Complete": false,
+    "independentSourceAudioPass2Complete": false,
+    "springReadyObserved": false,
+    "evidenceTriagePath": "docs/transcript-verification/source-88-p03-57-span-acoustic-and-editorial-evidence-triage-v1.json"
+  }
 }
