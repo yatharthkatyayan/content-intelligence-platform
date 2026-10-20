@@ -620,16 +620,16 @@
     {
       "order": 3,
       "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 1376.01,
-      "sourceEndTimeSeconds": 1382.3,
+      "sourceStartTimeSeconds": 1384.78,
+      "sourceEndTimeSeconds": 1388.44,
       "visual": {
         "type": "VIDEO",
         "framing": "COVER_CROP",
         "motion": "STATIC",
-        "focusX": 0.49
+        "focusX": 0.59
       },
-      "voiceoverText": "Riko was gone, but Geto still refused to blame ordinary believers for what had happened.",
-      "captionText": "Riko was gone, but Geto still refused to blame ordinary believers for what had happened.",
+      "voiceoverText": "Geto refused to blame ordinary people for what their leaders had done.",
+      "captionText": "Geto refused to blame ordinary people for what their leaders had done.",
       "captionStyle": "EMPHASIS"
     },
     {
