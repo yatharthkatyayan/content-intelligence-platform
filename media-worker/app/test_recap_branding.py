@@ -55,6 +55,32 @@ class RecapBrandingTests(unittest.TestCase):
             self.assertNotIn("drawbox", script)
             self.assertIn("0:03:00.00,RecapName", script)
 
+    def test_cinematic_source_hook_keeps_part_header_without_center_animation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = render_episode_recap_brand_ass(
+                3, 4, "JJK RECAP", Path(folder) / "quiet-cinematic-hook.ass",
+                include_center_ident=False,
+            )
+            script = path.read_text(encoding="utf-8")
+            self.assertIn("JJK RECAP", script)
+            self.assertIn("PART 3 / 4", script)
+            self.assertIn("0:03:00.00,RecapName", script)
+            self.assertIn("0:03:00.00,RecapPart", script)
+            self.assertNotIn("0:00:03.50,AMLMark", script)
+            self.assertNotIn("0:00:03.50,AMLTitle", script)
+            self.assertNotIn(r"\\pos(540,475)", script)
+            self.assertNotIn(r"\\pos(540,556)", script)
+            # Existing caption/shadows and fixed top-left text stay readable.
+            self.assertIn(r"\\pos(28,24)", script)
+            self.assertIn(r"\\pos(28,63)", script)
+
+    def test_center_ident_default_preserves_archived_four_part_branding(self):
+        with tempfile.TemporaryDirectory() as folder:
+            script = render_episode_recap_brand_ass(
+                3, 4, "JJK RECAP", Path(folder) / "legacy.ass",
+            ).read_text(encoding="utf-8")
+            self.assertEqual(script.count("0:00:03.50,AML"), 2)
+
     def test_new_episode_branding_validates_safe_title_and_part_limits(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "brand.ass"
