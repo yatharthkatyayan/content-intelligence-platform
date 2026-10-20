@@ -793,6 +793,7 @@ Invoke-Checked "docker" @(
     "app.test_review_artifacts",
     "app.test_asr_resource_diagnostics",
     "app.test_final_short_promotion",
+    "app.test_episode2_highlights_final",
     "app.test_visual_finishing",
     "app.test_recap_retention_finish",
     "app.test_recap_branding",
