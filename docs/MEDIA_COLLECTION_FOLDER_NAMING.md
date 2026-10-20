@@ -2,6 +2,16 @@
 
 **Effective:** 2026-10-18. **Owner:** Content Platform shared media finishing/archiving. **Status:** Required for all FUTURE recaps and highlights, and the source119 Sendai recap collection. This is a folder-only standard, not a file rename or new creative edit.
 
+## 2026-10-21 owner rule: one format, one release collection (supersedes older final-folder duplication)
+
+**Only two final user-facing organized release folders exist for new anime episode Shorts:**
+- Recaps → `generated/recaps/{Anime} - Season {SS} - Episode {EE}/` (sequential central-story parts).
+- Highlights → `generated/highlights/{Anime} - Season {SS} - Episode {EE}/` (independent high-impact moments).
+
+For BOTH modes, `generated/final/` is **not** an additional copy target. Original/revisioned renders in `generated/videos/` remain in place for review, retry, hash and reproducibility; they are NOT an additional published/release copy. After original source hash and P06/user acceptance, write exactly one hash-verified organized copy under the mode-specific collection and a manifest there. Do not delete or move prior exported files merely to retrofit this rule: source87 Episode2 five-Highlight export from #5562/#5563 legitimately wrote historical matching bytes to *both* `generated/final/` and `generated/highlights/JJK - Season 02 - Episode 02/`; those copies remain preserved until specifically asked otherwise. The pinned `media.final-short.promote-source87-episode2-highlights` action is **historical, one-batch only** and must **not** serve as template for new Highlights.
+
+Both Recaps and Highlights must use the shared [AMV cinematic retention standard](AMV_SHORTS_EDITORIAL_PACING_AND_VISUAL_FINISHING_CONTRACT.md): engaging actor/action hook, source dub at natural 1×, truthful dramatic action, preserve strongest attack→impact→reaction mini-arcs, meaningful fast–slow–fast pacing and visuals-based edits, no forced zoom/pan or fake rapid cuts. Different scope: Recap selects central episode events; Highlight gives one standalone moment/mini-story. No guaranteed view boost is claimed; measure retention on YouTube later.
+
 ## The folder the user opens must tell them WHAT the episode is
 
 **Approved local Windows directory format, underneath the configured `CONTENT_PLATFORM_GENERATED_HOST_PATH`:**
