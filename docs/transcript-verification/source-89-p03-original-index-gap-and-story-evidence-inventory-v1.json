@@ -1,0 +1,1452 @@
+{
+  "version": "source89-p03-original-index-raw-evidence-inventory-v1",
+  "date": "2026-10-20",
+  "sourceContentId": 89,
+  "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+  "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
+  "rawTranscriptFingerprint": "86628d179e64880d87963bd50ef44d9b93fcbf972cbf1b4d5595944ad0e6211c",
+  "sourceAudioStreamIndex": 1,
+  "sourceEdition": "Yameii Jujutsu Kaisen S02E04 English Dub [60110507]",
+  "authoritativeSourceReadbackIssue": 5374,
+  "rawWordCount": 2003,
+  "firstOriginalWordIndex": 0,
+  "lastOriginalWordIndex": 2002,
+  "sourceDurationSeconds": 1434.934,
+  "preprocessingComplete": true,
+  "existingCorrectionCount": 0,
+  "status": "P02_CACHED_P03_ORIGINAL_DUB_LEXICAL_EVIDENCE_INVENTORY_ONLY_NOT_REVIEW_PASS_OR_SPRING_READY",
+  "originalWordIndexesContiguous": true,
+  "monotonicNativeEnvelopes": true,
+  "gapCountOver2Seconds": 57,
+  "gapCountOver5Seconds": 31,
+  "lowConfidenceUnder045Count": 122,
+  "rawIndexedEnglishDubTimeline": [
+    {
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 100,
+      "originalWordIndexStart": 0,
+      "originalWordIndexEnd": 56,
+      "rawEnglishDubText": "Let's go home, Rico. Rico? Rico? Okay, job's done. You're free to go now. How were you able to get to this place? What do you mean, how do you mean how? Oh, I get what you're asking. Gojo tried stopping me, so I had to kill him. Is that cell? Die! Die! Be so impatient. This"
+    },
+    {
+      "sourceStartSeconds": 100,
+      "sourceEndSeconds": 200,
+      "originalWordIndexStart": 57,
+      "originalWordIndexEnd": 149,
+      "rawEnglishDubText": "asphalt, semi-siglure, and I can't I feel like you know what I'm gonna'u'asel, but I'm different, you knowy of you knowy, I'm gonna'u'lost'n't'n't The tombs of the Star and the Forbidden Vault use barriers that conceal, so they can't place guards at the entrances. As long as you know where the doors are located, they're full of holes. Sorcerers are busy during this time of year, and Jujutsu High is brimming with flyheads right now. It's pure chaos outside of here. And since I have no cursed energy, I'm like the invisible man."
+    },
+    {
+      "sourceStartSeconds": 200,
+      "sourceEndSeconds": 300,
+      "originalWordIndexStart": 150,
+      "originalWordIndexEnd": 397,
+      "rawEnglishDubText": "There was one problem, though. If I wield a cursed tool, The cursed energy from it will stop me from being an invisible man. There's more to this story. See, I keep a cursed spirit around capable of storing objects. So that's where I usually put my cursed tools. You don't have to say it though. That means the cursed energy from the cursed spirit should stop me from being an invisible man. Can't have that. So I make the cursed spirit small enough to fit inside my body. I keep it in my stomach. After all, the organs of the invisible man are invisible too, right? That's how I'm able to pass through any barrier while still carrying all kinds of cursed tools with me. That's also why I didn't use a cursed tool when I first got here. Otherwise, I couldn't execute a surprise attack on the six eyes. Wouldn't be much of a surprise if I wasn't invisible. I could have killed the star plasma vessel first. But the risk of the six eyes seeing me was too... Enough! You have a heavenly pact, right? I know revealing info about your abilities increases its strength, just like for a sorcerer. That's not what I want to know anyway. How did you know which doors led to the tomb of the star? We didn't leave even the slightest residuals behind. Humans leave plenty of traces aside from residuals. like sense, footprints, and so on. My pact"
+    },
+    {
+      "sourceStartSeconds": 300,
+      "sourceEndSeconds": 400,
+      "originalWordIndexStart": 398,
+      "originalWordIndexEnd": 467,
+      "rawEnglishDubText": "enhances all five of my senses, too. There should have been another woman on the way here. What happened to her? Hmm? Oh, that maid. She's probably dead. I didn't really care if she lived or died. She's lucky she might still be alive. Is that so? You know, I really think you should die! Dragon has the toughest tide there is. Curse manipulation. Worthless. Apparition, deploys a simple domain"
+    },
+    {
+      "sourceStartSeconds": 400,
+      "sourceEndSeconds": 500,
+      "originalWordIndexStart": 468,
+      "originalWordIndexEnd": 618,
+      "rawEnglishDubText": "that enforces non-violence on both of us until I answer its question. Well, I... I'll just come out and say it. You're not my type. So that's how it is, huh? Hey. It's over. For you. Curse manipulation, a technique that lets me absorb cursed spirits that have surrendered and freely manipulated. manipulate them. If there's roughly a two great difference in our levels, I skip making them submit and absorb them unconditionally. His cursed spirit may have a unique ability, but it's not that strong by itself. I can absorb it. That'll lock down his armory. Then I can just brute force it. Cut you badly enough to kill you. Although, I would have killed you if you were a Shikigami user, but with curse manipulation, there's no telling what might happen to the cursed spirits you've absorbed after you die. I'd rather avoid the extra trouble if I can."
+    },
+    {
+      "sourceStartSeconds": 500,
+      "sourceEndSeconds": 600,
+      "originalWordIndexStart": 619,
+      "originalWordIndexEnd": 772,
+      "rawEnglishDubText": "You have the blessing of Parenthage. But, even with that blessing, you were both beaten by a monkey like me who can't even use curse techniques. You want to live a long life, don't forget that. Speaking of blessings, that's right, I almost forgot. I named my cursed spirit, Megami. Go on now. The corpse of the star plasma vessel, Rico Amini, all four limbs intact too. Hmm, indeed. We'll issue your payment as we discussed. I'll even throw in a bonus for you. Thank you very much, Founder. You're so generous. He is not the founder. Huh? Hmm. Do you mean it? I know it was a necessary expense, but you've already helped us a lot. I thought you'd complain a bit more. We hired you for the assassination, fully expecting it would fail. Our star religious group was founded in the Nara era, when Tengen began preaching about the moral foundation foundations"
+    },
+    {
+      "sourceStartSeconds": 600,
+      "sourceEndSeconds": 700,
+      "originalWordIndexStart": 773,
+      "originalWordIndexEnd": 1003,
+      "rawEnglishDubText": "of Jiu-Jutsu Sorcerer's. Jiu-Jutsu's society and religious corporations are at complete odds with each other. That strain is what gave birth to our modern, Star Religious Group, the Time Vessel Association. That is also why we have devoted ourselves to remaining non-sourcerers. Jiu-Jutsu Sorcerers are granted many privileges above the law. but they're still fundamentally forbidden to lay hands on non-sourcerers. However, the time had finally arrived. The time of the taboo recorded in our scriptures. Our star religious group now worships one absolute God. And it was time for our object of worship to assimilate with that impurity. If we just sat back and let the assimilation happen, our association would crumble. Yet if we took excessive action, jujutsu sorcerers would crush us. So we were truly desperate to find an optimum outcome. And how did it all turn out? At first we thought we were going to lose everything. And now we have it all. A perfect reason to loosen our purse strings. What if Tengen goes on to lose control? It could very well turn out that all of human society will crumble. If we should perish along with our star, then that'll be all there is to it. Were you referring to Okinawa when you said they helped us? Yeah. Why didn't you kill the maid then? You had every chance to do it. Don't you remember"
+    },
+    {
+      "sourceStartSeconds": 700,
+      "sourceEndSeconds": 800,
+      "originalWordIndexStart": 1004,
+      "originalWordIndexEnd": 1229,
+      "rawEnglishDubText": "what I said? Take her someplace far away and then kill her at some point You want to know why? why because I had a pretty good idea of what you were planning at the time i made the call that the relief from the maid's successful rescue would wear him down more than heightened tensions from failure i know you had an unfortunate tendency to often ignore the lines of communication and would ignore whatever i was planning but it all worked out in the end didn't it and stop running your mediator ragged fine but why did they help in okinawa I had to laugh at that myself. Normally, you'd use a car to transport a captive, right? Public transportation obviously carries too many risks. But check this out, the president happens to own a private jet. Even so, asking for help. Rich people think on a different scale, man. Yeah, well let's go eat with their money. Take me to one of those restaurants that you used for clients. Yeah, right, as if you're going gonna to pick up the check for me. Besides, I decided I'll only see you again for work. And if we don't work together again, I guess I'll see you in hell. It's been a while, huh? Are you for real? I'm for real, real. I'm still alive"
+    },
+    {
+      "sourceStartSeconds": 800,
+      "sourceEndSeconds": 900,
+      "originalWordIndexStart": 1230,
+      "originalWordIndexEnd": 1389,
+      "rawEnglishDubText": "and kicking. Reverse cursed technique. Exactly. When you stabbed me through the throat, I gave up on counterattacking and poured all my focus into the reverse cursed technique. Curced Cursed energy is negative energy. While it can enhance the body, it can't regenerate it. So you multiply that negative energy against itself to create positive energy. That's the reverse curse technique. Easier said than done. I could never do that till now. And I couldn't understand anything the one person who said. Something's off. He's blabbing on and on. Is he high? But I finally grasped it on the verge of death. The true essence of cursed energy! The reason you're going to lose is because you didn't chop my head off! And because you didn't use that cursed tool when you stabbed me in the head! I'm gonna lose. Our fight is just getting started. Oh? Is that right? You could be right! You're so right! What a monster!"
+    },
+    {
+      "sourceStartSeconds": 900,
+      "sourceEndSeconds": 1000,
+      "originalWordIndexStart": 1390,
+      "originalWordIndexEnd": 1515,
+      "rawEnglishDubText": "No bones are broken. That shockwave was an application of Limitless, the cursed technique reversal red, huh? So he poured the positive energy generated by the reverse cursed technique, into the limitless technique ingrained into him. One, the power to stop the neutral application of the limit. limitless technique. Two, the power to attract the amplified application of the limitless technique, blue. Three, the power to repel the reversal of his curse technique, red. All of these things I can handle. But something's off. Something's off. No, this is perfect. You're dead! Mom and I, I'm sorry, but I have to admit, I'm not even angry about you anymore. I bear no crutch against anyone. It's just that the world feels so, so wonderful right now."
+    },
+    {
+      "sourceStartSeconds": 1000,
+      "sourceEndSeconds": 1100,
+      "originalWordIndexStart": 1516,
+      "originalWordIndexEnd": 1651,
+      "rawEnglishDubText": "The technique that's passed down for generations is having a user's manual. The downside is information about the technique is easily leaked. You were a member of the Zenon clan, weren't you? That's why you know so much about the limitless technique. However, even in the Gojo clan, only a scant few actually know about this. and the reversal, and smash together those two different infinities to create imaginary mass. Imaginary technique. Hollow, purple. Something's off. I refuse to do any work for free. Normally I would have said that and high-tailed hightailed it out of there. Yet the freshly awakened wielder of the limitless technique was right before my eyes. He was probably the strongest jujutsu sorcerer of the modern age. I wanted to reject him. I wanted to bring him to his knees. I"
+    },
+    {
+      "sourceStartSeconds": 1100,
+      "sourceEndSeconds": 1200,
+      "originalWordIndexStart": 1652,
+      "originalWordIndexEnd": 1776,
+      "rawEnglishDubText": "wanted to take down the pinnacle of the jujutsu world and the Zenin clan that rejected me. I've twisted myself into knots for so long. all to try justifying my life. But that was the moment I truly lost. I thought you had abandoned that pride. I thought you had chosen to live without respecting yourself, or anyone else for that matter. Do you have any last work? words that you would like to say? Not really. Two or three years from now, my kid will be sold off to the Zenin clan. Do what you will with that. I'm going to gov'n'y govarete you're going to go ahead, I'm going to give you to get it. I'm going to go ahead and the rest"
+    },
+    {
+      "sourceStartSeconds": 1200,
+      "sourceEndSeconds": 1300,
+      "originalWordIndexStart": 1777,
+      "originalWordIndexEnd": 1797,
+      "rawEnglishDubText": "of the life of the life in a conned-cunded-combed-shoulded, and there's a-could-o'-like-o'-lid-o'-cust-ha-ha-lid I got Light, here's a carrie of, I'm gonna'n'n'n'n'n't'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n''n''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+    },
+    {
+      "sourceStartSeconds": 1300,
+      "sourceEndSeconds": 1400,
+      "originalWordIndexStart": 1798,
+      "originalWordIndexEnd": 1946,
+      "rawEnglishDubText": "You're late, Sugru. Actually, I guess you got here fast. After all, there are several star religious group facilities in the city. Sataru. Is that you? What happened? I see you already saw Shoko. Yeah, she was able to heal me. I'm feeling fine again. But that doesn't change anything here, does it? I screwed up pretty bad. You're not the one at fault. Let's head back. Sugeru, should we kill these guys? The way I am right now, I doubt I'd feel anything. No, there's no point. It looks like they are only common believers here. The masterminds who know about our world have probably fled already. And unlike with the bounty, they won't be able to talk their way out of this. The organization had problems to begin with. It'll be dissolved soon enough. No point, huh? Does there really need to be any point to it?"
+    },
+    {
+      "sourceStartSeconds": 1400,
+      "sourceEndSeconds": 1434.934,
+      "originalWordIndexStart": 1947,
+      "originalWordIndexEnd": 2002,
+      "rawEnglishDubText": "It's very important that there is, especially for a jujutsu sorcer. I wonder if whoever came up with the phrase, a surprising side, thought of people as cubes. And if whoever came up with the insult, shallow, thought of people as flat surfaces. Next time, premature death. Either way, people always have two sides to them."
+    }
+  ],
+  "longAndShortAsrGaps": [
+    {
+      "secondsStart": 3.047,
+      "secondsEnd": 5.969,
+      "gapDurationSeconds": 2.922,
+      "precedingRawIndex": 3,
+      "nextRawIndex": 4,
+      "context": "Let's go home, Rico. Rico? Rico? Okay, job's done.",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 9.631,
+      "secondsEnd": 16.575,
+      "gapDurationSeconds": 6.944,
+      "precedingRawIndex": 4,
+      "nextRawIndex": 5,
+      "context": "Let's go home, Rico. Rico? Rico? Okay, job's done. You're",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 16.955,
+      "secondsEnd": 19.697,
+      "gapDurationSeconds": 2.742,
+      "precedingRawIndex": 5,
+      "nextRawIndex": 6,
+      "context": "go home, Rico. Rico? Rico? Okay, job's done. You're free",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 36.665,
+      "secondsEnd": 72.69,
+      "gapDurationSeconds": 36.025,
+      "precedingRawIndex": 52,
+      "nextRawIndex": 53,
+      "context": "Is that cell? Die! Die! Be so impatient. This asphalt,",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 73.73,
+      "secondsEnd": 99.594,
+      "gapDurationSeconds": 25.864,
+      "precedingRawIndex": 55,
+      "nextRawIndex": 56,
+      "context": "Die! Die! Be so impatient. This asphalt, semi-siglure, and I",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 103.396,
+      "secondsEnd": 110.818,
+      "gapDurationSeconds": 7.422,
+      "precedingRawIndex": 61,
+      "nextRawIndex": 62,
+      "context": "asphalt, semi-siglure, and I can't I feel like you know",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 118.71,
+      "secondsEnd": 176.39,
+      "gapDurationSeconds": 57.68,
+      "precedingRawIndex": 79,
+      "nextRawIndex": 80,
+      "context": "of you knowy, I'm gonna'u'lost'n't'n't The tombs of the Star",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 209.046,
+      "secondsEnd": 217.054,
+      "gapDurationSeconds": 8.008,
+      "precedingRawIndex": 173,
+      "nextRawIndex": 174,
+      "context": "from being an invisible man. There's more to this story.",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 218.377,
+      "secondsEnd": 220.659,
+      "gapDurationSeconds": 2.282,
+      "precedingRawIndex": 178,
+      "nextRawIndex": 179,
+      "context": "There's more to this story. See, I keep a cursed",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 233.964,
+      "secondsEnd": 237.026,
+      "gapDurationSeconds": 3.062,
+      "precedingRawIndex": 222,
+      "nextRawIndex": 223,
+      "context": "from being an invisible man. Can't have that. So I",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 253.887,
+      "secondsEnd": 258.292,
+      "gapDurationSeconds": 4.405,
+      "precedingRawIndex": 275,
+      "nextRawIndex": 276,
+      "context": "of cursed tools with me. That's also why I didn't",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 261.435,
+      "secondsEnd": 264.158,
+      "gapDurationSeconds": 2.723,
+      "precedingRawIndex": 289,
+      "nextRawIndex": 290,
+      "context": "when I first got here. Otherwise, I couldn't execute a",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 319.785,
+      "secondsEnd": 362.358,
+      "gapDurationSeconds": 42.573,
+      "precedingRawIndex": 452,
+      "nextRawIndex": 453,
+      "context": "really think you should die! Dragon has the toughest tide",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 364.021,
+      "secondsEnd": 372.696,
+      "gapDurationSeconds": 8.675,
+      "precedingRawIndex": 459,
+      "nextRawIndex": 460,
+      "context": "the toughest tide there is. Curse manipulation. Worthless. Apparition, deploys",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 375.782,
+      "secondsEnd": 397.478,
+      "gapDurationSeconds": 21.696,
+      "precedingRawIndex": 462,
+      "nextRawIndex": 463,
+      "context": "there is. Curse manipulation. Worthless. Apparition, deploys a simple domain",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 409.608,
+      "secondsEnd": 415.873,
+      "gapDurationSeconds": 6.265,
+      "precedingRawIndex": 492,
+      "nextRawIndex": 493,
+      "context": "it. You're not my type. So that's how it is,",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 417.134,
+      "secondsEnd": 423.22,
+      "gapDurationSeconds": 6.086,
+      "precedingRawIndex": 498,
+      "nextRawIndex": 499,
+      "context": "that's how it is, huh? Hey. It's over. For you.",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 427.663,
+      "secondsEnd": 431.829,
+      "gapDurationSeconds": 4.166,
+      "precedingRawIndex": 503,
+      "nextRawIndex": 504,
+      "context": "Hey. It's over. For you. Curse manipulation, a technique that",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 455.592,
+      "secondsEnd": 484.066,
+      "gapDurationSeconds": 28.474,
+      "precedingRawIndex": 571,
+      "nextRawIndex": 572,
+      "context": "can just brute force it. Cut you badly enough to",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 495.386,
+      "secondsEnd": 497.387,
+      "gapDurationSeconds": 2.001,
+      "precedingRawIndex": 609,
+      "nextRawIndex": 610,
+      "context": "you've absorbed after you die. I'd rather avoid the extra",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 513.382,
+      "secondsEnd": 518.343,
+      "gapDurationSeconds": 4.961,
+      "precedingRawIndex": 654,
+      "nextRawIndex": 655,
+      "context": "long life, don't forget that. Speaking of blessings, that's right,",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 524.058,
+      "secondsEnd": 550.434,
+      "gapDurationSeconds": 26.376,
+      "precedingRawIndex": 668,
+      "nextRawIndex": 669,
+      "context": "named my cursed spirit, Megami. Go on now. The corpse",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 551.195,
+      "secondsEnd": 556.458,
+      "gapDurationSeconds": 5.263,
+      "precedingRawIndex": 671,
+      "nextRawIndex": 672,
+      "context": "spirit, Megami. Go on now. The corpse of the star",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 561.081,
+      "secondsEnd": 565.164,
+      "gapDurationSeconds": 4.083,
+      "precedingRawIndex": 685,
+      "nextRawIndex": 686,
+      "context": "all four limbs intact too. Hmm, indeed. We'll issue your",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 588.189,
+      "secondsEnd": 590.471,
+      "gapDurationSeconds": 2.282,
+      "precedingRawIndex": 742,
+      "nextRawIndex": 743,
+      "context": "you'd complain a bit more. We hired you for the",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 640.865,
+      "secondsEnd": 643.027,
+      "gapDurationSeconds": 2.162,
+      "precedingRawIndex": 871,
+      "nextRawIndex": 872,
+      "context": "to assimilate with that impurity. If we just sat back",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 666.316,
+      "secondsEnd": 668.678,
+      "gapDurationSeconds": 2.362,
+      "precedingRawIndex": 937,
+      "nextRawIndex": 938,
+      "context": "to loosen our purse strings. What if Tengen goes on",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 674.002,
+      "secondsEnd": 676.318,
+      "gapDurationSeconds": 2.316,
+      "precedingRawIndex": 958,
+      "nextRawIndex": 959,
+      "context": "of human society will crumble. If we should perish along",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 679.539,
+      "secondsEnd": 691.582,
+      "gapDurationSeconds": 12.043,
+      "precedingRawIndex": 974,
+      "nextRawIndex": 975,
+      "context": "all there is to it. Were you referring to Okinawa",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 748.537,
+      "secondsEnd": 750.818,
+      "gapDurationSeconds": 2.281,
+      "precedingRawIndex": 1147,
+      "nextRawIndex": 1148,
+      "context": "Even so, asking for help. Rich people think on a",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 769.558,
+      "secondsEnd": 792.354,
+      "gapDurationSeconds": 22.796,
+      "precedingRawIndex": 1213,
+      "nextRawIndex": 1214,
+      "context": "I'll see you in hell. It's been a while, huh?",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 850.466,
+      "secondsEnd": 853.989,
+      "gapDurationSeconds": 3.523,
+      "precedingRawIndex": 1369,
+      "nextRawIndex": 1370,
+      "context": "the head! I'm gonna lose. Our fight is just getting",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 861.077,
+      "secondsEnd": 894.85,
+      "gapDurationSeconds": 33.773,
+      "precedingRawIndex": 1386,
+      "nextRawIndex": 1387,
+      "context": "be right! You're so right! What a monster! No bones",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 895.59,
+      "secondsEnd": 903.373,
+      "gapDurationSeconds": 7.783,
+      "precedingRawIndex": 1389,
+      "nextRawIndex": 1390,
+      "context": "so right! What a monster! No bones are broken. That",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 940.484,
+      "secondsEnd": 944.405,
+      "gapDurationSeconds": 3.921,
+      "precedingRawIndex": 1470,
+      "nextRawIndex": 1471,
+      "context": "these things I can handle. But something's off. Something's off.",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 945.466,
+      "secondsEnd": 951.346,
+      "gapDurationSeconds": 5.88,
+      "precedingRawIndex": 1473,
+      "nextRawIndex": 1474,
+      "context": "can handle. But something's off. Something's off. No, this is",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 952.128,
+      "secondsEnd": 955.775,
+      "gapDurationSeconds": 3.647,
+      "precedingRawIndex": 1475,
+      "nextRawIndex": 1476,
+      "context": "But something's off. Something's off. No, this is perfect. You're",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 957.559,
+      "secondsEnd": 960.004,
+      "gapDurationSeconds": 2.445,
+      "precedingRawIndex": 1479,
+      "nextRawIndex": 1480,
+      "context": "off. No, this is perfect. You're dead! Mom and I,",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 960.666,
+      "secondsEnd": 981.346,
+      "gapDurationSeconds": 20.68,
+      "precedingRawIndex": 1481,
+      "nextRawIndex": 1482,
+      "context": "this is perfect. You're dead! Mom and I, I'm sorry,",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 990.831,
+      "secondsEnd": 993.112,
+      "gapDurationSeconds": 2.281,
+      "precedingRawIndex": 1504,
+      "nextRawIndex": 1505,
+      "context": "bear no crutch against anyone. It's just that the world",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 997.994,
+      "secondsEnd": 1023.106,
+      "gapDurationSeconds": 25.112,
+      "precedingRawIndex": 1515,
+      "nextRawIndex": 1516,
+      "context": "so, so wonderful right now. The technique that's passed down",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1044.986,
+      "secondsEnd": 1056.562,
+      "gapDurationSeconds": 11.576,
+      "precedingRawIndex": 1571,
+      "nextRawIndex": 1572,
+      "context": "few actually know about this. and the reversal, and smash",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1065.726,
+      "secondsEnd": 1076.591,
+      "gapDurationSeconds": 10.865,
+      "precedingRawIndex": 1589,
+      "nextRawIndex": 1590,
+      "context": "mass. Imaginary technique. Hollow, purple. Something's off. I refuse to",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1114.808,
+      "secondsEnd": 1124.831,
+      "gapDurationSeconds": 10.023,
+      "precedingRawIndex": 1690,
+      "nextRawIndex": 1691,
+      "context": "the moment I truly lost. I thought you had abandoned",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1133.234,
+      "secondsEnd": 1138.978,
+      "gapDurationSeconds": 5.744,
+      "precedingRawIndex": 1713,
+      "nextRawIndex": 1714,
+      "context": "anyone else for that matter. Do you have any last",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1141.207,
+      "secondsEnd": 1144.529,
+      "gapDurationSeconds": 3.322,
+      "precedingRawIndex": 1726,
+      "nextRawIndex": 1727,
+      "context": "you would like to say? Not really. Two or three",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1145.369,
+      "secondsEnd": 1157.335,
+      "gapDurationSeconds": 11.966,
+      "precedingRawIndex": 1728,
+      "nextRawIndex": 1729,
+      "context": "like to say? Not really. Two or three years from",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1164.238,
+      "secondsEnd": 1184.199,
+      "gapDurationSeconds": 19.961,
+      "precedingRawIndex": 1750,
+      "nextRawIndex": 1751,
+      "context": "what you will with that. I'm going to gov'n'y govarete",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1212.299,
+      "secondsEnd": 1220.135,
+      "gapDurationSeconds": 7.836,
+      "precedingRawIndex": 1788,
+      "nextRawIndex": 1789,
+      "context": "a conned-cunded-combed-shoulded, and there's a-could-o'-like-o'-lid-o'-cust-ha-ha-lid I got Light, here's a",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1220.825,
+      "secondsEnd": 1246.962,
+      "gapDurationSeconds": 26.137,
+      "precedingRawIndex": 1790,
+      "nextRawIndex": 1791,
+      "context": "and there's a-could-o'-like-o'-lid-o'-cust-ha-ha-lid I got Light, here's a carrie of,",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1264.676,
+      "secondsEnd": 1327.682,
+      "gapDurationSeconds": 63.006,
+      "precedingRawIndex": 1797,
+      "nextRawIndex": 1798,
+      "context": "a carrie of, I'm gonna'n'n'n'n'n't'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n''n'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''' You're late, Sugru. Actually, I",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1336.147,
+      "secondsEnd": 1338.208,
+      "gapDurationSeconds": 2.061,
+      "precedingRawIndex": 1819,
+      "nextRawIndex": 1820,
+      "context": "group facilities in the city. Sataru. Is that you? What",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1349.775,
+      "secondsEnd": 1353.202,
+      "gapDurationSeconds": 3.427,
+      "precedingRawIndex": 1842,
+      "nextRawIndex": 1843,
+      "context": "me. I'm feeling fine again. But that doesn't change anything",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1369.449,
+      "secondsEnd": 1372.61,
+      "gapDurationSeconds": 3.161,
+      "precedingRawIndex": 1881,
+      "nextRawIndex": 1882,
+      "context": "I doubt I'd feel anything. No, there's no point. It",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1392.897,
+      "secondsEnd": 1395.3,
+      "gapDurationSeconds": 2.403,
+      "precedingRawIndex": 1933,
+      "nextRawIndex": 1934,
+      "context": "It'll be dissolved soon enough. No point, huh? Does there",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1399.466,
+      "secondsEnd": 1411.414,
+      "gapDurationSeconds": 11.948,
+      "precedingRawIndex": 1946,
+      "nextRawIndex": 1947,
+      "context": "be any point to it? It's very important that there",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    },
+    {
+      "secondsStart": 1417.018,
+      "secondsEnd": 1420.4,
+      "gapDurationSeconds": 3.382,
+      "precedingRawIndex": 1957,
+      "nextRawIndex": 1958,
+      "context": "especially for a jujutsu sorcer. I wonder if whoever came",
+      "status": "ORIGINAL_ASR_WORD_GAP_REQUIRES_SCENE_AND_ORIGINAL_DUB_AUDIT_NOT_PROVEN_SILENT"
+    }
+  ],
+  "lowConfidenceOriginalTokens": [
+    {
+      "index": 27,
+      "sourceSeconds": 27.962,
+      "text": "how",
+      "confidence": 0
+    },
+    {
+      "index": 28,
+      "sourceSeconds": 28.042,
+      "text": "do",
+      "confidence": 0
+    },
+    {
+      "index": 29,
+      "sourceSeconds": 28.102,
+      "text": "you",
+      "confidence": 0
+    },
+    {
+      "index": 30,
+      "sourceSeconds": 28.182,
+      "text": "mean",
+      "confidence": 0.126
+    },
+    {
+      "index": 31,
+      "sourceSeconds": 28.302,
+      "text": "how?",
+      "confidence": 0.25
+    },
+    {
+      "index": 43,
+      "sourceSeconds": 34.057,
+      "text": "I",
+      "confidence": 0.414
+    },
+    {
+      "index": 51,
+      "sourceSeconds": 35.963,
+      "text": "Die!",
+      "confidence": 0.25
+    },
+    {
+      "index": 52,
+      "sourceSeconds": 36.504,
+      "text": "Die!",
+      "confidence": 0.348
+    },
+    {
+      "index": 53,
+      "sourceSeconds": 72.69,
+      "text": "Be",
+      "confidence": 0.369
+    },
+    {
+      "index": 62,
+      "sourceSeconds": 110.818,
+      "text": "I",
+      "confidence": 0.001
+    },
+    {
+      "index": 65,
+      "sourceSeconds": 112.16,
+      "text": "you",
+      "confidence": 0.217
+    },
+    {
+      "index": 66,
+      "sourceSeconds": 112.26,
+      "text": "know",
+      "confidence": 0.302
+    },
+    {
+      "index": 67,
+      "sourceSeconds": 112.46,
+      "text": "what",
+      "confidence": 0.361
+    },
+    {
+      "index": 68,
+      "sourceSeconds": 112.781,
+      "text": "I'm",
+      "confidence": 0.389
+    },
+    {
+      "index": 69,
+      "sourceSeconds": 112.921,
+      "text": "gonna'u'asel,",
+      "confidence": 0.209
+    },
+    {
+      "index": 71,
+      "sourceSeconds": 114.123,
+      "text": "I'm",
+      "confidence": 0.208
+    },
+    {
+      "index": 72,
+      "sourceSeconds": 114.263,
+      "text": "different,",
+      "confidence": 0.412
+    },
+    {
+      "index": 78,
+      "sourceSeconds": 116.927,
+      "text": "I'm",
+      "confidence": 0.413
+    },
+    {
+      "index": 79,
+      "sourceSeconds": 117.127,
+      "text": "gonna'u'lost'n't'n't",
+      "confidence": 0.401
+    },
+    {
+      "index": 91,
+      "sourceSeconds": 179.552,
+      "text": "that",
+      "confidence": 0.424
+    },
+    {
+      "index": 137,
+      "sourceSeconds": 195.741,
+      "text": "here.",
+      "confidence": 0.393
+    },
+    {
+      "index": 138,
+      "sourceSeconds": 196.941,
+      "text": "And",
+      "confidence": 0.432
+    },
+    {
+      "index": 242,
+      "sourceSeconds": 243.87,
+      "text": "in",
+      "confidence": 0
+    },
+    {
+      "index": 426,
+      "sourceSeconds": 310.899,
+      "text": "I",
+      "confidence": 0
+    },
+    {
+      "index": 465,
+      "sourceSeconds": 399.099,
+      "text": "a",
+      "confidence": 0.42
+    },
+    {
+      "index": 466,
+      "sourceSeconds": 399.24,
+      "text": "simple",
+      "confidence": 0.342
+    },
+    {
+      "index": 468,
+      "sourceSeconds": 400.04,
+      "text": "that",
+      "confidence": 0.218
+    },
+    {
+      "index": 486,
+      "sourceSeconds": 407.767,
+      "text": "and",
+      "confidence": 0.035
+    },
+    {
+      "index": 488,
+      "sourceSeconds": 408.127,
+      "text": "it.",
+      "confidence": 0.375
+    },
+    {
+      "index": 489,
+      "sourceSeconds": 408.727,
+      "text": "You're",
+      "confidence": 0.431
+    },
+    {
+      "index": 507,
+      "sourceSeconds": 433.412,
+      "text": "technique",
+      "confidence": 0.392
+    },
+    {
+      "index": 515,
+      "sourceSeconds": 435.956,
+      "text": "have",
+      "confidence": 0.269
+    },
+    {
+      "index": 519,
+      "sourceSeconds": 437.658,
+      "text": "manipulated.",
+      "confidence": 0.276
+    },
+    {
+      "index": 520,
+      "sourceSeconds": 437.681,
+      "text": "manipulate",
+      "confidence": 0.226
+    },
+    {
+      "index": 521,
+      "sourceSeconds": 437.942,
+      "text": "them.",
+      "confidence": 0.353
+    },
+    {
+      "index": 535,
+      "sourceSeconds": 442.464,
+      "text": "them",
+      "confidence": 0.189
+    },
+    {
+      "index": 537,
+      "sourceSeconds": 443.585,
+      "text": "and",
+      "confidence": 0.039
+    },
+    {
+      "index": 539,
+      "sourceSeconds": 444.045,
+      "text": "them",
+      "confidence": 0.284
+    },
+    {
+      "index": 546,
+      "sourceSeconds": 447.067,
+      "text": "a",
+      "confidence": 0.367
+    },
+    {
+      "index": 547,
+      "sourceSeconds": 447.187,
+      "text": "unique",
+      "confidence": 0.413
+    },
+    {
+      "index": 556,
+      "sourceSeconds": 450.429,
+      "text": "I",
+      "confidence": 0.111
+    },
+    {
+      "index": 559,
+      "sourceSeconds": 451.089,
+      "text": "it.",
+      "confidence": 0.167
+    },
+    {
+      "index": 563,
+      "sourceSeconds": 452.81,
+      "text": "his",
+      "confidence": 0.398
+    },
+    {
+      "index": 565,
+      "sourceSeconds": 454.171,
+      "text": "Then",
+      "confidence": 0.446
+    },
+    {
+      "index": 567,
+      "sourceSeconds": 454.491,
+      "text": "can",
+      "confidence": 0.437
+    },
+    {
+      "index": 660,
+      "sourceSeconds": 520.609,
+      "text": "I",
+      "confidence": 0
+    },
+    {
+      "index": 663,
+      "sourceSeconds": 521.591,
+      "text": "I",
+      "confidence": 0
+    },
+    {
+      "index": 686,
+      "sourceSeconds": 565.164,
+      "text": "Hmm,",
+      "confidence": 0.372
+    },
+    {
+      "index": 695,
+      "sourceSeconds": 571.468,
+      "text": "I'll",
+      "confidence": 0.227
+    },
+    {
+      "index": 717,
+      "sourceSeconds": 579.333,
+      "text": "Hmm.",
+      "confidence": 0.265
+    },
+    {
+      "index": 771,
+      "sourceSeconds": 599.8,
+      "text": "foundation",
+      "confidence": 0.004
+    },
+    {
+      "index": 946,
+      "sourceSeconds": 671.02,
+      "text": "It",
+      "confidence": 0.038
+    },
+    {
+      "index": 954,
+      "sourceSeconds": 672.521,
+      "text": "of",
+      "confidence": 0.314
+    },
+    {
+      "index": 967,
+      "sourceSeconds": 678.098,
+      "text": "then",
+      "confidence": 0.107
+    },
+    {
+      "index": 1024,
+      "sourceSeconds": 705.982,
+      "text": "why",
+      "confidence": 0
+    },
+    {
+      "index": 1105,
+      "sourceSeconds": 730.717,
+      "text": "in",
+      "confidence": 0.398
+    },
+    {
+      "index": 1109,
+      "sourceSeconds": 732.894,
+      "text": "to",
+      "confidence": 0.215
+    },
+    {
+      "index": 1182,
+      "sourceSeconds": 760.92,
+      "text": "gonna",
+      "confidence": 0.437
+    },
+    {
+      "index": 1207,
+      "sourceSeconds": 768.096,
+      "text": "I",
+      "confidence": 0
+    },
+    {
+      "index": 1214,
+      "sourceSeconds": 792.354,
+      "text": "It's",
+      "confidence": 0.354
+    },
+    {
+      "index": 1227,
+      "sourceSeconds": 799.256,
+      "text": "I'm",
+      "confidence": 0.139
+    },
+    {
+      "index": 1240,
+      "sourceSeconds": 807.018,
+      "text": "through",
+      "confidence": 0.214
+    },
+    {
+      "index": 1265,
+      "sourceSeconds": 815.33,
+      "text": "it",
+      "confidence": 0.14
+    },
+    {
+      "index": 1296,
+      "sourceSeconds": 827.24,
+      "text": "could",
+      "confidence": 0.435
+    },
+    {
+      "index": 1302,
+      "sourceSeconds": 829.742,
+      "text": "And",
+      "confidence": 0.324
+    },
+    {
+      "index": 1307,
+      "sourceSeconds": 831.083,
+      "text": "the",
+      "confidence": 0.131
+    },
+    {
+      "index": 1309,
+      "sourceSeconds": 831.363,
+      "text": "person",
+      "confidence": 0.267
+    },
+    {
+      "index": 1310,
+      "sourceSeconds": 831.563,
+      "text": "who",
+      "confidence": 0.043
+    },
+    {
+      "index": 1311,
+      "sourceSeconds": 831.643,
+      "text": "said.",
+      "confidence": 0.143
+    },
+    {
+      "index": 1312,
+      "sourceSeconds": 831.764,
+      "text": "Something's",
+      "confidence": 0.141
+    },
+    {
+      "index": 1352,
+      "sourceSeconds": 845.66,
+      "text": "And",
+      "confidence": 0.317
+    },
+    {
+      "index": 1387,
+      "sourceSeconds": 894.85,
+      "text": "What",
+      "confidence": 0
+    },
+    {
+      "index": 1388,
+      "sourceSeconds": 894.95,
+      "text": "a",
+      "confidence": 0
+    },
+    {
+      "index": 1392,
+      "sourceSeconds": 903.993,
+      "text": "are",
+      "confidence": 0.378
+    },
+    {
+      "index": 1422,
+      "sourceSeconds": 917.938,
+      "text": "technique",
+      "confidence": 0.445
+    },
+    {
+      "index": 1426,
+      "sourceSeconds": 921.115,
+      "text": "One,",
+      "confidence": 0.262
+    },
+    {
+      "index": 1427,
+      "sourceSeconds": 921.719,
+      "text": "the",
+      "confidence": 0.444
+    },
+    {
+      "index": 1429,
+      "sourceSeconds": 922.216,
+      "text": "to",
+      "confidence": 0.35
+    },
+    {
+      "index": 1436,
+      "sourceSeconds": 923.88,
+      "text": "limit.",
+      "confidence": 0.154
+    },
+    {
+      "index": 1442,
+      "sourceSeconds": 927.738,
+      "text": "to",
+      "confidence": 0.26
+    },
+    {
+      "index": 1444,
+      "sourceSeconds": 928.278,
+      "text": "the",
+      "confidence": 0.269
+    },
+    {
+      "index": 1455,
+      "sourceSeconds": 933.841,
+      "text": "to",
+      "confidence": 0.261
+    },
+    {
+      "index": 1457,
+      "sourceSeconds": 934.381,
+      "text": "the",
+      "confidence": 0.39
+    },
+    {
+      "index": 1459,
+      "sourceSeconds": 934.981,
+      "text": "of",
+      "confidence": 0.278
+    },
+    {
+      "index": 1513,
+      "sourceSeconds": 996.953,
+      "text": "wonderful",
+      "confidence": 0.433
+    },
+    {
+      "index": 1514,
+      "sourceSeconds": 997.494,
+      "text": "right",
+      "confidence": 0.232
+    },
+    {
+      "index": 1516,
+      "sourceSeconds": 1023.106,
+      "text": "The",
+      "confidence": 0.332
+    },
+    {
+      "index": 1517,
+      "sourceSeconds": 1023.206,
+      "text": "technique",
+      "confidence": 0.145
+    },
+    {
+      "index": 1518,
+      "sourceSeconds": 1023.447,
+      "text": "that's",
+      "confidence": 0.162
+    },
+    {
+      "index": 1546,
+      "sourceSeconds": 1034.152,
+      "text": "weren't",
+      "confidence": 0.207
+    },
+    {
+      "index": 1547,
+      "sourceSeconds": 1034.352,
+      "text": "you?",
+      "confidence": 0.33
+    },
+    {
+      "index": 1550,
+      "sourceSeconds": 1036.034,
+      "text": "you",
+      "confidence": 0.169
+    },
+    {
+      "index": 1565,
+      "sourceSeconds": 1042.943,
+      "text": "a",
+      "confidence": 0.07
+    },
+    {
+      "index": 1572,
+      "sourceSeconds": 1056.562,
+      "text": "and",
+      "confidence": 0.003
+    },
+    {
+      "index": 1592,
+      "sourceSeconds": 1079.512,
+      "text": "I",
+      "confidence": 0.001
+    },
+    {
+      "index": 1714,
+      "sourceSeconds": 1138.978,
+      "text": "Do",
+      "confidence": 0.003
+    },
+    {
+      "index": 1719,
+      "sourceSeconds": 1139.857,
+      "text": "work?",
+      "confidence": 0.2
+    },
+    {
+      "index": 1751,
+      "sourceSeconds": 1184.199,
+      "text": "I'm",
+      "confidence": 0.377
+    },
+    {
+      "index": 1754,
+      "sourceSeconds": 1185.543,
+      "text": "gov'n'y",
+      "confidence": 0.4
+    },
+    {
+      "index": 1756,
+      "sourceSeconds": 1188.162,
+      "text": "you're",
+      "confidence": 0.41
+    },
+    {
+      "index": 1758,
+      "sourceSeconds": 1188.822,
+      "text": "to",
+      "confidence": 0.376
+    },
+    {
+      "index": 1769,
+      "sourceSeconds": 1195.507,
+      "text": "I'm",
+      "confidence": 0.131
+    },
+    {
+      "index": 1774,
+      "sourceSeconds": 1199.35,
+      "text": "and",
+      "confidence": 0.198
+    },
+    {
+      "index": 1776,
+      "sourceSeconds": 1199.89,
+      "text": "rest",
+      "confidence": 0.303
+    },
+    {
+      "index": 1777,
+      "sourceSeconds": 1200.29,
+      "text": "of",
+      "confidence": 0.332
+    },
+    {
+      "index": 1783,
+      "sourceSeconds": 1203.313,
+      "text": "in",
+      "confidence": 0.38
+    },
+    {
+      "index": 1786,
+      "sourceSeconds": 1207.115,
+      "text": "and",
+      "confidence": 0.449
+    },
+    {
+      "index": 1796,
+      "sourceSeconds": 1249.904,
+      "text": "I'm",
+      "confidence": 0.314
+    },
+    {
+      "index": 1797,
+      "sourceSeconds": 1250.265,
+      "text": "gonna'n'n'n'n'n't'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n''n''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''",
+      "confidence": 0.32
+    },
+    {
+      "index": 1798,
+      "sourceSeconds": 1327.682,
+      "text": "You're",
+      "confidence": 0.417
+    },
+    {
+      "index": 1804,
+      "sourceSeconds": 1330.864,
+      "text": "you",
+      "confidence": 0.259
+    },
+    {
+      "index": 1809,
+      "sourceSeconds": 1333.245,
+      "text": "all,",
+      "confidence": 0.238
+    },
+    {
+      "index": 1853,
+      "sourceSeconds": 1357.344,
+      "text": "up",
+      "confidence": 0.42
+    },
+    {
+      "index": 1875,
+      "sourceSeconds": 1367.848,
+      "text": "right",
+      "confidence": 0.314
+    },
+    {
+      "index": 1878,
+      "sourceSeconds": 1368.468,
+      "text": "doubt",
+      "confidence": 0.298
+    },
+    {
+      "index": 1902,
+      "sourceSeconds": 1381.214,
+      "text": "have",
+      "confidence": 0.151
+    },
+    {
+      "index": 1905,
+      "sourceSeconds": 1382.094,
+      "text": "already.",
+      "confidence": 0.273
+    },
+    {
+      "index": 1936,
+      "sourceSeconds": 1395.981,
+      "text": "huh?",
+      "confidence": 0.196
+    },
+    {
+      "index": 1947,
+      "sourceSeconds": 1411.414,
+      "text": "It's",
+      "confidence": 0.126
+    },
+    {
+      "index": 1955,
+      "sourceSeconds": 1415.817,
+      "text": "a",
+      "confidence": 0.172
+    },
+    {
+      "index": 1964,
+      "sourceSeconds": 1421.561,
+      "text": "with",
+      "confidence": 0.324
+    },
+    {
+      "index": 1980,
+      "sourceSeconds": 1426.084,
+      "text": "with",
+      "confidence": 0.392
+    }
+  ],
+  "firstPassCandidateZones": [
+    {
+      "timeSeconds": [
+        0,
+        38
+      ],
+      "type": "SOURCE_REPLAY_AND_NAME_PHONETICS",
+      "raw": "Rico; What do you mean how do you mean how?; Is that cell?; Die! Die!",
+      "next": "Check original same-dub Groq before dedup or changing actor words"
+    },
+    {
+      "timeSeconds": [
+        36,
+        176
+      ],
+      "type": "OPENING_OR_NONACTOR_MUSIC",
+      "raw": "ASR lyric-like gibberish and ~58s gap 118–176",
+      "next": "Confirm true montage/soundtrack and segregate authentic actor intro/replay"
+    },
+    {
+      "timeSeconds": [
+        220,
+        500
+      ],
+      "type": "TOJI_GETO_FIGHT_TERMS",
+      "raw": "flyheads; tide; Curse Worthless; manipulate. manipulate them.; Parenthage",
+      "next": "Source dub cross-model proper lexemes, ability and OST/ambient gaps, no fabricated timing"
+    },
+    {
+      "timeSeconds": [
+        520,
+        780
+      ],
+      "type": "RELIGIOUS_ORGANIZATION_AND_O KINAWA",
+      "raw": "Megami; Rico Amini; Jiu-Jutsu; non-sourcerers; a-clipped speech",
+      "next": "Correct proven character names and exact religious/dub actor wording against original dub"
+    },
+    {
+      "timeSeconds": [
+        792,
+        1185
+      ],
+      "type": "GOJO_REVIVAL_TOJI_FIGHT_MISHEARD",
+      "raw": "Curced Cursed; I'm gonna lose; Mom and I; Zenon clan; and smash; govarete lyric-like",
+      "next": "Recover actual original English voice and explain music hallucinations; original E04 dialogue needs exact spelling and source"
+    },
+    {
+      "timeSeconds": [
+        1185,
+        1328
+      ],
+      "type": "ENDING_MUSIC_AND_POSSIBLE_MISSING_ACTOR",
+      "raw": "Extreme unparseable lyric/phantom token from ~1185 to1265; gap1264–1328",
+      "next": "Separate credits from final actor exchange at1330; inspect proxy and source audio"
+    },
+    {
+      "timeSeconds": [
+        1328,
+        1435
+      ],
+      "type": "GETO_MORALITY_POSTCREDIT_ACTOR",
+      "raw": "Sugru/Sataru/Sugeru; jujutsu sorcer; episode next-time outro",
+      "next": "Actor words before nonactor credits/preview, ensure complete lexical coverage and separate narrative"
+    }
+  ],
+  "noClaims": [
+    "No verified actor speech has been synthesized or guessed from Japanese subtitle translations",
+    "No directly listened English audio by ChatGPT; original source transcription is cached WhisperX, independent real original dub Groq #5377 running",
+    "These 100-second sections are raw acoustic ASR with errors and OST hallucinations, not finalized captions",
+    "Gaps are not proof of silence",
+    "No full correction-integrated Pass1, independent Pass2 or Spring READY submitted for this source"
+  ],
+  "next": "Integrate cached Groq original English second opinion #5377, inspect actual Episode4 visual/source context and targeted no-cost CPU acoustic checks for genuinely open spans; perform two original-index correcting reviews, preserve clocks and unindexed actor utterances, submit only valid full source-matched record."
+}
