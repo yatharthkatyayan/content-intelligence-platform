@@ -8661,6 +8661,65 @@ def archive_verified_episode_recaps(request: EpisodeRecapArchiveRequest):
         ) from error
 
 
+
+# New owner rule: approved standalone Highlights have ONE human-readable release
+# collection under generated/highlights, never an extra generated/final copy.
+class EpisodeHighlightArchivePart(BaseModel):
+    highlightNumber: int = Field(ge=1, le=12)
+    fileName: str = Field(min_length=5, max_length=200)
+    expectedSha256: str = Field(min_length=64, max_length=64)
+
+
+class EpisodeHighlightArchiveRequest(BaseModel):
+    animeTitle: str = Field(min_length=1, max_length=60)
+    season: int = Field(ge=1, le=99)
+    episode: int = Field(ge=1, le=999)
+    sourceContentId: int = Field(ge=1)
+    collectionRevision: str = Field(min_length=1, max_length=64)
+    files: list[EpisodeHighlightArchivePart] = Field(min_length=1, max_length=12)
+
+
+@app.post("/api/v1/media/episode-highlight/archive")
+def archive_verified_episode_highlights(request: EpisodeHighlightArchiveRequest):
+    from .episode_highlight_archive import archive_episode_highlights
+
+    task_type = "VISUAL_FINISH_MASTER"
+    task_id, started_at = start_media_task(
+        task_type,
+        source=f"source{request.sourceContentId}",
+        operation="copy-exact-reviewed-highlight-mp4s-to-exclusive-episode-collection",
+        highlights=len(request.files),
+    )
+    try:
+        result = archive_episode_highlights(
+            VIDEO_DIR,
+            MEDIA_ROOT,
+            anime_title=request.animeTitle,
+            season=request.season,
+            episode=request.episode,
+            source_content_id=request.sourceContentId,
+            collection_revision=request.collectionRevision,
+            files=[item.model_dump() for item in request.files],
+        )
+        complete_media_task(
+            task_id, task_type, started_at,
+            outputDirectory=result["collectionDirectory"],
+            totalHighlights=result["totalHighlights"],
+            manifestSha256=result["manifestSha256"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        if isinstance(error, FileNotFoundError):
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        if isinstance(error, ValueError):
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        raise HTTPException(
+            status_code=500,
+            detail=f"Episode Highlight archive failed: {type(error).__name__}",
+        ) from error
+
+
 # No media processing or YouTube side effects: exact six already-accepted
 # Sendai recap MP4s copied to host-visible generated/recaps/source119-sendai-r2.
 @app.post("/api/v1/media/sendai-recap-series-archive")
