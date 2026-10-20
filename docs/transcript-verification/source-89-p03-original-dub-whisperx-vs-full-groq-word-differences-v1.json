@@ -1,0 +1,2111 @@
+{
+  "version": "source89-p03-independent-asr-time-binned-word-sequence-diff-v1",
+  "date": "2026-10-20",
+  "status": "RAW_CANDIDATE_DIFFS_NOT_PROVEN_ACTOR_WORD_CORRECTIONS",
+  "sourceContentId": 89,
+  "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+  "rawTranscriptFingerprint": "86628d179e64880d87963bd50ef44d9b93fcbf972cbf1b4d5595944ad0e6211c",
+  "rawWordCount": 2003,
+  "groqSourceControl": 5377,
+  "groqWords": 2075,
+  "whisperSourceControl": 5374,
+  "grouping": "independent original-English-dub Groq versus cached original-English-dub WhisperX, 100s time bins; token-sequence Levenshtein grouping, punctuation/case ignored; manual actor/OST and model word clock checks required before accepting changes.",
+  "noClaims": [
+    "Raw and Groq model hypotheses are not guarantees of actual dubbed words",
+    "ASR model timestamps are not authoritative native word clocks",
+    "Unmatched words in opening/ending theme may be song lyrics, not missing actor dialogue"
+  ],
+  "summary": {
+    "totalDiffGroups": 107,
+    "withActualRawWords": 76,
+    "withModelWords": 78,
+    "longest": [
+      {
+        "range": [
+          1595,
+          1645
+        ],
+        "raw": "do any work for free. Normally I would",
+        "groq": "be continued..."
+      },
+      {
+        "range": [
+          1751,
+          1764
+        ],
+        "raw": "I'm going to gov'n'y govarete you're going to",
+        "groq": "Thank"
+      },
+      {
+        "range": [
+          66,
+          72
+        ],
+        "raw": "know what I'm gonna'u'asel, but I'm different,",
+        "groq": "Thank that is different from me I"
+      },
+      {
+        "range": [
+          1770,
+          1776
+        ],
+        "raw": "going to go ahead and the rest",
+        "groq": "sorry."
+      },
+      {
+        "range": [
+          24,
+          27
+        ],
+        "raw": "do you mean, how",
+        "groq": ""
+      },
+      {
+        "range": [
+          773,
+          776
+        ],
+        "raw": "of Jiu-Jutsu Sorcerer's. Jiu-Jutsu's",
+        "groq": "Jujutsu sorcerers. Jujutsu"
+      },
+      {
+        "range": [
+          1785,
+          1788
+        ],
+        "raw": "conned-cunded-combed-shoulded, and there's a-could-o'-like-o'-lid-o'-cust-ha-ha-lid",
+        "groq": "head-fight. Today I'm going to go anywhere. I'm"
+      },
+      {
+        "range": [
+          1482,
+          1484
+        ],
+        "raw": "Mom and I,",
+        "groq": "Illuminae."
+      }
+    ],
+    "byTime": [
+      {
+        "start": 0,
+        "count": 6
+      },
+      {
+        "start": 100,
+        "count": 9
+      },
+      {
+        "start": 200,
+        "count": 5
+      },
+      {
+        "start": 300,
+        "count": 5
+      },
+      {
+        "start": 400,
+        "count": 9
+      },
+      {
+        "start": 500,
+        "count": 7
+      },
+      {
+        "start": 600,
+        "count": 12
+      },
+      {
+        "start": 700,
+        "count": 9
+      },
+      {
+        "start": 800,
+        "count": 13
+      },
+      {
+        "start": 900,
+        "count": 6
+      },
+      {
+        "start": 1000,
+        "count": 5
+      },
+      {
+        "start": 1100,
+        "count": 6
+      },
+      {
+        "start": 1200,
+        "count": 7
+      },
+      {
+        "start": 1300,
+        "count": 5
+      },
+      {
+        "start": 1400,
+        "count": 3
+      }
+    ]
+  },
+  "rawToGroqCandidateGroups": [
+    {
+      "rangeSeconds": [
+        0,
+        100
+      ],
+      "rawIndexStart": 3,
+      "rawIndexEnd": 3,
+      "sourceTimeStart": 2.607,
+      "sourceTimeEnd": 3.047,
+      "rawText": "Rico.",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        0,
+        100
+      ],
+      "rawIndexStart": 24,
+      "rawIndexEnd": 27,
+      "sourceTimeStart": 27.441,
+      "sourceTimeEnd": 28.022,
+      "rawText": "do you mean, how",
+      "groqText": "",
+      "ops": [
+        "del",
+        "del",
+        "del",
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        0,
+        100
+      ],
+      "rawIndexStart": 32,
+      "rawIndexEnd": 32,
+      "sourceTimeStart": 29.723,
+      "sourceTimeEnd": 29.944,
+      "rawText": "Oh,",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        0,
+        100
+      ],
+      "rawIndexStart": 50,
+      "rawIndexEnd": 50,
+      "sourceTimeStart": 35.722,
+      "sourceTimeEnd": 35.942,
+      "rawText": "cell?",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        0,
+        100
+      ],
+      "rawIndexStart": 52,
+      "rawIndexEnd": 52,
+      "sourceTimeStart": 36.504,
+      "sourceTimeEnd": 36.665,
+      "rawText": "Die!",
+      "groqText": "so? Don't",
+      "ops": [
+        "ins",
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        0,
+        100
+      ],
+      "rawIndexStart": 56,
+      "rawIndexEnd": 56,
+      "sourceTimeStart": 99.594,
+      "sourceTimeEnd": 100.114,
+      "rawText": "This",
+      "groqText": "The season is Four lines in front of the window What is it that is holding it down?",
+      "ops": [
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "sub",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        100,
+        200
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 100.24,
+      "sourceTimeEnd": 100.26,
+      "rawText": "",
+      "groqText": "The",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        100,
+        200
+      ],
+      "rawIndexStart": 58,
+      "rawIndexEnd": 59,
+      "sourceTimeStart": 100.995,
+      "sourceTimeEnd": 102.696,
+      "rawText": "semi-siglure, and",
+      "groqText": "reflects the cicada's sound",
+      "ops": [
+        "sub",
+        "sub",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        100,
+        200
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 104.76,
+      "sourceTimeEnd": 114.04,
+      "rawText": "",
+      "groqText": "hear you anymore These days are fading Even if",
+      "ops": [
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        100,
+        200
+      ],
+      "rawIndexStart": 63,
+      "rawIndexEnd": 64,
+      "sourceTimeStart": 110.878,
+      "sourceTimeEnd": 111.739,
+      "rawText": "feel like",
+      "groqText": "know the smell of",
+      "ops": [
+        "ins",
+        "sub",
+        "sub",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        100,
+        200
+      ],
+      "rawIndexStart": 66,
+      "rawIndexEnd": 72,
+      "sourceTimeStart": 112.26,
+      "sourceTimeEnd": 114.824,
+      "rawText": "know what I'm gonna'u'asel, but I'm different,",
+      "groqText": "Thank that is different from me I",
+      "ops": [
+        "sub",
+        "sub",
+        "sub",
+        "sub",
+        "sub",
+        "sub",
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        100,
+        200
+      ],
+      "rawIndexStart": 74,
+      "rawIndexEnd": 74,
+      "sourceTimeStart": 115.044,
+      "sourceTimeEnd": 115.465,
+      "rawText": "knowy",
+      "groqText": "E-mail them all I'm so tired",
+      "ops": [
+        "sub",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        100,
+        200
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 146.098,
+      "sourceTimeEnd": 153.618,
+      "rawText": "",
+      "groqText": "this stupidity I can't help but say, I'll see",
+      "ops": [
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        100,
+        200
+      ],
+      "rawIndexStart": 77,
+      "rawIndexEnd": 77,
+      "sourceTimeStart": 115.986,
+      "sourceTimeEnd": 116.747,
+      "rawText": "knowy,",
+      "groqText": "again",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        100,
+        200
+      ],
+      "rawIndexStart": 79,
+      "rawIndexEnd": 79,
+      "sourceTimeStart": 117.127,
+      "sourceTimeEnd": 118.71,
+      "rawText": "gonna'u'lost'n't'n't",
+      "groqText": "so tired of this stupidity I can't help but say,",
+      "ops": [
+        "sub",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        200,
+        300
+      ],
+      "rawIndexStart": 230,
+      "rawIndexEnd": 230,
+      "sourceTimeStart": 239.047,
+      "sourceTimeEnd": 239.307,
+      "rawText": "cursed",
+      "groqText": "curse",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        200,
+        300
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 274.216,
+      "sourceTimeEnd": 275.756,
+      "rawText": "",
+      "groqText": "Enough!",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        200,
+        300
+      ],
+      "rawIndexStart": 331,
+      "rawIndexEnd": 331,
+      "sourceTimeStart": 274.837,
+      "sourceTimeEnd": 275.138,
+      "rawText": "Enough!",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        200,
+        300
+      ],
+      "rawIndexStart": 391,
+      "rawIndexEnd": 391,
+      "sourceTimeStart": 297.17,
+      "sourceTimeEnd": 297.53,
+      "rawText": "sense,",
+      "groqText": "scents,",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        200,
+        300
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 299.996,
+      "sourceTimeEnd": 300.456,
+      "rawText": "",
+      "groqText": "enhances",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        300,
+        400
+      ],
+      "rawIndexStart": 398,
+      "rawIndexEnd": 398,
+      "sourceTimeStart": 300.072,
+      "sourceTimeEnd": 300.552,
+      "rawText": "enhances",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        300,
+        400
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 347.156,
+      "sourceTimeEnd": 362.116,
+      "rawText": "",
+      "groqText": "That rainbow",
+      "ops": [
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        300,
+        400
+      ],
+      "rawIndexStart": 457,
+      "rawIndexEnd": 457,
+      "sourceTimeStart": 363.32,
+      "sourceTimeEnd": 363.56,
+      "rawText": "tide",
+      "groqText": "hide",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        300,
+        400
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 386.734,
+      "sourceTimeEnd": 397.354,
+      "rawText": "",
+      "groqText": "Hey, am I... am I... am I pretty? A potential",
+      "ops": [
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        300,
+        400
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 399.914,
+      "sourceTimeEnd": 400.194,
+      "rawText": "",
+      "groqText": "that",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        400,
+        500
+      ],
+      "rawIndexStart": 468,
+      "rawIndexEnd": 468,
+      "sourceTimeStart": 400.04,
+      "sourceTimeEnd": 400.14,
+      "rawText": "that",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        400,
+        500
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 404.774,
+      "sourceTimeEnd": 405.614,
+      "rawText": "",
+      "groqText": "Uh,",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        400,
+        500
+      ],
+      "rawIndexStart": 504,
+      "rawIndexEnd": 504,
+      "sourceTimeStart": 431.829,
+      "sourceTimeEnd": 432.07,
+      "rawText": "Curse",
+      "groqText": "Cursed",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        400,
+        500
+      ],
+      "rawIndexStart": 506,
+      "rawIndexEnd": 506,
+      "sourceTimeStart": 433.299,
+      "sourceTimeEnd": 433.379,
+      "rawText": "a",
+      "groqText": "The",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        400,
+        500
+      ],
+      "rawIndexStart": 519,
+      "rawIndexEnd": 519,
+      "sourceTimeStart": 437.658,
+      "sourceTimeEnd": 437.999,
+      "rawText": "manipulated.",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        400,
+        500
+      ],
+      "rawIndexStart": 526,
+      "rawIndexEnd": 527,
+      "sourceTimeStart": 439.522,
+      "sourceTimeEnd": 439.963,
+      "rawText": "two great",
+      "groqText": "two-grade",
+      "ops": [
+        "del",
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        400,
+        500
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 468.434,
+      "sourceTimeEnd": 483.971,
+      "rawText": "",
+      "groqText": "I'm sorry. didn't",
+      "ops": [
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        400,
+        500
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 489.571,
+      "sourceTimeEnd": 490.571,
+      "rawText": "",
+      "groqText": "But",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        400,
+        500
+      ],
+      "rawIndexStart": 591,
+      "rawIndexEnd": 591,
+      "sourceTimeStart": 490.457,
+      "sourceTimeEnd": 490.557,
+      "rawText": "but",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        500,
+        600
+      ],
+      "rawIndexStart": 624,
+      "rawIndexEnd": 624,
+      "sourceTimeStart": 501.871,
+      "sourceTimeEnd": 502.552,
+      "rawText": "Parenthage.",
+      "groqText": "parentage.",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        500,
+        600
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 517.871,
+      "sourceTimeEnd": 518.171,
+      "rawText": "",
+      "groqText": "Oh,",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        500,
+        600
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 521.011,
+      "sourceTimeEnd": 522.291,
+      "rawText": "",
+      "groqText": "I",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        500,
+        600
+      ],
+      "rawIndexStart": 663,
+      "rawIndexEnd": 663,
+      "sourceTimeStart": 521.591,
+      "sourceTimeEnd": 521.611,
+      "rawText": "I",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        500,
+        600
+      ],
+      "rawIndexStart": 679,
+      "rawIndexEnd": 680,
+      "sourceTimeStart": 558.399,
+      "sourceTimeEnd": 559.28,
+      "rawText": "Rico Amini,",
+      "groqText": "Riko Amonai,",
+      "ops": [
+        "sub",
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        500,
+        600
+      ],
+      "rawIndexStart": 717,
+      "rawIndexEnd": 717,
+      "sourceTimeStart": 579.333,
+      "sourceTimeEnd": 579.433,
+      "rawText": "Hmm.",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        500,
+        600
+      ],
+      "rawIndexStart": 771,
+      "rawIndexEnd": 771,
+      "sourceTimeStart": 599.8,
+      "sourceTimeEnd": 600,
+      "rawText": "foundation",
+      "groqText": "of",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": 773,
+      "rawIndexEnd": 776,
+      "sourceTimeStart": 600.626,
+      "sourceTimeEnd": 603.367,
+      "rawText": "of Jiu-Jutsu Sorcerer's. Jiu-Jutsu's",
+      "groqText": "Jujutsu sorcerers. Jujutsu",
+      "ops": [
+        "sub",
+        "sub",
+        "sub",
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 604.229,
+      "sourceTimeEnd": 605.349,
+      "rawText": "",
+      "groqText": "are",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": 781,
+      "rawIndexEnd": 781,
+      "sourceTimeStart": 605.228,
+      "sourceTimeEnd": 605.308,
+      "rawText": "are",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 606.229,
+      "sourceTimeEnd": 607.389,
+      "rawText": "",
+      "groqText": "That",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": 788,
+      "rawIndexEnd": 788,
+      "sourceTimeStart": 607.23,
+      "sourceTimeEnd": 607.39,
+      "rawText": "That",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 607.869,
+      "sourceTimeEnd": 608.969,
+      "rawText": "",
+      "groqText": "to",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": 794,
+      "rawIndexEnd": 794,
+      "sourceTimeStart": 608.871,
+      "sourceTimeEnd": 608.971,
+      "rawText": "to",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 614.409,
+      "sourceTimeEnd": 615.489,
+      "rawText": "",
+      "groqText": "to",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": 812,
+      "rawIndexEnd": 812,
+      "sourceTimeStart": 615.395,
+      "sourceTimeEnd": 615.495,
+      "rawText": "to",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": 814,
+      "rawIndexEnd": 815,
+      "sourceTimeStart": 616.035,
+      "sourceTimeEnd": 618.136,
+      "rawText": "non-sourcerers. Jiu-Jutsu",
+      "groqText": "non-sorcerers. Jujutsu",
+      "ops": [
+        "sub",
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": 833,
+      "rawIndexEnd": 833,
+      "sourceTimeStart": 624.152,
+      "sourceTimeEnd": 625.073,
+      "rawText": "non-sourcerers.",
+      "groqText": "non-sorcerers.",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        600,
+        700
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 699.929,
+      "sourceTimeEnd": 700.109,
+      "rawText": "",
+      "groqText": "what",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        700,
+        800
+      ],
+      "rawIndexStart": 1004,
+      "rawIndexEnd": 1004,
+      "sourceTimeStart": 700.004,
+      "sourceTimeEnd": 700.124,
+      "rawText": "what",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        700,
+        800
+      ],
+      "rawIndexStart": 1023,
+      "rawIndexEnd": 1023,
+      "sourceTimeStart": 705.746,
+      "sourceTimeEnd": 706.006,
+      "rawText": "why?",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        700,
+        800
+      ],
+      "rawIndexStart": 1063,
+      "rawIndexEnd": 1063,
+      "sourceTimeStart": 716.689,
+      "sourceTimeEnd": 716.809,
+      "rawText": "know",
+      "groqText": "knew",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        700,
+        800
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 740.526,
+      "sourceTimeEnd": 740.946,
+      "rawText": "",
+      "groqText": "risks.",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        700,
+        800
+      ],
+      "rawIndexStart": 1173,
+      "rawIndexEnd": 1173,
+      "sourceTimeStart": 757.864,
+      "sourceTimeEnd": 758.004,
+      "rawText": "used",
+      "groqText": "use",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        700,
+        800
+      ],
+      "rawIndexStart": 1181,
+      "rawIndexEnd": 1181,
+      "sourceTimeStart": 760.908,
+      "sourceTimeEnd": 761.028,
+      "rawText": "going",
+      "groqText": "up",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        700,
+        800
+      ],
+      "rawIndexStart": 1183,
+      "rawIndexEnd": 1183,
+      "sourceTimeStart": 761.048,
+      "sourceTimeEnd": 761.088,
+      "rawText": "to",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        700,
+        800
+      ],
+      "rawIndexStart": 1185,
+      "rawIndexEnd": 1185,
+      "sourceTimeStart": 761.36,
+      "sourceTimeEnd": 761.44,
+      "rawText": "up",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        700,
+        800
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 791.346,
+      "sourceTimeEnd": 792.326,
+      "rawText": "",
+      "groqText": "Hey there.",
+      "ops": [
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": 1233,
+      "rawIndexEnd": 1233,
+      "sourceTimeStart": 802.617,
+      "sourceTimeEnd": 802.917,
+      "rawText": "cursed",
+      "groqText": "curse",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": 1256,
+      "rawIndexEnd": 1256,
+      "sourceTimeStart": 811.227,
+      "sourceTimeEnd": 811.447,
+      "rawText": "cursed",
+      "groqText": "curse",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": 1258,
+      "rawIndexEnd": 1258,
+      "sourceTimeStart": 812.808,
+      "sourceTimeEnd": 813.128,
+      "rawText": "Curced",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 817.026,
+      "sourceTimeEnd": 818.026,
+      "rawText": "",
+      "groqText": "So",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": 1274,
+      "rawIndexEnd": 1274,
+      "sourceTimeStart": 817.872,
+      "sourceTimeEnd": 818.012,
+      "rawText": "So",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 828.506,
+      "sourceTimeEnd": 829.266,
+      "rawText": "",
+      "groqText": "And",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": 1302,
+      "rawIndexEnd": 1302,
+      "sourceTimeStart": 829.742,
+      "sourceTimeEnd": 829.802,
+      "rawText": "And",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": 1310,
+      "rawIndexEnd": 1310,
+      "sourceTimeStart": 831.563,
+      "sourceTimeEnd": 831.623,
+      "rawText": "who",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 832.086,
+      "sourceTimeEnd": 833.266,
+      "rawText": "",
+      "groqText": "He's",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": 1314,
+      "rawIndexEnd": 1314,
+      "sourceTimeStart": 832.985,
+      "sourceTimeEnd": 833.145,
+      "rawText": "He's",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": 1376,
+      "rawIndexEnd": 1376,
+      "sourceTimeStart": 856.472,
+      "sourceTimeEnd": 856.592,
+      "rawText": "Oh?",
+      "groqText": "Huh?",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 860.324,
+      "sourceTimeEnd": 860.804,
+      "rawText": "",
+      "groqText": "All right!",
+      "ops": [
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        800,
+        900
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 874.544,
+      "sourceTimeEnd": 895.924,
+      "rawText": "",
+      "groqText": "Curse technique reversal. Red. What a monster.",
+      "ops": [
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        900,
+        1000
+      ],
+      "rawIndexStart": 1416,
+      "rawIndexEnd": 1416,
+      "sourceTimeStart": 914.777,
+      "sourceTimeEnd": 915.177,
+      "rawText": "reverse",
+      "groqText": "Reversed",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        900,
+        1000
+      ],
+      "rawIndexStart": 1436,
+      "rawIndexEnd": 1436,
+      "sourceTimeStart": 923.88,
+      "sourceTimeEnd": 924,
+      "rawText": "limit.",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        900,
+        1000
+      ],
+      "rawIndexStart": 1443,
+      "rawIndexEnd": 1443,
+      "sourceTimeStart": 927.898,
+      "sourceTimeEnd": 928.238,
+      "rawText": "attract",
+      "groqText": "retract",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        900,
+        1000
+      ],
+      "rawIndexStart": 1461,
+      "rawIndexEnd": 1461,
+      "sourceTimeStart": 935.261,
+      "sourceTimeEnd": 935.522,
+      "rawText": "curse",
+      "groqText": "Cursed",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        900,
+        1000
+      ],
+      "rawIndexStart": 1482,
+      "rawIndexEnd": 1484,
+      "sourceTimeStart": 981.346,
+      "sourceTimeEnd": 982.026,
+      "rawText": "Mom and I,",
+      "groqText": "Illuminae.",
+      "ops": [
+        "del",
+        "del",
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        900,
+        1000
+      ],
+      "rawIndexStart": 1502,
+      "rawIndexEnd": 1502,
+      "sourceTimeStart": 989.69,
+      "sourceTimeEnd": 989.93,
+      "rawText": "crutch",
+      "groqText": "grudge",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1000,
+        1100
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 1010.863,
+      "sourceTimeEnd": 1018.363,
+      "rawText": "",
+      "groqText": "Throughout heaven and earth, I alone am the honored one.",
+      "ops": [
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1000,
+        1100
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 1021.863,
+      "sourceTimeEnd": 1022.883,
+      "rawText": "",
+      "groqText": "merit of having a",
+      "ops": [
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1000,
+        1100
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 1055.283,
+      "sourceTimeEnd": 1056.083,
+      "rawText": "",
+      "groqText": "Take the amplified",
+      "ops": [
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1000,
+        1100
+      ],
+      "rawIndexStart": 1592,
+      "rawIndexEnd": 1593,
+      "sourceTimeStart": 1079.512,
+      "sourceTimeEnd": 1080.112,
+      "rawText": "I refuse",
+      "groqText": "",
+      "ops": [
+        "del",
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1000,
+        1100
+      ],
+      "rawIndexStart": 1595,
+      "rawIndexEnd": 1645,
+      "sourceTimeStart": 1080.272,
+      "sourceTimeEnd": 1098.183,
+      "rawText": "do any work for free. Normally I would have said that and high-tailed hightailed it out of there. Yet the freshly awakened wielder of the limitless technique was right before my eyes. He was probably the strongest jujutsu sorcerer of the modern age. I wanted to reject him. I wanted to",
+      "groqText": "be continued...",
+      "ops": [
+        "sub",
+        "sub",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1100,
+        1200
+      ],
+      "rawIndexStart": 1719,
+      "rawIndexEnd": 1719,
+      "sourceTimeStart": 1139.857,
+      "sourceTimeEnd": 1139.959,
+      "rawText": "work?",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1100,
+        1200
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 1144.498,
+      "sourceTimeEnd": 1145.818,
+      "rawText": "",
+      "groqText": "Not really.",
+      "ops": [
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1100,
+        1200
+      ],
+      "rawIndexStart": 1743,
+      "rawIndexEnd": 1743,
+      "sourceTimeStart": 1161.056,
+      "sourceTimeEnd": 1161.377,
+      "rawText": "Zenin",
+      "groqText": "Zenon",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1100,
+        1200
+      ],
+      "rawIndexStart": 1751,
+      "rawIndexEnd": 1764,
+      "sourceTimeStart": 1184.199,
+      "sourceTimeEnd": 1192.565,
+      "rawText": "I'm going to gov'n'y govarete you're going to go ahead, I'm going to give",
+      "groqText": "Thank",
+      "ops": [
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "sub",
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1100,
+        1200
+      ],
+      "rawIndexStart": 1766,
+      "rawIndexEnd": 1768,
+      "sourceTimeStart": 1193.125,
+      "sourceTimeEnd": 1195.347,
+      "rawText": "to get it.",
+      "groqText": "",
+      "ops": [
+        "del",
+        "del",
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1100,
+        1200
+      ],
+      "rawIndexStart": 1770,
+      "rawIndexEnd": 1776,
+      "sourceTimeStart": 1195.927,
+      "sourceTimeEnd": 1200.03,
+      "rawText": "going to go ahead and the rest",
+      "groqText": "sorry.",
+      "ops": [
+        "sub",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del",
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1200,
+        1300
+      ],
+      "rawIndexStart": 1777,
+      "rawIndexEnd": 1777,
+      "sourceTimeStart": 1200.29,
+      "sourceTimeEnd": 1200.371,
+      "rawText": "of",
+      "groqText": "I don't know. I can't find anything to look for. I can't hide my shaking love.",
+      "ops": [
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1200,
+        1300
+      ],
+      "rawIndexStart": 1779,
+      "rawIndexEnd": 1780,
+      "sourceTimeStart": 1200.651,
+      "sourceTimeEnd": 1202.132,
+      "rawText": "life of",
+      "groqText": "moon is dark in",
+      "ops": [
+        "sub",
+        "sub",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1200,
+        1300
+      ],
+      "rawIndexStart": 1782,
+      "rawIndexEnd": 1782,
+      "sourceTimeStart": 1202.552,
+      "sourceTimeEnd": 1202.952,
+      "rawText": "life",
+      "groqText": "evening. I'm",
+      "ops": [
+        "sub",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1200,
+        1300
+      ],
+      "rawIndexStart": 1785,
+      "rawIndexEnd": 1788,
+      "sourceTimeStart": 1204.453,
+      "sourceTimeEnd": 1212.299,
+      "rawText": "conned-cunded-combed-shoulded, and there's a-could-o'-like-o'-lid-o'-cust-ha-ha-lid",
+      "groqText": "head-fight. Today I'm going to go anywhere. I'm sleeping, I'm sleeping. It's a new morning. Lonely underground. It's a pain in the ass.",
+      "ops": [
+        "sub",
+        "sub",
+        "sub",
+        "sub",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1200,
+        1300
+      ],
+      "rawIndexStart": 1790,
+      "rawIndexEnd": 1792,
+      "sourceTimeStart": 1220.5,
+      "sourceTimeEnd": 1248.823,
+      "rawText": "got Light, here's",
+      "groqText": "have a thousand memories. My memories are fleeting. Yesterday was like",
+      "ops": [
+        "sub",
+        "sub",
+        "sub",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1200,
+        1300
+      ],
+      "rawIndexStart": 1794,
+      "rawIndexEnd": 1795,
+      "sourceTimeStart": 1248.984,
+      "sourceTimeEnd": 1249.784,
+      "rawText": "carrie of,",
+      "groqText": "night. The moon is dark in the evening. The light is distorted. Where are we going tomorrow?",
+      "ops": [
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "ins",
+        "sub",
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1200,
+        1300
+      ],
+      "rawIndexStart": 1797,
+      "rawIndexEnd": 1797,
+      "sourceTimeStart": 1250.265,
+      "sourceTimeEnd": 1264.676,
+      "rawText": "gonna'n'n'n'n'n't'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n'n''n''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''",
+      "groqText": "sorry.",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1300,
+        1400
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 1308.773,
+      "sourceTimeEnd": 1319.433,
+      "rawText": "",
+      "groqText": "Thank you.",
+      "ops": [
+        "ins",
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1300,
+        1400
+      ],
+      "rawIndexStart": 1800,
+      "rawIndexEnd": 1800,
+      "sourceTimeStart": 1328.242,
+      "sourceTimeEnd": 1328.723,
+      "rawText": "Sugru.",
+      "groqText": "Suguru.",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1300,
+        1400
+      ],
+      "rawIndexStart": 1820,
+      "rawIndexEnd": 1820,
+      "sourceTimeStart": 1338.208,
+      "sourceTimeEnd": 1338.849,
+      "rawText": "Sataru.",
+      "groqText": "Satoru.",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1300,
+        1400
+      ],
+      "rawIndexStart": 1865,
+      "rawIndexEnd": 1865,
+      "sourceTimeStart": 1362.686,
+      "sourceTimeEnd": 1363.246,
+      "rawText": "Sugeru,",
+      "groqText": "Suguru,",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1300,
+        1400
+      ],
+      "rawIndexStart": 1889,
+      "rawIndexEnd": 1889,
+      "sourceTimeStart": 1376.412,
+      "sourceTimeEnd": 1376.532,
+      "rawText": "they",
+      "groqText": "there",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1400,
+        1434.934
+      ],
+      "rawIndexStart": null,
+      "rawIndexEnd": null,
+      "sourceTimeStart": 1412.628,
+      "sourceTimeEnd": 1414.428,
+      "rawText": "",
+      "groqText": "Especially",
+      "ops": [
+        "ins"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1400,
+        1434.934
+      ],
+      "rawIndexStart": 1953,
+      "rawIndexEnd": 1953,
+      "sourceTimeStart": 1414.116,
+      "sourceTimeEnd": 1414.736,
+      "rawText": "especially",
+      "groqText": "",
+      "ops": [
+        "del"
+      ],
+      "reviewed": false
+    },
+    {
+      "rangeSeconds": [
+        1400,
+        1434.934
+      ],
+      "rawIndexStart": 1957,
+      "rawIndexEnd": 1957,
+      "sourceTimeStart": 1416.538,
+      "sourceTimeEnd": 1417.018,
+      "rawText": "sorcer.",
+      "groqText": "sorcerer",
+      "ops": [
+        "sub"
+      ],
+      "reviewed": false
+    }
+  ]
+}
