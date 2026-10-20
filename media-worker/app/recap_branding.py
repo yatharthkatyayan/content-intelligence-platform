@@ -50,6 +50,8 @@ def render_episode_recap_brand_ass(
     total_parts: int,
     recap_title: str,
     output: Path,
+    *,
+    include_center_ident: bool = True,
 ) -> Path:
     """Reusable P05 square-series treatment for new episodes; old Sendai untouched.
 
@@ -95,6 +97,16 @@ Dialogue: 0,0:00:00.00,0:03:00.00,RecapPart,,0,0,0,,{{\an7\pos(28,63)}}PART {par
 Dialogue: 1,0:00:00.00,0:00:03.50,AMLMark,,0,0,0,,{{\an5\pos(540,475)\fscx82\fscy82\alpha&HFF&\t(0,580,1.8,\fscx100\fscy100\alpha&H00&)\t(2850,3500,1.7,\fscx96\fscy96\alpha&HFF&)}}◆ AML
 Dialogue: 1,0:00:00.00,0:00:03.50,AMLTitle,,0,0,0,,{{\an5\pos(540,556)\fscx83\fscy83\alpha&HFF&\t(170,760,1.7,\fscx100\fscy100\alpha&H00&)\t(2840,3500,1.6,\fscx96\fscy96\alpha&HFF&)}}{CHANNEL_TITLE}
 """
+    if type(include_center_ident) is not bool:
+        raise ValueError("include_center_ident must be boolean")
+    if not include_center_ident:
+        # Preserve the quiet top-left episode and Part N label. Suppress the
+        # 3.5s animated center logo only for owner-selected actor-first hooks
+        # where it masks a real face or essential action.
+        script = "\n".join(
+            line for line in script.splitlines()
+            if not line.startswith("Dialogue: 1,0:00:00.00,0:00:03.50,AML")
+        ) + "\n"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(script, encoding="utf-8")
     return output
