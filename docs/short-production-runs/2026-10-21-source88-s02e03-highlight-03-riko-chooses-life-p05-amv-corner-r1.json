@@ -1,0 +1,735 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E03%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B4F28667B%5D.mkv",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "outputName": "source88-jjk-s02e03-highlight-03-riko-chooses-life-amv-corner-r1.mp4",
+  "imageFramingPolicy": "COVER_CROP",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "channelBrand": true,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 1410,
+      "text": "or",
+      "startTimeSeconds": 1126.345,
+      "endTimeSeconds": 1126.425,
+      "confidence": 0.992,
+      "verified": true
+    },
+    {
+      "wordIndex": 1411,
+      "text": "we",
+      "startTimeSeconds": 1126.465,
+      "endTimeSeconds": 1126.545,
+      "confidence": 0.998,
+      "verified": true
+    },
+    {
+      "wordIndex": 1412,
+      "text": "can",
+      "startTimeSeconds": 1126.585,
+      "endTimeSeconds": 1126.726,
+      "confidence": 0.976,
+      "verified": true
+    },
+    {
+      "wordIndex": 1413,
+      "text": "turn",
+      "startTimeSeconds": 1126.766,
+      "endTimeSeconds": 1126.986,
+      "confidence": 0.726,
+      "verified": true
+    },
+    {
+      "wordIndex": 1414,
+      "text": "back",
+      "startTimeSeconds": 1127.026,
+      "endTimeSeconds": 1127.226,
+      "confidence": 0.916,
+      "verified": true
+    },
+    {
+      "wordIndex": 1415,
+      "text": "around",
+      "startTimeSeconds": 1127.286,
+      "endTimeSeconds": 1127.587,
+      "confidence": 0.901,
+      "verified": true
+    },
+    {
+      "wordIndex": 1416,
+      "text": "and",
+      "startTimeSeconds": 1127.647,
+      "endTimeSeconds": 1127.727,
+      "confidence": 0.849,
+      "verified": true
+    },
+    {
+      "wordIndex": 1417,
+      "text": "go",
+      "startTimeSeconds": 1127.767,
+      "endTimeSeconds": 1127.907,
+      "confidence": 0.828,
+      "verified": true
+    },
+    {
+      "wordIndex": 1418,
+      "text": "home",
+      "startTimeSeconds": 1127.967,
+      "endTimeSeconds": 1128.127,
+      "confidence": 0.904,
+      "verified": true
+    },
+    {
+      "wordIndex": 1419,
+      "text": "with",
+      "startTimeSeconds": 1128.167,
+      "endTimeSeconds": 1128.307,
+      "confidence": 0.632,
+      "verified": true
+    },
+    {
+      "wordIndex": 1420,
+      "text": "Kuroi.",
+      "startTimeSeconds": 1128.367,
+      "endTimeSeconds": 1128.828,
+      "confidence": 0.889,
+      "verified": true
+    },
+    {
+      "wordIndex": 1470,
+      "text": "we",
+      "startTimeSeconds": 1155.565,
+      "endTimeSeconds": 1155.705,
+      "confidence": 0.8,
+      "verified": true
+    },
+    {
+      "wordIndex": 1471,
+      "text": "even",
+      "startTimeSeconds": 1155.745,
+      "endTimeSeconds": 1155.966,
+      "confidence": 0.723,
+      "verified": true
+    },
+    {
+      "wordIndex": 1472,
+      "text": "met",
+      "startTimeSeconds": 1156.006,
+      "endTimeSeconds": 1156.186,
+      "confidence": 0.694,
+      "verified": true
+    },
+    {
+      "wordIndex": 1473,
+      "text": "you,",
+      "startTimeSeconds": 1156.226,
+      "endTimeSeconds": 1156.386,
+      "confidence": 0.994,
+      "verified": true
+    },
+    {
+      "wordIndex": 1474,
+      "text": "Satoru",
+      "startTimeSeconds": 1157.206,
+      "endTimeSeconds": 1157.686,
+      "confidence": 0.895,
+      "verified": true
+    },
+    {
+      "wordIndex": 1475,
+      "text": "and",
+      "startTimeSeconds": 1157.727,
+      "endTimeSeconds": 1157.807,
+      "confidence": 0.84,
+      "verified": true
+    },
+    {
+      "wordIndex": 1476,
+      "text": "I",
+      "startTimeSeconds": 1157.867,
+      "endTimeSeconds": 1157.927,
+      "confidence": 0.943,
+      "verified": true
+    },
+    {
+      "wordIndex": 1477,
+      "text": "had",
+      "startTimeSeconds": 1157.967,
+      "endTimeSeconds": 1158.067,
+      "confidence": 0.833,
+      "verified": true
+    },
+    {
+      "wordIndex": 1478,
+      "text": "already",
+      "startTimeSeconds": 1158.107,
+      "endTimeSeconds": 1158.367,
+      "confidence": 0.89,
+      "verified": true
+    },
+    {
+      "wordIndex": 1479,
+      "text": "talked",
+      "startTimeSeconds": 1158.407,
+      "endTimeSeconds": 1158.687,
+      "confidence": 0.833,
+      "verified": true
+    },
+    {
+      "wordIndex": 1480,
+      "text": "it",
+      "startTimeSeconds": 1158.727,
+      "endTimeSeconds": 1158.767,
+      "confidence": 0.998,
+      "verified": true
+    },
+    {
+      "wordIndex": 1481,
+      "text": "over.",
+      "startTimeSeconds": 1158.867,
+      "endTimeSeconds": 1159.067,
+      "confidence": 0.862,
+      "verified": true
+    },
+    {
+      "wordIndex": 1482,
+      "text": "What",
+      "startTimeSeconds": 1161.008,
+      "endTimeSeconds": 1161.148,
+      "confidence": 0.509,
+      "verified": true
+    },
+    {
+      "wordIndex": 1483,
+      "text": "if",
+      "startTimeSeconds": 1161.188,
+      "endTimeSeconds": 1161.228,
+      "confidence": 0.996,
+      "verified": true
+    },
+    {
+      "wordIndex": 1484,
+      "text": "the",
+      "startTimeSeconds": 1161.268,
+      "endTimeSeconds": 1161.348,
+      "confidence": 0.756,
+      "verified": true
+    },
+    {
+      "wordIndex": 1485,
+      "text": "Star",
+      "startTimeSeconds": 1161.389,
+      "endTimeSeconds": 1161.669,
+      "confidence": 0.814,
+      "verified": true
+    },
+    {
+      "wordIndex": 1486,
+      "text": "Plasma",
+      "startTimeSeconds": 1161.689,
+      "endTimeSeconds": 1162.109,
+      "confidence": 0.777,
+      "verified": true
+    },
+    {
+      "wordIndex": 1487,
+      "text": "Vessel",
+      "startTimeSeconds": 1162.149,
+      "endTimeSeconds": 1162.449,
+      "confidence": 0.936,
+      "verified": true
+    },
+    {
+      "wordIndex": 1488,
+      "text": "Kid",
+      "startTimeSeconds": 1162.469,
+      "endTimeSeconds": 1162.669,
+      "confidence": 0.569,
+      "verified": true
+    },
+    {
+      "wordIndex": 1489,
+      "text": "refuses",
+      "startTimeSeconds": 1162.709,
+      "endTimeSeconds": 1163.149,
+      "confidence": 0.76,
+      "verified": true
+    },
+    {
+      "wordIndex": 1490,
+      "text": "to",
+      "startTimeSeconds": 1163.169,
+      "endTimeSeconds": 1163.27,
+      "confidence": 0.799,
+      "verified": true
+    },
+    {
+      "wordIndex": 1491,
+      "text": "assimilate?",
+      "startTimeSeconds": 1163.33,
+      "endTimeSeconds": 1163.85,
+      "confidence": 0.98,
+      "verified": true
+    },
+    {
+      "wordIndex": 1492,
+      "text": "then",
+      "startTimeSeconds": 1164.39,
+      "endTimeSeconds": 1164.53,
+      "confidence": 0.933,
+      "verified": true
+    },
+    {
+      "wordIndex": 1493,
+      "text": "the",
+      "startTimeSeconds": 1164.57,
+      "endTimeSeconds": 1164.69,
+      "confidence": 0.883,
+      "verified": true
+    },
+    {
+      "wordIndex": 1494,
+      "text": "whole",
+      "startTimeSeconds": 1164.77,
+      "endTimeSeconds": 1165.05,
+      "confidence": 0.825,
+      "verified": true
+    },
+    {
+      "wordIndex": 1495,
+      "text": "thing",
+      "startTimeSeconds": 1165.19,
+      "endTimeSeconds": 1165.49,
+      "confidence": 0.824,
+      "verified": true
+    },
+    {
+      "wordIndex": 1496,
+      "text": "gets",
+      "startTimeSeconds": 1166.671,
+      "endTimeSeconds": 1166.851,
+      "confidence": 0.847,
+      "verified": true
+    },
+    {
+      "wordIndex": 1497,
+      "text": "called",
+      "startTimeSeconds": 1166.911,
+      "endTimeSeconds": 1167.171,
+      "confidence": 0.747,
+      "verified": true
+    },
+    {
+      "wordIndex": 1648,
+      "text": "honestly,",
+      "startTimeSeconds": 1236.055,
+      "endTimeSeconds": 1236.675,
+      "confidence": 0.489,
+      "verified": true
+    },
+    {
+      "wordIndex": 1649,
+      "text": "I",
+      "startTimeSeconds": 1236.695,
+      "endTimeSeconds": 1236.715,
+      "confidence": 0.007,
+      "verified": true
+    },
+    {
+      "wordIndex": 1650,
+      "text": "want",
+      "startTimeSeconds": 1236.755,
+      "endTimeSeconds": 1236.995,
+      "confidence": 0.607,
+      "verified": true
+    },
+    {
+      "wordIndex": 1651,
+      "text": "to",
+      "startTimeSeconds": 1237.196,
+      "endTimeSeconds": 1237.356,
+      "confidence": 0.696,
+      "verified": true
+    },
+    {
+      "wordIndex": 1652,
+      "text": "stay",
+      "startTimeSeconds": 1237.396,
+      "endTimeSeconds": 1237.716,
+      "confidence": 0.625,
+      "verified": true
+    },
+    {
+      "wordIndex": 1653,
+      "text": "with",
+      "startTimeSeconds": 1237.756,
+      "endTimeSeconds": 1237.956,
+      "confidence": 0.405,
+      "verified": true
+    },
+    {
+      "wordIndex": 1654,
+      "text": "everyone.",
+      "startTimeSeconds": 1238.036,
+      "endTimeSeconds": 1238.996,
+      "confidence": 0.682,
+      "verified": true
+    },
+    {
+      "wordIndex": 1655,
+      "text": "I",
+      "startTimeSeconds": 1239.197,
+      "endTimeSeconds": 1239.317,
+      "confidence": 0.502,
+      "verified": true
+    },
+    {
+      "wordIndex": 1656,
+      "text": "don't",
+      "startTimeSeconds": 1239.557,
+      "endTimeSeconds": 1239.797,
+      "confidence": 0.427,
+      "verified": true
+    },
+    {
+      "wordIndex": 1657,
+      "text": "want",
+      "startTimeSeconds": 1239.817,
+      "endTimeSeconds": 1239.977,
+      "confidence": 0.536,
+      "verified": true
+    },
+    {
+      "wordIndex": 1658,
+      "text": "to",
+      "startTimeSeconds": 1240.037,
+      "endTimeSeconds": 1240.257,
+      "confidence": 0.84,
+      "verified": true
+    },
+    {
+      "wordIndex": 1659,
+      "text": "Everyone.",
+      "startTimeSeconds": 1245.154,
+      "endTimeSeconds": 1245.655,
+      "confidence": 0.755,
+      "verified": true
+    },
+    {
+      "wordIndex": 1660,
+      "text": "I",
+      "startTimeSeconds": 1245.795,
+      "endTimeSeconds": 1245.915,
+      "confidence": 0.694,
+      "verified": true
+    },
+    {
+      "wordIndex": 1661,
+      "text": "don't",
+      "startTimeSeconds": 1245.935,
+      "endTimeSeconds": 1246.936,
+      "confidence": 0.748,
+      "verified": true
+    },
+    {
+      "wordIndex": 1662,
+      "text": "want",
+      "startTimeSeconds": 1247.036,
+      "endTimeSeconds": 1247.396,
+      "confidence": 0.57,
+      "verified": true
+    },
+    {
+      "wordIndex": 1663,
+      "text": "to",
+      "startTimeSeconds": 1247.436,
+      "endTimeSeconds": 1247.957,
+      "confidence": 0.723,
+      "verified": true
+    },
+    {
+      "wordIndex": 1664,
+      "text": "go.",
+      "startTimeSeconds": 1248.077,
+      "endTimeSeconds": 1248.417,
+      "confidence": 0.752,
+      "verified": true
+    },
+    {
+      "wordIndex": 1665,
+      "text": "I'm",
+      "startTimeSeconds": 1249.058,
+      "endTimeSeconds": 1249.158,
+      "confidence": 0.214,
+      "verified": true
+    },
+    {
+      "wordIndex": 1666,
+      "text": "not",
+      "startTimeSeconds": 1249.198,
+      "endTimeSeconds": 1249.358,
+      "confidence": 0.512,
+      "verified": true
+    },
+    {
+      "wordIndex": 1667,
+      "text": "ready",
+      "startTimeSeconds": 1249.398,
+      "endTimeSeconds": 1249.739,
+      "confidence": 0.785,
+      "verified": true
+    },
+    {
+      "wordIndex": 1668,
+      "text": "yet.",
+      "startTimeSeconds": 1250.139,
+      "endTimeSeconds": 1250.399,
+      "confidence": 0.464,
+      "verified": true
+    },
+    {
+      "wordIndex": 1669,
+      "text": "I",
+      "startTimeSeconds": 1250.64,
+      "endTimeSeconds": 1250.66,
+      "confidence": 0.037,
+      "verified": true
+    },
+    {
+      "wordIndex": 1670,
+      "text": "want",
+      "startTimeSeconds": 1250.68,
+      "endTimeSeconds": 1251.04,
+      "confidence": 0.579,
+      "verified": true
+    },
+    {
+      "wordIndex": 1671,
+      "text": "to",
+      "startTimeSeconds": 1251.1,
+      "endTimeSeconds": 1251.4,
+      "confidence": 0.774,
+      "verified": true
+    },
+    {
+      "wordIndex": 1672,
+      "text": "travel",
+      "startTimeSeconds": 1251.42,
+      "endTimeSeconds": 1251.561,
+      "confidence": 0.102,
+      "verified": true
+    },
+    {
+      "wordIndex": 1673,
+      "text": "and",
+      "startTimeSeconds": 1251.621,
+      "endTimeSeconds": 1251.761,
+      "confidence": 0.238,
+      "verified": true
+    },
+    {
+      "wordIndex": 1674,
+      "text": "have",
+      "startTimeSeconds": 1251.781,
+      "endTimeSeconds": 1252.041,
+      "confidence": 0.687,
+      "verified": true
+    },
+    {
+      "wordIndex": 1675,
+      "text": "fun.",
+      "startTimeSeconds": 1252.081,
+      "endTimeSeconds": 1252.401,
+      "confidence": 0.661,
+      "verified": true
+    },
+    {
+      "wordIndex": 1676,
+      "text": "I",
+      "startTimeSeconds": 1252.882,
+      "endTimeSeconds": 1253.182,
+      "confidence": 0.811,
+      "verified": true
+    },
+    {
+      "wordIndex": 1677,
+      "text": "want",
+      "startTimeSeconds": 1253.262,
+      "endTimeSeconds": 1253.503,
+      "confidence": 0.507,
+      "verified": true
+    },
+    {
+      "wordIndex": 1678,
+      "text": "to",
+      "startTimeSeconds": 1253.543,
+      "endTimeSeconds": 1253.663,
+      "confidence": 0.609,
+      "verified": true
+    },
+    {
+      "wordIndex": 1679,
+      "text": "see",
+      "startTimeSeconds": 1253.723,
+      "endTimeSeconds": 1253.943,
+      "confidence": 0.57,
+      "verified": true
+    },
+    {
+      "wordIndex": 1680,
+      "text": "and",
+      "startTimeSeconds": 1254.003,
+      "endTimeSeconds": 1254.143,
+      "confidence": 0.624,
+      "verified": true
+    },
+    {
+      "wordIndex": 1681,
+      "text": "do",
+      "startTimeSeconds": 1254.183,
+      "endTimeSeconds": 1255.144,
+      "confidence": 0.845,
+      "verified": true
+    },
+    {
+      "wordIndex": 1682,
+      "text": "all",
+      "startTimeSeconds": 1255.324,
+      "endTimeSeconds": 1255.465,
+      "confidence": 0.54,
+      "verified": true
+    },
+    {
+      "wordIndex": 1683,
+      "text": "kinds",
+      "startTimeSeconds": 1255.505,
+      "endTimeSeconds": 1255.805,
+      "confidence": 0.519,
+      "verified": true
+    },
+    {
+      "wordIndex": 1684,
+      "text": "of",
+      "startTimeSeconds": 1255.905,
+      "endTimeSeconds": 1255.985,
+      "confidence": 0.502,
+      "verified": true
+    },
+    {
+      "wordIndex": 1685,
+      "text": "things.",
+      "startTimeSeconds": 1256.045,
+      "endTimeSeconds": 1256.285,
+      "confidence": 0.335,
+      "verified": true
+    },
+    {
+      "wordIndex": 1686,
+      "text": "Riko,",
+      "startTimeSeconds": 1256.345,
+      "endTimeSeconds": 1256.786,
+      "confidence": 0.58,
+      "verified": true
+    },
+    {
+      "wordIndex": 1687,
+      "text": "let's",
+      "startTimeSeconds": 1257.046,
+      "endTimeSeconds": 1257.246,
+      "confidence": 0.35,
+      "verified": true
+    },
+    {
+      "wordIndex": 1688,
+      "text": "go",
+      "startTimeSeconds": 1257.266,
+      "endTimeSeconds": 1257.427,
+      "confidence": 0.67,
+      "verified": true
+    }
+  ],
+  "scenes": [
+    {
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1243.701,
+      "sourceEndTimeSeconds": 1250.9,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.49
+      },
+      "order": 0
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1042.542,
+      "sourceEndTimeSeconds": 1052.6,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "voiceoverText": "Riko was supposed to disappear into Tengen. But Geto had secretly agreed to protect her choice.",
+      "captionText": "Riko was supposed to disappear into Tengen. But Geto had secretly agreed to protect her choice.",
+      "captionStyle": "EMPHASIS",
+      "order": 1
+    },
+    {
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1125.264,
+      "sourceEndTimeSeconds": 1128.95,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "order": 2
+    },
+    {
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1155.125,
+      "sourceEndTimeSeconds": 1167.371,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.49
+      },
+      "order": 3
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1217.466,
+      "sourceEndTimeSeconds": 1224.2,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "voiceoverText": "For the first time, she could admit what she really wanted.",
+      "captionText": "For the first time, she could admit what she really wanted.",
+      "captionStyle": "NORMAL",
+      "order": 4
+    },
+    {
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1236,
+      "sourceEndTimeSeconds": 1257.907,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.49
+      },
+      "order": 5
+    }
+  ]
+}
