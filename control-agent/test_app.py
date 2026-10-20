@@ -3015,6 +3015,8 @@ class ContentControlAgentTest(unittest.TestCase):
                              "https://example.com/manifest.json"):
             with self.subTest(path=invalid_path), self.assertRaises(ValueError):
                 app.command_to_call(action, {"repoFile": invalid_path})
+        with self.assertRaises(ValueError):
+            app.command_to_call(action, {"repoFile": "docs/short-production-runs/source88-highlights-qa-archive-v1.json", "destination": "generated/final"})
         repo_file.return_value = dict(payload, destination="generated/final")
         with self.assertRaises(ValueError):
             app.command_to_call(action, {
