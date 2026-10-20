@@ -416,6 +416,18 @@ class NarrationBeat(BaseModel):
     pauseAfterSeconds: float = Field(default=0.0, ge=0.0, le=2.0)
 
 
+class NarrationVideoBeat(BaseModel):
+    """One source-true muted VIDEO shot under uninterrupted creator narration."""
+
+    sourceStartTimeSeconds: float = Field(ge=0)
+    sourceEndTimeSeconds: float = Field(gt=0)
+    motion: str = "STATIC"
+    focusX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    focusY: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    focusEndX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
+
+
 class CreativeScene(BaseModel):
     order: int
     type: str
@@ -438,6 +450,11 @@ class CreativeScene(BaseModel):
         default=None,
         min_length=1,
         max_length=12,
+    )
+    # Opt-in source shot montage under ONE measured, synced narrator track.
+    # Beats stay inside the scene's authoritative source window.
+    narrationVideoBeats: Optional[List[NarrationVideoBeat]] = Field(
+        default=None, min_length=2, max_length=8,
     )
 
     sourceStartTimeSeconds: Optional[float] = None
@@ -5719,6 +5736,107 @@ def render_narration_scene(
 # generated narration is tempo-adjusted; captions use that final audio.
 # ============================================================
 
+
+def render_narration_video_montage(
+    source_file: Path,
+    scene: CreativeScene,
+    output_path: Path,
+    voice_path: Path,
+    caption_file: Path,
+    audio_duration: float,
+    picture_grade: str,
+    render_profile: str,
+    output_frame_rate: str,
+) -> None:
+    """Multiple original-speed, silent VIDEO subclips under one uncut TTS/caption track.
+
+    Inputs use bounded fast seeks rather than decoding the whole source episode.
+    The only audio mapped is the measured generated narration. The independent
+    PLAY_SOURCE branch remains solely responsible for original dub and its cues.
+    """
+    validate_narration_video_beats(scene)
+    beats = scene.narrationVideoBeats or []
+    total_duration = sum(
+        beat.sourceEndTimeSeconds - beat.sourceStartTimeSeconds
+        for beat in beats
+    )
+    if not 0 < audio_duration or abs(total_duration - audio_duration) > 1.25:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Narration visual beats must total within 1.25s of measured TTS "
+                f"audio ({total_duration:.3f}s beats vs {audio_duration:.3f}s voice); "
+                "revise visual subclip durations, not source dub timing"
+            ),
+        )
+
+    cmd = ["ffmpeg", "-y"]
+    graph_parts = []
+    for index, beat in enumerate(beats):
+        duration = beat.sourceEndTimeSeconds - beat.sourceStartTimeSeconds
+        cmd.extend([
+            "-ss", f"{beat.sourceStartTimeSeconds:.6f}",
+            "-t", f"{duration:.6f}",
+            "-i", str(source_file),
+        ])
+        graph = _vertical_video_filter(
+            "COVER_CROP",
+            motion=beat.motion,
+            duration_seconds=duration,
+            picture_grade=picture_grade,
+            focus_x=beat.focusX,
+            focus_y=beat.focusY,
+            zoom_scale=beat.zoomScale,
+            focus_end_x=beat.focusEndX,
+            render_profile=render_profile,
+        )
+        # COVER_CROP has only these graph labels; scope them per FFmpeg input.
+        graph = (
+            graph.replace("[0:v]", f"[{index}:v]")
+            .replace("[graded_source]", f"[graded-source-{index}]")
+            .replace("[video]", f"[shot-{index}]")
+        )
+        graph_parts.append(graph)
+        graph_parts.append(
+            f"[shot-{index}]fps={output_frame_rate},"
+            f"trim=duration={duration:.6f},"
+            f"setpts=PTS-STARTPTS[beat-{index}]"
+        )
+
+    concat_inputs = "".join(f"[beat-{index}]" for index in range(len(beats)))
+    graph_parts.append(
+        f"{concat_inputs}concat=n={len(beats)}:v=1:a=0[montage-raw]"
+    )
+    # A small TTS-shortfall may hold the last already-authorized source frame.
+    # Never silently rewind/replay frames, increase source playback speed, or
+    # pull extra episode footage beyond the approved exact source beats.
+    pad = max(0.0, audio_duration - total_duration) + 0.1
+    graph_parts.append(
+        f"[montage-raw]tpad=stop_mode=clone:stop_duration={pad:.6f},"
+        f"trim=duration={audio_duration:.6f},"
+        "setpts=PTS-STARTPTS[montage]"
+    )
+    graph, video_map = _apply_creative_finish_and_caption(
+        ";".join(graph_parts),
+        "[montage]",
+        caption_file,
+        render_profile,
+    )
+    cmd.extend([
+        "-i", str(voice_path),
+        "-t", f"{audio_duration:.6f}",
+        "-filter_complex", graph,
+        "-map", video_map,
+        "-map", f"{len(beats)}:a:0",
+        "-r", output_frame_rate,
+        *_creative_video_encode_args(render_profile),
+        *_creative_audio_encode_args(),
+        "-movflags", "+faststart",
+        str(output_path),
+    ])
+    run_command(cmd, "CREATE NARRATION SOURCE SHOT MONTAGE")
+
+
 def render_narration_over_source_scene(
     source_file: Path,
     scene: CreativeScene,
@@ -5787,6 +5905,13 @@ def render_narration_over_source_scene(
         voice_path,
         render_profile,
     )
+    if scene.narrationVideoBeats:
+        render_narration_video_montage(
+            source_file, scene, output_path, voice_path, caption_file,
+            audio_duration, picture_grade, render_profile, output_frame_rate,
+        )
+        return
+
     framing = resolve_video_framing(scene, video_framing_policy)
     motion = (
         scene.visual.motion
@@ -6143,6 +6268,76 @@ def render_end_scene(
 # Creative scene validation
 # ============================================================
 
+
+def validate_narration_video_beats(scene: CreativeScene) -> None:
+    """Keep montage source/timing/audio ownership safe before expensive TTS."""
+    beats = scene.narrationVideoBeats
+    if not beats:
+        return
+    if (
+        scene.type != "NARRATION_OVER_SOURCE"
+        or scene.visual is None
+        or scene.visual.type != "VIDEO"
+        or scene.visual.framing != "COVER_CROP"
+        or (scene.visual.motion or "STATIC") != "STATIC"
+        or scene.sourceStartTimeSeconds is None
+        or scene.sourceEndTimeSeconds is None
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Narration visual montage requires a STATIC VIDEO COVER_CROP NARRATION_OVER_SOURCE scene",
+        )
+    if not 2 <= len(beats) <= 8:
+        raise HTTPException(status_code=400, detail="Montage requires 2 to 8 visual beats")
+    total = 0.0
+    previous_start = -1.0
+    for beat in beats:
+        length = beat.sourceEndTimeSeconds - beat.sourceStartTimeSeconds
+        if not 0.25 <= length <= 12.0:
+            raise HTTPException(
+                status_code=400,
+                detail="Montage beat must be 0.25 to 12.0 seconds of natural-speed source",
+            )
+        if (
+            beat.sourceStartTimeSeconds < scene.sourceStartTimeSeconds - 0.001
+            or beat.sourceEndTimeSeconds > scene.sourceEndTimeSeconds + 0.001
+            or beat.sourceStartTimeSeconds < previous_start
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="Montage beats must be source-chronological within the selected source window",
+            )
+        if beat.motion not in {"STATIC", "PUSH_IN", "PULL_OUT", "PAN_LEFT", "PAN_RIGHT"}:
+            raise HTTPException(status_code=400, detail="Unsupported montage VIDEO motion")
+        if beat.motion in {"PUSH_IN", "PULL_OUT"} and not (
+            beat.zoomScale is not None and beat.zoomScale > 1.0
+        ):
+            raise HTTPException(
+                status_code=400, detail="Montage push/pull requires zoomScale > 1.0",
+            )
+        if beat.motion in {"PAN_LEFT", "PAN_RIGHT"}:
+            begin, end = beat.focusX, beat.focusEndX
+            if (
+                begin is None or end is None
+                or (beat.motion == "PAN_RIGHT" and end <= begin)
+                or (beat.motion == "PAN_LEFT" and end >= begin)
+                or abs(end - begin) > 0.35
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="Montage pan needs directional focusX/focusEndX, travel <= 0.35",
+                )
+        elif beat.focusEndX is not None:
+            raise HTTPException(
+                status_code=400,
+                detail="Montage focusEndX only applies to pan motion",
+            )
+        total += length
+        previous_start = beat.sourceStartTimeSeconds
+    if total > 40:
+        raise HTTPException(status_code=400, detail="Montage visual budget exceeds 40 seconds")
+
+
 def validate_creative_scene(
     scene: CreativeScene
 ) -> None:
@@ -6335,6 +6530,8 @@ def validate_creative_scene(
                             "zoomScale > 1.0"
                         ),
                     )
+
+    validate_narration_video_beats(scene)
 
     if (
         scene.narrationBeats
@@ -8554,6 +8751,14 @@ def render_creative(
         validate_creative_scene(scene)
 
     scene_by_order = {scene.order: scene for scene in sorted_scenes}
+    for scene in sorted_scenes:
+        if scene.narrationVideoBeats and any(
+            edit.sceneOrder == scene.order for edit in request.videoShotEdits or []
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="Use narrationVideoBeats or videoShotEdits, not both, in one scene",
+            )
     for insert in request.videoReactionInserts or []:
         target = scene_by_order.get(insert.sceneOrder)
         if target is None:
