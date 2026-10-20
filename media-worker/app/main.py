@@ -5830,11 +5830,11 @@ def render_narration_video_montage(
         beat.sourceEndTimeSeconds - beat.sourceStartTimeSeconds
         for beat in beats
     )
-    if not 0 < audio_duration or abs(total_duration - audio_duration) > 1.25:
+    if not 0 < audio_duration or abs(total_duration - audio_duration) > 0.35:
         raise HTTPException(
             status_code=400,
             detail=(
-                "Narration visual beats must total within 1.25s of measured TTS "
+                "Narration visual beats must total within 0.35s of measured TTS "
                 f"audio ({total_duration:.3f}s beats vs {audio_duration:.3f}s voice); "
                 "revise visual subclip durations, not source dub timing"
             ),
@@ -6360,7 +6360,7 @@ def validate_narration_video_beats(scene: CreativeScene) -> None:
     if not 2 <= len(beats) <= 8:
         raise HTTPException(status_code=400, detail="Montage requires 2 to 8 visual beats")
     total = 0.0
-    previous_start = -1.0
+    previous_end = scene.sourceStartTimeSeconds
     for beat in beats:
         length = beat.sourceEndTimeSeconds - beat.sourceStartTimeSeconds
         if not 0.25 <= length <= 12.0:
@@ -6371,7 +6371,7 @@ def validate_narration_video_beats(scene: CreativeScene) -> None:
         if (
             beat.sourceStartTimeSeconds < scene.sourceStartTimeSeconds - 0.001
             or beat.sourceEndTimeSeconds > scene.sourceEndTimeSeconds + 0.001
-            or beat.sourceStartTimeSeconds < previous_start
+            or beat.sourceStartTimeSeconds < previous_end - 0.001
         ):
             raise HTTPException(
                 status_code=400,
@@ -6403,7 +6403,7 @@ def validate_narration_video_beats(scene: CreativeScene) -> None:
                 detail="Montage focusEndX only applies to pan motion",
             )
         total += length
-        previous_start = beat.sourceStartTimeSeconds
+        previous_end = beat.sourceEndTimeSeconds
     if total > 40:
         raise HTTPException(status_code=400, detail="Montage visual budget exceeds 40 seconds")
 
