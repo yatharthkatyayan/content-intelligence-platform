@@ -1,0 +1,29 @@
+{
+  "animeTitle": "JJK",
+  "season": 2,
+  "episode": 3,
+  "sourceContentId": 88,
+  "collectionRevision": "source88-e03-owner-accepted-h01r2-h02to04r1-20261021-v1",
+  "files": [
+    {
+      "highlightNumber": 1,
+      "fileName": "source88-jjk-s02e03-highlight-01-toji-ambush-amv-corner-r2-face-reaction-storyfix.mp4",
+      "expectedSha256": "eee48d39da704399a25b1276b51f04e9f7954d486e5699c8b56cf71773228f52"
+    },
+    {
+      "highlightNumber": 2,
+      "fileName": "source88-jjk-s02e03-highlight-02-gojo-toji-infinity-break-amv-corner-r1.mp4",
+      "expectedSha256": "ad2a3bfb2984eb91986e4a2e6b7bb6d7e5f7bc28d21178c96dec63d735d44f39"
+    },
+    {
+      "highlightNumber": 3,
+      "fileName": "source88-jjk-s02e03-highlight-03-riko-chooses-life-amv-corner-r1.mp4",
+      "expectedSha256": "4148636f58571e8da13e544c262e22795f78dd5818f0e31c0b0d502d3ba621e0"
+    },
+    {
+      "highlightNumber": 4,
+      "fileName": "source88-jjk-s02e03-highlight-04-riko-tragedy-geto-amv-corner-r1.mp4",
+      "expectedSha256": "b7c28108c82c8fe1c21541e75bc4c95872bc8d96863e9aa67e525b1342eab061"
+    }
+  ]
+}
