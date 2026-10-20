@@ -588,6 +588,10 @@ class CreativeRenderRequest(BaseModel):
     # Only set by NEW episode recap render plans; legacy Sendai branding remains.
     recapSeriesTitle: Optional[str] = Field(default=None, min_length=3, max_length=28)
     recapTotalParts: Optional[int] = Field(default=None, ge=2, le=12)
+    # Preserve previous recap identity by default; meaning-first cinematic
+    # hooks may retain white top-left series/part headers without the 3.5s
+    # animated centered AML ident hiding source faces/action.
+    recapShowCenterIdent: bool = True
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -9292,6 +9296,7 @@ def render_creative(
                     request.recapTotalParts,
                     request.recapSeriesTitle,
                     work_dir / "recap-branding.ass",
+                    include_center_ident=request.recapShowCenterIdent,
                 )
             else:
                 # Preserve completed Source119's previous visual template.
