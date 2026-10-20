@@ -690,21 +690,6 @@
       "order": 0
     },
     {
-      "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 616.324,
-      "sourceEndTimeSeconds": 624,
-      "visual": {
-        "type": "VIDEO",
-        "framing": "COVER_CROP",
-        "motion": "STATIC",
-        "focusX": 0.49
-      },
-      "voiceoverText": "Gojo had finally reached Jujutsu High's barrier. That was exactly when Toji struck.",
-      "captionText": "Gojo had finally reached Jujutsu High's barrier. That was exactly when Toji struck.",
-      "captionStyle": "EMPHASIS",
-      "order": 1
-    },
-    {
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 611.02,
       "sourceEndTimeSeconds": 625.346,
@@ -714,6 +699,21 @@
         "motion": "STATIC",
         "focusX": 0.51
       },
+      "order": 1
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 626,
+      "sourceEndTimeSeconds": 633.9,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.49
+      },
+      "voiceoverText": "After days of keeping Infinity active, Gojo's senses had finally dulled. Even the barrier couldn't protect him.",
+      "captionText": "After days of keeping Infinity active, Gojo's senses had finally dulled. Even the barrier couldn't protect him.",
+      "captionStyle": "EMPHASIS",
       "order": 2
     },
     {
