@@ -32,3 +32,10 @@ Do not overwrite the original V7 or older masters, perform any upload or claim t
 ## Actual submission / live readback — 2026-10-20
 
 - [#5446](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5446) created with action `media.render-repo-file`, exact V8 P05 path/ref and the unique idempotency key above. Local control agent posted `CONTENT CONTROL PROCESSING`; issue open at first readback. No duplicate request. Await terminal local render receipt before P06 controls. This is an actual submitted request, **not** proof of successful MP4 completion.
+
+
+## 2026-10-20 render-controller completion and owner-wide grade-standard follow-up
+
+- The independent issue-control render [#5446](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5446) **subsequently reported terminal HTTP200**, with reported file path `generated/videos/source87-jjk-s02e02-geto-amv-square-fullbleed-cinematic-v8-all-bold.mp4` and request body `durationSeconds:42`. Issue closed. This supersedes only the older PROCESSING status above. **No independent post-render metadata, frame-visual audit, actual LUFS or full audible QA is implied**; preserve prior production evidence as historical.
+- New explicit owner decision: use `PREMIUM_SDR_BOLD` as the **single uniform grade on the entire Short**, for **all future** Highlights, Moment Hooks, anime AMVs and Recaps, rather than choosing per-scene RICH/VIVID/BOLD. [Updated permanent policy](../SOURCE_FIRST_NATIVE_AUDIO_AND_EDITORIAL_RETENTION_CONTRACT.md#owner-locked-uniform-color-finish--2026-10-20-newest-rule).
+- Current V8 **already uses BOLD on all 14 scenes** through its own explicit scene overrides plus root BOLD; it remains a valid immutable all-BOLD experiment and **must not be rewritten/requeued**. The cleaner **future** policy sets `request.pictureGrade="PREMIUM_SDR_BOLD"` and omits/nulls every scene-level `visual.pictureGrade` so the worker's fallback applies the SAME filter to every scene. This is a uniform look, not proof of a single post-concatenation FFmpeg color pass. No storyboard, source audio, narration, captions, scene cuts, square format or approved output is changed.
