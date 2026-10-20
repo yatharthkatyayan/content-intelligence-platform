@@ -404,6 +404,8 @@ class CreativeVisual(BaseModel):
     motion: Optional[str] = "STATIC"
     focusX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     focusY: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    # Subject-aware final center of an eased full-bleed COVER_CROP pan.
+    focusEndX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
     # Optional scene/editorial choice; absent retains the request-wide grade.
     pictureGrade: Optional[str] = None
@@ -3317,6 +3319,7 @@ def _cover_crop_filter(
     zoom_scale: Optional[float],
     output_width: int,
     output_height: int,
+    focus_end_x: Optional[float] = None,
 ) -> str:
     normalized_motion = (motion or "STATIC").strip().upper()
     target_zoom = float(zoom_scale or 1.0)
@@ -3344,18 +3347,40 @@ def _cover_crop_filter(
             zoom_expression = (
                 f"({target_zoom:.6f}-{target_zoom - 1.0:.6f}*{eased})"
             )
+    elif normalized_motion in {"PAN_LEFT", "PAN_RIGHT"}:
+        if duration_seconds is None or duration_seconds <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail="COVER_CROP pan requires a positive VIDEO duration",
+            )
+        if focus_end_x is None or focus_x is None:
+            raise HTTPException(
+                status_code=400,
+                detail="COVER_CROP pan requires focusX and focusEndX",
+            )
+        travel = float(focus_end_x) - focus_x_value
+        if (normalized_motion == "PAN_RIGHT" and travel <= 0) or (
+            normalized_motion == "PAN_LEFT" and travel >= 0
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="COVER_CROP pan direction must match focusX to focusEndX",
+            )
+        if abs(travel) > 0.35:
+            raise HTTPException(
+                status_code=400,
+                detail="COVER_CROP pan exceeds the safe 0.35 normalized travel",
+            )
+        zoom_expression = f"{target_zoom:.6f}"
     elif normalized_motion == "STATIC":
         zoom_expression = f"{target_zoom:.6f}"
     else:
         raise HTTPException(
             status_code=400,
-            detail=(
-                "COVER_CROP supports only STATIC, PUSH_IN, or PULL_OUT "
-                f"motion; got {motion}"
-            ),
+            detail=f"Unsupported COVER_CROP VIDEO motion: {motion}",
         )
 
-    # Scale directly from source pixels to the final 9:16 canvas. The 4K
+    # Scale directly from source pixels to the final canvas. The 4K
     # profile therefore does not upscale a previously rendered 1080 master.
     cover_factor = f"max({output_width}/iw,{output_height}/ih)"
     scale_w = (
@@ -3366,10 +3391,20 @@ def _cover_crop_filter(
     )
     half_width = output_width / 2.0
     half_height = output_height / 2.0
-    crop_x = (
-        f"max(0,min(iw-{output_width},"
-        f"iw*{focus_x_value:.6f}-{half_width:.6f}))"
-    )
+    if normalized_motion in {"PAN_LEFT", "PAN_RIGHT"}:
+        progress = f"min(1,max(0,t/{duration_seconds:.6f}))"
+        eased = f"(({progress})*({progress})*(3-2*({progress})))"
+        travel = float(focus_end_x) - focus_x_value
+        focus_expression = f"({focus_x_value:.6f}+({travel:.6f})*{eased})"
+        crop_x = (
+            f"max(0,min(iw-{output_width},"
+            f"iw*{focus_expression}-{half_width:.6f}))"
+        )
+    else:
+        crop_x = (
+            f"max(0,min(iw-{output_width},"
+            f"iw*{focus_x_value:.6f}-{half_width:.6f}))"
+        )
     crop_y = (
         f"max(0,min(ih-{output_height},"
         f"ih*{focus_y_value:.6f}-{half_height:.6f}))"
@@ -3401,6 +3436,7 @@ def _vertical_video_filter(
     focus_y: Optional[float] = None,
     zoom_scale: Optional[float] = None,
     render_profile: str = "STANDARD_1080",
+    focus_end_x: Optional[float] = None,
 ) -> str:
     profile = _creative_render_profile_settings(render_profile)
     output_width = int(profile["width"])
@@ -3439,6 +3475,7 @@ def _vertical_video_filter(
             zoom_scale,
             output_width,
             output_height,
+            focus_end_x=focus_end_x,
         )
 
     portrait_framings = {
@@ -4200,6 +4237,7 @@ def _video_filter_with_optional_ass(
     render_profile: str = "STANDARD_1080",
     source_clip_duration_seconds: Optional[float] = None,
     source_clip_start_offset_seconds: float = 0.0,
+    focus_end_x: Optional[float] = None,
 ) -> tuple[str, str]:
     filter_graph = _vertical_video_filter(
         framing,
@@ -4210,6 +4248,7 @@ def _video_filter_with_optional_ass(
         focus_y=focus_y,
         zoom_scale=zoom_scale,
         render_profile=render_profile,
+        focus_end_x=focus_end_x,
     )
     return _apply_creative_finish_and_caption(
         filter_graph,
@@ -5301,6 +5340,11 @@ def render_play_source_scene(
                 if scene.visual is not None and scene.visual.type == "VIDEO"
                 else None
             ),
+            focus_end_x=(
+                scene.visual.focusEndX
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
             render_profile=render_profile,
             source_clip_duration_seconds=duration,
             source_clip_start_offset_seconds=precise_start_offset,
@@ -5784,6 +5828,11 @@ def render_narration_over_source_scene(
                     if scene.visual is not None and scene.visual.type == "VIDEO"
                     else None
                 ),
+                focus_end_x=(
+                    scene.visual.focusEndX
+                    if scene.visual is not None and scene.visual.type == "VIDEO"
+                    else None
+                ),
                 render_profile=render_profile,
             )
         hold_seconds = max(0.0, audio_duration - available_visual_duration)
@@ -5831,6 +5880,11 @@ def render_narration_over_source_scene(
             ),
             zoom_scale=(
                 scene.visual.zoomScale
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
+            focus_end_x=(
+                scene.visual.focusEndX
                 if scene.visual is not None and scene.visual.type == "VIDEO"
                 else None
             ),
@@ -6226,6 +6280,7 @@ def validate_creative_scene(
                 video_motion in {"PAN_LEFT", "PAN_RIGHT"}
                 and (scene.visual.framing or "PORTRAIT_CENTER")
                 not in {
+                    "COVER_CROP",
                     "PORTRAIT_LEFT",
                     "PORTRAIT_CENTER",
                     "PORTRAIT_RIGHT",
@@ -6235,9 +6290,30 @@ def validate_creative_scene(
                     status_code=400,
                     detail=(
                         f"Scene {scene.order} VIDEO pan motion requires "
-                        "a PORTRAIT_LEFT, PORTRAIT_CENTER, or PORTRAIT_RIGHT framing"
+                        "COVER_CROP or a supported PORTRAIT_* framing"
                     )
                 )
+
+            if scene.visual.focusEndX is not None and not (
+                video_motion in {"PAN_LEFT", "PAN_RIGHT"}
+                and scene.visual.framing == "COVER_CROP"
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="focusEndX requires a COVER_CROP pan",
+                )
+            if (video_motion in {"PAN_LEFT", "PAN_RIGHT"}
+                    and scene.visual.framing == "COVER_CROP"):
+                start_x = scene.visual.focusX
+                end_x = scene.visual.focusEndX
+                if (start_x is None or end_x is None
+                        or (video_motion == "PAN_RIGHT" and end_x <= start_x)
+                        or (video_motion == "PAN_LEFT" and end_x >= start_x)
+                        or abs(end_x - start_x) > 0.35):
+                    raise HTTPException(
+                        status_code=400,
+                        detail="COVER_CROP pan needs matching focusX/focusEndX with travel <= 0.35",
+                    )
 
             if video_motion in {"PUSH_IN", "PULL_OUT"}:
                 if (scene.visual.framing or "PORTRAIT_CENTER") != "COVER_CROP":
