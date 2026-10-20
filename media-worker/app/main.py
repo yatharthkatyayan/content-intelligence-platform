@@ -6825,6 +6825,12 @@ def normalize_source_intervals(
         if scene.type not in {"PLAY_SOURCE", "NARRATION_OVER_SOURCE"}:
             normalized.append(scene)
             continue
+        if scene.narrationVideoBeats:
+            # This scene's source interval is a BOUNDING ENVELOPE, not a
+            # continuous clip. Generic padding/overlap trimming would corrupt
+            # separately authorized beat clocks or later actor anchor starts.
+            normalized.append(scene)
+            continue
 
         start = scene.sourceStartTimeSeconds
         end = scene.sourceEndTimeSeconds
@@ -8800,13 +8806,24 @@ def render_creative(
 
     scene_by_order = {scene.order: scene for scene in sorted_scenes}
     for scene in sorted_scenes:
-        if scene.narrationVideoBeats and any(
-            edit.sceneOrder == scene.order for edit in request.videoShotEdits or []
-        ):
-            raise HTTPException(
-                status_code=400,
-                detail="Use narrationVideoBeats or videoShotEdits, not both, in one scene",
-            )
+        if scene.narrationVideoBeats:
+            if request.videoFramingPolicy not in {"SCENE", "COVER_CROP"}:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Narration VIDEO montage requires SCENE or COVER_CROP framing policy",
+                )
+            if render_profile not in {"NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"}:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Narration visual montage currently requires native-square 1080 render profile",
+                )
+            if any(
+                edit.sceneOrder == scene.order for edit in request.videoShotEdits or []
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="Use narrationVideoBeats or videoShotEdits, not both, in one scene",
+                )
     for insert in request.videoReactionInserts or []:
         target = scene_by_order.get(insert.sceneOrder)
         if target is None:
