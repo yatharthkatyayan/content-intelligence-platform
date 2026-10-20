@@ -30,3 +30,16 @@
 5. Once truly accepted copy via hash-verified generic `media.episode-highlight-archive` **only to** `generated/highlights/JJK - Season 02 - Episode 04/`, never `generated/final/` or recap folder. Originals under `generated/videos/` retained. User alone operates YouTube Studio.
 
 **As of initial creation:** P04 preplanning only; P03 Spring readiness/actual MP4 exports not yet verified; do not claim Highlights rendered or final folder delivered.
+
+## Direct old-source real decoded visual inspection: E04-H04 morality, already cached (no new render)
+
+Reviewed original source89 `local-media.visual-context` cached GitHub controls [#61](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/61) and [#70](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/70), **actual image samples**, plus [#67](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/67) existing shot/face placement evidence. This is source still/frame validation, NOT finished Short QA or speaker/audio listen-through:
+
+- At **1346.72s**, actual screen contains Gojo **left** and Geto **right** in a meaningful two-actor confrontation; default CENTER COVER_CROP is unsafe for seeing both actor faces, choose per-shot purpose/focus and preserve proper speaker/addressee.
+- At **1350.47–1351.73s**, mostly Gojo's hand and bloody body. At **1352.83s**, foreground hand obscures while Geto's face remains smaller in background; a long narrated/speaking shot here would be low-information without deliberate motive.
+- At **1395.79s**, Gojo's profile and full expressive face are **clearly visible** near the right/center; suitable emotion/tension frame with correct square subject focus.
+- At **1398.02s**, strong source-composed Gojo-vs-Geto red/blue split, but both figures small/wide; do not rely on square center crop retaining both without source-matched framing test.
+- Around **1400–1408s** the source alternates close-ups of **cult believers' hands/clapping** (sampled source 1400.27, 1401.27, 1402.21, 1403.40, 1404.53, 1405.9, 1407.59). This is contextually related to cult believer ideology but **cannot fill 8 seconds of key original-Gojo/Geto dialogue**; reject as long static hands/body crop and treat as short motivated rhythmic bridge at most.
+- At **1410.78s**, Geto's **eye/face** close-up delivers meaningful restrained reaction; suitable critical actor payoff. At **1415.14s**, wide blue cult congregation overhead with Geto at bottom; at most a short contextual punctuation, not actor-caption face substitute.
+
+**E04-H04 editorial correction pre-render:** prioritize Gojo's actual face (1395), Geto's face (1410), real two-person source (1346), and other **source-verified face windows**. Let 1400–1408 hand/clap shots punctuate the crowd's moral significance briefly, not become prolonged filler. If native source audio continuous across those shots, add only a truly supported source-audio-safe **reaction/shot cut** (not arbitrary disconnected visuals); don't speed or cut voice mid-word. This safeguards source story, original dub and the user's source88 E03 H01 r2 lesson. Inspect the exact selected source/reaction boundary with P05 timing and complete rendered P06 frames before declaring acceptance.
