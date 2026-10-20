@@ -1,0 +1,539 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E03%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B4F28667B%5D.mkv",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "outputName": "source88-jjk-s02e03-highlight-04-riko-tragedy-geto-amv-corner-r1.mp4",
+  "imageFramingPolicy": "COVER_CROP",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "channelBrand": true,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 1659,
+      "text": "Everyone.",
+      "startTimeSeconds": 1245.154,
+      "endTimeSeconds": 1245.655,
+      "confidence": 0.755,
+      "verified": true
+    },
+    {
+      "wordIndex": 1660,
+      "text": "I",
+      "startTimeSeconds": 1245.795,
+      "endTimeSeconds": 1245.915,
+      "confidence": 0.694,
+      "verified": true
+    },
+    {
+      "wordIndex": 1661,
+      "text": "don't",
+      "startTimeSeconds": 1245.935,
+      "endTimeSeconds": 1246.936,
+      "confidence": 0.748,
+      "verified": true
+    },
+    {
+      "wordIndex": 1662,
+      "text": "want",
+      "startTimeSeconds": 1247.036,
+      "endTimeSeconds": 1247.396,
+      "confidence": 0.57,
+      "verified": true
+    },
+    {
+      "wordIndex": 1663,
+      "text": "to",
+      "startTimeSeconds": 1247.436,
+      "endTimeSeconds": 1247.957,
+      "confidence": 0.723,
+      "verified": true
+    },
+    {
+      "wordIndex": 1664,
+      "text": "go.",
+      "startTimeSeconds": 1248.077,
+      "endTimeSeconds": 1248.417,
+      "confidence": 0.752,
+      "verified": true
+    },
+    {
+      "wordIndex": 1665,
+      "text": "I'm",
+      "startTimeSeconds": 1249.058,
+      "endTimeSeconds": 1249.158,
+      "confidence": 0.214,
+      "verified": true
+    },
+    {
+      "wordIndex": 1666,
+      "text": "not",
+      "startTimeSeconds": 1249.198,
+      "endTimeSeconds": 1249.358,
+      "confidence": 0.512,
+      "verified": true
+    },
+    {
+      "wordIndex": 1667,
+      "text": "ready",
+      "startTimeSeconds": 1249.398,
+      "endTimeSeconds": 1249.739,
+      "confidence": 0.785,
+      "verified": true
+    },
+    {
+      "wordIndex": 1668,
+      "text": "yet.",
+      "startTimeSeconds": 1250.139,
+      "endTimeSeconds": 1250.399,
+      "confidence": 0.464,
+      "verified": true
+    },
+    {
+      "wordIndex": 1669,
+      "text": "I",
+      "startTimeSeconds": 1250.64,
+      "endTimeSeconds": 1250.66,
+      "confidence": 0.037,
+      "verified": true
+    },
+    {
+      "wordIndex": 1670,
+      "text": "want",
+      "startTimeSeconds": 1250.68,
+      "endTimeSeconds": 1251.04,
+      "confidence": 0.579,
+      "verified": true
+    },
+    {
+      "wordIndex": 1671,
+      "text": "to",
+      "startTimeSeconds": 1251.1,
+      "endTimeSeconds": 1251.4,
+      "confidence": 0.774,
+      "verified": true
+    },
+    {
+      "wordIndex": 1672,
+      "text": "travel",
+      "startTimeSeconds": 1251.42,
+      "endTimeSeconds": 1251.561,
+      "confidence": 0.102,
+      "verified": true
+    },
+    {
+      "wordIndex": 1673,
+      "text": "and",
+      "startTimeSeconds": 1251.621,
+      "endTimeSeconds": 1251.761,
+      "confidence": 0.238,
+      "verified": true
+    },
+    {
+      "wordIndex": 1674,
+      "text": "have",
+      "startTimeSeconds": 1251.781,
+      "endTimeSeconds": 1252.041,
+      "confidence": 0.687,
+      "verified": true
+    },
+    {
+      "wordIndex": 1675,
+      "text": "fun.",
+      "startTimeSeconds": 1252.081,
+      "endTimeSeconds": 1252.401,
+      "confidence": 0.661,
+      "verified": true
+    },
+    {
+      "wordIndex": 1676,
+      "text": "I",
+      "startTimeSeconds": 1252.882,
+      "endTimeSeconds": 1253.182,
+      "confidence": 0.811,
+      "verified": true
+    },
+    {
+      "wordIndex": 1677,
+      "text": "want",
+      "startTimeSeconds": 1253.262,
+      "endTimeSeconds": 1253.503,
+      "confidence": 0.507,
+      "verified": true
+    },
+    {
+      "wordIndex": 1678,
+      "text": "to",
+      "startTimeSeconds": 1253.543,
+      "endTimeSeconds": 1253.663,
+      "confidence": 0.609,
+      "verified": true
+    },
+    {
+      "wordIndex": 1691,
+      "text": "Okay,",
+      "startTimeSeconds": 1286.528,
+      "endTimeSeconds": 1286.989,
+      "confidence": 0.833,
+      "verified": true
+    },
+    {
+      "wordIndex": 1692,
+      "text": "job's",
+      "startTimeSeconds": 1287.249,
+      "endTimeSeconds": 1287.609,
+      "confidence": 0.838,
+      "verified": true
+    },
+    {
+      "wordIndex": 1693,
+      "text": "done.",
+      "startTimeSeconds": 1287.649,
+      "endTimeSeconds": 1287.99,
+      "confidence": 0.913,
+      "verified": true
+    },
+    {
+      "wordIndex": 1694,
+      "text": "You're",
+      "startTimeSeconds": 1290.191,
+      "endTimeSeconds": 1290.392,
+      "confidence": 0.88,
+      "verified": true
+    },
+    {
+      "wordIndex": 1695,
+      "text": "free",
+      "startTimeSeconds": 1290.412,
+      "endTimeSeconds": 1290.612,
+      "confidence": 0.759,
+      "verified": true
+    },
+    {
+      "wordIndex": 1696,
+      "text": "to",
+      "startTimeSeconds": 1290.632,
+      "endTimeSeconds": 1290.732,
+      "confidence": 0.84,
+      "verified": true
+    },
+    {
+      "wordIndex": 1697,
+      "text": "go",
+      "startTimeSeconds": 1290.752,
+      "endTimeSeconds": 1290.952,
+      "confidence": 0.828,
+      "verified": true
+    },
+    {
+      "wordIndex": 1698,
+      "text": "now.",
+      "startTimeSeconds": 1290.992,
+      "endTimeSeconds": 1291.192,
+      "confidence": 0.889,
+      "verified": true
+    },
+    {
+      "wordIndex": 1701,
+      "text": "were",
+      "startTimeSeconds": 1297.257,
+      "endTimeSeconds": 1297.437,
+      "confidence": 0.677,
+      "verified": true
+    },
+    {
+      "wordIndex": 1702,
+      "text": "you",
+      "startTimeSeconds": 1297.497,
+      "endTimeSeconds": 1297.637,
+      "confidence": 0.854,
+      "verified": true
+    },
+    {
+      "wordIndex": 1703,
+      "text": "able",
+      "startTimeSeconds": 1297.739,
+      "endTimeSeconds": 1297.919,
+      "confidence": 0.871,
+      "verified": true
+    },
+    {
+      "wordIndex": 1704,
+      "text": "to",
+      "startTimeSeconds": 1297.979,
+      "endTimeSeconds": 1298.039,
+      "confidence": 0.788,
+      "verified": true
+    },
+    {
+      "wordIndex": 1705,
+      "text": "get",
+      "startTimeSeconds": 1298.098,
+      "endTimeSeconds": 1298.278,
+      "confidence": 0.847,
+      "verified": true
+    },
+    {
+      "wordIndex": 1706,
+      "text": "to",
+      "startTimeSeconds": 1298.318,
+      "endTimeSeconds": 1298.358,
+      "confidence": 0.943,
+      "verified": true
+    },
+    {
+      "wordIndex": 1707,
+      "text": "this",
+      "startTimeSeconds": 1298.418,
+      "endTimeSeconds": 1298.558,
+      "confidence": 0.945,
+      "verified": true
+    },
+    {
+      "wordIndex": 1708,
+      "text": "place?",
+      "startTimeSeconds": 1298.658,
+      "endTimeSeconds": 1298.999,
+      "confidence": 0.926,
+      "verified": true
+    },
+    {
+      "wordIndex": 1709,
+      "text": "How?",
+      "startTimeSeconds": 1300.441,
+      "endTimeSeconds": 1300.781,
+      "confidence": 0.925,
+      "verified": true
+    },
+    {
+      "wordIndex": 1717,
+      "text": "Oh,",
+      "startTimeSeconds": 1303.403,
+      "endTimeSeconds": 1303.543,
+      "confidence": 0.623,
+      "verified": true
+    },
+    {
+      "wordIndex": 1718,
+      "text": "I",
+      "startTimeSeconds": 1303.784,
+      "endTimeSeconds": 1303.844,
+      "confidence": 0.998,
+      "verified": true
+    },
+    {
+      "wordIndex": 1719,
+      "text": "get",
+      "startTimeSeconds": 1303.884,
+      "endTimeSeconds": 1304.004,
+      "confidence": 0.919,
+      "verified": true
+    },
+    {
+      "wordIndex": 1720,
+      "text": "what",
+      "startTimeSeconds": 1304.024,
+      "endTimeSeconds": 1304.124,
+      "confidence": 0.874,
+      "verified": true
+    },
+    {
+      "wordIndex": 1721,
+      "text": "you're",
+      "startTimeSeconds": 1304.144,
+      "endTimeSeconds": 1304.324,
+      "confidence": 0.837,
+      "verified": true
+    },
+    {
+      "wordIndex": 1722,
+      "text": "asking",
+      "startTimeSeconds": 1304.364,
+      "endTimeSeconds": 1304.644,
+      "confidence": 0.726,
+      "verified": true
+    },
+    {
+      "wordIndex": 1723,
+      "text": "me.",
+      "startTimeSeconds": 1304.684,
+      "endTimeSeconds": 1304.845,
+      "confidence": 0.847,
+      "verified": true
+    },
+    {
+      "wordIndex": 1724,
+      "text": "Satoru",
+      "startTimeSeconds": 1308.187,
+      "endTimeSeconds": 1308.668,
+      "confidence": 0.862,
+      "verified": true
+    },
+    {
+      "wordIndex": 1725,
+      "text": "Gojo",
+      "startTimeSeconds": 1308.708,
+      "endTimeSeconds": 1309.148,
+      "confidence": 0.946,
+      "verified": true
+    },
+    {
+      "wordIndex": 1726,
+      "text": "tried",
+      "startTimeSeconds": 1309.188,
+      "endTimeSeconds": 1309.428,
+      "confidence": 0.847,
+      "verified": true
+    },
+    {
+      "wordIndex": 1727,
+      "text": "stopping",
+      "startTimeSeconds": 1309.509,
+      "endTimeSeconds": 1309.929,
+      "confidence": 0.851,
+      "verified": true
+    },
+    {
+      "wordIndex": 1728,
+      "text": "me,",
+      "startTimeSeconds": 1309.969,
+      "endTimeSeconds": 1310.109,
+      "confidence": 0.891,
+      "verified": true
+    },
+    {
+      "wordIndex": 1729,
+      "text": "so",
+      "startTimeSeconds": 1310.189,
+      "endTimeSeconds": 1310.329,
+      "confidence": 0.833,
+      "verified": true
+    },
+    {
+      "wordIndex": 1730,
+      "text": "I",
+      "startTimeSeconds": 1310.389,
+      "endTimeSeconds": 1310.429,
+      "confidence": 0.8,
+      "verified": true
+    },
+    {
+      "wordIndex": 1731,
+      "text": "had",
+      "startTimeSeconds": 1310.489,
+      "endTimeSeconds": 1310.609,
+      "confidence": 0.812,
+      "verified": true
+    },
+    {
+      "wordIndex": 1732,
+      "text": "to",
+      "startTimeSeconds": 1310.65,
+      "endTimeSeconds": 1310.71,
+      "confidence": 0.979,
+      "verified": true
+    },
+    {
+      "wordIndex": 1733,
+      "text": "kill",
+      "startTimeSeconds": 1310.77,
+      "endTimeSeconds": 1310.99,
+      "confidence": 0.846,
+      "verified": true
+    }
+  ],
+  "scenes": [
+    {
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1268.767,
+      "sourceEndTimeSeconds": 1275.691,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.54
+      },
+      "order": 0
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1237.111,
+      "sourceEndTimeSeconds": 1243.7,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.51
+      },
+      "voiceoverText": "Riko had finally decided to live. And for one moment, Geto believed he could take her home.",
+      "captionText": "Riko had finally decided to live. And for one moment, Geto believed he could take her home.",
+      "captionStyle": "EMPHASIS",
+      "order": 1
+    },
+    {
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1243.701,
+      "sourceEndTimeSeconds": 1253.9,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "order": 2
+    },
+    {
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1263.1,
+      "sourceEndTimeSeconds": 1276.1,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.53
+      },
+      "order": 3
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1279.1,
+      "sourceEndTimeSeconds": 1286.118,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "voiceoverText": "The mission was over. But Geto still had to face the assassin.",
+      "captionText": "The mission was over. But Geto still had to face the assassin.",
+      "captionStyle": "NORMAL",
+      "order": 4
+    },
+    {
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1286.118,
+      "sourceEndTimeSeconds": 1291.753,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.51
+      },
+      "order": 5
+    },
+    {
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1297.057,
+      "sourceEndTimeSeconds": 1311.11,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.47
+      },
+      "order": 6
+    }
+  ]
+}
