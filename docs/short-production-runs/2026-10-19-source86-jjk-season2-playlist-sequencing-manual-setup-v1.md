@@ -30,7 +30,7 @@ Watch from top to bottom. Every episode is divided into sequential recap parts, 
 
 Featuring original English-language narration, commentary, and editing by Anime Moment Lab.
 
-⚠️ Spoilers for the episodes covered. Jujutsu Kaisen and its original characters belong to their respective rights holders.
+Jujutsu Kaisen and its original characters belong to their respective rights holders.
 
 #JujutsuKaisen #JJK #AnimeRecap
 ```
