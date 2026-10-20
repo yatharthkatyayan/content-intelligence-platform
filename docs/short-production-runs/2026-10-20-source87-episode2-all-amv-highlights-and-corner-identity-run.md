@@ -111,3 +111,9 @@ New episode recap `render_episode_recap_brand_ass` no longer puts a large 3.5s w
 
 - [#5515](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5515) completed `media.render-repo-file` HTTP200: `generated/videos/source87-jjk-s02e02-highlight-03-geto-shikigami-amv-corner-v9.mp4`, `durationSeconds:42`, no audio handoff diagnostics. This is the requested **separately rendered top-right branded Geto V9**, not the previously accepted V8 file; V8 untouched. P06 appearance/audio/grade/brand QA is pending review receipts.
 - [#5516](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5516) began processing school-escape Highlight04, then #5517 Gojo clone fight remains queued. H01 Toji HTTP200 40s and H02 Riko HTTP200 58s previously confirmed. No final promotion or YouTube publication.
+
+
+### Live render receipt — Highlight04 Gojo school escape (2026-10-20)
+
+- [#5516](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5516) returned actual `CONTENT CONTROL RESULT` HTTP200: `generated/videos/source87-jjk-s02e02-highlight-04-gojo-school-extraction-amv-corner-r1.mp4` at `durationSeconds:35`. Original source-focused comedy/escape treatment; do not claim P06 QA pass solely from render success.
+- Fifth and last heavy render [#5517](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5517), Gojo clone/Blue/failed Red/Kuroi cliffhanger, now `CONTENT CONTROL PROCESSING`. H01–H04 returned HTTP200 with 40s, 58s, 42s, 35s respectively. Queued P06 controls remain pending after H05; no auto-upload or final promotion.
