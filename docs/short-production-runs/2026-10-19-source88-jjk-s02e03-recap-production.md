@@ -1,3 +1,14 @@
+## 2026-10-20 — Three novel bounded source88 acoustic gap probes *launched, pending results*
+
+The new 6-chapter risk partition identified three concise original-English-dub raw gaps without a prior targeted independent result for their complete intervals. Three **no-paid-GPU**, original local media file (`[Yameii] Jujutsu Kaisen - S02E03 [English Dub] [CR WEB-DL 1080p] [4F28667B].mkv`) source-only CPU transcription requests were issued. They are **still pending or actively processing** at the final readback of this continuation; do not claim words/absence of speech until terminal responses, do not duplicate with a second idempotency key:
+- [#5352](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5352): 101–119s, small.en — early Riko/Kuroi hostage dialogue ~104.882–116.394s raw gap. Last observed `CONTENT CONTROL PROCESSING`.
+- [#5353](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5353): 1125–1139s, small.en — Tengen barrier choice setup ~1128.828–1134.854s gap. Last observed queued/no result.
+- [#5354](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5354): 1287–1299s, medium.en — Riko shooting/Toji-Geto reaction ~1291.753–1297.057s gap, partial overlap with separate previously completed later Toji reply #5336. Last observed queued/no result.
+
+**Critical distinction:** These three narrow diagnostics, even if all HTTP200, are NOT a full source-audio correcting Pass1 or independent full Pass2. Any output is unverified original actor candidate evidence requiring source reconciliation, not automatic text overlay or source-native caption timing. No Spring submission, P04 script lock, P05 or P06 render is permitted while original complete P03 gate is open.
+
+---
+
 ## 2026-10-20 — Live P03 readback AFTER provisional recap partition (controls #5350–#5351)
 
 Performed two **new read-only live backend checks** after preserving the P03 index/lexical/recap documentation:
