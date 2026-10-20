@@ -3732,5 +3732,25 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.command_to_call(kind,{"artifactName":"secret.png"})
 
+    def test_source87_highlights_owner_selected_local_final_action_is_allowlisted(self):
+        action = "media.final-short.promote-source87-episode2-highlights"
+        self.assertIn(action, app.MUTATING_ACTIONS)
+        self.assertNotIn(action, app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        call = app.command_to_call(action, {})
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith(
+            "/api/v1/media/final-short/promote-source87-episode2-highlights"
+        ))
+        self.assertEqual({}, call.body)
+        for unsafe in (
+            {"sourceContentId": 119},
+            {"sourceFileName": "../unapproved.mp4"},
+            {"expectedSha256": "0" * 64},
+            {"youtubeUpload": True},
+        ):
+            with self.assertRaises(ValueError):
+                app.command_to_call(action, unsafe)
+
+
 if __name__ == "__main__":
     unittest.main()
