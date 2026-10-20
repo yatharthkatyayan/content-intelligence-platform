@@ -93,7 +93,10 @@ class EpisodeHighlightArchiveTests(unittest.TestCase):
     def test_no_source_symlinks(self):
         target = self.videos / self.items[0]["fileName"]
         target.unlink()
-        target.symlink_to(self.videos / self.items[1]["fileName"])
+        try:
+            target.symlink_to(self.videos / self.items[1]["fileName"])
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(f"Host disallows symlinks: {error}")
         with self.assertRaisesRegex(FileNotFoundError, "Missing reviewed"):
             self.run_archive()
 
