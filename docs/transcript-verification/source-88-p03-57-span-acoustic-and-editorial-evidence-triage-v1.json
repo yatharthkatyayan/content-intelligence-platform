@@ -11,7 +11,7 @@
     "OVERLAPPING_ASR_TOKENS_DEDUP_PROPOSED": 4,
     "SCOPED_SOURCE_OR_CONTEXT_CORRECTION_PASS2_OPEN": 6,
     "NONACTOR_OST_SUPPRESSION_PROPOSED_INDEPENDENT_CONFIRMATION_REQUIRED": 2,
-    "UNRESOLVED_SINGLE_ORIGINAL_DUB_CONTRACTION": 1,
+    "SOURCE_ASR_CORROBORATED_ITS_PREFERRED_CONTRACTION_FULL_PASS2_PENDING": 1,
     "CANONICAL_ORTHOGRAPHY_RECORDED_SOURCE_TERM": 3,
     "SCOPED_ORIGINAL_DUB_CORRECTION_SUPPORT_NOT_FULL_PASS2": 8,
     "OWNER_VERIFIED_SPECIFIC_LEXEME": 1
@@ -24,8 +24,8 @@
     "docs/transcript-verification/source-88-missed-riko-exchange-actor-dub-sidecar-v1.json",
     "docs/transcript-verification/source-88-missed-kuroi-farewell-actor-dub-sidecar-v1.json"
   ],
-  "outstandingMaterialLexemeQuestion": "Sea cucumber scene 377–380s 'It's' vs 'There's' requires actual original dubbed actor hearing when existing identical-ASR decoding fails. Not automatically an all-episode approval blocker if original sound judged non-critical, but user P03 rule still requires lexeme",
-  "otherConcerns": "Riko emotional fragment after real first 'I don't want to', original raw 'Everyone.' around1245; await independent medium.en #5347. Geto beach pronoun 'he' and MMO 'training' independently corroborated, keep original actor ASR until genuine evidence contradicts.",
+  "outstandingMaterialLexemeQuestion": "Sea cucumber original indexed ASR and original Groq #5314 support 'It's a sea cucumber!' despite divergent Groq #5299 'There's'; retain preferred original indexed edit in Pass1 but challenge in independent full Pass2. No extra short-window redundant probe or serial user ask at this stage.",
+  "otherConcerns": "All three localized transcript anomalies have now bounded source evidence: original Geto beach 'he' corroborated by Groq/medium.en #5344; Gojo MMO 'training' corroborated original raw+Groq+medium.en #5345; Riko first 'I don't want to...' source small.en #5335 and later independently aligned 'Everyone.' raw1659 / medium.en #5347. Do NOT suppress Riko genuine actor fragment. No human-only new word request in evidence audit; primary blocker is still whole dubbed source speech inventory+2 correction passes and persisted Spring READY.",
   "nonClaims": [
     "No direct original source listening by ChatGPT",
     "Not a second complete correcting Pass2",
@@ -306,12 +306,12 @@
       "sourceSecondsEnd": 379.282,
       "originalText": "It's a CQaeda! Chucat butter!",
       "effectiveProposedText": "It's a sea cucumber!",
-      "classification": "UNRESOLVED_SINGLE_ORIGINAL_DUB_CONTRACTION",
+      "classification": "SOURCE_ASR_CORROBORATED_ITS_PREFERRED_CONTRACTION_FULL_PASS2_PENDING",
       "ownerConfirmed": false,
       "fullEpisodePass2Approved": false,
-      "sourceNotes": "scene, while original raw 580–582 are gibberish. #5314 independently corroborates initial 'It's a' matching raw indexes578–579. No individual new word clock manufactured. | Batch original-dub comparison 2026-10-20: actual Groq source #5299 370–385 hears 'There's a sea cucumber!' while independent different Groq window #5314 375 onward hears 'It's a sea cucumber!'; local original WHISPER_X small.en #5339 375–385 HTTP200 misses sea cucumber and only decodes prior 'will be for naught.' Underlying actor says a sea cucumber, opening contraction exact dub needs honest corroboration; do not label small.en silence as speech absence. | NEW final independent original-English audio source WHISPER_X medium.en #5346 (375–391s) HTTP200 returns ONLY the following scene 'Satoru is the one who suggested it. He's probably showing consideration for Riko.' and MISSES the cucumber line and preceding gross/reaction; strong scoped-ASR omission/timestamp-shift symptom, NOT evidence it was silent or that 'It's' vs 'There's' was decided. Source Groq #5299 vs #5314 remain the two competing readings, unchanged.",
+      "sourceNotes": "scene, while original raw 580–582 are gibberish. #5314 independently corroborates initial 'It's a' matching raw indexes578–579. No individual new word clock manufactured. | Batch original-dub comparison 2026-10-20: actual Groq source #5299 370–385 hears 'There's a sea cucumber!' while independent different Groq window #5314 375 onward hears 'It's a sea cucumber!'; local original WHISPER_X small.en #5339 375–385 HTTP200 misses sea cucumber and only decodes prior 'will be for naught.' Underlying actor says a sea cucumber, opening contraction exact dub needs honest corroboration; do not label small.en silence as speech absence. | NEW final independent original-English audio source WHISPER_X medium.en #5346 (375–391s) HTTP200 returns ONLY the following scene 'Satoru is the one who suggested it. He's probably showing consideration for Riko.' and MISSES the cucumber line and preceding gross/reaction; strong scoped-ASR omission/timestamp-shift symptom, NOT evidence it was silent or that 'It's' vs 'There's' was decided. Source Groq #5299 vs #5314 remain the two competing readings, unchanged. | Original indexed dub WHISPER_X idx578 'It's' .518 and Groq #5314 'It's a sea cucumber!' independently agree. Groq #5299 longer window hears 'There's' but small.en #5339 and medium.en #5346 skip scene; this is a candidate to challenge in full source Pass2, not urgent renewed owner ask.",
       "next": "Carry to independent full-episode original English dub correction-integrated Pass2; only user-confirmed words have literal owner source approval.",
-      "ownerNeededNow": true
+      "ownerNeededNow": false
     },
     {
       "originalIndexStart": 596,
@@ -830,6 +830,46 @@
       "sourceNotes": "PASS1_EVIDENCE_SUPPORTED_NONACTOR_THEME_QUARANTINE_PENDING_INDEPENDENT_PASS2 Original proxy #5284 1340–1405s confirms ending credits/song montage; WhisperX words1350–1409 are unintelligible lyric-like phonetics. DO NOT suppress the readable actor episode-preview words at original index1771 onward ~1409.88–1434.05.",
       "next": "Carry to independent full-episode original English dub correction-integrated Pass2; only user-confirmed words have literal owner source approval.",
       "ownerNeededNow": false
+    }
+  ],
+  "finalScopedControlTerminalResults": [
+    {
+      "issue": 5344,
+      "windowSeconds": [
+        388,
+        399
+      ],
+      "mediumEn": "Though he should all get going",
+      "decision": "keep original he vs contextual we until meaningful contrary actor-source evidence"
+    },
+    {
+      "issue": 5345,
+      "windowSeconds": [
+        441,
+        451
+      ],
+      "mediumEn": "Grinding to endgame in an MMO is far more training",
+      "decision": "keep raw training"
+    },
+    {
+      "issue": 5346,
+      "windowSeconds": [
+        375,
+        391
+      ],
+      "mediumEn": "Satoru is the one who suggested it. He's probably showing consideration for Riko.",
+      "decision": "decoder SKIPPED cucumber line, not negative evidence"
+    },
+    {
+      "issue": 5347,
+      "windowSeconds": [
+        1242,
+        1252
+      ],
+      "mediumEn": "Everyone",
+      "startTimeSeconds": 1245.177,
+      "endTimeSeconds": 1245.649,
+      "decision": "corroborates raw1659 Everyone. and preserves authentic emotional repeat"
     }
   ]
 }
