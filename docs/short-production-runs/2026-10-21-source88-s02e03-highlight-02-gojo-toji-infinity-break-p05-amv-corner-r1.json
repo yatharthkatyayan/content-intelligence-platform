@@ -646,7 +646,7 @@
     {
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 959.041,
-      "sourceEndTimeSeconds": 973.222,
+      "sourceEndTimeSeconds": 967.7,
       "visual": {
         "type": "VIDEO",
         "framing": "COVER_CROP",
