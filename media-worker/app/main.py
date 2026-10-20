@@ -3348,6 +3348,12 @@ def _cover_crop_filter(
     target_zoom = float(zoom_scale or 1.0)
     focus_x_value = 0.5 if focus_x is None else float(focus_x)
     focus_y_value = 0.5 if focus_y is None else float(focus_y)
+    # Preserve the existing zero-offset expression for legacy narration and
+    # start animated PLAY_SOURCE motion only after its decoded seek preroll.
+    time_value = (
+        f"(t-{motion_start_offset_seconds:.6f})"
+        if motion_start_offset_seconds > 0 else "t"
+    )
 
     if normalized_motion in {"PUSH_IN", "PULL_OUT"}:
         if duration_seconds is None or duration_seconds <= 0:
@@ -3360,10 +3366,7 @@ def _cover_crop_filter(
                 status_code=400,
                 detail=f"{normalized_motion} requires zoomScale > 1.0",
             )
-        progress = (
-            f"min(1,max(0,(t-{motion_start_offset_seconds:.6f})/"
-            f"{duration_seconds:.6f}))"
-        )
+        progress = f"min(1,max(0,{time_value}/{duration_seconds:.6f}))"
         eased = f"(({progress})*({progress})*(3-2*({progress})))"
         if normalized_motion == "PUSH_IN":
             zoom_expression = (
@@ -3418,10 +3421,7 @@ def _cover_crop_filter(
     half_width = output_width / 2.0
     half_height = output_height / 2.0
     if normalized_motion in {"PAN_LEFT", "PAN_RIGHT"}:
-        progress = (
-            f"min(1,max(0,(t-{motion_start_offset_seconds:.6f})/"
-            f"{duration_seconds:.6f}))"
-        )
+        progress = f"min(1,max(0,{time_value}/{duration_seconds:.6f}))"
         eased = f"(({progress})*({progress})*(3-2*({progress})))"
         travel = float(focus_end_x) - focus_x_value
         focus_expression = f"({focus_x_value:.6f}+({travel:.6f})*{eased})"
