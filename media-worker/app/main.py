@@ -9397,6 +9397,36 @@ def promote_qa_approved_final_short(request: PromoteFinalShortRequest):
     """Copy the approved source render into generated/final, never upload to YouTube."""
     return promote_final_short(request, VIDEO_DIR, MEDIA_ROOT / "final")
 
+# Owner-approved JJK S02E02 five-Highlight local final export; copy-only.
+# Source manifests were rendered through GitHub controls, not DB media jobs.
+@app.post("/api/v1/media/final-short/promote-source87-episode2-highlights")
+def promote_owner_approved_source87_episode2_highlights():
+    from .episode2_highlights_final import promote_source87_episode2_highlights
+
+    task_type = "VISUAL_FINISH_MASTER"
+    task_id, started_at = start_media_task(
+        task_type,
+        source="source87-jjk-s02e02-highlights",
+        operation="promote-five-sha-verified-owner-approved-highlights-copy-only",
+    )
+    try:
+        result = promote_source87_episode2_highlights(VIDEO_DIR, MEDIA_ROOT)
+        complete_media_task(
+            task_id, task_type, started_at,
+            finalDirectory=result["finalDirectory"],
+            count=result["count"],
+            finalManifestSha256=result["finalManifestSha256"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        if isinstance(error, FileNotFoundError):
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        if isinstance(error, ValueError):
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        raise
+
+
 @app.post("/api/v1/media/final-short/promote-source119-reviewed")
 def promote_qa_approved_source119_direct_review(
     request: PromoteSource119DirectReviewRequest,
