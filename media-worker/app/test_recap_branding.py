@@ -68,11 +68,11 @@ class RecapBrandingTests(unittest.TestCase):
             self.assertIn("0:03:00.00,RecapPart", script)
             self.assertNotIn("0:00:03.50,AMLMark", script)
             self.assertNotIn("0:00:03.50,AMLTitle", script)
-            self.assertNotIn(r"\\pos(540,475)", script)
-            self.assertNotIn(r"\\pos(540,556)", script)
+            self.assertNotIn(r"\pos(540,475)", script)
+            self.assertNotIn(r"\pos(540,556)", script)
             # Existing caption/shadows and fixed top-left text stay readable.
-            self.assertIn(r"\\pos(28,24)", script)
-            self.assertIn(r"\\pos(28,63)", script)
+            self.assertIn(r"\pos(28,24)", script)
+            self.assertIn(r"\pos(28,63)", script)
 
     def test_center_ident_default_preserves_archived_four_part_branding(self):
         with tempfile.TemporaryDirectory() as folder:
