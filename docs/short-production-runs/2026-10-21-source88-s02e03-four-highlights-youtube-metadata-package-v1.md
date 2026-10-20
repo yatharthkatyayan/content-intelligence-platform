@@ -2,7 +2,7 @@
 
 **Status:** prepared metadata package for user's manual YouTube Studio upload/edit, **NOT applied on YouTube**. These are standalone AMV Highlights, NOT Recap Parts 1–4, and their files were actually archived (HTTP200 #5614, independent SHA/idempotent verification #5615) in `generated/highlights/JJK - Season 02 - Episode 03/`. H01 is corrected r2; H02–H04 are r1. All are English-dub-first, 1080x1080 square, global PREMIUM_SDR_BOLD with the top-right Anime Moment Lab brand; one-time user acceptance includes minor caption lexical/timing mismatches. Do not claim captions are word-perfect or YouTube rights cleared.
 
-**Common YouTube Studio settings:** category **Film & Animation**; video language **English** (original dub plus English creator narration), title/description language English; suggested audience **No, not made for kids** (creator must verify); playlist **Jujutsu Kaisen | Best Moments & Highlights**, if not already created under another equivalent name. Playlist is for independent standout moments and is separate from the Season 2 chronological Recaps playlist. Suggested playlist description: "The moments that hit hardest in Jujutsu Kaisen: Gojo, Geto, Toji, Riko and more. Source-first English-dub anime highlights, fight payoffs, character reactions, cinematic edits and original Anime Moment Lab commentary. Episode spoilers." Do not create a duplicate if matching playlist exists. Default to **Private while checking Studio Copyright/Restrictions**, then creator alone decides release. Location/recording date: leave unset; no invented music licenses or fabricated rights. Existing on-video captions are embedded; creator should assess separate YouTube subtitle track before supplying any not-yet-verified SRT. No schedule slot is recommended without a separately fresh direct owned-channel P07 Analytics/Data API + Studio conflict/rights preflight. Shorts Related Video can point to one eligible **own-channel PUBLIC/UNLISTED** destination after upload and Advanced Features; no fake URLs/IDs.
+**Common YouTube Studio settings:** category **Film & Animation**; video language **English** (original dub plus English creator narration), title/description language English; suggested audience **No, not made for kids** (creator must verify); playlist **Jujutsu Kaisen | Best Moments & Highlights**, if not already created under another equivalent name. Playlist is for independent standout moments and is separate from the Season 2 chronological Recaps playlist. Suggested playlist description: "The moments that hit hardest in Jujutsu Kaisen: Gojo, Geto, Toji, Riko and more. Source-first English-dub anime highlights, fight payoffs, character reactions, cinematic edits and original Anime Moment Lab commentary." Do not create a duplicate if matching playlist exists. Default to **Private while checking Studio Copyright/Restrictions**, then creator alone decides release. Location/recording date: leave unset; no invented music licenses or fabricated rights. Existing on-video captions are embedded; creator should assess separate YouTube subtitle track before supplying any not-yet-verified SRT. No schedule slot is recommended without a separately fresh direct owned-channel P07 Analytics/Data API + Studio conflict/rights preflight. Shorts Related Video can point to one eligible **own-channel PUBLIC/UNLISTED** destination after upload and Advanced Features; no fake URLs/IDs.
 
 **Tags methodology:** Each comma-separated Studio Tags field below is deduplicated, below YouTube's 500-character limit with margin, and covers specific search intent + franchise/arc/season + truthful format/theme + channel identity + one legitimate misspelling where suitable. Avoid dumping these tags into the description. 3 distinct hashtags go only in the description. Tags have a limited discoverability role; prioritize title, premise, cover and actual Short hook. Official reference: https://support.google.com/youtube/answer/146402 and https://support.google.com/youtube/answer/6390658 .
 
@@ -19,7 +19,7 @@ Toji Fushiguro waited until Satoru Gojo was exhausted—then struck before even 
 
 Jujutsu Kaisen Season 2, Episode 3 — Hidden Inventory. Was Toji's timing his most dangerous weapon?
 
-Independent fan commentary, original narration and cinematic highlight editing by Anime Moment Lab. Includes selected English-dub anime footage and dialogue belonging to their respective rights holders. Spoilers for JJK S2E3.
+Independent fan commentary, original narration and cinematic highlight editing by Anime Moment Lab. Includes selected English-dub anime footage and dialogue belonging to their respective rights holders.
 
 #JujutsuKaisen #TojiFushiguro #SatoruGojo
 
@@ -47,7 +47,7 @@ Gojo's Infinity should make him untouchable. Toji Fushiguro uses Fly Heads to di
 
 A fight-focused Jujutsu Kaisen Season 2, Episode 3 highlight, preserving the attack, impact and reaction. Which was more dangerous: Toji's decoy or the weapon?
 
-Independent fan commentary, original narration and cinematic highlight editing by Anime Moment Lab. Selected English-dub anime footage and dialogue belong to their respective rights holders. Spoilers for JJK S2E3.
+Independent fan commentary, original narration and cinematic highlight editing by Anime Moment Lab. Selected English-dub anime footage and dialogue belong to their respective rights holders.
 
 #JujutsuKaisen #GojoVsToji #AnimeFight
 
@@ -75,7 +75,7 @@ Riko Amanai was supposed to merge with Tengen and give up the life she knew. But
 
 Her answer is one of Hidden Inventory's most human moments. If you were Riko, what would you have chosen?
 
-Jujutsu Kaisen Season 2, Episode 3. Independent fan commentary, original narration and cinematic highlight editing by Anime Moment Lab. Selected English-dub anime footage and dialogue belong to their respective rights holders. Episode spoilers.
+Jujutsu Kaisen Season 2, Episode 3. Independent fan commentary, original narration and cinematic highlight editing by Anime Moment Lab. Selected English-dub anime footage and dialogue belong to their respective rights holders.
 
 #JujutsuKaisen #RikoAmanai #HiddenInventory
 
@@ -103,7 +103,7 @@ Riko Amanai finally says she wants to live. Geto thinks he can take her home—b
 
 A tragic, confrontation-driven Jujutsu Kaisen Season 2, Episode 3 highlight. Which moment hit harder: Riko's decision or Geto's reaction?
 
-Independent fan commentary, original narration and cinematic highlight editing by Anime Moment Lab. Selected English-dub anime footage and dialogue belong to their respective rights holders. Major JJK S2E3 spoilers.
+Independent fan commentary, original narration and cinematic highlight editing by Anime Moment Lab. Selected English-dub anime footage and dialogue belong to their respective rights holders.
 
 #JujutsuKaisen #SuguruGeto #TojiFushiguro
 
