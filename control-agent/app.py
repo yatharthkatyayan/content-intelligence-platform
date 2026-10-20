@@ -5250,6 +5250,8 @@ def command_to_call(
 
 
     if action == "media.episode-highlight-archive":
+        if set(args) - {"repoFile", "ref"}:
+            raise ValueError("Highlight archive accepts only repoFile and ref")
         repo_path = required_text(args, "repoFile")
         if (not repo_path.startswith("docs/short-production-runs/")
                 or not repo_path.endswith(".json")
