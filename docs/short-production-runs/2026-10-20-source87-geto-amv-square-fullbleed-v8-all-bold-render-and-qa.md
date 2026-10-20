@@ -1,6 +1,6 @@
 # Source87 Geto AMV V8 — owner-directed all-scene PREMIUM_SDR_BOLD
 
-**Date:** 2026-10-20. **Status:** owner approved grading-only version; precise immutable P05 V8 request exists; render not yet submitted at doc creation. Update with real control and physical QA results, not guesses.
+**Date:** 2026-10-20. **Status:** owner approved grading-only version; precise immutable P05 V8 request committed; **single render control [#5446](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5446) submitted and PROCESSING at last check**. No physical V8 artifact or quality claims yet. Update with real control and physical QA results, not guesses.
 
 ## Direct owner instruction
 
@@ -28,3 +28,7 @@ This supersedes the 2026-10-20 V7 review note's earlier recommendation to run se
 Submit exactly **ONE** issue-control action `media.render-repo-file` with unique idempotency key `source87-geto-square-v8-every-scene-premium-sdr-bold-20261020-01`, ref `feature/engagement-bait-cross-episode-render`, repoFile as the V8 JSON above. This follows the proven V7 local media-worker control, not unverified background work. Check the terminal control comment for actual HTTP status and output path, then independently run `review.metadata`, `review.audio-packet-timing`, `review.loudness`, and actual decoded `review.frames` sampling including first Geto close-up, weaker prior RICH/VIVID beats, light/energy effects, airborne hunter and final Geto eye. Verify 1080×1080, 1:1 SAR, 42s neighborhood, no FIT_BLUR/padding, actor and motion unaffected, source dub and white captions, Kokoro/orange captions, audio packet continuity and mastering. Compare shadow detail, source actor tone, saturated greens and highlight clipping, especially the seven converted beats. `PREMIUM_SDR_BOLD` does not certify every scene automatically.
 
 Do not overwrite the original V7 or older masters, perform any upload or claim that grading/cropping avoids Content ID. Record actual physical result after execution. If control remains processing, report **submitted/in flight** and never claim the MP4 exists; no duplicate render.
+
+## Actual submission / live readback — 2026-10-20
+
+- [#5446](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5446) created with action `media.render-repo-file`, exact V8 P05 path/ref and the unique idempotency key above. Local control agent posted `CONTENT CONTROL PROCESSING`; issue open at first readback. No duplicate request. Await terminal local render receipt before P06 controls. This is an actual submitted request, **not** proof of successful MP4 completion.
