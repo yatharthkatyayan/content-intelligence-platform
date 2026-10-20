@@ -158,6 +158,56 @@ class AmvRealFfmpegRenderTest(unittest.TestCase):
         self.assertIsNotNone(audio)
         self.assertAlmostEqual(440, _audio_hz(output), delta=20)
 
+    def test_static_source_pan_has_real_visible_camera_travel(self):
+        """The crop moves across a still picture, not merely a changing label."""
+        from PIL import Image, ImageDraw
+
+        image = Image.new("RGB", (640, 360))
+        painter = ImageDraw.Draw(image)
+        for x in range(640):
+            red = round(255 * x / 639)
+            painter.line([(x, 0), (x, 359)], fill=(red, 15, 255 - red))
+        gradient_file = self.root / "static-gradient.png"
+        gradient_video = self.root / "static-gradient.mp4"
+        output = self.root / "actual-camera-pan.mp4"
+        image.save(gradient_file)
+        _exec([
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-loop", "1", "-framerate", "24", "-i", str(gradient_file),
+            "-t", "2", "-c:v", "libx264", "-preset", "ultrafast",
+            "-pix_fmt", "yuv420p", str(gradient_video),
+        ])
+        graph = main._vertical_video_filter(
+            "COVER_CROP",
+            motion="PAN_RIGHT",
+            duration_seconds=2.0,
+            focus_x=0.35,
+            focus_end_x=0.60,
+            render_profile="NATIVE_SQUARE_1080_CAS018",
+        )
+        _exec([
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-i", str(gradient_video), "-filter_complex", graph,
+            "-map", "[video]", "-c:v", "libx264", "-preset", "ultrafast",
+            "-pix_fmt", "yuv420p", str(output),
+        ])
+
+        def center_red(at):
+            rgb = subprocess.run([
+                "ffmpeg", "-v", "error", "-ss", str(at), "-i", str(output),
+                "-vf", "crop=2:2:540:540,format=rgb24", "-frames:v", "1",
+                "-f", "rawvideo", "-",
+            ], capture_output=True, check=True, timeout=35).stdout
+            self.assertGreaterEqual(len(rgb), 3)
+            return rgb[0]
+
+        first_red = center_red(0.02)
+        last_red = center_red(1.92)
+        self.assertGreater(
+            last_red - first_red, 35,
+            "Pan did not move the frame toward the right-hand subject",
+        )
+
     def test_square_reaction_preserves_only_original_actor_audio(self):
         scene = CreativeScene(
             order=0, type="PLAY_SOURCE",
