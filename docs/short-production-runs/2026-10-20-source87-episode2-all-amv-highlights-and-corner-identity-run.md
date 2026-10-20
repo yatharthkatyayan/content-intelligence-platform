@@ -105,3 +105,9 @@ New episode recap `render_episode_recap_brand_ass` no longer puts a large 3.5s w
 ### Live render receipt — Highlight02 Riko (2026-10-20)
 
 - [#5514](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5514) completed `media.render-repo-file` HTTP200, generated exact `generated/videos/source87-jjk-s02e02-highlight-02-riko-school-choice-amv-corner-r1.mp4` with `durationSeconds:58`. No verified completed P06 checks yet. H01 Toji duration 40s remains previously confirmed. [#5515](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5515) has begun **Geto rebranded V9** processing; H04/H05 remain queued. Do not confuse these successful render receipts with accepted visual/editorial QA.
+
+
+### Live render receipt — Highlight03 Geto V9 (2026-10-20)
+
+- [#5515](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5515) completed `media.render-repo-file` HTTP200: `generated/videos/source87-jjk-s02e02-highlight-03-geto-shikigami-amv-corner-v9.mp4`, `durationSeconds:42`, no audio handoff diagnostics. This is the requested **separately rendered top-right branded Geto V9**, not the previously accepted V8 file; V8 untouched. P06 appearance/audio/grade/brand QA is pending review receipts.
+- [#5516](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5516) began processing school-escape Highlight04, then #5517 Gojo clone fight remains queued. H01 Toji HTTP200 40s and H02 Riko HTTP200 58s previously confirmed. No final promotion or YouTube publication.
