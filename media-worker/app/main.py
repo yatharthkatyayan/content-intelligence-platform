@@ -3342,6 +3342,7 @@ def _cover_crop_filter(
     output_width: int,
     output_height: int,
     focus_end_x: Optional[float] = None,
+    motion_start_offset_seconds: float = 0.0,
 ) -> str:
     normalized_motion = (motion or "STATIC").strip().upper()
     target_zoom = float(zoom_scale or 1.0)
@@ -3359,7 +3360,10 @@ def _cover_crop_filter(
                 status_code=400,
                 detail=f"{normalized_motion} requires zoomScale > 1.0",
             )
-        progress = f"min(1,max(0,t/{duration_seconds:.6f}))"
+        progress = (
+            f"min(1,max(0,(t-{motion_start_offset_seconds:.6f})/"
+            f"{duration_seconds:.6f}))"
+        )
         eased = f"(({progress})*({progress})*(3-2*({progress})))"
         if normalized_motion == "PUSH_IN":
             zoom_expression = (
@@ -3414,7 +3418,10 @@ def _cover_crop_filter(
     half_width = output_width / 2.0
     half_height = output_height / 2.0
     if normalized_motion in {"PAN_LEFT", "PAN_RIGHT"}:
-        progress = f"min(1,max(0,t/{duration_seconds:.6f}))"
+        progress = (
+            f"min(1,max(0,(t-{motion_start_offset_seconds:.6f})/"
+            f"{duration_seconds:.6f}))"
+        )
         eased = f"(({progress})*({progress})*(3-2*({progress})))"
         travel = float(focus_end_x) - focus_x_value
         focus_expression = f"({focus_x_value:.6f}+({travel:.6f})*{eased})"
@@ -3459,6 +3466,7 @@ def _vertical_video_filter(
     zoom_scale: Optional[float] = None,
     render_profile: str = "STANDARD_1080",
     focus_end_x: Optional[float] = None,
+    motion_start_offset_seconds: float = 0.0,
 ) -> str:
     profile = _creative_render_profile_settings(render_profile)
     output_width = int(profile["width"])
@@ -3498,6 +3506,7 @@ def _vertical_video_filter(
             output_width,
             output_height,
             focus_end_x=focus_end_x,
+            motion_start_offset_seconds=motion_start_offset_seconds,
         )
 
     portrait_framings = {
@@ -4271,6 +4280,9 @@ def _video_filter_with_optional_ass(
         zoom_scale=zoom_scale,
         render_profile=render_profile,
         focus_end_x=focus_end_x,
+        # PLAY_SOURCE decodes up to 3s earlier than the approved actor clip.
+        # The easing timeline starts when the output's visible clip starts.
+        motion_start_offset_seconds=source_clip_start_offset_seconds,
     )
     return _apply_creative_finish_and_caption(
         filter_graph,
@@ -5346,6 +5358,12 @@ def render_play_source_scene(
                 duration_seconds=duration,
                 picture_grade=picture_grade,
                 render_profile=render_profile,
+                # Source preroll is visible to the video filter before trim.
+                motion_start_offset_seconds=precise_start_offset,
+                focus_x=(scene.visual.focusX if scene.visual else None),
+                focus_y=(scene.visual.focusY if scene.visual else None),
+                focus_end_x=(scene.visual.focusEndX if scene.visual else None),
+                zoom_scale=(scene.visual.zoomScale if scene.visual else None),
             )
         filter_graph = _source_reaction_video_graph(
             uncaptioned,
