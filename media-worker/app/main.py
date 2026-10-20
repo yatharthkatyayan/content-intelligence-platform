@@ -404,6 +404,8 @@ class CreativeVisual(BaseModel):
     motion: Optional[str] = "STATIC"
     focusX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     focusY: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    # Subject-aware final center of an eased full-bleed COVER_CROP pan.
+    focusEndX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
     # Optional scene/editorial choice; absent retains the request-wide grade.
     pictureGrade: Optional[str] = None
@@ -412,6 +414,18 @@ class CreativeVisual(BaseModel):
 class NarrationBeat(BaseModel):
     text: str = Field(min_length=1)
     pauseAfterSeconds: float = Field(default=0.0, ge=0.0, le=2.0)
+
+
+class NarrationVideoBeat(BaseModel):
+    """One source-true muted VIDEO shot under uninterrupted creator narration."""
+
+    sourceStartTimeSeconds: float = Field(ge=0)
+    sourceEndTimeSeconds: float = Field(gt=0)
+    motion: str = "STATIC"
+    focusX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    focusY: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    focusEndX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
 
 
 class CreativeScene(BaseModel):
@@ -436,6 +450,11 @@ class CreativeScene(BaseModel):
         default=None,
         min_length=1,
         max_length=12,
+    )
+    # Opt-in source shot montage under ONE measured, synced narrator track.
+    # Beats stay inside the scene's authoritative source window.
+    narrationVideoBeats: Optional[List[NarrationVideoBeat]] = Field(
+        default=None, min_length=2, max_length=8,
     )
 
     sourceStartTimeSeconds: Optional[float] = None
@@ -499,6 +518,11 @@ class SourceVideoReactionInsert(BaseModel):
     destinationEndTimeSeconds: float = Field(gt=0)
     visualSourceStartTimeSeconds: float = Field(ge=0)
     framing: str = "PORTRAIT_CENTER"
+    # Optional full-bleed square reaction instead of a blurred portrait inset.
+    motion: str = "STATIC"
+    focusX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    focusEndX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
 
 
 class BackgroundBedConfig(BaseModel):
@@ -526,13 +550,17 @@ class CreativeAudioDesign(BaseModel):
 
 
 class CreativeRenderRequest(BaseModel):
-    # G9 is the approved anime default, but never reinterpret deliberate
-    # explicit grade overrides or change image-only/non-anime jobs.
+    # Owner's latest native-square Shorts default to one global SDR BOLD look.
+    # Preserve legacy explicit grade choices (V7, V8, previous recaps) and
+    # the older non-square/portrait local-anime grade behavior.
     @model_validator(mode="before")
     @classmethod
     def default_approved_anime_grade(cls, raw):
         if not isinstance(raw, dict) or "pictureGrade" in raw:
             return raw
+        profile = raw.get("renderProfile", "STANDARD_1080")
+        if profile in {"NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"}:
+            return {**raw, "pictureGrade": "PREMIUM_SDR_BOLD"}
         source = raw.get("sourceUrl")
         if isinstance(source, str) and source.lower().startswith("local-media:"):
             return {**raw, "pictureGrade": "PREMIUM_SDR_MAX_RICH"}
@@ -572,7 +600,7 @@ class CreativeRenderRequest(BaseModel):
     videoShotEdits: Optional[List[VideoShotEdit]] = None
     # Bounded one-off source-visual reaction cut over continuous native audio.
     videoReactionInserts: Optional[List[SourceVideoReactionInsert]] = Field(
-        default=None, max_length=1,
+        default=None, max_length=8,
     )
 
 
@@ -3317,11 +3345,19 @@ def _cover_crop_filter(
     zoom_scale: Optional[float],
     output_width: int,
     output_height: int,
+    focus_end_x: Optional[float] = None,
+    motion_start_offset_seconds: float = 0.0,
 ) -> str:
     normalized_motion = (motion or "STATIC").strip().upper()
     target_zoom = float(zoom_scale or 1.0)
     focus_x_value = 0.5 if focus_x is None else float(focus_x)
     focus_y_value = 0.5 if focus_y is None else float(focus_y)
+    # Preserve the existing zero-offset expression for legacy narration and
+    # start animated PLAY_SOURCE motion only after its decoded seek preroll.
+    time_value = (
+        f"(t-{motion_start_offset_seconds:.6f})"
+        if motion_start_offset_seconds > 0 else "t"
+    )
 
     if normalized_motion in {"PUSH_IN", "PULL_OUT"}:
         if duration_seconds is None or duration_seconds <= 0:
@@ -3334,7 +3370,7 @@ def _cover_crop_filter(
                 status_code=400,
                 detail=f"{normalized_motion} requires zoomScale > 1.0",
             )
-        progress = f"min(1,max(0,t/{duration_seconds:.6f}))"
+        progress = f"min(1,max(0,{time_value}/{duration_seconds:.6f}))"
         eased = f"(({progress})*({progress})*(3-2*({progress})))"
         if normalized_motion == "PUSH_IN":
             zoom_expression = (
@@ -3344,18 +3380,40 @@ def _cover_crop_filter(
             zoom_expression = (
                 f"({target_zoom:.6f}-{target_zoom - 1.0:.6f}*{eased})"
             )
+    elif normalized_motion in {"PAN_LEFT", "PAN_RIGHT"}:
+        if duration_seconds is None or duration_seconds <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail="COVER_CROP pan requires a positive VIDEO duration",
+            )
+        if focus_end_x is None or focus_x is None:
+            raise HTTPException(
+                status_code=400,
+                detail="COVER_CROP pan requires focusX and focusEndX",
+            )
+        travel = float(focus_end_x) - focus_x_value
+        if (normalized_motion == "PAN_RIGHT" and travel <= 0) or (
+            normalized_motion == "PAN_LEFT" and travel >= 0
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="COVER_CROP pan direction must match focusX to focusEndX",
+            )
+        if abs(travel) > 0.35:
+            raise HTTPException(
+                status_code=400,
+                detail="COVER_CROP pan exceeds the safe 0.35 normalized travel",
+            )
+        zoom_expression = f"{target_zoom:.6f}"
     elif normalized_motion == "STATIC":
         zoom_expression = f"{target_zoom:.6f}"
     else:
         raise HTTPException(
             status_code=400,
-            detail=(
-                "COVER_CROP supports only STATIC, PUSH_IN, or PULL_OUT "
-                f"motion; got {motion}"
-            ),
+            detail=f"Unsupported COVER_CROP VIDEO motion: {motion}",
         )
 
-    # Scale directly from source pixels to the final 9:16 canvas. The 4K
+    # Scale directly from source pixels to the final canvas. The 4K
     # profile therefore does not upscale a previously rendered 1080 master.
     cover_factor = f"max({output_width}/iw,{output_height}/ih)"
     scale_w = (
@@ -3366,10 +3424,20 @@ def _cover_crop_filter(
     )
     half_width = output_width / 2.0
     half_height = output_height / 2.0
-    crop_x = (
-        f"max(0,min(iw-{output_width},"
-        f"iw*{focus_x_value:.6f}-{half_width:.6f}))"
-    )
+    if normalized_motion in {"PAN_LEFT", "PAN_RIGHT"}:
+        progress = f"min(1,max(0,{time_value}/{duration_seconds:.6f}))"
+        eased = f"(({progress})*({progress})*(3-2*({progress})))"
+        travel = float(focus_end_x) - focus_x_value
+        focus_expression = f"({focus_x_value:.6f}+({travel:.6f})*{eased})"
+        crop_x = (
+            f"max(0,min(iw-{output_width},"
+            f"iw*{focus_expression}-{half_width:.6f}))"
+        )
+    else:
+        crop_x = (
+            f"max(0,min(iw-{output_width},"
+            f"iw*{focus_x_value:.6f}-{half_width:.6f}))"
+        )
     crop_y = (
         f"max(0,min(ih-{output_height},"
         f"ih*{focus_y_value:.6f}-{half_height:.6f}))"
@@ -3401,6 +3469,8 @@ def _vertical_video_filter(
     focus_y: Optional[float] = None,
     zoom_scale: Optional[float] = None,
     render_profile: str = "STANDARD_1080",
+    focus_end_x: Optional[float] = None,
+    motion_start_offset_seconds: float = 0.0,
 ) -> str:
     profile = _creative_render_profile_settings(render_profile)
     output_width = int(profile["width"])
@@ -3439,6 +3509,8 @@ def _vertical_video_filter(
             zoom_scale,
             output_width,
             output_height,
+            focus_end_x=focus_end_x,
+            motion_start_offset_seconds=motion_start_offset_seconds,
         )
 
     portrait_framings = {
@@ -4200,6 +4272,7 @@ def _video_filter_with_optional_ass(
     render_profile: str = "STANDARD_1080",
     source_clip_duration_seconds: Optional[float] = None,
     source_clip_start_offset_seconds: float = 0.0,
+    focus_end_x: Optional[float] = None,
 ) -> tuple[str, str]:
     filter_graph = _vertical_video_filter(
         framing,
@@ -4210,6 +4283,10 @@ def _video_filter_with_optional_ass(
         focus_y=focus_y,
         zoom_scale=zoom_scale,
         render_profile=render_profile,
+        focus_end_x=focus_end_x,
+        # PLAY_SOURCE decodes up to 3s earlier than the approved actor clip.
+        # The easing timeline starts when the output's visible clip starts.
+        motion_start_offset_seconds=source_clip_start_offset_seconds,
     )
     return _apply_creative_finish_and_caption(
         filter_graph,
@@ -5041,10 +5118,48 @@ def _validate_original_audio_reaction_insert(
             status_code=400,
             detail="Reaction insert requires a bounded source scene",
         )
-    if insert.framing not in {"FIT_BLUR", "PORTRAIT_CENTER"}:
+    if insert.framing not in {"FIT_BLUR", "PORTRAIT_CENTER", "COVER_CROP"}:
         raise HTTPException(
             status_code=400,
-            detail="Reaction insert only supports FIT_BLUR or PORTRAIT_CENTER",
+            detail="Reaction insert supports FIT_BLUR, PORTRAIT_CENTER or COVER_CROP",
+        )
+    if insert.framing == "COVER_CROP":
+        if insert.focusX is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Full-bleed square reaction requires an explicit verified focusX",
+            )
+        if insert.motion not in {"STATIC", "PUSH_IN", "PULL_OUT", "PAN_LEFT", "PAN_RIGHT"}:
+            raise HTTPException(status_code=400, detail="Unsupported reaction crop motion")
+        if insert.motion in {"PUSH_IN", "PULL_OUT"} and not (
+            insert.zoomScale is not None and insert.zoomScale > 1.0
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="Reaction push/pull requires zoomScale > 1.0",
+            )
+        if insert.motion in {"PAN_LEFT", "PAN_RIGHT"}:
+            if (
+                insert.focusEndX is None
+                or (insert.motion == "PAN_RIGHT" and insert.focusEndX <= insert.focusX)
+                or (insert.motion == "PAN_LEFT" and insert.focusEndX >= insert.focusX)
+                or abs(insert.focusEndX - insert.focusX) > 0.35
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="Reaction pan requires directional focusEndX (travel <= 0.35)",
+                )
+        elif insert.focusEndX is not None:
+            raise HTTPException(
+                status_code=400, detail="Reaction focusEndX requires pan motion",
+            )
+    elif (
+        insert.motion != "STATIC" or insert.focusX is not None
+        or insert.focusEndX is not None or insert.zoomScale is not None
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Legacy blurred reaction framing only supports STATIC without focal controls",
         )
     clip_start = scene.sourceStartTimeSeconds
     clip_end = scene.sourceEndTimeSeconds
@@ -5085,7 +5200,12 @@ def _source_reaction_video_graph(
     duration = local_end - local_start
     reaction_graph = _vertical_video_filter(
         insert.framing,
+        motion=insert.motion,
+        duration_seconds=duration,
         picture_grade=picture_grade,
+        focus_x=insert.focusX,
+        focus_end_x=insert.focusEndX,
+        zoom_scale=insert.zoomScale,
         render_profile=render_profile,
     )
     label_overrides = {
@@ -5242,6 +5362,12 @@ def render_play_source_scene(
                 duration_seconds=duration,
                 picture_grade=picture_grade,
                 render_profile=render_profile,
+                # Source preroll is visible to the video filter before trim.
+                motion_start_offset_seconds=precise_start_offset,
+                focus_x=(scene.visual.focusX if scene.visual else None),
+                focus_y=(scene.visual.focusY if scene.visual else None),
+                focus_end_x=(scene.visual.focusEndX if scene.visual else None),
+                zoom_scale=(scene.visual.zoomScale if scene.visual else None),
             )
         filter_graph = _source_reaction_video_graph(
             uncaptioned,
@@ -5298,6 +5424,11 @@ def render_play_source_scene(
             ),
             zoom_scale=(
                 scene.visual.zoomScale
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
+            focus_end_x=(
+                scene.visual.focusEndX
                 if scene.visual is not None and scene.visual.type == "VIDEO"
                 else None
             ),
@@ -5675,6 +5806,107 @@ def render_narration_scene(
 # generated narration is tempo-adjusted; captions use that final audio.
 # ============================================================
 
+
+def render_narration_video_montage(
+    source_file: Path,
+    scene: CreativeScene,
+    output_path: Path,
+    voice_path: Path,
+    caption_file: Path,
+    audio_duration: float,
+    picture_grade: str,
+    render_profile: str,
+    output_frame_rate: str,
+) -> None:
+    """Multiple original-speed, silent VIDEO subclips under one uncut TTS/caption track.
+
+    Inputs use bounded fast seeks rather than decoding the whole source episode.
+    The only audio mapped is the measured generated narration. The independent
+    PLAY_SOURCE branch remains solely responsible for original dub and its cues.
+    """
+    validate_narration_video_beats(scene)
+    beats = scene.narrationVideoBeats or []
+    total_duration = sum(
+        beat.sourceEndTimeSeconds - beat.sourceStartTimeSeconds
+        for beat in beats
+    )
+    if not 0 < audio_duration or abs(total_duration - audio_duration) > 0.35:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Narration visual beats must total within 0.35s of measured TTS "
+                f"audio ({total_duration:.3f}s beats vs {audio_duration:.3f}s voice); "
+                "revise visual subclip durations, not source dub timing"
+            ),
+        )
+
+    cmd = ["ffmpeg", "-y"]
+    graph_parts = []
+    for index, beat in enumerate(beats):
+        duration = beat.sourceEndTimeSeconds - beat.sourceStartTimeSeconds
+        cmd.extend([
+            "-ss", f"{beat.sourceStartTimeSeconds:.6f}",
+            "-t", f"{duration:.6f}",
+            "-i", str(source_file),
+        ])
+        graph = _vertical_video_filter(
+            "COVER_CROP",
+            motion=beat.motion,
+            duration_seconds=duration,
+            picture_grade=picture_grade,
+            focus_x=beat.focusX,
+            focus_y=beat.focusY,
+            zoom_scale=beat.zoomScale,
+            focus_end_x=beat.focusEndX,
+            render_profile=render_profile,
+        )
+        # COVER_CROP has only these graph labels; scope them per FFmpeg input.
+        graph = (
+            graph.replace("[0:v]", f"[{index}:v]")
+            .replace("[graded_source]", f"[graded-source-{index}]")
+            .replace("[video]", f"[shot-{index}]")
+        )
+        graph_parts.append(graph)
+        graph_parts.append(
+            f"[shot-{index}]fps={output_frame_rate},"
+            f"trim=duration={duration:.6f},"
+            f"setpts=PTS-STARTPTS[beat-{index}]"
+        )
+
+    concat_inputs = "".join(f"[beat-{index}]" for index in range(len(beats)))
+    graph_parts.append(
+        f"{concat_inputs}concat=n={len(beats)}:v=1:a=0[montage-raw]"
+    )
+    # A small TTS-shortfall may hold the last already-authorized source frame.
+    # Never silently rewind/replay frames, increase source playback speed, or
+    # pull extra episode footage beyond the approved exact source beats.
+    pad = max(0.0, audio_duration - total_duration) + 0.1
+    graph_parts.append(
+        f"[montage-raw]tpad=stop_mode=clone:stop_duration={pad:.6f},"
+        f"trim=duration={audio_duration:.6f},"
+        "setpts=PTS-STARTPTS[montage]"
+    )
+    graph, video_map = _apply_creative_finish_and_caption(
+        ";".join(graph_parts),
+        "[montage]",
+        caption_file,
+        render_profile,
+    )
+    cmd.extend([
+        "-i", str(voice_path),
+        "-t", f"{audio_duration:.6f}",
+        "-filter_complex", graph,
+        "-map", video_map,
+        "-map", f"{len(beats)}:a:0",
+        "-r", output_frame_rate,
+        *_creative_video_encode_args(render_profile),
+        *_creative_audio_encode_args(),
+        "-movflags", "+faststart",
+        str(output_path),
+    ])
+    run_command(cmd, "CREATE NARRATION SOURCE SHOT MONTAGE")
+
+
 def render_narration_over_source_scene(
     source_file: Path,
     scene: CreativeScene,
@@ -5743,6 +5975,13 @@ def render_narration_over_source_scene(
         voice_path,
         render_profile,
     )
+    if scene.narrationVideoBeats:
+        render_narration_video_montage(
+            source_file, scene, output_path, voice_path, caption_file,
+            audio_duration, picture_grade, render_profile, output_frame_rate,
+        )
+        return
+
     framing = resolve_video_framing(scene, video_framing_policy)
     motion = (
         scene.visual.motion
@@ -5781,6 +6020,11 @@ def render_narration_over_source_scene(
                 ),
                 zoom_scale=(
                     scene.visual.zoomScale
+                    if scene.visual is not None and scene.visual.type == "VIDEO"
+                    else None
+                ),
+                focus_end_x=(
+                    scene.visual.focusEndX
                     if scene.visual is not None and scene.visual.type == "VIDEO"
                     else None
                 ),
@@ -5831,6 +6075,11 @@ def render_narration_over_source_scene(
             ),
             zoom_scale=(
                 scene.visual.zoomScale
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
+            focus_end_x=(
+                scene.visual.focusEndX
                 if scene.visual is not None and scene.visual.type == "VIDEO"
                 else None
             ),
@@ -6089,6 +6338,76 @@ def render_end_scene(
 # Creative scene validation
 # ============================================================
 
+
+def validate_narration_video_beats(scene: CreativeScene) -> None:
+    """Keep montage source/timing/audio ownership safe before expensive TTS."""
+    beats = scene.narrationVideoBeats
+    if not beats:
+        return
+    if (
+        scene.type != "NARRATION_OVER_SOURCE"
+        or scene.visual is None
+        or scene.visual.type != "VIDEO"
+        or scene.visual.framing != "COVER_CROP"
+        or (scene.visual.motion or "STATIC") != "STATIC"
+        or scene.sourceStartTimeSeconds is None
+        or scene.sourceEndTimeSeconds is None
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Narration visual montage requires a STATIC VIDEO COVER_CROP NARRATION_OVER_SOURCE scene",
+        )
+    if not 2 <= len(beats) <= 8:
+        raise HTTPException(status_code=400, detail="Montage requires 2 to 8 visual beats")
+    total = 0.0
+    previous_end = scene.sourceStartTimeSeconds
+    for beat in beats:
+        length = beat.sourceEndTimeSeconds - beat.sourceStartTimeSeconds
+        if not 0.25 <= length <= 12.0:
+            raise HTTPException(
+                status_code=400,
+                detail="Montage beat must be 0.25 to 12.0 seconds of natural-speed source",
+            )
+        if (
+            beat.sourceStartTimeSeconds < scene.sourceStartTimeSeconds - 0.001
+            or beat.sourceEndTimeSeconds > scene.sourceEndTimeSeconds + 0.001
+            or beat.sourceStartTimeSeconds < previous_end - 0.001
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="Montage beats must be source-chronological within the selected source window",
+            )
+        if beat.motion not in {"STATIC", "PUSH_IN", "PULL_OUT", "PAN_LEFT", "PAN_RIGHT"}:
+            raise HTTPException(status_code=400, detail="Unsupported montage VIDEO motion")
+        if beat.motion in {"PUSH_IN", "PULL_OUT"} and not (
+            beat.zoomScale is not None and beat.zoomScale > 1.0
+        ):
+            raise HTTPException(
+                status_code=400, detail="Montage push/pull requires zoomScale > 1.0",
+            )
+        if beat.motion in {"PAN_LEFT", "PAN_RIGHT"}:
+            begin, end = beat.focusX, beat.focusEndX
+            if (
+                begin is None or end is None
+                or (beat.motion == "PAN_RIGHT" and end <= begin)
+                or (beat.motion == "PAN_LEFT" and end >= begin)
+                or abs(end - begin) > 0.35
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="Montage pan needs directional focusX/focusEndX, travel <= 0.35",
+                )
+        elif beat.focusEndX is not None:
+            raise HTTPException(
+                status_code=400,
+                detail="Montage focusEndX only applies to pan motion",
+            )
+        total += length
+        previous_end = beat.sourceEndTimeSeconds
+    if total > 40:
+        raise HTTPException(status_code=400, detail="Montage visual budget exceeds 40 seconds")
+
+
 def validate_creative_scene(
     scene: CreativeScene
 ) -> None:
@@ -6226,6 +6545,7 @@ def validate_creative_scene(
                 video_motion in {"PAN_LEFT", "PAN_RIGHT"}
                 and (scene.visual.framing or "PORTRAIT_CENTER")
                 not in {
+                    "COVER_CROP",
                     "PORTRAIT_LEFT",
                     "PORTRAIT_CENTER",
                     "PORTRAIT_RIGHT",
@@ -6235,9 +6555,30 @@ def validate_creative_scene(
                     status_code=400,
                     detail=(
                         f"Scene {scene.order} VIDEO pan motion requires "
-                        "a PORTRAIT_LEFT, PORTRAIT_CENTER, or PORTRAIT_RIGHT framing"
+                        "COVER_CROP or a supported PORTRAIT_* framing"
                     )
                 )
+
+            if scene.visual.focusEndX is not None and not (
+                video_motion in {"PAN_LEFT", "PAN_RIGHT"}
+                and scene.visual.framing == "COVER_CROP"
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="focusEndX requires a COVER_CROP pan",
+                )
+            if (video_motion in {"PAN_LEFT", "PAN_RIGHT"}
+                    and scene.visual.framing == "COVER_CROP"):
+                start_x = scene.visual.focusX
+                end_x = scene.visual.focusEndX
+                if (start_x is None or end_x is None
+                        or (video_motion == "PAN_RIGHT" and end_x <= start_x)
+                        or (video_motion == "PAN_LEFT" and end_x >= start_x)
+                        or abs(end_x - start_x) > 0.35):
+                    raise HTTPException(
+                        status_code=400,
+                        detail="COVER_CROP pan needs matching focusX/focusEndX with travel <= 0.35",
+                    )
 
             if video_motion in {"PUSH_IN", "PULL_OUT"}:
                 if (scene.visual.framing or "PORTRAIT_CENTER") != "COVER_CROP":
@@ -6259,6 +6600,8 @@ def validate_creative_scene(
                             "zoomScale > 1.0"
                         ),
                     )
+
+    validate_narration_video_beats(scene)
 
     if (
         scene.narrationBeats
@@ -6502,6 +6845,12 @@ def normalize_source_intervals(
 
     for scene in scenes:
         if scene.type not in {"PLAY_SOURCE", "NARRATION_OVER_SOURCE"}:
+            normalized.append(scene)
+            continue
+        if scene.narrationVideoBeats:
+            # This scene's source interval is a BOUNDING ENVELOPE, not a
+            # continuous clip. Generic padding/overlap trimming would corrupt
+            # separately authorized beat clocks or later actor anchor starts.
             normalized.append(scene)
             continue
 
@@ -8476,9 +8825,50 @@ def render_creative(
 
     for scene in sorted_scenes:
         validate_creative_scene(scene)
+        if (
+            render_profile in {"NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"}
+            and request.pictureGrade == "PREMIUM_SDR_BOLD"
+            and scene.visual is not None
+            and scene.visual.pictureGrade not in {None, "PREMIUM_SDR_BOLD"}
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Scene {scene.order} overrides the whole-film SDR BOLD "
+                    "grade; remove per-scene visual.pictureGrade overrides"
+                ),
+            )
 
     scene_by_order = {scene.order: scene for scene in sorted_scenes}
+    for scene in sorted_scenes:
+        if scene.narrationVideoBeats:
+            if request.videoFramingPolicy not in {"SCENE", "COVER_CROP"}:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Narration VIDEO montage requires SCENE or COVER_CROP framing policy",
+                )
+            if render_profile not in {"NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"}:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Narration visual montage currently requires native-square 1080 render profile",
+                )
+            if any(
+                edit.sceneOrder == scene.order for edit in request.videoShotEdits or []
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="Use narrationVideoBeats or videoShotEdits, not both, in one scene",
+                )
+    reaction_insert_counts: dict[int, int] = {}
     for insert in request.videoReactionInserts or []:
+        reaction_insert_counts[insert.sceneOrder] = (
+            reaction_insert_counts.get(insert.sceneOrder, 0) + 1
+        )
+        if reaction_insert_counts[insert.sceneOrder] > 1:
+            raise HTTPException(
+                status_code=400,
+                detail="Only one source-video reaction insert is supported per PLAY_SOURCE scene",
+            )
         target = scene_by_order.get(insert.sceneOrder)
         if target is None:
             raise HTTPException(
