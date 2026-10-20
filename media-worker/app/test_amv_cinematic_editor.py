@@ -177,6 +177,19 @@ class AmvCinematicEditorTest(unittest.TestCase):
                 )
         runner.assert_not_called()
 
+    def test_montage_scene_envelope_is_not_generic_source_padded_or_shifted(self):
+        scene = self.narrator_scene()
+        following = CreativeScene(
+            order=1, type="PLAY_SOURCE",
+            sourceStartTimeSeconds=24.0, sourceEndTimeSeconds=27.0,
+        )
+        results = main.normalize_source_intervals([scene, following])
+        self.assertEqual(10.0, results[0].sourceStartTimeSeconds)
+        self.assertEqual(30.0, results[0].sourceEndTimeSeconds)
+        # The unused remainder of the montage bounding envelope must NOT
+        # suppress a later original actor clip at source t=24s.
+        self.assertLess(results[1].sourceStartTimeSeconds, 25.0)
+
     def test_montage_rejects_unbounded_nonchronological_source_shots(self):
         scene = self.narrator_scene(beats=[
             NarrationVideoBeat(
