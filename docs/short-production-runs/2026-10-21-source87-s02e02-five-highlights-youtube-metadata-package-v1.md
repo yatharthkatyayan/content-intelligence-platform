@@ -6,7 +6,7 @@
 
 - **Category:** Film & Animation. **Language:** English (dub and creator narration); title/description English. **Audience:** Recommend *No, not made for kids*, subject to creator confirmation based on intended anime-audience age and actual policy.
 - **Format:** Square 1080×1080 under 3 minutes; eligible as Shorts per YouTube's square/vertical Shorts rule. **Video type:** Independent JJK S02E02 highlights, **NOT** numbered recaps and not an official licensed anime release.
-- **Playlist:** propose `Jujutsu Kaisen | Best Moments & Highlights` as a **season-spanning Highlight playlist**, not an Episode2-specific duplicate and not the existing `Jujutsu Kaisen Season 2 Recaps | Watch in Story Order`. Search existing Studio playlists before creating; keep recaps in the separate season-order playlist. Optional description: `Standout Jujutsu Kaisen anime moments—Gojo, Geto, Toji, dramatic fights, emotional turns and cinematic English-dub-first highlights. Independent fan edits and commentary from Anime Moment Lab. Contains episode spoilers.`
+- **Playlist:** propose `Jujutsu Kaisen | Best Moments & Highlights` as a **season-spanning Highlight playlist**, not an Episode2-specific duplicate and not the existing `Jujutsu Kaisen Season 2 Recaps | Watch in Story Order`. Search existing Studio playlists before creating; keep recaps in the separate season-order playlist. Optional description: `Standout Jujutsu Kaisen anime moments—Gojo, Geto, Toji, dramatic fights, emotional turns and cinematic English-dub-first highlights. Independent fan edits and commentary from Anime Moment Lab.`
 - **Related Video:** specific individual handoff listed per video; set **only** after the destination video is Public/Unlisted and eligible in Studio with Advanced Features, never invent YouTube IDs or expect Private unlisted links to be selectable. Pinned comments below can be posted after release.
 - **Visibility/rights:** These source87 files are *local approved exports*, **not verified YouTube uploads**. No YouTube video IDs, existing Studio state, actual claims/restrictions, published playlist IDs, or fresh hourly audience timing are known for these five. Manual upload/visibility/scheduling/restriction checks are user-only. Start Private and review Content ID/Studio Checks and anime footage/music rights before scheduling; changing crop, grade or adding commentary doesn't guarantee clearance. No specific publish time inferred or recommended absent a fresh separate P07 direct owned-channel API + Studio scheduling preflight.
 - **Tags:** Full specific→franchise→truthful general anime Highlights/English-dub themes→brand from [binding layered standard](../YOUTUBE_VIDEO_METADATA_TAG_SELECTION_STANDARD.md). All literal comma-separated tag strings below have been validated well under 500 characters (count includes comma+space; YouTube may count quoted multiword tokens differently), unique and truthful. Tags are NOT hashtags; keep 3 unique hashtags in descriptions. YouTube says titles/thumbnails/descriptions matter more than Tags: https://support.google.com/youtube/answer/146402 . Description first lines are story-specific. No title/thumbnail deception, unrelated franchises or view guarantees.
@@ -25,7 +25,7 @@ Toji knew Satoru Gojo was too dangerous to confront at full strength. So he put 
 
 Jujutsu Kaisen Season 2, Episode 2 — Hidden Inventory. Was this Toji's smartest move?
 
-Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders. Spoilers for JJK Season 2 Episode 2.
+Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders.
 
 #JujutsuKaisen #TojiFushiguro #JJK
 
@@ -52,7 +52,7 @@ Riko Amanai is supposed to merge with Tengen, but she still wants to spend time 
 
 The emotional side of Jujutsu Kaisen Season 2, Episode 2 (Hidden Inventory). What would you have chosen in Riko's place?
 
-Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders. Spoilers for JJK Season 2 Episode 2.
+Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders.
 
 #JujutsuKaisen #RikoAmanai #HiddenInventory
 
@@ -79,7 +79,7 @@ A curse user sends shikigami at Suguru Geto and tries to control the fight from 
 
 A source-first cinematic fight highlight from Jujutsu Kaisen Season 2, Episode 2 — Hidden Inventory. Did the hunter ever have a chance?
 
-Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders. Spoilers for JJK Season 2 Episode 2.
+Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders.
 
 #JujutsuKaisen #SuguruGeto #AnimeShorts
 
@@ -106,7 +106,7 @@ Satoru Gojo was supposed to quietly escort Riko Amanai. Instead, her schoolmates
 
 One of the funniest turns in Jujutsu Kaisen Season 2, Episode 2 — Hidden Inventory. Would you have recognized Gojo immediately?
 
-Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders. Spoilers for JJK Season 2 Episode 2.
+Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders.
 
 #JujutsuKaisen #SatoruGojo #AnimeMoments
 
@@ -133,7 +133,7 @@ The bounty hunter has five bodies—and every one is real. Gojo's Infinity holds
 
 An action-to-cliffhanger highlight from Jujutsu Kaisen Season 2, Episode 2 — Hidden Inventory. Which was the bigger surprise: the clones or the final reveal?
 
-Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders. Spoilers for JJK Season 2 Episode 2.
+Independent fan commentary, narration and cinematic highlight editing: Anime Moment Lab. English-dub anime footage and characters belong to their respective rights holders.
 
 #JujutsuKaisen #SatoruGojo #AnimeFight
 
