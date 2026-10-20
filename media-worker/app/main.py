@@ -550,13 +550,17 @@ class CreativeAudioDesign(BaseModel):
 
 
 class CreativeRenderRequest(BaseModel):
-    # G9 is the approved anime default, but never reinterpret deliberate
-    # explicit grade overrides or change image-only/non-anime jobs.
+    # Owner's latest native-square Shorts default to one global SDR BOLD look.
+    # Preserve legacy explicit grade choices (V7, V8, previous recaps) and
+    # the older non-square/portrait local-anime grade behavior.
     @model_validator(mode="before")
     @classmethod
     def default_approved_anime_grade(cls, raw):
         if not isinstance(raw, dict) or "pictureGrade" in raw:
             return raw
+        profile = raw.get("renderProfile", "STANDARD_1080")
+        if profile in {"NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"}:
+            return {**raw, "pictureGrade": "PREMIUM_SDR_BOLD"}
         source = raw.get("sourceUrl")
         if isinstance(source, str) and source.lower().startswith("local-media:"):
             return {**raw, "pictureGrade": "PREMIUM_SDR_MAX_RICH"}
@@ -8821,6 +8825,19 @@ def render_creative(
 
     for scene in sorted_scenes:
         validate_creative_scene(scene)
+        if (
+            render_profile in {"NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"}
+            and request.pictureGrade == "PREMIUM_SDR_BOLD"
+            and scene.visual is not None
+            and scene.visual.pictureGrade not in {None, "PREMIUM_SDR_BOLD"}
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Scene {scene.order} overrides the whole-film SDR BOLD "
+                    "grade; remove per-scene visual.pictureGrade overrides"
+                ),
+            )
 
     scene_by_order = {scene.order: scene for scene in sorted_scenes}
     for scene in sorted_scenes:
@@ -8842,7 +8859,16 @@ def render_creative(
                     status_code=400,
                     detail="Use narrationVideoBeats or videoShotEdits, not both, in one scene",
                 )
+    reaction_insert_counts: dict[int, int] = {}
     for insert in request.videoReactionInserts or []:
+        reaction_insert_counts[insert.sceneOrder] = (
+            reaction_insert_counts.get(insert.sceneOrder, 0) + 1
+        )
+        if reaction_insert_counts[insert.sceneOrder] > 1:
+            raise HTTPException(
+                status_code=400,
+                detail="Only one source-video reaction insert is supported per PLAY_SOURCE scene",
+            )
         target = scene_by_order.get(insert.sceneOrder)
         if target is None:
             raise HTTPException(
