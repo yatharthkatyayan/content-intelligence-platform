@@ -113,7 +113,7 @@ class AmvRealFfmpegRenderTest(unittest.TestCase):
         cls.workspace.cleanup()
 
     @staticmethod
-    def _fast_encode():
+    def _fast_encode(_render_profile="STANDARD_1080"):
         return ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "28"]
 
     def test_native_square_montage_has_two_real_moving_shots_and_only_creator_audio(self):
