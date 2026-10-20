@@ -282,6 +282,26 @@ class AmvCinematicEditorTest(unittest.TestCase):
         with self.assertRaises(HTTPException):
             main.validate_creative_scene(scene)
 
+    def test_montage_rejects_duplicate_overlapping_source_footage(self):
+        scene = self.narrator_scene(beats=[
+            NarrationVideoBeat(sourceStartTimeSeconds=12.0, sourceEndTimeSeconds=14.0),
+            NarrationVideoBeat(sourceStartTimeSeconds=13.5, sourceEndTimeSeconds=15.0),
+        ])
+        with self.assertRaisesRegex(HTTPException, "source-chronological"):
+            main.validate_creative_scene(scene)
+
+    def test_montage_rejects_more_than_350ms_tts_difference(self):
+        scene = self.narrator_scene()
+        with patch.object(main, "run_command") as runner:
+            with self.assertRaisesRegex(HTTPException, "0.35s"):
+                main.render_narration_video_montage(
+                    Path("episode.mkv"), scene, Path("out.mp4"),
+                    Path("voice.wav"), Path("caption.ass"),
+                    3.9, "PREMIUM_SDR_BOLD",
+                    "NATIVE_SQUARE_1080_CAS018", "24000/1001",
+                )
+        runner.assert_not_called()
+
     def test_montage_rejects_visual_outside_verified_scene_window(self):
         scene = self.narrator_scene(beats=[
             NarrationVideoBeat(
