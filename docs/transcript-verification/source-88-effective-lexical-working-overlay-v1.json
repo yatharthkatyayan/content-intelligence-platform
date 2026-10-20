@@ -883,7 +883,7 @@
     "SOURCE-RECONCILED FIRST FRAGMENT: 2026-10-20 original dubbed small.en #5335 independently hears 'I don't want to' at 1237–1254, matching initial raw1655–1658. Preserve it; larger #5294 omits this fragment, not proof false ASR. Whether 'Everyone.' at1245s is actor speech requires separate source evidence.",
     "RESOLVED BY USER ORIGINAL DUB WORDING (2026-10-20): Riko ~82.85-87.43s exact Groq #5298 line accepted, deduplicate raw indexed 143 'yet.'; native selected-scene word timing remains P05.",
     "Okinawa 377–379s native actor beach line 'There's a sea cucumber!' from original #5299 vs corrupt raw 'It's a CQaeda! Chucat butter!'; need original utterance/possible repeat or multiple speakers verification before deciding whether to suppress raw indexes578–582.",
-    "Riko original emotional speech 1239–1248 contains acoustic pauses; #5294 collapses repetitions. Need independent verification before removing possible original performance."
+    "RESOLVED CROSS-MODEL 2026-10-20: original raw idx1655–1658 genuine 'I don't want to...' independently verified #5335 and original raw idx1659 'Everyone.' independently aligned in #5347 (1245.177–1245.649); preserve both source actor fragments despite broad #5294 decoder collapsing one. Independent full episode Pass2 and selected native word clocks are separate."
   ],
   "nextSteps": [
     "Complete full 0..1827 original word evidence-based correcting Pass1 with genuine source actor omitted speech sidecar; don't invent actor lines",
@@ -911,7 +911,8 @@
     "2026-10-20 full whole-index audit detected a missing canonical written-term split raw1209 Flyheads?→Fly Heads?; already source corroborated term #5320 and raw1221 same term. 57 nonoverlap indexed proposals now; no extra audio job, original clocks unchanged.",
     "2026-10-20 consolidated potential short actor-word issues not yet source-adjudicated (NOT silently changed): beach sea cucumber 'There's' vs 'It's' #5299/#5314/#5339; Geto beach 'though he/we should all get going' ~390–396; Gojo MMO 'training/draining' ~444–448 both original ASRs say training; Riko 'Everyone.' after real first interrupted I don't want to ~1245. These are batched for source evidence/one possible end-of-sweep ask.",
     "2026-10-20 all pending #5344/5345/5346 terminal HTTP200: Geto beach 'though he should all get going' corroborated by original medium.en #5344 (same as original raw and Groq), so keep he not hypothetical we; Gojo MMO 'far more training' corroborated by medium.en #5345 strong .906 vs proposed context-only draining, keep training; sea cucumber independent medium.en #5346 MISSES line entirely, so 'There's' vs 'It's' opening remains one isolated unresolved original-dub phoneme despite Groq variants #5299/#5314. Original artist words and clocks not overwritten.",
-    "2026-10-20 no serial human help on sea cucumber: use original raw English-dub WhisperX idx578 'It's' 0.518 plus original dub Groq #5314 'It's' as evidence-weighted PASS1 'It's a sea cucumber!' candidate; preserve dissenter #5299 'There's', omission #5339/#5346, no final owner certification or P03 READY."
+    "2026-10-20 no serial human help on sea cucumber: use original raw English-dub WhisperX idx578 'It's' 0.518 plus original dub Groq #5314 'It's' as evidence-weighted PASS1 'It's a sea cucumber!' candidate; preserve dissenter #5299 'There's', omission #5339/#5346, no final owner certification or P03 READY.",
+    "2026-10-20 separate original English source medium.en #5347 1242–1252 HTTP200 'Everyone' at 1245.177–1245.649, original raw idx1659 'Everyone.' at 1245.154–1245.655: independent aligned corroboration of authentic shouted/emotional restart. Raw #1655–1658 first 'I don't want to' independently verified #5335; do NOT suppress as repeated ASR hallucination or collapse timing. All beach and MMO model control results now terminal. No new full-episode reprocessing."
   ],
   "userConfirmedOriginalDubOmissions": [
     {
@@ -1007,7 +1008,9 @@
         1655,
         1664
       ],
-      "issue": "Original Riko actor starts 'I don't want to...' independently confirmed via small.en #5335, broader #5294 collapses line, raw includes intervening 'Everyone.' near1245; literal extra word/stutter count still source-sensitive."
+      "issue": "Original Riko actor starts 'I don't want to...' independently confirmed via small.en #5335, broader #5294 collapses line, raw includes intervening 'Everyone.' near1245; literal extra word/stutter count still source-sensitive.",
+      "status": "CROSS_MODEL_VERIFIED_RIKO_EMOTIONAL_ACTOR_REPETITION_KEEP_RAW",
+      "newEvidence": "Original raw idx1655-1658 I don't want to (1239.197–1240.257s), independent small.en #5335 1237–1254 hears full genuine first interruption. Original raw idx1659 Everyone. 1245.154–1245.655s, independent medium.en #5347 1242–1252 precisely detects 'Everyone' 1245.177–1245.649 confidence .786. Raw idx1660–1664 then I don't want to go. Preserve BOTH emotional starts and the repeated address to everyone, no invented additions and no deletion."
     }
   ]
 }
