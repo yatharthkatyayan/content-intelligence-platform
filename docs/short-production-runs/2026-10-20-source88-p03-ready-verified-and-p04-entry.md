@@ -1,3 +1,11 @@
+## 2026-10-20 — EXPLICIT USER HOLD: pause Episode 3 recap and script generation
+
+**Newest owner instruction:** "hold on, script and recap generation for this episode and start working on transcript and other preprocessing for next episode." This changes priority explicitly. **Source88 Episode 3 P04 editorial/story/script lock, recap series registration, P05 source captions and P06 recap/video renders are now ON HOLD, NOT cancelled.** Do NOT schedule/queue/render any source88 recap or write/lock another source88 script until owner explicitly resumes. No YouTube writes. Preserve all completed source88 P02 proxy/audio cache, accepted original dub P03 Spring READY/zero ambiguous #5355/#5356, full original-index two-pass ledgers, owner-approved actor wording, P04 visual review evidence #5359/#5361–#5367 and the existing six-chapter provisional plan without repeating costs or changing its accepted verification.
+
+**NEW ACTIVE REQUEST:** Move to JJK Season 2 Episode 4, existing sourceContentId **89**, English dub source file `[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv` (original ingest issues in GitHub). Check actual current P02 episode status and transcript verification/cache FIRST; reuse existing completed source prep; do not launch duplicate paid/GPU P02 jobs. When P02 is already complete, continue uninterrupted to Episode4 P03 full-episode source-dub transcript correction with source87/88 accepted two-pass precedents, NOT Episode3 scripts. Explicitly separate owner hold from audio/caption rule: source88 is intentionally held by user, while source89 P02/P03 must not stop at ordinary checkpoints.
+
+---
+
 ## 2026-10-20 — Owner asks "what is the next phase?" / current entry clarification
 
 **Next phase is P04 (EDITORIAL + RECAP SCRIPT LOCK), which is already ACTIVE, not P03.** Source88 independently persisted Spring READY / 0 ambiguous (#5356); episode state transitioned to WAITING_FOR_INTELLIGENCE / EPISODE_INTELLIGENCE with transcriptVerifiedAt 2026-10-20T08:33:46.694190Z (#5357). That workflow status is NOT a P04 locked creative script or a recap render.
