@@ -183,6 +183,7 @@ MUTATING_ACTIONS = {
     "notification.send",
     "media.rendered-access-ensure",
     "media.final-short.promote",
+    "media.final-short.promote-source87-episode2-highlights",
     "media.final-short.promote-source119-reviewed",
     "media.final-short.promote-source119-v57",
     "media.final-short.promote-source119-uro-v1",
@@ -4072,6 +4073,15 @@ def command_to_call(
                 "artifactType": artifact_type,
                 "limit": limit,
             },
+        )
+
+    if action == "media.final-short.promote-source87-episode2-highlights":
+        if args:
+            raise ValueError("Pinned source87 final export takes no paths or options")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/final-short/promote-source87-episode2-highlights",
+            {},
         )
 
     if action == "media.final-short.promote-source119-reviewed":
