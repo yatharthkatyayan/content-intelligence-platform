@@ -592,6 +592,9 @@ class CreativeRenderRequest(BaseModel):
     # hooks may retain white top-left series/part headers without the 3.5s
     # animated centered AML ident hiding source faces/action.
     recapShowCenterIdent: bool = True
+    # Standalone source-first Highlight/AMV only: small persistent upper-right
+    # channel watermark. Old manifests default False and are not altered.
+    channelBrand: bool = False
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -8752,12 +8755,17 @@ def render_creative(
                 status_code=400,
                 detail="New episode recap identity needs title, part and totalParts",
             )
-    if request.recapPartNumber is not None and render_profile not in {
+    if (request.recapPartNumber is not None or request.channelBrand) and render_profile not in {
         "NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"
     }:
         raise HTTPException(
             status_code=400,
-            detail="recapPartNumber branding requires a true native-square profile",
+            detail="Episode recap or Highlight channel branding requires a true native-square profile",
+        )
+    if request.channelBrand and request.recapPartNumber is not None:
+        raise HTTPException(
+            status_code=400,
+            detail="For a recap use recapSeriesTitle / recapPartNumber; channelBrand is for standalone Highlights",
         )
 
     sorted_scenes = sorted(
@@ -9304,6 +9312,11 @@ def render_creative(
                     request.recapPartNumber,
                     work_dir / "recap-branding.ass",
                 )
+        elif request.channelBrand:
+            from .recap_branding import render_highlight_brand_ass
+            brand_ass = render_highlight_brand_ass(
+                work_dir / "highlight-branding.ass",
+            )
         finalize_creative_video(
             concat_file,
             output_file,
