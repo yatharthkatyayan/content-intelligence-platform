@@ -1,0 +1,274 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E03%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B4F28667B%5D.mkv",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "outputName": "source88-jjk-s02e03-recap-part1-kuroi-hostage-rescue-firstreview-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.2,
+  "renderProfile": "NATIVE_SQUARE_1080",
+  "pictureGrade": "NONE",
+  "recapPartNumber": 1,
+  "recapTotalParts": 6,
+  "recapSeriesTitle": "JJK RECAP",
+  "sourceDialogueWords": [],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 83.9,
+      "sourceEndTimeSeconds": 94.1,
+      "voiceoverText": "They took Riko's guardian, Kuroi. And this escort mission just became a hostage crisis with a deadly deadline.",
+      "captionText": "They took Riko's guardian, Kuroi. And this escort mission just became a hostage crisis with a deadly deadline.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 26,
+      "sourceEndTimeSeconds": 38,
+      "voiceoverText": "One message changes everything. Kuroi has been kidnapped, and even Gojo and Geto can't afford to treat that casually.",
+      "captionText": "One message changes everything. Kuroi has been kidnapped, and even Gojo and Geto can't afford to treat that casually.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 42.9,
+      "sourceEndTimeSeconds": 51,
+      "voiceoverText": "Geto immediately accepts some responsibility. The enemies realized Kuroi matters more to Riko than any official sorcerer plan.",
+      "captionText": "Geto immediately accepts some responsibility. The enemies realized Kuroi matters more to Riko than any official sorcerer plan.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.48
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 53.6,
+      "sourceEndTimeSeconds": 62.5,
+      "voiceoverText": "The kidnappers could demand a trade. Riko for Kuroi. And a failed rescue might cost the girl her future.",
+      "captionText": "The kidnappers could demand a trade. Riko for Kuroi. And a failed rescue might cost the girl her future.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 63,
+      "sourceEndTimeSeconds": 73,
+      "voiceoverText": "Because Riko isn't just any student. She's the Star Plasma Vessel, scheduled to merge with Tengen before the deadline.",
+      "captionText": "Because Riko isn't just any student. She's the Star Plasma Vessel, scheduled to merge with Tengen before the deadline.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 73.2,
+      "sourceEndTimeSeconds": 83.2,
+      "voiceoverText": "Gojo offers the safer plan: send Riko back to Jujutsu High, and use someone else as a body double.",
+      "captionText": "Gojo offers the safer plan: send Riko back to Jujutsu High, and use someone else as a body double.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.48
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 85,
+      "sourceEndTimeSeconds": 97.8,
+      "voiceoverText": "But Riko refuses to be left behind. She doesn't fully trust her two bodyguards, and she won't abandon Kuroi.",
+      "captionText": "But Riko refuses to be left behind. She doesn't fully trust her two bodyguards, and she won't abandon Kuroi.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 97.9,
+      "sourceEndTimeSeconds": 110.2,
+      "voiceoverText": "She has never even had the chance to say goodbye. To her, that matters more than being protected at a distance.",
+      "captionText": "She has never even had the chance to say goodbye. To her, that matters more than being protected at a distance.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 117,
+      "sourceEndTimeSeconds": 129.5,
+      "voiceoverText": "Geto lays out the terms. They can attempt the exchange together, but if it puts Kuroi in more danger, Riko stays back.",
+      "captionText": "Geto lays out the terms. They can attempt the exchange together, but if it puts Kuroi in more danger, Riko stays back.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 130,
+      "sourceEndTimeSeconds": 141.5,
+      "voiceoverText": "Riko agrees, despite Gojo's warnings. For once, the mission isn't about her power. It's about someone she loves.",
+      "captionText": "Riko agrees, despite Gojo's warnings. For once, the mission isn't about her power. It's about someone she loves.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.52
+      }
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 270.2,
+      "sourceEndTimeSeconds": 280.6,
+      "voiceoverText": "The exchange takes them all the way to Okinawa. Somehow, Kuroi survives the kidnapping without the rescuers losing Riko.",
+      "captionText": "The exchange takes them all the way to Okinawa. Somehow, Kuroi survives the kidnapping without the rescuers losing Riko.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 281,
+      "sourceEndTimeSeconds": 291,
+      "voiceoverText": "Kuroi feels ashamed she was taken by ordinary people, but Riko is simply relieved to have her guardian back.",
+      "captionText": "Kuroi feels ashamed she was taken by ordinary people, but Riko is simply relieved to have her guardian back.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 296.8,
+      "sourceEndTimeSeconds": 307.5,
+      "voiceoverText": "For one brief moment, the danger gives way to something normal. Riko gets to laugh and enjoy a real holiday.",
+      "captionText": "For one brief moment, the danger gives way to something normal. Riko gets to laugh and enjoy a real holiday.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 13,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 311,
+      "sourceEndTimeSeconds": 322.5,
+      "voiceoverText": "Gojo and Geto weren't careless about reaching the island. They checked their flight and watched for threats the whole way.",
+      "captionText": "Gojo and Geto weren't careless about reaching the island. They checked their flight and watched for threats the whole way.",
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 14,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 324,
+      "sourceEndTimeSeconds": 336,
+      "voiceoverText": "But the faraway rescue creates a new problem. It burns time, and the enemy can exploit every extra hour they spend here.",
+      "captionText": "But the faraway rescue creates a new problem. It burns time, and the enemy can exploit every extra hour they spend here.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_RICH",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 15,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 338,
+      "sourceEndTimeSeconds": 352.7,
+      "voiceoverText": "Kuroi is safe for now. Gojo wants to extend the holiday. And the assassin waiting for them needs exactly that. Follow for Part two.",
+      "captionText": "Kuroi is safe for now. Gojo wants to extend the holiday. And the assassin waiting for them needs exactly that. Follow for Part two.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5
+      }
+    }
+  ]
+}
