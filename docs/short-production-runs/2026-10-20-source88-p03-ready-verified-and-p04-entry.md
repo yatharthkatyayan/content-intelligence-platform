@@ -1,3 +1,15 @@
+## 2026-10-20 — Owner asks "what is the next phase?" / current entry clarification
+
+**Next phase is P04 (EDITORIAL + RECAP SCRIPT LOCK), which is already ACTIVE, not P03.** Source88 independently persisted Spring READY / 0 ambiguous (#5356); episode state transitioned to WAITING_FOR_INTELLIGENCE / EPISODE_INTELLIGENCE with transcriptVerifiedAt 2026-10-20T08:33:46.694190Z (#5357). That workflow status is NOT a P04 locked creative script or a recap render.
+
+**P04 already done so far:** prior source87 E02 four-part accepted recap/source86 four-part/source119 six-part procedures checked, current source88 verified contextual episode transcript fetched #5359, live authenticated YouTube planning preflight #5358 HTTP200 (analytics latest processed 2026-10-17; Studio rights and scheduling still not checked), source88 1435.132s cached original analysis proxy metadata #5360, original proxy sampled frames #5361 (Riko farewell/Tengen corridor), #5362 opening/hostage/Okinawa, #5363 Okinawa/transition, #5364 return/Gojo-Toji ambush/initial fight. Additional P04 original-proxy frame sample controls #5366 and #5367 now have terminal multi-part results; **their results must still be physically reviewed against the proposed shot/actor map before claiming visual audit COMPLETE**. No entire-episode continuous motion/audio watch is proved by frame samples alone.
+
+**P04 remaining acceptance:** review the episode-wide original-proxy scene and story evidence (not still images alone), reconcile full chronological recap beats and retention hooks, choose actual episode part count using story integrity rather than force six, save source-backed required beat IDs, write/validate the COMPLETE narration/source sequence with story context, endings and captions identical to narration, register and independently read the episode recap series only when acceptable, and lock scripts. **Then P05** exact shot/source dialogue native-word clock + caption timing/audio/focus/framing safe area/CreativePlan; **then P06** serial FFmpeg render, audio/visual QA and human-readable recap collection. Original English-dub unindexed actor words (Riko's hostage line, double Kuroi farewell, Blue!, Yeah!) retain separate P05 original-word timing safeguards; avoid unvalidated PLAY_SOURCE speech captions or use narration-over-muted-source where story allows. **Human YouTube Studio publishing later, never assumed.**
+
+**No remaining P03 retry required.** Follow canonical history-first and no-audio/caption-checkpoint-stop contract. Source88 Episode2 Highlights remain deferred.
+
+---
+
 # JJK S02E03 source88 — verified transcript completion and P04 entry
 
 **2026-10-20**, source owner [#5277](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5277). **P03 actual exit accepted; P04 now active.** No recap MP4 rendered or YouTube upload from this status.
