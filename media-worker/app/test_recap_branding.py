@@ -6,6 +6,7 @@ from .recap_branding import (
     CHANNEL_TITLE, INTRO_SECONDS, MAX_PARTS, RECAP_TITLE,
     render_recap_brand_ass,
     render_episode_recap_brand_ass,
+    render_highlight_brand_ass,
 )
 
 
@@ -37,7 +38,7 @@ class RecapBrandingTests(unittest.TestCase):
             self.assertIn(r"\fad(250,400)", script)
             self.assertNotIn("0:03:00.00,AML", script)
 
-    def test_new_episode_branding_is_centered_eased_shadowed_and_transient(self):
+    def test_new_episode_aml_is_small_persistent_top_right_not_centered(self):
         with tempfile.TemporaryDirectory() as folder:
             p = render_episode_recap_brand_ass(
                 1, 4, "JJK RECAP", Path(folder) / "s2e1.ass"
@@ -45,15 +46,29 @@ class RecapBrandingTests(unittest.TestCase):
             script = p.read_text(encoding="utf-8")
             self.assertIn("JJK RECAP", script)
             self.assertIn("PART 1 / 4", script)
-            self.assertIn(r"\pos(540,475)", script)
-            self.assertIn(r"\pos(540,556)", script)
-            self.assertIn(r"\t(0,580,1.8,", script)
-            self.assertIn(r"\t(2850,3500,1.7,", script)
-            self.assertIn("2.5,4,5", script)  # outline + shadow
-            self.assertEqual(script.count("0:00:03.50,AML"), 2)
-            self.assertNotIn("0:03:00.00,AML", script)
+            self.assertIn(r"\an9\pos(1052,24)", script)
+            self.assertIn(r"\an9\pos(1052,59)", script)
+            self.assertEqual(script.count("0:03:00.00,AML"), 2)
+            self.assertNotIn(r"\pos(540,475)", script)
+            self.assertNotIn(r"\pos(540,556)", script)
+            self.assertNotIn(r"\move(", script)
+            self.assertIn("Style: AMLMark,DejaVu Sans,27", script)
+            self.assertIn("Style: AMLTitle,DejaVu Sans,17", script)
             self.assertNotIn("drawbox", script)
             self.assertIn("0:03:00.00,RecapName", script)
+
+    def test_standalone_highlight_same_top_right_no_part_or_intro(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = render_highlight_brand_ass(Path(folder) / "highlight.ass")
+            script = p.read_text(encoding="utf-8")
+            self.assertEqual(script.count("0:03:00.00,AML"), 2)
+            self.assertIn(r"\an9\pos(1052,24)", script)
+            self.assertIn(r"\an9\pos(1052,59)", script)
+            self.assertIn(CHANNEL_TITLE, script)
+            self.assertNotIn("RecapPart", script)
+            self.assertNotIn("RecapName", script)
+            self.assertNotIn(r"\pos(540,", script)
+            self.assertNotIn("drawbox", script)
 
     def test_cinematic_source_hook_keeps_part_header_without_center_animation(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -66,8 +81,8 @@ class RecapBrandingTests(unittest.TestCase):
             self.assertIn("PART 3 / 4", script)
             self.assertIn("0:03:00.00,RecapName", script)
             self.assertIn("0:03:00.00,RecapPart", script)
-            self.assertNotIn("0:00:03.50,AMLMark", script)
-            self.assertNotIn("0:00:03.50,AMLTitle", script)
+            self.assertNotIn("0:03:00.00,AMLMark", script)
+            self.assertNotIn("0:03:00.00,AMLTitle", script)
             self.assertNotIn(r"\pos(540,475)", script)
             self.assertNotIn(r"\pos(540,556)", script)
             # Existing caption/shadows and fixed top-left text stay readable.
@@ -79,7 +94,7 @@ class RecapBrandingTests(unittest.TestCase):
             script = render_episode_recap_brand_ass(
                 3, 4, "JJK RECAP", Path(folder) / "legacy.ass",
             ).read_text(encoding="utf-8")
-            self.assertEqual(script.count("0:00:03.50,AML"), 2)
+            self.assertEqual(script.count("0:03:00.00,AML"), 2)
 
     def test_new_episode_branding_validates_safe_title_and_part_limits(self):
         with tempfile.TemporaryDirectory() as folder:
