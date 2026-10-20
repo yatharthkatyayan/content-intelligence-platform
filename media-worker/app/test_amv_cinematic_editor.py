@@ -166,6 +166,29 @@ class AmvCinematicEditorTest(unittest.TestCase):
         self.assertIn("tpad=stop_mode=clone", graph)
         self.assertIn("trim=duration=3.500000", graph)
 
+    def test_original_dub_source_pan_starts_after_decoder_seek_preroll(self):
+        scene = CreativeScene(
+            order=0, type="PLAY_SOURCE",
+            sourceStartTimeSeconds=10.0, sourceEndTimeSeconds=12.0,
+            visual=CreativeVisual(
+                type="VIDEO", framing="COVER_CROP", motion="PAN_RIGHT",
+                focusX=0.35, focusEndX=0.50,
+            ),
+        )
+        with patch.object(main, "run_command") as runner:
+            main.render_play_source_scene(
+                Path("source.mkv"), scene, Path("output.mp4"), Path("/tmp"),
+                video_framing_policy="SCENE",
+                render_profile="NATIVE_SQUARE_1080_CAS018",
+                picture_grade="PREMIUM_SDR_BOLD",
+            )
+        cmd = runner.call_args.args[0]
+        graph = cmd[cmd.index("-filter_complex") + 1]
+        self.assertIn("(t-3.000000)/2.000000", graph)
+        self.assertIn("crop=1080:1080", graph)
+        self.assertIn("trim=start=3.000000:duration=2.000000", graph)
+        self.assertEqual("0:a:0?", cmd[cmd.index("-af") - 1])
+
     def test_montage_rejects_voice_vs_visual_mismatch_before_ffmpeg(self):
         scene = self.narrator_scene()
         with patch.object(main, "run_command") as runner:
