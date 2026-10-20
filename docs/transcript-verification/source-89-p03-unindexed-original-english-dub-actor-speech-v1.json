@@ -1,0 +1,169 @@
+{
+  "version": "source89-original-English-dub-genuinely-unindexed-actor-utterances-v1",
+  "date": "2026-10-20",
+  "sourceContentId": 89,
+  "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+  "rawTranscriptFingerprint": "86628d179e64880d87963bd50ef44d9b93fcbf972cbf1b4d5595944ad0e6211c",
+  "originalWordCount": 2003,
+  "sourceAudioStreamIndex": 1,
+  "sourceLanguage": "en",
+  "sourceEdition": "Yameii Jujutsu Kaisen Season 2 Episode 4 English Dub",
+  "status": "P03_ORIGINAL_AUDIO_LEXICAL_SIDECAR_SOURCE_MODEL_EVIDENCE_P05_NATIVE_WORD_CLOCK_SEPARATE",
+  "items": [
+    {
+      "speaker": "Gojo Satoru",
+      "sourceApproxEnvelopeSeconds": [
+        1009,
+        1023.1
+      ],
+      "spokenEnglishDubText": "Throughout heaven and earth, I alone am the honored one.",
+      "originalWhisperxWordIndex": null,
+      "rawIndexGap": {
+        "beforeIndex": 1515,
+        "afterIndex": 1516,
+        "beforeWordEndSeconds": 997.994,
+        "afterWordStartSeconds": 1023.106
+      },
+      "sameDubEvidence": [
+        {
+          "issue": 5377,
+          "model": "Groq Whisper large-v3 original English dub AAC1",
+          "corroboration": "Full source matched actor line"
+        },
+        {
+          "issue": 5386,
+          "model": "local CPU WhisperX small.en source1005–1029",
+          "corroboration": "Independently recovered identical lexical line"
+        }
+      ],
+      "sourceActorLexicalDisposition": "INDEPENDENT_SOURCE_ORIGINAL_DUB_ASR_CORROBORATED",
+      "captionNativeClockStatus": "P05_SELECTED_SOURCE_WORD_ALIGNMENT_REQUIRED",
+      "note": "Treat as actual dubbed Gojo audio, not song lyrics or silent gap; do not fabricate per-word clocks or remap unrelated original indexes."
+    },
+    {
+      "speaker": "Gojo Satoru",
+      "sourceApproxEnvelopeSeconds": [
+        861,
+        894.85
+      ],
+      "spokenEnglishDubText": "Cursed Technique Reversal: Red!",
+      "originalWhisperxWordIndex": null,
+      "rawIndexGap": {
+        "beforeWordEndSeconds": 861.077,
+        "afterWordStartSeconds": 894.85
+      },
+      "sameDubEvidence": [
+        {
+          "issue": 5377,
+          "model": "full original English Groq AAC1",
+          "corroboration": "One recovered attack call around874–895s"
+        }
+      ],
+      "sourceActorLexicalDisposition": "SOURCE_MODEL_EVIDENCE_ORIGINAL_DUB_ONE_PROVIDER_CONTEXTUALLY_SUPPORTED",
+      "captionNativeClockStatus": "P05_SELECTED_SOURCE_WORD_ALIGNMENT_REQUIRED",
+      "note": "Keep source Toji/Gojo natural action audio; single Groq evidence not precise original onset."
+    },
+    {
+      "speaker": "Kuchisake-Onna cursed spirit",
+      "sourceApproxEnvelopeSeconds": [
+        385,
+        397.478
+      ],
+      "spokenEnglishDubText": "Am I... am I... am I pretty?",
+      "originalWhisperxWordIndex": null,
+      "rawIndexGap": {
+        "beforeWordEndSeconds": 375.782,
+        "afterWordStartSeconds": 397.478
+      },
+      "sameDubEvidence": [
+        {
+          "issue": 5377,
+          "model": "original Groq AAC1",
+          "corroboration": "Recoverable cursed-spirit question"
+        },
+        {
+          "issue": 5381,
+          "model": "independent local CPU medium.en",
+          "corroboration": "Skipped question while corroborating 'A potential apparition' immediately afterwards"
+        }
+      ],
+      "sourceActorLexicalDisposition": "SAME_SOURCE_GROQ_LEXICAL_CANDIDATE_INDEPENDENT_MODEL_MISSED_NOT_DISPROVED",
+      "captionNativeClockStatus": "P05_IF_SELECTED_INDIVIDUAL_SPEECH_PHRASE_ALIGN",
+      "note": "Non-human intelligible voice might be suppressed by other ASR, but do not conclude source episode silent."
+    },
+    {
+      "speaker": "Gojo Satoru probable",
+      "sourceApproxEnvelopeSeconds": [
+        789,
+        792.354
+      ],
+      "spokenEnglishDubText": "Hey there.",
+      "originalWhisperxWordIndex": null,
+      "rawIndexGap": {
+        "beforeWordEndSeconds": 769.558,
+        "afterWordStartSeconds": 792.354
+      },
+      "sameDubEvidence": [
+        {
+          "issue": 5377,
+          "model": "full original English Groq AAC1",
+          "corroboration": "Greeting before 'It's been a while' line"
+        }
+      ],
+      "sourceActorLexicalDisposition": "SOURCE_GROQ_LEXICAL_CANDIDATE_CONTEXTUAL",
+      "captionNativeClockStatus": "P05_IF_SELECTED_SOURCE_WORD_ALIGNMENT",
+      "note": "Not additional raw indexed actor words; preserve as separate context."
+    },
+    {
+      "speaker": "Toji Fushiguro",
+      "sourceApproxEnvelopeSeconds": [
+        465,
+        484
+      ],
+      "spokenEnglishDubText": "I didn't cut you badly enough to kill you.",
+      "originalWhisperxWordIndex": null,
+      "rawIndexGap": null,
+      "sameDubEvidence": [
+        {
+          "issue": 5377,
+          "model": "full original English Groq AAC1",
+          "corroboration": "Partial original 'I'm sorry. didn't cut you badly enough to kill you' blending"
+        },
+        {
+          "issue": 5387,
+          "model": "local CPU small.en source462–488",
+          "corroboration": "Requested, require terminal independently verified result"
+        }
+      ],
+      "sourceActorLexicalDisposition": "ACTOR_LEXICAL_OPEN_GROQ_RAW_SPLIT_CPU_PENDING",
+      "captionNativeClockStatus": "P05_IF_SELECTED_SOURCE_WORD_ALIGNMENT",
+      "note": "Raw index around~468s starts 'Cut you badly enough to kill you' but prior negative fragment missing; do NOT add duplicated entire sentence without reconciling raw existing words."
+    },
+    {
+      "speaker": "Gojo Satoru",
+      "sourceApproxEnvelopeSeconds": [
+        1055,
+        1066
+      ],
+      "spokenEnglishDubText": "Take the amplified and the reversal...",
+      "originalWhisperxWordIndex": null,
+      "rawIndexGap": null,
+      "sameDubEvidence": [
+        {
+          "issue": 5377,
+          "model": "full original English Groq AAC1",
+          "corroboration": "Ahead of raw existing 'and the reversal' in Hollow Purple explanation"
+        }
+      ],
+      "sourceActorLexicalDisposition": "SOURCE_GROQ_PARTIAL_DUPLICATE_OVERLAP_RECONCILIATION_PENDING",
+      "captionNativeClockStatus": "P05_IF_SELECTED_SOURCE_WORD_ALIGNMENT",
+      "note": "Materialize a source actor caption only once; existing indexed words may overlap and need native clip audit."
+    }
+  ],
+  "notClaims": [
+    "No sourced direct ChatGPT original-English audio audition or matched CC",
+    "These actor sidecar source times are only approximate model hypotheses; not native per-word clocks",
+    "Original unchanged 2003 indexed words/immutable time authority may not be silently shifted or inserted into"
+  ],
+  "next": "Use these source-original lexical recovery items during independent P03 Pass2; if chosen PLAY_SOURCE audio in P05, source-match each actual word onset and caption, else narration over muted source may avoid false source dialogue captions."
+}
