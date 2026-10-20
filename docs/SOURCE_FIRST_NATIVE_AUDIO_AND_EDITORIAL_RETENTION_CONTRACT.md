@@ -2,6 +2,32 @@
 
 **Owner decision:** 2026-10-20. **Status:** BINDING for planning (P04), audio/caption/shot planning (P05), rendered-content QA (P06) and all future agents. User-approved source87 **Geto V7** establishes the *storytelling approach*, not a measured YouTube retention guarantee. Apply alongside [the AMV visual-finishing contract](AMV_SHORTS_EDITORIAL_PACING_AND_VISUAL_FINISHING_CONTRACT.md), [Black Flash full-video style analysis](reference-video-reviews/2026-10-20-the-black-flash-160s-pacing-and-editorial-rhythm.md), [V7 actual composition/QA](short-production-runs/2026-10-20-source87-geto-amv-square-fullbleed-owner-correction-v7.md), and [history-first rules](HISTORY_FIRST_AND_AUDIO_CAPTION_COMPLETION_CONTRACT.md).
 
+
+## Owner-locked uniform color finish — 2026-10-20 (NEWEST RULE)
+
+The owner explicitly confirms: **keep `PREMIUM_SDR_BOLD` as the default color grade for now and apply the SAME grade to the ENTIRE Short rather than deciding grades scene by scene.** This is a cross-format future-production decision for all new source-backed Anime Moment Lab AMVs, Highlights, Moment Hooks and episode Recaps (and any other compatible SDR creative renders using this shared picture-grading path). It is independent of the V7 story/pacing/original-audio directives above.
+
+**Binding P05 render-request contract, currently supported without code changes:**
+
+```json
+{
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "scenes": [
+    { "order": 0, "visual": { "type": "VIDEO", "framing": "COVER_CROP" } }
+  ]
+}
+```
+
+This is **only an illustrative fragment**, not a complete render payload or a command to strip required existing scene properties. Preserve all source, audio, caption, motion, framing, output profile and story fields in real manifests.
+
+- Set **root** `pictureGrade: "PREMIUM_SDR_BOLD"` on every future applicable CreativeRenderRequest. **Omit** `scenes[*].visual.pictureGrade` or leave it null in all scenes so they inherit the global setting. Do not use a mix of `PREMIUM_SDR_RICH`, `PREMIUM_SDR_VIVID`, `NONE`, etc. No shot-specific grade choices, auto-selection or grade-adaptive scene changes by default.
+- The existing worker `media-worker/app/main.py::scene_picture_grade(scene, request_grade)` **prefers a non-null scene override** and otherwise returns the global request grade; this means **root grade alone is not sufficient if old scene overrides remain**. Remove/normalize overrides when constructing a NEW manifest. Enforce the intent with a P05 preflight: one root BOLD, zero non-null per-scene grade overrides, and all VIDEO source sections resolving to BOLD. This is a **uniform grade parameter across the full resulting film**, although the worker currently applies the same picture filter as it encodes each scene; do not claim a literal post-concat single-pass FFmpeg grade or a software default changed globally.
+- The current named filter is `curves=all='0/0 0.18/0.085 0.50/0.550 0.82/0.920 1/1',eq=contrast=1.025:saturation=1.165`. The current `NATIVE_SQUARE_1080_CAS018` finishing profile/sharpening is a separate encoding/display setting, not a per-scene color grade.
+- In P06 inspect actual shadow detail, bright cursed-energy effects, oversaturation, clipping, banding and face/linework readability throughout low/high brightness shots. **Do not secretly weaken or replace the whole-film grade scene-by-scene** to solve a defect. Record the observed problem and propose an **explicit owner-approved** change to the global preset/version if uniform BOLD materially harms quality. No retroactive change to already accepted outputs.
+- **Scope and non-regression:** Geto V7's historical seven BOLD/five RICH/two VIVID scene mix remains historical evidence. Geto **V8** was already independently queued and returned HTTP200 in control [#5446](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5446) using root BOLD **plus BOLD explicitly on each of its 14 scenes**. V8 therefore already has a single visual grade, but **keep its exact immutable submitted manifest/output unchanged**; the cleaner root-only no-override contract applies to **NEW** render plans. Do not rerender old versions, regenerate captions or edit stories on account of this policy.
+
+**Precedence:** This newest owner decision supersedes older portions of the AMV finishing contract, P04/P05/P06, SOP or source87 V7 guidance that encourage **per-scene RICH/BOLD/VIVID selection, scene-specific automatic grades or per-shot grading optimization**. Such historical descriptions remain as prior-run evidence only. Deliberate source-specific framing, cuts, original dialogue and emotional story beat decisions remain fully scene-aware: **only the COLOR GRADE preset is uniform**.
+
 ## Exact owner intent / scope
 
 Owner on 2026-10-20: "for the amv style rentention, V7 story looks good . we will have those set as rules going forward for all form of contents. whether it is highlights or recaps. we will keep the original voice as well in the audio and narration voice should be used to conenct/fill the gaps. also, there should not be exact long copy paste scenes in the video, we should be using carfeul editing cuts ands pans to make the video retention good."
