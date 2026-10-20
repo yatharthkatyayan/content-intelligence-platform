@@ -117,12 +117,16 @@
     {
       "speaker": "Toji Fushiguro",
       "sourceApproxEnvelopeSeconds": [
-        465,
-        484
+        468,
+        484.066
       ],
-      "spokenEnglishDubText": "I didn't cut you badly enough to kill you.",
+      "spokenEnglishDubText": "I didn't",
       "originalWhisperxWordIndex": null,
-      "rawIndexGap": null,
+      "rawIndexGap": {
+        "beforeOriginalWordIndex": 571,
+        "nextOriginalWordIndex": 572,
+        "caveat": "Raw index 572 onwards already contains 'Cut you badly enough to kill you'; unindexed 'I didn't' must not add another 'cut'."
+      },
       "sameDubEvidence": [
         {
           "issue": 5377,
@@ -132,12 +136,12 @@
         {
           "issue": 5387,
           "model": "local CPU small.en source462–488",
-          "corroboration": "Requested, require terminal independently verified result"
+          "corroboration": "Actual local source CPU small.en #5387 HTTP200 returns 'I didn't cut'; source original raw following native word 'Cut' is already index572, so recover ONLY missing prefix 'I didn't'."
         }
       ],
-      "sourceActorLexicalDisposition": "ACTOR_LEXICAL_OPEN_GROQ_RAW_SPLIT_CPU_PENDING",
+      "sourceActorLexicalDisposition": "INDEPENDENT_ORIGINAL_DUB_GROQ_PLUS_SMALL_EN_CORROBORATED_MISSING_PREFIX",
       "captionNativeClockStatus": "P05_IF_SELECTED_SOURCE_WORD_ALIGNMENT",
-      "note": "Raw index around~468s starts 'Cut you badly enough to kill you' but prior negative fragment missing; do NOT add duplicated entire sentence without reconciling raw existing words."
+      "note": "False same-source Groq start 'I'm sorry' is not independently supported, exclude it. Preserve true Toji native actor phrase 'I didn't' in unindexed gap with existing raw 'Cut...' once; no new raw word clocks."
     },
     {
       "speaker": "Gojo Satoru",
