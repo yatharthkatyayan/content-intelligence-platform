@@ -518,6 +518,11 @@ class SourceVideoReactionInsert(BaseModel):
     destinationEndTimeSeconds: float = Field(gt=0)
     visualSourceStartTimeSeconds: float = Field(ge=0)
     framing: str = "PORTRAIT_CENTER"
+    # Optional full-bleed square reaction instead of a blurred portrait inset.
+    motion: str = "STATIC"
+    focusX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    focusEndX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
 
 
 class BackgroundBedConfig(BaseModel):
@@ -591,7 +596,7 @@ class CreativeRenderRequest(BaseModel):
     videoShotEdits: Optional[List[VideoShotEdit]] = None
     # Bounded one-off source-visual reaction cut over continuous native audio.
     videoReactionInserts: Optional[List[SourceVideoReactionInsert]] = Field(
-        default=None, max_length=1,
+        default=None, max_length=8,
     )
 
 
@@ -5097,10 +5102,48 @@ def _validate_original_audio_reaction_insert(
             status_code=400,
             detail="Reaction insert requires a bounded source scene",
         )
-    if insert.framing not in {"FIT_BLUR", "PORTRAIT_CENTER"}:
+    if insert.framing not in {"FIT_BLUR", "PORTRAIT_CENTER", "COVER_CROP"}:
         raise HTTPException(
             status_code=400,
-            detail="Reaction insert only supports FIT_BLUR or PORTRAIT_CENTER",
+            detail="Reaction insert supports FIT_BLUR, PORTRAIT_CENTER or COVER_CROP",
+        )
+    if insert.framing == "COVER_CROP":
+        if insert.focusX is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Full-bleed square reaction requires an explicit verified focusX",
+            )
+        if insert.motion not in {"STATIC", "PUSH_IN", "PULL_OUT", "PAN_LEFT", "PAN_RIGHT"}:
+            raise HTTPException(status_code=400, detail="Unsupported reaction crop motion")
+        if insert.motion in {"PUSH_IN", "PULL_OUT"} and not (
+            insert.zoomScale is not None and insert.zoomScale > 1.0
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="Reaction push/pull requires zoomScale > 1.0",
+            )
+        if insert.motion in {"PAN_LEFT", "PAN_RIGHT"}:
+            if (
+                insert.focusEndX is None
+                or (insert.motion == "PAN_RIGHT" and insert.focusEndX <= insert.focusX)
+                or (insert.motion == "PAN_LEFT" and insert.focusEndX >= insert.focusX)
+                or abs(insert.focusEndX - insert.focusX) > 0.35
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="Reaction pan requires directional focusEndX (travel <= 0.35)",
+                )
+        elif insert.focusEndX is not None:
+            raise HTTPException(
+                status_code=400, detail="Reaction focusEndX requires pan motion",
+            )
+    elif (
+        insert.motion != "STATIC" or insert.focusX is not None
+        or insert.focusEndX is not None or insert.zoomScale is not None
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Legacy blurred reaction framing only supports STATIC without focal controls",
         )
     clip_start = scene.sourceStartTimeSeconds
     clip_end = scene.sourceEndTimeSeconds
@@ -5141,7 +5184,12 @@ def _source_reaction_video_graph(
     duration = local_end - local_start
     reaction_graph = _vertical_video_filter(
         insert.framing,
+        motion=insert.motion,
+        duration_seconds=duration,
         picture_grade=picture_grade,
+        focus_x=insert.focusX,
+        focus_end_x=insert.focusEndX,
+        zoom_scale=insert.zoomScale,
         render_profile=render_profile,
     )
     label_overrides = {
