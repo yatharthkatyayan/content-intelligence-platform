@@ -223,6 +223,7 @@ MUTATING_ACTIONS = {
     "media.sendai-recap-series-archive",
     "media.episode-recap-archive",
     "media.episode-highlight-archive",
+    "media.meme-archive",
     "media.stickman-v0.render",
     "media.stickman-zombie-v1.render",
     "media.stickman-zombie-v2.master-audio",
@@ -5270,6 +5271,32 @@ def command_to_call(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/episode-highlight/archive",
             payload,
+        )
+
+    if action == "media.meme-archive":
+        # Narrow scope: a committed production manifest, no arbitrary paths or
+        # shell, preserving identical reviewed bytes and a provenance sidecar.
+        if set(args) - {"repoFile", "ref"}:
+            raise ValueError("Meme archive accepts only repoFile and ref")
+        repo_path = required_text(args, "repoFile")
+        if (not repo_path.startswith("docs/short-production-runs/")
+                or not repo_path.endswith(".json")
+                or ".." in repo_path or "\\" in repo_path):
+            raise ValueError("Meme archive accepts only committed production manifest JSON")
+        payload = repo_file_json(repo_path, args.get("ref"))
+        required = {
+            "formatType", "memeType", "memeId", "familyId",
+            "collectionRevision", "sourceFileName", "expectedSha256",
+            "renderPlanRepoFile", "ownerApproved",
+        }
+        if (not isinstance(payload, dict) or set(payload) != required
+                or payload["formatType"] != "ANIME_MEME_ARCHIVE"
+                or payload["ownerApproved"] is not True):
+            raise ValueError("Meme archive needs exact owner-approved manifest")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/meme/archive",
+            {key: value for key, value in payload.items() if key != "formatType"},
         )
 
     if action == "media.sendai-recap-series-archive":
