@@ -800,6 +800,7 @@ Invoke-Checked "docker" @(
     "app.test_recap_series_archive",
     "app.test_episode_recap_archive",
     "app.test_episode_highlight_archive",
+    "app.test_meme_collection_archive",
     "app.test_episode_collection_paths",
     "app.test_picture_grading",
     "app.test_visual_camera_motion",
