@@ -5289,7 +5289,7 @@ def command_to_call(
             "collectionRevision", "sourceFileName", "expectedSha256",
             "renderPlanRepoFile", "ownerApproved",
         }
-        if (not isinstance(payload, dict) or set(payload) != required
+        if (not isinstance(payload, dict) or set(payload) not in (required, required | {"batchName"})
                 or payload["formatType"] != "ANIME_MEME_ARCHIVE"
                 or payload["ownerApproved"] is not True):
             raise ValueError("Meme archive needs exact owner-approved manifest")
