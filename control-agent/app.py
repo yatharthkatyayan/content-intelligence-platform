@@ -5367,9 +5367,12 @@ def command_to_call(
             "formatType", "sourceFileName", "sourceSha256", "audioFileName",
             "audioSha256", "outputFileName", "startSeconds",
         }
-        if (not isinstance(payload, dict) or set(payload) != required
+        if (not isinstance(payload, dict) or set(payload) not in (required, required | {"alignmentMode"})
                 or payload["formatType"] != "ANIME_MEME_SOUND_PREVIEW"):
             raise ValueError("Sound pilot requires exact vetted repo JSON")
+        if ("alignmentMode" in payload
+                and payload["alignmentMode"] not in ("MANUAL_START", "END_ALIGNED")):
+            raise ValueError("Unsupported soundtrack alignment mode")
         return HttpCall(
             "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/meme/sound-preview",
             payload,
