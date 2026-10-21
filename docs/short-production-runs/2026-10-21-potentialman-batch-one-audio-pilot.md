@@ -17,3 +17,22 @@
 5. TikTok-specific: discover current usage from actual accessible creator/video/sound pages or TikTok Creative Center, with date/time and region where available; do not claim live rankings if behind login/robots. Use such tracks on YouTube only when obtained through YouTube Shorts `Add sound` with eligibility checked, or independently licensed cross-platform. TikTok platform licensing is not automatically portable to YouTube.
 
 **Status at initial commit:** exact host folder contents unknown; no soundtrack selected, preview generated or YouTube edit. Continue past this checkpoint to actual inspect and render rather than stopping for a generic audio blocker.
+
+## TikTok anime meme audio references (verified external article/video provenance)
+
+**Scope:** historical actual identified TikTok video/sound evidence, *not* authoritative live Oct 2026 top sound charts. Direct TikTok browsing may be blocked by login/robots; all sound rankings/availability must be rechecked before use. These are discovery candidates; none is authorized to rip/embed on YouTube.
+
+| Meme sound or format | Evidence | Observed date | Use case |
+|---|---|---|---|
+| **HIT THE JACKPOT! (Hakari Dance)** — GameboyJones | Know Your Meme historical trend https://knowyourmeme.com/memes/i-just-hit-the-jackpot ; creator @gameboyjones original TikTok February 23/28 2026, meme variations @icarusthegk March 2026 | Mar 2026 | Sudden victory, improbable lucky comeback; does **not** magically fit every Gojo/Toji meme |
+| **One Call** (sped-up) — Rich Amiri | Know Your Meme https://knowyourmeme.com/memes/pay-attention-edits-sensai-how-did-you-kill-the-sorcerer-killer ; Nov 30 2023 @ayoryuo, Gojo/Sukuna source and “Pay Attention” meme format | 2023–2024 | Narrated boast/reveal or stare beat (legacy), not proven fresh 2026 |
+| **original sound – BN3AUDIOS** Megumi/Mahoraga inconvenience | Know Your Meme https://knowyourmeme.com/memes/with-this-treasure-i-summon ; @syrupthegoat TikTok Oct 13 2023, original sound attributed BN3AUDIOS | 2023 | Recognizable summon escalation for Minor Inconvenience; original uploader's sound may contain protected dialogue/music |
+| **Anime-character hometown edits** using TikTok creator sounds | Know Your Meme Sep 2026 explainer https://trending.knowyourmeme.com/editorials/guides/what-is-the-how-i-feel-in-my-hometown-trend-why-tiktok-users-are-pairing-anime-characters-with-their-hometowns-explained ; @crux_x5 Geto and @jiminiemochioppa JJK variant | Sep 2026 | Story-caption format, not strong action beat; exact creator “original sound” not independently cleared |
+
+Other 2026 anime edit track mentions from secondary reporting (weak direct-video trace) include `MONTAGEM ROOMLOST (Slowed)`, `INFERNO`, and `MONTAGEM ALQUIMIA (Slowed)`, see https://genz.ai/trends/anime/drops/how-naruto-feelings-and-jujutsu-edits-define-2026-anime-trends/ and https://genz.ai/trends/anime/drops/how-the-anime-face-trend-and-salesman-funk-sound-are-taking-over-tiktok/ . **Do not label these verified current TikTok chart rankings.**
+
+### Practical rights rules
+- YouTube rights-holder guidance https://support.google.com/youtube/answer/13053317 : adding copyright-protected songs outside YouTube Shorts creation tools is eligible for regular Content ID claims, unlike in-product Shorts sound selections.
+- YouTube royalty-free Audio Library https://support.google.com/youtube/answer/3376882 : available safe embed candidates; confirm specific track/attribution.
+- TikTok Commercial Music Library https://ads.tiktok.com/resources/help/article/commercial-music-library?lang=en : pre-cleared for **TikTok** commercial use, not a cross-platform grant to import track into YouTube.
+- For any future TikTok-inspired edit: catalog the actual creator/video URL + credited audio, confirm publisher/song metadata, find the **same** eligible sound in YouTube Shorts “Add sound” (or license independently), and log sound start/drop timestamp; if unavailable, keep a royalty-free alternative and don’t bake pirated audio.
