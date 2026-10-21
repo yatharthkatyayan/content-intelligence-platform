@@ -211,7 +211,7 @@ class MemeRendererTests(TestCase):
         ass = root / "meme.ass"
         write_meme_ass(ass, req, 7.6)
         subtitle = ass.read_text("utf-8")
-        self.assertIn("\\\\an5\\\\pos(540,826)", subtitle)
+        self.assertIn(r"\an5\pos(540,826)", subtitle)
         self.assertIn("1,3.0,2.6,5,", subtitle)
         self.assertNotIn("Dialogue: 1,", subtitle)
         self.assertTrue(req.sourceMatteTopPx == req.sourceMatteBottomPx == 104)
