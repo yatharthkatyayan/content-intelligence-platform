@@ -4,13 +4,21 @@
 
 ## 2026-10-21 owner rule: one format, one release collection (supersedes older final-folder duplication)
 
-**Only two final user-facing organized release folders exist for new anime episode Shorts:**
+**Recaps and Highlights have exactly one episode-based release folder each; owner-approved Memes have one additional, meme-type-based release folder:**
 - Recaps → `generated/recaps/{Anime} - Season {SS} - Episode {EE}/` (sequential central-story parts).
 - Highlights → `generated/highlights/{Anime} - Season {SS} - Episode {EE}/` (independent high-impact moments).
+- Memes → `generated/memes/{Meme Type}/` (comedy template/family, **not** episode number). Example: `generated/memes/Minor Inconvenience/` for the JJK Mahoraga `card declined → WITH THIS TREASURE I SUMMON` r7 approved by owner on 2026-10-21.
 
-For BOTH modes, `generated/final/` is **not** an additional copy target. Original/revisioned renders in `generated/videos/` remain in place for review, retry, hash and reproducibility; they are NOT an additional published/release copy. After original source hash and P06/user acceptance, write exactly one hash-verified organized copy under the mode-specific collection and a manifest there. Do not delete or move prior exported files merely to retrofit this rule: source87 Episode2 five-Highlight export from #5562/#5563 legitimately wrote historical matching bytes to *both* `generated/final/` and `generated/highlights/JJK - Season 02 - Episode 02/`; those copies remain preserved until specifically asked otherwise. The pinned `media.final-short.promote-source87-episode2-highlights` action is **historical, one-batch only** and must **not** serve as template for new Highlights.
+For ALL THREE modes, `generated/final/` is **not** an additional copy target. Original/revisioned renders in `generated/videos/` remain in place for review, retry, hash and reproducibility; they are NOT an additional published/release copy. After original source hash and P06/user acceptance, write exactly one hash-verified organized copy under the mode-specific collection and a manifest there. Do not delete or move prior exported files merely to retrofit this rule: source87 Episode2 five-Highlight export from #5562/#5563 legitimately wrote historical matching bytes to *both* `generated/final/` and `generated/highlights/JJK - Season 02 - Episode 02/`; those copies remain preserved until specifically asked otherwise. The pinned `media.final-short.promote-source87-episode2-highlights` action is **historical, one-batch only** and must **not** serve as template for new Highlights.
 
 Both Recaps and Highlights must use the shared [AMV cinematic retention standard](AMV_SHORTS_EDITORIAL_PACING_AND_VISUAL_FINISHING_CONTRACT.md): engaging actor/action hook, source dub at natural 1×, truthful dramatic action, preserve strongest attack→impact→reaction mini-arcs, meaningful fast–slow–fast pacing and visuals-based edits, no forced zoom/pan or fake rapid cuts. Different scope: Recap selects central episode events; Highlight gives one standalone moment/mini-story. No guaranteed view boost is claimed; measure retention on YouTube later.
+
+
+## 2026-10-21 owner-approved Meme archive and r7 style lock
+
+The dedicated **PotentialMan Editz** meme collection is `generated/memes/{Meme Type}/`. Its folder name describes the recurring joke/template and MUST NOT be the anime, episode or database ID. Distinct approved originals in the same template category coexist with separate immutable per-video SHA/provenance manifests. **Do not place meme releases in Recaps, Highlights or `generated/final/`.** Preserve exact original bytes in `generated/videos/`; a release archive must hash-check source and output, never re-render or overwrite an old revision, and not upload/publish automatically.
+
+**Owner-accepted canonical meme styling:** JJK S02E17 Mahoraga `meme-jjk-s02e17-mahoraga-card-declined-square-sdr-bold-r7.mp4` (SHA256 `c1b95fafe48bbbb27be55be8fa65d9ff1fe691ed8e2031f4b449f3412927ea68`). Future PotentialMan Editz meme Shorts default to native full-bleed 1080×1080 square (source matte removed **before** crop), uniform `PREMIUM_SDR_BOLD` look, readable outlined/shadowed small captions using AMV narration placement **when useful for the gag**, approved **Megumi + PotentialMan Editz image watermark bottom center**, no baked music/audio and meaningful visual joke setup→reaction→payoff. The renderer can still adapt caption placement and cropping to fit other jokes; visual relevance and face/action visibility take priority. The approved sample is the reference, not a mandate to reuse its exact scenes or words. No YouTube upload or music placement authorized by archiving.
 
 ## The folder the user opens must tell them WHAT the episode is
 
