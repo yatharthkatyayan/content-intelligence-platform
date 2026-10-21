@@ -42,6 +42,7 @@ def archive_episode_highlights(
     source_content_id: int,
     collection_revision: str,
     files: list[dict[str, Any]],
+    reconcile_exact_selection: bool = False,
 ) -> dict[str, Any]:
     """Store independently reviewed Highlights in the one canonical episode folder.
 
@@ -132,6 +133,11 @@ def archive_episode_highlights(
         ],
     }
     content = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    if reconcile_exact_selection:
+        from .episode_highlight_reconcile import reconcile_episode_four_exact_selection
+        return reconcile_episode_four_exact_selection(
+            video_root, generated_root, dest, relative_collection, verified, content,
+        )
     manifest_path = dest / _MANIFEST
     if manifest_path.exists() or manifest_path.is_symlink():
         if (manifest_path.is_symlink() or not manifest_path.is_file()
