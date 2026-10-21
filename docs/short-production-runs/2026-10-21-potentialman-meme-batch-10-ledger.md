@@ -31,3 +31,29 @@
 4. Each new control/render issue and real SHA/frame verdict must be appended to this ledger; do not claim an HTTP202 or a committed plan is a completed MP4. 
 
 **Current phase at initial commit:** ten planned, renders not yet dispatched. No current YouTube rights review has been performed; private local quality experiment only.
+
+## 2026-10-21 actual batch r1 local render and independent P06 receipts
+
+All **TEN render controls** [#5808](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5808) through [#5817](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5817) returned terminal HTTP200 and wrote 10 *different* MP4 filenames on Windows under `generated/videos/` without audio. Preflight [#5807](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5807) verified healthy deployed SHA `d147410231fed641afd1cc12d3585c083b6f8c53`. **Do not conflate render success with P06 owner approval**.
+
+Independent metadata [#5818–#5837](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5818) for all ten returned native **1080x1080, H264 24000/1001, audioPresent=false**, durations below and full SHA-256. Physically decoded actual host MP4 frames also returned, not hypothetical script images. Identified defects in r1 #5, #8, #10 to repair before human review.
+
+| # | Render control | Metadata | Frames | Real duration | Full SHA-256 r1 | Provisional frame verdict |
+|---|---|---|---|---:|---|---|
+| 1 | #5808 | #5818 | #5819 | 7.132s | `779fd9bd15d81ca597f44c9c7e17fce3d8be6dab488aa7bdf611055985aff27b` | PASS |
+| 2 | #5809 | #5820 | #5821 | 6.006s | `93ba57abf693482afcd3ffaf053604d888a384033c1755ce374b96680f9b617c` | PASS |
+| 3 | #5810 | #5822 | #5823 | 6.924s | `1df32ab33a3b9177ce25fa5cd1d58da78654635b415867de498748399d462144` | ADVISORY: multiple masked bodies visible but five-fold duplication less immediate |
+| 4 | #5811 | #5824 | #5825 | 7.424s | `396e25d991d49bc090c83ae3ccea8059e92d181158bb451ca440b84cf4cab2a0` | PASS |
+| 5 | #5812 | #5826 | #5827 | 6.924s | `0fe0f0c1d64e06586431225fce6e2b628e6bf781615177f530118b7b043d9c14` | REVISE: unrelated flower shot replaces Toji payoff |
+| 6 | #5813 | #5828 | #5829 | 7.174s | `72abfee79fae398b70e153072f1efdd0a8e7efe07b799eac2841d44479d3caee` | PASS with opener showing other characters as security setup |
+| 7 | #5814 | #5830 | #5831 | 7.132s | `602cd27eb9d7b30f9a803222adb1032d23571e654ac9ed8a96cfaec6a0084450` | PASS: DND bypass shown with strong Toji attack impact |
+| 8 | #5815 | #5832 | #5833 | 6.715s | `864c744a4b65e94097ccfa4d7e5046810dcb2aa77f6ad96ae8451ad037edd249` | REVISE: final eye extreme close crop loses Gojo face |
+| 9 | #5816 | #5834 | #5835 | 7.341s | `6b6241fae6a5e883b75602e863f76d36fc6ad747a2b7534094261b583f91bfd8` | PASS: Honored One expression present |
+| 10 | #5817 | #5836 | #5837 | 7.716s | `809d2667f52f78102cfac866dcd2815e971a3546e1738d07a7ba7a5cd7d34683` | REVISE: black circular aftermath is weak payoff |
+
+**Explicit corrective R2 plans, do not overwrite R1:**
+- #5 `toji-rent-bounty`: Remove irrelevant closing flower field; finish on Toji's narrowed eyes and keep phone/restaurant beat. [R2 manifest](2026-10-21-potentialman-meme-batch-10-05-p05-r2.json).
+- #8 `gojo-logged-back-in`: End on Gojo's grinning bloodied face, not the unrelated extreme pupil shot. [R2 manifest](2026-10-21-potentialman-meme-batch-10-08-p05-r2.json).
+- #10 `hollow-purple-mosquito`: End on bright moving Purple impact, never empty black-ring frame. [R2 manifest](2026-10-21-potentialman-meme-batch-10-10-p05-r2.json).
+
+**Next actions:** Dispatch r2 local renders for #5/#8/#10 and run new independent metadata and decoded frame checks for each. Keep #3 as review advisory, not fake certainty that all five clones are obvious. Owner has not yet creatively approved *any* of these new ten, so do NOT use `media.meme-archive` requiring explicit ownerApproved or upload any video. Original r1 render bytes immutable for provenance/repro.
