@@ -3,8 +3,19 @@
   "season": 2,
   "episode": 4,
   "sourceContentId": 89,
-  "collectionRevision": "source89-e04-only-h03r2-h04r3-owner-selected-20261022",
+  "collectionRevision": "source89-e04-all-four-owner-r1-r1-r2-r3-20261022",
+  "reconcileExactSelection": true,
   "files": [
+    {
+      "highlightNumber": 1,
+      "fileName": "source89-jjk-s02e04-highlight-01-toji-geto-cursed-spirit-duel-amv-corner-r1.mp4",
+      "expectedSha256": "538f5d057019267cabbec697c4c3cbe59a1e6c3e26e3f06ea952d9e94ebac87d"
+    },
+    {
+      "highlightNumber": 2,
+      "fileName": "source89-jjk-s02e04-highlight-02-gojo-returns-red-vs-toji-amv-corner-r1.mp4",
+      "expectedSha256": "164d6f6831437c4d646a4d18f6b32c0b916448908615f17b5031ae3d1240955e"
+    },
     {
       "highlightNumber": 3,
       "fileName": "source89-jjk-s02e04-highlight-03-honored-one-hollow-purple-toji-final-amv-corner-r2-no-narration.mp4",
