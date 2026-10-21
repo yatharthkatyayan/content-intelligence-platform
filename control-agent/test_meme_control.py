@@ -157,6 +157,38 @@ class MemeControlTests(unittest.TestCase):
             })
 
     @patch.object(app, "repo_file_json")
+    def test_batch_one_flat_replace_requires_ten_manifest_entries_and_no_paths(self, repo_file):
+        repo_file.return_value = {
+            "formatType": "ANIME_MEME_BATCH_FLAT_V1",
+            "batchName": "Batch One", "ownerApproved": True,
+            "files": [{"sequence": n} for n in range(1, 11)],
+        }
+        call = app.command_to_call("media.meme-batch-flat-replace", {
+            "repoFile": "docs/short-production-runs/potentialman-batch-flat.json",
+        })
+        self.assertEqual(call.method, "POST")
+        self.assertTrue(call.url.endswith("/api/v1/media/meme/batch-flat-replace"))
+        self.assertEqual(call.body["batchName"], "Batch One")
+        self.assertEqual(len(call.body["files"]), 10)
+        self.assertIn("media.meme-batch-flat-replace", app.MUTATING_ACTIONS)
+        with self.assertRaises(ValueError):
+            app.command_to_call("media.meme-batch-flat-replace", {
+                "repoFile": "docs/short-production-runs/potentialman-batch-flat.json",
+                "directory": "/app/generated/memes",
+            })
+        repo_file.return_value["batchName"] = "Batch Two"
+        with self.assertRaisesRegex(ValueError, "owner-approved"):
+            app.command_to_call("media.meme-batch-flat-replace", {
+                "repoFile": "docs/short-production-runs/potentialman-batch-flat.json",
+            })
+        repo_file.return_value["batchName"] = "Batch One"
+        repo_file.return_value["files"].pop()
+        with self.assertRaisesRegex(ValueError, "owner-approved"):
+            app.command_to_call("media.meme-batch-flat-replace", {
+                "repoFile": "docs/short-production-runs/potentialman-batch-flat.json",
+            })
+
+    @patch.object(app, "repo_file_json")
     def test_meme_archive_rejects_non_approved_and_extra_args(self, repo_file):
         repo_file.return_value = {"formatType": "ANIME_MEME_ARCHIVE", "ownerApproved": False}
         with self.assertRaises(ValueError):
