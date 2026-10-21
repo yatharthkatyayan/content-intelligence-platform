@@ -8678,6 +8678,7 @@ class EpisodeHighlightArchiveRequest(BaseModel):
     episode: int = Field(ge=1, le=999)
     sourceContentId: int = Field(ge=1)
     collectionRevision: str = Field(min_length=1, max_length=64)
+    reconcileExactSelection: bool = False
     files: list[EpisodeHighlightArchivePart] = Field(min_length=1, max_length=12)
 
 
@@ -8702,6 +8703,7 @@ def archive_verified_episode_highlights(request: EpisodeHighlightArchiveRequest)
             source_content_id=request.sourceContentId,
             collection_revision=request.collectionRevision,
             files=[item.model_dump() for item in request.files],
+            reconcile_exact_selection=request.reconcileExactSelection,
         )
         complete_media_task(
             task_id, task_type, started_at,
