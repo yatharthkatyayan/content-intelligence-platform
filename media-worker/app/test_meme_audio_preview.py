@@ -87,6 +87,8 @@ class MemeSoundPreviewTests(unittest.TestCase):
 
         def fake_ffmpeg(cmd, **kwargs):
             self.assertEqual(cmd[0], "ffmpeg")
+            self.assertIn("-y", cmd)
+            self.assertTrue(Path(cmd[-1]).name.startswith(".meme-sound-"))
             self.assertIn("copy", cmd)
             self.assertIn("aac", cmd)
             Path(cmd[-1]).write_bytes(b"preview-video-with-AAC" * 180)
