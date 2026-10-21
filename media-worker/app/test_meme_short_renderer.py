@@ -1,21 +1,21 @@
-"""Safety and FFmpeg-contract unit tests for the opt-in meme renderer."""
+"""Deterministic isolated anime-meme rendering and immutable local-output tests."""
 from pathlib import Path
-import tempfile
 import shutil
+import tempfile
 from types import SimpleNamespace
+from unittest import TestCase
 from unittest.mock import patch
 
-import unittest
-from pydantic import ValidationError
 from fastapi import HTTPException
+from pydantic import ValidationError
 
 from app.meme_short_renderer import MemeRenderRequest, render_meme_short, write_meme_ass
 
 
 SOURCE = (
-    "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E01"
-    "%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D"
-    "%20%5B102AE8C4%5D.mkv"
+    "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E17"
+    "%20%5BEnglish%20Dub%5D%20%5BFUNi%20WEB-DL%201080p%5D"
+    "%20%5B0F520D05%5D.mkv"
 )
 
 
@@ -23,110 +23,123 @@ def sample_request(**overrides):
     data = {
         "formatType": "ANIME_MEME",
         "sourceUrl": SOURCE,
-        "outputName": "meme-jjk-gojo-review-test-r1.mp4",
+        "outputName": "meme-jjk-mahoraga-cashier-r1.mp4",
         "renderProfile": "NATIVE_SQUARE_1080_CAS018",
         "pictureGrade": "PREMIUM_SDR_BOLD",
-        "captionLines": [
-            "POV: You save someone's life",
-            "and still get a 1-star review",
-        ],
+        "captionLines": ["Cashier: your card declined", "Megumi:"],
+        "captionPosition": "TOP",
+        "captionFontSize": 40,
+        "brandText": "Anime Moment Lab",
         "clips": [
-            {"sourceStartTimeSeconds": 741.8, "sourceEndTimeSeconds": 745.7, "focusX": 0.4},
-            {"sourceStartTimeSeconds": 757.1, "sourceEndTimeSeconds": 759.02, "focusX": 0.5},
+            {"sourceStartTimeSeconds": 400.0, "sourceEndTimeSeconds": 403.8, "focusX": 0.5},
+            {"sourceStartTimeSeconds": 405.0, "sourceEndTimeSeconds": 407.0, "focusX": 0.5},
         ],
     }
     data.update(overrides)
     return MemeRenderRequest.model_validate(data)
 
 
-class MemeRendererTests(unittest.TestCase):
-    def test_contract_requires_local_source_and_square_sdr_bold(self):
-        with self.assertRaises(ValidationError):
-            sample_request(sourceUrl="https://example.com/anime.mp4")
-        with self.assertRaises(ValidationError):
-            sample_request(renderProfile="STANDARD_1080")
-        with self.assertRaises(ValidationError):
-            sample_request(pictureGrade="PREMIUM_SDR_VIVID")
-        with self.assertRaises(ValidationError):
-            sample_request(outputName="../recaps/other.mp4")
+class MemeRendererTests(TestCase):
+    def test_contract_rejects_untrusted_files_non_square_grade_invalid_text(self):
+        for kw in [
+            {"sourceUrl": "https://example.com/raw.mp4"},
+            {"outputName": "../meme-evil.mp4"},
+            {"outputName": "source88-recap.mp4"},
+            {"renderProfile": "PORTRAIT"},
+            {"pictureGrade": "PREMIUM_SDR_NORMAL"},
+            {"captionPosition": "OFFSCREEN"},
+            {"captionLines": ["valid", "{\\dangerous}"]},
+            {"captionLines": ["X" * 51]},
+        ]:
+            with self.subTest(kw=kw), self.assertRaises(ValidationError):
+                sample_request(**kw)
 
-
-    def test_rejects_overlong_joke_and_unbounded_clips():
+    def test_center_and_multi_line_caption_and_immutable_brand(self):
+        request = sample_request(
+            captionLines=[
+                "Megumi when the cashier",
+                "says 'card declined'",
+                "WITH THIS TREASURE...",
+            ],
+            captionPosition="CENTER",
+            captionFontSize=34,
+        )
         with self.assertRaises(ValidationError):
-            sample_request(captionLines=["X" * 50])
-        with self.assertRaises(ValidationError):
-            sample_request(
-                clips=[{"sourceStartTimeSeconds": 1, "sourceEndTimeSeconds": 10}]
-            )
+            sample_request(brandText="Borrowed Creator Watermark")
+        root = Path(tempfile.mkdtemp(prefix="test-meme-subtitles-"))
+        self.addCleanup(shutil.rmtree, root, ignore_errors=True)
+        dest = root / "meme.ass"
+        write_meme_ass(dest, request, 5.82)
+        text = dest.read_text("utf-8")
+        self.assertIn("PlayResX: 1080", text)
+        self.assertIn("PlayResY: 1080", text)
+        self.assertIn("Style: Meme,DejaVu Sans,34", text)
+        self.assertIn("1,3.0,1.0,5,", text)
+        self.assertIn("Style: Brand,DejaVu Sans,22", text)
+        self.assertIn("Megumi when the cashier\\Nsays 'card declined'\\NWITH THIS TREASURE...", text)
+        self.assertIn("Dialogue: 0,0:00:00.00,0:00:05.82", text)
+        self.assertIn("Dialogue: 1,0:00:00.00,0:00:05.82,Brand", text)
+        self.assertIn("Anime Moment Lab", text)
 
-
-    def test_persistent_small_caption_does_not_create_title_card(self):
-        tmp_path = Path(tempfile.mkdtemp(prefix='test-meme-ass-'))
-        self.addCleanup(shutil.rmtree, tmp_path, ignore_errors=True)
+    def test_uses_no_audio_at_any_stage_and_no_external_music(self):
         req = sample_request()
-        ass = tmp_path / "meme.ass"
-        write_meme_ass(ass, req, 5.82)
-        text = ass.read_text(encoding="utf-8")
-        assert "PlayResX: 1080" in text
-        assert "PlayResY: 1080" in text
-        assert "DejaVu Sans,46" in text
-        assert "POV: You save someone's life\\Nand still get a 1-star review" in text
-        assert "Dialogue: 0,0:00:00.00,0:00:05.82" in text
-
-
-    def test_render_pipeline_uses_source_crop_grade_original_music_and_local_output(self):
-        tmp_path = Path(tempfile.mkdtemp(prefix='test-meme-render-'))
-        self.addCleanup(shutil.rmtree, tmp_path, ignore_errors=True)
-        req = sample_request()
-        videos = tmp_path / "videos"
-        work = tmp_path / "media"
+        root = Path(tempfile.mkdtemp(prefix="test-meme-render-"))
+        self.addCleanup(shutil.rmtree, root, ignore_errors=True)
+        videos = root / "videos"
+        scratch = root / "temp"
         videos.mkdir()
-        work.mkdir()
-        episode = tmp_path / "episode.mkv"
-        episode.write_bytes(b"fake local source")
+        scratch.mkdir()
+        episode = root / "episode.mkv"
+        episode.write_bytes(b"test source placeholder")
         commands = []
 
         def fake_command(args, label):
             commands.append((args, label))
             if args[0] == "ffprobe":
-                return SimpleNamespace(stdout="1435.086\n")
-            Path(args[-1]).write_bytes(b"mock movie")
+                return SimpleNamespace(stdout="1450.0\n")
+            Path(args[-1]).write_bytes(b"test generated artifact")
             return SimpleNamespace(stdout="")
 
-        with patch("app.meme_short_renderer.generate_roast_bed_v2") as bed:
+        with patch("app.audio_design.generate_roast_bed_v2") as no_music:
             result = render_meme_short(
-                req,
-                resolve_source=lambda url, folder: episode,
-                run_command=fake_command,
-                work_root=work,
-                video_root=videos,
-                grade_filter="curves=all='0/0 1/1',eq=saturation=1.165",
+                req, resolve_source=lambda _, __: episode,
+                run_command=fake_command, work_root=scratch,
+                video_root=videos, grade_filter="eq=saturation=1.165",
             )
-        assert result["filePath"] == "generated/videos/meme-jjk-gojo-review-test-r1.mp4"
-        assert result["renderProfile"] == "NATIVE_SQUARE_1080_CAS018"
-        assert result["music"] == "ORIGINAL_PROCEDURAL_BED_V2"
-        bed.assert_called_once()
-        assert (videos / req.outputName).exists()
-        clip_cmds = [cmd for cmd, label in commands if "RENDER ANIME MEME SHOT" in label]
-        assert len(clip_cmds) == 2
-        for command in clip_cmds:
-            assert "-an" in command
-            filter_value = command[command.index("-vf") + 1]
-            assert "saturation=1.165" in filter_value
-            assert "crop=w='min(iw,ih)'" in filter_value
-            assert "scale=1080:1080" in filter_value
-            assert "cas=strength=0.18" in filter_value
-        final = next(cmd for cmd, name in commands if name == "FINALIZE ANIME MEME SQUARE AND AUDIO")
-        assert "loudnorm=I=-14:TP=-2:LRA=7" in final[final.index("-filter_complex") + 1]
-        assert any("ass=" in x for x in final)
+        no_music.assert_not_called()
+        self.assertEqual(result["filePath"], "generated/videos/" + req.outputName)
+        self.assertEqual(result["music"], "NONE_ADD_IN_YOUTUBE_SHORTS_SOUND_PICKER")
+        self.assertEqual(result["brand"], "Anime Moment Lab")
+        self.assertTrue((videos / req.outputName).is_file())
+        for command, label in commands:
+            if command[0] == "ffmpeg":
+                self.assertIn("-an", command, label)
+                self.assertNotIn("-c:a", command, label)
+        shots = [cmd for cmd, label in commands if "RENDER ANIME MEME SHOT" in label]
+        self.assertEqual(len(shots), 2)
+        for cmd in shots:
+            vf = cmd[cmd.index("-vf") + 1]
+            self.assertIn("eq=saturation=1.165", vf)
+            self.assertIn("crop=w='min(iw,ih)'", vf)
+            self.assertIn("scale=1080:1080", vf)
+            self.assertIn("cas=strength=0.18", vf)
+        last = next(cmd for cmd, label in commands if label.startswith("FINALIZE SILENT"))
+        self.assertIn("ass=", last[last.index("-vf") + 1])
 
-        # Immutable review-master policy: no overwrite of an already rendered filename.
         with self.assertRaises(HTTPException) as err:
             render_meme_short(
-                req,
-                resolve_source=lambda url, folder: episode,
-                run_command=fake_command,
-                work_root=work, video_root=videos,
-                grade_filter="eq=saturation=1.165",
+                req, resolve_source=lambda _, __: episode,
+                run_command=fake_command, work_root=scratch,
+                video_root=videos, grade_filter="eq=saturation=1.165",
             )
-        assert err.value.status_code == 409
+        self.assertEqual(err.exception.status_code, 409)
+
+    def test_source_duration_and_total_limits_fail_closed(self):
+        with self.assertRaises(ValidationError):
+            sample_request(clips=[
+                {"sourceStartTimeSeconds": 30, "sourceEndTimeSeconds": 36},
+            ])
+        with self.assertRaises(ValidationError):
+            sample_request(clips=[
+                {"sourceStartTimeSeconds": 1, "sourceEndTimeSeconds": 2},
+            ])
