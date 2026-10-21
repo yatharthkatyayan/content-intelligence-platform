@@ -97,6 +97,41 @@ class MemeControlTests(unittest.TestCase):
             })
 
     @patch.object(app, "repo_file_json")
+    def test_meme_audio_inventory_is_read_only_and_has_no_arbitrary_paths(self, repo_file):
+        call = app.command_to_call("media.meme-audio-list", {})
+        self.assertEqual(call.method, "GET")
+        self.assertTrue(call.url.endswith("/api/v1/media/meme/audio-list"))
+        self.assertNotIn("media.meme-audio-list", app.MUTATING_ACTIONS)
+        with self.assertRaises(ValueError):
+            app.command_to_call("media.meme-audio-list", {"path": "/app/generated"})
+
+    @patch.object(app, "repo_file_json")
+    def test_meme_sound_preview_accepts_only_repo_hash_pinned_contract(self, repo_file):
+        payload = {
+            "formatType": "ANIME_MEME_SOUND_PREVIEW",
+            "sourceFileName": "meme-jjk-s02e04-hollow-purple-mosquito-square-sdr-bold-r2.mp4",
+            "sourceSha256": "a" * 64,
+            "audioFileName": "sample.wav",
+            "audioSha256": "b" * 64,
+            "outputFileName": "meme-jjk-s02e04-hollow-purple-mosquito-square-sdr-bold-r2-soundtest-r1.mp4",
+            "startSeconds": 0.0,
+        }
+        repo_file.return_value = payload
+        self.assertIn("media.meme-sound-preview", app.MUTATING_ACTIONS)
+        self.assertNotIn("media.meme-sound-preview", app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        call = app.command_to_call("media.meme-sound-preview", {
+            "repoFile": "docs/short-production-runs/2026-10-21-meme-soundtest.json",
+        })
+        self.assertEqual(call.method, "POST")
+        self.assertTrue(call.url.endswith("/api/v1/media/meme/sound-preview"))
+        self.assertEqual(call.body, payload)
+        repo_file.return_value = dict(payload, absolutePath="/tmp/audio.mp3")
+        with self.assertRaises(ValueError):
+            app.command_to_call("media.meme-sound-preview", {
+                "repoFile": "docs/short-production-runs/2026-10-21-meme-soundtest.json",
+            })
+
+    @patch.object(app, "repo_file_json")
     def test_meme_archive_rejects_non_approved_and_extra_args(self, repo_file):
         repo_file.return_value = {"formatType": "ANIME_MEME_ARCHIVE", "ownerApproved": False}
         with self.assertRaises(ValueError):
