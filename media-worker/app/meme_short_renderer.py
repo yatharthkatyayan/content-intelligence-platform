@@ -80,9 +80,12 @@ def write_meme_ass(output: Path, request: MemeRenderRequest, runtime: float) -> 
         f"Style: Meme,DejaVu Sans,{request.captionFontSize},"
         "&H00FFFFFF,&H00FFFFFF,&H00000000,&H66000000,"
         f"-1,0,0,0,100,100,0,0,1,3.0,1.0,{alignment},75,75,{margin_y},1\n"
-        "Style: Brand,DejaVu Sans,22,&H00FFFFFF,&H00FFFFFF,"
-        "&H00131313,&H66000000,-1,0,0,0,100,100,0,0,"
-        "1,2.0,0.5,9,20,27,23,1\n\n"
+        # Soft, semi-transparent corner watermark: not a second meme caption.
+        # ASS primary alpha &H70 = approximately 56% visible (0 opaque, FF clear).
+        # Keep provenance in the project ledger rather than obscuring other creators.
+        "Style: Brand,DejaVu Sans,18,&H70DDDDDD,&H70DDDDDD,"
+        "&HA5000000,&HFF000000,0,0,0,0,100,100,0,0,"
+        "1,0.7,0.2,9,20,25,22,1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
         f"Dialogue: 0,0:00:00.00,{end},Meme,,0,0,0,,{joke}\n"
