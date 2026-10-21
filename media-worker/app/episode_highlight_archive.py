@@ -45,7 +45,8 @@ def archive_episode_highlights(
 ) -> dict[str, Any]:
     """Store independently reviewed Highlights in the one canonical episode folder.
 
-    Idempotent if all prior archived bytes and manifest exactly match. This
+    Supports exact owner-approved sparse Highlight numbers (e.g. 03 and 04) without
+    silently archiving unrelated prior revisions. Idempotent if prior bytes match. This
     copies only the Highlights collection, not generated/final/.
     """
     original_video_root = Path(video_root)
@@ -69,7 +70,8 @@ def archive_episode_highlights(
 
     verified: list[tuple[int, str, str, Path, int]] = []
     seen: set[str] = set()
-    for index, entry in enumerate(files, start=1):
+    prior_highlight_number = 0
+    for entry in files:
         if not isinstance(entry, dict) or set(entry) != {
             "highlightNumber", "fileName", "expectedSha256",
         }:
@@ -77,8 +79,10 @@ def archive_episode_highlights(
         number, name, digest = (
             entry["highlightNumber"], entry["fileName"], entry["expectedSha256"],
         )
-        if type(number) is not int or number != index:
-            raise ValueError("Highlight numbers must be contiguous 1..N")
+        if (type(number) is not int or not 1 <= number <= 12
+                or number <= prior_highlight_number):
+            raise ValueError("Highlight numbers must be unique, ascending 1..12")
+        prior_highlight_number = number
         if not isinstance(name, str) or not _MP4_NAME.fullmatch(name):
             raise ValueError("Unsafe flat MP4 filename")
         if name in seen:
