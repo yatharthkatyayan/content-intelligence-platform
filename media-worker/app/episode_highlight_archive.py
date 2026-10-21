@@ -88,7 +88,7 @@ def archive_episode_highlights(
         if name in seen:
             raise ValueError("Duplicate Highlight MP4 filename")
         seen.add(name)
-        token = f"-s{season:02d}e{episode:02d}-highlight-{index:02d}-"
+        token = f"-s{season:02d}e{episode:02d}-highlight-{number:02d}-"
         if not name.startswith(f"source{source_content_id}-") or token not in name:
             raise ValueError("Source, season, episode or Highlight identity mismatch")
         if not isinstance(digest, str) or not _SHA256.fullmatch(digest):
