@@ -8828,6 +8828,47 @@ def inspect_meme_sound_assets():
         raise HTTPException(status_code=409, detail=str(error)) from error
 
 
+class MemeBatchFlatReleaseRequest(BaseModel):
+    formatType: str
+    batchName: str
+    ownerApproved: bool
+    files: list[dict]
+
+
+@app.post("/api/v1/media/meme/batch-flat-replace")
+def owner_approved_meme_batch_flat_release(request: MemeBatchFlatReleaseRequest):
+    from .meme_batch_flat_archive import replace_batch_one_flat_audio
+    if request.formatType != "ANIME_MEME_BATCH_FLAT_V1":
+        raise HTTPException(status_code=400, detail="Invalid flat meme batch formatType")
+    task_type = "VISUAL_FINISH_MASTER"
+    task_id, started_at = start_media_task(
+        task_type, source="PotentialMan Batch One",
+        operation="replace-nested-owner-approved-batch-with-flat-audio-version",
+    )
+    try:
+        result = replace_batch_one_flat_audio(
+            MEDIA_ROOT, batch_name=request.batchName,
+            owner_approved=request.ownerApproved, files=request.files,
+        )
+        complete_media_task(
+            task_id, task_type, started_at,
+            outputDirectory=result["releaseRelativeDirectory"],
+            manifestSha256=result["manifestSha256"],
+            releaseCount=result["releasedCount"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        if isinstance(error, FileNotFoundError):
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        if isinstance(error, ValueError):
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        raise HTTPException(
+            status_code=500,
+            detail=f"Flat meme batch release failed: {type(error).__name__}",
+        ) from error
+
+
 class MemeSoundPreviewRequest(BaseModel):
     formatType: str
     sourceFileName: str
