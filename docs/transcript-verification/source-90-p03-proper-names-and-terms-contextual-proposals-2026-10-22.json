@@ -1,0 +1,450 @@
+{
+  "version": "source90-original-dub-proper-name-term-proposals-v1",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+  "proposals": [
+    {
+      "wordIndex": 214,
+      "startTimeSeconds": 164.539,
+      "endTimeSeconds": 165.061,
+      "originalText": "Sataru",
+      "proposedText": "Satoru",
+      "reason": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 219,
+      "startTimeSeconds": 166.87,
+      "endTimeSeconds": 167.453,
+      "originalText": "Sugaru!",
+      "proposedText": "Suguru!",
+      "reason": "Geto Suguru given name; source episode and Groq context",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 269,
+      "startTimeSeconds": 186.356,
+      "endTimeSeconds": 186.676,
+      "originalText": "Soman",
+      "proposedText": "somen",
+      "reason": "Somen noodles dish name supported by source context and Groq",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 374,
+      "startTimeSeconds": 256.068,
+      "endTimeSeconds": 256.569,
+      "originalText": "jujutsu",
+      "proposedText": "Jujutsu",
+      "reason": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 379,
+      "startTimeSeconds": 282.157,
+      "endTimeSeconds": 282.717,
+      "originalText": "Gaito!",
+      "proposedText": "Geto!",
+      "reason": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 434,
+      "startTimeSeconds": 307.798,
+      "endTimeSeconds": 308.299,
+      "originalText": "Sataru",
+      "proposedText": "Satoru",
+      "reason": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 454,
+      "startTimeSeconds": 319.67,
+      "endTimeSeconds": 320.111,
+      "originalText": "Sorcer?",
+      "proposedText": "sorcerer?",
+      "reason": "English sorcerer actor term, check morphology",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 539,
+      "startTimeSeconds": 358.831,
+      "endTimeSeconds": 359.251,
+      "originalText": "Gato.",
+      "proposedText": "Geto.",
+      "reason": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 624,
+      "startTimeSeconds": 394.648,
+      "endTimeSeconds": 395.188,
+      "originalText": "Sukumo.",
+      "proposedText": "Tsukumo.",
+      "reason": "Yuki Tsukumo canonical",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 668,
+      "startTimeSeconds": 411.505,
+      "endTimeSeconds": 412.026,
+      "originalText": "Jiu-Jitsu",
+      "proposedText": "Jujutsu",
+      "reason": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 832,
+      "startTimeSeconds": 471.635,
+      "endTimeSeconds": 472.115,
+      "originalText": "Zenon.",
+      "proposedText": "Zenin.",
+      "reason": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 875,
+      "startTimeSeconds": 485.741,
+      "endTimeSeconds": 486.241,
+      "originalText": "Zenon",
+      "proposedText": "Zenin",
+      "reason": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 999,
+      "startTimeSeconds": 530.073,
+      "endTimeSeconds": 530.534,
+      "originalText": "Jiu-Jitsu",
+      "proposedText": "Jujutsu",
+      "reason": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1011,
+      "startTimeSeconds": 534.957,
+      "endTimeSeconds": 535.397,
+      "originalText": "Jiu-Jitsu",
+      "proposedText": "Jujutsu",
+      "reason": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1042,
+      "startTimeSeconds": 545.345,
+      "endTimeSeconds": 545.825,
+      "originalText": "Jiu-Jitsu",
+      "proposedText": "Jujutsu",
+      "reason": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1065,
+      "startTimeSeconds": 553.149,
+      "endTimeSeconds": 553.629,
+      "originalText": "Jiu-Jitsu",
+      "proposedText": "Jujutsu",
+      "reason": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1080,
+      "startTimeSeconds": 560.153,
+      "endTimeSeconds": 561.034,
+      "originalText": "non-sourcers.",
+      "proposedText": "non-sorcerers.",
+      "reason": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1081,
+      "startTimeSeconds": 563.455,
+      "endTimeSeconds": 564.015,
+      "originalText": "Keito.",
+      "proposedText": "Geto.",
+      "reason": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1096,
+      "startTimeSeconds": 575.801,
+      "endTimeSeconds": 576.741,
+      "originalText": "non-sorcurers",
+      "proposedText": "non-sorcerers",
+      "reason": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1137,
+      "startTimeSeconds": 592.831,
+      "endTimeSeconds": 593.351,
+      "originalText": "Gaito,",
+      "proposedText": "Geto,",
+      "reason": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1142,
+      "startTimeSeconds": 594.572,
+      "endTimeSeconds": 595.412,
+      "originalText": "non-sorcercerers?",
+      "proposedText": "non-sorcerers?",
+      "reason": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1150,
+      "startTimeSeconds": 601.792,
+      "endTimeSeconds": 602.232,
+      "originalText": "Jujutsu's",
+      "proposedText": "Jujutsu",
+      "reason": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1196,
+      "startTimeSeconds": 619.277,
+      "endTimeSeconds": 620.177,
+      "originalText": "non-sourcers,",
+      "proposedText": "non-sorcerers,",
+      "reason": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1219,
+      "startTimeSeconds": 626.421,
+      "endTimeSeconds": 626.941,
+      "originalText": "Sorcercerer,",
+      "proposedText": "sorcerer,",
+      "reason": "English sorcerer actor term, check morphology",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1422,
+      "startTimeSeconds": 730.446,
+      "endTimeSeconds": 730.886,
+      "originalText": "Sataru",
+      "proposedText": "Satoru",
+      "reason": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1445,
+      "startTimeSeconds": 741.53,
+      "endTimeSeconds": 742.07,
+      "originalText": "Jiu-Jitsu",
+      "proposedText": "Jujutsu",
+      "reason": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1578,
+      "startTimeSeconds": 860.347,
+      "endTimeSeconds": 860.788,
+      "originalText": "Sougarou",
+      "proposedText": "Suguru",
+      "reason": "Geto Suguru given name; source episode and Groq context",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1628,
+      "startTimeSeconds": 877.073,
+      "endTimeSeconds": 877.693,
+      "originalText": "Sataru!",
+      "proposedText": "Satoru!",
+      "reason": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1687,
+      "startTimeSeconds": 918.279,
+      "endTimeSeconds": 918.799,
+      "originalText": "Jiu-Zutsu",
+      "proposedText": "Jujutsu",
+      "reason": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1739,
+      "startTimeSeconds": 936.499,
+      "endTimeSeconds": 936.919,
+      "originalText": "Gaito.",
+      "proposedText": "Geto.",
+      "reason": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1750,
+      "startTimeSeconds": 952.37,
+      "endTimeSeconds": 952.83,
+      "originalText": "Sugeru,",
+      "proposedText": "Suguru,",
+      "reason": "Geto Suguru given name; source episode and Groq context",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1765,
+      "startTimeSeconds": 962.494,
+      "endTimeSeconds": 962.774,
+      "originalText": "Sataru.",
+      "proposedText": "Satoru.",
+      "reason": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1773,
+      "startTimeSeconds": 964.974,
+      "endTimeSeconds": 965.755,
+      "originalText": "non-sourcerer?",
+      "proposedText": "non-sorcerers?",
+      "reason": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1863,
+      "startTimeSeconds": 1001.775,
+      "endTimeSeconds": 1002.356,
+      "originalText": "Sataru,",
+      "proposedText": "Satoru,",
+      "reason": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1893,
+      "startTimeSeconds": 1018.25,
+      "endTimeSeconds": 1018.751,
+      "originalText": "Saturu",
+      "proposedText": "Satoru",
+      "reason": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 1898,
+      "startTimeSeconds": 1020.372,
+      "endTimeSeconds": 1020.792,
+      "originalText": "Saturu",
+      "proposedText": "Satoru",
+      "reason": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 2080,
+      "startTimeSeconds": 1119.957,
+      "endTimeSeconds": 1120.417,
+      "originalText": "Gaito!",
+      "proposedText": "Geto!",
+      "reason": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 2179,
+      "startTimeSeconds": 1175.093,
+      "endTimeSeconds": 1175.494,
+      "originalText": "Megami",
+      "proposedText": "Megumi",
+      "reason": "Megumi Fushiguro; source-specific character and Groq corroboration",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 2217,
+      "startTimeSeconds": 1194.245,
+      "endTimeSeconds": 1194.605,
+      "originalText": "Sorcer",
+      "proposedText": "sorcerer",
+      "reason": "English sorcerer actor term, check morphology",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 2220,
+      "startTimeSeconds": 1195.125,
+      "endTimeSeconds": 1195.465,
+      "originalText": "Zenon.",
+      "proposedText": "Zenin.",
+      "reason": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 2264,
+      "startTimeSeconds": 1208.871,
+      "endTimeSeconds": 1209.151,
+      "originalText": "Zenon",
+      "proposedText": "Zenin",
+      "reason": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 2294,
+      "startTimeSeconds": 1217.858,
+      "endTimeSeconds": 1218.278,
+      "originalText": "Megami,",
+      "proposedText": "Megumi,",
+      "reason": "Megumi Fushiguro; source-specific character and Groq corroboration",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 2313,
+      "startTimeSeconds": 1222.26,
+      "endTimeSeconds": 1222.58,
+      "originalText": "Zenon",
+      "proposedText": "Zenin",
+      "reason": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    },
+    {
+      "wordIndex": 2445,
+      "startTimeSeconds": 1267.013,
+      "endTimeSeconds": 1267.373,
+      "originalText": "Zenon",
+      "proposedText": "Zenin",
+      "reason": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_CANDIDATE_UNAPPROVED",
+      "wordClockPreserved": true
+    }
+  ],
+  "method": "Candidate lexical orthography generated by canonical character/terminology context and originally cached source Groq #5958, NOT direct audio hearing, NOT approved indexed correction. Morphology and narrative context must be rechecked in two correction-integrated passes; do not blindly apply, especially non-sorcerer singular/plural, appositions and overlapping words.",
+  "status": "PROPOSED_UNVERIFIED_DO_NOT_RENDER"
+}
