@@ -1,0 +1,1151 @@
+{
+  "schema": "source90-episode5-original-dub-p03-pass1-evidence-checkpoint-v1",
+  "status": "PASS1_WORKING_NOT_ACCEPTED_NOT_SPRING_READY",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+  "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
+  "authoritativeWordIndexes": {
+    "first": 0,
+    "last": 2646,
+    "count": 2647,
+    "unaltered": true
+  },
+  "precedent": {
+    "source87Pass1": "docs/transcript-verification/source-87-pass1-ledger.json",
+    "source87Pass2": "docs/transcript-verification/source-87-pass2-ledger.json",
+    "source87FinalSubmission": "docs/transcript-verification/source-87-final-verification-submission.json",
+    "source87ReadyIssue": 5180,
+    "meaning": "Historical source87 PASS2 and accepted Spring readback require independent context audit and actual submission; source90 has not passed."
+  },
+  "evidence": {
+    "immutableOriginalEnglishWhisperxIssue": 5956,
+    "fullOriginalEnglishDubGroqIssue": 5958,
+    "localizedOriginalEnglishDubWindowIssues": [
+      5996,
+      5997,
+      6012,
+      6013,
+      6014,
+      6015,
+      6029
+    ],
+    "mediumEnPendingIssue": 6030,
+    "cachedEpisodeProxy": "anime-analysis-3143d1665a2561b2-7c80c32d4d.mp4",
+    "exactEnglishDubSubtitlesAvailable": false,
+    "directModelAudioListened": false,
+    "contextualOriginalDubASRCompared": true
+  },
+  "method": "Contiguous full-original episode 48-window ASR-agreement and mismatch survey with manual candidate-specific English actor utterance review. Canonical term proposals are separate until lexical adjudication; do not stamp all 2647 as verified just because included in audit.",
+  "originalSourceCoverage": [
+    {
+      "sourceStartSeconds": 0,
+      "sourceEndSeconds": 30,
+      "originalWordCount": 7,
+      "secondOpinionWordCount": 8,
+      "agreementF1": 0,
+      "originalMismatchCount": 7,
+      "secondOpinionMismatchCount": 8,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": true
+    },
+    {
+      "sourceStartSeconds": 30,
+      "sourceEndSeconds": 60,
+      "originalWordCount": 15,
+      "secondOpinionWordCount": 32,
+      "agreementF1": 0.1277,
+      "originalMismatchCount": 12,
+      "secondOpinionMismatchCount": 29,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": true
+    },
+    {
+      "sourceStartSeconds": 60,
+      "sourceEndSeconds": 90,
+      "originalWordCount": 0,
+      "secondOpinionWordCount": 19,
+      "agreementF1": 0,
+      "originalMismatchCount": 0,
+      "secondOpinionMismatchCount": 19,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": true
+    },
+    {
+      "sourceStartSeconds": 90,
+      "sourceEndSeconds": 120,
+      "originalWordCount": 61,
+      "secondOpinionWordCount": 29,
+      "agreementF1": 0.6444,
+      "originalMismatchCount": 32,
+      "secondOpinionMismatchCount": 0,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 120,
+      "sourceEndSeconds": 150,
+      "originalWordCount": 90,
+      "secondOpinionWordCount": 91,
+      "agreementF1": 0.9613,
+      "originalMismatchCount": 3,
+      "secondOpinionMismatchCount": 4,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 150,
+      "sourceEndSeconds": 180,
+      "originalWordCount": 79,
+      "secondOpinionWordCount": 78,
+      "agreementF1": 0.879,
+      "originalMismatchCount": 10,
+      "secondOpinionMismatchCount": 9,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 180,
+      "sourceEndSeconds": 210,
+      "originalWordCount": 50,
+      "secondOpinionWordCount": 49,
+      "agreementF1": 0.9091,
+      "originalMismatchCount": 5,
+      "secondOpinionMismatchCount": 4,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 210,
+      "sourceEndSeconds": 240,
+      "originalWordCount": 54,
+      "secondOpinionWordCount": 54,
+      "agreementF1": 0.9815,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 1,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 240,
+      "sourceEndSeconds": 270,
+      "originalWordCount": 20,
+      "secondOpinionWordCount": 21,
+      "agreementF1": 0.9268,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 2,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 270,
+      "sourceEndSeconds": 300,
+      "originalWordCount": 37,
+      "secondOpinionWordCount": 36,
+      "agreementF1": 0.9589,
+      "originalMismatchCount": 2,
+      "secondOpinionMismatchCount": 1,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 300,
+      "sourceEndSeconds": 330,
+      "originalWordCount": 67,
+      "secondOpinionWordCount": 65,
+      "agreementF1": 0.9394,
+      "originalMismatchCount": 5,
+      "secondOpinionMismatchCount": 3,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 330,
+      "sourceEndSeconds": 360,
+      "originalWordCount": 61,
+      "secondOpinionWordCount": 59,
+      "agreementF1": 0.95,
+      "originalMismatchCount": 4,
+      "secondOpinionMismatchCount": 2,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 360,
+      "sourceEndSeconds": 390,
+      "originalWordCount": 74,
+      "secondOpinionWordCount": 74,
+      "agreementF1": 0.9595,
+      "originalMismatchCount": 3,
+      "secondOpinionMismatchCount": 3,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 390,
+      "sourceEndSeconds": 420,
+      "originalWordCount": 73,
+      "secondOpinionWordCount": 74,
+      "agreementF1": 0.9252,
+      "originalMismatchCount": 5,
+      "secondOpinionMismatchCount": 6,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 420,
+      "sourceEndSeconds": 450,
+      "originalWordCount": 82,
+      "secondOpinionWordCount": 82,
+      "agreementF1": 0.9878,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 1,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 450,
+      "sourceEndSeconds": 480,
+      "originalWordCount": 88,
+      "secondOpinionWordCount": 89,
+      "agreementF1": 0.9831,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 2,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 480,
+      "sourceEndSeconds": 510,
+      "originalWordCount": 89,
+      "secondOpinionWordCount": 89,
+      "agreementF1": 0.9326,
+      "originalMismatchCount": 6,
+      "secondOpinionMismatchCount": 6,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 510,
+      "sourceEndSeconds": 540,
+      "originalWordCount": 79,
+      "secondOpinionWordCount": 79,
+      "agreementF1": 0.962,
+      "originalMismatchCount": 3,
+      "secondOpinionMismatchCount": 3,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 540,
+      "sourceEndSeconds": 570,
+      "originalWordCount": 61,
+      "secondOpinionWordCount": 58,
+      "agreementF1": 0.9244,
+      "originalMismatchCount": 6,
+      "secondOpinionMismatchCount": 3,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 570,
+      "sourceEndSeconds": 600,
+      "originalWordCount": 58,
+      "secondOpinionWordCount": 56,
+      "agreementF1": 0.8947,
+      "originalMismatchCount": 7,
+      "secondOpinionMismatchCount": 5,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 600,
+      "sourceEndSeconds": 630,
+      "originalWordCount": 84,
+      "secondOpinionWordCount": 84,
+      "agreementF1": 0.9524,
+      "originalMismatchCount": 4,
+      "secondOpinionMismatchCount": 4,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 630,
+      "sourceEndSeconds": 660,
+      "originalWordCount": 69,
+      "secondOpinionWordCount": 68,
+      "agreementF1": 0.9927,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 0,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 660,
+      "sourceEndSeconds": 690,
+      "originalWordCount": 79,
+      "secondOpinionWordCount": 80,
+      "agreementF1": 0.9937,
+      "originalMismatchCount": 0,
+      "secondOpinionMismatchCount": 1,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 690,
+      "sourceEndSeconds": 720,
+      "originalWordCount": 30,
+      "secondOpinionWordCount": 32,
+      "agreementF1": 0.871,
+      "originalMismatchCount": 3,
+      "secondOpinionMismatchCount": 5,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 720,
+      "sourceEndSeconds": 750,
+      "originalWordCount": 55,
+      "secondOpinionWordCount": 55,
+      "agreementF1": 0.9455,
+      "originalMismatchCount": 3,
+      "secondOpinionMismatchCount": 3,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 750,
+      "sourceEndSeconds": 780,
+      "originalWordCount": 23,
+      "secondOpinionWordCount": 22,
+      "agreementF1": 0.9778,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 0,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 780,
+      "sourceEndSeconds": 810,
+      "originalWordCount": 73,
+      "secondOpinionWordCount": 83,
+      "agreementF1": 0.8077,
+      "originalMismatchCount": 10,
+      "secondOpinionMismatchCount": 20,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": true
+    },
+    {
+      "sourceStartSeconds": 810,
+      "sourceEndSeconds": 840,
+      "originalWordCount": 20,
+      "secondOpinionWordCount": 29,
+      "agreementF1": 0.7755,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 10,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": true
+    },
+    {
+      "sourceStartSeconds": 840,
+      "sourceEndSeconds": 870,
+      "originalWordCount": 31,
+      "secondOpinionWordCount": 35,
+      "agreementF1": 0.8182,
+      "originalMismatchCount": 4,
+      "secondOpinionMismatchCount": 8,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 870,
+      "sourceEndSeconds": 900,
+      "originalWordCount": 34,
+      "secondOpinionWordCount": 34,
+      "agreementF1": 0.9706,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 1,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 900,
+      "sourceEndSeconds": 930,
+      "originalWordCount": 81,
+      "secondOpinionWordCount": 72,
+      "agreementF1": 0.9281,
+      "originalMismatchCount": 10,
+      "secondOpinionMismatchCount": 1,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 930,
+      "sourceEndSeconds": 960,
+      "originalWordCount": 34,
+      "secondOpinionWordCount": 32,
+      "agreementF1": 0.9091,
+      "originalMismatchCount": 4,
+      "secondOpinionMismatchCount": 2,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 960,
+      "sourceEndSeconds": 990,
+      "originalWordCount": 84,
+      "secondOpinionWordCount": 84,
+      "agreementF1": 0.9762,
+      "originalMismatchCount": 2,
+      "secondOpinionMismatchCount": 2,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 990,
+      "sourceEndSeconds": 1020,
+      "originalWordCount": 53,
+      "secondOpinionWordCount": 53,
+      "agreementF1": 0.9057,
+      "originalMismatchCount": 5,
+      "secondOpinionMismatchCount": 5,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1020,
+      "sourceEndSeconds": 1050,
+      "originalWordCount": 67,
+      "secondOpinionWordCount": 66,
+      "agreementF1": 0.9774,
+      "originalMismatchCount": 2,
+      "secondOpinionMismatchCount": 1,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1050,
+      "sourceEndSeconds": 1080,
+      "originalWordCount": 27,
+      "secondOpinionWordCount": 27,
+      "agreementF1": 0.963,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 1,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1080,
+      "sourceEndSeconds": 1110,
+      "originalWordCount": 62,
+      "secondOpinionWordCount": 62,
+      "agreementF1": 0.9839,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 1,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1110,
+      "sourceEndSeconds": 1140,
+      "originalWordCount": 68,
+      "secondOpinionWordCount": 68,
+      "agreementF1": 0.9706,
+      "originalMismatchCount": 2,
+      "secondOpinionMismatchCount": 2,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1140,
+      "sourceEndSeconds": 1170,
+      "originalWordCount": 58,
+      "secondOpinionWordCount": 60,
+      "agreementF1": 0.9661,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 3,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1170,
+      "sourceEndSeconds": 1200,
+      "originalWordCount": 62,
+      "secondOpinionWordCount": 61,
+      "agreementF1": 0.878,
+      "originalMismatchCount": 8,
+      "secondOpinionMismatchCount": 7,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1200,
+      "sourceEndSeconds": 1230,
+      "originalWordCount": 97,
+      "secondOpinionWordCount": 96,
+      "agreementF1": 0.9534,
+      "originalMismatchCount": 5,
+      "secondOpinionMismatchCount": 4,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1230,
+      "sourceEndSeconds": 1260,
+      "originalWordCount": 85,
+      "secondOpinionWordCount": 84,
+      "agreementF1": 0.9231,
+      "originalMismatchCount": 7,
+      "secondOpinionMismatchCount": 6,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1260,
+      "sourceEndSeconds": 1290,
+      "originalWordCount": 73,
+      "secondOpinionWordCount": 74,
+      "agreementF1": 0.966,
+      "originalMismatchCount": 2,
+      "secondOpinionMismatchCount": 3,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1290,
+      "sourceEndSeconds": 1320,
+      "originalWordCount": 56,
+      "secondOpinionWordCount": 56,
+      "agreementF1": 0.9464,
+      "originalMismatchCount": 3,
+      "secondOpinionMismatchCount": 3,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1320,
+      "sourceEndSeconds": 1350,
+      "originalWordCount": 13,
+      "secondOpinionWordCount": 23,
+      "agreementF1": 0.6667,
+      "originalMismatchCount": 1,
+      "secondOpinionMismatchCount": 11,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": false
+    },
+    {
+      "sourceStartSeconds": 1350,
+      "sourceEndSeconds": 1380,
+      "originalWordCount": 27,
+      "secondOpinionWordCount": 2,
+      "agreementF1": 0,
+      "originalMismatchCount": 27,
+      "secondOpinionMismatchCount": 2,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": true
+    },
+    {
+      "sourceStartSeconds": 1380,
+      "sourceEndSeconds": 1410,
+      "originalWordCount": 23,
+      "secondOpinionWordCount": 3,
+      "agreementF1": 0.0769,
+      "originalMismatchCount": 22,
+      "secondOpinionMismatchCount": 2,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": true
+    },
+    {
+      "sourceStartSeconds": 1410,
+      "sourceEndSeconds": 1440,
+      "originalWordCount": 34,
+      "secondOpinionWordCount": 15,
+      "agreementF1": 0,
+      "originalMismatchCount": 34,
+      "secondOpinionMismatchCount": 15,
+      "review": "MODEL_AGREEMENT_INVENTORY_ONLY",
+      "notVerifiedActorSpeech": true
+    }
+  ],
+  "proposedTermCorrections": [
+    {
+      "index": 214,
+      "original": "Sataru",
+      "proposed": "Satoru",
+      "clockStart": 164.539,
+      "clockEnd": 165.061,
+      "source": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 219,
+      "original": "Sugaru!",
+      "proposed": "Suguru!",
+      "clockStart": 166.87,
+      "clockEnd": 167.453,
+      "source": "Geto Suguru given name; source episode and Groq context",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 269,
+      "original": "Soman",
+      "proposed": "somen",
+      "clockStart": 186.356,
+      "clockEnd": 186.676,
+      "source": "Somen noodles dish name supported by source context and Groq",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 374,
+      "original": "jujutsu",
+      "proposed": "Jujutsu",
+      "clockStart": 256.068,
+      "clockEnd": 256.569,
+      "source": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 379,
+      "original": "Gaito!",
+      "proposed": "Geto!",
+      "clockStart": 282.157,
+      "clockEnd": 282.717,
+      "source": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 434,
+      "original": "Sataru",
+      "proposed": "Satoru",
+      "clockStart": 307.798,
+      "clockEnd": 308.299,
+      "source": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 454,
+      "original": "Sorcer?",
+      "proposed": "sorcerer?",
+      "clockStart": 319.67,
+      "clockEnd": 320.111,
+      "source": "English sorcerer actor term, check morphology",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 539,
+      "original": "Gato.",
+      "proposed": "Geto.",
+      "clockStart": 358.831,
+      "clockEnd": 359.251,
+      "source": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 624,
+      "original": "Sukumo.",
+      "proposed": "Tsukumo.",
+      "clockStart": 394.648,
+      "clockEnd": 395.188,
+      "source": "Yuki Tsukumo canonical",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 668,
+      "original": "Jiu-Jitsu",
+      "proposed": "Jujutsu",
+      "clockStart": 411.505,
+      "clockEnd": 412.026,
+      "source": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 832,
+      "original": "Zenon.",
+      "proposed": "Zenin.",
+      "clockStart": 471.635,
+      "clockEnd": 472.115,
+      "source": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 875,
+      "original": "Zenon",
+      "proposed": "Zenin",
+      "clockStart": 485.741,
+      "clockEnd": 486.241,
+      "source": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 999,
+      "original": "Jiu-Jitsu",
+      "proposed": "Jujutsu",
+      "clockStart": 530.073,
+      "clockEnd": 530.534,
+      "source": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1011,
+      "original": "Jiu-Jitsu",
+      "proposed": "Jujutsu",
+      "clockStart": 534.957,
+      "clockEnd": 535.397,
+      "source": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1042,
+      "original": "Jiu-Jitsu",
+      "proposed": "Jujutsu",
+      "clockStart": 545.345,
+      "clockEnd": 545.825,
+      "source": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1065,
+      "original": "Jiu-Jitsu",
+      "proposed": "Jujutsu",
+      "clockStart": 553.149,
+      "clockEnd": 553.629,
+      "source": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1080,
+      "original": "non-sourcers.",
+      "proposed": "non-sorcerers.",
+      "clockStart": 560.153,
+      "clockEnd": 561.034,
+      "source": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1081,
+      "original": "Keito.",
+      "proposed": "Geto.",
+      "clockStart": 563.455,
+      "clockEnd": 564.015,
+      "source": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1096,
+      "original": "non-sorcurers",
+      "proposed": "non-sorcerers",
+      "clockStart": 575.801,
+      "clockEnd": 576.741,
+      "source": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1137,
+      "original": "Gaito,",
+      "proposed": "Geto,",
+      "clockStart": 592.831,
+      "clockEnd": 593.351,
+      "source": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1142,
+      "original": "non-sorcercerers?",
+      "proposed": "non-sorcerers?",
+      "clockStart": 594.572,
+      "clockEnd": 595.412,
+      "source": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1150,
+      "original": "Jujutsu's",
+      "proposed": "Jujutsu",
+      "clockStart": 601.792,
+      "clockEnd": 602.232,
+      "source": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1196,
+      "original": "non-sourcers,",
+      "proposed": "non-sorcerers,",
+      "clockStart": 619.277,
+      "clockEnd": 620.177,
+      "source": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1219,
+      "original": "Sorcercerer,",
+      "proposed": "sorcerer,",
+      "clockStart": 626.421,
+      "clockEnd": 626.941,
+      "source": "English sorcerer actor term, check morphology",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1422,
+      "original": "Sataru",
+      "proposed": "Satoru",
+      "clockStart": 730.446,
+      "clockEnd": 730.886,
+      "source": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1445,
+      "original": "Jiu-Jitsu",
+      "proposed": "Jujutsu",
+      "clockStart": 741.53,
+      "clockEnd": 742.07,
+      "source": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1578,
+      "original": "Sougarou",
+      "proposed": "Suguru",
+      "clockStart": 860.347,
+      "clockEnd": 860.788,
+      "source": "Geto Suguru given name; source episode and Groq context",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1628,
+      "original": "Sataru!",
+      "proposed": "Satoru!",
+      "clockStart": 877.073,
+      "clockEnd": 877.693,
+      "source": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1687,
+      "original": "Jiu-Zutsu",
+      "proposed": "Jujutsu",
+      "clockStart": 918.279,
+      "clockEnd": 918.799,
+      "source": "Jujutsu terminology; apostrophe/syntactic phrasing still check",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1739,
+      "original": "Gaito.",
+      "proposed": "Geto.",
+      "clockStart": 936.499,
+      "clockEnd": 936.919,
+      "source": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1750,
+      "original": "Sugeru,",
+      "proposed": "Suguru,",
+      "clockStart": 952.37,
+      "clockEnd": 952.83,
+      "source": "Geto Suguru given name; source episode and Groq context",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1765,
+      "original": "Sataru.",
+      "proposed": "Satoru.",
+      "clockStart": 962.494,
+      "clockEnd": 962.774,
+      "source": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1773,
+      "original": "non-sourcerer?",
+      "proposed": "non-sorcerers?",
+      "clockStart": 964.974,
+      "clockEnd": 965.755,
+      "source": "Canonical Jujutsu world term; singular/plural must be checked in phrase",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1863,
+      "original": "Sataru,",
+      "proposed": "Satoru,",
+      "clockStart": 1001.775,
+      "clockEnd": 1002.356,
+      "source": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1893,
+      "original": "Saturu",
+      "proposed": "Satoru",
+      "clockStart": 1018.25,
+      "clockEnd": 1018.751,
+      "source": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1898,
+      "original": "Saturu",
+      "proposed": "Satoru",
+      "clockStart": 1020.372,
+      "clockEnd": 1020.792,
+      "source": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 2080,
+      "original": "Gaito!",
+      "proposed": "Geto!",
+      "clockStart": 1119.957,
+      "clockEnd": 1120.417,
+      "source": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 2179,
+      "original": "Megami",
+      "proposed": "Megumi",
+      "clockStart": 1175.093,
+      "clockEnd": 1175.494,
+      "source": "Megumi Fushiguro; source-specific character and Groq corroboration",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 2217,
+      "original": "Sorcer",
+      "proposed": "sorcerer",
+      "clockStart": 1194.245,
+      "clockEnd": 1194.605,
+      "source": "English sorcerer actor term, check morphology",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 2220,
+      "original": "Zenon.",
+      "proposed": "Zenin.",
+      "clockStart": 1195.125,
+      "clockEnd": 1195.465,
+      "source": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 2264,
+      "original": "Zenon",
+      "proposed": "Zenin",
+      "clockStart": 1208.871,
+      "clockEnd": 1209.151,
+      "source": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 2294,
+      "original": "Megami,",
+      "proposed": "Megumi,",
+      "clockStart": 1217.858,
+      "clockEnd": 1218.278,
+      "source": "Megumi Fushiguro; source-specific character and Groq corroboration",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 2313,
+      "original": "Zenon",
+      "proposed": "Zenin",
+      "clockStart": 1222.26,
+      "clockEnd": 1222.58,
+      "source": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 2445,
+      "original": "Zenon",
+      "proposed": "Zenin",
+      "clockStart": 1267.013,
+      "clockEnd": 1267.373,
+      "source": "Zenin clan; original family name and character context",
+      "decision": "CONTEXTUAL_EVIDENCE_CANDIDATE_NOT_ACCEPTED"
+    }
+  ],
+  "newlyIdentifiedContextualCorrections": [
+    {
+      "index": 2366,
+      "original": "Zumiki's",
+      "proposed": "Tsumiki's",
+      "source": "Original-English-dub Groq #5958 and original Megumi/Tsumiki scene; P05 must check lexical position",
+      "status": "TEXTUAL_CANDIDATE"
+    },
+    {
+      "index": 2376,
+      "original": "Megami's",
+      "proposed": "Megumi's",
+      "source": "Original-English-dub Groq #5958, Megumi character name; verify grammar/speaker in #6013",
+      "status": "TEXTUAL_CANDIDATE"
+    },
+    {
+      "index": 2462,
+      "original": "As",
+      "proposed": "If",
+      "source": "Original English dub Groq #5958 and scoped original 1259-1288 #5997 agree 'If she can'",
+      "status": "STRONGLY_ASR_CORROBORATED"
+    },
+    {
+      "index": 2481,
+      "original": "of",
+      "proposed": "to",
+      "source": "Exact original-English-dub Groq #5958, scoped small.en #5997 and medium.en #6029 all independently say 'Leave the rest to me' at 1284.59-1284.65",
+      "status": "STRONGLY_ASR_CORROBORATED",
+      "nativeAlignedWordTimeSeconds": [
+        1284.59,
+        1284.65
+      ]
+    },
+    {
+      "index": 2503,
+      "original": "Long",
+      "proposed": "",
+      "source": "Raw original WhisperX 0.09 confidence artifact inside 'Strong long enough'; original whole Groq and scoped #6014 say 'Strong enough' (candidate possible hallucinated token)",
+      "status": "SUPPRESSION_CANDIDATE_NOT_ACCEPTED"
+    },
+    {
+      "index": 1773,
+      "original": "non-sourcerer?",
+      "proposed": "non-sorcerer?",
+      "source": "Singular after 'every' in Geto/Gojo question, both original dub models; don't overcorrect to plural",
+      "status": "STRONGLY_ASR_CORROBORATED"
+    }
+  ],
+  "selectedSourceStoryChecks": [
+    {
+      "highlight": "H01",
+      "originalTimeSeconds": [
+        950,
+        1053
+      ],
+      "rawWordIndexes": [
+        1750,
+        1968
+      ],
+      "risk": "Satoru/Suguru, non-sorcerer normalization, line boundaries and face-cut mismatch",
+      "nativeScopedSourceIssues": [
+        5996,
+        6015
+      ],
+      "frameControlIssue": 6031,
+      "sourceVisualFallbackIssue": 5959
+    },
+    {
+      "highlight": "H02",
+      "originalTimeSeconds": [
+        1178,
+        1298
+      ],
+      "rawWordIndexes": [
+        2182,
+        2509
+      ],
+      "risk": "Megumi/Zenin/Tsumiki, short word overlap, 'Leave the rest to me', trailing preview actor",
+      "nativeScopedSourceIssues": [
+        5997,
+        6013,
+        6014,
+        6029
+      ],
+      "frameControls": [
+        5960,
+        6003,
+        6004
+      ]
+    },
+    {
+      "highlight": "H03",
+      "originalTimeSeconds": [
+        592,
+        653
+      ],
+      "rawWordIndexes": [
+        1137,
+        1284
+      ],
+      "risk": "Name/term normalization, possible duplicate at raw 1141-1142, misrepresenting speculation",
+      "sourceFramesIssue": 5962
+    },
+    {
+      "highlight": "H04",
+      "originalTimeSeconds": [
+        755,
+        840
+      ],
+      "rawWordIndexes": [
+        1463,
+        1577
+      ],
+      "risk": "Conflicting villager/children utterances and omissions, poor original dark imagery",
+      "sourceAudioIssue": 6012,
+      "independentMediumPendingIssue": 6030,
+      "frameControlIssue": 5961
+    }
+  ],
+  "blockingEvidence": [
+    {
+      "classification": "SOURCE_EVIDENCE_OPEN",
+      "timeSeconds": [
+        780,
+        835
+      ],
+      "indexes": [
+        1508,
+        1559
+      ],
+      "issue": 6030,
+      "reason": "Raw 'son Donald ... two to preyed girls' vs original dub Groq 'granddaughter ... pseudoprene girls' are lexically unreliable and may omit cries. Await distinct source-native medium.en evidence and avoid H04 unless repaired."
+    },
+    {
+      "classification": "SOURCE_EVIDENCE_OPEN",
+      "timeSeconds": [
+        0,
+        90
+      ],
+      "indexes": [
+        0,
+        21
+      ],
+      "reason": "Opening OST and ASR hallucinations, no proof of English actor speech. Do not caption as dubbed actor."
+    },
+    {
+      "classification": "SOURCE_EVIDENCE_OPEN",
+      "timeSeconds": [
+        1347,
+        1435
+      ],
+      "indexes": [
+        2563,
+        2646
+      ],
+      "reason": "Credits/OST and preview transcript contamination: distinguish true actor words vs song/preview, do not suppress genuine source dialogue without evidence."
+    },
+    {
+      "classification": "P05_NATIVE_TIMING_LATER",
+      "timeSeconds": [
+        950,
+        1053
+      ],
+      "indexes": [
+        1750,
+        1968
+      ],
+      "reason": "H01 exact speaker coverage and final original-dub caption phrase clocks need P03 acceptance first."
+    },
+    {
+      "classification": "P05_NATIVE_TIMING_LATER",
+      "timeSeconds": [
+        1178,
+        1298
+      ],
+      "indexes": [
+        2182,
+        2509
+      ],
+      "reason": "H02 speaker/cropped face matching and lexical-vs-original exact word clocks need P03 acceptance first."
+    }
+  ],
+  "nextGate": "Complete evidence-backed Pass1 decisions and independent Pass2 across original indexes including credit/actor omissions; compile one source-fingerprinted verification payload and obtain actual Spring READY with zero ambiguities before media.render-repo-file. This document is not a render manifest or a verification submission."
+}
