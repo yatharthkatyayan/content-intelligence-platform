@@ -1,0 +1,31 @@
+{
+  "formatType": "ANIME_MEME",
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E17%20%5BEnglish%20Dub%5D%20%5BFUNi%20WEB-DL%201080p%5D%20%5B0F520D05%5D.mkv",
+  "outputName": "meme-jjk-s02e17-mahoraga-card-declined-square-sdr-bold-r4.mp4",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "captionLines": [
+    "cashier: your card declined",
+    "megumi: WITH THIS TREASURE I SUMMON"
+  ],
+  "captionPosition": "TOP",
+  "captionFontSize": 32,
+  "brandText": "Anime Moment Lab",
+  "clips": [
+    {
+      "sourceStartTimeSeconds": 129.55,
+      "sourceEndTimeSeconds": 131.55,
+      "focusX": 0.5
+    },
+    {
+      "sourceStartTimeSeconds": 193.5,
+      "sourceEndTimeSeconds": 196.3,
+      "focusX": 0.5
+    },
+    {
+      "sourceStartTimeSeconds": 371.05,
+      "sourceEndTimeSeconds": 373.85,
+      "focusX": 0.5
+    }
+  ]
+}
