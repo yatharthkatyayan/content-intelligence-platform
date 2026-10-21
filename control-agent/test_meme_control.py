@@ -132,6 +132,31 @@ class MemeControlTests(unittest.TestCase):
             })
 
     @patch.object(app, "repo_file_json")
+    def test_sound_preview_end_alignment_is_explicit_and_scoped(self, repo_file):
+        payload = {
+            "formatType": "ANIME_MEME_SOUND_PREVIEW",
+            "sourceFileName": "meme-jjk-s02e17-captcha-vs-megumi-square-sdr-bold-r1.mp4",
+            "sourceSha256": "a" * 64,
+            "audioFileName": "High-Cortisol-vs-SnapYT.App.m4a",
+            "audioSha256": "b" * 64,
+            "outputFileName": "meme-jjk-s02e17-captcha-vs-megumi-square-sdr-bold-r1-soundtest-r2.mp4",
+            "startSeconds": 0,
+            "alignmentMode": "END_ALIGNED",
+        }
+        repo_file.return_value = payload
+        call = app.command_to_call("media.meme-sound-preview", {
+            "repoFile": "docs/short-production-runs/meme-tail-r2.json",
+        })
+        self.assertEqual(call.body["alignmentMode"], "END_ALIGNED")
+        self.assertEqual(call.body["startSeconds"], 0)
+        self.assertTrue(call.url.endswith("/api/v1/media/meme/sound-preview"))
+        repo_file.return_value["alignmentMode"] = "LOOP_FOREVER"
+        with self.assertRaisesRegex(ValueError, "alignment mode"):
+            app.command_to_call("media.meme-sound-preview", {
+                "repoFile": "docs/short-production-runs/meme-tail-r2.json",
+            })
+
+    @patch.object(app, "repo_file_json")
     def test_meme_archive_rejects_non_approved_and_extra_args(self, repo_file):
         repo_file.return_value = {"formatType": "ANIME_MEME_ARCHIVE", "ownerApproved": False}
         with self.assertRaises(ValueError):
