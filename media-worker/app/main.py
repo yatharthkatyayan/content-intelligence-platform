@@ -8817,6 +8817,52 @@ def sendai_recap_series_archive():
 
 # Separate no-TTS text-first anime meme experiment. Do not weaken PLAY_SOURCE
 # source-actor-audio/caption invariants for Recaps and Highlights.
+# The local asset inventory is scoped solely to generated/audio/meme.
+# Source files and the owner-approved Batch One releases are never mutated.
+@app.get("/api/v1/media/meme/audio-list")
+def inspect_meme_sound_assets():
+    from .meme_audio_preview import list_meme_audio
+    try:
+        return list_meme_audio(MEDIA_ROOT)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+
+
+class MemeSoundPreviewRequest(BaseModel):
+    formatType: str
+    sourceFileName: str
+    sourceSha256: str
+    audioFileName: str
+    audioSha256: str
+    outputFileName: str
+    startSeconds: float = 0.0
+
+
+@app.post("/api/v1/media/meme/sound-preview")
+def render_meme_sound_on_pilot(request: MemeSoundPreviewRequest):
+    from .meme_audio_preview import render_meme_sound_preview
+    if request.formatType != "ANIME_MEME_SOUND_PREVIEW":
+        raise HTTPException(status_code=400, detail="Invalid sound pilot formatType")
+    try:
+        return render_meme_sound_preview(
+            MEDIA_ROOT,
+            source_file_name=request.sourceFileName,
+            source_sha256=request.sourceSha256,
+            audio_file_name=request.audioFileName,
+            audio_sha256=request.audioSha256,
+            output_file_name=request.outputFileName,
+            start_seconds=request.startSeconds,
+        )
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except (OSError, subprocess.SubprocessError) as error:
+        raise HTTPException(
+            status_code=500, detail=f"Sound pilot failed: {type(error).__name__}"
+        ) from error
+
+
 @app.post("/api/v1/media/render-meme-short")
 def render_anime_meme_short(request: MemeRenderRequest):
     validate_output_name(request.outputName)
