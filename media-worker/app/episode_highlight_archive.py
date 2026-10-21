@@ -95,10 +95,10 @@ def archive_episode_highlights(
             raise ValueError("Full lowercase SHA256 required")
         source = video_root / name
         if source.is_symlink() or not source.is_file():
-            raise FileNotFoundError(f"Missing reviewed Highlight {index}")
+            raise FileNotFoundError(f"Missing reviewed Highlight {number}")
         size = source.stat().st_size
         if _sha(source) != digest:
-            raise ValueError(f"Reviewed Highlight {index} source SHA256 mismatch")
+            raise ValueError(f"Reviewed Highlight {number} source SHA256 mismatch")
         verified.append((number, name, digest, source, size))
 
     dest = generated_root / "highlights" / relative_collection.split("/", 2)[2]
