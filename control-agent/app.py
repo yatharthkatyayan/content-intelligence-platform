@@ -5262,13 +5262,24 @@ def command_to_call(
                 or ".." in repo_path or "\\" in repo_path):
             raise ValueError("Highlight archive accepts only a repository production manifest")
         payload = repo_file_json(repo_path, args.get("ref"))
-        if (not isinstance(payload, dict) or
-                set(payload) != {
-                    "animeTitle", "season", "episode", "sourceContentId",
-                    "collectionRevision", "files"
-                } or
-                not isinstance(payload.get("files"), list)):
+        required_archive = {
+            "animeTitle", "season", "episode", "sourceContentId",
+            "collectionRevision", "files"
+        }
+        if (not isinstance(payload, dict)
+                or set(payload) not in (required_archive,
+                                        required_archive | {"reconcileExactSelection"})
+                or not isinstance(payload.get("files"), list)):
             raise ValueError("Highlight archive requires exact vetted collection manifest")
+        if "reconcileExactSelection" in payload:
+            if (payload["reconcileExactSelection"] is not True
+                    or payload.get("animeTitle") != "JJK"
+                    or payload.get("season") != 2
+                    or payload.get("episode") != 4
+                    or payload.get("sourceContentId") != 89
+                    or [x.get("highlightNumber") for x in payload["files"]
+                        if isinstance(x, dict)] != [1, 2, 3, 4]):
+                raise ValueError("Exact reconciliation requires owner-selected Episode04 all four")
         return HttpCall(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/episode-highlight/archive",
