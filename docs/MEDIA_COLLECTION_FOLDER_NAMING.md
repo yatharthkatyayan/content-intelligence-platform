@@ -2,6 +2,26 @@
 
 **Effective:** 2026-10-18. **Owner:** Content Platform shared media finishing/archiving. **Status:** Required for all FUTURE recaps and highlights, and the source119 Sendai recap collection. This is a folder-only standard, not a file rename or new creative edit.
 
+## Owner-approved meme Batch One (2026-10-21)
+
+**PotentialMan Editz Batch One** is the first intended posting group of **ten** reviewed new meme Shorts, approved by the owner after P06. Keep the original meme-type categorization nested inside the batch:
+
+```text
+generated/memes/Batch One/
+  Minor Inconvenience/
+  Workplace Reactions/
+  Clone Army/
+  Skill Issue/
+  Broke Sorcerer/
+  Security Failure/
+  Do Not Disturb/
+  Anime Comebacks/
+  Main Character Energy/
+  Overkill/
+```
+
+Each subfolder contains its **one selected reviewed MP4 revision** and a hash/provenance JSON manifest, without any file changes or repeated encoding. The ordered publishing cohort (01–10, exact SHA-256 files) is recorded in `docs/short-production-runs/2026-10-21-potentialman-batch-one-release-index.json`. Future cohorts use `generated/memes/{Batch Name}/{Meme Type}/` only when the owner names one. Existing owner-accepted Mahoraga cashier r7 at `generated/memes/Minor Inconvenience/` remains untouched and is **not counted in Batch One**. Legacy single unbatched `generated/memes/{Meme Type}/` stays supported. Meme folders are **not** episode-named. No dual release copy in `generated/final/`; preserve immutable `generated/videos/` working originals. Batch release readiness does not authorize publishing, scheduling, adding sound, or presume copyright/reused-content clearance.
+
 ## 2026-10-21 owner rule: one format, one release collection (supersedes older final-folder duplication)
 
 **Recaps and Highlights have exactly one episode-based release folder each; owner-approved Memes have one additional, meme-type-based release folder:**
