@@ -51,6 +51,8 @@ from .whisperx_transcriber import (
 )
 from .cc_alignment_cues import select_caption_candidate_segments
 
+from .meme_short_renderer import MemeRenderRequest, render_meme_short
+
 from .dub_transcriber import (
     is_empty_timed_words_error,
     source_fingerprint,
@@ -8755,6 +8757,21 @@ def sendai_recap_series_archive():
 
 # Creative rendering endpoint
 # ============================================================
+
+# Separate no-TTS text-first anime meme experiment. Do not weaken PLAY_SOURCE
+# source-actor-audio/caption invariants for Recaps and Highlights.
+@app.post("/api/v1/media/render-meme-short")
+def render_anime_meme_short(request: MemeRenderRequest):
+    validate_output_name(request.outputName)
+    return render_meme_short(
+        request,
+        resolve_source=resolve_creative_video_source,
+        run_command=run_command,
+        work_root=SOURCE_DIR,
+        video_root=VIDEO_DIR,
+        grade_filter=PICTURE_GRADE_FILTERS["PREMIUM_SDR_BOLD"],
+    )
+
 
 @app.post(
     "/api/v1/media/render-creative",
