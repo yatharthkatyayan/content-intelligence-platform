@@ -71,6 +71,32 @@ class MemeControlTests(unittest.TestCase):
         self.assertNotIn("formatType", call.body)
 
     @patch.object(app, "repo_file_json")
+    def test_batch_one_archive_requires_manifest_and_preserves_category(self, repo_file):
+        repo_file.return_value = {
+            "formatType": "ANIME_MEME_ARCHIVE",
+            "memeType": "Skill Issue",
+            "batchName": "Batch One",
+            "memeId": "M-POT-20261021-04",
+            "familyId": "JJK-GOJO-READ-A-BOOK",
+            "collectionRevision": "batch-one-04-r1-20261021",
+            "sourceFileName": "meme-jjk-s02e02-gojo-math-read-a-book-square-sdr-bold-r1.mp4",
+            "expectedSha256": "a" * 64,
+            "renderPlanRepoFile": "docs/short-production-runs/meme04.json",
+            "ownerApproved": True,
+        }
+        call = app.command_to_call("media.meme-archive", {
+            "repoFile": "docs/short-production-runs/batchone04.json",
+        })
+        self.assertEqual(call.body["batchName"], "Batch One")
+        self.assertEqual(call.body["memeType"], "Skill Issue")
+        self.assertTrue(call.url.endswith("/api/v1/media/meme/archive"))
+        repo_file.return_value["batchFolderPath"] = "C:\\unsafe"
+        with self.assertRaises(ValueError):
+            app.command_to_call("media.meme-archive", {
+                "repoFile": "docs/short-production-runs/batchone04.json",
+            })
+
+    @patch.object(app, "repo_file_json")
     def test_meme_archive_rejects_non_approved_and_extra_args(self, repo_file):
         repo_file.return_value = {"formatType": "ANIME_MEME_ARCHIVE", "ownerApproved": False}
         with self.assertRaises(ValueError):
