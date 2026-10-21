@@ -96,7 +96,7 @@ def write_meme_ass(output: Path, request: MemeRenderRequest, runtime: float) -> 
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
         f"Dialogue: 0,0:00:00.00,{end},Meme,,0,0,0,,{joke}\n"
-        (f"Dialogue: 1,0:00:00.00,{end},Brand,,0,0,0,,{request.brandText}\n" if request.watermarkImageId is None else "")
+        + (f"Dialogue: 1,0:00:00.00,{end},Brand,,0,0,0,,{request.brandText}\n" if request.watermarkImageId is None else "")
     )
     output.write_text(ass, encoding="utf-8")
 
