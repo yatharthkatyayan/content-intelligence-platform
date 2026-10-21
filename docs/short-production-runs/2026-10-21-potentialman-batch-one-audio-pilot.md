@@ -53,3 +53,13 @@ Other 2026 anime edit track mentions from secondary reporting (weak direct-video
 - User needs only review the trial MP4 locally and decide audio fit; then either explicitly approve a future sound-on release revision or retain original audio-free master for YouTube in-app Add sound.
 
 **Status:** COMPLETE for the requested first local audio-on pilot and host technical QA. Publishing decisions and rights confirmation remain open, not infrastructure blockers.
+
+## 2026-10-21 owner correction — use the viral audio tail, ending in sync with video
+
+The owner reviewed the first sound-on file and explicitly chose the **trending audio section around 9 seconds**, not the soundtrack beginning. Audio **and video must end at the same moment**, so select audio in-point as `audioDuration - videoDuration`. This is a timing correction to *one review-only sound test*, not authorization to alter the ten accepted Batch One releases.
+
+The previously host-inspected inputs are: audio `High-Cortisol-vs-SnapYT.App.m4a`, duration **15.581 s**, SHA `ceaf6328d54d556e801e2c70396cec8e5f18d6ea28434df030b7f42d3f368d4a`, and Megumi CAPTCHA silent master **7.132125 s** (review metadata rounded 7.132), SHA `779fd9bd15d81ca597f44c9c7e17fce3d8be6dab488aa7bdf611055985aff27b`. End alignment yields nominal `startSeconds = 15.581 - 7.132125 = 8.448875 s` (about **8.449 s**). The 9.0-second song moment will occur approximately **0.551 s into the video**. The exact in-point must be computed from fresh host FFprobe durations at mux time, not hardcoded. **Use audio through its natural end** (no artificial end fade for the end-aligned mode and no looping). Preserve the old manual-start r1 output as immutable comparison.
+
+Implementation/acceptance: add backward-compatible `alignmentMode: "END_ALIGNED"` alongside legacy `MANUAL_START` to the SHA-pinned `ANIME_MEME_SOUND_PREVIEW` schema/worker; allow a new safe `-soundtest-r2.mp4` filename and sidecar. Guard unsafe names/short soundtrack. Add regression assertions for calculated start, no audio loop, no fade, copied H264 video and no overwrite; guarded deploy and real Windows-host HTTP200 mux + independent media metadata and loudness + visual frame QA. The existing ten `generated/memes/Batch One/` releases and first r1 soundtest must stay untouched.
+
+**Status at owner instruction:** requested, not yet rendered; update this ledger with actual revised output/hashes/QA, or terminal blocker evidence. Do not claim success from arithmetic alone.
