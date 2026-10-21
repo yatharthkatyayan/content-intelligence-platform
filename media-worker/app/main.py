@@ -8722,6 +8722,61 @@ def archive_verified_episode_highlights(request: EpisodeHighlightArchiveRequest)
         ) from error
 
 
+# Owner-accepted anime Meme masters archive by COMEDY TYPE, not episode.
+# Exact immutable source MP4 from generated/videos/ only; no re-encode/YouTube.
+class MemeArchiveRequest(BaseModel):
+    memeType: str = Field(min_length=3, max_length=60)
+    memeId: str = Field(min_length=3, max_length=96)
+    familyId: str = Field(min_length=3, max_length=96)
+    collectionRevision: str = Field(min_length=3, max_length=64)
+    sourceFileName: str = Field(min_length=9, max_length=200)
+    expectedSha256: str = Field(min_length=64, max_length=64)
+    renderPlanRepoFile: str = Field(min_length=30, max_length=240)
+    ownerApproved: bool
+
+
+@app.post("/api/v1/media/meme/archive")
+def archive_owner_approved_meme(request: MemeArchiveRequest):
+    from .meme_collection_archive import archive_approved_meme
+
+    task_type = "VISUAL_FINISH_MASTER"
+    task_id, started_at = start_media_task(
+        task_type,
+        source=request.sourceFileName,
+        operation="copy-owner-approved-meme-to-sole-comedy-type-collection",
+        memeType=request.memeType,
+    )
+    try:
+        result = archive_approved_meme(
+            VIDEO_DIR, MEDIA_ROOT,
+            meme_type=request.memeType,
+            meme_id=request.memeId,
+            family_id=request.familyId,
+            collection_revision=request.collectionRevision,
+            source_file_name=request.sourceFileName,
+            expected_sha256=request.expectedSha256,
+            render_plan_repo_file=request.renderPlanRepoFile,
+            owner_approved=request.ownerApproved,
+        )
+        complete_media_task(
+            task_id, task_type, started_at,
+            outputDirectory=result["collectionDirectory"],
+            sha256=result["sha256"],
+            manifestSha256=result["manifestSha256"],
+        )
+        return result
+    except Exception as error:
+        fail_media_task(task_id, task_type, started_at, error)
+        if isinstance(error, FileNotFoundError):
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        if isinstance(error, ValueError):
+            raise HTTPException(status_code=409, detail=str(error)) from error
+        raise HTTPException(
+            status_code=500,
+            detail=f"Meme archive failed: {type(error).__name__}",
+        ) from error
+
+
 # No media processing or YouTube side effects: exact six already-accepted
 # Sendai recap MP4s copied to host-visible generated/recaps/source119-sendai-r2.
 @app.post("/api/v1/media/sendai-recap-series-archive")
