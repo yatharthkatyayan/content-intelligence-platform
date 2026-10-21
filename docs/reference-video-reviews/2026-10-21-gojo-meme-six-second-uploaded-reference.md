@@ -1,5 +1,8 @@
 # Reference-video audit — Gojo 五条 ~6-second anime-text memes (two user-uploaded clips)
 
+> **2026-10-21 OWNER DECISION (SUPERSEDES BELOW 9:16 PROPOSAL):** The new MEME output uses **native 1080×1080 square, full-bleed source-aware crop, and the existing global `PREMIUM_SDR_BOLD` color grade**, *not* vertical 9:16. Test and eventual publication use a **separate new YouTube channel**, NOT Anime Moment Labs; no new channel exists/was connected or published by this documentation update. Canonical [owner-locked creative and YouTube monetization pilot contract](../ANIME_MEME_SHORTS_SEPARATE_CHANNEL_EXPERIMENT_2026-10-21.md). Retain the initial 9:16 in the historical observation below only as the superseded proposal/reference-source geometry.
+
+
 **Date:** 2026-10-21. **Status:** Direct reference inspection completed; **new distinct MEME format hypothesis, not an approved render/publishing instruction**. Historical active branch checked: `feature/engagement-bait-cross-episode-render` after comparison with stale `main` and `feature/amv-cinematic-camera-montage-20261020`. Read existing `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, `docs/PHASE_RULES/INDEX.md`, [viral-format portfolio](../ANIME_MOMENT_LAB_VIRAL_FORMAT_STRATEGY_2026-10-20.md), [engagement-bait baseline](../ENGAGEMENT_BAIT_BASELINE.md) and [Black Flash actual-video study](2026-10-20-the-black-flash-160s-pacing-and-editorial-rhythm.md). **Unlike the prior 160.341-second AMV, these uploads are deliberately tiny, music-backed TEXT-DRIVEN MEMES. Do not classify them as AMV Highlights or overwrite existing Recap/Highlight AMV standards.**
 
 ## Owner-provided source and evidence bounds
