@@ -1,0 +1,89 @@
+{
+  "batchId": "POTENTIALMAN-BATCH-ONE-20261021-AUDIO",
+  "mode": "DETERMINISTIC_BALANCED_ROTATION",
+  "sourceIndexRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-release-index.json",
+  "audioInventorySourceIssue": 5913,
+  "sourceAudioRights": "UNVERIFIED_FOR_DISTRIBUTION",
+  "selected": [
+    {
+      "n": 1,
+      "audio": "High-Cortisol-vs-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e17-captcha-vs-megumi-square-sdr-bold-r1-soundtest-r2.mp4",
+      "duration": 7.132,
+      "expectedAudioStartApprox": 8.449,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-01.json"
+    },
+    {
+      "n": 2,
+      "audio": "Must-Be-Plot-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e01-utahime-hr-report-square-sdr-bold-r1-soundtest-r2.mp4",
+      "duration": 6.006,
+      "expectedAudioStartApprox": 0.96,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-02.json"
+    },
+    {
+      "n": 3,
+      "audio": "Why-Mei-Mei-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e02-spam-accounts-clone-army-square-sdr-bold-r2-soundtest-r2.mp4",
+      "duration": 6.924,
+      "expectedAudioStartApprox": 0.39,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-03.json"
+    },
+    {
+      "n": 4,
+      "audio": "Naoya-Was-Right-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e02-gojo-math-read-a-book-square-sdr-bold-r1-soundtest-r2.mp4",
+      "duration": 7.424,
+      "expectedAudioStartApprox": 0.448,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-04.json"
+    },
+    {
+      "n": 5,
+      "audio": "May-Kindjaku-Save-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e02-toji-rent-bounty-square-sdr-bold-r2-soundtest-r2.mp4",
+      "duration": 7.007,
+      "expectedAudioStartApprox": 0.818,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-05.json"
+    },
+    {
+      "n": 6,
+      "audio": "High-Cortisol-vs-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e03-toji-two-factor-security-square-sdr-bold-r1-soundtest-r2.mp4",
+      "duration": 7.174,
+      "expectedAudioStartApprox": 8.407,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-06.json"
+    },
+    {
+      "n": 7,
+      "audio": "Naoya-Was-Right-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e03-infinity-do-not-disturb-square-sdr-bold-r1-soundtest-r2.mp4",
+      "duration": 7.132,
+      "expectedAudioStartApprox": 0.74,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-07.json"
+    },
+    {
+      "n": 8,
+      "audio": "Theyre-More-Mannered-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e04-gojo-logged-back-in-square-sdr-bold-r2-soundtest-r2.mp4",
+      "duration": 6.215,
+      "expectedAudioStartApprox": 0.542,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-08.json"
+    },
+    {
+      "n": 9,
+      "audio": "May-Kindjaku-Save-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e04-gojo-one-typo-honored-square-sdr-bold-r1-soundtest-r2.mp4",
+      "duration": 7.341,
+      "expectedAudioStartApprox": 0.484,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-09.json"
+    },
+    {
+      "n": 10,
+      "audio": "Must-Be-Plot-SnapYT.App.m4a",
+      "file": "meme-jjk-s02e04-hollow-purple-mosquito-square-sdr-bold-r2-soundtest-r2.mp4",
+      "duration": 6.215,
+      "expectedAudioStartApprox": 0.751,
+      "manifest": "docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-10.json"
+    }
+  ]
+}
