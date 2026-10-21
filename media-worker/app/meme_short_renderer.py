@@ -11,6 +11,9 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Literal
 
+
+POTENTIALMAN_IMAGE_WATERMARK = (Path(__file__).resolve().parent / "assets" / "potentialman_editz_megumi_manga_watermark_300.png")
+
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, model_validator
 
@@ -36,7 +39,9 @@ class MemeRenderRequest(BaseModel):
     captionLines: list[str] = Field(min_length=1, max_length=4)
     captionPosition: Literal["TOP", "CENTER", "BOTTOM"] = "TOP"
     captionFontSize: int = Field(default=40, ge=30, le=54)
-    brandText: Literal["Anime Moment Lab"] = "Anime Moment Lab"
+    brandText: Literal["Anime Moment Lab", "PotentialMan Editz"] = "Anime Moment Lab"
+    watermarkImageId: Literal["POTENTIALMAN_EDITZ_MEGUMI_MANGA"] | None = None
+    watermarkPosition: Literal["BOTTOM_CENTER"] = "BOTTOM_CENTER"
     renderProfile: Literal["NATIVE_SQUARE_1080_CAS018"] = "NATIVE_SQUARE_1080_CAS018"
     pictureGrade: Literal["PREMIUM_SDR_BOLD"] = "PREMIUM_SDR_BOLD"
 
@@ -49,6 +54,8 @@ class MemeRenderRequest(BaseModel):
         total = sum(c.sourceEndTimeSeconds - c.sourceStartTimeSeconds for c in self.clips)
         if not 5.0 <= total <= 9.0:
             raise ValueError("Meme prototype runtime must be 5–9 seconds")
+        if self.watermarkImageId is not None and self.brandText != "PotentialMan Editz":
+            raise ValueError("Selected Megumi watermark belongs to PotentialMan Editz")
         if sum(len(x.strip()) for x in self.captionLines) > 145:
             raise ValueError("Meme caption is too long for a short visual gag")
         for line in self.captionLines:
@@ -79,7 +86,7 @@ def write_meme_ass(output: Path, request: MemeRenderRequest, runtime: float) -> 
         "Alignment, MarginL, MarginR, MarginV, Encoding\n"
         f"Style: Meme,DejaVu Sans,{request.captionFontSize},"
         "&H00FFFFFF,&H00FFFFFF,&H00000000,&H66000000,"
-        f"-1,0,0,0,100,100,0,0,1,3.0,1.0,{alignment},75,75,{margin_y},1\n"
+        f"-1,0,0,0,100,100,0,0,1,3.0,2.6,{alignment},75,75,{margin_y},1\n"
         # Soft, semi-transparent corner watermark: not a second meme caption.
         # ASS primary alpha &H70 = approximately 56% visible (0 opaque, FF clear).
         # Keep provenance in the project ledger rather than obscuring other creators.
@@ -89,7 +96,7 @@ def write_meme_ass(output: Path, request: MemeRenderRequest, runtime: float) -> 
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
         f"Dialogue: 0,0:00:00.00,{end},Meme,,0,0,0,,{joke}\n"
-        f"Dialogue: 1,0:00:00.00,{end},Brand,,0,0,0,,{request.brandText}\n"
+        (f"Dialogue: 1,0:00:00.00,{end},Brand,,0,0,0,,{request.brandText}\n" if request.watermarkImageId is None else "")
     )
     output.write_text(ass, encoding="utf-8")
 
@@ -155,16 +162,38 @@ def render_meme_short(
         caption_path = folder / "meme.ass"
         write_meme_ass(caption_path, request, duration)
         staged = folder / "finished.mp4"
-        run_command(
-            ["ffmpeg", "-hide_banner", "-nostdin", "-y",
-             "-i", str(silent),
-             "-vf", f"ass={caption_path.as_posix()},format=yuv420p",
-             "-an", "-t", f"{duration:.4f}",
-             "-r", "24000/1001", "-c:v", "libx264",
-             "-preset", "veryfast", "-crf", "18",
-             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(staged)],
-            "FINALIZE SILENT ANIME MEME VIDEO WITH SMALL CAPTION AND BRAND",
-        )
+        if request.watermarkImageId is not None:
+            # Use the owner-selected, source-controlled transparent Megumi image.
+            # Square crop is done on real VIDEO before this overlay, never fit/blur.
+            if not POTENTIALMAN_IMAGE_WATERMARK.is_file():
+                raise HTTPException(status_code=500, detail="Selected image watermark not bundled")
+            filter_graph = (
+                f"[0:v]ass={caption_path.as_posix()},format=rgba[base];"
+                "[1:v]format=rgba,colorchannelmixer=aa=0.60[mark];"
+                "[base][mark]overlay=x=(W-w)/2:y=H-h-35:format=auto,"
+                "format=yuv420p[v]"
+            )
+            cmd = [
+                "ffmpeg", "-hide_banner", "-nostdin", "-y",
+                "-i", str(silent), "-loop", "1",
+                "-i", str(POTENTIALMAN_IMAGE_WATERMARK),
+                "-filter_complex", filter_graph, "-map", "[v]",
+                "-an", "-t", f"{duration:.4f}",
+                "-r", "24000/1001", "-c:v", "libx264",
+                "-preset", "veryfast", "-crf", "18",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(staged),
+            ]
+        else:
+            cmd = [
+                "ffmpeg", "-hide_banner", "-nostdin", "-y",
+                "-i", str(silent),
+                "-vf", f"ass={caption_path.as_posix()},format=yuv420p",
+                "-an", "-t", f"{duration:.4f}",
+                "-r", "24000/1001", "-c:v", "libx264",
+                "-preset", "veryfast", "-crf", "18",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(staged),
+            ]
+        run_command(cmd, "FINALIZE SILENT ANIME MEME VIDEO WITH SMALL CAPTION AND BRAND")
         if target.exists():
             raise HTTPException(status_code=409, detail="Meme revision already exists")
         os.replace(staged, target)
@@ -178,5 +207,8 @@ def render_meme_short(
         "sourceAudio": "MUTED",
         "caption": f"SMALL_{request.captionPosition}",
         "brand": request.brandText,
+        "watermarkImageId": request.watermarkImageId,
+        "watermarkPosition": request.watermarkPosition if request.watermarkImageId else None,
+        "squareFillMode": "SOURCE_CROP_FULL_BLEED_NO_BLUR",
         "status": "RENDERED_LOCAL_REVIEW_NOT_PUBLISH_READY",
     }
