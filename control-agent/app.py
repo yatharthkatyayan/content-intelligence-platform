@@ -239,6 +239,7 @@ MUTATING_ACTIONS = {
     "media.stickman-hero-art.render",
     "media.render-repo-file",
     "media.render-meme-repo-file",
+    "media.meme-sound-preview",
     "recap.series.register",
     "publication.prepare",
     "publication.review-metadata",
@@ -5343,6 +5344,34 @@ def command_to_call(
                 f"{MEDIA_WORKER_BASE_URL}"
                 "/api/v1/media/visual-finish-master"
             ),
+            payload,
+        )
+
+    if action == "media.meme-audio-list":
+        if args:
+            raise ValueError("Meme audio inventory takes no path or other arguments")
+        return HttpCall(
+            "GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/meme/audio-list",
+        )
+
+    if action == "media.meme-sound-preview":
+        if set(args) - {"repoFile", "ref"}:
+            raise ValueError("Meme soundtrack pilot accepts only repoFile/ref")
+        repo_path = required_text(args, "repoFile")
+        if (not repo_path.startswith("docs/short-production-runs/")
+                or not repo_path.endswith(".json")
+                or ".." in repo_path or "\\" in repo_path):
+            raise ValueError("Unsafe meme sound pilot repo path")
+        payload = repo_file_json(repo_path, args.get("ref"))
+        required = {
+            "formatType", "sourceFileName", "sourceSha256", "audioFileName",
+            "audioSha256", "outputFileName", "startSeconds",
+        }
+        if (not isinstance(payload, dict) or set(payload) != required
+                or payload["formatType"] != "ANIME_MEME_SOUND_PREVIEW"):
+            raise ValueError("Sound pilot requires exact vetted repo JSON")
+        return HttpCall(
+            "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/meme/sound-preview",
             payload,
         )
 
