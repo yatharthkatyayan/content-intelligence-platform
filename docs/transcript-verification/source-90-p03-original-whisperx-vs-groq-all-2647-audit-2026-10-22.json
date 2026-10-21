@@ -1,0 +1,2948 @@
+{
+  "schema": "source90-p03-original-dub-two-model-inventory-v1",
+  "status": "RESEARCH_DIAGNOSTIC_ONLY_NOT_PASS1_NOT_PASS2_NOT_VERIFIED",
+  "date": "2026-10-22",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+  "configFingerprint": "b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df",
+  "originalIndexedWordCount": 2647,
+  "groqSecondOpinionWordCount": 2602,
+  "sourceEvidence": {
+    "whisperIssue": 5956,
+    "groqIssue": 5958
+  },
+  "method": "Time-bucketed 30s longest exact-normalized word-subsequence comparator. Lists unmatched words/omissions and time offsets; disagreements are NOT automatically actor errors and local ASR clocks are not rewritten. Timestamp bucket edges can create artificial mismatches; correct later using adjacent window context. NO direct ChatGPT audio audition.",
+  "windows": [
+    {
+      "startSeconds": 0,
+      "endSeconds": 30,
+      "whisperWordCount": 7,
+      "groqWordCount": 8,
+      "exactNormalizedLcsCount": 0,
+      "agreementF1": 0,
+      "whisperUnmatched": [
+        {
+          "i": 0,
+          "t": 9.998,
+          "w": "There's"
+        },
+        {
+          "i": 1,
+          "t": 10.438,
+          "w": "no-many-more-more-to-do-one-one-court-one-cone-cone-cone-cone-cone-one-one-one-court-one-one-court-nolly-noffert..."
+        },
+        {
+          "i": 2,
+          "t": 19.664,
+          "w": "Aesphalte,"
+        },
+        {
+          "i": 3,
+          "t": 20.445,
+          "w": "semi-scivrule,"
+        },
+        {
+          "i": 4,
+          "t": 21.365,
+          "w": "and..."
+        },
+        {
+          "i": 5,
+          "t": 22.606,
+          "w": "...thisphalphal..."
+        },
+        {
+          "i": 6,
+          "t": 24.007,
+          "w": "...this"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 22.42,
+          "w": "アスファルト"
+        },
+        {
+          "t": 23.54,
+          "w": "セミシフルを反射して"
+        },
+        {
+          "t": 26.76,
+          "w": "I"
+        },
+        {
+          "t": 27.66,
+          "w": "can't"
+        },
+        {
+          "t": 28.12,
+          "w": "hear"
+        },
+        {
+          "t": 28.14,
+          "w": "the"
+        },
+        {
+          "t": 28.7,
+          "w": "silence"
+        },
+        {
+          "t": 29.38,
+          "w": "of"
+        }
+      ]
+    },
+    {
+      "startSeconds": 30,
+      "endSeconds": 60,
+      "whisperWordCount": 15,
+      "groqWordCount": 32,
+      "exactNormalizedLcsCount": 3,
+      "agreementF1": 0.1277,
+      "whisperUnmatched": [
+        {
+          "i": 7,
+          "t": 35.234,
+          "w": "I"
+        },
+        {
+          "i": 8,
+          "t": 35.274,
+          "w": "know-as-er-book-to-tigued,"
+        },
+        {
+          "i": 11,
+          "t": 37.676,
+          "w": "what"
+        },
+        {
+          "i": 12,
+          "t": 37.936,
+          "w": "I'm"
+        },
+        {
+          "i": 13,
+          "t": 38.256,
+          "w": "gonna'n'n'n'n'n'n'n'n'n'n'n'n'n'n'"
+        },
+        {
+          "i": 14,
+          "t": 40.137,
+          "w": "still'n'n'n'n'n'n''n''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
+        },
+        {
+          "i": 15,
+          "t": 57.394,
+          "w": "Thank"
+        },
+        {
+          "i": 17,
+          "t": 57.774,
+          "w": "very"
+        },
+        {
+          "i": 18,
+          "t": 58.155,
+          "w": "much"
+        },
+        {
+          "i": 19,
+          "t": 58.575,
+          "w": "to"
+        },
+        {
+          "i": 20,
+          "t": 58.976,
+          "w": "go"
+        },
+        {
+          "i": 21,
+          "t": 59.356,
+          "w": "back."
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 30.34,
+          "w": "anymore"
+        },
+        {
+          "t": 33.46,
+          "w": "Even"
+        },
+        {
+          "t": 34.7,
+          "w": "if"
+        },
+        {
+          "t": 34.72,
+          "w": "I"
+        },
+        {
+          "t": 35.74,
+          "w": "the"
+        },
+        {
+          "t": 37.06,
+          "w": "smell"
+        },
+        {
+          "t": 37.08,
+          "w": "of"
+        },
+        {
+          "t": 39.62,
+          "w": "that's"
+        },
+        {
+          "t": 39.64,
+          "w": "different"
+        },
+        {
+          "t": 39.66,
+          "w": "from"
+        },
+        {
+          "t": 40.02,
+          "w": "me"
+        },
+        {
+          "t": 41.24,
+          "w": "I've"
+        },
+        {
+          "t": 41.32,
+          "w": "forgotten"
+        },
+        {
+          "t": 42.12,
+          "w": "you,"
+        },
+        {
+          "t": 43.08,
+          "w": "I'm"
+        },
+        {
+          "t": 45.56,
+          "w": "still"
+        },
+        {
+          "t": 45.58,
+          "w": "there"
+        },
+        {
+          "t": 47.8,
+          "w": "Even"
+        },
+        {
+          "t": 47.82,
+          "w": "now,"
+        },
+        {
+          "t": 48.74,
+          "w": "the"
+        },
+        {
+          "t": 48.76,
+          "w": "blue"
+        },
+        {
+          "t": 48.96,
+          "w": "is"
+        },
+        {
+          "t": 49.24,
+          "w": "still"
+        },
+        {
+          "t": 49.26,
+          "w": "alive"
+        },
+        {
+          "t": 53.76,
+          "w": "Don't"
+        },
+        {
+          "t": 54.34,
+          "w": "know"
+        },
+        {
+          "t": 55.26,
+          "w": "Oh"
+        },
+        {
+          "t": 57.26,
+          "w": "Oh"
+        },
+        {
+          "t": 59.26,
+          "w": "Oh"
+        }
+      ]
+    },
+    {
+      "startSeconds": 60,
+      "endSeconds": 90,
+      "whisperWordCount": 0,
+      "groqWordCount": 19,
+      "exactNormalizedLcsCount": 0,
+      "agreementF1": 0,
+      "whisperUnmatched": [],
+      "groqUnmatched": [
+        {
+          "t": 61.26,
+          "w": "Oh"
+        },
+        {
+          "t": 63.38,
+          "w": "Oh"
+        },
+        {
+          "t": 65.26,
+          "w": "Oh"
+        },
+        {
+          "t": 67.4,
+          "w": "Oh"
+        },
+        {
+          "t": 69.26,
+          "w": "Oh"
+        },
+        {
+          "t": 71.26,
+          "w": "Oh"
+        },
+        {
+          "t": 73.26,
+          "w": "Oh"
+        },
+        {
+          "t": 75.26,
+          "w": "Oh"
+        },
+        {
+          "t": 77.26,
+          "w": "Oh"
+        },
+        {
+          "t": 79.26,
+          "w": "Oh"
+        },
+        {
+          "t": 81.76,
+          "w": "I"
+        },
+        {
+          "t": 82.32,
+          "w": "want"
+        },
+        {
+          "t": 82.58,
+          "w": "to"
+        },
+        {
+          "t": 82.98,
+          "w": "be"
+        },
+        {
+          "t": 83.8,
+          "w": "the"
+        },
+        {
+          "t": 84.3,
+          "w": "king"
+        },
+        {
+          "t": 84.94,
+          "w": "of"
+        },
+        {
+          "t": 85.56,
+          "w": "the"
+        },
+        {
+          "t": 85.78,
+          "w": "world"
+        }
+      ]
+    },
+    {
+      "startSeconds": 90,
+      "endSeconds": 120,
+      "whisperWordCount": 61,
+      "groqWordCount": 29,
+      "exactNormalizedLcsCount": 29,
+      "agreementF1": 0.6444,
+      "whisperUnmatched": [
+        {
+          "i": 22,
+          "t": 93.17,
+          "w": "Here"
+        },
+        {
+          "i": 23,
+          "t": 93.37,
+          "w": "we"
+        },
+        {
+          "i": 24,
+          "t": 93.49,
+          "w": "go!"
+        },
+        {
+          "i": 25,
+          "t": 99.993,
+          "w": "Yeah,"
+        },
+        {
+          "i": 26,
+          "t": 100.693,
+          "w": "that"
+        },
+        {
+          "i": 27,
+          "t": 100.873,
+          "w": "worked"
+        },
+        {
+          "i": 28,
+          "t": 101.133,
+          "w": "well."
+        },
+        {
+          "i": 29,
+          "t": 102.814,
+          "w": "What"
+        },
+        {
+          "i": 30,
+          "t": 103.034,
+          "w": "the"
+        },
+        {
+          "i": 31,
+          "t": 103.174,
+          "w": "heck"
+        },
+        {
+          "i": 32,
+          "t": 103.374,
+          "w": "was"
+        },
+        {
+          "i": 33,
+          "t": 103.554,
+          "w": "that?"
+        },
+        {
+          "i": 34,
+          "t": 104.575,
+          "w": "Auto"
+        },
+        {
+          "i": 35,
+          "t": 104.855,
+          "w": "selection"
+        },
+        {
+          "i": 36,
+          "t": 105.295,
+          "w": "of"
+        },
+        {
+          "i": 37,
+          "t": 105.395,
+          "w": "targets"
+        },
+        {
+          "i": 38,
+          "t": 105.795,
+          "w": "for"
+        },
+        {
+          "i": 39,
+          "t": 105.916,
+          "w": "Jujutsu"
+        },
+        {
+          "i": 40,
+          "t": 106.416,
+          "w": "technique?"
+        },
+        {
+          "i": 41,
+          "t": 107.256,
+          "w": "Yeah,"
+        },
+        {
+          "i": 42,
+          "t": 108.062,
+          "w": "Though"
+        },
+        {
+          "i": 43,
+          "t": 108.297,
+          "w": "to"
+        },
+        {
+          "i": 44,
+          "t": 108.377,
+          "w": "be"
+        },
+        {
+          "i": 45,
+          "t": 108.522,
+          "w": "more"
+        },
+        {
+          "i": 46,
+          "t": 108.697,
+          "w": "precise,"
+        },
+        {
+          "i": 47,
+          "t": 109.497,
+          "w": "I'm"
+        },
+        {
+          "i": 48,
+          "t": 109.643,
+          "w": "the"
+        },
+        {
+          "i": 49,
+          "t": 109.777,
+          "w": "target"
+        },
+        {
+          "i": 50,
+          "t": 110.117,
+          "w": "for"
+        },
+        {
+          "i": 51,
+          "t": 110.243,
+          "w": "the"
+        },
+        {
+          "i": 52,
+          "t": 110.423,
+          "w": "auto"
+        },
+        {
+          "i": 53,
+          "t": 110.663,
+          "w": "technique."
+        }
+      ],
+      "groqUnmatched": []
+    },
+    {
+      "startSeconds": 120,
+      "endSeconds": 150,
+      "whisperWordCount": 90,
+      "groqWordCount": 91,
+      "exactNormalizedLcsCount": 87,
+      "agreementF1": 0.9613,
+      "whisperUnmatched": [
+        {
+          "i": 96,
+          "t": 123.829,
+          "w": "that's"
+        },
+        {
+          "i": 146,
+          "t": 139.739,
+          "w": "constantly"
+        },
+        {
+          "i": 158,
+          "t": 143.4,
+          "w": "shorting"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 123.772,
+          "w": "that's"
+        },
+        {
+          "t": 139.672,
+          "w": "constantly"
+        },
+        {
+          "t": 143.292,
+          "w": "shortening"
+        },
+        {
+          "t": 149.532,
+          "w": "the"
+        }
+      ]
+    },
+    {
+      "startSeconds": 150,
+      "endSeconds": 180,
+      "whisperWordCount": 79,
+      "groqWordCount": 78,
+      "exactNormalizedLcsCount": 69,
+      "agreementF1": 0.879,
+      "whisperUnmatched": [
+        {
+          "i": 173,
+          "t": 150.622,
+          "w": "The"
+        },
+        {
+          "i": 184,
+          "t": 154.083,
+          "w": "distances."
+        },
+        {
+          "i": 200,
+          "t": 157.944,
+          "w": "obstacles"
+        },
+        {
+          "i": 203,
+          "t": 158.965,
+          "w": "Hi."
+        },
+        {
+          "i": 207,
+          "t": 161.445,
+          "w": "let"
+        },
+        {
+          "i": 211,
+          "t": 162.042,
+          "w": "Brats?"
+        },
+        {
+          "i": 213,
+          "t": 163.263,
+          "w": "Ah!"
+        },
+        {
+          "i": 214,
+          "t": 164.539,
+          "w": "Sataru"
+        },
+        {
+          "i": 215,
+          "t": 165.101,
+          "w": "had"
+        },
+        {
+          "i": 219,
+          "t": 166.87,
+          "w": "Sugaru!"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 153.472,
+          "w": "distances"
+        },
+        {
+          "t": 157.272,
+          "w": "obstacles"
+        },
+        {
+          "t": 158.932,
+          "w": "high"
+        },
+        {
+          "t": 161.432,
+          "w": "lend"
+        },
+        {
+          "t": 162.392,
+          "w": "Satoru"
+        },
+        {
+          "t": 165.012,
+          "w": "had"
+        },
+        {
+          "t": 166.732,
+          "w": "Subaru"
+        },
+        {
+          "t": 171.812,
+          "w": "of"
+        },
+        {
+          "t": 179.952,
+          "w": "alone"
+        }
+      ]
+    },
+    {
+      "startSeconds": 180,
+      "endSeconds": 210,
+      "whisperWordCount": 50,
+      "groqWordCount": 49,
+      "exactNormalizedLcsCount": 45,
+      "agreementF1": 0.9091,
+      "whisperUnmatched": [
+        {
+          "i": 252,
+          "t": 180.072,
+          "w": "alone"
+        },
+        {
+          "i": 256,
+          "t": 182.233,
+          "w": "just"
+        },
+        {
+          "i": 265,
+          "t": 185.815,
+          "w": "he"
+        },
+        {
+          "i": 267,
+          "t": 186.035,
+          "w": "so"
+        },
+        {
+          "i": 269,
+          "t": 186.356,
+          "w": "Soman"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 182.212,
+          "w": "just"
+        },
+        {
+          "t": 185.792,
+          "w": "you"
+        },
+        {
+          "t": 186.092,
+          "w": "too"
+        },
+        {
+          "t": 186.332,
+          "w": "somen"
+        }
+      ]
+    },
+    {
+      "startSeconds": 210,
+      "endSeconds": 240,
+      "whisperWordCount": 54,
+      "groqWordCount": 54,
+      "exactNormalizedLcsCount": 53,
+      "agreementF1": 0.9815,
+      "whisperUnmatched": [
+        {
+          "i": 312,
+          "t": 214.794,
+          "w": "like"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 214.752,
+          "w": "like"
+        }
+      ]
+    },
+    {
+      "startSeconds": 240,
+      "endSeconds": 270,
+      "whisperWordCount": 20,
+      "groqWordCount": 21,
+      "exactNormalizedLcsCount": 19,
+      "agreementF1": 0.9268,
+      "whisperUnmatched": [
+        {
+          "i": 361,
+          "t": 241.54,
+          "w": "Jiu-Jutsu"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 241.644,
+          "w": "Jujutsu"
+        },
+        {
+          "t": 266.184,
+          "w": "Damn"
+        }
+      ]
+    },
+    {
+      "startSeconds": 270,
+      "endSeconds": 300,
+      "whisperWordCount": 37,
+      "groqWordCount": 36,
+      "exactNormalizedLcsCount": 35,
+      "agreementF1": 0.9589,
+      "whisperUnmatched": [
+        {
+          "i": 376,
+          "t": 277.074,
+          "w": "Damn"
+        },
+        {
+          "i": 379,
+          "t": 282.157,
+          "w": "Gaito!"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 282.144,
+          "w": "Gato!"
+        }
+      ]
+    },
+    {
+      "startSeconds": 300,
+      "endSeconds": 330,
+      "whisperWordCount": 67,
+      "groqWordCount": 65,
+      "exactNormalizedLcsCount": 62,
+      "agreementF1": 0.9394,
+      "whisperUnmatched": [
+        {
+          "i": 434,
+          "t": 307.798,
+          "w": "Sataru"
+        },
+        {
+          "i": 447,
+          "t": 317.108,
+          "w": "Barra."
+        },
+        {
+          "i": 454,
+          "t": 319.67,
+          "w": "Sorcer?"
+        },
+        {
+          "i": 461,
+          "t": 324.034,
+          "w": "I"
+        },
+        {
+          "i": 462,
+          "t": 324.214,
+          "w": "can't"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 307.764,
+          "w": "Satoru"
+        },
+        {
+          "t": 317.144,
+          "w": "Bara."
+        },
+        {
+          "t": 319.604,
+          "w": "sorcerer?"
+        }
+      ]
+    },
+    {
+      "startSeconds": 330,
+      "endSeconds": 360,
+      "whisperWordCount": 61,
+      "groqWordCount": 59,
+      "exactNormalizedLcsCount": 57,
+      "agreementF1": 0.95,
+      "whisperUnmatched": [
+        {
+          "i": 500,
+          "t": 342.379,
+          "w": "Huh?"
+        },
+        {
+          "i": 507,
+          "t": 345.16,
+          "w": "gay"
+        },
+        {
+          "i": 508,
+          "t": 345.38,
+          "w": "tall?"
+        },
+        {
+          "i": 534,
+          "t": 357.009,
+          "w": "Barra."
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 345.144,
+          "w": "Gato?"
+        },
+        {
+          "t": 357.104,
+          "w": "Bara."
+        }
+      ]
+    },
+    {
+      "startSeconds": 360,
+      "endSeconds": 390,
+      "whisperWordCount": 74,
+      "groqWordCount": 74,
+      "exactNormalizedLcsCount": 71,
+      "agreementF1": 0.9595,
+      "whisperUnmatched": [
+        {
+          "i": 580,
+          "t": 378.942,
+          "w": "It's"
+        },
+        {
+          "i": 585,
+          "t": 379.986,
+          "w": "Kennedy"
+        },
+        {
+          "i": 588,
+          "t": 381.157,
+          "w": "I"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 379.936,
+          "w": "candid"
+        },
+        {
+          "t": 380.296,
+          "w": "he"
+        },
+        {
+          "t": 389.996,
+          "w": "first."
+        }
+      ]
+    },
+    {
+      "startSeconds": 390,
+      "endSeconds": 420,
+      "whisperWordCount": 73,
+      "groqWordCount": 74,
+      "exactNormalizedLcsCount": 68,
+      "agreementF1": 0.9252,
+      "whisperUnmatched": [
+        {
+          "i": 615,
+          "t": 390.184,
+          "w": "first."
+        },
+        {
+          "i": 655,
+          "t": 405.403,
+          "w": "missions,"
+        },
+        {
+          "i": 668,
+          "t": 411.505,
+          "w": "Jiu-Jitsu"
+        },
+        {
+          "i": 672,
+          "t": 412.986,
+          "w": "bowing."
+        },
+        {
+          "i": 684,
+          "t": 417.228,
+          "w": "Jiu-School's"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 405.376,
+          "w": "missions."
+        },
+        {
+          "t": 411.496,
+          "w": "Jujutsu"
+        },
+        {
+          "t": 412.996,
+          "w": "pouting."
+        },
+        {
+          "t": 417.136,
+          "w": "Jujutsu"
+        },
+        {
+          "t": 417.516,
+          "w": "High"
+        },
+        {
+          "t": 417.656,
+          "w": "School's"
+        }
+      ]
+    },
+    {
+      "startSeconds": 420,
+      "endSeconds": 450,
+      "whisperWordCount": 82,
+      "groqWordCount": 82,
+      "exactNormalizedLcsCount": 81,
+      "agreementF1": 0.9878,
+      "whisperUnmatched": [
+        {
+          "i": 716,
+          "t": 428.912,
+          "w": "curse"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 428.836,
+          "w": "cursed"
+        }
+      ]
+    },
+    {
+      "startSeconds": 450,
+      "endSeconds": 480,
+      "whisperWordCount": 88,
+      "groqWordCount": 89,
+      "exactNormalizedLcsCount": 87,
+      "agreementF1": 0.9831,
+      "whisperUnmatched": [
+        {
+          "i": 822,
+          "t": 467.953,
+          "w": "case?"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 467.816,
+          "w": "case?"
+        },
+        {
+          "t": 479.867,
+          "w": "only"
+        }
+      ]
+    },
+    {
+      "startSeconds": 480,
+      "endSeconds": 510,
+      "whisperWordCount": 89,
+      "groqWordCount": 89,
+      "exactNormalizedLcsCount": 83,
+      "agreementF1": 0.9326,
+      "whisperUnmatched": [
+        {
+          "i": 858,
+          "t": 480.018,
+          "w": "only"
+        },
+        {
+          "i": 862,
+          "t": 480.759,
+          "w": "whole"
+        },
+        {
+          "i": 875,
+          "t": 485.741,
+          "w": "Zenon"
+        },
+        {
+          "i": 893,
+          "t": 492.24,
+          "w": "cast"
+        },
+        {
+          "i": 897,
+          "t": 494.46,
+          "w": "This"
+        },
+        {
+          "i": 912,
+          "t": 497.681,
+          "w": "against"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 480.707,
+          "w": "whole"
+        },
+        {
+          "t": 485.647,
+          "w": "Zen'en"
+        },
+        {
+          "t": 492.147,
+          "w": "cast"
+        },
+        {
+          "t": 494.427,
+          "w": "As"
+        },
+        {
+          "t": 497.607,
+          "w": "against"
+        },
+        {
+          "t": 504.227,
+          "w": "I"
+        }
+      ]
+    },
+    {
+      "startSeconds": 510,
+      "endSeconds": 540,
+      "whisperWordCount": 79,
+      "groqWordCount": 79,
+      "exactNormalizedLcsCount": 76,
+      "agreementF1": 0.962,
+      "whisperUnmatched": [
+        {
+          "i": 979,
+          "t": 523.589,
+          "w": "And"
+        },
+        {
+          "i": 999,
+          "t": 530.073,
+          "w": "Jiu-Jitsu"
+        },
+        {
+          "i": 1011,
+          "t": 534.957,
+          "w": "Jiu-Jitsu"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 523.527,
+          "w": "Did"
+        },
+        {
+          "t": 530.107,
+          "w": "Jujutsu"
+        },
+        {
+          "t": 535.027,
+          "w": "Jujutsu"
+        }
+      ]
+    },
+    {
+      "startSeconds": 540,
+      "endSeconds": 570,
+      "whisperWordCount": 61,
+      "groqWordCount": 58,
+      "exactNormalizedLcsCount": 55,
+      "agreementF1": 0.9244,
+      "whisperUnmatched": [
+        {
+          "i": 1028,
+          "t": 540.561,
+          "w": "and"
+        },
+        {
+          "i": 1042,
+          "t": 545.345,
+          "w": "Jiu-Jitsu"
+        },
+        {
+          "i": 1044,
+          "t": 545.86,
+          "w": "Sor"
+        },
+        {
+          "i": 1065,
+          "t": 553.149,
+          "w": "Jiu-Jitsu"
+        },
+        {
+          "i": 1080,
+          "t": 560.153,
+          "w": "non-sourcers."
+        },
+        {
+          "i": 1081,
+          "t": 563.455,
+          "w": "Keito."
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 553.127,
+          "w": "Jujutsu"
+        },
+        {
+          "t": 560.087,
+          "w": "non-sorcerers."
+        },
+        {
+          "t": 563.407,
+          "w": "Kato."
+        }
+      ]
+    },
+    {
+      "startSeconds": 570,
+      "endSeconds": 600,
+      "whisperWordCount": 58,
+      "groqWordCount": 56,
+      "exactNormalizedLcsCount": 51,
+      "agreementF1": 0.8947,
+      "whisperUnmatched": [
+        {
+          "i": 1096,
+          "t": 575.801,
+          "w": "non-sorcurers"
+        },
+        {
+          "i": 1107,
+          "t": 581.144,
+          "w": "It"
+        },
+        {
+          "i": 1126,
+          "t": 587.408,
+          "w": "gain"
+        },
+        {
+          "i": 1137,
+          "t": 592.831,
+          "w": "Gaito,"
+        },
+        {
+          "i": 1141,
+          "t": 594.55,
+          "w": "non-sorcerers?"
+        },
+        {
+          "i": 1142,
+          "t": 594.572,
+          "w": "non-sorcercerers?"
+        },
+        {
+          "i": 1143,
+          "t": 597.934,
+          "w": "Uh..."
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 575.707,
+          "w": "non-sorcerers"
+        },
+        {
+          "t": 581.127,
+          "w": "You"
+        },
+        {
+          "t": 587.367,
+          "w": "gained"
+        },
+        {
+          "t": 592.647,
+          "w": "Kato,"
+        },
+        {
+          "t": 594.427,
+          "w": "non-zorcerers?"
+        }
+      ]
+    },
+    {
+      "startSeconds": 600,
+      "endSeconds": 630,
+      "whisperWordCount": 84,
+      "groqWordCount": 84,
+      "exactNormalizedLcsCount": 80,
+      "agreementF1": 0.9524,
+      "whisperUnmatched": [
+        {
+          "i": 1150,
+          "t": 601.792,
+          "w": "Jujutsu's"
+        },
+        {
+          "i": 1178,
+          "t": 613.935,
+          "w": "and"
+        },
+        {
+          "i": 1196,
+          "t": 619.277,
+          "w": "non-sourcers,"
+        },
+        {
+          "i": 1219,
+          "t": 626.421,
+          "w": "Sorcercerer,"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 601.779,
+          "w": "Jujutsu"
+        },
+        {
+          "t": 619.139,
+          "w": "non-sorcerers,"
+        },
+        {
+          "t": 626.339,
+          "w": "sorcerer,"
+        },
+        {
+          "t": 629.979,
+          "w": "truly"
+        }
+      ]
+    },
+    {
+      "startSeconds": 630,
+      "endSeconds": 660,
+      "whisperWordCount": 69,
+      "groqWordCount": 68,
+      "exactNormalizedLcsCount": 68,
+      "agreementF1": 0.9927,
+      "whisperUnmatched": [
+        {
+          "i": 1229,
+          "t": 630.004,
+          "w": "truly"
+        }
+      ],
+      "groqUnmatched": []
+    },
+    {
+      "startSeconds": 660,
+      "endSeconds": 690,
+      "whisperWordCount": 79,
+      "groqWordCount": 80,
+      "exactNormalizedLcsCount": 79,
+      "agreementF1": 0.9937,
+      "whisperUnmatched": [],
+      "groqUnmatched": [
+        {
+          "t": 671.459,
+          "w": "Oh,"
+        }
+      ]
+    },
+    {
+      "startSeconds": 690,
+      "endSeconds": 720,
+      "whisperWordCount": 30,
+      "groqWordCount": 32,
+      "exactNormalizedLcsCount": 27,
+      "agreementF1": 0.871,
+      "whisperUnmatched": [
+        {
+          "i": 1396,
+          "t": 703.605,
+          "w": "second-grade"
+        },
+        {
+          "i": 1404,
+          "t": 716.533,
+          "w": "Ubusunegami."
+        },
+        {
+          "i": 1405,
+          "t": 719.835,
+          "w": "That"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 703.539,
+          "w": "second"
+        },
+        {
+          "t": 703.799,
+          "w": "grade"
+        },
+        {
+          "t": 715.679,
+          "w": "That"
+        },
+        {
+          "t": 716.479,
+          "w": "Ubu"
+        },
+        {
+          "t": 716.499,
+          "w": "Tsunogami."
+        }
+      ]
+    },
+    {
+      "startSeconds": 720,
+      "endSeconds": 750,
+      "whisperWordCount": 55,
+      "groqWordCount": 55,
+      "exactNormalizedLcsCount": 52,
+      "agreementF1": 0.9455,
+      "whisperUnmatched": [
+        {
+          "i": 1415,
+          "t": 727.38,
+          "w": "Namme,"
+        },
+        {
+          "i": 1422,
+          "t": 730.446,
+          "w": "Sataru"
+        },
+        {
+          "i": 1445,
+          "t": 741.53,
+          "w": "Jiu-Jitsu"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 727.15,
+          "w": "Nanami,"
+        },
+        {
+          "t": 730.47,
+          "w": "Satoru"
+        },
+        {
+          "t": 741.55,
+          "w": "jujitsu"
+        }
+      ]
+    },
+    {
+      "startSeconds": 750,
+      "endSeconds": 780,
+      "whisperWordCount": 23,
+      "groqWordCount": 22,
+      "exactNormalizedLcsCount": 22,
+      "agreementF1": 0.9778,
+      "whisperUnmatched": [
+        {
+          "i": 1484,
+          "t": 779.961,
+          "w": "These"
+        }
+      ],
+      "groqUnmatched": []
+    },
+    {
+      "startSeconds": 780,
+      "endSeconds": 810,
+      "whisperWordCount": 73,
+      "groqWordCount": 83,
+      "exactNormalizedLcsCount": 63,
+      "agreementF1": 0.8077,
+      "whisperUnmatched": [
+        {
+          "i": 1509,
+          "t": 790.065,
+          "w": "son"
+        },
+        {
+          "i": 1510,
+          "t": 790.185,
+          "w": "Donald"
+        },
+        {
+          "i": 1511,
+          "t": 790.445,
+          "w": "almost"
+        },
+        {
+          "i": 1516,
+          "t": 791.325,
+          "w": "two"
+        },
+        {
+          "i": 1517,
+          "t": 791.645,
+          "w": "to"
+        },
+        {
+          "i": 1518,
+          "t": 791.765,
+          "w": "preyed"
+        },
+        {
+          "i": 1527,
+          "t": 794.503,
+          "w": "people,"
+        },
+        {
+          "i": 1542,
+          "t": 805.551,
+          "w": "non-sourcerers,"
+        },
+        {
+          "i": 1550,
+          "t": 808.013,
+          "w": "that,"
+        },
+        {
+          "i": 1551,
+          "t": 808.473,
+          "w": "that's"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 780.01,
+          "w": "These"
+        },
+        {
+          "t": 790.03,
+          "w": "granddaughter"
+        },
+        {
+          "t": 790.39,
+          "w": "was"
+        },
+        {
+          "t": 791.53,
+          "w": "pseudoprene"
+        },
+        {
+          "t": 793.47,
+          "w": "she"
+        },
+        {
+          "t": 793.71,
+          "w": "is..."
+        },
+        {
+          "t": 794.29,
+          "w": "evil"
+        },
+        {
+          "t": 795.17,
+          "w": "You're"
+        },
+        {
+          "t": 795.79,
+          "w": "killing"
+        },
+        {
+          "t": 796.07,
+          "w": "me"
+        },
+        {
+          "t": 796.23,
+          "w": "just"
+        },
+        {
+          "t": 796.43,
+          "w": "as"
+        },
+        {
+          "t": 796.63,
+          "w": "bad"
+        },
+        {
+          "t": 796.81,
+          "w": "as"
+        },
+        {
+          "t": 796.99,
+          "w": "you"
+        },
+        {
+          "t": 797.25,
+          "w": "two"
+        },
+        {
+          "t": 797.45,
+          "w": "are."
+        },
+        {
+          "t": 805.41,
+          "w": "non-sorcerers,"
+        },
+        {
+          "t": 808.09,
+          "w": "them."
+        },
+        {
+          "t": 808.13,
+          "w": "It's"
+        }
+      ]
+    },
+    {
+      "startSeconds": 810,
+      "endSeconds": 840,
+      "whisperWordCount": 20,
+      "groqWordCount": 29,
+      "exactNormalizedLcsCount": 19,
+      "agreementF1": 0.7755,
+      "whisperUnmatched": [
+        {
+          "i": 1572,
+          "t": 815.979,
+          "w": "true"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 820.49,
+          "w": "Run!"
+        },
+        {
+          "t": 821.13,
+          "w": "Get"
+        },
+        {
+          "t": 822.13,
+          "w": "out"
+        },
+        {
+          "t": 822.13,
+          "w": "Run!"
+        },
+        {
+          "t": 822.39,
+          "w": "of"
+        },
+        {
+          "t": 822.49,
+          "w": "here!"
+        },
+        {
+          "t": 823.65,
+          "w": "No!"
+        },
+        {
+          "t": 825.13,
+          "w": "No!"
+        },
+        {
+          "t": 827.13,
+          "w": "No!"
+        },
+        {
+          "t": 833.142,
+          "w": "No!"
+        }
+      ]
+    },
+    {
+      "startSeconds": 840,
+      "endSeconds": 870,
+      "whisperWordCount": 31,
+      "groqWordCount": 35,
+      "exactNormalizedLcsCount": 27,
+      "agreementF1": 0.8182,
+      "whisperUnmatched": [
+        {
+          "i": 1578,
+          "t": 860.347,
+          "w": "Sougarou"
+        },
+        {
+          "i": 1595,
+          "t": 865.219,
+          "w": "heart"
+        },
+        {
+          "i": 1601,
+          "t": 868.002,
+          "w": "Sugaru's"
+        },
+        {
+          "i": 1607,
+          "t": 869.839,
+          "w": "impact."
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 855.642,
+          "w": "Huh?"
+        },
+        {
+          "t": 858.222,
+          "w": "Don't"
+        },
+        {
+          "t": 858.402,
+          "w": "make"
+        },
+        {
+          "t": 858.562,
+          "w": "me"
+        },
+        {
+          "t": 858.682,
+          "w": "repeat"
+        },
+        {
+          "t": 859.002,
+          "w": "myself."
+        },
+        {
+          "t": 860.342,
+          "w": "Suguru"
+        },
+        {
+          "t": 867.982,
+          "w": "Suguru's"
+        }
+      ]
+    },
+    {
+      "startSeconds": 870,
+      "endSeconds": 900,
+      "whisperWordCount": 34,
+      "groqWordCount": 34,
+      "exactNormalizedLcsCount": 33,
+      "agreementF1": 0.9706,
+      "whisperUnmatched": [
+        {
+          "i": 1628,
+          "t": 877.073,
+          "w": "Sataru!"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 877.022,
+          "w": "Satoru,"
+        }
+      ]
+    },
+    {
+      "startSeconds": 900,
+      "endSeconds": 930,
+      "whisperWordCount": 81,
+      "groqWordCount": 72,
+      "exactNormalizedLcsCount": 71,
+      "agreementF1": 0.9281,
+      "whisperUnmatched": [
+        {
+          "i": 1658,
+          "t": 906.957,
+          "w": "Hmm?"
+        },
+        {
+          "i": 1686,
+          "t": 918.15,
+          "w": "Just"
+        },
+        {
+          "i": 1687,
+          "t": 918.279,
+          "w": "Jiu-Zutsu"
+        },
+        {
+          "i": 1688,
+          "t": 918.31,
+          "w": "only"
+        },
+        {
+          "i": 1689,
+          "t": 918.43,
+          "w": "Jujutsu"
+        },
+        {
+          "i": 1690,
+          "t": 918.839,
+          "w": "Sorceres."
+        },
+        {
+          "i": 1692,
+          "t": 919.719,
+          "w": "Ha"
+        },
+        {
+          "i": 1693,
+          "t": 920.079,
+          "w": "ha"
+        },
+        {
+          "i": 1694,
+          "t": 920.259,
+          "w": "ha"
+        },
+        {
+          "i": 1695,
+          "t": 920.459,
+          "w": "ha."
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 918.182,
+          "w": "jiu-jitsu"
+        }
+      ]
+    },
+    {
+      "startSeconds": 930,
+      "endSeconds": 960,
+      "whisperWordCount": 34,
+      "groqWordCount": 32,
+      "exactNormalizedLcsCount": 30,
+      "agreementF1": 0.9091,
+      "whisperUnmatched": [
+        {
+          "i": 1739,
+          "t": 936.499,
+          "w": "Gaito."
+        },
+        {
+          "i": 1750,
+          "t": 952.37,
+          "w": "Sugeru,"
+        },
+        {
+          "i": 1752,
+          "t": 954.051,
+          "w": "yourself."
+        },
+        {
+          "i": 1753,
+          "t": 958.992,
+          "w": "You"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 936.462,
+          "w": "Geto."
+        },
+        {
+          "t": 952.342,
+          "w": "Suguru,"
+        }
+      ]
+    },
+    {
+      "startSeconds": 960,
+      "endSeconds": 990,
+      "whisperWordCount": 84,
+      "groqWordCount": 84,
+      "exactNormalizedLcsCount": 82,
+      "agreementF1": 0.9762,
+      "whisperUnmatched": [
+        {
+          "i": 1765,
+          "t": 962.494,
+          "w": "Sataru."
+        },
+        {
+          "i": 1773,
+          "t": 964.974,
+          "w": "non-sourcerer?"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 962.514,
+          "w": "Satoru."
+        },
+        {
+          "t": 964.894,
+          "w": "non-sorcerer?"
+        }
+      ]
+    },
+    {
+      "startSeconds": 990,
+      "endSeconds": 1020,
+      "whisperWordCount": 53,
+      "groqWordCount": 53,
+      "exactNormalizedLcsCount": 48,
+      "agreementF1": 0.9057,
+      "whisperUnmatched": [
+        {
+          "i": 1847,
+          "t": 992.339,
+          "w": "away"
+        },
+        {
+          "i": 1857,
+          "t": 999.005,
+          "w": "Huh?"
+        },
+        {
+          "i": 1863,
+          "t": 1001.775,
+          "w": "Sataru,"
+        },
+        {
+          "i": 1873,
+          "t": 1007.901,
+          "w": "else,"
+        },
+        {
+          "i": 1893,
+          "t": 1018.25,
+          "w": "Saturu"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 992.174,
+          "w": "away"
+        },
+        {
+          "t": 1001.834,
+          "w": "Satoru,"
+        },
+        {
+          "t": 1007.694,
+          "w": "else"
+        },
+        {
+          "t": 1018.294,
+          "w": "Satoru"
+        },
+        {
+          "t": 1019.934,
+          "w": "Or"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1020,
+      "endSeconds": 1050,
+      "whisperWordCount": 67,
+      "groqWordCount": 66,
+      "exactNormalizedLcsCount": 65,
+      "agreementF1": 0.9774,
+      "whisperUnmatched": [
+        {
+          "i": 1895,
+          "t": 1020.012,
+          "w": "Or"
+        },
+        {
+          "i": 1898,
+          "t": 1020.372,
+          "w": "Saturu"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1020.334,
+          "w": "Satoru"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1050,
+      "endSeconds": 1080,
+      "whisperWordCount": 27,
+      "groqWordCount": 27,
+      "exactNormalizedLcsCount": 26,
+      "agreementF1": 0.963,
+      "whisperUnmatched": [
+        {
+          "i": 1980,
+          "t": 1072.929,
+          "w": "No,"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1072.894,
+          "w": "Ah,"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1080,
+      "endSeconds": 1110,
+      "whisperWordCount": 62,
+      "groqWordCount": 62,
+      "exactNormalizedLcsCount": 61,
+      "agreementF1": 0.9839,
+      "whisperUnmatched": [
+        {
+          "i": 2034,
+          "t": 1104.723,
+          "w": "the"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1104.682,
+          "w": "their"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1110,
+      "endSeconds": 1140,
+      "whisperWordCount": 68,
+      "groqWordCount": 68,
+      "exactNormalizedLcsCount": 66,
+      "agreementF1": 0.9706,
+      "whisperUnmatched": [
+        {
+          "i": 2080,
+          "t": 1119.957,
+          "w": "Gaito!"
+        },
+        {
+          "i": 2086,
+          "t": 1124.158,
+          "w": "right?"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1119.902,
+          "w": "Gato!"
+        },
+        {
+          "t": 1124.142,
+          "w": "right?"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1140,
+      "endSeconds": 1170,
+      "whisperWordCount": 58,
+      "groqWordCount": 60,
+      "exactNormalizedLcsCount": 57,
+      "agreementF1": 0.9661,
+      "whisperUnmatched": [
+        {
+          "i": 2150,
+          "t": 1155.557,
+          "w": "Sonodai,"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1155.582,
+          "w": "Sonodon,"
+        },
+        {
+          "t": 1163.482,
+          "w": "I"
+        },
+        {
+          "t": 1164.422,
+          "w": "hate"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1170,
+      "endSeconds": 1200,
+      "whisperWordCount": 62,
+      "groqWordCount": 61,
+      "exactNormalizedLcsCount": 54,
+      "agreementF1": 0.878,
+      "whisperUnmatched": [
+        {
+          "i": 2179,
+          "t": 1175.093,
+          "w": "Megami"
+        },
+        {
+          "i": 2199,
+          "t": 1186.637,
+          "w": "as"
+        },
+        {
+          "i": 2215,
+          "t": 1193.744,
+          "w": "Jiu-Jutsu"
+        },
+        {
+          "i": 2216,
+          "t": 1193.76,
+          "w": "you'd"
+        },
+        {
+          "i": 2217,
+          "t": 1194.245,
+          "w": "Sorcer"
+        },
+        {
+          "i": 2220,
+          "t": 1195.125,
+          "w": "Zenon."
+        },
+        {
+          "i": 2221,
+          "t": 1195.765,
+          "w": "But"
+        },
+        {
+          "i": 2225,
+          "t": 1196.766,
+          "w": "that"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1175.062,
+          "w": "Megumi"
+        },
+        {
+          "t": 1186.582,
+          "w": "is"
+        },
+        {
+          "t": 1193.722,
+          "w": "jiu-jitsu"
+        },
+        {
+          "t": 1194.122,
+          "w": "sorcerer"
+        },
+        {
+          "t": 1195.11,
+          "w": "Zenin."
+        },
+        {
+          "t": 1196.75,
+          "w": "they"
+        },
+        {
+          "t": 1199.97,
+          "w": "had"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1200,
+      "endSeconds": 1230,
+      "whisperWordCount": 97,
+      "groqWordCount": 96,
+      "exactNormalizedLcsCount": 92,
+      "agreementF1": 0.9534,
+      "whisperUnmatched": [
+        {
+          "i": 2239,
+          "t": 1200.007,
+          "w": "had"
+        },
+        {
+          "i": 2264,
+          "t": 1208.871,
+          "w": "Zenon"
+        },
+        {
+          "i": 2294,
+          "t": 1217.858,
+          "w": "Megami,"
+        },
+        {
+          "i": 2327,
+          "t": 1227.722,
+          "w": "kind"
+        },
+        {
+          "i": 2328,
+          "t": 1227.902,
+          "w": "of..."
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1208.83,
+          "w": "Zenin"
+        },
+        {
+          "t": 1217.73,
+          "w": "Megumi,"
+        },
+        {
+          "t": 1227.69,
+          "w": "kinda"
+        },
+        {
+          "t": 1227.95,
+          "w": "pro-"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1230,
+      "endSeconds": 1260,
+      "whisperWordCount": 85,
+      "groqWordCount": 84,
+      "exactNormalizedLcsCount": 78,
+      "agreementF1": 0.9231,
+      "whisperUnmatched": [
+        {
+          "i": 2349,
+          "t": 1233.285,
+          "w": "didn't"
+        },
+        {
+          "i": 2366,
+          "t": 1238.847,
+          "w": "Zumiki's"
+        },
+        {
+          "i": 2376,
+          "t": 1241.228,
+          "w": "Megami's"
+        },
+        {
+          "i": 2385,
+          "t": 1245.99,
+          "w": "us."
+        },
+        {
+          "i": 2390,
+          "t": 1247.839,
+          "w": "them."
+        },
+        {
+          "i": 2399,
+          "t": 1252.449,
+          "w": "first-grader?"
+        },
+        {
+          "i": 2420,
+          "t": 1259.631,
+          "w": "I"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1233.27,
+          "w": "don't"
+        },
+        {
+          "t": 1238.73,
+          "w": "Tsumiki's"
+        },
+        {
+          "t": 1241.89,
+          "w": "Megumi's"
+        },
+        {
+          "t": 1245.91,
+          "w": "us."
+        },
+        {
+          "t": 1252.37,
+          "w": "first"
+        },
+        {
+          "t": 1252.71,
+          "w": "grader?"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1260,
+      "endSeconds": 1290,
+      "whisperWordCount": 73,
+      "groqWordCount": 74,
+      "exactNormalizedLcsCount": 71,
+      "agreementF1": 0.966,
+      "whisperUnmatched": [
+        {
+          "i": 2462,
+          "t": 1273.42,
+          "w": "As"
+        },
+        {
+          "i": 2481,
+          "t": 1284.626,
+          "w": "of"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1260.37,
+          "w": "I"
+        },
+        {
+          "t": 1273.41,
+          "w": "If"
+        },
+        {
+          "t": 1284.59,
+          "w": "to"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1290,
+      "endSeconds": 1320,
+      "whisperWordCount": 56,
+      "groqWordCount": 56,
+      "exactNormalizedLcsCount": 53,
+      "agreementF1": 0.9464,
+      "whisperUnmatched": [
+        {
+          "i": 2498,
+          "t": 1293.432,
+          "w": "Trying"
+        },
+        {
+          "i": 2503,
+          "t": 1296.034,
+          "w": "Long"
+        },
+        {
+          "i": 2517,
+          "t": 1308.264,
+          "w": "Of"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1293.37,
+          "w": "Try"
+        },
+        {
+          "t": 1306.55,
+          "w": "we"
+        },
+        {
+          "t": 1307.23,
+          "w": "Of"
+        }
+      ]
+    },
+    {
+      "startSeconds": 1320,
+      "endSeconds": 1350,
+      "whisperWordCount": 13,
+      "groqWordCount": 23,
+      "exactNormalizedLcsCount": 12,
+      "agreementF1": 0.6667,
+      "whisperUnmatched": [
+        {
+          "i": 2553,
+          "t": 1322.216,
+          "w": "it"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1320.878,
+          "w": "It"
+        },
+        {
+          "t": 1323.978,
+          "w": "I"
+        },
+        {
+          "t": 1323.998,
+          "w": "can't"
+        },
+        {
+          "t": 1324.018,
+          "w": "get"
+        },
+        {
+          "t": 1324.038,
+          "w": "up!"
+        },
+        {
+          "t": 1324.498,
+          "w": "What"
+        },
+        {
+          "t": 1325.498,
+          "w": "are"
+        },
+        {
+          "t": 1325.578,
+          "w": "you"
+        },
+        {
+          "t": 1325.718,
+          "w": "laughing"
+        },
+        {
+          "t": 1325.998,
+          "w": "about?"
+        },
+        {
+          "t": 1326.758,
+          "w": "Nothing."
+        }
+      ]
+    },
+    {
+      "startSeconds": 1350,
+      "endSeconds": 1380,
+      "whisperWordCount": 27,
+      "groqWordCount": 2,
+      "exactNormalizedLcsCount": 0,
+      "agreementF1": 0,
+      "whisperUnmatched": [
+        {
+          "i": 2563,
+          "t": 1350.326,
+          "w": "in"
+        },
+        {
+          "i": 2564,
+          "t": 1350.486,
+          "w": "life"
+        },
+        {
+          "i": 2565,
+          "t": 1351.627,
+          "w": "in"
+        },
+        {
+          "i": 2566,
+          "t": 1351.888,
+          "w": "life,"
+        },
+        {
+          "i": 2567,
+          "t": 1353.769,
+          "w": "in"
+        },
+        {
+          "i": 2568,
+          "t": 1354.03,
+          "w": "fact,"
+        },
+        {
+          "i": 2569,
+          "t": 1354.43,
+          "w": "it's"
+        },
+        {
+          "i": 2570,
+          "t": 1354.83,
+          "w": "in"
+        },
+        {
+          "i": 2571,
+          "t": 1355.231,
+          "w": "fact"
+        },
+        {
+          "i": 2572,
+          "t": 1356.152,
+          "w": "that"
+        },
+        {
+          "i": 2573,
+          "t": 1357.293,
+          "w": "it's"
+        },
+        {
+          "i": 2574,
+          "t": 1358.334,
+          "w": "all"
+        },
+        {
+          "i": 2575,
+          "t": 1359.695,
+          "w": "right"
+        },
+        {
+          "i": 2576,
+          "t": 1360.676,
+          "w": "now."
+        },
+        {
+          "i": 2577,
+          "t": 1361.157,
+          "w": "If"
+        },
+        {
+          "i": 2578,
+          "t": 1362.058,
+          "w": "you're"
+        },
+        {
+          "i": 2579,
+          "t": 1362.318,
+          "w": "not"
+        },
+        {
+          "i": 2580,
+          "t": 1362.558,
+          "w": "going"
+        },
+        {
+          "i": 2581,
+          "t": 1363.279,
+          "w": "to"
+        },
+        {
+          "i": 2582,
+          "t": 1363.519,
+          "w": "be"
+        },
+        {
+          "i": 2583,
+          "t": 1363.959,
+          "w": "able"
+        },
+        {
+          "i": 2584,
+          "t": 1364.72,
+          "w": "to"
+        },
+        {
+          "i": 2585,
+          "t": 1364.94,
+          "w": "be"
+        },
+        {
+          "i": 2586,
+          "t": 1365.301,
+          "w": "able"
+        },
+        {
+          "i": 2587,
+          "t": 1365.641,
+          "w": "to"
+        },
+        {
+          "i": 2588,
+          "t": 1365.901,
+          "w": "get"
+        },
+        {
+          "i": 2589,
+          "t": 1366.242,
+          "w": "in"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1354.498,
+          "w": "Thank"
+        },
+        {
+          "t": 1358.118,
+          "w": "you."
+        }
+      ]
+    },
+    {
+      "startSeconds": 1380,
+      "endSeconds": 1410,
+      "whisperWordCount": 23,
+      "groqWordCount": 3,
+      "exactNormalizedLcsCount": 1,
+      "agreementF1": 0.0769,
+      "whisperUnmatched": [
+        {
+          "i": 2590,
+          "t": 1396.662,
+          "w": "There's"
+        },
+        {
+          "i": 2591,
+          "t": 1397.283,
+          "w": "no-galline,"
+        },
+        {
+          "i": 2592,
+          "t": 1397.764,
+          "w": "you're"
+        },
+        {
+          "i": 2593,
+          "t": 1398.284,
+          "w": "all"
+        },
+        {
+          "i": 2594,
+          "t": 1398.444,
+          "w": "right,"
+        },
+        {
+          "i": 2596,
+          "t": 1399.005,
+          "w": "can't"
+        },
+        {
+          "i": 2597,
+          "t": 1399.265,
+          "w": "even,"
+        },
+        {
+          "i": 2598,
+          "t": 1399.506,
+          "w": "the"
+        },
+        {
+          "i": 2599,
+          "t": 1399.646,
+          "w": "sky-warking-wark-up"
+        },
+        {
+          "i": 2600,
+          "t": 1400.587,
+          "w": "night"
+        },
+        {
+          "i": 2601,
+          "t": 1401.128,
+          "w": "flight,"
+        },
+        {
+          "i": 2602,
+          "t": 1402.029,
+          "w": "today"
+        },
+        {
+          "i": 2603,
+          "t": 1402.389,
+          "w": "is"
+        },
+        {
+          "i": 2604,
+          "t": 1402.51,
+          "w": "to"
+        },
+        {
+          "i": 2605,
+          "t": 1402.69,
+          "w": "go"
+        },
+        {
+          "i": 2606,
+          "t": 1402.99,
+          "w": "in-kets,"
+        },
+        {
+          "i": 2607,
+          "t": 1403.831,
+          "w": "nemere,"
+        },
+        {
+          "i": 2608,
+          "t": 1404.432,
+          "w": "nemere,"
+        },
+        {
+          "i": 2609,
+          "t": 1404.893,
+          "w": "new-been-no-hye."
+        },
+        {
+          "i": 2610,
+          "t": 1407.938,
+          "w": "How"
+        },
+        {
+          "i": 2611,
+          "t": 1408.358,
+          "w": "undercline,"
+        },
+        {
+          "i": 2612,
+          "t": 1409.839,
+          "w": "meendoc-tok-sai,"
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1384.598,
+          "w": "don't"
+        },
+        {
+          "t": 1394.898,
+          "w": "know."
+        }
+      ]
+    },
+    {
+      "startSeconds": 1410,
+      "endSeconds": 1440,
+      "whisperWordCount": 34,
+      "groqWordCount": 15,
+      "exactNormalizedLcsCount": 0,
+      "agreementF1": 0,
+      "whisperUnmatched": [
+        {
+          "i": 2613,
+          "t": 1412.381,
+          "w": "senbikin'none,"
+        },
+        {
+          "i": 2614,
+          "t": 1414.742,
+          "w": "there's"
+        },
+        {
+          "i": 2615,
+          "t": 1415.603,
+          "w": "a"
+        },
+        {
+          "i": 2616,
+          "t": 1415.783,
+          "w": "haqa-khani-khani..."
+        },
+        {
+          "i": 2617,
+          "t": 1421.466,
+          "w": "How"
+        },
+        {
+          "i": 2618,
+          "t": 1421.587,
+          "w": "do"
+        },
+        {
+          "i": 2619,
+          "t": 1421.667,
+          "w": "you"
+        },
+        {
+          "i": 2620,
+          "t": 1421.807,
+          "w": "write"
+        },
+        {
+          "i": 2621,
+          "t": 1422.107,
+          "w": "motto"
+        },
+        {
+          "i": 2622,
+          "t": 1422.487,
+          "w": "and"
+        },
+        {
+          "i": 2623,
+          "t": 1422.607,
+          "w": "kanji?"
+        },
+        {
+          "i": 2624,
+          "t": 1424.288,
+          "w": "Wait,"
+        },
+        {
+          "i": 2625,
+          "t": 1424.788,
+          "w": "you"
+        },
+        {
+          "i": 2626,
+          "t": 1424.969,
+          "w": "use"
+        },
+        {
+          "i": 2627,
+          "t": 1425.169,
+          "w": "katakana?"
+        },
+        {
+          "i": 2628,
+          "t": 1425.789,
+          "w": "It's"
+        },
+        {
+          "i": 2629,
+          "t": 1426.57,
+          "w": "a"
+        },
+        {
+          "i": 2630,
+          "t": 1426.71,
+          "w": "foreign"
+        },
+        {
+          "i": 2631,
+          "t": 1427.05,
+          "w": "word?"
+        },
+        {
+          "i": 2632,
+          "t": 1428.651,
+          "w": "Next"
+        },
+        {
+          "i": 2633,
+          "t": 1428.871,
+          "w": "time,"
+        },
+        {
+          "i": 2634,
+          "t": 1429.571,
+          "w": "it's"
+        },
+        {
+          "i": 2635,
+          "t": 1429.792,
+          "w": "like"
+        },
+        {
+          "i": 2636,
+          "t": 1430.012,
+          "w": "that."
+        },
+        {
+          "i": 2637,
+          "t": 1431.192,
+          "w": "There's"
+        },
+        {
+          "i": 2638,
+          "t": 1431.433,
+          "w": "so"
+        },
+        {
+          "i": 2639,
+          "t": 1431.613,
+          "w": "much"
+        },
+        {
+          "i": 2640,
+          "t": 1431.833,
+          "w": "I"
+        },
+        {
+          "i": 2641,
+          "t": 1431.933,
+          "w": "thought"
+        },
+        {
+          "i": 2642,
+          "t": 1432.213,
+          "w": "I"
+        },
+        {
+          "i": 2643,
+          "t": 1432.253,
+          "w": "knew,"
+        },
+        {
+          "i": 2644,
+          "t": 1432.933,
+          "w": "but"
+        },
+        {
+          "i": 2645,
+          "t": 1433.094,
+          "w": "I"
+        },
+        {
+          "i": 2646,
+          "t": 1433.154,
+          "w": "don't."
+        }
+      ],
+      "groqUnmatched": [
+        {
+          "t": 1414.498,
+          "w": "The"
+        },
+        {
+          "t": 1415.258,
+          "w": "moon"
+        },
+        {
+          "t": 1415.398,
+          "w": "in"
+        },
+        {
+          "t": 1415.558,
+          "w": "my"
+        },
+        {
+          "t": 1415.578,
+          "w": "dreams"
+        },
+        {
+          "t": 1415.598,
+          "w": "is"
+        },
+        {
+          "t": 1416.038,
+          "w": "dark,"
+        },
+        {
+          "t": 1416.258,
+          "w": "the"
+        },
+        {
+          "t": 1416.278,
+          "w": "light"
+        },
+        {
+          "t": 1416.858,
+          "w": "is"
+        },
+        {
+          "t": 1416.878,
+          "w": "distorted,"
+        },
+        {
+          "t": 1417.118,
+          "w": "where"
+        },
+        {
+          "t": 1417.138,
+          "w": "is"
+        },
+        {
+          "t": 1417.158,
+          "w": "the"
+        },
+        {
+          "t": 1417.678,
+          "w": "password?"
+        }
+      ]
+    }
+  ],
+  "highRiskOriginalRanges": [
+    {
+      "start": 0,
+      "end": 90,
+      "reason": "OST non-actor gibberish/hallucinations"
+    },
+    {
+      "start": 780,
+      "end": 840,
+      "reason": "villager and distressed girls speech divergent/omitted"
+    },
+    {
+      "start": 990,
+      "end": 1050,
+      "reason": "Gojo/Geto canonical name errors"
+    },
+    {
+      "start": 1170,
+      "end": 1300,
+      "reason": "Megumi/Zenin/Tsumiki names + possible native turn-taking overlap"
+    },
+    {
+      "start": 1350,
+      "end": 1435.101,
+      "reason": "ending song and preview not reliable English actor captions"
+    }
+  ],
+  "acceptance": "Requires independent correcting whole-index two-pass, omitted actor gap check, source-evidence adjudication, true Spring READY and P05 selected-actor audio caption coverage; does not authorize render."
+}
