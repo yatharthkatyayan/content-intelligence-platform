@@ -1,7 +1,7 @@
-"""Isolated, local-only, short anime meme renderer.
+"""Isolated anime meme renderer using authorized local moving episode footage.
 
-No TTS, no source audio, no competitor footage or outside network sourcing.
-The shared media worker owns the authoritative local episode resolver/grade.
+Produces a visual-only square MP4. The user chooses a licensed/trending
+sound later from YouTube Shorts' native sound picker. Does not rip audio.
 """
 from __future__ import annotations
 
@@ -14,8 +14,6 @@ from typing import Callable, Literal
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, model_validator
 
-from .audio_design import generate_roast_bed_v2
-
 
 class MemeClip(BaseModel):
     sourceStartTimeSeconds: float = Field(ge=0)
@@ -26,7 +24,7 @@ class MemeClip(BaseModel):
     def validate_range(self):
         duration = self.sourceEndTimeSeconds - self.sourceStartTimeSeconds
         if not 0.5 <= duration <= 5.0:
-            raise ValueError("Meme source clips must last 0.5–5.0 seconds")
+            raise ValueError("Meme clips must last 0.5–5.0 seconds")
         return self
 
 
@@ -34,52 +32,61 @@ class MemeRenderRequest(BaseModel):
     formatType: Literal["ANIME_MEME"] = "ANIME_MEME"
     sourceUrl: str
     outputName: str
-    clips: list[MemeClip] = Field(min_length=2, max_length=3)
-    captionLines: list[str] = Field(min_length=1, max_length=2)
+    clips: list[MemeClip] = Field(min_length=1, max_length=4)
+    captionLines: list[str] = Field(min_length=1, max_length=4)
+    captionPosition: Literal["TOP", "CENTER", "BOTTOM"] = "TOP"
+    captionFontSize: int = Field(default=40, ge=30, le=54)
+    brandText: Literal["Anime Moment Lab"] = "Anime Moment Lab"
     renderProfile: Literal["NATIVE_SQUARE_1080_CAS018"] = "NATIVE_SQUARE_1080_CAS018"
     pictureGrade: Literal["PREMIUM_SDR_BOLD"] = "PREMIUM_SDR_BOLD"
 
     @model_validator(mode="after")
     def validate_render(self):
         if not self.sourceUrl.startswith("local-media:///"):
-            raise ValueError("Meme clips must use an authoritative local-media episode")
+            raise ValueError("Meme clips require authoritative local-media episode footage")
         if not re.fullmatch(r"meme-[A-Za-z0-9][A-Za-z0-9._-]{4,100}\.mp4", self.outputName):
             raise ValueError("Meme outputName must be a safe meme-*.mp4 basename")
         total = sum(c.sourceEndTimeSeconds - c.sourceStartTimeSeconds for c in self.clips)
         if not 5.0 <= total <= 9.0:
-            raise ValueError("Meme runtime must be 5–9 seconds")
+            raise ValueError("Meme prototype runtime must be 5–9 seconds")
+        if sum(len(x.strip()) for x in self.captionLines) > 145:
+            raise ValueError("Meme caption is too long for a short visual gag")
         for line in self.captionLines:
-            if not 3 <= len(line.strip()) <= 39 or "\n" in line or "\r" in line:
-                raise ValueError("Meme text must be 3–39 characters per line, max 2 lines")
-            if "{" in line or "}" in line or "\\" in line:
-                raise ValueError("No ASS control characters in meme text")
+            if not 2 <= len(line.strip()) <= 50 or any(c in line for c in ("\n", "\r", "{", "}", "\\")):
+                raise ValueError("Meme caption line must be 2–50 chars without ASS controls")
         return self
 
 
 def write_meme_ass(output: Path, request: MemeRenderRequest, runtime: float) -> None:
-    """Make a modest static caption at the top; no giant title graphics."""
-    h = int(runtime // 3600)
-    m = int(runtime % 3600 // 60)
-    s = runtime % 60
-    end = f"{h}:{m:02d}:{s:05.2f}"
-    text = r"\N".join(line.strip() for line in request.captionLines)
+    """Small readable context-dependent caption, separate corner identity."""
+    total_centiseconds = round(runtime * 100)
+    minutes, remainder = divmod(total_centiseconds, 6000)
+    seconds, centiseconds = divmod(remainder, 100)
+    end = f"0:{minutes:02d}:{seconds:02d}.{centiseconds:02d}"
+    joke = r"\N".join(x.strip() for x in request.captionLines)
+    alignment = {"TOP": 8, "CENTER": 5, "BOTTOM": 2}[request.captionPosition]
+    # Top-caption baseline is lower than brand label; don't occlude its corner.
+    margin_y = {"TOP": 93, "CENTER": 0, "BOTTOM": 95}[request.captionPosition]
     ass = (
         "[Script Info]\n"
         "ScriptType: v4.00+\n"
-        "PlayResX: 1080\n"
-        "PlayResY: 1080\n"
-        "WrapStyle: 2\n"
-        "ScaledBorderAndShadow: yes\n\n"
+        "PlayResX: 1080\nPlayResY: 1080\n"
+        "WrapStyle: 2\nScaledBorderAndShadow: yes\n\n"
         "[V4+ Styles]\n"
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
         "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
         "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        "Style: Meme,DejaVu Sans,46,&H00FFFFFF,&H00FFFFFF,&H00000000,"
-        "&H66000000,-1,0,0,0,100,100,0,0,1,3.5,1.0,8,75,75,68,1\n\n"
+        f"Style: Meme,DejaVu Sans,{request.captionFontSize},"
+        "&H00FFFFFF,&H00FFFFFF,&H00000000,&H66000000,"
+        f"-1,0,0,0,100,100,0,0,1,3.0,1.0,{alignment},75,75,{margin_y},1\n"
+        "Style: Brand,DejaVu Sans,22,&H00FFFFFF,&H00FFFFFF,"
+        "&H00131313,&H66000000,-1,0,0,0,100,100,0,0,"
+        "1,2.0,0.5,9,20,27,23,1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
-        f"Dialogue: 0,0:00:00.00,{end},Meme,,0,0,0,,{text}\n"
+        f"Dialogue: 0,0:00:00.00,{end},Meme,,0,0,0,,{joke}\n"
+        f"Dialogue: 1,0:00:00.00,{end},Brand,,0,0,0,,{request.brandText}\n"
     )
     output.write_text(ass, encoding="utf-8")
 
@@ -93,14 +100,10 @@ def render_meme_short(
     video_root: Path,
     grade_filter: str,
 ) -> dict:
-    """Render with the LOCAL original episode into Windows-host generated/videos.
-
-    Each source clip is muted. We reuse the platform's original, deterministic
-    and license-independent procedural bed, then burn text over the final canvas.
-    """
+    """Render locally and atomically save immutable silent review MP4."""
     target = video_root / request.outputName
     if target.exists():
-        raise HTTPException(status_code=409, detail="Meme output already exists; use a new revision")
+        raise HTTPException(status_code=409, detail="Meme already rendered; choose revision filename")
     duration = sum(c.sourceEndTimeSeconds - c.sourceStartTimeSeconds for c in request.clips)
     with tempfile.TemporaryDirectory(prefix="anime-meme-", dir=str(work_root)) as temp:
         folder = Path(temp)
@@ -112,26 +115,22 @@ def render_meme_short(
         )
         source_seconds = float(probe.stdout.strip())
         if any(clip.sourceEndTimeSeconds > source_seconds for clip in request.clips):
-            raise HTTPException(status_code=400, detail="Meme clip extends outside local source duration")
+            raise HTTPException(status_code=400, detail="Meme clip goes past verified local episode")
 
         rendered_clips = []
         for index, clip in enumerate(request.clips):
             out = folder / f"clip-{index:02d}.mp4"
-            clip_duration = clip.sourceEndTimeSeconds - clip.sourceStartTimeSeconds
-            focus = clip.focusX
-            # Grade the *moving source* first, then fill a square with one real crop.
-            # No blurred borders, no fabricated motion, no video effects quota.
             filters = (
                 grade_filter
                 + ",crop=w='min(iw,ih)':h='min(iw,ih)':"
-                + f"x='(iw-ow)*{focus:.4f}':y='(ih-oh)/2',"
-                + "scale=1080:1080:flags=lanczos,"
-                + "cas=strength=0.18,format=yuv420p"
+                + f"x='(iw-ow)*{clip.focusX:.4f}':y='(ih-oh)/2',"
+                + "scale=1080:1080:flags=lanczos,cas=strength=0.18,format=yuv420p"
             )
             run_command(
                 ["ffmpeg", "-hide_banner", "-nostdin", "-y",
                  "-ss", f"{clip.sourceStartTimeSeconds:.3f}",
-                 "-i", str(source), "-t", f"{clip_duration:.3f}",
+                 "-i", str(source),
+                 "-t", f"{clip.sourceEndTimeSeconds-clip.sourceStartTimeSeconds:.3f}",
                  "-an", "-vf", filters, "-r", "24000/1001",
                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                  "-pix_fmt", "yuv420p", str(out)],
@@ -150,28 +149,21 @@ def render_meme_short(
              "-an", "-c:v", "copy", str(silent)],
             "COMBINE ANIME MEME SOURCE SHOTS",
         )
-        track = folder / "original-roast-bed.wav"
-        generate_roast_bed_v2(duration, track)
         caption_path = folder / "meme.ass"
         write_meme_ass(caption_path, request, duration)
         staged = folder / "finished.mp4"
-        filters = f"ass={caption_path.as_posix()},format=yuv420p"
         run_command(
             ["ffmpeg", "-hide_banner", "-nostdin", "-y",
-             "-i", str(silent), "-i", str(track),
-             "-filter_complex",
-             f"[0:v]{filters}[v];[1:a]volume=3.0,"
-             "loudnorm=I=-14:TP=-2:LRA=7[a]",
-             "-map", "[v]", "-map", "[a]",
-             "-t", f"{duration:.4f}", "-r", "24000/1001",
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-             "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-b:a", "192k",
-             "-movflags", "+faststart", str(staged)],
-            "FINALIZE ANIME MEME SQUARE AND AUDIO",
+             "-i", str(silent),
+             "-vf", f"ass={caption_path.as_posix()},format=yuv420p",
+             "-an", "-t", f"{duration:.4f}",
+             "-r", "24000/1001", "-c:v", "libx264",
+             "-preset", "veryfast", "-crf", "18",
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(staged)],
+            "FINALIZE SILENT ANIME MEME VIDEO WITH SMALL CAPTION AND BRAND",
         )
         if target.exists():
-            raise HTTPException(status_code=409, detail="Meme revision was written by another job")
+            raise HTTPException(status_code=409, detail="Meme revision already exists")
         os.replace(staged, target)
 
     return {
@@ -179,8 +171,9 @@ def render_meme_short(
         "durationSeconds": round(duration, 3),
         "renderProfile": request.renderProfile,
         "pictureGrade": request.pictureGrade,
-        "music": "ORIGINAL_PROCEDURAL_BED_V2",
+        "music": "NONE_ADD_IN_YOUTUBE_SHORTS_SOUND_PICKER",
         "sourceAudio": "MUTED",
-        "caption": "PERSISTENT_SMALL_TOP",
+        "caption": f"SMALL_{request.captionPosition}",
+        "brand": request.brandText,
         "status": "RENDERED_LOCAL_REVIEW_NOT_PUBLISH_READY",
     }
