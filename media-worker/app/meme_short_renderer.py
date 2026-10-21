@@ -14,6 +14,7 @@ from typing import Callable, Literal
 
 POTENTIALMAN_IMAGE_WATERMARK = (Path(__file__).resolve().parent / "assets" / "potentialman_editz_megumi_manga_watermark_300.png")
 
+from app.caption_renderer import SQUARE_CREATOR_POSITION_Y
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, model_validator
 
@@ -37,7 +38,7 @@ class MemeRenderRequest(BaseModel):
     outputName: str
     clips: list[MemeClip] = Field(min_length=1, max_length=4)
     captionLines: list[str] = Field(min_length=1, max_length=4)
-    captionPosition: Literal["TOP", "CENTER", "BOTTOM"] = "TOP"
+    captionPosition: Literal["TOP", "CENTER", "BOTTOM", "AMV_NARRATION"] = "TOP"
     captionFontSize: int = Field(default=40, ge=30, le=54)
     brandText: Literal["Anime Moment Lab", "PotentialMan Editz"] = "Anime Moment Lab"
     watermarkImageId: Literal["POTENTIALMAN_EDITZ_MEGUMI_MANGA"] | None = None
@@ -75,9 +76,12 @@ def write_meme_ass(output: Path, request: MemeRenderRequest, runtime: float) -> 
     seconds, centiseconds = divmod(remainder, 100)
     end = f"0:{minutes:02d}:{seconds:02d}.{centiseconds:02d}"
     joke = r"\N".join(x.strip() for x in request.captionLines)
-    alignment = {"TOP": 8, "CENTER": 5, "BOTTOM": 2}[request.captionPosition]
-    # Top-caption baseline is lower than brand label; don't occlude its corner.
-    margin_y = {"TOP": 93, "CENTER": 0, "BOTTOM": 95}[request.captionPosition]
+    alignment = {"TOP": 8, "CENTER": 5, "BOTTOM": 2, "AMV_NARRATION": 5}[request.captionPosition]
+    # Square AMV creator captions are explicitly center-anchored at y=826.
+    # Use that SAME shared positioning constant, not a guessed meme baseline.
+    margin_y = {"TOP": 93, "CENTER": 0, "BOTTOM": 95, "AMV_NARRATION": 0}[request.captionPosition]
+    if request.captionPosition == "AMV_NARRATION":
+        joke = rf"{{\an5\pos(540,{SQUARE_CREATOR_POSITION_Y})}}" + joke
     ass = (
         "[Script Info]\n"
         "ScriptType: v4.00+\n"
