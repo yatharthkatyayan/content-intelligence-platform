@@ -179,6 +179,8 @@ class MemeRendererTests(TestCase):
         self.assertEqual(response["brand"], "PotentialMan Editz")
         self.assertEqual(response["watermarkPosition"], "BOTTOM_CENTER")
         self.assertEqual(response["squareFillMode"], "SOURCE_CROP_FULL_BLEED_NO_BLUR")
+        self.assertEqual(response["sourceMatteTopPx"], 0)
+        self.assertEqual(response["sourceMatteBottomPx"], 0)
         self.assertEqual(response["music"], "NONE_ADD_IN_YOUTUBE_SHORTS_SOUND_PICKER")
         final = next(cmd for cmd, label in commands if label.startswith("FINALIZE SILENT"))
         self.assertIn("-filter_complex", final)
@@ -192,6 +194,47 @@ class MemeRendererTests(TestCase):
         first_shot = next(cmd for cmd, label in commands if label == "RENDER ANIME MEME SHOT 1")
         self.assertIn("crop=w='min(iw,ih)'", first_shot[first_shot.index("-vf") + 1])
         self.assertIn("scale=1080:1080", first_shot[first_shot.index("-vf") + 1])
+
+    def test_embedded_cinema_letterbox_trim_before_real_square_crop(self):
+        request = sample_request(
+            brandText="PotentialMan Editz",
+            watermarkImageId="POTENTIALMAN_EDITZ_MEGUMI_MANGA",
+            sourceMatteTopPx=104,
+            sourceMatteBottomPx=104,
+        )
+        with self.assertRaises(ValidationError):
+            sample_request(sourceMatteTopPx=160, sourceMatteBottomPx=150)
+        root = Path(tempfile.mkdtemp(prefix="test-true-square-no-matte-"))
+        self.addCleanup(shutil.rmtree, root, ignore_errors=True)
+        videos, scratch = root / "videos", root / "scratch"
+        videos.mkdir()
+        scratch.mkdir()
+        source = root / "episode.mkv"
+        source.write_bytes(b"placeholder")
+        commands = []
+
+        def fake_command(cmd, label):
+            commands.append((cmd, label))
+            if cmd[0] == "ffprobe":
+                return SimpleNamespace(stdout="1450\n")
+            Path(cmd[-1]).write_bytes(b"placeholder")
+            return SimpleNamespace(stdout="")
+
+        result = render_meme_short(
+            request, resolve_source=lambda url, folder: source,
+            run_command=fake_command, work_root=scratch,
+            video_root=videos, grade_filter="eq=saturation=1.165",
+        )
+        self.assertEqual(result["sourceMatteTopPx"], 104)
+        self.assertEqual(result["sourceMatteBottomPx"], 104)
+        source_cmd = next(cmd for cmd, name in commands if name == "RENDER ANIME MEME SHOT 1")
+        source_filters = source_cmd[source_cmd.index("-vf") + 1]
+        self.assertIn("crop=w=iw:h='ih-104-104':x=0:y=104", source_filters)
+        self.assertIn("crop=w='min(iw,ih)':h='min(iw,ih)'", source_filters)
+        self.assertLess(source_filters.index("h='ih-104-104'"), source_filters.index("w='min(iw,ih)'"))
+        self.assertIn("scale=1080:1080", source_filters)
+        self.assertNotIn("pad=", source_filters)
+        self.assertNotIn("blur=", source_filters)
 
     def test_source_duration_and_total_limits_fail_closed(self):
         with self.assertRaises(ValidationError):
