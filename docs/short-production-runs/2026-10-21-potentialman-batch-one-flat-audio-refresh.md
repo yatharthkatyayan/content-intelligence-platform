@@ -41,3 +41,23 @@ New actual Windows host inventory [#5913](https://github.com/yatharthkatyayan/co
 
 - Exact source/legacy-release/video-preview/audio SHA256 and flat release filename for every entry are committed at **`docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-owner-release-manifest.json`**. Exact rotation is in `2026-10-21-potentialman-batch-one-audio-rotation.json`. The old Batch One nested directories remain UNTAMPERED at this stage, pending guarded local worker deployment and atomic migration. The new `media-worker/app/meme_batch_flat_archive.py` + endpoint/control + test code is committed, waiting for guarded deployment [#5946](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5946).
 - All user-supplied audio license/provenance status still **RIGHTS_UNVERIFIED**; user should check distribution eligibility/copyright before any public upload. No authorized YouTube writes, music credits unknown, and no performance claim.
+
+## TERMINAL 2026-10-21 — audio Batch One FLAT release completed, original nested categories removed
+
+**Outcome: SUCCESS.** Guarded updater [#5946](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5946) accepted, complete Spring **185/185 passing** and control/media-worker/bridge/stickman tests. Healthy deployed worker SHA `3a51cdce6e616c104cb2baacd671ffd5faa245dc` confirmed [#5952](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5952).
+
+After all 10 locally muxed masters independently passed FFprobe/AAC/loudness/hash QA #5923–#5942 and representative actual frame QA #5943–#5945, committed exact ten-entry owner-approved migration manifest:
+`docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-owner-release-manifest.json`.
+
+**[REAL local Windows-host migration #5953](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5953) returned HTTP200**:
+- `releasedCount=10`, `audioPresent=true`, `reusedExisting=false`
+- `releaseRelativeDirectory=generated/memes/Batch One`
+- `oldTypeFoldersRemoved=true` — removed exactly the ten old category subfolders/sidecars after validating their SHA256 and staged flat release readback; unrelated `generated/memes/Minor Inconvenience/` unbatched cashier r7 remains untouched
+- **manifest SHA256** `72e7e9987e021609eb106f584e0871ac4e56f39bd0e6fd9be6fef5043220f7a5`
+- Flat folder now contains **exactly ten music-added MP4s prefixed 01–10 and one `batch-one-manifest.json`**; no nested meme-type folders, no silent versions in release, no `generated/final/` duplicate.
+- `sourcePreserved=true` means immutable `generated/videos/` silent masters, all ten soundtest previews and `*.soundtest.json` remain for reproducibility and rollback. Source `generated/audio/meme` files unchanged.
+- `youtubeUploaded=false`, no scheduling/publication and no implied music license.
+- **Independent idempotent host readback [#5954](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5954), HTTP200:** `reusedExisting=true`, `releasedCount=10`, `oldTypeFoldersRemoved=true`, exact same manifest SHA, `sourcePreserved=true`, `youtubeUploaded=false`. Proves target is not just an intermediate staging dir.
+- Canonical current publishing inventory updated at [Batch One index](2026-10-21-potentialman-batch-one-release-index.json): all ten selected new relative paths, exact audio/video hashes, source soundtrack identity, sequence, preserved previous silent versions, and explicit rights status. Any older doc claiming Batch One has type subfolders or silent files is **historical/superseded**.
+
+**User requested rolling/random sounds:** deployed initial batch uses deterministic rotating six duration-compatible tracks from the eight current sounds (see rotation JSON); the two remaining shorter tracks are catalogued and should be considered for a future video sufficiently short to play naturally. This isn't cryptographic randomness or evidence that audio matches each joke emotionally: the owner should review perceived audio/joke fit and YouTube Studio rights before posting. Keep upload manual and do not assert copyright clearance.
