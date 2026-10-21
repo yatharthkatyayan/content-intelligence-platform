@@ -16,6 +16,9 @@
 
 # Project documentation structure and exact new-agent navigation
 
+> **2026-10-21 NEW DISTINCT ANIME MEME FORMAT — OWNER CREATIVE + CHANNEL ROUTING LOCKED:** New memes should be tested at **1080×1080 native square with full-bleed source framing and globally uniform `PREMIUM_SDR_BOLD`**, as **~5–9s joke/text-led videos**, **on a separate experimental new YouTube channel** once independently created and authorized. **Not** the existing Anime Moment Labs Recap/Highlight channel, not the originally proposed 9:16 meme shape, and **not** a change to existing P04/P05/P06 AMV rules. See [canonical meme experiment policy and October2026/February2027 YouTube monetization constraints](ANIME_MEME_SHORTS_SEPARATE_CHANNEL_EXPERIMENT_2026-10-21.md) and [two physically reviewed uploaded references](reference-video-reviews/2026-10-21-gojo-meme-six-second-uploaded-reference.md). No real pilot render, channel creation or publication performed by this docs-only decision.
+
+
 > **2026-10-18 REUSABLE ORIGINAL STICKMAN ASSETS:** [STICKMAN_REUSABLE_ASSET_SYSTEM.md](STICKMAN_REUSABLE_ASSET_SYSTEM.md) is the latest mandatory design contract for cross-story, cross-format SVG art, character rigs, pose and expression sets, versioning, license/provenance, and approval gates. All future character and prop art must be reusable; no per-video one-off flat image disguised as a rig. The approved reference trace remains `reference_only` and neutral hero/zombie rigs are `draft`. For historical rendered outputs and visual decisions, consult [STICKMAN_SCRIPT_TO_VIDEO_PIPELINE.md](STICKMAN_SCRIPT_TO_VIDEO_PIPELINE.md) and the latest RUN benchmark ledger.
 
 
