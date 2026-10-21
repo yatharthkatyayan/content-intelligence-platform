@@ -63,6 +63,14 @@ Keep established chronological multipart recap production separately; source119 
 
 A long 90–150s recap part can still be justified for narrative completeness, but eligible engaged-view and claimed-Shorts constraints should be assessed explicitly rather than saying 'longer = better'. Do not split merely at a stopwatch if story continuity needs another plan. Related-video/playlist and manual Studio permissions are separate. No retroactive automatic rerender or uploads.
 
+### F. NEW EXPERIMENTAL LANE — SIX-SECOND ANIME TEXT MEMES (owner reference, 2026-10-21)
+
+**Separate from AMV Highlights and Recaps.** The owner shared two actual Gojo 五条 channel MP4s, clarified that this is precisely **NOT AMV** and called it a new **MEME style**. Physical runtimes were **6.163s** (Toji chain-money joke) and **6.528s** (Uro vessel joke ending in manga panels), each with persistent text across short, recognizable JJK source clips and user-reported music. The user's hypothesis is that text-reading time plus automatic loops could lead to high viewed percentages and replay counts. **Neither locally uploaded MP4 proves channel view counts, audience retention or an algorithmic causal mechanism.** YouTube's public Shorts views now count starts/replays, while `engaged views` exclude loops; track both. **Do not import/republish competitor footage/music.**
+
+**Mandatory direct evidence, source details, caption observation, technical specs, rights and next-test recommendations:** [two real six-second meme video reviews](reference-video-reviews/2026-10-21-gojo-meme-six-second-uploaded-reference.md).
+
+**Test design if subsequently approved:** one creator-original, text-first 5–9-second JJK joke with relevant *verified* source visuals, readable persistent caption, licensed music and optional late visual punchline; establish 9:16 output only in this separate meme experiment, independently of current square AMV production policy. Publish/monetize only after source/music rights checks and user-owned Studio action. Keep current full-bleed-square AMV standards, accepted jobs and publication queue untouched; no pilot has yet been requested, rendered or approved.
+
 ## 3. One brand, several distinct creative experiences
 
 Use a recognizable identity, not interchangeable fake templates:
