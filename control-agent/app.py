@@ -240,6 +240,7 @@ MUTATING_ACTIONS = {
     "media.render-repo-file",
     "media.render-meme-repo-file",
     "media.meme-sound-preview",
+    "media.meme-batch-flat-replace",
     "recap.series.register",
     "publication.prepare",
     "publication.review-metadata",
@@ -5344,6 +5345,28 @@ def command_to_call(
                 f"{MEDIA_WORKER_BASE_URL}"
                 "/api/v1/media/visual-finish-master"
             ),
+            payload,
+        )
+
+    if action == "media.meme-batch-flat-replace":
+        if set(args) - {"repoFile", "ref"}:
+            raise ValueError("Flat meme batch replacement accepts only repoFile/ref")
+        repo_path = required_text(args, "repoFile")
+        if (not repo_path.startswith("docs/short-production-runs/")
+                or not repo_path.endswith(".json")
+                or ".." in repo_path or "\\" in repo_path):
+            raise ValueError("Unsafe flat meme batch manifest path")
+        payload = repo_file_json(repo_path, args.get("ref"))
+        if (not isinstance(payload, dict)
+                or set(payload) != {"formatType", "batchName", "ownerApproved", "files"}
+                or payload["formatType"] != "ANIME_MEME_BATCH_FLAT_V1"
+                or payload["batchName"] != "Batch One"
+                or payload["ownerApproved"] is not True
+                or not isinstance(payload["files"], list)
+                or len(payload["files"]) != 10):
+            raise ValueError("Flat Batch One replacement requires exact owner-approved 10-video manifest")
+        return HttpCall(
+            "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/meme/batch-flat-replace",
             payload,
         )
 
