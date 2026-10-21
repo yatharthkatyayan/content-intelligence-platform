@@ -75,7 +75,9 @@ class MemeRendererTests(TestCase):
         self.assertIn("PlayResY: 1080", text)
         self.assertIn("Style: Meme,DejaVu Sans,34", text)
         self.assertIn("1,3.0,1.0,5,", text)
-        self.assertIn("Style: Brand,DejaVu Sans,22", text)
+        self.assertIn("Style: Brand,DejaVu Sans,18", text)
+        self.assertIn("&H70DDDDDD", text)  # subdued alpha: not fully opaque caption white
+        self.assertIn("&HA5000000,&HFF000000,0,0,0,0", text)  # no bold; very soft outline
         self.assertIn("Megumi when the cashier\\Nsays 'card declined'\\NWITH THIS TREASURE...", text)
         self.assertIn("Dialogue: 0,0:00:00.00,0:00:05.82", text)
         self.assertIn("Dialogue: 1,0:00:00.00,0:00:05.82,Brand", text)
