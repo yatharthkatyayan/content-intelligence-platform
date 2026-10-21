@@ -1,5 +1,7 @@
 """Safety and FFmpeg-contract unit tests for the opt-in meme renderer."""
 from pathlib import Path
+import tempfile
+import shutil
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -58,7 +60,9 @@ class MemeRendererTests(unittest.TestCase):
             )
 
 
-    def test_persistent_small_caption_does_not_create_title_card(tmp_path):
+    def test_persistent_small_caption_does_not_create_title_card(self):
+        tmp_path = Path(tempfile.mkdtemp(prefix='test-meme-ass-'))
+        self.addCleanup(shutil.rmtree, tmp_path, ignore_errors=True)
         req = sample_request()
         ass = tmp_path / "meme.ass"
         write_meme_ass(ass, req, 5.82)
@@ -70,7 +74,9 @@ class MemeRendererTests(unittest.TestCase):
         assert "Dialogue: 0,0:00:00.00,0:00:05.82" in text
 
 
-    def test_render_pipeline_uses_source_crop_grade_original_music_and_local_output(tmp_path):
+    def test_render_pipeline_uses_source_crop_grade_original_music_and_local_output(self):
+        tmp_path = Path(tempfile.mkdtemp(prefix='test-meme-render-'))
+        self.addCleanup(shutil.rmtree, tmp_path, ignore_errors=True)
         req = sample_request()
         videos = tmp_path / "videos"
         work = tmp_path / "media"
