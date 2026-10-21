@@ -1,0 +1,175 @@
+{
+  "batchId": "POTENTIALMAN-20261021-10",
+  "ideas": [
+    {
+      "memeId": "M-POT-20261021-01",
+      "familyId": "JJK-MEGUMI-SUMMON",
+      "sourceEpisode": "E17",
+      "category": "Minor Inconvenience",
+      "communityLane": "LEGACY",
+      "duplicateDecision": "ACCEPTABLE_VARIATION",
+      "variantOf": "M-MAHO-CARD-DECLINED-001",
+      "distinguishingFeature": "Website CAPTCHA demands another task; Megumi escalates to Mahoraga rather than click traffic lights",
+      "captionLines": [
+        "website: select all the traffic lights",
+        "megumi: WITH THIS TREASURE I SUMMON"
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-01-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "memeId": "M-POT-20261021-02",
+      "familyId": "JJK-GOJO-UTAHIME-BANTER",
+      "sourceEpisode": "E01",
+      "category": "Workplace Reactions",
+      "communityLane": "HYBRID",
+      "duplicateDecision": "NEW_ANGLE",
+      "variantOf": null,
+      "distinguishingFeature": "Utahime's furious response becomes an HR escalation to Gojo's harmless entrance; not another one-star service review",
+      "captionLines": [
+        "gojo: good morning everyone",
+        "utahime: reported to HR"
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-02-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "memeId": "M-POT-20261021-03",
+      "familyId": "JJK-FIVE-BODIES",
+      "sourceEpisode": "E02",
+      "category": "Clone Army",
+      "communityLane": "HYBRID",
+      "duplicateDecision": "NEW_ANGLE",
+      "variantOf": null,
+      "distinguishingFeature": "Repeated burner accounts stand in for the source's five-body duplicate threat",
+      "captionLines": [
+        "me: blocked that spam account",
+        "the other five accounts:"
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-03-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "memeId": "M-POT-20261021-04",
+      "familyId": "JJK-GOJO-READ-A-BOOK",
+      "sourceEpisode": "E02",
+      "category": "Skill Issue",
+      "communityLane": "LEGACY",
+      "duplicateDecision": "NEW_ANGLE",
+      "variantOf": null,
+      "distinguishingFeature": "Gojo's actual source reading/science insult remixed into friend asking elementary math",
+      "captionLines": [
+        "friend: why can't we divide by zero?",
+        "gojo: READ A BOOK"
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-04-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "memeId": "M-POT-20261021-05",
+      "familyId": "JJK-TOJI-MONEY",
+      "sourceEpisode": "E02",
+      "category": "Broke Sorcerer",
+      "communityLane": "HYBRID",
+      "duplicateDecision": "NEW_ANGLE",
+      "variantOf": null,
+      "distinguishingFeature": "Toji's bounty-planning source becomes a rent-due joke; different footage and implication than Mahoraga",
+      "captionLines": [
+        "rent due tomorrow",
+        "toji: time to post a bounty"
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-05-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "memeId": "M-POT-20261021-06",
+      "familyId": "JJK-TOJI-NO-CURSED-ENERGY",
+      "sourceEpisode": "E03",
+      "category": "Security Failure",
+      "communityLane": "HYBRID",
+      "duplicateDecision": "NEW_ANGLE",
+      "variantOf": null,
+      "distinguishingFeature": "Source-verified Gojo security barrier ambush repurposed into a two-factor login bypass joke",
+      "captionLines": [
+        "company: 2FA is enabled",
+        "toji without a badge:"
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-06-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "memeId": "M-POT-20261021-07",
+      "familyId": "JJK-INFINITY-BYPASS",
+      "sourceEpisode": "E03",
+      "category": "Do Not Disturb",
+      "communityLane": "HYBRID",
+      "duplicateDecision": "NEW_ANGLE",
+      "variantOf": null,
+      "distinguishingFeature": "Gojo's Infinity then Toji's way through becomes a coworker bypassing DND mode joke",
+      "captionLines": [
+        "me: DO NOT DISTURB is on",
+        "that one coworker anyway:"
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-07-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "memeId": "M-POT-20261021-08",
+      "familyId": "JJK-GOJO-COMEBACK",
+      "sourceEpisode": "E04",
+      "category": "Anime Comebacks",
+      "communityLane": "HYBRID",
+      "duplicateDecision": "NEW_ANGLE",
+      "variantOf": null,
+      "distinguishingFeature": "Actual Gojo return and still-alive expression becomes surprise Monday corporate login",
+      "captionLines": [
+        "boss: we deleted your access",
+        "me logging in on monday:"
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-08-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "memeId": "M-POT-20261021-09",
+      "familyId": "JJK-GOJO-HONORED-ONE",
+      "sourceEpisode": "E04",
+      "category": "Main Character Energy",
+      "communityLane": "LEGACY",
+      "duplicateDecision": "NEW_ANGLE",
+      "variantOf": null,
+      "distinguishingFeature": "Gojo's literal Honored One declaration recontextualized as overconfidence after correcting one typo",
+      "captionLines": [
+        "me after fixing ONE typo",
+        "throughout heaven and earth..."
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-09-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    },
+    {
+      "memeId": "M-POT-20261021-10",
+      "familyId": "JJK-GOJO-HOLLOW-PURPLE",
+      "sourceEpisode": "E04",
+      "category": "Overkill",
+      "communityLane": "LEGACY",
+      "duplicateDecision": "NEW_ANGLE",
+      "variantOf": null,
+      "distinguishingFeature": "Source Hollow Purple attack comedy as wildly disproportionate response to mosquito bite",
+      "captionLines": [
+        "mosquito: bites me once",
+        "me: HOLLOW PURPLE"
+      ],
+      "renderPlan": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-10-p05-r1.json",
+      "reviewStatus": "PLANNED_NOT_RENDERED",
+      "publicationStatus": "NOT_AUTHORIZED"
+    }
+  ]
+}

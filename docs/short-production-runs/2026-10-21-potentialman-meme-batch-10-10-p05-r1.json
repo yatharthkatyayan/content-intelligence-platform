@@ -1,0 +1,35 @@
+{
+  "formatType": "ANIME_MEME",
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+  "outputName": "meme-jjk-s02e04-hollow-purple-mosquito-square-sdr-bold-r1.mp4",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "captionLines": [
+    "mosquito: bites me once",
+    "me: HOLLOW PURPLE"
+  ],
+  "captionPosition": "AMV_NARRATION",
+  "captionFontSize": 32,
+  "brandText": "PotentialMan Editz",
+  "watermarkImageId": "POTENTIALMAN_EDITZ_MEGUMI_MANGA",
+  "watermarkPosition": "BOTTOM_CENTER",
+  "sourceMatteTopPx": 0,
+  "sourceMatteBottomPx": 0,
+  "clips": [
+    {
+      "sourceStartTimeSeconds": 1062.6,
+      "sourceEndTimeSeconds": 1066.4,
+      "focusX": 0.5
+    },
+    {
+      "sourceStartTimeSeconds": 1070,
+      "sourceEndTimeSeconds": 1072.4,
+      "focusX": 0.5
+    },
+    {
+      "sourceStartTimeSeconds": 1095.5,
+      "sourceEndTimeSeconds": 1097,
+      "focusX": 0.51
+    }
+  ]
+}

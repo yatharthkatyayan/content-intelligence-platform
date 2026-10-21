@@ -1,0 +1,35 @@
+{
+  "formatType": "ANIME_MEME",
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv",
+  "outputName": "meme-jjk-s02e02-spam-accounts-clone-army-square-sdr-bold-r1.mp4",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "captionLines": [
+    "me: blocked that spam account",
+    "the other five accounts:"
+  ],
+  "captionPosition": "AMV_NARRATION",
+  "captionFontSize": 32,
+  "brandText": "PotentialMan Editz",
+  "watermarkImageId": "POTENTIALMAN_EDITZ_MEGUMI_MANGA",
+  "watermarkPosition": "BOTTOM_CENTER",
+  "sourceMatteTopPx": 0,
+  "sourceMatteBottomPx": 0,
+  "clips": [
+    {
+      "sourceStartTimeSeconds": 1142.2,
+      "sourceEndTimeSeconds": 1145,
+      "focusX": 0.51
+    },
+    {
+      "sourceStartTimeSeconds": 1155.6,
+      "sourceEndTimeSeconds": 1158.2,
+      "focusX": 0.5
+    },
+    {
+      "sourceStartTimeSeconds": 1160.6,
+      "sourceEndTimeSeconds": 1162.1,
+      "focusX": 0.5
+    }
+  ]
+}

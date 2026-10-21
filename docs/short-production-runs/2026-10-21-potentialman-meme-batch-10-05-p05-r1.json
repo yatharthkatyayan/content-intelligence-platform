@@ -1,0 +1,35 @@
+{
+  "formatType": "ANIME_MEME",
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv",
+  "outputName": "meme-jjk-s02e02-toji-rent-bounty-square-sdr-bold-r1.mp4",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "captionLines": [
+    "rent due tomorrow",
+    "toji: time to post a bounty"
+  ],
+  "captionPosition": "AMV_NARRATION",
+  "captionFontSize": 32,
+  "brandText": "PotentialMan Editz",
+  "watermarkImageId": "POTENTIALMAN_EDITZ_MEGUMI_MANGA",
+  "watermarkPosition": "BOTTOM_CENTER",
+  "sourceMatteTopPx": 0,
+  "sourceMatteBottomPx": 0,
+  "clips": [
+    {
+      "sourceStartTimeSeconds": 130.55,
+      "sourceEndTimeSeconds": 133.1,
+      "focusX": 0.39
+    },
+    {
+      "sourceStartTimeSeconds": 607.8,
+      "sourceEndTimeSeconds": 609.7,
+      "focusX": 0.52
+    },
+    {
+      "sourceStartTimeSeconds": 624.05,
+      "sourceEndTimeSeconds": 626.5,
+      "focusX": 0.5
+    }
+  ]
+}

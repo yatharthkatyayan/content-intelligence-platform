@@ -1,0 +1,35 @@
+{
+  "formatType": "ANIME_MEME",
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+  "outputName": "meme-jjk-s02e04-gojo-one-typo-honored-square-sdr-bold-r1.mp4",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "captionLines": [
+    "me after fixing ONE typo",
+    "throughout heaven and earth..."
+  ],
+  "captionPosition": "AMV_NARRATION",
+  "captionFontSize": 32,
+  "brandText": "PotentialMan Editz",
+  "watermarkImageId": "POTENTIALMAN_EDITZ_MEGUMI_MANGA",
+  "watermarkPosition": "BOTTOM_CENTER",
+  "sourceMatteTopPx": 0,
+  "sourceMatteBottomPx": 0,
+  "clips": [
+    {
+      "sourceStartTimeSeconds": 989.1,
+      "sourceEndTimeSeconds": 991.7,
+      "focusX": 0.51
+    },
+    {
+      "sourceStartTimeSeconds": 1010.8,
+      "sourceEndTimeSeconds": 1013.2,
+      "focusX": 0.52
+    },
+    {
+      "sourceStartTimeSeconds": 1015.7,
+      "sourceEndTimeSeconds": 1018,
+      "focusX": 0.52
+    }
+  ]
+}

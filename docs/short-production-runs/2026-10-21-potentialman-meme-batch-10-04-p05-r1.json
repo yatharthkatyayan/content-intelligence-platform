@@ -1,0 +1,35 @@
+{
+  "formatType": "ANIME_MEME",
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv",
+  "outputName": "meme-jjk-s02e02-gojo-math-read-a-book-square-sdr-bold-r1.mp4",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "captionLines": [
+    "friend: why can't we divide by zero?",
+    "gojo: READ A BOOK"
+  ],
+  "captionPosition": "AMV_NARRATION",
+  "captionFontSize": 32,
+  "brandText": "PotentialMan Editz",
+  "watermarkImageId": "POTENTIALMAN_EDITZ_MEGUMI_MANGA",
+  "watermarkPosition": "BOTTOM_CENTER",
+  "sourceMatteTopPx": 0,
+  "sourceMatteBottomPx": 0,
+  "clips": [
+    {
+      "sourceStartTimeSeconds": 1171.4,
+      "sourceEndTimeSeconds": 1173.9,
+      "focusX": 0.51
+    },
+    {
+      "sourceStartTimeSeconds": 1175,
+      "sourceEndTimeSeconds": 1177.9,
+      "focusX": 0.51
+    },
+    {
+      "sourceStartTimeSeconds": 1274.8,
+      "sourceEndTimeSeconds": 1276.8,
+      "focusX": 0.5
+    }
+  ]
+}
