@@ -112,6 +112,93 @@ class MemeSoundPreviewTests(unittest.TestCase):
                 output_file_name=self.video_name[:-4] + "-soundtest-r1.mp4",
             )
 
+    @patch("app.meme_audio_preview.subprocess.run")
+    @patch("app.meme_audio_preview._probe")
+    def test_end_aligned_tail_uses_exact_duration_minus_video_without_loop_or_fade(self, probe, run):
+        """15.581s audio ending on a 7.132125s video starts at 8.448875s."""
+        video = {
+            "streams": [{"codec_type": "video", "codec_name": "h264",
+                         "width": 1080, "height": 1080}],
+            "format": {"duration": "7.132125"},
+        }
+        sound = {
+            "streams": [{"codec_type": "audio", "codec_name": "aac"}],
+            "format": {"duration": "15.581"},
+        }
+        output = {
+            "streams": [
+                {"codec_type": "video", "codec_name": "h264",
+                 "width": 1080, "height": 1080},
+                {"codec_type": "audio", "codec_name": "aac"},
+            ], "format": {"duration": "7.132125"},
+        }
+        def fake_probe(path):
+            if path.name == self.video_name:
+                return video
+            if path.name == self.audio_name:
+                return sound
+            return output
+        def fake_ffmpeg(cmd, **kwargs):
+            self.assertIn("-y", cmd)
+            self.assertNotIn("-stream_loop", cmd)
+            self.assertIn("-ss", cmd)
+            self.assertEqual(cmd[cmd.index("-ss") + 1], "8.449")
+            self.assertLess(cmd.index("-ss"), cmd.index("-i", cmd.index("-ss")))
+            self.assertEqual(cmd[cmd.index("-c:v") + 1], "copy")
+            self.assertNotIn("afade", cmd[cmd.index("-af") + 1])
+            Path(cmd[-1]).write_bytes(b"end-aligned soundtest" * 220)
+        probe.side_effect = fake_probe
+        run.side_effect = fake_ffmpeg
+        soundtest = self.video_name[:-4] + "-soundtest-r2.mp4"
+        result = render_meme_sound_preview(
+            self.root,
+            source_file_name=self.video_name, source_sha256=self.video_sha,
+            audio_file_name=self.audio_name, audio_sha256=self.audio_sha,
+            output_file_name=soundtest, alignment_mode="END_ALIGNED",
+        )
+        self.assertEqual(result["alignmentMode"], "END_ALIGNED")
+        self.assertAlmostEqual(result["startSeconds"], 8.448875, places=6)
+        self.assertAlmostEqual(result["audioEndSeconds"], 15.581, places=4)
+        self.assertTrue(result["audioEndedWithVideo"])
+        self.assertFalse(result["audioFadedAtEnd"])
+        self.assertTrue(result["videoCodecCopied"])
+        self.assertEqual((self.video_root / self.video_name).read_bytes(),
+                         self.video_bytes)
+        self.assertTrue((self.video_root / soundtest).exists())
+        with self.assertRaisesRegex(ValueError, "overwrite"):
+            render_meme_sound_preview(
+                self.root, source_file_name=self.video_name,
+                source_sha256=self.video_sha, audio_file_name=self.audio_name,
+                audio_sha256=self.audio_sha, output_file_name=soundtest,
+                alignment_mode="END_ALIGNED",
+            )
+
+    @patch("app.meme_audio_preview._probe")
+    def test_end_alignment_rejects_short_audio_manual_offset_and_old_filename(self, probe):
+        video = {
+            "streams": [{"codec_type": "video", "codec_name": "h264",
+                         "width": 1080, "height": 1080}],
+            "format": {"duration": "7.132125"},
+        }
+        audio = {
+            "streams": [{"codec_type": "audio", "codec_name": "aac"}],
+            "format": {"duration": "5"},
+        }
+        probe.side_effect = lambda p: video if p.name == self.video_name else audio
+        kw = dict(source_file_name=self.video_name,
+                  source_sha256=self.video_sha,
+                  audio_file_name=self.audio_name,
+                  audio_sha256=self.audio_sha,
+                  output_file_name=self.video_name[:-4] + "-soundtest-r2.mp4",
+                  alignment_mode="END_ALIGNED")
+        with self.assertRaisesRegex(ValueError, "shorter than the video"):
+            render_meme_sound_preview(self.root, **kw)
+        with self.assertRaisesRegex(ValueError, "startSeconds must be zero"):
+            render_meme_sound_preview(self.root, start_seconds=1.0, **kw)
+        kw["output_file_name"] = self.video_name[:-4] + "-soundtest-r1.mp4"
+        with self.assertRaisesRegex(ValueError, "filename"):
+            render_meme_sound_preview(self.root, **kw)
+
     def test_mismatched_hash_and_output_refused_without_files(self):
         data = dict(source_file_name=self.video_name, source_sha256="a" * 64,
                     audio_file_name=self.audio_name, audio_sha256=self.audio_sha,
