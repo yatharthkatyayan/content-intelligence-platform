@@ -1,0 +1,19 @@
+{
+  "animeTitle": "JJK",
+  "season": 2,
+  "episode": 4,
+  "sourceContentId": 89,
+  "collectionRevision": "source89-e04-only-h03r2-h04r3-owner-selected-20261022",
+  "files": [
+    {
+      "highlightNumber": 3,
+      "fileName": "source89-jjk-s02e04-highlight-03-honored-one-hollow-purple-toji-final-amv-corner-r2-no-narration.mp4",
+      "expectedSha256": "2a9e2d1b244650fd5c1fcb62bcc9b236d6ee16f9841493be627434fa0b22f4ab"
+    },
+    {
+      "highlightNumber": 4,
+      "fileName": "source89-jjk-s02e04-highlight-04-gojo-geto-morality-amv-corner-r3-no-narration-facefix.mp4",
+      "expectedSha256": "9a5cc1585cb0f4390e52d16e152d1643d2200c1a353b618d94ea081b6f7cec2c"
+    }
+  ]
+}
