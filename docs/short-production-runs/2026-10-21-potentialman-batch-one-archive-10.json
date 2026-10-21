@@ -1,0 +1,12 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "batchName": "Batch One",
+  "memeType": "Overkill",
+  "memeId": "M-POT-20261021-10",
+  "familyId": "JJK-GOJO-HOLLOW-PURPLE",
+  "collectionRevision": "potentialman-batch-one-10-r2-20261021",
+  "sourceFileName": "meme-jjk-s02e04-hollow-purple-mosquito-square-sdr-bold-r2.mp4",
+  "expectedSha256": "0d7395a95c81cae596aa1e5d367fc5d14020358ac1b3e91cc98e928dbb43652a",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-10-p05-r2.json",
+  "ownerApproved": true
+}

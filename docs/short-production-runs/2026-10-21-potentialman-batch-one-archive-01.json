@@ -1,0 +1,12 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "batchName": "Batch One",
+  "memeType": "Minor Inconvenience",
+  "memeId": "M-POT-20261021-01",
+  "familyId": "JJK-MEGUMI-SUMMON",
+  "collectionRevision": "potentialman-batch-one-01-r1-20261021",
+  "sourceFileName": "meme-jjk-s02e17-captcha-vs-megumi-square-sdr-bold-r1.mp4",
+  "expectedSha256": "779fd9bd15d81ca597f44c9c7e17fce3d8be6dab488aa7bdf611055985aff27b",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-01-p05-r1.json",
+  "ownerApproved": true
+}

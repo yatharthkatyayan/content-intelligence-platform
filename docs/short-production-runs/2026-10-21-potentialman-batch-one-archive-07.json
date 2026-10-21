@@ -1,0 +1,12 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "batchName": "Batch One",
+  "memeType": "Do Not Disturb",
+  "memeId": "M-POT-20261021-07",
+  "familyId": "JJK-INFINITY-BYPASS",
+  "collectionRevision": "potentialman-batch-one-07-r1-20261021",
+  "sourceFileName": "meme-jjk-s02e03-infinity-do-not-disturb-square-sdr-bold-r1.mp4",
+  "expectedSha256": "602cd27eb9d7b30f9a803222adb1032d23571e654ac9ed8a96cfaec6a0084450",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-07-p05-r1.json",
+  "ownerApproved": true
+}

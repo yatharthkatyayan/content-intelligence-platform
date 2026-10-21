@@ -1,0 +1,12 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "batchName": "Batch One",
+  "memeType": "Anime Comebacks",
+  "memeId": "M-POT-20261021-08",
+  "familyId": "JJK-GOJO-COMEBACK",
+  "collectionRevision": "potentialman-batch-one-08-r2-20261021",
+  "sourceFileName": "meme-jjk-s02e04-gojo-logged-back-in-square-sdr-bold-r2.mp4",
+  "expectedSha256": "abe4658dd556f01ca4fd323c0297c37df8c08d9a77d2e1d92ad4aeaa863314eb",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-08-p05-r2.json",
+  "ownerApproved": true
+}

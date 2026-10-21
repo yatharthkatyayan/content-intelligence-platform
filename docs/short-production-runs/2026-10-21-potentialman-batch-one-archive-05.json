@@ -1,0 +1,12 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "batchName": "Batch One",
+  "memeType": "Broke Sorcerer",
+  "memeId": "M-POT-20261021-05",
+  "familyId": "JJK-TOJI-MONEY",
+  "collectionRevision": "potentialman-batch-one-05-r2-20261021",
+  "sourceFileName": "meme-jjk-s02e02-toji-rent-bounty-square-sdr-bold-r2.mp4",
+  "expectedSha256": "6a4f979a0194742063d594cb2c19c8794a623029d7de1982fdbd3679fd2cea91",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-05-p05-r2.json",
+  "ownerApproved": true
+}

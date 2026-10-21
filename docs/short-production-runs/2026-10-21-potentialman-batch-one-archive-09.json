@@ -1,0 +1,12 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "batchName": "Batch One",
+  "memeType": "Main Character Energy",
+  "memeId": "M-POT-20261021-09",
+  "familyId": "JJK-GOJO-HONORED-ONE",
+  "collectionRevision": "potentialman-batch-one-09-r1-20261021",
+  "sourceFileName": "meme-jjk-s02e04-gojo-one-typo-honored-square-sdr-bold-r1.mp4",
+  "expectedSha256": "6b6241fae6a5e883b75602e863f76d36fc6ad747a2b7534094261b583f91bfd8",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-09-p05-r1.json",
+  "ownerApproved": true
+}

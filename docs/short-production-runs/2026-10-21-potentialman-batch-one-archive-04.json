@@ -1,0 +1,12 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "batchName": "Batch One",
+  "memeType": "Skill Issue",
+  "memeId": "M-POT-20261021-04",
+  "familyId": "JJK-GOJO-READ-A-BOOK",
+  "collectionRevision": "potentialman-batch-one-04-r1-20261021",
+  "sourceFileName": "meme-jjk-s02e02-gojo-math-read-a-book-square-sdr-bold-r1.mp4",
+  "expectedSha256": "396e25d991d49bc090c83ae3ccea8059e92d181158bb451ca440b84cf4cab2a0",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-04-p05-r1.json",
+  "ownerApproved": true
+}

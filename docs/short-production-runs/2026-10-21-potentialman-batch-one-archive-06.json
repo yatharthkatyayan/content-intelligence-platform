@@ -1,0 +1,12 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "batchName": "Batch One",
+  "memeType": "Security Failure",
+  "memeId": "M-POT-20261021-06",
+  "familyId": "JJK-TOJI-NO-CURSED-ENERGY",
+  "collectionRevision": "potentialman-batch-one-06-r1-20261021",
+  "sourceFileName": "meme-jjk-s02e03-toji-two-factor-security-square-sdr-bold-r1.mp4",
+  "expectedSha256": "72abfee79fae398b70e153072f1efdd0a8e7efe07b799eac2841d44479d3caee",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-06-p05-r1.json",
+  "ownerApproved": true
+}

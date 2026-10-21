@@ -1,0 +1,12 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "batchName": "Batch One",
+  "memeType": "Clone Army",
+  "memeId": "M-POT-20261021-03",
+  "familyId": "JJK-FIVE-BODIES",
+  "collectionRevision": "potentialman-batch-one-03-r2-20261021",
+  "sourceFileName": "meme-jjk-s02e02-spam-accounts-clone-army-square-sdr-bold-r2.mp4",
+  "expectedSha256": "2abc24e54c1e3b3f9688142a11228a13454ead0af9477432c6e6a46e1716bc7f",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-potentialman-meme-batch-10-03-p05-r2.json",
+  "ownerApproved": true
+}
