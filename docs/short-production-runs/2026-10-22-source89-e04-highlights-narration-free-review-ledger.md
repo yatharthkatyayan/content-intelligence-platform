@@ -1,3 +1,5 @@
+> **2026-10-22 OWNER CLARIFICATION, CURRENT RELEASE SELECTION:** E04 Release must contain **four selected** H01 r1, H02 r1, H03 r2, H04 r3, exactly once each. Remove only duplicate release-folder copies, never `generated/videos` originals. Do not change older Shorts. Use [corrected exact-four committed manifest](2026-10-22-source89-e04-all-four-owner-selected-exact-collection-v2.json), not historical two-only staged manifest. Exact four SHA-pinned atomic folder reconcile requires guarded deployment and actual host verification before success claim.
+
 # JJK S02E04 / source89 — narration-free Highlight revisions (2026-10-22)
 
 ## Owner directive
