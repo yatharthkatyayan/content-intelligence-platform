@@ -1,3 +1,20 @@
+## 2026-10-21 latest owner override — FLAT named meme batches with distributed music
+
+**This overrides all older nested `generated/memes/Batch One/{Meme Type}/` rules in this file and old batch release receipts.** The owner explicitly requests **no meme-type subfolders within any numbered batch**. Batch One must contain exactly ten **music-added** selected MP4s directly under:
+
+```text
+generated/memes/Batch One/
+  01-meme-...-audio.mp4
+  02-meme-...-audio.mp4
+  ...
+  10-meme-...-audio.mp4
+  batch-one-manifest.json
+```
+
+Use rotating/varied audio from `generated/audio/meme`, distribute compatible tracks instead of repeating the same audio everywhere, and document audio source IDs/hashes, selected segment, and usage status. `Meme Type` is metadata inside manifest only, **never** a folder inside `Batch One`. All future owner-named batches follow `generated/memes/{Batch Name}/` flat. The existing unbatched independently owner-approved pilot at `generated/memes/Minor Inconvenience/` is **not part of Batch One** and stays unchanged unless separately instructed. Preserve immutable `generated/videos/` silent originals, audio previews and source audio, with no duplicate in `generated/final/`.
+
+**Migration safety:** prepare and SHA-verify all ten audio-added files; require source and old release manifests' exact expected SHA-256; stage new flat batch, swap only after complete verification, delete only the verified old Batch One nested folder tree after swap and new SHA readback, preserve rollback on failure. Never delete unknown files, other batches or original renders; do not upload/schedule to YouTube during local migration. Local audio availability is not permission to distribute copyrighted tracks. Binding implementation `media-worker/app/meme_batch_flat_archive.py`, release ledger `docs/short-production-runs/2026-10-21-potentialman-batch-one-flat-audio-refresh.md`. At this document stage implementation is code-staged; confirm real deployment/migration receipts before claiming terminal archive success.
+
 # Human-readable local anime episode media collections — canonical P06 convention
 
 **Effective:** 2026-10-18. **Owner:** Content Platform shared media finishing/archiving. **Status:** Required for all FUTURE recaps and highlights, and the source119 Sendai recap collection. This is a folder-only standard, not a file rename or new creative edit.
