@@ -1,0 +1,43 @@
+# First Mahoraga meme from community template — P01/P04/P05/P06 owning ledger
+
+**Owner 2026-10-21:** start first actual 1080-square `PREMIUM_SDR_BOLD` meme, small variable caption, tiny top-right `Anime Moment Lab`, LOCAL MOVING FOOTAGE, **no baked-in song or audio** (sound manually chosen through YouTube Shorts sound picker), user-accessible Windows output. The new experimental channel does not yet exist, and no publication is authorized. Also owner corrected that GitHub write connector was already used; first committed root `AGENTS.md` access-verification correction `9bf14f9705a8e1c389c4f8c6360bf47823fd90c5` requires future agents to discover and TEST tools before claiming no write access; don't incorrectly guarantee future permissions.
+
+## Actual history/source verified
+
+- Compared GitHub branches: `main` behind, `feature/amv-cinematic-camera-montage-20261020` separate, active `feature/engagement-bait-cross-episode-render` contains [first Gojo/Utahime meme r1/r2 verified artifact](2026-10-21-source86-first-original-anime-meme-local-pilot.md). Read `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, `docs/PHASE_RULES/INDEX.md`, [binding community reuse/clip bank](../ANIME_MEME_COMMUNITY_DISCOVERY_REUSE_AND_CLIP_BANK_CONTRACT_2026-10-21.md), and [prior actual popular meme links](../research/2026-10-21-anime-community-popular-memes-original-media-review-shortlist.md). This new deliverable is distinct from Toji reference and prior Gojo demo.
+- Original community template historically documented: [Know Your Meme “With This Treasure I Summon”](https://knowyourmeme.com/memes/with-this-treasure-i-summon/) (2023 article documenting the punchline “Megumi treats any minor inconvenience as cause to call Mahoraga”, original anime debut Season 2 Ep17 and historical **3M+** TikTok example) and [examples](https://www.tiktok.com/@syrupthegoat/video/7289406298788056366), [more examples](https://www.tiktok.com/@pinoypins/video/7262432921892621614), [2023 Reddit “minor inconvenience detected”](https://www.reddit.com/r/Jujutsufolk/comments/17cqthx). Historic reported plays not falsely described as verified live user metrics. We did NOT import competitor video/image/song or remove anyone's watermark.
+- **Actual Windows clean source:** [`local-media.search` #5688](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5688) HTTP200 finds entire JJK S02E17 original English dub at `[Yameii] Jujutsu Kaisen - S02E17 [English Dub] [FUNi WEB-DL 1080p] [0F520D05].mkv` **1,141,228,218 bytes**. Exact `local-media:///...` percent-encoded basename used in P05 JSON. Same source reused throughout; do not re-download or re-run WhisperX, no source transcript or external API generation needed.
+- Source shots actually inspected in media-worker read-only `local-media.visual-context` [#5706 90–145s](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5706), [#5707 145–196s](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5707), [#5699 350–392s](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5699), [#5704 265–350s](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5704); wider initial whole-episode searches #5692–5695. **Rejected** 0–75s animated logo/titles/opening, 145–182s flashback with Gojo/empty house, 390–398s JJK intro overlay, and long 400–1000s Sukuna fight unrelated to the meme setup. Reused only source-matched moving action.
+- Selected **two-stage joke/three visual beats**: around 129–132s Megumi's near-hand movement; 193–196s recognizably stressed Megumi focus/expression during the ritual; around 373–375s actual Mahoraga close reveal. Three deliberately noncontiguous snippets are appropriate as a tiny **comic compression** and do not pretend to be continuous raw anime narrative. The last is Mahoraga payoff, not random fight filler. Crop center until decoded-square QA refines if necessary. Spot-check exact boundaries again from rendered MP4 before accepting.
+
+## P04: family / joke and self-contained structure
+
+- `memeId=M-MAHO-CARD-DECLINED-001`; `familyId=JJK-MEGUMI-WITH-THIS-TREASURE`; `legacyNewHybrid=LEGACY`; variant format `MINOR_INCONVENIENCE`; joke `cashier: your card declined` → `megumi: WITH THIS TREASURE I SUMMON`. Original cashier/card comparison is a community-familiar but specifically selected variation, not a verified quote from anime.
+- Punchline delivered by matching Mahoraga character image, **not by narrator**, not a subtitle of any actual source dub. Persistent compact small outlined visual text makes reread on loop possible, but audience replay/retention benefits remain unverified.
+- 1080×1080 native video, color `PREMIUM_SDR_BOLD`, CAS018; tiny permanent `Anime Moment Lab` text top-right; caption `TOP` with scene-safe 93px margin, font 40; export **with no audio track** (manual YouTube sound picker). Current active renderer now allows TOP/CENTER/BOTTOM and 1–4 lines for other memes; fixed small text in this one because actual hand/eye/reveal face occupies the middle. **No giant panel.**
+- Distinct duplicate signature: `MAHORAGA|CARD_DECLINED|SUMMON|S02E17|HAND_FACE_REVEAL`. No matching existing posted-output identified; first completed meme from this family in project's track. (Third-party originals exist, hence no independent-originality/montetization claim.)
+
+## P05 immutable source-locked request
+
+[2026-10-21-s02e17-mahoraga-cashier-meme-p05-r1.json](2026-10-21-s02e17-mahoraga-cashier-meme-p05-r1.json):
+
+```text
+Episode S02E17 original English dub:
+Shot1 hand sign/motion    129.550–131.550  2.00s focusX .50
+Shot2 Megumi tense face  193.500–196.300  2.80s focusX .50
+Shot3 Mahoraga reveal    373.300–375.500  2.20s focusX .50
+Total                     7.000 seconds (before video timebase rounding)
+Target generated/videos/meme-jjk-s02e17-mahoraga-card-declined-square-sdr-bold-r1.mp4
+```
+
+**Film output** is planned only until actual local worker render and read-only MP4 QA receipts succeed. This file must be amended with deployed SHA, issue IDs, real full output SHA, actual stream dimensions/audio absence and sampled visual verdict. Only the final on-host immutable file is deliverable; GitHub plan alone is NOT a user-accessible video.
+
+## Implementation / gates
+
+- Updated `media-worker/app/meme_short_renderer.py` to remove formerly embedded synthesized music from the local Short, add safe `captionPosition`, variable small line count/font, and short fixed text top right. Existing `POST /api/v1/media/render-meme-short` route and `media.render-meme-repo-file` GitHub control action are reused, not reinvented. Regression tests `media-worker/app/test_meme_short_renderer.py` and capabilities record `docs/PLATFORM_CAPABILITIES.md` updated. Do not retroactively alter original Gojo/Utahime r1/r2 files.
+- Windows updater listener checked [#5690](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5690) `LISTENING`, deployed old `e1c6ddc1e4ab...` in [#5691](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5691); sent guarded update [#5702](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/5702), HTTP202. **Until new SHA tests/deploy confirm, do NOT submit the render or claim the new silent format is live.**
+- After verified deployment use only the scoped `media.render-meme-repo-file` action with `args.repoFile` pointing to the immutable JSON above, `args.ref=feature/engagement-bait-cross-episode-render`, a unique idempotencyKey. Verify terminal worker HTTP200 with expected file path.
+- Independently check Windows `review.metadata` (real 1080×1080, ~7s, `audioPresent=false`, file SHA) and `review.frames` opening, all three cuts, final, no centered brand/text overlap, no source title card or watermark; `review.audio-packet-timing` not applicable to deliberately silent file. If fail, commit r2 plan and render a NEW immutable filename. No direct YouTube upload/scheduling or claim of Content ID immunity.
+- **Clip Bank candidate:** `assetId=JJK-S02E17-MEGUMI-HAND-R1` 129.55–131.55 (hand sign); `assetId=JJK-S02E17-MEGUMI-FACE-R1` 193.50–196.30 (determination); `assetId=JJK-S02E17-MAHORAGA-REVEAL-R1` 373.30–375.50; reuse for future `Potential Man`, panic summon, introvert, legendary creature helpdesk, cross-anime references with genuine new joke. Keep raw original timestamps and source asset fingerprint, don't duplicate decoded gigabyte sources per idea.
+
+**State at authorship:** source/idea/timing and codec design locked, host guarded deploy requested; local video NOT YET claimed. Follow terminal evidence before changing status.
