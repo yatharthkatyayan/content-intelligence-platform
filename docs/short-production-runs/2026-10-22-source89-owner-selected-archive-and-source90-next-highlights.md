@@ -1,3 +1,5 @@
+> **2026-10-22 LATEST OWNER CLARIFICATION OVERRIDES THE PREVIOUS TWO-ONLY RELEASE PLAN:** The Episode4 Highlights folder MUST contain **FOUR selected Shorts exactly once each**: H01 r1, H02 r1, H03 r2, H04 r3. Remove **only duplicate/superseded release copies inside** `generated/highlights/JJK - Season 02 - Episode 04/`. Keep all original `generated/videos/` master revisions, all other episodes and folders untouched. The earlier sparse two-only JSON manifest is DEPRECATED and must NEVER be executed. Corrected authoritative exact-four SHA-pinned manifest: `docs/short-production-runs/2026-10-22-source89-e04-all-four-owner-selected-exact-collection-v2.json`. Guarded atomic stage/hash→swap→readback archiver, with fail-closed verification of each old release copy, implementation `media-worker/app/episode_highlight_reconcile.py`. Deploy/test first. Never describe the new collection as archived before actual host receipts.
+
 # Owner lock: Episode 4 selected release and Episode 5 next Highlights (2026-10-22)
 
 ## Binding editorial rules (2026-10-22)
