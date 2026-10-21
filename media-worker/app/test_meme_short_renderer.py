@@ -195,6 +195,27 @@ class MemeRendererTests(TestCase):
         self.assertIn("crop=w='min(iw,ih)'", first_shot[first_shot.index("-vf") + 1])
         self.assertIn("scale=1080:1080", first_shot[first_shot.index("-vf") + 1])
 
+    def test_meme_amv_narration_uses_shared_square_caption_lane(self):
+        from app.caption_renderer import SQUARE_CREATOR_POSITION_Y
+        self.assertEqual(SQUARE_CREATOR_POSITION_Y, 826)
+        req = sample_request(
+            captionPosition="AMV_NARRATION",
+            captionFontSize=32,
+            brandText="PotentialMan Editz",
+            watermarkImageId="POTENTIALMAN_EDITZ_MEGUMI_MANGA",
+            sourceMatteTopPx=104,
+            sourceMatteBottomPx=104,
+        )
+        root = Path(tempfile.mkdtemp(prefix="test-meme-amv-caption-"))
+        self.addCleanup(shutil.rmtree, root, ignore_errors=True)
+        ass = root / "meme.ass"
+        write_meme_ass(ass, req, 7.6)
+        subtitle = ass.read_text("utf-8")
+        self.assertIn("\\\\an5\\\\pos(540,826)", subtitle)
+        self.assertIn("1,3.0,2.6,5,", subtitle)
+        self.assertNotIn("Dialogue: 1,", subtitle)
+        self.assertTrue(req.sourceMatteTopPx == req.sourceMatteBottomPx == 104)
+
     def test_embedded_cinema_letterbox_trim_before_real_square_crop(self):
         request = sample_request(
             brandText="PotentialMan Editz",
