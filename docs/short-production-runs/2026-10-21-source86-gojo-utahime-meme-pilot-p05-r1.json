@@ -1,0 +1,23 @@
+{
+  "formatType": "ANIME_MEME",
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E01%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B102AE8C4%5D.mkv",
+  "outputName": "meme-jjk-s02e01-gojo-utahime-one-star-review-square-bold-r1.mp4",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "captionLines": [
+    "POV: You save someone's life",
+    "and still get a 1-star review"
+  ],
+  "clips": [
+    {
+      "sourceStartTimeSeconds": 741.8,
+      "sourceEndTimeSeconds": 745.7,
+      "focusX": 0.4
+    },
+    {
+      "sourceStartTimeSeconds": 757.1,
+      "sourceEndTimeSeconds": 759.02,
+      "focusX": 0.5
+    }
+  ]
+}
