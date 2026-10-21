@@ -136,6 +136,63 @@ class MemeRendererTests(TestCase):
             )
         self.assertEqual(err.exception.status_code, 409)
 
+    def test_potentialman_bottom_center_image_watermark_and_caption_shadow(self):
+        req = sample_request(
+            brandText="PotentialMan Editz",
+            watermarkImageId="POTENTIALMAN_EDITZ_MEGUMI_MANGA",
+            watermarkPosition="BOTTOM_CENTER",
+            captionFontSize=32,
+        )
+        self.assertEqual(req.watermarkImageId, "POTENTIALMAN_EDITZ_MEGUMI_MANGA")
+        with self.assertRaises(ValidationError):
+            sample_request(watermarkImageId="POTENTIALMAN_EDITZ_MEGUMI_MANGA")
+        with self.assertRaises(ValidationError):
+            sample_request(brandText="PotentialMan Editz", watermarkImageId="arbitrary-file.png")
+        with self.assertRaises(ValidationError):
+            sample_request(brandText="PotentialMan Editz", watermarkImageId="POTENTIALMAN_EDITZ_MEGUMI_MANGA", watermarkPosition="TOP_LEFT")
+        root = Path(tempfile.mkdtemp(prefix="test-image-watermark-"))
+        self.addCleanup(shutil.rmtree, root, ignore_errors=True)
+        ass = root / "meme.ass"
+        write_meme_ass(ass, req, 7.6)
+        text = ass.read_text("utf-8")
+        self.assertIn("1,3.0,2.6,8,", text)  # explicit black caption shadow
+        self.assertNotIn("Dialogue: 1,", text)  # no competing text-only brand
+        videos, scratch = root / "videos", root / "temp"
+        videos.mkdir()
+        scratch.mkdir()
+        source = root / "episode.mkv"
+        source.write_bytes(b"fake episode")
+        commands = []
+
+        def fake_command(cmd, description):
+            commands.append((cmd, description))
+            if cmd[0] == "ffprobe":
+                return SimpleNamespace(stdout="1450.0\n")
+            Path(cmd[-1]).write_bytes(b"fake mp4")
+            return SimpleNamespace(stdout="")
+
+        response = render_meme_short(
+            req, resolve_source=lambda url, folder: source,
+            run_command=fake_command, work_root=scratch,
+            video_root=videos, grade_filter="eq=saturation=1.165",
+        )
+        self.assertEqual(response["brand"], "PotentialMan Editz")
+        self.assertEqual(response["watermarkPosition"], "BOTTOM_CENTER")
+        self.assertEqual(response["squareFillMode"], "SOURCE_CROP_FULL_BLEED_NO_BLUR")
+        self.assertEqual(response["music"], "NONE_ADD_IN_YOUTUBE_SHORTS_SOUND_PICKER")
+        final = next(cmd for cmd, label in commands if label.startswith("FINALIZE SILENT"))
+        self.assertIn("-filter_complex", final)
+        graph = final[final.index("-filter_complex") + 1]
+        self.assertIn("colorchannelmixer=aa=0.60", graph)
+        self.assertIn("overlay=x=(W-w)/2:y=H-h-35", graph)
+        self.assertIn("format=yuv420p[v]", graph)
+        self.assertIn("-loop", final)
+        self.assertIn("-an", final)
+        self.assertNotIn("-c:a", final)
+        first_shot = next(cmd for cmd, label in commands if label == "RENDER ANIME MEME SHOT 1")
+        self.assertIn("crop=w='min(iw,ih)'", first_shot[first_shot.index("-vf") + 1])
+        self.assertIn("scale=1080:1080", first_shot[first_shot.index("-vf") + 1])
+
     def test_source_duration_and_total_limits_fail_closed(self):
         with self.assertRaises(ValidationError):
             sample_request(clips=[
