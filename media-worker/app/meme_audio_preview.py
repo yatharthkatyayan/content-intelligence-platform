@@ -123,6 +123,7 @@ def render_meme_sound_preview(
     *, source_file_name: str, source_sha256: str,
     audio_file_name: str, audio_sha256: str,
     output_file_name: str, start_seconds: float = 0.0,
+    alignment_mode: str = "MANUAL_START",
 ) -> dict:
     """Mux short local sound as AAC onto H.264-copied MP4, preview only."""
     for label, value in (("sourceSha256", source_sha256), ("audioSha256", audio_sha256)):
@@ -130,9 +131,12 @@ def render_meme_sound_preview(
             raise ValueError(f"{label} must be the verified SHA256")
     if not isinstance(source_file_name, str) or not VIDEO_FILENAME.fullmatch(source_file_name):
         raise ValueError("Only versioned JJK meme masters are eligible")
-    expected_output = source_file_name[:-4] + "-soundtest-r1.mp4"
+    if alignment_mode not in {"MANUAL_START", "END_ALIGNED"}:
+        raise ValueError("Unsupported soundtrack alignment mode")
+    revision = "r2" if alignment_mode == "END_ALIGNED" else "r1"
+    expected_output = source_file_name[:-4] + f"-soundtest-{revision}.mp4"
     if output_file_name != expected_output:
-        raise ValueError("Audio pilot filename must be derived from the source name")
+        raise ValueError("Audio pilot filename must be derived from the source name and revision")
     if (not isinstance(start_seconds, (int, float)) or isinstance(start_seconds, bool)
             or not 0 <= float(start_seconds) <= 300):
         raise ValueError("Invalid soundtrack offset")
@@ -162,7 +166,19 @@ def render_meme_sound_preview(
     if not any(s.get("codec_type") == "audio" for s in aud.get("streams", [])):
         raise ValueError("Selected file is not playable audio")
     audio_duration = float(aud.get("format", {}).get("duration") or 0)
-    if audio_duration <= 0 or float(start_seconds) >= audio_duration:
+    if audio_duration <= 0:
+        raise ValueError("Audio must have a positive duration")
+    if alignment_mode == "END_ALIGNED":
+        if float(start_seconds) != 0.0:
+            raise ValueError("End-aligned audio derives its in-point; startSeconds must be zero")
+        if audio_duration + 0.001 < duration:
+            raise ValueError("Sound is shorter than the video; cannot align natural endings")
+        # Choose the audio suffix ending at the video's final frame. The song's
+        # ~9-second trend beat will play ~0.55 seconds into this 7.13s meme.
+        chosen_start_seconds = max(0.0, audio_duration - duration)
+    else:
+        chosen_start_seconds = float(start_seconds)
+    if chosen_start_seconds >= audio_duration:
         raise ValueError("Audio offset exceeds sound duration")
     output = video_root / output_file_name
     sidecar = video_root / (output_file_name[:-4] + ".soundtest.json")
@@ -173,16 +189,26 @@ def render_meme_sound_preview(
     temp = Path(temp_name)
     try:
         fade_start = max(0.0, duration - 0.22)
+        audio_input = (
+            ["-ss", f"{chosen_start_seconds:.3f}", "-i", str(audio)]
+            if alignment_mode == "END_ALIGNED"
+            else ["-stream_loop", "-1", "-ss", f"{chosen_start_seconds:.3f}",
+                  "-i", str(audio)]
+        )
+        audio_filter = (
+            "loudnorm=I=-18:TP=-3:LRA=9"
+            if alignment_mode == "END_ALIGNED"
+            else (f"loudnorm=I=-18:TP=-3:LRA=9,"
+                  f"afade=t=out:st={fade_start:.3f}:d=0.22")
+        )
         cmd = [
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
             "-i", str(source),
-            "-stream_loop", "-1", "-ss", f"{float(start_seconds):.3f}",
-            "-i", str(audio),
+            *audio_input,
             "-map", "0:v:0", "-map", "1:a:0",
             "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
             "-ar", "48000", "-ac", "2",
-            "-af", (f"loudnorm=I=-18:TP=-3:LRA=9,"
-                    f"afade=t=out:st={fade_start:.3f}:d=0.22"),
+            "-af", audio_filter,
             "-t", f"{duration:.3f}", "-movflags", "+faststart",
             "-f", "mp4", str(temp),
         ]
@@ -211,7 +237,12 @@ def render_meme_sound_preview(
             "sourceSha256": source_sha256,
             "audioRelativePath": f"generated/audio/meme/{audio_file_name}",
             "audioSha256": audio_sha256,
-            "startSeconds": float(start_seconds),
+            "startSeconds": round(chosen_start_seconds, 6),
+            "alignmentMode": alignment_mode,
+            "audioSourceDurationSeconds": audio_duration,
+            "audioEndSeconds": round(min(audio_duration, chosen_start_seconds + duration), 6),
+            "audioEndedWithVideo": alignment_mode == "END_ALIGNED",
+            "audioFadedAtEnd": alignment_mode != "END_ALIGNED",
             "audioLoudnessTargetLUFS": -18,
             "audioTruePeakTargetDBTP": -3,
             "previewRelativePath": f"generated/videos/{output_file_name}",
