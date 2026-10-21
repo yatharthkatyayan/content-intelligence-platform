@@ -8836,6 +8836,7 @@ class MemeSoundPreviewRequest(BaseModel):
     audioSha256: str
     outputFileName: str
     startSeconds: float = 0.0
+    alignmentMode: str = "MANUAL_START"
 
 
 @app.post("/api/v1/media/meme/sound-preview")
@@ -8852,6 +8853,7 @@ def render_meme_sound_on_pilot(request: MemeSoundPreviewRequest):
             audio_sha256=request.audioSha256,
             output_file_name=request.outputFileName,
             start_seconds=request.startSeconds,
+            alignment_mode=request.alignmentMode,
         )
     except FileNotFoundError as error:
         raise HTTPException(status_code=404, detail=str(error)) from error
