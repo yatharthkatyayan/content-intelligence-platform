@@ -46,5 +46,43 @@ class MemeControlTests(unittest.TestCase):
             app.command_to_call("media.render-meme-repo-file", {"repoFile": "docs/short-production-runs/a.json"})
 
 
+    @patch.object(app, "repo_file_json")
+    def test_owner_approved_meme_archive_routes_only_to_scoped_meme_collection(self, repo_file):
+        repo_file.return_value = {
+            "formatType": "ANIME_MEME_ARCHIVE",
+            "memeType": "Minor Inconvenience",
+            "memeId": "M-MAHO-CARD-DECLINED-001",
+            "familyId": "JJK-MEGUMI-WITH-THIS-TREASURE",
+            "collectionRevision": "approved-r7-20261021",
+            "sourceFileName": "meme-jjk-s02e17-mahoraga-card-declined-square-sdr-bold-r7.mp4",
+            "expectedSha256": "c" * 64,
+            "renderPlanRepoFile": "docs/short-production-runs/r7.json",
+            "ownerApproved": True,
+        }
+        self.assertIn("media.meme-archive", app.MUTATING_ACTIONS)
+        self.assertNotIn("media.meme-archive", app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        call = app.command_to_call("media.meme-archive", {
+            "repoFile": "docs/short-production-runs/meme-archive-r7.json",
+            "ref": "feature/engagement-bait-cross-episode-render",
+        })
+        self.assertEqual(call.method, "POST")
+        self.assertTrue(call.url.endswith("/api/v1/media/meme/archive"))
+        self.assertEqual(call.body["memeType"], "Minor Inconvenience")
+        self.assertNotIn("formatType", call.body)
+
+    @patch.object(app, "repo_file_json")
+    def test_meme_archive_rejects_non_approved_and_extra_args(self, repo_file):
+        repo_file.return_value = {"formatType": "ANIME_MEME_ARCHIVE", "ownerApproved": False}
+        with self.assertRaises(ValueError):
+            app.command_to_call("media.meme-archive", {
+                "repoFile": "docs/short-production-runs/meme-archive-r7.json",
+            })
+        with self.assertRaises(ValueError):
+            app.command_to_call("media.meme-archive", {
+                "repoFile": "docs/short-production-runs/meme-archive-r7.json",
+                "path": "C:\\generated\\memes",
+            })
+
+
 if __name__ == "__main__":
     unittest.main()
