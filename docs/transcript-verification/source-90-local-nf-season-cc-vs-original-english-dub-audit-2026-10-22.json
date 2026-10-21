@@ -1,0 +1,328 @@
+{
+  "schema": "source90-local-season-cc-evidence-crossmodel-audit-v1",
+  "date": "2026-10-22",
+  "status": "RESEARCH_COMPLETE_SOURCE90_EPISODE5_LOCAL_CC_NOT_ACCEPTED_AS_ORIGINAL_DUB_LEXICON",
+  "readOnlyDeployedInspector": {
+    "action": "local-media.jjk-cc-inspect",
+    "deployedSha": "08b68aa97cc3b435751a50320e7fc3a379dd4c3a",
+    "inventoryControlIssue": 6053,
+    "inventoryRoot": "generated/cc/jjk",
+    "season2FileCount": 23,
+    "season3FileCount": 12,
+    "totalSrtCount": 35
+  },
+  "episode5": {
+    "sourceContentId": 90,
+    "originalLanguage": "en",
+    "originalWhisperxSourceIssue": 5956,
+    "independentOriginalEnglishGroqSourceIssue": 5958,
+    "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+    "rawWhisperxFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+    "localCcRelativePath": "S02/Jujutsu.Kaisen.S02E05.Premature.Death.WEBRip.NF.en.srt",
+    "localCcSha256": "76348685ad87a069ef09dee7b3dacda0702a9e8af607c11c047f5464d827345e",
+    "cueCount": 355,
+    "ccWordLikeTokenCountAll": 2334,
+    "localReadControlIssues": [
+      6054,
+      6055,
+      6056,
+      6057,
+      6058,
+      6059,
+      6060,
+      6061,
+      6062
+    ],
+    "analysisWindowSeconds": [
+      98,
+      1325
+    ],
+    "method": "Normalize lowercase punctuation and apostrophes; distribute each CC cue's token timings uniformly across cue envelope for timing proxy; original native WhisperX words use actual phoneme clocks; time-constrained monotonic LCS exact-token matches within ±3s after tested global shifts; cross-check independent original-dub Groq and high-confidence WhisperX. This is NOT probabilistic correctness, automatic matching translations may score low despite same story, and any high match may be generic common words.",
+    "lexicalComparison": {
+      "originalWhisperxConfidenceGe085": {
+        "referenceTokens": 1113,
+        "ccTokens": 2282,
+        "bestShiftSeconds": -1,
+        "matched": 426,
+        "referenceRecallPercent": 38.3,
+        "ccTokenSharePercent": 18.7,
+        "zeroShiftMatched": 422,
+        "zeroShiftRecallPercent": 37.9
+      },
+      "originalWhisperxConfidenceGe090": {
+        "referenceTokens": 622,
+        "ccTokens": 2282,
+        "bestShiftSeconds": -1,
+        "matched": 255,
+        "referenceRecallPercent": 41,
+        "ccTokenSharePercent": 11.2
+      },
+      "originalGroqFull": {
+        "referenceTokens": 2518,
+        "ccTokens": 2282,
+        "bestShiftSeconds": -1,
+        "matched": 925,
+        "referenceRecallPercent": 36.7,
+        "ccTokenSharePercent": 40.5
+      }
+    },
+    "episode5PerWindowOriginalHighConfidenceRecallPercent": [
+      {
+        "seconds": [
+          98,
+          220
+        ],
+        "matched": 54,
+        "reference": 152,
+        "recall": 35.5
+      },
+      {
+        "seconds": [
+          220,
+          350
+        ],
+        "matched": 44,
+        "reference": 106,
+        "recall": 41.5
+      },
+      {
+        "seconds": [
+          350,
+          500
+        ],
+        "matched": 66,
+        "reference": 186,
+        "recall": 35.5
+      },
+      {
+        "seconds": [
+          500,
+          660
+        ],
+        "matched": 62,
+        "reference": 178,
+        "recall": 34.8
+      },
+      {
+        "seconds": [
+          660,
+          780
+        ],
+        "matched": 35,
+        "reference": 74,
+        "recall": 47.3
+      },
+      {
+        "seconds": [
+          780,
+          815
+        ],
+        "matched": 1,
+        "reference": 9,
+        "recall": 11.1
+      },
+      {
+        "seconds": [
+          815,
+          950
+        ],
+        "matched": 32,
+        "reference": 80,
+        "recall": 40
+      },
+      {
+        "seconds": [
+          950,
+          1060
+        ],
+        "matched": 35,
+        "reference": 92,
+        "recall": 38
+      },
+      {
+        "seconds": [
+          1060,
+          1175
+        ],
+        "matched": 38,
+        "reference": 98,
+        "recall": 38.8
+      },
+      {
+        "seconds": [
+          1175,
+          1325
+        ],
+        "matched": 53,
+        "reference": 138,
+        "recall": 38.4
+      }
+    ],
+    "timing": {
+      "method": "33 unique matching high-confidence contiguous three-word original-dub anchors mapped to CC interpolated token times within |lag|<=3s. Shift represents CC approximated word center MINUS original native word onset, not calibrated exact CC onset drift.",
+      "anchorCount": 33,
+      "lagMedianSeconds": 1.26,
+      "lagP10Seconds": 0.87,
+      "lagP90Seconds": 2.1,
+      "earlierTimeBand": {
+        "anchorCount": 12,
+        "medianSeconds": 1.45
+      },
+      "middleTimeBand": {
+        "anchorCount": 9,
+        "medianSeconds": 1.55
+      },
+      "lateTimeBand": {
+        "anchorCount": 12,
+        "medianSeconds": 1.06
+      },
+      "interpretation": "Clearly same episode scene order, reasonably close dialogue windows, but subtitle timing can be over 1s displaced and caption display intervals are NOT native English-dub word clocks"
+    },
+    "contradictions": [
+      {
+        "sourceSeconds": [
+          100,
+          108
+        ],
+        "dubWhisperx": [
+          "Yeah, that worked well.",
+          "What the heck was that?"
+        ],
+        "localCc": [
+          "Not bad.",
+          "What just happened?"
+        ],
+        "interpretation": "Paraphrases despite near-scene timing"
+      },
+      {
+        "sourceSeconds": [
+          789,
+          799
+        ],
+        "dubRaw": "My son Donald almost nearly killed by the two to preyed girls as well (ASR corruption, reject)",
+        "dubIndependentGroq": "My granddaughter was nearly killed by the pseudoprene girls as well (partial ASR corroboration, corrupt noun)",
+        "localCcCues": [
+          {
+            "start": 790.456,
+            "end": 793.501,
+            "text": "My grandchild was almost killed by these two."
+          },
+          {
+            "start": 793.584,
+            "end": 794.627,
+            "text": "It's because--"
+          },
+          {
+            "start": 794.71,
+            "end": 796.504,
+            "text": "Shut up, you monsters!"
+          },
+          {
+            "start": 796.587,
+            "end": 798.964,
+            "text": "Your parents were also monsters."
+          },
+          {
+            "start": 799.048,
+            "end": 802.051,
+            "text": "-You should have been killed at birth. -It's going to be okay."
+          }
+        ],
+        "interpretation": "HIGH confidence scene meaning and distinct characters speaking, MEDIUM confidence accusation is of girls almost killing a relative, LOW confidence exact actor words and whether granddaughter or generic grandchild. Later parent accusations and interruptions NOT independently confirmed as original English dub; potentially translated Japanese utterance."
+      },
+      {
+        "sourceSeconds": [
+          1265,
+          1298
+        ],
+        "dubOriginal": "Do you think my sister will be able to find happiness? If she can, then... / Leave the rest to me.",
+        "localCc": [
+          "If I go there, will Tsumiki be happy? It depends on that.",
+          "Leave the rest to me."
+        ],
+        "dubPromiseActualNativeTimeSeconds": [
+          1283.969,
+          1284.97
+        ],
+        "localCcPromiseEnvelopeSeconds": [
+          1284.99,
+          1286.91
+        ],
+        "interpretation": "Sentence is semantically close but words substantially differ; occasional exact phrases don't prove the full CC is actor dub"
+      }
+    ],
+    "confidenceVerdicts": {
+      "sameEpisodeAndSceneSequence": "HIGH",
+      "storyMeaningForAuditedSpans": "MODERATE_TO_HIGH_SUPPORTING_ONLY",
+      "approximatelyAlignedSceneTiming": "HIGH_BUT_NOT_NATIVE_PHONEME_CLOCKS",
+      "exactOriginalEnglishDubLexicalTruth": "LOW_DO_NOT_USE_AS_VERIFIED_CAPTIONS",
+      "uncertainVillageExactLines": "LOW_USE_ONLY_AS_TRANSLATED_CONTEXT_NOT_WORD_AUTHORITY",
+      "ccFileLikelyScriptType": "ENGLISH_TRANSLATED_OR_ADAPTED_SUBTITLES_NOT_VERBATIM_ORIGINAL_ENGLISH_DUB",
+      "unsupportedClaims": [
+        "38.3% lexical recall is NOT a statistically valid 38.3% correctness probability",
+        "Source 90 P03 has NOT become Spring READY",
+        "Overlapping voice gaps in the original dub have NOT been acoustically recovered by this CC file"
+      ]
+    }
+  },
+  "crossEpisodeSpotChecks": [
+    {
+      "season": 2,
+      "episode": 2,
+      "relativePath": "S02/Jujutsu.Kaisen.S02E02.Hidden.Inventory.2.WEBRip.NF.en.srt",
+      "sha256": "50fdf486197b7230b00e6d81b3f736b71b38ada2d61da4ab6ebfe76340633a56",
+      "controlIssue": 6063,
+      "reference": "Source87 English-dub WhisperX #4960",
+      "windowSeconds": [
+        285,
+        365
+      ],
+      "highConfidenceNativeWords": 43,
+      "ccTokens": 135,
+      "matched": 14,
+      "referenceRecallPercent": 32.6,
+      "confidence": "LOW for exact native English dub, context-only"
+    },
+    {
+      "season": 2,
+      "episode": 4,
+      "relativePath": "S02/Jujutsu.Kaisen.S02E04.Hidden.Inventory.4.WEBRip.NF.en.srt",
+      "sha256": "efa3d1d518d07539792f636b778cf78aec0b067013d62425f299b1b42f5b5a36",
+      "controlIssue": 6064,
+      "reference": "Source89 English-dub Groq #5377 (no per-word confidence)",
+      "windowSeconds": [
+        350,
+        460
+      ],
+      "referenceWords": 129,
+      "ccTokens": 126,
+      "matched": 54,
+      "referenceRecallPercent": 41.9,
+      "confidence": "LOW for verbatim original dub, aligned story context"
+    },
+    {
+      "season": 3,
+      "episode": 12,
+      "relativePath": "S03/Jujutsu.Kaisen.S03E12.Sendai.Colony.1080p.NF.WEB-DL.eng.srt",
+      "sha256": "25244d0577f2657b6749dc65a1ec76b228d01705b863261ea0aaef98b1af36ed",
+      "controlIssue": 6065,
+      "reference": "Source119 original English dub WhisperX #3081 and accepted P03 corpus",
+      "windowSeconds": [
+        180,
+        290
+      ],
+      "highConfidenceNativeWords": 18,
+      "ccTokens": 66,
+      "matched": 12,
+      "referenceRecallPercent": 66.7,
+      "confidence": "INSUFFICIENT SAMPLE FOR WHOLE EPISODE OR SEASON; actor meaning often similar but phrasing differs"
+    }
+  ],
+  "provenanceLimitations": [
+    "Season2 episodes6–23 filename includes JAPANESE.WEBRip.NF.en, a translation-language clue, not verified dub actor language.",
+    "Season3 contains 12 files, only episode12 independently spot-checked; do not generalize whole-season accuracy from 18 high-confidence words.",
+    "CC is read-only from host mounted generated/cc/jjk, no imports, approvals, edits, outputs or video updates.",
+    "All evaluated subtitle timings are cue start/end; English dub source/WhisperX timing remains authoritative for renderer after actual P03 source verification."
+  ],
+  "recommendedUsage": "Use the local CC as separate scene-context and candidate omitted-speaker clue, prioritize original English WhisperX+independent original English Groq+targeted native audio for correction. For source90 village 789–798, retain alternative lexical hypotheses unresolved rather than copying subtitle literal text; do not auto-write to spring or render with false captions."
+}
