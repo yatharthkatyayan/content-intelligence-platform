@@ -2,7 +2,7 @@
   "batchName": "Batch One",
   "batchId": "POTENTIALMAN-BATCH-ONE-20261021",
   "channel": "PotentialMan Editz",
-  "status": "OWNER_APPROVED_FOR_LOCAL_RELEASE_NO_YOUTUBE_UPLOAD",
+  "status": "ARCHIVED_LOCAL_SHA_VERIFIED_READY_FOR_OWNER_CONTROLLED_POSTING",
   "firstPostingCohort": true,
   "publishOrder": [
     {
@@ -15,7 +15,13 @@
       "releaseRelativePath": "generated/memes/Batch One/Minor Inconvenience/meme-jjk-s02e17-captcha-vs-megumi-square-sdr-bold-r1.mp4",
       "expectedSha256": "779fd9bd15d81ca597f44c9c7e17fce3d8be6dab488aa7bdf611055985aff27b",
       "durationSeconds": 7.132,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-01.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-01.json",
+      "archiveControlIssue": 5861,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "e17be3839b12e1d48804bcfce2773df8d7a3a21f248fd1e467fbd0596382d4e4",
+      "sizeBytes": 2722438,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     },
     {
       "sequence": 2,
@@ -27,7 +33,13 @@
       "releaseRelativePath": "generated/memes/Batch One/Workplace Reactions/meme-jjk-s02e01-utahime-hr-report-square-sdr-bold-r1.mp4",
       "expectedSha256": "93ba57abf693482afcd3ffaf053604d888a384033c1755ce374b96680f9b617c",
       "durationSeconds": 6.006,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-02.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-02.json",
+      "archiveControlIssue": 5862,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "7e69849e923b4dfa17dec2b18fc01239308c498c7c65e53f7147623adf66a9fb",
+      "sizeBytes": 3063289,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     },
     {
       "sequence": 3,
@@ -39,7 +51,13 @@
       "releaseRelativePath": "generated/memes/Batch One/Clone Army/meme-jjk-s02e02-spam-accounts-clone-army-square-sdr-bold-r2.mp4",
       "expectedSha256": "2abc24e54c1e3b3f9688142a11228a13454ead0af9477432c6e6a46e1716bc7f",
       "durationSeconds": 6.924,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-03.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-03.json",
+      "archiveControlIssue": 5863,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "c911e95f5cfc995281617e01d6307ecc6b410aa057f765423cb35b06ad180c3c",
+      "sizeBytes": 2853076,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     },
     {
       "sequence": 4,
@@ -51,7 +69,13 @@
       "releaseRelativePath": "generated/memes/Batch One/Skill Issue/meme-jjk-s02e02-gojo-math-read-a-book-square-sdr-bold-r1.mp4",
       "expectedSha256": "396e25d991d49bc090c83ae3ccea8059e92d181158bb451ca440b84cf4cab2a0",
       "durationSeconds": 7.424,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-04.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-04.json",
+      "archiveControlIssue": 5864,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "3d9a8c7138672d780f74f96e58a2d5c869acdca687c8f3d6c6ab26d8b209ebf5",
+      "sizeBytes": 3505193,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     },
     {
       "sequence": 5,
@@ -63,7 +87,13 @@
       "releaseRelativePath": "generated/memes/Batch One/Broke Sorcerer/meme-jjk-s02e02-toji-rent-bounty-square-sdr-bold-r2.mp4",
       "expectedSha256": "6a4f979a0194742063d594cb2c19c8794a623029d7de1982fdbd3679fd2cea91",
       "durationSeconds": 7.007,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-05.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-05.json",
+      "archiveControlIssue": 5865,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "0364b9376b1bb96f534886976c0d95ed8047e677e53b672d72f021aee83b44fe",
+      "sizeBytes": 2386714,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     },
     {
       "sequence": 6,
@@ -75,7 +105,13 @@
       "releaseRelativePath": "generated/memes/Batch One/Security Failure/meme-jjk-s02e03-toji-two-factor-security-square-sdr-bold-r1.mp4",
       "expectedSha256": "72abfee79fae398b70e153072f1efdd0a8e7efe07b799eac2841d44479d3caee",
       "durationSeconds": 7.174,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-06.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-06.json",
+      "archiveControlIssue": 5866,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "9679419d3561bddc89fa5019a3ebfb9a23a90d86d589161e3591d882e6ea19f5",
+      "sizeBytes": 2590945,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     },
     {
       "sequence": 7,
@@ -87,7 +123,13 @@
       "releaseRelativePath": "generated/memes/Batch One/Do Not Disturb/meme-jjk-s02e03-infinity-do-not-disturb-square-sdr-bold-r1.mp4",
       "expectedSha256": "602cd27eb9d7b30f9a803222adb1032d23571e654ac9ed8a96cfaec6a0084450",
       "durationSeconds": 7.132,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-07.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-07.json",
+      "archiveControlIssue": 5867,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "6d5ffe7472cc3a6b5e3e35feffb11f2eb32614fa720badb951a6b4aa096f39d2",
+      "sizeBytes": 4281537,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     },
     {
       "sequence": 8,
@@ -99,7 +141,13 @@
       "releaseRelativePath": "generated/memes/Batch One/Anime Comebacks/meme-jjk-s02e04-gojo-logged-back-in-square-sdr-bold-r2.mp4",
       "expectedSha256": "abe4658dd556f01ca4fd323c0297c37df8c08d9a77d2e1d92ad4aeaa863314eb",
       "durationSeconds": 6.215,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-08.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-08.json",
+      "archiveControlIssue": 5868,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "b02f573baa5d8e2fbc63c0ccecc4af2b9ea6bffd9be601a9763e44c094271e63",
+      "sizeBytes": 1542169,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     },
     {
       "sequence": 9,
@@ -111,7 +159,13 @@
       "releaseRelativePath": "generated/memes/Batch One/Main Character Energy/meme-jjk-s02e04-gojo-one-typo-honored-square-sdr-bold-r1.mp4",
       "expectedSha256": "6b6241fae6a5e883b75602e863f76d36fc6ad747a2b7534094261b583f91bfd8",
       "durationSeconds": 7.341,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-09.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-09.json",
+      "archiveControlIssue": 5869,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "045bfb60c53774f93514729de4f25f7b62cb6076706134c1ac0b3fa88ef0b913",
+      "sizeBytes": 4467765,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     },
     {
       "sequence": 10,
@@ -123,7 +177,18 @@
       "releaseRelativePath": "generated/memes/Batch One/Overkill/meme-jjk-s02e04-hollow-purple-mosquito-square-sdr-bold-r2.mp4",
       "expectedSha256": "0d7395a95c81cae596aa1e5d367fc5d14020358ac1b3e91cc98e928dbb43652a",
       "durationSeconds": 6.215,
-      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-10.json"
+      "archiveManifestRepoFile": "docs/short-production-runs/2026-10-21-potentialman-batch-one-archive-10.json",
+      "archiveControlIssue": 5870,
+      "archiveState": "ARCHIVED_LOCAL_SHA_VERIFIED",
+      "releaseManifestSha256": "65e4430d78adbb1749c0aa04ce265eaaa4edf1b64b00987c6c994fbb3d0d96e9",
+      "sizeBytes": 8412368,
+      "youtubeStatus": "NOT_UPLOADED",
+      "ownerApproved": true
     }
-  ]
+  ],
+  "archivedCount": 10,
+  "youtubeUploadedCount": 0,
+  "archiveDeployedSha": "4dde9db3ca46b19ce78a88a3612f492ddd45466a",
+  "archivedSourceOriginalsPreserved": true,
+  "releaseCopiesInGeneratedFinal": false
 }
