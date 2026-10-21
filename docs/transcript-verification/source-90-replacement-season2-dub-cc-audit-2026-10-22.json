@@ -1,0 +1,291 @@
+{
+  "schema": "source90-replaced-s02-local-english-cc-comparison-v2",
+  "date": "2026-10-22",
+  "scope": "User replaced the contents of generated/cc/jjk/S02; this is read-only lexical and clock evidence, not Spring P03 acceptance or rendered-video approval.",
+  "originalSource": {
+    "sourceContentId": 90,
+    "originalEnglishDubFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+    "originalEnglishDubWhisperXIssue": 5956,
+    "originalEnglishDubGroqIssue": 5958,
+    "originalImmutableWordCount": 2647
+  },
+  "localCCInventory": {
+    "controlIssue": 6066,
+    "httpStatus": 200,
+    "root": "generated/cc/jjk",
+    "totalFiles": 35,
+    "season2Files": 23,
+    "season3Files": 12,
+    "season2FilenamePattern": "S02/01.srt ... S02/23.srt",
+    "replacementFile": "S02/05.srt",
+    "replacementFileSHA256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+    "replacementFileSizeBytes": 29765,
+    "season2NewContentReplacesOriginal": "Previously NF-labeled English translations have disappeared from directory; 23 season02 numbered files returned with distinct hashes.",
+    "season3UnchangedRelativeToLastInventory": true
+  },
+  "episode5": {
+    "old": {
+      "path": "S02/Jujutsu.Kaisen.S02E05.Premature.Death.WEBRip.NF.en.srt",
+      "sha256": "76348685ad87a069ef09dee7b3dacda0702a9e8af607c11c047f5464d827345e",
+      "cueCount": 355,
+      "whisperHighConfidenceReferenceRecallPct": 38.3,
+      "groqFullReferenceRecallPct": 36.7,
+      "timingAnchorCount": 33,
+      "timingLagMedianSeconds": 1.26,
+      "notes": "Historical inventory; older file no longer present in current S02 folder."
+    },
+    "new": {
+      "path": "S02/05.srt",
+      "sha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "cueCount": 391,
+      "readControls": [
+        6067,
+        6068,
+        6069
+      ],
+      "allCueRecordsReadAndDeduplicated": 391,
+      "comparisonWindowSeconds": [
+        98,
+        1325
+      ],
+      "ccWordTokensInComparison": 2505,
+      "highConfidenceOriginalWhisperxGe085": {
+        "referenceWords": 1113,
+        "matchedExactNormalizedTimeConstrained": 868,
+        "recallPct": 77.99,
+        "bestShiftSeconds": -1.5,
+        "absoluteGainPercentagePoints": 39.69
+      },
+      "higherConfidenceOriginalWhisperxGe090": {
+        "referenceWords": 622,
+        "matchedExactNormalizedTimeConstrained": 493,
+        "recallPct": 79.26
+      },
+      "independentOriginalGroq": {
+        "referenceWords": 2518,
+        "matchedExactNormalizedTimeConstrained": 1919,
+        "recallPct": 76.21,
+        "matchedShareOfCcTokensPct": 76.61
+      },
+      "nativeThreeWordAnchorTiming": {
+        "matchedUniqueAnchors": 268,
+        "method": "For exact repeated original WhisperX high-confidence >=0.80 ordered triples, interpolate CC cue word centers uniformly across each subtitle cue. Unique approximate-time aligned matches, |lag| <=3s. Clock lag measured interpolated CC token center MINUS native word onset. These are proxy clocks, not phoneme timings.",
+        "medianSeconds": 0.11,
+        "p10Seconds": -0.37,
+        "p90Seconds": 0.67,
+        "earlyMedianSeconds": 0.14,
+        "middleMedianSeconds": 0.14,
+        "lateMedianSeconds": 0.08
+      }
+    },
+    "methodology": "Punctuation/apostrophe normalized and casefolded exact word tokens, monotonic LCS against original English dub WhisperX/Groq, absolute native-timing constraint +/-3 seconds with testing global shifts -2 to +2. Not a direct original English listening exercise, correctness probability or subtitle precision statistic. Source ASR can be wrong or omit simultaneous speech; common words may match spuriously. Reuse same selection/reference/tolerance as previous audit for fair before-after comparison.",
+    "wordRecallPerWindowGe085": [
+      {
+        "start": 98,
+        "end": 220,
+        "matched": 134,
+        "reference": 152,
+        "recallPct": 88.2
+      },
+      {
+        "start": 220,
+        "end": 350,
+        "matched": 64,
+        "reference": 106,
+        "recallPct": 60.4
+      },
+      {
+        "start": 350,
+        "end": 500,
+        "matched": 123,
+        "reference": 186,
+        "recallPct": 66.1
+      },
+      {
+        "start": 500,
+        "end": 660,
+        "matched": 150,
+        "reference": 178,
+        "recallPct": 84.3
+      },
+      {
+        "start": 660,
+        "end": 780,
+        "matched": 57,
+        "reference": 74,
+        "recallPct": 77
+      },
+      {
+        "start": 780,
+        "end": 815,
+        "matched": 5,
+        "reference": 9,
+        "recallPct": 55.6
+      },
+      {
+        "start": 815,
+        "end": 950,
+        "matched": 61,
+        "reference": 80,
+        "recallPct": 76.3
+      },
+      {
+        "start": 950,
+        "end": 1060,
+        "matched": 73,
+        "reference": 92,
+        "recallPct": 79.3
+      },
+      {
+        "start": 1060,
+        "end": 1175,
+        "matched": 77,
+        "reference": 98,
+        "recallPct": 78.6
+      },
+      {
+        "start": 1175,
+        "end": 1325,
+        "matched": 114,
+        "reference": 138,
+        "recallPct": 82.6
+      }
+    ],
+    "newVillageCues": [
+      {
+        "start": 779.92,
+        "end": 781.88,
+        "text": "These two are crazy!"
+      },
+      {
+        "start": 782.23,
+        "end": 785.79,
+        "text": "They used their mysterious powers to attack the villagers!"
+      },
+      {
+        "start": 786.29,
+        "end": 789.43,
+        "text": "I've already exterminated the cause of those incidents."
+      },
+      {
+        "start": 789.43,
+        "end": 792.55,
+        "text": "My granddaughter was nearly killed by these two, too!"
+      },
+      {
+        "start": 792.55,
+        "end": 793.68,
+        "text": "That's because she—"
+      },
+      {
+        "start": 793.68,
+        "end": 795.67,
+        "text": "Shut up, you monsters!"
+      },
+      {
+        "start": 795.67,
+        "end": 797.72,
+        "text": "Your parents were just as bad!"
+      },
+      {
+        "start": 797.72,
+        "end": 801.11,
+        "text": "It... It's okay."
+      },
+      {
+        "start": 797.73,
+        "end": 801.11,
+        "text": "I knew we should have killed you two when you were babies!"
+      }
+    ],
+    "villageDubTriangulation": {
+      "whisperRawDistorted": "My son Donald almost nearly killed by the two to preyed girls as well.",
+      "independentOriginalGroq": "My granddaughter was nearly killed by the pseudoprene girls as well!",
+      "sameSourceEnglishGroqExcerptsOther": [
+        "These two are certifiably insane!",
+        "I've already exterminated the cause of those incidents.",
+        "That's because she is...",
+        "Shut up, you evil little monster!"
+      ],
+      "conclusions": [
+        "Granddaughter/nearly killed accusation is strongly supported by the new CC and independent original-English Groq, with original WhisperX garbled at this position.",
+        "Girl's interrupted explanation is corroborated by original English model diagnostics, but exact completion and interleaved screams remain original source difficult.",
+        "CC dialogue is a very strong dub-aligned transcript candidate, but not automatically authoritative for overlapping voices (different model and subtitle lexical discrepancies persist).",
+        "Retain every real native actor line in future source captions after adjudicating exact phrasing/speech overlap; do not erase overlapping voice from final caption coverage."
+      ]
+    },
+    "sceneSamples": [
+      {
+        "timeSeconds": 100,
+        "originalWhisperx": "Yeah, that worked well. What the heck was that?",
+        "newCC": "Yeah, it's working. Ugh, what the heck was that?",
+        "oldCC": "Not bad. What just happened?"
+      },
+      {
+        "timeSeconds": 1284,
+        "scopedMediumOriginalDub": "Leave the rest to me.",
+        "newCC": "Leave the rest to me, then.",
+        "nativeDubWordTiming": [
+          1283.969,
+          1284.97
+        ],
+        "newCueClock": [
+          1283.84,
+          1285.75
+        ],
+        "oldCueClock": [
+          1284.99,
+          1286.91
+        ]
+      }
+    ],
+    "verdict": {
+      "trackIdentity": "HIGH confidence correct JJK S02E05 original English-dub transcript variant and proper episode; substantial distinct dub wording, cross-model original dub anchors, stable timing.",
+      "sceneClockAlignment": "HIGH confidence close source-scene cue timing; original WhisperX word clocks remain native actor authority and SHOULD NOT be wholesale replaced by CC cue interpolation.",
+      "verbatimDubLineAgreement": "HIGHER/GOOD overall, but phrase-level verification is REQUIRED for ASR conflicts, speaker overlap and cut boundaries. 78% reference recall is not 78% subtitle correctness.",
+      "villageOverlappedExactWords": "MEDIUM/HIGH for granddaughter accusation thanks to independently agreeing original Groq; LOW/MEDIUM for simultaneous shouted exact phrases until acoustic speaker-specific evidence.",
+      "springP03Verified": false,
+      "episode5NewHighlightsRendered": false
+    }
+  },
+  "crossEpisodeNewCCChecks": [
+    {
+      "ep": "S02E02",
+      "file": "S02/02.srt",
+      "sha256": "803b7426d72d7c1dbfa4eb734af6cc262feeac65e7220bd0e18c8cc1bfbb2f64",
+      "source87EnglishWhisperXIssue": 4960,
+      "ccControlIssue": 6070,
+      "referenceTimeSeconds": [
+        285,
+        365
+      ],
+      "originalHighConfGe085Words": 43,
+      "matched": 26,
+      "recallPct": 60.5,
+      "priorCcRecallPct": 32.6,
+      "interpretation": "Verbatim dub is materially improved; short window and ASR imperfections limit full-episode inference."
+    },
+    {
+      "ep": "S02E04",
+      "file": "S02/04.srt",
+      "sha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "source89EnglishGroqIssue": 5377,
+      "ccControlIssue": 6071,
+      "referenceTimeSeconds": [
+        350,
+        460
+      ],
+      "originalGroqWords": 129,
+      "matched": 115,
+      "recallPct": 89.1,
+      "priorCcRecallPct": 41.9,
+      "interpretation": "Strong independent verification of dub word agreement for sampled fight section, but not whole-episode certification."
+    }
+  ],
+  "limitations": [
+    "Season 2 other episode numbers inventoried but not fully scored; 02/04 samples + 05 entire subtitles tested.",
+    "Season 3 unchanged at directory inventory, not reevaluated for this owner request.",
+    "Never auto-import new CC as original Native WhisperX timing, or assert Spring READY based on comparison alone."
+  ],
+  "productionRecommendation": "Adopt S02 numbered replacement captions as a high-value source-specific lexical evidence layer; prioritize source90 Episode5 P03 two passes and original word-index text correction using triangulated source original English Groq + new dub CC. Preserve raw original WhisperX index and timing, explicitly repair missing/interleaved actor lines in selected P05 sections; review unresolved overlaps before release."
+}
