@@ -74,7 +74,7 @@ class MemeRendererTests(TestCase):
         self.assertIn("PlayResX: 1080", text)
         self.assertIn("PlayResY: 1080", text)
         self.assertIn("Style: Meme,DejaVu Sans,34", text)
-        self.assertIn("1,3.0,1.0,5,", text)
+        self.assertIn("1,3.0,2.6,5,", text)  # stronger black shadow preserves centered caption
         self.assertIn("Style: Brand,DejaVu Sans,18", text)
         self.assertIn("&H70DDDDDD", text)  # subdued alpha: not fully opaque caption white
         self.assertIn("&HA5000000,&HFF000000,0,0,0,0", text)  # no bold; very soft outline
