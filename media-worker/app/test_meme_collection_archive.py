@@ -62,6 +62,38 @@ class MemeCollectionArchiveTests(unittest.TestCase):
         self.archive()
         self.assertEqual(len(list((self.root / "memes" / "Minor Inconvenience").glob("*.mp4"))), 2)
 
+    def test_batch_one_keeps_category_and_verified_sha(self):
+        self.options["batch_name"] = "Batch One"
+        result = self.archive()
+        target = self.root / "memes" / "Batch One" / "Minor Inconvenience" / self.filename
+        self.assertEqual(target.read_bytes(), self.data)
+        self.assertEqual(result["batchName"], "Batch One")
+        self.assertEqual(result["sha256"], self.hash)
+        manifest = json.loads(target.with_suffix(".manifest.json").read_text())
+        self.assertEqual(manifest["releaseRelativePath"],
+                         f"generated/memes/Batch One/Minor Inconvenience/{self.filename}")
+        self.assertEqual(manifest["batchName"], "Batch One")
+        self.assertFalse((self.root / "final").exists())
+        self.assertTrue(self.archive()["reusedExisting"])
+
+    def test_batch_rejects_unsafe_names_and_symlink(self):
+        for name in ("../Batch", "Batch ../One", "Batch_One", "Season 02", "Batch One/Other", "Batch one"):
+            with self.subTest(batch_name=name):
+                self.options["batch_name"] = name
+                with self.assertRaises(ValueError):
+                    self.archive()
+        self.options["batch_name"] = "Batch One"
+        (self.root / "memes").mkdir(exist_ok=True)
+        folder = self.root / "memes" / "Batch One"
+        elsewhere = self.root / "outside"
+        elsewhere.mkdir()
+        try:
+            folder.symlink_to(elsewhere, target_is_directory=True)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(str(error))
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            self.archive()
+
     def test_bad_source_sha_refuses_copy_without_creating_category(self):
         self.options["expected_sha256"] = "a" * 64
         with self.assertRaisesRegex(ValueError, "SHA256 mismatch"):
