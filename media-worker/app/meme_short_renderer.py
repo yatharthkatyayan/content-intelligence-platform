@@ -42,6 +42,8 @@ class MemeRenderRequest(BaseModel):
     brandText: Literal["Anime Moment Lab", "PotentialMan Editz"] = "Anime Moment Lab"
     watermarkImageId: Literal["POTENTIALMAN_EDITZ_MEGUMI_MANGA"] | None = None
     watermarkPosition: Literal["BOTTOM_CENTER"] = "BOTTOM_CENTER"
+    sourceMatteTopPx: int = Field(default=0,ge=0,le=160)
+    sourceMatteBottomPx: int = Field(default=0,ge=0,le=160)
     renderProfile: Literal["NATIVE_SQUARE_1080_CAS018"] = "NATIVE_SQUARE_1080_CAS018"
     pictureGrade: Literal["PREMIUM_SDR_BOLD"] = "PREMIUM_SDR_BOLD"
 
@@ -54,6 +56,8 @@ class MemeRenderRequest(BaseModel):
         total = sum(c.sourceEndTimeSeconds - c.sourceStartTimeSeconds for c in self.clips)
         if not 5.0 <= total <= 9.0:
             raise ValueError("Meme prototype runtime must be 5–9 seconds")
+        if self.sourceMatteTopPx + self.sourceMatteBottomPx > 260:
+            raise ValueError("Source matte trim too large")
         if self.watermarkImageId is not None and self.brandText != "PotentialMan Editz":
             raise ValueError("Selected Megumi watermark belongs to PotentialMan Editz")
         if sum(len(x.strip()) for x in self.captionLines) > 145:
@@ -130,8 +134,17 @@ def render_meme_short(
         rendered_clips = []
         for index, clip in enumerate(request.clips):
             out = folder / f"clip-{index:02d}.mp4"
+            # Trim the original widescreen master's embedded black matte
+            # BEFORE the subject-aware square crop, not with FIT_BLUR bars.
+            matte_crop = (
+                f",crop=w=iw:h='ih-{request.sourceMatteTopPx}-{request.sourceMatteBottomPx}'"
+                f":x=0:y={request.sourceMatteTopPx}"
+                if request.sourceMatteTopPx or request.sourceMatteBottomPx
+                else ""
+            )
             filters = (
                 grade_filter
+                + matte_crop
                 + ",crop=w='min(iw,ih)':h='min(iw,ih)':"
                 + f"x='(iw-ow)*{clip.focusX:.4f}':y='(ih-oh)/2',"
                 + "scale=1080:1080:flags=lanczos,cas=strength=0.18,format=yuv420p"
@@ -210,5 +223,7 @@ def render_meme_short(
         "watermarkImageId": request.watermarkImageId,
         "watermarkPosition": request.watermarkPosition if request.watermarkImageId else None,
         "squareFillMode": "SOURCE_CROP_FULL_BLEED_NO_BLUR",
+        "sourceMatteTopPx": request.sourceMatteTopPx,
+        "sourceMatteBottomPx": request.sourceMatteBottomPx,
         "status": "RENDERED_LOCAL_REVIEW_NOT_PUBLISH_READY",
     }
