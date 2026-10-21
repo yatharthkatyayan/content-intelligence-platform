@@ -1,0 +1,11 @@
+{
+  "formatType": "ANIME_MEME_ARCHIVE",
+  "memeType": "Minor Inconvenience",
+  "memeId": "M-MAHO-CARD-DECLINED-001",
+  "familyId": "JJK-MEGUMI-WITH-THIS-TREASURE",
+  "collectionRevision": "mahoraga-owner-approved-r7-20261021",
+  "sourceFileName": "meme-jjk-s02e17-mahoraga-card-declined-square-sdr-bold-r7.mp4",
+  "expectedSha256": "c1b95fafe48bbbb27be55be8fa65d9ff1fe691ed8e2031f4b449f3412927ea68",
+  "renderPlanRepoFile": "docs/short-production-runs/2026-10-21-s02e17-mahoraga-cashier-meme-p05-r7.json",
+  "ownerApproved": true
+}
