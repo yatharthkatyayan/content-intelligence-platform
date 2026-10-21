@@ -174,7 +174,7 @@ def render_meme_sound_preview(
     try:
         fade_start = max(0.0, duration - 0.22)
         cmd = [
-            "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin",
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
             "-i", str(source),
             "-stream_loop", "-1", "-ss", f"{float(start_seconds):.3f}",
             "-i", str(audio),
@@ -186,7 +186,15 @@ def render_meme_sound_preview(
             "-t", f"{duration:.3f}", "-movflags", "+faststart",
             "-f", "mp4", str(temp),
         ]
-        subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=True)
+        try:
+            subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=True)
+        except subprocess.CalledProcessError as error:
+            # Only the randomly allocated private temp file is overwriteable.
+            # Surface bounded FFmpeg diagnostics without changing original media.
+            raise ValueError(
+                "Meme sound test FFmpeg mux failed: "
+                + (error.stderr or type(error).__name__)[-750:]
+            ) from error
         meta = _probe(temp)
         vs = [s for s in meta.get("streams", []) if s.get("codec_type") == "video"]
         aus = [s for s in meta.get("streams", []) if s.get("codec_type") == "audio"]
