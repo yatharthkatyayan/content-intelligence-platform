@@ -8726,6 +8726,7 @@ def archive_verified_episode_highlights(request: EpisodeHighlightArchiveRequest)
 # Exact immutable source MP4 from generated/videos/ only; no re-encode/YouTube.
 class MemeArchiveRequest(BaseModel):
     memeType: str = Field(min_length=3, max_length=60)
+    batchName: str | None = Field(default=None, max_length=40)
     memeId: str = Field(min_length=3, max_length=96)
     familyId: str = Field(min_length=3, max_length=96)
     collectionRevision: str = Field(min_length=3, max_length=64)
@@ -8750,6 +8751,7 @@ def archive_owner_approved_meme(request: MemeArchiveRequest):
         result = archive_approved_meme(
             VIDEO_DIR, MEDIA_ROOT,
             meme_type=request.memeType,
+            batch_name=request.batchName,
             meme_id=request.memeId,
             family_id=request.familyId,
             collection_revision=request.collectionRevision,
