@@ -54,6 +54,36 @@ class EpisodeHighlightArchiveTests(unittest.TestCase):
         self.assertEqual(first["manifestSha256"], repeated["manifestSha256"])
         self.assertTrue(all(f["reusedExisting"] for f in repeated["files"]))
 
+    def test_owner_selected_sparse_highlights_03_and_04_only(self):
+        selected = [self.items[2], self.items[3]]
+        result = archive_episode_highlights(
+            self.videos, self.root,
+            anime_title="JJK", season=2, episode=3, source_content_id=88,
+            collection_revision="source88-e03-only-h03-h04-owner-selection",
+            files=selected,
+        )
+        folder = self.root / "highlights" / "JJK - Season 02 - Episode 03"
+        self.assertEqual(result["totalHighlights"], 2)
+        self.assertEqual([f["highlightNumber"] for f in result["files"]], [3, 4])
+        self.assertEqual(sorted(p.name for p in folder.iterdir()),
+                         sorted([selected[0]["fileName"], selected[1]["fileName"],
+                                 "highlight-series-manifest.json"]))
+        manifest = json.loads((folder / "highlight-series-manifest.json").read_text())
+        self.assertEqual([f["highlightNumber"] for f in manifest["files"]], [3, 4])
+        self.assertFalse((self.root / "final").exists())
+
+    def test_sparse_indexes_reject_duplicates_reverse_and_out_of_range(self):
+        original = [dict(x) for x in self.items]
+        for indexes in ((3, 3), (4, 3), (0, 4), (3, 13)):
+            with self.subTest(indexes=indexes):
+                self.items = [dict(original[2]), dict(original[3])]
+                for item, n in zip(self.items, indexes):
+                    item["highlightNumber"] = n
+                with self.assertRaises(ValueError):
+                    self.run_archive()
+                self.assertFalse((self.root / "highlights").exists())
+        self.items = original
+
     def test_bad_hash_fails_before_any_copy(self):
         self.items[2]["expectedSha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "SHA256 mismatch"):
