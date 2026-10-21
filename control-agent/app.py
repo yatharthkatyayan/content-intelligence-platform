@@ -3359,6 +3359,133 @@ def execute_gridshare_action(
     )
 
 
+
+def inspect_local_jjk_cc(args: dict[str, Any]) -> dict[str, Any]:
+    """Read-only, bounded CC inspection inside generated/cc/jjk; never auto-approve captions."""
+    import re
+    import html
+
+    root = (Path("/app/generated") / "cc" / "jjk").resolve()
+    mode = str(args.get("mode") or "inventory").lower()
+    if mode not in {"inventory", "cues"}:
+        raise ValueError("CC inspector mode must be inventory or cues")
+    if not root.is_dir():
+        return {"status": "CC_ROOT_NOT_FOUND", "root": "generated/cc/jjk", "files": []}
+    extensions = {".srt", ".vtt", ".ass", ".ssa", ".txt", ".sub"}
+    if mode == "inventory":
+        files = []
+        for file in sorted(root.rglob("*"), key=lambda p: p.as_posix().lower()):
+            if not file.is_file() or file.suffix.lower() not in extensions or file.is_symlink():
+                continue
+            try:
+                file.resolve().relative_to(root)
+            except ValueError:
+                continue
+            size = file.stat().st_size
+            if size > 4194304:
+                continue
+            files.append({
+                "relativePath": file.relative_to(root).as_posix(),
+                "sizeBytes": size,
+                "extension": file.suffix.lower(),
+                "sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
+            })
+            if len(files) >= 180:
+                break
+        return {"status": "INVENTORIED", "root": "generated/cc/jjk", "files": files, "count": len(files)}
+
+    rel = args.get("relativePath")
+    if not isinstance(rel, str) or not rel or len(rel) > 400 or "\\" in rel or rel.startswith("/"):
+        raise ValueError("CC relativePath is invalid")
+    candidate = root / rel
+    if candidate.is_symlink() or any(part in {".", ".."} for part in Path(rel).parts):
+        raise ValueError("CC path traversal or symlink rejected")
+    resolved = candidate.resolve()
+    try:
+        resolved.relative_to(root)
+    except ValueError as e:
+        raise ValueError("CC path escapes authorized directory") from e
+    if not candidate.is_file() or candidate.suffix.lower() not in extensions:
+        raise ValueError("CC file missing or unsupported")
+    raw = candidate.read_bytes()
+    if len(raw) > 4194304:
+        raise ValueError("CC file exceeds 4 MiB")
+    if raw.startswith(b"\xff\xfe") or raw.startswith(b"\xfe\xff"):
+        content = raw.decode("utf-16")
+    else:
+        try:
+            content = raw.decode("utf-8-sig")
+        except UnicodeError:
+            content = raw.decode("cp1252", errors="replace")
+
+    def seconds(t: str) -> float:
+        h, m, sec = t.strip().replace(",", ".").split(":")
+        return round(int(h) * 3600 + int(m) * 60 + float(sec), 3)
+
+    def clean(t: str) -> str:
+        t = re.sub(r"\{[^}]{0,400}\}", "", t)
+        t = t.replace(r"\N", " ").replace(r"\n", " ")
+        t = re.sub(r"<[^>]{0,180}>", "", t)
+        return " ".join(html.unescape(t).split())
+
+    cues = []
+    if candidate.suffix.lower() in {".ass", ".ssa"}:
+        for line in content.splitlines():
+            if not line.startswith("Dialogue:"):
+                continue
+            fields = line[len("Dialogue:"):].lstrip().split(",", 9)
+            if len(fields) < 10:
+                continue
+            try:
+                a, b = seconds(fields[1]), seconds(fields[2])
+            except (ValueError, IndexError):
+                continue
+            cues.append({"startTimeSeconds": a, "endTimeSeconds": b, "text": clean(fields[9])})
+    else:
+        time_pat = re.compile(r"((?:\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3})\s*-->\s*((?:\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3})")
+        match_pat = re.compile(r"(?:\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3}")
+        def srt_seconds(s: str) -> float:
+            if s.count(":") == 1:
+                s = "00:" + s
+            return seconds(s)
+        lines = content.splitlines()
+        for i, line in enumerate(lines):
+            mat = time_pat.search(line)
+            if not mat:
+                continue
+            try:
+                start, end = srt_seconds(mat.group(1)), srt_seconds(mat.group(2))
+            except ValueError:
+                continue
+            parts = []
+            for following in lines[i+1:i+8]:
+                if not following.strip() or time_pat.search(following):
+                    break
+                if following.isdecimal() or following.strip().upper().startswith("NOTE"):
+                    continue
+                parts.append(following)
+            cues.append({"startTimeSeconds": start, "endTimeSeconds": end, "text": clean(" ".join(parts))})
+    start = float(args.get("startTimeSeconds", 0.0))
+    end = float(args.get("endTimeSeconds", 86400.0))
+    if start < 0 or end <= start or end - start > 86400:
+        raise ValueError("CC cue window invalid")
+    max_cues = max(1, min(220, int(args.get("maxCues", 100))))
+    chosen = [c for c in cues if c["endTimeSeconds"] >= start and c["startTimeSeconds"] <= end]
+    return {
+        "status": "CUES_READ_RESEARCH_ONLY",
+        "relativePath": rel,
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "fileSizeBytes": len(raw),
+        "format": candidate.suffix.lower(),
+        "totalCueCount": len(cues),
+        "windowCueCount": len(chosen),
+        "truncated": len(chosen) > max_cues,
+        "cues": chosen[:max_cues],
+        "rawHeader": content[:350] if len(cues) == 0 else None,
+        "notOriginalDubVerified": True,
+    }
+
+
 def search_local_media(
     args: dict[str, Any],
 ) -> dict[str, Any]:
@@ -3736,6 +3863,9 @@ def execute_action(
             action,
             args,
         )
+
+    if action == "local-media.jjk-cc-inspect":
+        return {"httpStatus": 200, "body": inspect_local_jjk_cc(args)}
 
     if action == "local-media.subdl-cc-package-inspect":
         return {
