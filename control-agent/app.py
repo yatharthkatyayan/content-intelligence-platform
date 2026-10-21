@@ -237,6 +237,7 @@ MUTATING_ACTIONS = {
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
     "media.render-repo-file",
+    "media.render-meme-repo-file",
     "recap.series.register",
     "publication.prepare",
     "publication.review-metadata",
@@ -5315,6 +5316,21 @@ def command_to_call(
                 f"{MEDIA_WORKER_BASE_URL}"
                 "/api/v1/media/visual-finish-master"
             ),
+            payload,
+        )
+
+    if action == "media.render-meme-repo-file":
+        # Same safe GitHub source-of-truth JSON loader as creative renders;
+        # a different, narrowly scoped worker route avoids source-voice changes.
+        repo_path = required_text(args, "repoFile")
+        payload = repo_file_json(repo_path, args.get("ref"))
+        if not isinstance(payload, dict) or payload.get("formatType") != "ANIME_MEME":
+            raise ValueError("Meme repo file must declare formatType=ANIME_MEME")
+        if not str(payload.get("outputName", "")).startswith("meme-"):
+            raise ValueError("Meme outputName must start meme-")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/render-meme-short",
             payload,
         )
 
