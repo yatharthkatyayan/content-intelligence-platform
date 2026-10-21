@@ -3023,6 +3023,39 @@ class ContentControlAgentTest(unittest.TestCase):
                 "repoFile": "docs/short-production-runs/source88-highlights-qa-archive-v1.json"
             })
 
+    @patch.object(app, "repo_file_json")
+    def test_episode_four_exact_four_reconcile_is_restricted_and_no_final(self, repo_file):
+        payload = {
+            "animeTitle": "JJK", "season": 2, "episode": 4,
+            "sourceContentId": 89,
+            "collectionRevision": "e04-four-selected-only-r1",
+            "reconcileExactSelection": True,
+            "files": [
+                {"highlightNumber": n,
+                 "fileName": f"source89-jjk-s02e04-highlight-{n:02d}-approved.mp4",
+                 "expectedSha256": "a" * 64}
+                for n in range(1, 5)
+            ],
+        }
+        repo_file.return_value = payload
+        args = {"repoFile": "docs/short-production-runs/e04-all-four-owner-selection.json",
+                "ref": "feature/engagement-bait-cross-episode-render"}
+        call = app.command_to_call("media.episode-highlight-archive", args)
+        self.assertEqual(call.method, "POST")
+        self.assertTrue(call.url.endswith("/api/v1/media/episode-highlight/archive"))
+        self.assertEqual(call.body, payload)
+        for wrong in (
+                dict(payload, files=payload["files"][2:]),
+                dict(payload, sourceContentId=90),
+                dict(payload, episode=5),
+                dict(payload, reconcileExactSelection=False)):
+            with self.subTest(wrong=wrong):
+                repo_file.return_value = wrong
+                with self.assertRaises(ValueError):
+                    app.command_to_call("media.episode-highlight-archive", args)
+        self.assertNotIn("media.episode-highlight-archive",
+                         app.NEXT_SHORT_START_GUARDED_ACTIONS)
+
     @patch("app.endpoint_request")
     def test_sendai_recap_archive_is_no_arg_local_write_without_analytics(
         self, request,
