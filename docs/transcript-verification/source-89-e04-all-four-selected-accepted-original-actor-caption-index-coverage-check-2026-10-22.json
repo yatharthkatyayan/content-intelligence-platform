@@ -1,0 +1,258 @@
+{
+  "schema": "JJK_S02E04_ACCEPTED_P03_SCENE_CAPTION_INDEX_COVERAGE_V1",
+  "created": "2026-10-22",
+  "sourceContentId": 89,
+  "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+  "rawTranscriptFingerprint": "86628d179e64880d87963bd50ef44d9b93fcbf972cbf1b4d5595944ad0e6211c",
+  "SpringTranscriptAcceptance": {
+    "issue": 6273,
+    "state": "READY",
+    "ambiguousSpanCount": 0,
+    "verifiedTranscriptFingerprint": "8b6a400b8ddd5008167c793beffbd2049e83f675915ba78fb6b817117c122149",
+    "sourceOriginalIndexCount": 2003,
+    "acceptedOneToOneWordIndexCount": 1907,
+    "variableLengthCorrectedSpansNotIndividuallyIndexed": [
+      {
+        "range": [
+          23,
+          31
+        ],
+        "text": "What do you mean, how?",
+        "status": "VERIFIED_CORRECTED"
+      },
+      {
+        "range": [
+          51,
+          52
+        ],
+        "text": "Die!",
+        "status": "VERIFIED_CORRECTED"
+      },
+      {
+        "range": [
+          53,
+          55
+        ],
+        "text": "Don't be so impatient.",
+        "status": "VERIFIED_CORRECTED"
+      },
+      {
+        "range": [
+          463,
+          463
+        ],
+        "text": "A potential apparition,",
+        "status": "VERIFIED_CORRECTED"
+      },
+      {
+        "range": [
+          519,
+          520
+        ],
+        "text": "manipulate",
+        "status": "VERIFIED_CORRECTED"
+      },
+      {
+        "range": [
+          1607,
+          1608
+        ],
+        "text": "high-tailed",
+        "status": "VERIFIED_CORRECTED"
+      }
+    ]
+  },
+  "method": "Read actual accepted Spring P03 verification original-index span list and original immutable source native clocks from #6080; for each selected PLAY_SOURCE window, include authoritative indexed original words whose immutable midpoint falls in the window, and compare against selected and PREPARED plan wordIndex membership. Caption-only supplemental source-audio model words count separately. This test verifies accepted indexed words in clips; it does NOT verify every original unindexed audible actor word, caption visual layout, model timing conflicts, CC paraphrases, scene speech-boundary perfection or render output.",
+  "downloadedEnglishDubCCPath": "generated/cc/jjk/S02/04.srt",
+  "downloadedEnglishDubCCSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+  "allFourSelectedPlans": [
+    {
+      "highlightNumber": 1,
+      "selectedCaptionPlanFile": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-01-toji-geto-cursed-spirit-duel-p05-amv-corner-r1.json",
+      "sourcePlanBlobSha": "0d61e42bac3fc9e67ea7a19edbd8bcd4ec891aef",
+      "sourceContentId": 89,
+      "outputNameNotRendered": "source89-jjk-s02e04-highlight-01-toji-geto-cursed-spirit-duel-amv-corner-r1.mp4",
+      "approvedOriginalP03IndexedWordsInSourceScenes": 91,
+      "approvedOriginalP03IndexedWordsRepresented": 91,
+      "approvedOriginalP03IndexedWordsMissing": 0,
+      "supplementalNativeActorWordsAlreadyInPlan": 2,
+      "allCaptionWordsInPlan": 93,
+      "captionWordsOutsidePlaySourceScenes": 0,
+      "nativePlaySourceTimeRanges": [
+        [
+          362.2,
+          375.94
+        ],
+        [
+          405.7,
+          410.12
+        ],
+        [
+          418,
+          429.1
+        ],
+        [
+          450.31,
+          468.7
+        ],
+        [
+          483.59,
+          500.34
+        ]
+      ],
+      "missingWordIndices": [],
+      "originalRenderedMasterPreserved": true,
+      "renderAllowed": false
+    },
+    {
+      "highlightNumber": 2,
+      "selectedCaptionPlanFile": "docs/short-production-runs/2026-10-22-source89-h02-r1-new-cc-hey-there-two-actor-words-caption-only-staged-v1.json",
+      "sourcePlanBlobSha": "89690a73b19f1faef2373c20a6d77bd0c328403d",
+      "sourceContentId": 89,
+      "outputNameNotRendered": "source89-jjk-s02e04-highlight-02-gojo-returns-red-vs-toji-amv-corner-r1-new-cc-caption-prepared-v1.mp4",
+      "approvedOriginalP03IndexedWordsInSourceScenes": 103,
+      "approvedOriginalP03IndexedWordsRepresented": 103,
+      "approvedOriginalP03IndexedWordsMissing": 0,
+      "supplementalNativeActorWordsAlreadyInPlan": 2,
+      "allCaptionWordsInPlan": 105,
+      "captionWordsOutsidePlaySourceScenes": 0,
+      "nativePlaySourceTimeRanges": [
+        [
+          790.72,
+          800.92
+        ],
+        [
+          836.89,
+          848.98
+        ],
+        [
+          849.48,
+          855.77
+        ],
+        [
+          856.4,
+          861.21
+        ],
+        [
+          894.71,
+          911.35
+        ]
+      ],
+      "missingWordIndices": [],
+      "originalRenderedMasterPreserved": true,
+      "renderAllowed": false
+    },
+    {
+      "highlightNumber": 3,
+      "selectedCaptionPlanFile": "docs/short-production-runs/2026-10-22-source89-h03-r2-dub-cc-restored-33-actor-words-natural-utterance-staged-r2.json",
+      "sourcePlanBlobSha": "a9a545db67468f8725e9d591d969cb3f850f44d7",
+      "sourceContentId": 89,
+      "outputNameNotRendered": "source89-jjk-s02e04-highlight-03-honored-one-hollow-purple-toji-final-amv-corner-r2-dub-caption-prepared-r2-natural-utterance.mp4",
+      "approvedOriginalP03IndexedWordsInSourceScenes": 149,
+      "approvedOriginalP03IndexedWordsRepresented": 149,
+      "approvedOriginalP03IndexedWordsMissing": 0,
+      "supplementalNativeActorWordsAlreadyInPlan": 11,
+      "allCaptionWordsInPlan": 160,
+      "captionWordsOutsidePlaySourceScenes": 0,
+      "nativePlaySourceTimeRanges": [
+        [
+          989.11,
+          998.58
+        ],
+        [
+          1010.74,
+          1018.12
+        ],
+        [
+          1027.2,
+          1034.65
+        ],
+        [
+          1062.5,
+          1076.2
+        ],
+        [
+          1079.4,
+          1084.6
+        ],
+        [
+          1095.53,
+          1115.13
+        ],
+        [
+          1138.86,
+          1145.6
+        ],
+        [
+          1157.25,
+          1164.68
+        ]
+      ],
+      "missingWordIndices": [],
+      "originalRenderedMasterPreserved": true,
+      "renderAllowed": false
+    },
+    {
+      "highlightNumber": 4,
+      "selectedCaptionPlanFile": "docs/short-production-runs/2026-10-22-source89-s02e04-highlight-04-gojo-geto-morality-no-narration-actor-crop-r3.json",
+      "sourcePlanBlobSha": "e455a129c206d7db03de8b5ef775726580d1e0fc",
+      "sourceContentId": 89,
+      "outputNameNotRendered": "source89-jjk-s02e04-highlight-04-gojo-geto-morality-amv-corner-r3-no-narration-facefix.mp4",
+      "approvedOriginalP03IndexedWordsInSourceScenes": 71,
+      "approvedOriginalP03IndexedWordsRepresented": 71,
+      "approvedOriginalP03IndexedWordsMissing": 0,
+      "supplementalNativeActorWordsAlreadyInPlan": 0,
+      "allCaptionWordsInPlan": 71,
+      "captionWordsOutsidePlaySourceScenes": 0,
+      "nativePlaySourceTimeRanges": [
+        [
+          1356.85,
+          1359.859
+        ],
+        [
+          1359.859,
+          1361.82
+        ],
+        [
+          1362.56,
+          1369.81
+        ],
+        [
+          1372.45,
+          1374.7
+        ],
+        [
+          1388.73,
+          1399.76
+        ],
+        [
+          1410.75,
+          1417.29
+        ]
+      ],
+      "missingWordIndices": [],
+      "originalRenderedMasterPreserved": true,
+      "renderAllowed": false
+    }
+  ],
+  "totals": {
+    "fourClips": 4,
+    "sourceIndexWordsInSelectedScenes": 414,
+    "sourceIndexWordGaps": 0,
+    "captionWordIntervalsOutsidePlaySource": 0,
+    "stagedCaptionWords": 429,
+    "stagedSupplementalDubActorWords": 15
+  },
+  "criticalRemainingP05Review": [
+    "H03 Honored One long-window vs short-window word clock discrepancy from #5386/#6278/#6288/#6307. Full-source original cue shift, never substitute cue-level SRT timing.",
+    "Every supplemental original actor word needs independent source-native clock confidence and natural utterance boundary checks; scene word-index coverage alone is not an acoustic QA pass.",
+    "Other old CC-only words are often paraphrased or displaced relative to the original dub, not necessarily missing speech. Keep original dubbed actor speech as truth.",
+    "Future overlay plan should be reviewed by actual rendered-caption frame and audio inspection only after a later owner render authorization."
+  ],
+  "allExistingVideosAndArchivesUntouched": true,
+  "sourceSpringP03Ready": true,
+  "P05CaptionFinalApproved": false,
+  "episode4RerenderAuthorizedNow": false,
+  "episode5P03Ready": false,
+  "noHighlightRenders": true
+}
