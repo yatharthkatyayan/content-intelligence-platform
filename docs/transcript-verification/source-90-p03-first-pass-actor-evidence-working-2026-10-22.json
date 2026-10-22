@@ -1,6 +1,6 @@
 {
   "schema": "source90-episode5-original-dub-p03-pass1-evidence-checkpoint-v1",
-  "status": "PASS1_PARTIAL_LEXICAL_RECONCILIATION_56_SINGLE_INDEX_DRAFTS_PLUS_1_VARIABLE_LENGTH_ORIGINAL_ACTOR_SPAN_NO_PASS2_OR_SPRING_READY",
+  "status": "PASS1_EXPANDED_TO_62_SINGLE_INDEX_LEXICAL_PROPOSALS_PLUS_3_DUPLICATE_SUPPRESSION_CANDIDATES_AND_1_VARIABLE_LENGTH_SPAN_NO_INDEPENDENT_FULL_PASS2_NOT_SPRING_READY",
   "sourceContentId": 90,
   "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
   "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
@@ -1157,11 +1157,45 @@
     "note": "CC is a version-specific candidate cross-checked against independently decoded original dub; availability newly established since original first-pass evidence. CC-conditioned forced alignment is not independent text proof."
   },
   "pass1LexicalDraftAdoptions": {
-    "resultCount": 56,
+    "resultCount": 62,
     "classification": "P03_PASS1_DRAFT_EFFECTIVE_WORD_REPAIRS_PENDING_INDEPENDENT_PASS2",
     "method": "Only single indexed original English ASR mishearings with exact downloaded English-dub CC lexical match plus previously identified canonical/contextual evidence; restore spelling/lexeme preserving raw source clock. Exclude ambiguous longer speech and most morphology changes.",
     "source": "existing 44 proposal review, no duplicate full ASR",
     "replacements": [
+      {
+        "wordIndex": 158,
+        "originalRawText": "shorting",
+        "pass1EffectiveText": "shortening",
+        "immutableOriginalWordClock": [
+          143.4,
+          143.76
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "cachedSameSourceDubGroqControlIssue": 5958,
+          "downloadedOriginalDubCC": "generated/cc/jjk/S02/05.srt",
+          "sourceCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCcCues": [
+            {
+              "ccText": "I'd already been working on shortening my hand seals. That's nailed now, too.",
+              "start": 141.97,
+              "end": 144.75
+            },
+            {
+              "ccText": "So I can also activate multiple instances of Blue and Red simultaneously.",
+              "start": 144.75,
+              "end": 150
+            }
+          ],
+          "evidenceBasis": "Both original-English Groq source #5958 and English-dub CC say shortening. Old raw shorting was a one-word phonetic miss, preserve original timed index.",
+          "independentAudioDirectlyListened": false
+        },
+        "pass1Disposition": "CONTEXT_TRIANGULATED_SINGLE_INDEX_LEXICAL_REPAIR_PENDING_INDEPENDENT_PASS2",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
       {
         "wordIndex": 203,
         "originalRawText": "Hi.",
@@ -1285,6 +1319,40 @@
           "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 267,
+        "originalRawText": "so",
+        "pass1EffectiveText": "too",
+        "immutableOriginalWordClock": [
+          186.035,
+          186.155
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "cachedSameSourceDubGroqControlIssue": 5958,
+          "downloadedOriginalDubCC": "generated/cc/jjk/S02/05.srt",
+          "sourceCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCcCues": [
+            {
+              "ccText": "I'll be fine.",
+              "start": 183.33,
+              "end": 184.8
+            },
+            {
+              "ccText": "Did you eat too much somen?",
+              "start": 185.55,
+              "end": 187.29
+            }
+          ],
+          "evidenceBasis": "Actor Groq says did you eat too many somen noodles, matching corrected too in dub CC (which paraphrases much somen); preserve original raw many and noodles.",
+          "independentAudioDirectlyListened": false
+        },
+        "pass1Disposition": "CONTEXT_TRIANGULATED_SINGLE_INDEX_LEXICAL_REPAIR_PENDING_INDEPENDENT_PASS2",
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
@@ -1483,6 +1551,45 @@
           "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 716,
+        "originalRawText": "curse",
+        "pass1EffectiveText": "cursed",
+        "immutableOriginalWordClock": [
+          428.912,
+          429.112
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "cachedSameSourceDubGroqControlIssue": 5958,
+          "downloadedOriginalDubCC": "generated/cc/jjk/S02/05.srt",
+          "sourceCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCcCues": [
+            {
+              "ccText": "Treat the cause?",
+              "start": 425.75,
+              "end": 427.57
+            },
+            {
+              "ccText": "Rather than hunt down cursed spirits,",
+              "start": 427.57,
+              "end": 429.87
+            },
+            {
+              "ccText": "I want to create a world where cursed spirits aren't born.",
+              "start": 429.87,
+              "end": 433.03
+            }
+          ],
+          "evidenceBasis": "Groq original dub says hunting cursed spirits; dub CC says hunt down cursed spirits. Preserve hunting already raw, correct only adjective curse -> cursed.",
+          "independentAudioDirectlyListened": false
+        },
+        "pass1Disposition": "CONTEXT_TRIANGULATED_SINGLE_INDEX_LEXICAL_REPAIR_PENDING_INDEPENDENT_PASS2",
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
@@ -1741,6 +1848,45 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 1126,
+        "originalRawText": "gain",
+        "pass1EffectiveText": "gained",
+        "immutableOriginalWordClock": [
+          587.408,
+          587.648
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "cachedSameSourceDubGroqControlIssue": 5958,
+          "downloadedOriginalDubCC": "generated/cc/jjk/S02/05.srt",
+          "sourceCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCcCues": [
+            {
+              "ccText": "You would be forcing them to evolve using fear and danger,",
+              "start": 580.5,
+              "end": 585.55
+            },
+            {
+              "ccText": "the same way birds gained wings.",
+              "start": 585.55,
+              "end": 588.31
+            },
+            {
+              "ccText": "But unfortunately, I'm not crazy enough to do that.",
+              "start": 588.31,
+              "end": 592.35
+            }
+          ],
+          "evidenceBasis": "Groq actor has birds first gained wings, dub CC birds gained wings; keep first raw, correct verb to gained.",
+          "independentAudioDirectlyListened": false
+        },
+        "pass1Disposition": "CONTEXT_TRIANGULATED_SINGLE_INDEX_LEXICAL_REPAIR_PENDING_INDEPENDENT_PASS2",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 1150,
         "originalRawText": "Jujutsu's",
         "pass1EffectiveText": "jujutsu",
@@ -1838,6 +1984,35 @@
           "sameSourceDecoderTermRationale": "English sorcerer actor term, check morphology"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1415,
+        "originalRawText": "Namme,",
+        "pass1EffectiveText": "Nanami,",
+        "immutableOriginalWordClock": [
+          727.38,
+          727.741
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "cachedSameSourceDubGroqControlIssue": 5958,
+          "downloadedOriginalDubCC": "generated/cc/jjk/S02/05.srt",
+          "sourceCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCcCues": [
+            {
+              "ccText": "You need to rest for now, Nanami.",
+              "start": 726.95,
+              "end": 729.75
+            }
+          ],
+          "evidenceBasis": "Original Groq says Nanami, same dub CC proper name, corrupted raw Namme. Immutable word clock.",
+          "independentAudioDirectlyListened": false
+        },
+        "pass1Disposition": "CONTEXT_TRIANGULATED_SINGLE_INDEX_LEXICAL_REPAIR_PENDING_INDEPENDENT_PASS2",
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
@@ -1965,6 +2140,40 @@
           "sameSourceDecoderTermRationale": "Geto Suguru given name; source episode and Groq context"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1601,
+        "originalRawText": "Sugaru's",
+        "pass1EffectiveText": "Suguru's",
+        "immutableOriginalWordClock": [
+          868.002,
+          868.643
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "cachedSameSourceDubGroqControlIssue": 5958,
+          "downloadedOriginalDubCC": "generated/cc/jjk/S02/05.srt",
+          "sourceCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCcCues": [
+            {
+              "ccText": "That's why I said, \"Huh?\"",
+              "start": 864.01,
+              "end": 866.38
+            },
+            {
+              "ccText": "Suguru's old home was already an empty husk, as well.",
+              "start": 867.73,
+              "end": 871.27
+            }
+          ],
+          "evidenceBasis": "Original Groq and dubbed CC both show Suguru's old home, raw Sugaru's phonetic error.",
+          "independentAudioDirectlyListened": false
+        },
+        "pass1Disposition": "CONTEXT_TRIANGULATED_SINGLE_INDEX_LEXICAL_REPAIR_PENDING_INDEPENDENT_PASS2",
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
@@ -2620,7 +2829,7 @@
     "note": "Working original-dub+same-version CC lexical repairs; 0..2646 full Pass1/independent Pass2, missed actual dialogue, Spring READY remain UNFINISHED."
   },
   "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
-  "latestOwnerContinuation": "2026-10-22: After full 93-window sweep and 5 narrow checks, added draft source90 index1542 'non-sourcerers'→'non-sorcerers' and separately preserved authentic original-English actor 'granddaughter was' over corrupted 1509–1511 indexes as variable-length source-evidence candidate. Two corrected words have NO native clocks; all overlap/competing speakers remain unresolved; source90 Spring not READY.",
+  "latestOwnerContinuation": "Original user demands both E04/E05 updated CC caption readiness and no Highlight render; six additional tri-source actor word repairs and three no-duplicate caption suppressions now in same source90 authoritative Pass1 draft; no readiness claimed.",
   "pass1VariableLengthActorReconciliations": [
     {
       "rawIndexStart": 1509,
@@ -2675,6 +2884,93 @@
       "actorSpeakerIdentityApproved": false,
       "finalP03SpringPersisted": false,
       "noSyntheticWordTimings": true
+    }
+  ],
+  "pass1DraftSuppressedRawWordIndexes": [
+    {
+      "wordIndex": 211,
+      "originalRawText": "Brats?",
+      "immutableOriginalWordClock": [
+        162.042,
+        162.342
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_NON_ACTOR_DUPLICATE_SUPPRESSION_PENDING_INDEPENDENT_PASS2",
+      "reason": "Raw 'lab Brats? rats?' repeats an erroneous 'Brats?' before already-indexed rats? 212; original Groq and original English-dub CC have one 'lab rats' only; retain 212 with immutable clock. This is Pass1 suppression proposal, not direct audio check.",
+      "groqIssue": 5958,
+      "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "pass2IndependentApproval": false,
+      "springPersisted": false
+    },
+    {
+      "wordIndex": 580,
+      "originalRawText": "It's",
+      "immutableOriginalWordClock": [
+        378.942,
+        379.063
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_NON_ACTOR_DUPLICATE_SUPPRESSION_PENDING_INDEPENDENT_PASS2",
+      "reason": "Raw 'He's It's cute.' duplicates an unwanted 'It's' after real 'He's' 579. Independent original Groq + dubbed CC have one 'He's cute'. Suppress duplicate raw 580 only, preserve 579 and 581.",
+      "groqIssue": 5958,
+      "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "pass2IndependentApproval": false,
+      "springPersisted": false
+    },
+    {
+      "wordIndex": 1044,
+      "originalRawText": "Sor",
+      "immutableOriginalWordClock": [
+        545.86,
+        546
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_NON_ACTOR_DUPLICATE_SUPPRESSION_PENDING_INDEPENDENT_PASS2",
+      "reason": "Raw 'Jujutsu Jiu-Jitsu sorcerers Sor circulate'; original Groq and dubbed CC have one 'Jujutsu sorcerers circulate'. Raw 1044 Sor has no independent actor counterpart. Keep 1041-1043 ambiguity open and require Pass2 before resolving possible duplicate 1042.",
+      "groqIssue": 5958,
+      "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "pass2IndependentApproval": false,
+      "springPersisted": false
+    }
+  ],
+  "pass1FurtherReviewFindings": [
+    {
+      "range": [
+        379.85,
+        380.8
+      ],
+      "indexes": [
+        585,
+        586
+      ],
+      "raw": "Kennedy is.",
+      "independentOriginalActorGroq": "candid he is",
+      "sameVariantCC": "frank he is",
+      "disposition": "CONFLICT_DUB_CC_PARAPHRASES_SOURCE_ASR_NOT_AUTO_ADOPTED",
+      "why": "Need preserve original source actor choice; original Groq has candid but English dubbed caption says frank; both indicate raw Kennedy phonetic garbage. No invented word clocks or uncorroborated actor term."
+    },
+    {
+      "range": [
+        918,
+        919.2
+      ],
+      "indexes": [
+        1685,
+        1686,
+        1687,
+        1688,
+        1689,
+        1690,
+        1691
+      ],
+      "raw": "only Just Jiu-Zutsu only Jujutsu Sorceres. sorcerers.",
+      "independentOriginalActorGroq": "only jiu-jitsu sorcerers",
+      "sameVariantCC": "only jujutsu sorcerers",
+      "disposition": "MULTI_INDEX_REPEATED_ASR_CANDIDATE_PENDING_SOURCE_P03_PASS2",
+      "why": "One actor phrase appears multiple times in raw hypothesis; don't submit as a duplicated speech caption or arbitrarily suppress raw indexes before independent verification."
     }
   ]
 }
