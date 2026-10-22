@@ -240,6 +240,7 @@ MUTATING_ACTIONS = {
     "media.stickman-hero-art.render",
     "media.render-repo-file",
     "media.render-meme-repo-file",
+    "media.aml-watermark-previews.render",
     "media.meme-sound-preview",
     "media.meme-batch-flat-replace",
     "recap.series.register",
@@ -5577,6 +5578,14 @@ def command_to_call(
         return HttpCall(
             "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/meme/sound-preview",
             payload,
+        )
+
+    if action == "media.aml-watermark-previews.render":
+        if args:
+            raise ValueError("AML preview render takes no user-controlled inputs")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/aml-watermark-previews/render",
         )
 
     if action == "media.render-meme-repo-file":
