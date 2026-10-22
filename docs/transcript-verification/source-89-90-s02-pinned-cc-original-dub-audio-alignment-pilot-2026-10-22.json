@@ -1,0 +1,134 @@
+{
+  "schema": "S02-episode4-5-scored-original-dub-word-alignment-bounded-pilot-results-v1",
+  "date": "2026-10-22",
+  "scope": "P03 caption audio verification ONLY: no highlights or existing video updates",
+  "releaseSha": "2ce8a98957a9e40fa40b8317af23604c83c59685",
+  "authority": "Original actual AAC English dubbed audio stream 1 via locally downloaded SHA-pinned English-dub SRT; WhisperX CPU force-alignment threshold>=0.45; per-word score and rejected words are necessary but not sufficient lexical proof.",
+  "sourceEvidence": [
+    {
+      "id": 6095,
+      "ep": 4,
+      "scope": "Rain Dragon speech 359–389",
+      "expected": 12,
+      "accepted": 10,
+      "rejected": 2,
+      "highlights": [
+        "Rainbow Dragon 361.801–362.587",
+        "hide 363.334–363.576"
+      ]
+    },
+    {
+      "id": 6098,
+      "ep": 4,
+      "scope": "Gojo honored-one unindexed speech 1009–1029",
+      "expected": 30,
+      "accepted": 22,
+      "rejected": 8,
+      "highlights": [
+        "and 1015.704–1015.784",
+        "alone 1016.207–1016.590",
+        "honored 1017.053–1017.496",
+        "one 1017.757–1017.898"
+      ],
+      "limitations": [
+        "Earlier quote words 'Throughout heaven and earth, I' did not receive sufficient acoustic scores"
+      ]
+    },
+    {
+      "id": 6099,
+      "ep": 4,
+      "scope": "Toji original actor omission 482–500",
+      "expected": 45,
+      "accepted": 35,
+      "rejected": 10,
+      "highlights": [
+        "I 483.691–483.731 score 0.968",
+        "didn't 483.771–483.992 score 0.849",
+        "cut 484.052–484.252 score 0.893"
+      ],
+      "correctionCommittedIn": "docs/transcript-verification/source-89-p03-unindexed-original-english-dub-actor-speech-v1.json"
+    },
+    {
+      "id": 6096,
+      "ep": 5,
+      "scope": "Village multiple speakers 778–808",
+      "expected": 71,
+      "accepted": 38,
+      "rejected": 33,
+      "highlights": [
+        "My 789.833–790.014",
+        "nearly 790.618–790.899",
+        "Shut up, you monsters 793.781–795.308"
+      ],
+      "limitations": [
+        "granddaughter, was, killed, these, too all rejected",
+        "33 rejected including overlapping other actors"
+      ]
+    },
+    {
+      "id": 6100,
+      "ep": 5,
+      "scope": "Isolated granddaughter accusation 789.3–793.5",
+      "expected": 9,
+      "accepted": 4,
+      "rejected": 5,
+      "highlights": [
+        "My 789.833–790.014",
+        "nearly 790.618–790.899",
+        "by 791.161–791.624",
+        "these 791.644–791.946"
+      ],
+      "limitations": [
+        "granddaughter rejected again: no native per-word clock despite source-English Groq and SRT lexical corroboration"
+      ]
+    },
+    {
+      "id": 6101,
+      "ep": 5,
+      "scope": "Overlapping crowd shouts 793.5–802.5",
+      "expected": 25,
+      "accepted": 14,
+      "rejected": 11,
+      "highlights": [
+        "Shut 793.760–793.961",
+        "up 794.022–794.283",
+        "you 794.303–794.806",
+        "monsters 794.846–795.288",
+        "It's okay 798.623–800.368"
+      ],
+      "limitations": [
+        "interleaved speakers have overlapping clock ranges; do not reorder or fill rejected words by inference"
+      ]
+    }
+  ],
+  "totalsWithoutDeduplication": {
+    "e04": {
+      "candidateWords": 87,
+      "accepted": 67,
+      "rejected": 20
+    },
+    "e05": {
+      "candidateWords": 105,
+      "accepted": 56,
+      "rejected": 49
+    }
+  },
+  "criticalConstraints": [
+    "Pilots overlap; summed total is attempted candidates, not unique full episode words",
+    "E04 source89 existing verified P03 READY remains valid and unchanged",
+    "E05 source90 P03 still has no accepted verification (GET404)",
+    "E05 granddaughter as exact speech *wording* supported by SRT+Groq, but individual acoustic word onset unresolved",
+    "Do not use low-score rejected tokens or interpolated SRT cue positions as accurate native word times",
+    "Live original audio waveform forced alignment can fail on overlapping speakers; speaker isolation might be needed"
+  ],
+  "fullEpisodeFirstPassAudits": [
+    "docs/transcript-verification/source-89-s02e04-new-cc-word-by-word-timing-audit-2026-10-22.json",
+    "docs/transcript-verification/source-90-s02e05-new-cc-word-by-word-timing-audit-2026-10-22.json"
+  ],
+  "fullCcWordCandidateTimelines": [
+    "docs/transcript-verification/source-89-E04-CC-first-native-word-caption-timing-working-2026-10-22.json",
+    "docs/transcript-verification/source-90-E05-CC-first-native-word-caption-timing-working-2026-10-22.json"
+  ],
+  "remainingWindowPlan": "docs/transcript-verification/source-89-90-season2-full-srt-forced-audio-align-bounded-window-plan-2026-10-22.json",
+  "status": "PILOT_SUCCESSFUL_PARTIAL_CLOCK_REPAIRS_OPEN_REMAINING_EPISODE_SWEEP"
+}
