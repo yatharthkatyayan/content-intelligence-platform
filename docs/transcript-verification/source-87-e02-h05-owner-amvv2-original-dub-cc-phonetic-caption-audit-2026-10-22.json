@@ -1,0 +1,177 @@
+{
+  "schema": "JJK_S02E02_H05_P05_SELECTED_SOURCE_DIALOGUE_ENGLISH_DUB_CC_ACTOR_LEXICAL_VS_NATIVE_AUDIO_REVIEW_V1",
+  "date": "2026-10-22",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "sourceOriginalEnglishAudioStreamIndex": 1,
+  "selectedPilotCreativePlan": "docs/short-production-runs/2026-10-22-source87-e02-h05-amvv2-neon-glitch-narration-free-PILOT-STAGED-NO-RENDER-v1.json",
+  "selectedPilotCreativePlanGitBlob": "8a6ef2b14052e2bd5a7251e831626c757ecb253e",
+  "source87P03CurrentAcceptedFingerprint": "6a761a8e96de0dca000eba2d6037a9e174c38d907179f0149a1471c23585c7da",
+  "p03NewSingleWordCorrectionSpringSubmitIssue": 6393,
+  "p03IndependentReadySpringGetIssue": 6394,
+  "p03Status": "READY_ZERO_AMBIGUOUS_WORDS_2540_ORIGINAL_INDEXED",
+  "sourceDownloadedCC": {
+    "path": "generated/cc/jjk/S02/02.srt",
+    "sha256": "803b7426d72d7c1dbfa4eb734af6cc262feeac65e7220bd0e18c8cc1bfbb2f64",
+    "readbackIssue": 6383,
+    "readbackSelectedRangeSeconds": [
+      1110,
+      1340
+    ],
+    "cuesInspected": 59,
+    "clockUsage": "CUE_TEXT_LEXICAL_EVIDENCE_NOT_WORD_TIME_AUTHORITY"
+  },
+  "originalDubEvidence": {
+    "wholeEnglishDubGroqIssue": 978,
+    "narrowKuroiEnglishDubGroqIssue": 5021,
+    "sourceOriginalCloneWordMediumIssue": 6387,
+    "sourceOriginalOneWordSmallIssue": 6389,
+    "originalInfinityWordingAndShowWordMediumIssue": 6390,
+    "originalKuroiFullCueSmallIssue": 6386,
+    "originalKuroiOverlappingMediumIssue": 6391,
+    "forcedOriginalCCWordAlignmentIssue": 6388,
+    "sourceShotNativeFrameInspectionIssue": 6392
+  },
+  "selectedSceneCount": 7,
+  "selectedSourceActorWords": 83,
+  "selectedSourceIndexedActorWords": 73,
+  "selectedSupplementaryActorTokens": 10,
+  "p03LexemeExactMatchBySourceIndex": 73,
+  "p03LexemeMismatches": 0,
+  "allSelectedSourceWordTimesPositive": true,
+  "allSelectedWordClocksInsideSelectedSourceClips": true,
+  "downloadedCcComparisons": [
+    {
+      "section": "Clone visual count",
+      "nativeSeconds": [
+        1124.28,
+        1129.1
+      ],
+      "downloadedCC": "Two, three, four... They all look the same. Are they shikigami?",
+      "acceptedSourceEnglishDub": "One, two, three, four. They all look exactly the same. Shikigami?",
+      "decision": "SOURCE_ORIGINAL_ENGLISH_ACTOR_WINS",
+      "evidence": [
+        978,
+        6387
+      ],
+      "nativeTimingNew": "medium.en #6387 bounded11 indexed words; CC cue clocks not used"
+    },
+    {
+      "section": "Clones reveal",
+      "nativeSeconds": [
+        1155.35,
+        1167.1
+      ],
+      "downloadedCC": "The shikigami isn't disappearing! ... And each one is the real one.",
+      "acceptedSourceEnglishDub": "They're not disappearing! ... And each one is the real one!",
+      "decision": "P03 original and full source Groq corroborated, same-source small.en #6389 verifies last 'one!' ~1166.095–1166.256; old H05 caption omission repaired",
+      "evidence": [
+        978,
+        6389
+      ]
+    },
+    {
+      "section": "Infinity joke",
+      "nativeSeconds": [
+        1171.4,
+        1179.1
+      ],
+      "downloadedCC": "It's Achilles and the Tortoise ... It's important to study, you know.",
+      "acceptedSourceEnglishDub": "It's Achilles and the tortoise. Read a book, your stupid is showing.",
+      "decision": "P03 lexical index2179 original 'a' found WRONG, repaired to 'the' with independent Spring READY #6393/#6394. CC rewritten punchline is NOT English-dub verbatim, confirmed local medium.en #6390 plus source Groq #978. Old omitted 'showing.' repaired with native-clock 1178.096–1178.437.",
+      "evidence": [
+        978,
+        6390,
+        6393,
+        6394
+      ]
+    },
+    {
+      "section": "Protect your head and actual damage",
+      "nativeSeconds": [
+        1255.95,
+        1274.77
+      ],
+      "downloadedCC": "Protect your head.",
+      "acceptedSourceEnglishDub": "Protect your head.",
+      "decision": "MATCH; original post-line source [1258,1274.77] has no indexed/Groq/CC actor words but actual sampled animated blast and rubble/defeated opponents, preserved for impact/power scaling",
+      "evidence": [
+        978,
+        6383,
+        6392
+      ]
+    },
+    {
+      "section": "Red attack",
+      "nativeSeconds": [
+        1274.8,
+        1284.15
+      ],
+      "downloadedCC": "This next one is the divergence of infinity ... Red!",
+      "acceptedSourceEnglishDub": "This one is the divergence of infinity. My reverse curse technique. Now, red!",
+      "decision": "Follow independently accepted ORIGINAL dub P03 + full source Groq, CC wording not assumed identical",
+      "evidence": [
+        978,
+        6383
+      ]
+    },
+    {
+      "section": "Failure",
+      "nativeSeconds": [
+        1297.48,
+        1300.15
+      ],
+      "downloadedCC": "I failed!",
+      "acceptedSourceEnglishDub": "Huh? I failed!",
+      "decision": "P03 + original Groq 'Huh?' is audible and preserved though CC omits the interjection",
+      "evidence": [
+        978,
+        6383
+      ]
+    },
+    {
+      "section": "Kuroi aftermath overlap",
+      "nativeSeconds": [
+        1318.9,
+        1328.1
+      ],
+      "downloadedCC": "It's from Kuroi. Wh-What do we do?! Kuroi has... Kuroi has been...",
+      "acceptedSourceEnglishDubCandidate": "It's from Kuroi. Oh, no! Kuroi has... Kuroi has been...",
+      "decision": "TWO same-original-source Groq runs #978/#5021 agree candidate original speaker text. CC cue variants do not establish audio. Scoped small original #6386 decoded only first three words; medium original #6391 decoded no words; CC forced alignment #6388 scored Kuroi late line but rejected overlapping speaker words. Eleven? precise full overlap phoneme alignment NOT accepted, preserve provisional 10 original-audio candidate word clocks only in stage and DO NOT release until physical P05 listening verifies actor wording and display holds.",
+      "evidence": [
+        978,
+        5021,
+        6386,
+        6388,
+        6391
+      ]
+    }
+  ],
+  "p05BlockingOpen": [
+    {
+      "type": "ACOUSTIC_OVERLAP",
+      "originalSeconds": [
+        1322.8,
+        1327.5
+      ],
+      "issue": "Kuroi reaction 'Oh no' vs subtitle 'Wh-What do we do' and late Kuroi has been... word start/end physically unresolved, original Groq primary/secondary source time cues only",
+      "requires": "Human or actual physical original dub audition plus FFmpeg frame-caption compare; no simply interpolating CC cue word times"
+    },
+    {
+      "type": "VISUAL_FRAMING",
+      "issue": "Need physically inspect all seven final 1080-square moving source clip trims and actual tiny-centered Montserrat caption face overlaps",
+      "requires": "Windows worker pilot real output review"
+    },
+    {
+      "type": "HIGH_RES_WATERMARK_ASSET",
+      "issue": "Original 2172x724 PNG is in user Library but raw bytes unavailable to current runtime/Windows worker; tiny 280x93 preview explicitly prohibited",
+      "requires": "Owner original PNG placed under generated/images/branding with exact sha and renderer tested"
+    }
+  ],
+  "renderAllowed": false,
+  "sourceVerificationComplete": true,
+  "finalP05ClockAndRenderFrameQaApproved": false,
+  "noGeneratedNarration": true,
+  "videoRenderJobsStarted": 0,
+  "previousExistingH05AndAllOthersUnchanged": true
+}
