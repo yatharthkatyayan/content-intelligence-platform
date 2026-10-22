@@ -1,0 +1,66 @@
+{
+  "schema": "JJK_S02E05_H02_P05_SOURCE_AUDIO_OPEN_BOUNDARY_CORRECTION_PRE_RENDER_V1",
+  "date": "2026-10-22",
+  "sourceContentId": 90,
+  "episode": "JJK S02E05",
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "acceptedP03Fingerprint": "9bb3416cd8813abda5c32b154a83374c3c5bb3263eb48520066838c5ef040eae",
+  "acceptedP03ReadbackIssue": 6369,
+  "plannedSceneCandidate": "H02",
+  "baselineSourceCaptionActorWordFile": "docs/transcript-verification/source-90-e05-h02-original-actor-329-word-p05-me-caption-end-source-audio-corrected-stage-r3-2026-10-22.json",
+  "baselineSourceCaptionActorWordBlobSha": "a9ac53e40bf98ba1d3bb6d76a051b4248403f599",
+  "sourceFileOwnerNotModified": true,
+  "existingEditorialStoryScopeMaintained": true,
+  "originalProvisionalSourceRangeSeconds": [
+    1175,
+    1300
+  ],
+  "proposedSafeSourceRangeSeconds": [
+    1174.65,
+    1300
+  ],
+  "firstActorWord": {
+    "sourceOriginalIndex": 2178,
+    "text": "You're",
+    "startSeconds": 1174.853,
+    "endSeconds": 1175.033
+  },
+  "boundaryRisk": "Original provisional 1175.000s start cuts the first accepted word You're beginning at1174.853, causing 0.147s original dub truncation if rendered literally.",
+  "correctionRationale": "Extend starting clip 0.350s earlier to1174.650, leaving ~0.203s native lead-in before exact original index2178 phonetic word start; prior actor utterance index2177 ends1171.752, so no unrelated prior speech crosses added head.",
+  "sourceSpeechCutAfterCorrectionSafeByIndexedClocks": true,
+  "fullSelectedActorWordCoverage": 329,
+  "p05ApprovedWordEndOverrideFromCaptionStage": {
+    "sourceOriginalIndex": 2482,
+    "word": "me.",
+    "endSeconds": 1284.994,
+    "audioSourceIssues": [
+      6348,
+      6381
+    ]
+  },
+  "p05OpenWordOnsetRisk": {
+    "sourceOriginalIndex": 2376,
+    "text": "Megumi's",
+    "native": [
+      1241.228,
+      1242.929
+    ],
+    "sourceGroq": [
+      1241.89,
+      1242.99
+    ],
+    "sourceSmall": [
+      1242.455,
+      1242.935
+    ],
+    "sourceIssues": [
+      5958,
+      6380
+    ]
+  },
+  "sceneStillNeedsShotAndUtteranceBoundaryP05": true,
+  "renderAllowed": false,
+  "approvedForVideoGeneration": false,
+  "noRendererControlRequested": true,
+  "noExistingVideoOrArchiveModification": true
+}
