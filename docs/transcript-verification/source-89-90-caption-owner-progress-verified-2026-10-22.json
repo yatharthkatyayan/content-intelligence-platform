@@ -1,0 +1,152 @@
+{
+  "schema": "JJK_S02_E04_E05_CAPTION_ONLY_OWNER_PROGRESS_AND_NATIVE_ACOUSTIC_DECISIONS_20261022_V1",
+  "capturedDate": "2026-10-22",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "scope": "Downloaded English-dub CC reconciled with source-original English dubbed speech; pre-render caption-only preparation for four previously selected E04 Highlights and three E05 planned Highlights; NO media rendering.",
+  "estimates": {
+    "method": "Approximate remaining human/evidence/QC work after lexical Spring approval, staged source captions and indexed scene coverage. These are NOT precise sampled transcript/word accuracy rates and not acceptance claims.",
+    "episode4": {
+      "estimatedCompletePct": 90,
+      "estimatedRemainingPct": 10
+    },
+    "episode5": {
+      "estimatedCompletePct": 85,
+      "estimatedRemainingPct": 15
+    }
+  },
+  "source89": {
+    "episode": 4,
+    "sourceContentId": 89,
+    "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+    "originalCcPath": "generated/cc/jjk/S02/04.srt",
+    "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+    "springVerification": {
+      "readbackIssue": 6273,
+      "status": "READY",
+      "ambiguousSpans": 0
+    },
+    "selectedHighlights": 4,
+    "selectedOriginalRawIndexWordsInScene": 414,
+    "indexedCaptionGaps": 0,
+    "stagedCaptionWordCount": 429,
+    "indexedAndSupplementaryCaptionPlans": [
+      "docs/short-production-runs/2026-10-22-source89-e04-h01-r1-selected-original-dub-new-cc-caption-only-no-render-r1.json",
+      "docs/short-production-runs/2026-10-22-source89-h02-r1-new-cc-hey-there-two-actor-words-caption-only-staged-v1.json",
+      "docs/short-production-runs/2026-10-22-source89-h03-r2-dub-cc-restored-33-actor-words-natural-utterance-staged-r2.json",
+      "docs/short-production-runs/2026-10-22-source89-e04-h04-r3-selected-original-dub-new-cc-caption-only-no-render-r1.json"
+    ],
+    "newActorClockAdjudications": [
+      {
+        "highlight": "H03",
+        "originalWordIndices": [
+          1586,
+          1587,
+          1588,
+          1589
+        ],
+        "words": "Imaginary technique. Hollow, purple.",
+        "window": [
+          1062.5,
+          1067
+        ],
+        "independentAcousticSourceIssue": 6359,
+        "comparison": "New original audio medium.en starts Imaginary 1062.664, technique 1063.426, Hollow 1064.470, Purple 1065.433. Existing source-native indexed starts 1062.685, 1063.405, 1064.445, 1065.386; all 4 start diffs <=0.047s. Preserve existing word clocks and original effective lexical text, do not add/duplicate CC cue words.",
+        "disposition": "NATIVE_INDEX_CLOCK_SUPPORTED_NO_CHANGE; independent actual waveform audition/render QA not claimed"
+      },
+      {
+        "highlight": "H02",
+        "originalWordIndices": [
+          1377,
+          1378,
+          1379,
+          1380,
+          1381,
+          1382,
+          1383,
+          1384,
+          1385,
+          1386
+        ],
+        "words": "Is that right? You could be right! You're so right!",
+        "independentAcousticSourceIssue": 6360,
+        "comparison": "Medium.en recognizes these same words and does NOT recover an extra 'All' from earlier untrusted Groq surplus. Native 'You're' starts 859.976 vs new model 859.006 with suspect long model duration ending860.292; preserve established native word clock while investigating onset, do not auto-add 'All'.",
+        "disposition": "EXTRA_WORD_REJECTED_ON_CURRENT_SOURCE_SUPPORT; YOU'RE_ONSET_CLOCK_STILL_REVIEW_REQUIRED"
+      }
+    ],
+    "remaining": [
+      "H02 verify actual You're onset 859.0–860.3 vs source native ~859.98, and no omitted overlapping actor word",
+      "H03 complete source dialogue/native clock check including Honored One large pause/changed SRT cue and natural utterance boundaries",
+      "H01/H04 supplemental actor words and utterance boundary/acoustic coverage final P05 review",
+      "Final pre-render word/cue consistency checks; actual caption frame/audio QA requires later owner-permitted rendering"
+    ]
+  },
+  "source90": {
+    "episode": 5,
+    "sourceContentId": 90,
+    "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+    "originalCcPath": "generated/cc/jjk/S02/05.srt",
+    "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+    "springVerification": {
+      "firstIssue": 6324,
+      "latestIssue": 6328,
+      "status": "READY",
+      "ambiguousSpans": 0,
+      "sourceActorOriginalIndexCount": 2647,
+      "correctionSpans": 72,
+      "latestVerifiedTranscriptFingerprint": "64e6326900d60bf818b1e1567ca1a94eefed32dc0ce7eed70ce1a90580721717"
+    },
+    "nativeActorCaptionMaster": "docs/transcript-verification/source-90-e05-p03-r2-accepted-2557-effective-actor-word-native-caption-master-2026-10-22.json",
+    "selectedHighlights": 3,
+    "sourceIndexedWordsAcrossSelectedScenes": 695,
+    "indexedCaptionGaps": 0,
+    "indexedLexicalMismatches": 0,
+    "indexedClockMismatches": 0,
+    "actorVariableLengthClockCandidateTotal": 10,
+    "actorVariableLengthNativeWordClockUnapprovedCount": 10,
+    "actorTwoModelClockCandidateSupportedCount": 8,
+    "criticalVillageOverlapWordCount": 2,
+    "criticalVillageEvidence": {
+      "originalTimeEnvelope": [
+        790.065,
+        790.605
+      ],
+      "lexicalText": "granddaughter was",
+      "smallOriginalDubIssue": 6331,
+      "mediumOriginalDubIssue": 6334,
+      "smallDaughterClock": [
+        788.994,
+        789.475
+      ],
+      "mediumDaughterClock": [
+        790.05,
+        790.472
+      ],
+      "mediumWasClock": [
+        790.492,
+        790.592
+      ],
+      "smallWasClock": [
+        789.836,
+        789.996
+      ],
+      "reason": "Different original-dub sound decoder timestamps conflict materially under simultaneous shouting. Lexical text supported, speaker-native word clocks NOT APPROVED; no CC cue time fabrication."
+    },
+    "criticalOther": [
+      "E05 H01 Groq extra If you ~6.5s earlier than indexed actor line: additional original-source medium acoustic control 6365 started, evaluate terminal result before any text/clock changes",
+      "All episode high-risk overlapping actor words, theme/credits/screen-text exclusions source-only confirmation",
+      "E05 selected H02/H03 long word-hold/pause lexical and source clock QA; no visual render yet"
+    ]
+  },
+  "renderAllowed": false,
+  "existingMasterMp4sMustRemainUnchanged": true,
+  "archiveMustRemainUnchanged": true,
+  "selectedSceneRenderAuthorized": false,
+  "evidenceRefs": [
+    "docs/transcript-verification/source-89-e04-all-four-selected-accepted-original-actor-caption-index-coverage-check-2026-10-22.json",
+    "docs/transcript-verification/source-90-e05-h01-h03-current-spring-r2-selected-695-word-clock-integrity-audit-2026-10-22.json",
+    "docs/transcript-verification/source-89-source-90-seven-highlight-original-groq-independent-source-caption-delta-adjudication-2026-10-22.json",
+    "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6359",
+    "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6360",
+    "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6328"
+  ]
+}
