@@ -57,7 +57,8 @@ def gain_at(seconds: float) -> float:
         return 0.0
     level = 0.0
     for start, end in SPEECH_WINDOWS:
-        up = max(0.0, min(1.0, (seconds - start) / RAMP_SECONDS))
+        up = (1.0 if start == 0.0 else
+              max(0.0, min(1.0, (seconds - start) / RAMP_SECONDS)))
         down = max(0.0, min(1.0, (end - seconds) / RAMP_SECONDS))
         level += up * down
     return min(1.0, level)
@@ -65,12 +66,14 @@ def gain_at(seconds: float) -> float:
 
 def dialogue_only_filtergraph() -> str:
     """One audio input only, not a separation model or second soundtrack."""
-    islands = [
-        "(min(max((t-%.3f)/%.2f,0),1)*"
-        "min(max((%.3f-t)/%.2f,0),1))" %
-        (start, RAMP_SECONDS, end, RAMP_SECONDS)
-        for start, end in SPEECH_WINDOWS
-    ]
+    islands = []
+    for start, end in SPEECH_WINDOWS:
+        exit_fade = "min(max((%.3f-t)/%.2f,0),1)" % (end, RAMP_SECONDS)
+        if start == 0.0:
+            islands.append("(" + exit_fade + ")")
+        else:
+            entrance = "min(max((t-%.3f)/%.2f,0),1)" % (start, RAMP_SECONDS)
+            islands.append("(" + entrance + "*" + exit_fade + ")")
     expression = "min(1," + "+".join(islands) + ")"
     return ("[0:a:0]aresample=48000,asetpts=PTS-STARTPTS,"
             "volume='" + expression + "':eval=frame[voice]")
