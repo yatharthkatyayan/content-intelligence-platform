@@ -9117,6 +9117,22 @@ def render_meme_sound_on_pilot(request: MemeSoundPreviewRequest):
         ) from error
 
 
+# Review-only local Anime Moment Lab emblem animation demos.
+# Uses the bundled, SHA-pinned approved emblem, no arbitrary paths or input.
+@app.post("/api/v1/media/aml-watermark-previews/render")
+def render_aml_branding_motion_previews():
+    from .aml_watermark_preview import render_aml_watermark_previews
+    try:
+        return render_aml_watermark_previews(MEDIA_ROOT)
+    except (ValueError, FileNotFoundError) as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except (OSError, subprocess.SubprocessError) as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"AML watermark preview render failed: {type(error).__name__}",
+        ) from error
+
+
 @app.post("/api/v1/media/render-meme-short")
 def render_anime_meme_short(request: MemeRenderRequest):
     validate_output_name(request.outputName)
