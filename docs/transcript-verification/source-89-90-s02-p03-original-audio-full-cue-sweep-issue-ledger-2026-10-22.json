@@ -11,7 +11,7 @@
   "excludedNonSpeechTitleCardWindows": 4,
   "source89P03AcceptedBaseline": true,
   "source90P03AcceptedBaseline": false,
-  "currentState": "CAPTION_ONLY_ORIGINAL_AUDIO_ALIGNMENT_RUNNING_PARTIAL_TERMINAL_RESULTS_SAVED_NO_P03_PROMOTION",
+  "currentState": "CAPTION_ONLY_E04_E05_ORIGINAL_AUDIO_ALIGNMENT_PARTIAL_EVIDENCE_PRESERVED_NO_FINAL_LEXICAL_APPROVAL",
   "safety": "Every response is a review-only proposed alignment with confidence and rejected words. Not a validated correction of every line. No video rendering or publication or previously accepted episode4 transcript overwrite.",
   "incident": "After first two successful E04 windows, local control worker or media-worker restarted while concurrent AMV stack deployment; three immediate failed windows need retry after healthy. Queue still open. Do not fabricate skipped results.",
   "issueIds": [
@@ -439,7 +439,7 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:38:57Z",
-      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6149,
@@ -456,7 +456,7 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:39:34Z",
-      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6150,
@@ -473,7 +473,7 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:40:28Z",
-      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6151,
@@ -490,7 +490,7 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:41:06Z",
-      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6152,
@@ -505,9 +505,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:41:07Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:41:34Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6153,
@@ -522,9 +522,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:21:58Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:41:59Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6154,
@@ -539,9 +539,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:01Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:42:25Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6155,
@@ -556,9 +556,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:04Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:42:46Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6156,
@@ -573,9 +573,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:07Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:43:09Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6157,
@@ -590,9 +590,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:10Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:43:29Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6158,
@@ -607,9 +607,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:13Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:43:46Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6160,
@@ -624,9 +624,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:16Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:44:15Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6161,
@@ -641,9 +641,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:19Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:44:40Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6162,
@@ -658,9 +658,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:24Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:44:59Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6163,
@@ -675,9 +675,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:27Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:45:17Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6164,
@@ -692,9 +692,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:30Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:45:35Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6165,
@@ -709,9 +709,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:33Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:46:00Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6166,
@@ -726,9 +726,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:51Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:46:14Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6167,
@@ -743,9 +743,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:54Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:46:28Z",
+      "latestObservedResultStatus": "FAILED_HTTP500_EXISTING_NATIVE_FALLBACK"
     },
     {
       "issue": 6168,
@@ -760,9 +760,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:57Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:46:49Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6169,
@@ -777,9 +777,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:00Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:47:05Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6170,
@@ -794,9 +794,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:02Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:47:20Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6171,
@@ -811,9 +811,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:06Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:47:37Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6172,
@@ -828,9 +828,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:09Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:47:55Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6173,
@@ -845,9 +845,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:12Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:48:11Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6174,
@@ -862,9 +862,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:15Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:48:27Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6176,
@@ -879,9 +879,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:17Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:48:46Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6177,
@@ -896,9 +896,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:20Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:49:02Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6178,
@@ -913,9 +913,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:23Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:49:19Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6179,
@@ -930,9 +930,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:26Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:49:40Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6180,
@@ -947,9 +947,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:29Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:49:56Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6181,
@@ -964,9 +964,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:31Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:50:18Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6182,
@@ -981,9 +981,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:34Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:50:39Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6183,
@@ -998,9 +998,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:59Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:50:56Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6185,
@@ -1015,9 +1015,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:02Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:51:16Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6186,
@@ -1032,9 +1032,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:06Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:51:38Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6187,
@@ -1049,9 +1049,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:09Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:52:04Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6188,
@@ -1066,9 +1066,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:13Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:52:28Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6189,
@@ -1083,9 +1083,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:16Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:52:58Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6190,
@@ -1100,9 +1100,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:18Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:53:18Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6191,
@@ -1117,9 +1117,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:22Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:53:45Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6192,
@@ -1134,9 +1134,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:25Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:54:14Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6193,
@@ -1151,9 +1151,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:31Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:54:44Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6194,
@@ -1168,9 +1168,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:34Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:55:08Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6195,
@@ -1185,9 +1185,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:37Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:55:35Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6196,
@@ -1202,9 +1202,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:39Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:55:56Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6197,
@@ -1219,9 +1219,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:42Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:56:17Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6199,
@@ -1236,9 +1236,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:59Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:56:38Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6200,
@@ -1253,9 +1253,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:02Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:57:10Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6201,
@@ -1270,9 +1270,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:06Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:57:43Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6202,
@@ -1287,9 +1287,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:09Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:58:11Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6203,
@@ -1304,9 +1304,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:12Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:58:45Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6204,
@@ -1321,9 +1321,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:15Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T10:00:28Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6205,
@@ -1338,9 +1338,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:19Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T10:02:33Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6206,
@@ -1355,9 +1355,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:22Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T10:03:51Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6207,
@@ -1372,9 +1372,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:25Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T10:04:19Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6208,
@@ -1389,9 +1389,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:28Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T10:04:52Z",
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
     },
     {
       "issue": 6210,
@@ -1406,9 +1406,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:31Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T10:05:11Z",
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
     },
     {
       "issue": 6211,
@@ -1423,9 +1423,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:34Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T10:05:29Z",
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
     },
     {
       "issue": 6212,
@@ -1440,9 +1440,9 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
-      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:38Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T10:06:01Z",
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
     },
     {
       "issue": 6213,
@@ -1700,21 +1700,19 @@
       "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     }
   ],
-  "latestObservedAtUTC": "2026-10-22T09:41:11.058Z",
+  "latestObservedAtUTC": "2026-10-22T10:06:04.227Z",
   "latestObservedTotals": {
     "episode4": {
-      "total": 46,
-      "success": 9,
-      "failed": 3,
-      "closedUnparsed": 3,
-      "open": 31
+      "success": 42,
+      "transientFailed": 3,
+      "otherFailed": 1,
+      "open": 0
     },
     "episode5": {
-      "total": 47,
-      "success": 6,
-      "failed": 0,
-      "closedUnparsed": 1,
-      "open": 40
+      "success": 28,
+      "transientFailed": 0,
+      "otherFailed": 0,
+      "open": 19
     },
     "retryIssues": [
       {
@@ -1731,12 +1729,15 @@
       }
     ],
     "scoredResultsSnapshotPath": "docs/transcript-verification/source-89-90-s02-cc-original-audio-terminal-alignment-evidence-2026-10-22.json",
-    "caution": "Closed issue does not prove a successful acoustic result until full comment was parsed. Scores are evidence candidates, not final lexical decisions."
+    "e04CcOnlyCandidatePath": "docs/transcript-verification/source-89-s02e04-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
+    "e05CcOnlyCandidatePath": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
+    "e05Pass1WorkingPath": "docs/transcript-verification/source-90-p03-first-pass-actor-evidence-working-2026-10-22.json",
+    "caution": "Source 89 Spring READY unchanged; source 90 P03 unapproved. CC-forced alignment scores are not independent lexical proof."
   },
   "latestReviewNotes": [
-    "Episode4 original Spring READY remains untouched; prior accepted text is still authoritative until correction fully corroborated.",
-    "Episode5 not Spring READY; P03 word and omitted-speaker reconciliation is open.",
-    "Episode5 title card in #6140 is not counted as missing spoken dub just because its CC words were rejected.",
-    "New scored clocks have been saved with source/CC SHA and per-window issue provenance; they have not been applied to renderer or baseline."
+    "Original queued 93 windows: 70 audio HTTP200, 3 transient infrastructure failures, 1 HTTP500 native-word fallback, 19 original pending; retries separately enqueued.",
+    "E04 42 HTTP200; E05 28 HTTP200.",
+    "E05 village #6205 and prior source #6096 still cannot verify overlapping granddaughter accusation or angry speaker captions. Do not treat CC text as acoustically proven.",
+    "E05 Pass1 now includes 36 original-index spelling/name/term draft corrections; independent Pass2, unindexed actor coverage and Spring P03 READY still open."
   ]
 }
