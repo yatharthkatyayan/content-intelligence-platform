@@ -484,5 +484,39 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertLessEqual(cues[-1].end_seconds, len(audio) / sample_rate)
 
 
+    def test_amv_v2_kinetic_square_preserves_actor_clock_and_animation(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir) / "amv-v2-dub.ass"
+            original = CaptionCue("Throughout Heaven", 1.125, 2.875)
+            cues = write_source_dialogue_ass(
+                [original], output, preserve_timing=True,
+                canvas_width=1080, canvas_height=1080,
+                style_preset="AMV_V2_KINETIC_CENTER",
+            )
+            self.assertEqual(cues, [original])
+            ass = output.read_text(encoding="utf-8")
+            self.assertIn("Style: SourceDialogue,DejaVu Sans,36,", ass)
+            self.assertIn(r"\pos(540,562)", ass)
+            self.assertIn(r"\fscx95\fscy95", ass)
+            self.assertIn(r"\t(0,1750,\fscx106\fscy106)", ass)
+            self.assertIn(r"\fad(110,110)", ass)
+            self.assertIn(r"\blur0.55", ass)
+            self.assertIn("0:00:01.13,0:00:02.88,SourceDialogue", ass)
+
+    def test_amv_v2_rejects_non_square_and_invalid_preset(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir) / "amv-invalid.ass"
+            cue = CaptionCue("HELLO", 0.0, 0.8)
+            with self.assertRaisesRegex(ValueError, "require 1080x1080"):
+                write_source_dialogue_ass(
+                    [cue], output, style_preset="AMV_V2_KINETIC_CENTER",
+                )
+            with self.assertRaisesRegex(ValueError, "Unsupported"):
+                write_source_dialogue_ass(
+                    [cue], output, canvas_width=1080, canvas_height=1080,
+                    style_preset="AN_UNKNOWN_STYLE",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
