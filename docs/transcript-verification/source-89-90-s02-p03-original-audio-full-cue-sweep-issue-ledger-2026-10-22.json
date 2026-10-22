@@ -11,7 +11,7 @@
   "excludedNonSpeechTitleCardWindows": 4,
   "source89P03AcceptedBaseline": true,
   "source90P03AcceptedBaseline": false,
-  "currentState": "PHYSICAL_AUDIO_ALIGNMENT_CONTROL_SWEEP_QUEUED_PROCESSING_PARTIAL_IN_PROGRESS_NO_NEW_P03_ACCEPTANCE",
+  "currentState": "CAPTION_ONLY_ORIGINAL_AUDIO_ALIGNMENT_RUNNING_PARTIAL_TERMINAL_RESULTS_SAVED_NO_P03_PROMOTION",
   "safety": "Every response is a review-only proposed alignment with confidence and rejected words. Not a validated correction of every line. No video rendering or publication or previously accepted episode4 transcript overwrite.",
   "incident": "After first two successful E04 windows, local control worker or media-worker restarted while concurrent AMV stack deployment; three immediate failed windows need retry after healthy. Queue still open. Do not fabricate skipped results.",
   "issueIds": [
@@ -130,7 +130,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "closed",
       "resultState": "HTTP200_WORDS5_REJECT0",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:19:44Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6127,
@@ -144,7 +147,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "closed",
       "resultState": "HTTP200_WORDS18_REJECT10",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:29Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6128,
@@ -158,7 +164,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "closed",
       "resultState": "CONTROL_FAILED_INFRASTRUCTURE",
-      "error": "RemoteDisconnected: media-worker closed connection during concurrent stack update"
+      "error": "RemoteDisconnected: media-worker closed connection during concurrent stack update",
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:10Z",
+      "latestObservedResultStatus": "FAILED_TRANSIENT_WORKER_CONNECTION"
     },
     {
       "issue": 6129,
@@ -172,7 +181,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "closed",
       "resultState": "CONTROL_FAILED_INFRASTRUCTURE",
-      "error": "DNS Errno -2 resolving media-worker during stack update"
+      "error": "DNS Errno -2 resolving media-worker during stack update",
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:22Z",
+      "latestObservedResultStatus": "FAILED_TRANSIENT_WORKER_CONNECTION"
     },
     {
       "issue": 6130,
@@ -186,7 +198,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "closed",
       "resultState": "CONTROL_FAILED_INFRASTRUCTURE",
-      "error": "DNS Errno -2 resolving media-worker during stack update"
+      "error": "DNS Errno -2 resolving media-worker during stack update",
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:40Z",
+      "latestObservedResultStatus": "FAILED_TRANSIENT_WORKER_CONNECTION"
     },
     {
       "issue": 6131,
@@ -200,7 +215,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "closed",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:27:28Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6132,
@@ -214,7 +232,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:29:40Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6133,
@@ -228,7 +249,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:31:21Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6134,
@@ -242,7 +266,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:32:53Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6135,
@@ -256,7 +283,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:33:40Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6136,
@@ -270,7 +300,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:34:21Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6137,
@@ -284,7 +317,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:34:55Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6138,
@@ -298,7 +334,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:35:28Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6139,
@@ -312,7 +351,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:35:51Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6140,
@@ -326,7 +368,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:36:25Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6141,
@@ -340,7 +385,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:36:56Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6142,
@@ -354,7 +402,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:37:16Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6143,
@@ -368,7 +419,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:38:11Z",
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
     },
     {
       "issue": 6144,
@@ -382,7 +436,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:38:57Z",
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
     },
     {
       "issue": 6149,
@@ -396,7 +453,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:39:34Z",
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
     },
     {
       "issue": 6150,
@@ -410,7 +470,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:40:28Z",
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
     },
     {
       "issue": 6151,
@@ -424,7 +487,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "closed",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:41:06Z",
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
     },
     {
       "issue": 6152,
@@ -438,7 +504,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:41:07Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6153,
@@ -452,7 +521,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:21:58Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6154,
@@ -466,7 +538,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:01Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6155,
@@ -480,7 +555,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:04Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6156,
@@ -494,7 +572,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:07Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6157,
@@ -508,7 +589,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:10Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6158,
@@ -522,7 +606,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:13Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6160,
@@ -536,7 +623,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:16Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6161,
@@ -550,7 +640,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:19Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6162,
@@ -564,7 +657,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:24Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6163,
@@ -578,7 +674,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:27Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6164,
@@ -592,7 +691,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:30Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6165,
@@ -606,7 +708,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:33Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6166,
@@ -620,7 +725,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:51Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6167,
@@ -634,7 +742,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:54Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6168,
@@ -648,7 +759,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:22:57Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6169,
@@ -662,7 +776,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:00Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6170,
@@ -676,7 +793,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:02Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6171,
@@ -690,7 +810,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:06Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6172,
@@ -704,7 +827,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:09Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6173,
@@ -718,7 +844,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:12Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6174,
@@ -732,7 +861,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:15Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6176,
@@ -746,7 +878,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:17Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6177,
@@ -760,7 +895,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:20Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6178,
@@ -774,7 +912,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:23Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6179,
@@ -788,7 +929,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:26Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6180,
@@ -802,7 +946,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:29Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6181,
@@ -816,7 +963,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:31Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6182,
@@ -830,7 +980,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:34Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6183,
@@ -844,7 +997,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:23:59Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6185,
@@ -858,7 +1014,10 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:02Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6186,
@@ -872,7 +1031,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:06Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6187,
@@ -886,7 +1048,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:09Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6188,
@@ -900,7 +1065,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:13Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6189,
@@ -914,7 +1082,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:16Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6190,
@@ -928,7 +1099,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:18Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6191,
@@ -942,7 +1116,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:22Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6192,
@@ -956,7 +1133,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:25Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6193,
@@ -970,7 +1150,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:31Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6194,
@@ -984,7 +1167,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:34Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6195,
@@ -998,7 +1184,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:37Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6196,
@@ -1012,7 +1201,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:39Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6197,
@@ -1026,7 +1218,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:42Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6199,
@@ -1040,7 +1235,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:24:59Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6200,
@@ -1054,7 +1252,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:02Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6201,
@@ -1068,7 +1269,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:06Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6202,
@@ -1082,7 +1286,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:09Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6203,
@@ -1096,7 +1303,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:12Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6204,
@@ -1110,7 +1320,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:15Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6205,
@@ -1124,7 +1337,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:19Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6206,
@@ -1138,7 +1354,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:22Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6207,
@@ -1152,7 +1371,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:25Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6208,
@@ -1166,7 +1388,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:28Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6210,
@@ -1180,7 +1405,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:31Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6211,
@@ -1194,7 +1422,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:34Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6212,
@@ -1208,7 +1439,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:38Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6213,
@@ -1222,7 +1456,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:41Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6214,
@@ -1236,7 +1473,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:45Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6215,
@@ -1250,7 +1490,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:25:47Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6217,
@@ -1264,7 +1507,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:03Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6218,
@@ -1278,7 +1524,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:06Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6219,
@@ -1292,7 +1541,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:09Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6220,
@@ -1306,7 +1558,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:12Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6221,
@@ -1320,7 +1575,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:15Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6222,
@@ -1334,7 +1592,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:18Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6223,
@@ -1348,7 +1609,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:22Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6224,
@@ -1362,7 +1626,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:25Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6226,
@@ -1376,7 +1643,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:29Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6228,
@@ -1390,7 +1660,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:31Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6230,
@@ -1404,7 +1677,10 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:34Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     },
     {
       "issue": 6232,
@@ -1418,7 +1694,49 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
-      "error": null
+      "error": null,
+      "latestObservedIssueState": "open",
+      "latestObservedIssueUpdatedAt": "2026-10-22T09:26:37Z",
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
     }
+  ],
+  "latestObservedAtUTC": "2026-10-22T09:41:11.058Z",
+  "latestObservedTotals": {
+    "episode4": {
+      "total": 46,
+      "success": 9,
+      "failed": 3,
+      "closedUnparsed": 3,
+      "open": 31
+    },
+    "episode5": {
+      "total": 47,
+      "success": 6,
+      "failed": 0,
+      "closedUnparsed": 1,
+      "open": 40
+    },
+    "retryIssues": [
+      {
+        "issue": 6236,
+        "state": "open"
+      },
+      {
+        "issue": 6237,
+        "state": "open"
+      },
+      {
+        "issue": 6238,
+        "state": "open"
+      }
+    ],
+    "scoredResultsSnapshotPath": "docs/transcript-verification/source-89-90-s02-cc-original-audio-terminal-alignment-evidence-2026-10-22.json",
+    "caution": "Closed issue does not prove a successful acoustic result until full comment was parsed. Scores are evidence candidates, not final lexical decisions."
+  },
+  "latestReviewNotes": [
+    "Episode4 original Spring READY remains untouched; prior accepted text is still authoritative until correction fully corroborated.",
+    "Episode5 not Spring READY; P03 word and omitted-speaker reconciliation is open.",
+    "Episode5 title card in #6140 is not counted as missing spoken dub just because its CC words were rejected.",
+    "New scored clocks have been saved with source/CC SHA and per-window issue provenance; they have not been applied to renderer or baseline."
   ]
 }
