@@ -1,6 +1,6 @@
 {
   "schema": "source90-episode5-original-dub-p03-pass1-evidence-checkpoint-v1",
-  "status": "PASS1_EXPANDED_65_LEXICAL_9_DUPLICATE_76_OST_NON_ACTOR_DRAFTS_PASS2_SPRING_OPEN",
+  "status": "PASS1_EXPANDED_67_SINGLE_12_DUPLICATE_4_VARIABLE_76_OST_DRAFTS_FULL_PASS2_AND_SPRING_OPEN",
   "sourceContentId": 90,
   "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
   "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
@@ -1157,7 +1157,7 @@
     "note": "CC is a version-specific candidate cross-checked against independently decoded original dub; availability newly established since original first-pass evidence. CC-conditioned forced alignment is not independent text proof."
   },
   "pass1LexicalDraftAdoptions": {
-    "resultCount": 65,
+    "resultCount": 67,
     "classification": "P03_PASS1_DRAFT_EFFECTIVE_WORD_REPAIRS_PENDING_INDEPENDENT_PASS2",
     "method": "Only single indexed original English ASR mishearings with exact downloaded English-dub CC lexical match plus previously identified canonical/contextual evidence; restore spelling/lexeme preserving raw source clock. Exclude ambiguous longer speech and most morphology changes.",
     "source": "existing 44 proposal review, no duplicate full ASR",
@@ -1912,6 +1912,29 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 1137,
+        "originalRawText": "Gaito,",
+        "pass1EffectiveText": "Geto-kun,",
+        "immutableOriginalWordClock": [
+          592.831,
+          593.351
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "rawSourceIssue": 6081,
+          "originalDubGroqIssue": 5958,
+          "originalDubGroqContext": "Kato, do you hate non-zorcerers?",
+          "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "originalCcPhrase": "Do you hate non-sorcerers, Geto-kun?",
+          "interpretation": "Same-source original dubbed Groq recognizes phonetically Kato; exact replacement English-dub CC spells the canonical actor vocative Geto-kun. Original raw phonetic Gaito is erroneous, retain immutable source time."
+        },
+        "pass1Disposition": "DRAFT_ORIGINAL_DUB_NAME_OR_LEXICAL_CONTEXT_PASS2_REQUIRED",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 1150,
         "originalRawText": "Jujutsu's",
         "pass1EffectiveText": "jujutsu",
@@ -2227,32 +2250,6 @@
         "p05ExactNewWordClockApproval": false
       },
       {
-        "wordIndex": 1687,
-        "originalRawText": "Jiu-Zutsu",
-        "pass1EffectiveText": "jujutsu",
-        "immutableOriginalWordClock": [
-          918.279,
-          918.799
-        ],
-        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
-        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
-        "evidence": {
-          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
-          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
-          "ccCueIndex": 252,
-          "ccCueText": "I'm going to create a world of only jujutsu sorcerers.",
-          "ccCueSeconds": [
-            917.22,
-            919.34
-          ],
-          "sameSourceDecoderTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
-        },
-        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
-        "pass2IndependentApproval": false,
-        "springPersisted": false,
-        "p05ExactNewWordClockApproval": false
-      },
-      {
         "wordIndex": 1739,
         "originalRawText": "Gaito.",
         "pass1EffectiveText": "Geto.",
@@ -2460,6 +2457,29 @@
           "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2150,
+        "originalRawText": "Sonodai,",
+        "pass1EffectiveText": "Sonoda-san,",
+        "immutableOriginalWordClock": [
+          1155.557,
+          1156.117
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "rawSourceIssue": 6081,
+          "originalDubGroqIssue": 5958,
+          "originalDubGroqContext": "Sonodon, would you mind coming to the stage?",
+          "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "originalCcPhrase": "Sonoda-san, if you wouldn't mind, please come to the stage.",
+          "interpretation": "Original English source Groq Sonodon and original dub CC Sonoda-san agree unique proper name and context, phonetic variant corrected to canonical form."
+        },
+        "pass1Disposition": "DRAFT_ORIGINAL_DUB_NAME_OR_LEXICAL_CONTEXT_PASS2_REQUIRED",
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
@@ -2899,13 +2919,119 @@
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2622,
+        "originalRawText": "and",
+        "pass1EffectiveText": "in",
+        "immutableOriginalWordClock": [
+          1422.487,
+          1422.567
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "rawSourceIssue": 6081,
+          "originalDubGroqIssue": 5958,
+          "originalDubGroqContext": "Full original Groq hallucinates song over the late spoken preview, not reliable for this line",
+          "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "originalCcPhrase": "How do you write \"motto\" in kanji?",
+          "interpretation": "Original indexed phrase 'How do you write motto and kanji' phonetic ASR confusion; English dub CC 'in kanji', native index2622 Whisper confidence .377. This is high-context first pass proposal requiring independent pass2, not direct sound proof."
+        },
+        "pass1Disposition": "DRAFT_ORIGINAL_DUB_NAME_OR_LEXICAL_CONTEXT_PASS2_REQUIRED",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
       }
     ],
     "note": "Working original-dub+same-version CC lexical repairs; 0..2646 full Pass1/independent Pass2, missed actual dialogue, Spring READY remain UNFINISHED."
   },
   "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
-  "latestOwnerContinuation": "Latest owner: continue E04/E05 caption preparation only; no Highlight render. E04 H03 prepared future-only r2 closes two cut sentences. E05 current P03 first-pass 65 lexical proposals, 9 potential ASR duplicate suppressions grounded in native original Groq+updated CC, 76 opening/ending song mis-ASR word suppressions; full independent correction-integrated Pass2 and real Spring READY still open.",
+  "latestOwnerContinuation": "Corrected duplicated actor phrase at 1685–1691 (old 1687 lexical replacement superseded by group suppression 1686-1688; preserve native 1685/1689/1691), added source-English-dub grounded Geto-kun, Sonoda-san, 'in kanji' single-index drafts and Geto-kun/Haibara/Jujutsu High School's variable-index text proposals. All lexical decisions still Pass1 provisional, no independent Pass2/READY or new word clocks. No highlight render.",
   "pass1VariableLengthActorReconciliations": [
+    {
+      "rawIndexStart": 507,
+      "rawIndexEnd": 508,
+      "originalRawTokens": [
+        "gay",
+        "tall?"
+      ],
+      "immutableEnvelopeSeconds": [
+        345.16,
+        345.72
+      ],
+      "pass1CandidateEffectiveText": "Geto-kun?",
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "sourceEvidence": {
+        "rawSourceIssue": 6081,
+        "originalDubGroqIssue": 5958,
+        "independentDecoderActorText": "Are you Gato?",
+        "downloadedCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+        "captionDubPhrase": "Are you Geto-kun?",
+        "interpretation": "One canonical proper vocative missegmented into two phonetic original WhisperX tokens; original English Groq Gato and exact source English CC Geto-kun support the person/utterance, but cannot invent separated word timestamps."
+      },
+      "pass1Disposition": "PROVISIONAL_VARIABLE_INDEX_ACTOR_NAME_AND_SCHOOL_REPAIR_REQUIRE_INDEPENDENT_PASS2",
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "nativeClockStatus": "P05_MERGED_NATIVE_ENVELOPE_ONLY",
+      "noSyntheticWordTimings": true
+    },
+    {
+      "rawIndexStart": 533,
+      "rawIndexEnd": 534,
+      "originalRawTokens": [
+        "Hi,",
+        "Barra."
+      ],
+      "immutableEnvelopeSeconds": [
+        356.709,
+        357.43
+      ],
+      "pass1CandidateEffectiveText": "Haibara.",
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "sourceEvidence": {
+        "rawSourceIssue": 6081,
+        "originalDubGroqIssue": 5958,
+        "independentDecoderActorText": "Oh? Hi, Bara.",
+        "downloadedCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+        "captionDubPhrase": "Oh? Haibara...",
+        "interpretation": "Haibara character's name phonemically split by raw/Groq; source dubbed CC and character identity resolve one proper name. Preserve full two-original-index envelope; no synthetic internal phoneme clock."
+      },
+      "pass1Disposition": "PROVISIONAL_VARIABLE_INDEX_ACTOR_NAME_AND_SCHOOL_REPAIR_REQUIRE_INDEPENDENT_PASS2",
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "nativeClockStatus": "P05_MERGED_NATIVE_ENVELOPE_ONLY",
+      "noSyntheticWordTimings": true
+    },
+    {
+      "rawIndexStart": 684,
+      "rawIndexEnd": 684,
+      "originalRawTokens": [
+        "Jiu-School's"
+      ],
+      "immutableEnvelopeSeconds": [
+        417.228,
+        418.008
+      ],
+      "pass1CandidateEffectiveText": "Jujutsu High School's",
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "sourceEvidence": {
+        "rawSourceIssue": 6081,
+        "originalDubGroqIssue": 5958,
+        "independentDecoderActorText": "I don't get along with Jujutsu High School's policies",
+        "downloadedCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+        "captionDubPhrase": "I don't get along with Jujutsu High's policies.",
+        "interpretation": "Original Groq decodes complete school name; raw compressed phrase phonetic Jiu-School's. Source English CC abbreviates by omitting School's, a dialect/CC-vs-actor difference; choose original-dub Groq as lexical witness provisionally. No per-inserted-word clocks."
+      },
+      "pass1Disposition": "PROVISIONAL_VARIABLE_INDEX_ACTOR_NAME_AND_SCHOOL_REPAIR_REQUIRE_INDEPENDENT_PASS2",
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "nativeClockStatus": "P05_MERGED_NATIVE_ENVELOPE_ONLY",
+      "noSyntheticWordTimings": true
+    },
     {
       "rawIndexStart": 1509,
       "rawIndexEnd": 1511,
@@ -3060,6 +3186,57 @@
       "originalDubGroqIssue": 5958,
       "originalEnglishDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "originalWhisperXContextIssue": 6081,
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "noSyntheticWordClocks": true
+    },
+    {
+      "wordIndex": 1686,
+      "originalRawText": "Just",
+      "immutableOriginalWordClock": [
+        918.15,
+        918.29
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_OVERLAPPING_DUPLICATE_ASR_SOURCE_ACTOR_PHRASE_SUPPRESSION_PASS2_REQUIRED",
+      "reason": "Raw 1685-1691 repeats 'only Just Jiu-Zutsu only Jujutsu Sorceres. sorcerers.' while same-source English Groq and new English dub CC each identify single 'only jujutsu sorcerers.' Keep index1685 'only', index1689 'Jujutsu', index1691 'sorcerers'; already suppress duplicate index1690; suppress indices1686–1688 to avoid two visible captions for one actor phrase.",
+      "originalDubGroqIssue": 5958,
+      "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "noSyntheticWordClocks": true
+    },
+    {
+      "wordIndex": 1687,
+      "originalRawText": "Jiu-Zutsu",
+      "immutableOriginalWordClock": [
+        918.279,
+        918.799
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_OVERLAPPING_DUPLICATE_ASR_SOURCE_ACTOR_PHRASE_SUPPRESSION_PASS2_REQUIRED",
+      "reason": "Raw 1685-1691 repeats 'only Just Jiu-Zutsu only Jujutsu Sorceres. sorcerers.' while same-source English Groq and new English dub CC each identify single 'only jujutsu sorcerers.' Keep index1685 'only', index1689 'Jujutsu', index1691 'sorcerers'; already suppress duplicate index1690; suppress indices1686–1688 to avoid two visible captions for one actor phrase.",
+      "originalDubGroqIssue": 5958,
+      "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "noSyntheticWordClocks": true
+    },
+    {
+      "wordIndex": 1688,
+      "originalRawText": "only",
+      "immutableOriginalWordClock": [
+        918.31,
+        918.41
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_OVERLAPPING_DUPLICATE_ASR_SOURCE_ACTOR_PHRASE_SUPPRESSION_PASS2_REQUIRED",
+      "reason": "Raw 1685-1691 repeats 'only Just Jiu-Zutsu only Jujutsu Sorceres. sorcerers.' while same-source English Groq and new English dub CC each identify single 'only jujutsu sorcerers.' Keep index1685 'only', index1689 'Jujutsu', index1691 'sorcerers'; already suppress duplicate index1690; suppress indices1686–1688 to avoid two visible captions for one actor phrase.",
+      "originalDubGroqIssue": 5958,
+      "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "pass2IndependentApproval": false,
       "springPersisted": false,
       "noSyntheticWordClocks": true
