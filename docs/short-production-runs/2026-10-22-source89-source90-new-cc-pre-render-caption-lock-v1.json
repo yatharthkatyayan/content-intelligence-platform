@@ -1785,14 +1785,35 @@
       "villageOverlapSpeakerAcousticWordClocksStillOpen": true,
       "h02LongMegumisProbeIssue": 6380,
       "h02LongMeProbeIssue": 6381,
-      "h02ProbeResultStateAtWrite": "QUEUED_OR_PROCESSING_NOT_ACOUSTICALLY_ACCEPTED",
+      "h02ProbeResultStateAtWrite": "BOTH_HTTP200_ME_CAPTION_END_CORRECTION_STAGED_MEGUMI_ONSET_UNRESOLVED",
       "h02OriginalDubGroqIssue": 5958,
       "h02OriginalWordIndexes": [
         2376,
         2482
       ],
-      "h02P03IndexedClocksMustRemainImmutable": true
-    }
+      "h02P03IndexedClocksMustRemainImmutable": true,
+      "h02LongMegumisModelClock": [
+        1242.455,
+        1242.935
+      ],
+      "h02LongMegumisRawClock": [
+        1241.228,
+        1242.929
+      ],
+      "h02LongMegumisGroqClock": [
+        1241.89,
+        1242.99
+      ],
+      "h02LongMegumisActorOnsetApproved": false,
+      "h02LongMeModelEndSeconds": 1284.993,
+      "h02LongMeSecondModelEndSeconds": 1284.994,
+      "h02LongMeCaptionEndAudioApprovedSeconds": 1284.994,
+      "h02CaptionOnlyClockOverrideR3Stage": "docs/transcript-verification/source-90-e05-h02-original-actor-329-word-p05-me-caption-end-source-audio-corrected-stage-r3-2026-10-22.json"
+    },
+    "latestSelectedH02P05OriginalDubMeClockCorrectedStageR3": "docs/transcript-verification/source-90-e05-h02-original-actor-329-word-p05-me-caption-end-source-audio-corrected-stage-r3-2026-10-22.json",
+    "latestSelectedH02P05OriginalDubMeClockCorrectedIndex": 2482,
+    "latestSelectedH02P05OriginalDubMeCaptionEnd": 1284.994,
+    "latestSelectedH02P05OriginalDubMeRawEnd": 1286.307
   },
   "releaseRules": {
     "preserveOriginalVideos": true,
@@ -1834,12 +1855,13 @@
       "docs/transcript-verification/source-89-e04-h03-honored-one-two-model-source-dub-clock-adjudication-2026-10-22.json",
       "docs/transcript-verification/source-90-e05-p03-r3-accepted-2555-effective-actor-word-native-caption-master-2026-10-22.json",
       "docs/transcript-verification/source-90-e05-h01-h03-spring-r3-verified-695-native-actor-caption-stage-no-render-2026-10-22.json",
-      "docs/transcript-verification/source-90-e05-h03-original-actor-147-word-p05-feel-caption-clock-corrected-stage-r3-2026-10-22.json"
+      "docs/transcript-verification/source-90-e05-h03-original-actor-147-word-p05-feel-caption-clock-corrected-stage-r3-2026-10-22.json",
+      "docs/transcript-verification/source-90-e05-h02-original-actor-329-word-p05-me-caption-end-source-audio-corrected-stage-r3-2026-10-22.json"
     ],
     "userRequestedNoRender": true,
     "renderAllowed": false
   },
-  "lastCaptionContinuation": "2026-10-22 E05 Spring r3 independently READY #6367/#6369, immutable r3 2555-word episode master and 695-word selected stage; E05 H03 P05 'feel.' approved audio-backed end 630.747 kept as separate immutable overlay; E04 429 positive valid fully PLAY_SOURCE staged source words; E04 You're onset disputed despite 2 low-confidence identical alignments #6360/#6378; P05 overall OPEN; no renders/archives/YouTube. E04 selected 414/414 indexed actor lexemes exact Spring P03 accepted (0 mismatches); E05 source-village retry #6379 HTTP200 only primary speaker decoded; H02 audio probes #6380 #6381 open as of update.",
+  "lastCaptionContinuation": "2026-10-22 both E04/E05 Spring P03 READY, E05 r3 fingerprint 9bb3416... E04 414/414 staged original indexed P03 words plus 15 source supplementary, E05 695/695 r3 lexical and source clock matches. Two E05 selected-scene P05 spoken-word end overrides backed by original dub models: H03 feel 630.747 #5958/#6349; H02 me 1284.994 #6348/#6381. E05 H02 Megumi onset #6380/#5958 disagreement remains; village multi-speaker #6379 excluded overlapped actor. E04 You're #6360/#6378 and earth phrase display remain P05 open. NO highlight render, archives, publication, or MP4 modification.",
   "latestCaptionContinuation20261022": {
     "scope": "E04 E05 caption-only readiness; NO highlights/render/archives/YouTube",
     "episode4SelectedStaged": {
@@ -1859,6 +1881,7 @@
     "renderAllowed": false,
     "episode5SelectedH03P05ValidatedActorFeelEndOverride": "docs/transcript-verification/source-90-e05-h03-original-actor-147-word-p05-feel-caption-clock-corrected-stage-r3-2026-10-22.json",
     "episode4IndexedCaptionLexicalP03ParityVerified": 414,
-    "episode4IndexedCaptionLexicalP03Mismatches": 0
+    "episode4IndexedCaptionLexicalP03Mismatches": 0,
+    "episode5SelectedH02P05ValidatedActorMeEndOverride": "docs/transcript-verification/source-90-e05-h02-original-actor-329-word-p05-me-caption-end-source-audio-corrected-stage-r3-2026-10-22.json"
   }
 }
