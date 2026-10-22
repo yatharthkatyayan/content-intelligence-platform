@@ -1,7 +1,7 @@
 {
   "schema": "JJK_E04_E05_FIVE_HIGH_RISK_NARROW_CC_DUB_SOURCE_WINDOWS_V1",
   "date": "2026-10-22",
-  "status": "FIVE_DISTINCT_READ_ONLY_AUDIO_CONTROLS_SUBMITTED_NO_P03_OR_VIDEO_MUTATION",
+  "status": "ALL_FIVE_TERMINAL_4_HTTP200_1_HTTP500_ONLY_2_LOW_SCORE_NEW_CLOCK_CANDIDATES",
   "userScope": "Caption repair only; no Highlights, rendering or YouTube work",
   "goal": "Test whether narrowing 20–30-second CC-conditioned WhisperX alignments to individual complete original-dub dialogue cues materially improves score for still-unclocked CC tokens.",
   "evidenceBasis": "Final 93 original windows closed and 3 retries successful; 45 E04 and 47 E05 HTTP200 controlled source-audio word-alignment outputs, one existing native fallback. Existing source native clocks preserved.",
@@ -32,7 +32,13 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "controlIssue": 6239,
       "controlUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6239",
-      "currentStatus": "SUBMITTED_PENDING_TERMINAL_RESULT"
+      "currentStatus": "HTTP500_WORKER_ERROR",
+      "terminalHttpStatus": null,
+      "terminalScoredWords": 0,
+      "terminalRejectedWords": 0,
+      "newAudioTimedCcOnlyCandidates": 0,
+      "terminalError": "{\"endpoint\": \"http://media-worker:8090/api/v1/media/local-episode/dub-transcript/local-s02-cc-force-align\", \"httpStatus\": 500, \"body\": {\"rawResponse\": \"Internal Server Error\"}}",
+      "finalEvidencePath": "docs/transcript-verification/source-89-90-five-narrow-cc-audio-terminal-review-2026-10-22.json"
     },
     {
       "episode": 4,
@@ -52,7 +58,13 @@
       "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
       "controlIssue": 6240,
       "controlUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6240",
-      "currentStatus": "SUBMITTED_PENDING_TERMINAL_RESULT"
+      "currentStatus": "HTTP200_ACOUSTIC_REVIEW_ONLY",
+      "terminalHttpStatus": 200,
+      "terminalScoredWords": 4,
+      "terminalRejectedWords": 6,
+      "newAudioTimedCcOnlyCandidates": 0,
+      "terminalError": null,
+      "finalEvidencePath": "docs/transcript-verification/source-89-90-five-narrow-cc-audio-terminal-review-2026-10-22.json"
     },
     {
       "episode": 5,
@@ -72,7 +84,13 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "controlIssue": 6241,
       "controlUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6241",
-      "currentStatus": "SUBMITTED_PENDING_TERMINAL_RESULT"
+      "currentStatus": "HTTP200_ACOUSTIC_REVIEW_ONLY",
+      "terminalHttpStatus": 200,
+      "terminalScoredWords": 9,
+      "terminalRejectedWords": 8,
+      "newAudioTimedCcOnlyCandidates": 1,
+      "terminalError": null,
+      "finalEvidencePath": "docs/transcript-verification/source-89-90-five-narrow-cc-audio-terminal-review-2026-10-22.json"
     },
     {
       "episode": 5,
@@ -92,7 +110,13 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "controlIssue": 6242,
       "controlUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6242",
-      "currentStatus": "SUBMITTED_PENDING_TERMINAL_RESULT"
+      "currentStatus": "HTTP200_ACOUSTIC_REVIEW_ONLY",
+      "terminalHttpStatus": 200,
+      "terminalScoredWords": 6,
+      "terminalRejectedWords": 9,
+      "newAudioTimedCcOnlyCandidates": 0,
+      "terminalError": null,
+      "finalEvidencePath": "docs/transcript-verification/source-89-90-five-narrow-cc-audio-terminal-review-2026-10-22.json"
     },
     {
       "episode": 5,
@@ -112,9 +136,18 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "controlIssue": 6243,
       "controlUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6243",
-      "currentStatus": "SUBMITTED_PENDING_TERMINAL_RESULT"
+      "currentStatus": "HTTP200_ACOUSTIC_REVIEW_ONLY",
+      "terminalHttpStatus": 200,
+      "terminalScoredWords": 7,
+      "terminalRejectedWords": 8,
+      "newAudioTimedCcOnlyCandidates": 1,
+      "terminalError": null,
+      "finalEvidencePath": "docs/transcript-verification/source-89-90-five-narrow-cc-audio-terminal-review-2026-10-22.json"
     }
   ],
   "acceptance": "Do not treat new forced-aligner score as lexical proof, original native index rewrite or production-ready caption. Compare outcomes with original 47/45 source-audio controls; a tiny window may return zero or skipped cues. Preserve failures instead of synthetic clocks.",
-  "submittedUtc": "2026-10-22T10:43:24.073Z"
+  "submittedUtc": "2026-10-22T10:43:24.073Z",
+  "terminalSnapshotUtc": "2026-10-22T10:52:40.748Z",
+  "terminalEvidenceFile": "docs/transcript-verification/source-89-90-five-narrow-cc-audio-terminal-review-2026-10-22.json",
+  "criticalConclusion": "Narrow acoustic windows did not materially close missing word timing; 2 low-confidence 0.491/0.497 new candidates are review-only, punctuation-only score is not a spoken word. Never repeat identical alignments to force fabricated clocks."
 }
