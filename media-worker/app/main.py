@@ -9064,6 +9064,25 @@ def sendai_recap_series_archive():
 # Preview-only route: native dub/SFX stay in the approved master, H264 copied.
 # Owner-only native-score quiet-pause cleanup for the ORIGINAL approved H05 r2.
 # Unlike the separately rendered ROOMLOST tests, this NEVER adds phonk music.
+# Owner-approved experiment: original H05 r2 ONLY. Mute the entire native
+# audio stream when the verified English-dub dialogue is absent. Not for
+# ROOMLOST edits and not a generic style default.
+@app.post("/api/v1/media/highlight/h05-original-r2-dialogue-only-review")
+def render_original_h05_r2_dialogue_only_review():
+    from .highlight_h05_dialogue_only_review import render_original_r2_dialogue_only
+    try:
+        return render_original_r2_dialogue_only(MEDIA_ROOT)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except (OSError, subprocess.SubprocessError) as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"H05 original r2 strict dialogue gate failed: {type(error).__name__}",
+        ) from error
+
+
 @app.post("/api/v1/media/highlight/h05-original-r2-native-score-quiet-gap-cleanup")
 def render_original_h05_r2_native_quiet_gap_cleanup():
     from .highlight_h05_native_score_cleanup import run_original_h05_r2_cleanup
