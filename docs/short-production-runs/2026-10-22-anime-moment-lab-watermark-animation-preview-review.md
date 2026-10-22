@@ -76,3 +76,18 @@ Owner instructed continuing execution and rendering four MP4s **on the Windows h
 - Submitted the explicit no-args local action [#6357](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6357) `media.aml-watermark-previews.render` with idempotency key `aml-watermark-local-4x10s-render-20261022-r1`.
 - At the first queue check issue #6357 was OPEN/0 comments: normal control-agent main loop was already processing existing E05 source90 original-dub `medium.en` control [#6348](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6348), with further pre-existing caption diagnostics #6349 queued ahead. Priority-channel heartbeat [#6358](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6358) responded LISTENING, confirming agent availability but **not** completion of this regular render request.
 - **Do not interrupt/restart the ongoing caption job merely to promote preview priority.** Maintain single-writer caption-work integrity and poll the durable #6357 queue record. Only report physical Windows previews after its terminal HTTP200 result and hashes. File Explorer destination expected `generated/videos/aml-watermark-previews/` under the host project data generated bind mount.
+
+## ✅ Actual Windows local media render completed — owner playback files READY
+
+The wait behind E05 original-dub controls #6348 and #6349 ended normally; no captions were canceled or manually preempted. The long-running normal control action [#6357](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6357) processed and returned **terminal HTTP200**, `status=COMPLETED`, `reusedExisting=false` from the deployed Windows media worker. Its actual render wrote **four real MP4s** to **`generated/videos/aml-watermark-previews/`** on the Windows-bound media volume. The worker itself ran FFmpeg and FFprobe on each output and read back SHA256 of the resulting on-disk bytes. 720×720 H264, 24 fps, 10 sec each; watermark starts 5.0s and ends before 7.0s; all silent, no source-episode edits.
+
+| Saved MP4 filename in Windows host folder | Effect | Bytes | FFprobe duration | Worker-computed SHA256 |
+|---|---|---:|---:|---|
+| `01-soft-fade-scale-10s.mp4` | Soft Fade + Scale | 56603 | 10 s | `95a44b1f42973ae38d8e56175c345f94c0814f57e8c3a5df5dbc710605a6bdc6` |
+| `02-slide-fade-10s.mp4` | Smooth Slide + Fade | 57894 | 10 s | `f496e6ae0a2b5e1c9b0c1c8f03aa15cf41704fecf8de1ed3e0b08481aa4182ac` |
+| `03-energy-pop-10s.mp4` | Electric Pop | 73293 | 10 s | `657b968ee891e3f0bfd7e4b23db382faed9b163faae7373dfc5bb4cb9d7153cf` |
+| `04-glitch-shift-10s.mp4` | Glitch Shift | 59052 | 10 s | `df36a3d950563aec6a7a4e3cefbbc55af0f0aa509eb9cf8787da80d88c84ef27` |
+
+Input asset SHA256 `11c463a72ee37f18143f65547d7fd3ad122459c5cad97ba16c645d7f4892ca1e`; emitted manifest `generated/videos/aml-watermark-previews/aml-watermark-preview-manifest.json`. This is **the actual Windows local media worker output**, not the earlier ChatGPT sandbox MP4s. Intended Windows Explorer access: navigate to the project's configured `generated` bind-mount location and open `videos\\aml-watermark-previews`; exact drive-letter/root is environment-dependent and not invented. Old Highlights, Recaps, memes, their watermark and files are unchanged; no YouTube writes.
+
+An additional independent idempotent host recheck was requested as [#6361](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6361), but was queued behind the pre-existing source89 E04 caption controls #6359/#6360. It **must not** be described as completed until a real receipt arrives. This optional extra confirmation is not required for the completed render's actual HTTP200/FFprobe/SHA receipt.
