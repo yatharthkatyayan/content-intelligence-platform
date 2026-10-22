@@ -14,11 +14,11 @@
   "acousticallyScoredTokens": 1865,
   "matchedToOriginalCCTokens": 1863,
   "originalNativeMappedRetained": 1612,
-  "newCcOnlyAcousticCandidates": 251,
+  "newCcOnlyAcousticCandidates": 253,
   "newAtLeastScore085": 34,
   "newScore065To084": 91,
-  "newScoreBelow065": 126,
-  "remainingCcOnlyWithoutScoredCandidate": 373,
+  "newScoreBelow065": 128,
+  "remainingCcOnlyWithoutScoredCandidate": 371,
   "approvalStatus": "REVIEW_ONLY_DO_NOT_PROMOTE_TO_SPRING_OR_RENDERER",
   "reviewFlags": [
     {
@@ -584,6 +584,25 @@
       "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "lexicalStatus": "REQUIRES_INDEPENDENT_SOURCE_DUB_CORROBORATION",
       "nativeClockStatus": "SCORED_ACOUSTIC_CANDIDATE_NOT_RENDERER_APPROVED"
+    },
+    {
+      "issue": 6241,
+      "cueIndex": 70,
+      "wordInCueIndex": 6,
+      "ccWord": "going",
+      "acousticStartSeconds": 319.203,
+      "acousticEndSeconds": 319.383,
+      "acousticScore": 0.491,
+      "originalStatus": "CC_CUE_ONLY_NATIVE_ALIGNMENT_NEEDED",
+      "originalRawWordIndex": null,
+      "ccCueStartSeconds": 318.2,
+      "ccCueEndSeconds": 321.79,
+      "provenanceControlIssue": 6241,
+      "sourceAudioFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "lexicalStatus": "SOURCE_CC_AUDIO_SCORER_BELOW_065_LEXICAL_NOT_APPROVED",
+      "nativeClockStatus": "SCORED_ACOUSTIC_CANDIDATE_NOT_RENDERER_APPROVED",
+      "reviewFlag": "VERY_LOW_ACOUSTIC_SCORE_NO_P05_PROMOTION"
     },
     {
       "issue": 6186,
@@ -3952,6 +3971,25 @@
       "nativeClockStatus": "SCORED_ACOUSTIC_CANDIDATE_NOT_RENDERER_APPROVED"
     },
     {
+      "issue": 6243,
+      "cueIndex": 349,
+      "wordInCueIndex": 0,
+      "ccWord": "I",
+      "acousticStartSeconds": 1233.254,
+      "acousticEndSeconds": 1233.294,
+      "acousticScore": 0.497,
+      "originalStatus": "CC_CUE_ONLY_NATIVE_ALIGNMENT_NEEDED",
+      "originalRawWordIndex": null,
+      "ccCueStartSeconds": 1232.15,
+      "ccCueEndSeconds": 1235.04,
+      "provenanceControlIssue": 6243,
+      "sourceAudioFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "lexicalStatus": "SOURCE_CC_AUDIO_SCORER_BELOW_065_LEXICAL_NOT_APPROVED",
+      "nativeClockStatus": "SCORED_ACOUSTIC_CANDIDATE_NOT_RENDERER_APPROVED",
+      "reviewFlag": "VERY_LOW_ACOUSTIC_SCORE_NO_P05_PROMOTION"
+    },
+    {
       "issue": 6224,
       "cueIndex": 350,
       "wordInCueIndex": 3,
@@ -4546,7 +4584,7 @@
       "nativeClockStatus": "SCORED_ACOUSTIC_CANDIDATE_NOT_RENDERER_APPROVED"
     }
   ],
-  "lastExpandedUTC": "2026-10-22T10:31:15.083Z",
+  "lastExpandedUTC": "2026-10-22T10:54:57.614Z",
   "uniqueMatchedOriginalCCTokens": 1863,
   "duplicateOverlappingControlTokenAppearances": 0,
   "unmappedAcousticTokens": [
@@ -4582,5 +4620,30 @@
   },
   "remainingUnscoredCcOnlyExcludingThisNonSpeechDocument": 351,
   "importantOverlap": "Village 789-801 has concurrent speaker cues and rejected original-granddaughter phonemes. Do not force monotonic single-speaker alignment to claim full dialogue; preserve per-cue clocks and unresolved actor evidence.",
-  "sweepCompletion": "All 47 originally queued E05 audio alignment controls terminal; lexical speech, overlap and per-word timing approvals still separate."
+  "sweepCompletion": "All 47 originally queued E05 audio alignment controls terminal; lexical speech, overlap and per-word timing approvals still separate.",
+  "terminalNarrowProbeSupplement": {
+    "issueIds": [
+      6239,
+      6240,
+      6241,
+      6242,
+      6243
+    ],
+    "evidenceFile": "docs/transcript-verification/source-89-90-five-narrow-cc-audio-terminal-review-2026-10-22.json",
+    "newlyScoredOnlyAtLowConfidence": [
+      {
+        "issue": 6241,
+        "word": "going",
+        "score": 0.491,
+        "cue": 70
+      },
+      {
+        "issue": 6243,
+        "word": "I",
+        "score": 0.497,
+        "cue": 349
+      }
+    ],
+    "qualityGate": "New candidates score below 0.65. Do NOT promote into P03 VERIFIED or P05 renderer. Original fixed count 1,940 remains untouched."
+  }
 }
