@@ -2947,7 +2947,7 @@
     "note": "Working original-dub+same-version CC lexical repairs; 0..2646 full Pass1/independent Pass2, missed actual dialogue, Spring READY remain UNFINISHED."
   },
   "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
-  "latestOwnerContinuation": "Corrected duplicated actor phrase at 1685–1691 (old 1687 lexical replacement superseded by group suppression 1686-1688; preserve native 1685/1689/1691), added source-English-dub grounded Geto-kun, Sonoda-san, 'in kanji' single-index drafts and Geto-kun/Haibara/Jujutsu High School's variable-index text proposals. All lexical decisions still Pass1 provisional, no independent Pass2/READY or new word clocks. No highlight render.",
+  "latestOwnerContinuation": "E05 CC report cues229-230 (61 CC words) independently classified on actual source proxy frames #6308 as WRITTEN JAPANESE DOCUMENT TRANSLATION not audible English-dub actor. Prevent false caption omissions or synthetic actor timestamps. Current Pass1 67 single, 12 duplicate, 76 Japanese OST, 4 variable-index candidates; 2647 correction-integrated index draft exists; independent source actor Pass2 and Spring READY still required. No render.",
   "pass1VariableLengthActorReconciliations": [
     {
       "rawIndexStart": 507,
@@ -3463,5 +3463,49 @@
     "videoRerenderInitiated": false,
     "provenance": "Original raw speaker/transcript hypotheses and existing decoded original source proxy #6017/#6018, original English Groq #5958, replacement CC #6067–#6069; no direct new acoustic audition",
     "note": "Non-actor music and credits are not original dubbed character dialogue. This is first-pass proposed exclusion, not a Spring P03 verified suppression."
+  },
+  "pass1OnscreenOnlyCcCueClassifications": {
+    "reviewDate": "2026-10-22",
+    "sourceContentId": 90,
+    "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+    "reportEnglishDubCaptionSource": "generated/cc/jjk/S02/05.srt",
+    "reportCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+    "visualEvidenceIssue": 6308,
+    "visualArtifact": "anime-analysis-3143d1665a2561b2-7c80c32d4d.mp4",
+    "sampleTimesSeconds": [
+      841.987,
+      844.135,
+      847.638
+    ],
+    "sampleEvidence": "Actual anime proxy frames show printed Japanese investigation report held by character, with camera slowly tightening on report text, not an actor talking. Original English dub full Groq #5958 and original WhisperX source #6081 have no corresponding English actor speech during 842.86-847.57.",
+    "ccCues": [
+      {
+        "cueIndex": 229,
+        "startTimeSeconds": 842.86,
+        "endTimeSeconds": 845.19,
+        "ccWordCount": 37,
+        "classification": "VERIFIED_ONSCREEN_WRITTEN_REPORT_TRANSLATION_NOT_SPOKEN_ENGLISH_DUB_ACTOR",
+        "mustExcludeFromDubVoiceCaptionWords": true
+      },
+      {
+        "cueIndex": 230,
+        "startTimeSeconds": 845.19,
+        "endTimeSeconds": 847.57,
+        "ccWordCount": 24,
+        "classification": "VERIFIED_ONSCREEN_WRITTEN_REPORT_TRANSLATION_NOT_SPOKEN_ENGLISH_DUB_ACTOR",
+        "mustExcludeFromDubVoiceCaptionWords": true
+      }
+    ],
+    "confirmedNonActorCcWords": 61,
+    "neighborCue231": {
+      "startTimeSeconds": 847.57,
+      "endTimeSeconds": 850.95,
+      "text": "...sentenced to death.",
+      "classification": "SCREEN_TEXT_LIKELY_BUT_MORE_FRAME_EVIDENCE_NEEDED"
+    },
+    "doNotConvertCcCueProvisionalClocksToSourceWordClocks": true,
+    "originalDubP03LexicalActorReviewUnaffected": true,
+    "fullEpisodeP03Pass2Complete": false,
+    "noHighlightsRender": true
   }
 }
