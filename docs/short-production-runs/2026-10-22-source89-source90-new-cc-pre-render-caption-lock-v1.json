@@ -3,7 +3,7 @@
   "createdAt": "2026-10-22",
   "instruction": "Prepare source-grounded English-dub source captions for both episodes and future E04 original selected four Highlights. DO NOT render, queue, replace, archive, publish or mark captions approved until full lexical and native word clock validation.",
   "branch": "feature/engagement-bait-cross-episode-render",
-  "status": "E04_429_WORDS_FOUR_SELECTED_SCENES_STATIC_QA_PASS_P05_OPEN_E05_R3_SPRING_READY_2555_WORDS_695_SELECTED_SCENE_R3_EXACT_WORD_CLOCK_MATCH_P05_OPEN_NO_RENDER",
+  "status": "E04_FOUR_STAGE_RENDERER_CANDIDATE_INPUTS_429_WORDS_E05_THREE_R3_RENDERER_WORD_BANKS_695_WORDS_AND_ORIGINAL_AUDIO_CUTS_PROVISIONAL_252P15_SECONDS_P05_LOCKED_NO_RENDER",
   "renderAllowed": false,
   "sourceIsAuthoritative": true,
   "referenceCcIsAuditedButNotNativeWordClockAuthority": true,
@@ -1832,20 +1832,21 @@
     "Only after explicit later owner instruction may new Highlights rendering be considered"
   ],
   "liveReadOnlyVerification": {
-    "controlAgentIssue": 6275,
+    "controlAgentIssue": 6382,
     "status": "IDLE",
-    "deployedSha": "c20132b0285701fa3478c4ce188c8fad4ec0497d",
+    "deployedSha": "fa273ea7ff58cb5564633c8bcd2da405801077d7",
     "episode4Issue": 6273,
     "episode4Spring": "READY",
     "episode4AmbiguousSpans": 0,
-    "episode5Issue": 6274,
-    "episode5Result": "HTTP404_NO_FULL_EPISODE_VERIFICATION",
+    "episode5Issue": 6369,
+    "episode5Result": "READY_ZERO_AMBIGUOUS_INDEPENDENT_GET",
+    "episode5SpringVerifiedTranscriptFingerprint": "9bb3416cd8813abda5c32b154a83374c3c5bb3263eb48520066838c5ef040eae",
     "noMutatingProductionActions": true
   },
   "currentCaptionPreparation20261022": {
     "version": "E04-E05-20261022-BOTH-P03-READY-E05-R3-STAGED-P05-OPEN",
     "episode4Status": "P03_READY_0_AMBIGUOUS_FOUR_SELECTED_SCENES_429_WORDS_414_INDEXED_PLUS_15_UNINDEXED_VALID_POSITIVE_CLOCKS_ALL_IN_PLAY_SOURCE_P05_ACOUSTIC_GATE_OPEN",
-    "episode5Status": "P03_R3_READY_ZERO_AMBIGUITY_SPRING_6367_6369_2555_FULL_EPISODE_ACTOR_WORDS_695_SELECTED_SCENES_R3_TEXT_AND_NATIVE_CLOCK_EXACT_P05_GATES_OPEN",
+    "episode5Status": "P03_R3_READY_2555_EFFECTIVE_NATIVE_ORIGINAL_ACTOR_WORDS_THREE_RENDERER_WORD_BANKS_695_SELECTED_0_NEW_PARTIAL_INDEX_SOURCE_AUDIO_CUTS_AUDIO_END_OVERRIDES_P05_GATES_OPEN",
     "newArtifacts": [
       "docs/transcript-verification/source-90-p03-pass2-complete-2647-index-contextual-review-2026-10-22.json",
       "docs/transcript-verification/source-90-p03-two-pass-source-original-english-dub-verification-submission-prepared-2026-10-22.json",
@@ -1856,12 +1857,18 @@
       "docs/transcript-verification/source-90-e05-p03-r3-accepted-2555-effective-actor-word-native-caption-master-2026-10-22.json",
       "docs/transcript-verification/source-90-e05-h01-h03-spring-r3-verified-695-native-actor-caption-stage-no-render-2026-10-22.json",
       "docs/transcript-verification/source-90-e05-h03-original-actor-147-word-p05-feel-caption-clock-corrected-stage-r3-2026-10-22.json",
-      "docs/transcript-verification/source-90-e05-h02-original-actor-329-word-p05-me-caption-end-source-audio-corrected-stage-r3-2026-10-22.json"
+      "docs/transcript-verification/source-90-e05-h02-original-actor-329-word-p05-me-caption-end-source-audio-corrected-stage-r3-2026-10-22.json",
+      "docs/short-production-runs/2026-10-22-jjk-s02e04-e05-seven-highlights-caption-video-generation-preflight-v1.json",
+      "docs/short-production-runs/2026-10-22-source90-e05-three-highlights-natural-audio-cut-boundary-candidates-no-render-v1.json",
+      "docs/short-production-runs/2026-10-22-source90-e05-h02-first-word-natural-audio-boundary-generation-prep-v1.json",
+      "docs/short-production-runs/2026-10-22-source90-e05-h01-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "docs/short-production-runs/2026-10-22-source90-e05-h02-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "docs/short-production-runs/2026-10-22-source90-e05-h03-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json"
     ],
     "userRequestedNoRender": true,
     "renderAllowed": false
   },
-  "lastCaptionContinuation": "2026-10-22 both E04/E05 Spring P03 READY, E05 r3 fingerprint 9bb3416... E04 414/414 staged original indexed P03 words plus 15 source supplementary, E05 695/695 r3 lexical and source clock matches. Two E05 selected-scene P05 spoken-word end overrides backed by original dub models: H03 feel 630.747 #5958/#6349; H02 me 1284.994 #6348/#6381. E05 H02 Megumi onset #6380/#5958 disagreement remains; village multi-speaker #6379 excluded overlapped actor. E04 You're #6360/#6378 and earth phrase display remain P05 open. NO highlight render, archives, publication, or MP4 modification.",
+  "lastCaptionContinuation": "2026-10-22 video-generation preparation: 7 caption source sets staged (E04 429, E05 695), E05 source-audio no-narrator editorial cut candidates 84.9/106.7/60.55s, H02 first actor You're source window start moved 1175→1174.65 to avoid clipping, H02 me/H03 feel audio-backed P05 end overrides preserved. Live Windows agent IDLE deployed fa273ea... #6382. Source lexeme and index structural QA passes; precise E04 You're, E05 Megumi onset, E04 Honored earth visual phrase hold, E05 final shot visual/editorial and highres Glitch Shift watermark production integration still NOT approved. renderAllowed false. No videos, archives or YouTube changed.",
   "latestCaptionContinuation20261022": {
     "scope": "E04 E05 caption-only readiness; NO highlights/render/archives/YouTube",
     "episode4SelectedStaged": {
@@ -1883,5 +1890,45 @@
     "episode4IndexedCaptionLexicalP03ParityVerified": 414,
     "episode4IndexedCaptionLexicalP03Mismatches": 0,
     "episode5SelectedH02P05ValidatedActorMeEndOverride": "docs/transcript-verification/source-90-e05-h02-original-actor-329-word-p05-me-caption-end-source-audio-corrected-stage-r3-2026-10-22.json"
+  },
+  "videoGenerationPreparation20261022": {
+    "currentScope": "Prepare seven Episode4/5 caption+story candidates for future local Windows video generation only; do not start render, overwrite old videos, publish, or archive",
+    "sevenHighlightPreflight": "docs/short-production-runs/2026-10-22-jjk-s02e04-e05-seven-highlights-caption-video-generation-preflight-v1.json",
+    "episode5OriginalActorNarrationFreeShotBoundaryCandidates": "docs/short-production-runs/2026-10-22-source90-e05-three-highlights-natural-audio-cut-boundary-candidates-no-render-v1.json",
+    "episode5H02SafeFirstActorUtteranceBoundary": "docs/short-production-runs/2026-10-22-source90-e05-h02-first-word-natural-audio-boundary-generation-prep-v1.json",
+    "episode5RendererCompatibleWordBankFiles": [
+      "docs/short-production-runs/2026-10-22-source90-e05-h01-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "docs/short-production-runs/2026-10-22-source90-e05-h02-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "docs/short-production-runs/2026-10-22-source90-e05-h03-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json"
+    ],
+    "episode4FullCreativeStagedWithActorCaptions": true,
+    "episode4SourceIndexedCaptionLexicalParity": 414,
+    "episode4SupplementaryOriginalActorWordEntries": 15,
+    "episode5SourceR3AcceptedActorBankCount": 2555,
+    "episode5SelectedActorWordBankCount": 695,
+    "episode5P05AudioBackedOverrideIndices": [
+      1230,
+      2482
+    ],
+    "episode5H02RawStartSeconds": 1175,
+    "episode5H02SafeSourceAudioStartSeconds": 1174.65,
+    "episode5ProposedTotalSourceAudioSeconds": 252.15,
+    "episode5ShotExactFocalPointStillNeedsSourceVisualQA": true,
+    "episode4H02YoureWordP05Unresolved": true,
+    "episode5H02MegumisWordP05Unresolved": true,
+    "episode4H03EarthDramaticPausePhraseHoldStillNeedsVisualConfirmation": true,
+    "episode5VillageOverlappingDialogueOutsideSelectedH01H03Range": true,
+    "amvV2OwnerStyle": {
+      "amvStyle": "AMV_V2",
+      "profile": "NATIVE_SQUARE_1080_CAS018",
+      "grade": "PREMIUM_SDR_BOLD",
+      "caption": "Montserrat ExtraBold 36px r6 source captions",
+      "lowResWatermarkPreviewForbidden": true
+    },
+    "glitchShiftSharpHighResolutionLogoProductionIntegrationReady": false,
+    "selectedFullSourceVisuallyRenderQAReady": false,
+    "renderAllowed": false,
+    "noVideoJobsStarted": true,
+    "branch": "feature/engagement-bait-cross-episode-render"
   }
 }
