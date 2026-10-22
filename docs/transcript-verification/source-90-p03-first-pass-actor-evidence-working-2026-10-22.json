@@ -1,6 +1,6 @@
 {
   "schema": "source90-episode5-original-dub-p03-pass1-evidence-checkpoint-v1",
-  "status": "PASS1_WORKING_NOT_ACCEPTED_NOT_SPRING_READY",
+  "status": "PASS1_PARTIAL_LEXEMES_APPLIED_TO_WORKING_OVERLAY_PASS2_AND_FULL_INDEX_STILL_OPEN",
   "sourceContentId": 90,
   "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
   "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
@@ -1147,5 +1147,367 @@
       "reason": "H02 speaker/cropped face matching and lexical-vs-original exact word clocks need P03 acceptance first."
     }
   ],
-  "nextGate": "Complete evidence-backed Pass1 decisions and independent Pass2 across original indexes including credit/actor omissions; compile one source-fingerprinted verification payload and obtain actual Spring READY with zero ambiguities before media.render-repo-file. This document is not a render manifest or a verification submission."
+  "nextGate": "Complete evidence-backed Pass1 decisions and independent Pass2 across original indexes including credit/actor omissions; compile one source-fingerprinted verification payload and obtain actual Spring READY with zero ambiguities before media.render-repo-file. This document is not a render manifest or a verification submission.",
+  "ownerCurrentScope": "P03 Episode4/5 captions only, no Highlights, Recaps or video changes",
+  "replacementOriginalDubCCEvidence": {
+    "newAvailableDate": "2026-10-22",
+    "ccRelativePath": "S02/05.srt",
+    "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+    "ccWordCount": 2564,
+    "note": "CC is a version-specific candidate cross-checked against independently decoded original dub; availability newly established since original first-pass evidence. CC-conditioned forced alignment is not independent text proof."
+  },
+  "pass1LexicalDraftAdoptions": {
+    "resultCount": 15,
+    "classification": "P03_PASS1_DRAFT_EFFECTIVE_WORD_REPAIRS_PENDING_INDEPENDENT_PASS2",
+    "method": "Only single indexed original English ASR mishearings with exact downloaded English-dub CC lexical match plus previously identified canonical/contextual evidence; restore spelling/lexeme preserving raw source clock. Exclude ambiguous longer speech and most morphology changes.",
+    "source": "existing 44 proposal review, no duplicate full ASR",
+    "replacements": [
+      {
+        "wordIndex": 214,
+        "originalRawText": "Sataru",
+        "pass1EffectiveText": "Satoru",
+        "immutableOriginalWordClock": [
+          164.539,
+          165.061
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "Uh... Satoru",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 219,
+        "originalRawText": "Sugaru!",
+        "pass1EffectiveText": "Suguru!",
+        "immutableOriginalWordClock": [
+          166.87,
+          167.453
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "Suguru,",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 0,
+          "existingCanonicalTermRationale": "Geto Suguru given name; source episode and Groq context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 269,
+        "originalRawText": "Soman",
+        "pass1EffectiveText": "somen",
+        "immutableOriginalWordClock": [
+          186.356,
+          186.676
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "too much somen?",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 2,
+          "existingCanonicalTermRationale": "Somen noodles dish name supported by source context and Groq"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 434,
+        "originalRawText": "Sataru",
+        "pass1EffectiveText": "Satoru",
+        "immutableOriginalWordClock": [
+          307.798,
+          308.299
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "stuff? Satoru",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 2,
+          "existingCanonicalTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 624,
+        "originalRawText": "Sukumo.",
+        "pass1EffectiveText": "Tsukumo.",
+        "immutableOriginalWordClock": [
+          394.648,
+          395.188
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "Tsukumo.",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 0,
+          "existingCanonicalTermRationale": "Yuki Tsukumo canonical"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 668,
+        "originalRawText": "Jiu-Jitsu",
+        "pass1EffectiveText": "Jujutsu",
+        "immutableOriginalWordClock": [
+          411.505,
+          412.026
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "Jujutsu",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 999,
+        "originalRawText": "Jiu-Jitsu",
+        "pass1EffectiveText": "Jujutsu",
+        "immutableOriginalWordClock": [
+          530.073,
+          530.534
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "jujutsu",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1011,
+        "originalRawText": "Jiu-Jitsu",
+        "pass1EffectiveText": "Jujutsu",
+        "immutableOriginalWordClock": [
+          534.957,
+          535.397
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "jujutsu",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1065,
+        "originalRawText": "Jiu-Jitsu",
+        "pass1EffectiveText": "Jujutsu",
+        "immutableOriginalWordClock": [
+          553.149,
+          553.629
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "jujutsu",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1196,
+        "originalRawText": "non-sourcers,",
+        "pass1EffectiveText": "non-sorcerers,",
+        "immutableOriginalWordClock": [
+          619.277,
+          620.177
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "non-sorcerers,",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Canonical Jujutsu world term; singular/plural must be checked in phrase"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1422,
+        "originalRawText": "Sataru",
+        "pass1EffectiveText": "Satoru",
+        "immutableOriginalWordClock": [
+          730.446,
+          730.886
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "Nanami. Satoru",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 2,
+          "existingCanonicalTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1628,
+        "originalRawText": "Sataru!",
+        "pass1EffectiveText": "Satoru!",
+        "immutableOriginalWordClock": [
+          877.073,
+          877.693
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "Satoru.",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1739,
+        "originalRawText": "Gaito.",
+        "pass1EffectiveText": "Geto.",
+        "immutableOriginalWordClock": [
+          936.499,
+          936.919
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "Geto.",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1893,
+        "originalRawText": "Saturu",
+        "pass1EffectiveText": "Satoru",
+        "immutableOriginalWordClock": [
+          1018.25,
+          1018.751
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "Satoru",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2179,
+        "originalRawText": "Megami",
+        "pass1EffectiveText": "Megumi",
+        "immutableOriginalWordClock": [
+          1175.093,
+          1175.494
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccRelevantPhrase": "Megumi Fushiguro-kun,",
+          "matchedCCLexeme": true,
+          "sameSourceGroqAgreementCountWithinGap": 1,
+          "existingCanonicalTermRationale": "Megumi Fushiguro; source-specific character and Groq corroboration"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      }
+    ]
+  },
+  "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json"
 }
