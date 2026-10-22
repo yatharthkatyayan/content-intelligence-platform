@@ -1,0 +1,2925 @@
+{
+  "schema": "JJK_SOURCE90_P03_PASS2_INDEPENDENT_CURRENT_DRAFT_CANDIDATE_EVIDENCE_REVIEW_V1",
+  "date": "2026-10-22",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+  "originalEnglishDubGroqIssue": 5958,
+  "originalWhisperxIssue": 6081,
+  "englishDubCCControlIssues": [
+    6067,
+    6068,
+    6069
+  ],
+  "englishDubCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+  "independentFromPass1DecisionRule": "Re-read current corrected words against decoded original-English-dub Groq timed word collection and actual replacement English-dub CC cue tokens within source timestamp tolerance. Compare original raw term too. This is a genuinely independent candidate witness challenge, NOT complete original actor word review, and Groq disagreement alone cannot disprove canonical names. Cue lexical matches are not proof of audible spoken wording or native word clocks.",
+  "wholeOriginalIndexCount": 2647,
+  "integratedPass1FullIndexCoverage": true,
+  "currentPass1CandidateTotals": {
+    "singleIndexLexicalRepairs": 66,
+    "actorDuplicateSuppressions": 12,
+    "actorVariableSpans": 5,
+    "OSTCreditsNonactorDraftIndexes": 76
+  },
+  "pass2CandidateEvidenceClassCounts": {
+    "SOURCE_GROQ_AND_CC_PROPOSED_EXACT": 48,
+    "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN": 14,
+    "NO_LOCAL_EXACT_MATCH_CANONICAL_NAME_OR_OMISSION_RECHECK": 2,
+    "SOURCE_GROQ_PROPOSED_CC_PARAPHRASE_OR_OUT_OF_RANGE": 2
+  },
+  "pass1EvidenceReversals": [
+    {
+      "originalWordIndex": 1213,
+      "originalRawText": "this",
+      "revokedProposedText": "the",
+      "retainedSourceOriginalActorText": "this",
+      "sourceRawContext": "My vision for the end of this marathon, for being a Jujutsu sorcerer",
+      "sourceOriginalEnglishDubGroqIssue": 5958,
+      "originalWhisperXIssue": 6081,
+      "downloadedDubCcParaphrase": "My vision for what lies at the end of the marathon game",
+      "downloadedCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "reason": "Both original-English-dub recognizers independently show 'this'; the replacement English-dub CC paraphrases the sentence and provides no original-spoken lexical proof for 'the'. The previous CC-conditioned one-index draft was incorrect.",
+      "pass2IndependentApproval": false,
+      "springPersisted": false
+    },
+    {
+      "originalWordIndex": 1863,
+      "originalRawText": "Sataru,",
+      "priorDraft": "Satoru?",
+      "revisedPass1": "Satoru,",
+      "sourceOriginalGroqIssue": 5958,
+      "reason": "Original-dub actor voicing puts Satoru as an internal vocative before 'couldn't you?', unlike CC reordering. Preserve native comma rather than erroneously copying CC line-final question mark.",
+      "pass2IndependentApproval": false,
+      "springPersisted": false
+    }
+  ],
+  "independentSpecificAcousticChecks": [
+    {
+      "issue": 6290,
+      "originalIndexRange": [
+        585,
+        587
+      ],
+      "finding": "Actor original English dub says candid he is while replacement English CC says frank he is. 6290 source-medium + original Groq 5958 support candid."
+    },
+    {
+      "issue": 6291,
+      "originalIndexRange": [
+        1685,
+        1691
+      ],
+      "finding": "Original voice expresses one jujutsu sorcerers phrase rather than multiple raw ASR duplicates; another source-original medium witness supports collapsed sequence."
+    },
+    {
+      "issue": 6308,
+      "originalEnglishDubCueRangeSeconds": [
+        842.86,
+        847.57
+      ],
+      "finding": "Visual frames reveal long English CC text is translation of written Japanese report, not audible English-dub actor words; exclude these 61 words from dialogue captions."
+    }
+  ],
+  "variableSpanEvidence": [
+    {
+      "originalIndexRange": [
+        507,
+        508
+      ],
+      "proposedText": "Geto-kun?",
+      "rawOriginals": [
+        "gay",
+        "tall?"
+      ],
+      "independentPass2TextReview": "REVIEWED_CANDIDATE_UNAPPROVED",
+      "nativeSubwordClocks": "NOT_MATERIALIZED_FROM_CC"
+    },
+    {
+      "originalIndexRange": [
+        533,
+        534
+      ],
+      "proposedText": "Haibara.",
+      "rawOriginals": [
+        "Hi,",
+        "Barra."
+      ],
+      "independentPass2TextReview": "REVIEWED_CANDIDATE_UNAPPROVED",
+      "nativeSubwordClocks": "NOT_MATERIALIZED_FROM_CC"
+    },
+    {
+      "originalIndexRange": [
+        585,
+        587
+      ],
+      "proposedText": "candid he is.",
+      "rawOriginals": [
+        "Kennedy",
+        "is.",
+        "I"
+      ],
+      "independentPass2TextReview": "REVIEWED_CANDIDATE_UNAPPROVED",
+      "nativeSubwordClocks": "NOT_MATERIALIZED_FROM_CC"
+    },
+    {
+      "originalIndexRange": [
+        684,
+        684
+      ],
+      "proposedText": "Jujutsu High School's",
+      "rawOriginals": [
+        "Jiu-School's"
+      ],
+      "independentPass2TextReview": "REVIEWED_CANDIDATE_UNAPPROVED",
+      "nativeSubwordClocks": "NOT_MATERIALIZED_FROM_CC"
+    },
+    {
+      "originalIndexRange": [
+        1509,
+        1511
+      ],
+      "proposedText": "granddaughter was",
+      "rawOriginals": [
+        "son",
+        "Donald",
+        "almost"
+      ],
+      "independentPass2TextReview": "REVIEWED_CANDIDATE_UNAPPROVED",
+      "nativeSubwordClocks": "NOT_MATERIALIZED_FROM_CC"
+    }
+  ],
+  "suppressedDuplicateEvidence": [
+    {
+      "originalIndex": 211,
+      "raw": "Brats?",
+      "originalPass1Reason": "Raw 'lab Brats? rats?' repeats an erroneous 'Brats?' before already-indexed rats? 212; original Groq and original English-dub CC have one 'lab rats' only; retain 212 with immutable clock. This is Pass1 suppression proposal, not direct audio check.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 580,
+      "raw": "It's",
+      "originalPass1Reason": "Raw 'He's It's cute.' duplicates an unwanted 'It's' after real 'He's' 579. Independent original Groq + dubbed CC have one 'He's cute'. Suppress duplicate raw 580 only, preserve 579 and 581.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 1044,
+      "raw": "Sor",
+      "originalPass1Reason": "Raw 'Jujutsu Jiu-Jitsu sorcerers Sor circulate'; original Groq and dubbed CC have one 'Jujutsu sorcerers circulate'. Raw 1044 Sor has no independent actor counterpart. Keep 1041-1043 ambiguity open and require Pass2 before resolving possible duplicate 1042.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 1142,
+      "raw": "non-sorcercerers?",
+      "originalPass1Reason": "Raw 1141 'non-sorcerers?' and overlapping malformed 1142 'non-sorcercerers?' represent one source-original question; original full dubbed Groq has exactly one 'non-zorcerers?' and CC exactly one 'non-sorcerers'. Preserve 1141; independently verify suppression in Pass2.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 1595,
+      "raw": "heart",
+      "originalPass1Reason": "Raw 'That's why I said heart huh to what you said' adds phantom 'heart' immediately before genuine raw 1596 'huh,'. Both original dubbed Groq and CC contain single 'huh', not 'heart'; preserve 1596.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 1607,
+      "raw": "impact.",
+      "originalPass1Reason": "Raw 'was already an impact. empty husk' has spurious 'impact.' before genuine raw 1608 'empty'. Independent dubbed Groq and new dub CC both have only 'an empty husk'; keep raw 1608 and original clocks.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 1686,
+      "raw": "Just",
+      "originalPass1Reason": "Raw 1685-1691 repeats 'only Just Jiu-Zutsu only Jujutsu Sorceres. sorcerers.' while same-source English Groq and new English dub CC each identify single 'only jujutsu sorcerers.' Keep index1685 'only', index1689 'Jujutsu', index1691 'sorcerers'; already suppress duplicate index1690; suppress indices1686–1688 to avoid two visible captions for one actor phrase.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 1687,
+      "raw": "Jiu-Zutsu",
+      "originalPass1Reason": "Raw 1685-1691 repeats 'only Just Jiu-Zutsu only Jujutsu Sorceres. sorcerers.' while same-source English Groq and new English dub CC each identify single 'only jujutsu sorcerers.' Keep index1685 'only', index1689 'Jujutsu', index1691 'sorcerers'; already suppress duplicate index1690; suppress indices1686–1688 to avoid two visible captions for one actor phrase.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 1688,
+      "raw": "only",
+      "originalPass1Reason": "Raw 1685-1691 repeats 'only Just Jiu-Zutsu only Jujutsu Sorceres. sorcerers.' while same-source English Groq and new English dub CC each identify single 'only jujutsu sorcerers.' Keep index1685 'only', index1689 'Jujutsu', index1691 'sorcerers'; already suppress duplicate index1690; suppress indices1686–1688 to avoid two visible captions for one actor phrase.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 1690,
+      "raw": "Sorceres.",
+      "originalPass1Reason": "Raw 'Jiu-Zutsu only Jujutsu Sorceres. sorcerers.' duplicates a misspelled 'Sorceres.' before raw 1691 'sorcerers.' Same-source English Groq and dub CC have one sorcerers; keep 1691, leave separate 1686-1689 duplication for broader independent Pass2.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 2216,
+      "raw": "you'd",
+      "originalPass1Reason": "Raw overlapping 'big shot Jiu-Jutsu you'd Sorcer family' has spurious 'you'd' embedded between Jiu-Jutsu and Sorcer. Both dubbed Groq and new English CC have 'jujutsu sorcerer family' without 'you'd'; keep 2215, separately repair 2217 lexical later.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    },
+    {
+      "originalIndex": 2390,
+      "raw": "them.",
+      "originalPass1Reason": "Raw 'and they're off enjoying them. themselves' duplicates broken 'them.' before intact raw 2391 'themselves'; independent original Groq and new dubbed CC contain a single 'themselves'; preserve native raw 2391.",
+      "pass2": "DUPLICATE_OR_ASR_HYPOTHESIS_FURTHER_ORIGINAL_ACTOR_SOURCE_REVIEW_REQUIRED"
+    }
+  ],
+  "nonActorCandidateEvidence": [
+    {
+      "range": [
+        0,
+        21
+      ],
+      "wordCount": 22,
+      "visualIssue": 6017,
+      "classification": "EPISODE_OPENING_THEME_JAPANESE_VOCAL_OR_ASR_NONSPEECH",
+      "pass2": "VISUAL_SOURCE_AND_ORIGINAL_DUB_CC_CORROBORATED_CANDIDATE_NOT_ACCEPTED_AS_DONE"
+    },
+    {
+      "range": [
+        2563,
+        2616
+      ],
+      "wordCount": 54,
+      "visualIssue": 6018,
+      "classification": "EPISODE_ENDING_THEME_CREDITS_MONTAGE_NON_DUBBED_ACTOR",
+      "pass2": "VISUAL_SOURCE_AND_ORIGINAL_DUB_CC_CORROBORATED_CANDIDATE_NOT_ACCEPTED_AS_DONE"
+    }
+  ],
+  "specificOpenProblems": [
+    {
+      "originalIndexes": [
+        1509,
+        1510,
+        1511
+      ],
+      "sourceSeconds": [
+        789,
+        791
+      ],
+      "issue": "Granddaughter was overlap from villagers. Source English Groq and CC agree, native forced aligner rejects both words. Need independent speaker/word clock for P05, and actor lexical Pass2."
+    },
+    {
+      "originalIndex": 875,
+      "issue": "Toji Zen'in name follows different word order from CC; original dub Groq phonetic Zen'en. Canonical spelling is valid but cannot use CC cue timeline."
+    },
+    {
+      "originalIndexes": [
+        585,
+        586,
+        587
+      ],
+      "issue": "Independent actor Groq/medium candid he is vs CC frank: corrected phrase is candidate, not Spring READY."
+    }
+  ],
+  "neverCopyCcInterpolatedClocks": true,
+  "noVideoOrRenderChanged": true,
+  "full2647IndexIndependentPass2Completed": false,
+  "SpringP03Ready": false,
+  "wordByWordOriginalDubCaptionP05Ready": false,
+  "lexicalCandidateReview": [
+    {
+      "originalIndex": 158,
+      "originalRawText": "shorting",
+      "draftEffectiveText": "shortening",
+      "nativeTimeRange": [
+        143.4,
+        143.76
+      ],
+      "originalWhisperConfidence": 0.702,
+      "originalEnglishGroqNearbyWords": [
+        "already",
+        "nailed",
+        "shortening",
+        "my",
+        "hand",
+        "seals"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 141.97,
+          "end": 144.75,
+          "text": "I'd already been working on shortening my hand seals. That's nailed now, too."
+        },
+        {
+          "start": 144.75,
+          "end": 150,
+          "text": "So I can also activate multiple instances of Blue and Red simultaneously."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "cachedSameSourceDubGroqControlIssue",
+        "downloadedOriginalDubCC",
+        "sourceCCSha256",
+        "nearbyCcCues",
+        "evidenceBasis",
+        "independentAudioDirectlyListened"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 203,
+      "originalRawText": "Hi.",
+      "draftEffectiveText": "High.",
+      "nativeTimeRange": [
+        158.965,
+        159.205
+      ],
+      "originalWhisperConfidence": 0.827,
+      "originalEnglishGroqNearbyWords": [
+        "in",
+        "jujutsu",
+        "high",
+        "Shoko"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 156.83,
+          "end": 159.67,
+          "text": "some courses without any obstacles in Jujutsu High."
+        },
+        {
+          "start": 160.09,
+          "end": 162.96,
+          "text": "Shoko, could you lend me some lab rats?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 207,
+      "originalRawText": "let",
+      "draftEffectiveText": "lend",
+      "nativeTimeRange": [
+        161.445,
+        161.545
+      ],
+      "originalWhisperConfidence": 0.948,
+      "originalEnglishGroqNearbyWords": [
+        "could",
+        "you",
+        "lend",
+        "me",
+        "some",
+        "lab",
+        "rats"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 160.09,
+          "end": 162.96,
+          "text": "Shoko, could you lend me some lab rats?"
+        },
+        {
+          "start": 162.96,
+          "end": 164.23,
+          "text": "Uh..."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 214,
+      "originalRawText": "Sataru",
+      "draftEffectiveText": "Satoru",
+      "nativeTimeRange": [
+        164.539,
+        165.061
+      ],
+      "originalWhisperConfidence": 0.879,
+      "originalEnglishGroqNearbyWords": [
+        "become",
+        "had",
+        "the"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 162.96,
+          "end": 164.23,
+          "text": "Uh..."
+        },
+        {
+          "start": 164.23,
+          "end": 166.53,
+          "text": "Satoru had become the \"strongest.\""
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 219,
+      "originalRawText": "Sugaru!",
+      "draftEffectiveText": "Suguru!",
+      "nativeTimeRange": [
+        166.87,
+        167.453
+      ],
+      "originalWhisperConfidence": 0.78,
+      "originalEnglishGroqNearbyWords": [
+        "Subaru",
+        "have"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 164.23,
+          "end": 166.53,
+          "text": "Satoru had become the \"strongest.\""
+        },
+        {
+          "start": 166.53,
+          "end": 169.2,
+          "text": "Suguru, have you lost weight?"
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 265,
+      "originalRawText": "he",
+      "draftEffectiveText": "you",
+      "nativeTimeRange": [
+        185.815,
+        185.895
+      ],
+      "originalWhisperConfidence": 0.796,
+      "originalEnglishGroqNearbyWords": [
+        "did",
+        "you",
+        "eat",
+        "too",
+        "many",
+        "somen",
+        "noodles"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 183.33,
+          "end": 184.8,
+          "text": "I'll be fine."
+        },
+        {
+          "start": 185.55,
+          "end": 187.29,
+          "text": "Did you eat too much somen?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 267,
+      "originalRawText": "so",
+      "draftEffectiveText": "too",
+      "nativeTimeRange": [
+        186.035,
+        186.155
+      ],
+      "originalWhisperConfidence": 0.621,
+      "originalEnglishGroqNearbyWords": [
+        "did",
+        "you",
+        "eat",
+        "too",
+        "many",
+        "somen",
+        "noodles"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 183.33,
+          "end": 184.8,
+          "text": "I'll be fine."
+        },
+        {
+          "start": 185.55,
+          "end": 187.29,
+          "text": "Did you eat too much somen?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "cachedSameSourceDubGroqControlIssue",
+        "downloadedOriginalDubCC",
+        "sourceCCSha256",
+        "nearbyCcCues",
+        "evidenceBasis",
+        "independentAudioDirectlyListened"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 269,
+      "originalRawText": "Soman",
+      "draftEffectiveText": "somen",
+      "nativeTimeRange": [
+        186.356,
+        186.676
+      ],
+      "originalWhisperConfidence": 0.61,
+      "originalEnglishGroqNearbyWords": [
+        "you",
+        "eat",
+        "too",
+        "many",
+        "somen",
+        "noodles",
+        "things"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 185.55,
+          "end": 187.29,
+          "text": "Did you eat too much somen?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 361,
+      "originalRawText": "Jiu-Jutsu",
+      "draftEffectiveText": "jujutsu",
+      "nativeTimeRange": [
+        241.54,
+        242.041
+      ],
+      "originalWhisperConfidence": 0.665,
+      "originalEnglishGroqNearbyWords": [
+        "to",
+        "be",
+        "a",
+        "Jujutsu",
+        "Sorcerer"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 239.44,
+          "end": 243.84,
+          "text": "\"and still chose to be a jujutsu sorcerer to save others.\""
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 379,
+      "originalRawText": "Gaito!",
+      "draftEffectiveText": "Geto-san!",
+      "nativeTimeRange": [
+        282.157,
+        282.717
+      ],
+      "originalWhisperConfidence": 0.903,
+      "originalEnglishGroqNearbyWords": [
+        "Gato!"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 281.8,
+          "end": 283.08,
+          "text": "Geto-san!"
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 434,
+      "originalRawText": "Sataru",
+      "draftEffectiveText": "Satoru",
+      "nativeTimeRange": [
+        307.798,
+        308.299
+      ],
+      "originalWhisperConfidence": 0.653,
+      "originalEnglishGroqNearbyWords": [
+        "Satoru",
+        "might",
+        "want",
+        "some",
+        "too,"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 303.48,
+          "end": 306.52,
+          "text": "Do you prefer sweet stuff or salty stuff?"
+        },
+        {
+          "start": 307.3,
+          "end": 311.16,
+          "text": "Satoru might eat some, too, so... sweet, I guess?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 454,
+      "originalRawText": "Sorcer?",
+      "draftEffectiveText": "sorcerer?",
+      "nativeTimeRange": [
+        319.67,
+        320.111
+      ],
+      "originalWhisperConfidence": 0.807,
+      "originalEnglishGroqNearbyWords": [
+        "a",
+        "Jujutsu",
+        "sorcerer?",
+        "It's"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 318.2,
+          "end": 321.79,
+          "text": "Do you think you can keep going as a jujutsu sorcerer? It's not too hard for you?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 624,
+      "originalRawText": "Sukumo.",
+      "draftEffectiveText": "Tsukumo.",
+      "nativeTimeRange": [
+        394.648,
+        395.188
+      ],
+      "originalWhisperConfidence": 0.91,
+      "originalEnglishGroqNearbyWords": [
+        "Yuki",
+        "Sukumo."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 392.67,
+          "end": 395.44,
+          "text": "Special-grade sorcerer Yuki Tsukumo."
+        },
+        {
+          "start": 395.44,
+          "end": 397.24,
+          "text": "That ring any bells?"
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": true,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 668,
+      "originalRawText": "Jiu-Jitsu",
+      "draftEffectiveText": "Jujutsu",
+      "nativeTimeRange": [
+        411.505,
+        412.026
+      ],
+      "originalWhisperConfidence": 0.598,
+      "originalEnglishGroqNearbyWords": [
+        "hate",
+        "Jujutsu",
+        "High",
+        "School."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 409.47,
+          "end": 412.57,
+          "text": "I hate Jujutsu High."
+        },
+        {
+          "start": 412.51,
+          "end": 413.47,
+          "text": "She's pouting..."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 672,
+      "originalRawText": "bowing.",
+      "draftEffectiveText": "pouting.",
+      "nativeTimeRange": [
+        412.986,
+        413.386
+      ],
+      "originalWhisperConfidence": 0.721,
+      "originalEnglishGroqNearbyWords": [
+        "She's",
+        "pouting."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 409.47,
+          "end": 412.57,
+          "text": "I hate Jujutsu High."
+        },
+        {
+          "start": 412.51,
+          "end": 413.47,
+          "text": "She's pouting..."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 716,
+      "originalRawText": "curse",
+      "draftEffectiveText": "cursed",
+      "nativeTimeRange": [
+        428.912,
+        429.112
+      ],
+      "originalWhisperConfidence": 0.568,
+      "originalEnglishGroqNearbyWords": [
+        "than",
+        "hunting",
+        "cursed",
+        "spirits,",
+        "I"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 425.75,
+          "end": 427.57,
+          "text": "Treat the cause?"
+        },
+        {
+          "start": 427.57,
+          "end": 429.87,
+          "text": "Rather than hunt down cursed spirits,"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "cachedSameSourceDubGroqControlIssue",
+        "downloadedOriginalDubCC",
+        "sourceCCSha256",
+        "nearbyCcCues",
+        "evidenceBasis",
+        "independentAudioDirectlyListened"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 832,
+      "originalRawText": "Zenon.",
+      "draftEffectiveText": "Zen'in.",
+      "nativeTimeRange": [
+        471.635,
+        472.115
+      ],
+      "originalWhisperConfidence": 0.856,
+      "originalEnglishGroqNearbyWords": [
+        "Toji",
+        "Zenon."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 468.51,
+          "end": 470.78,
+          "text": "Someone you know well."
+        },
+        {
+          "start": 470.78,
+          "end": 472.4,
+          "text": "Toji Zen'in."
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": true,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 875,
+      "originalRawText": "Zenon",
+      "draftEffectiveText": "Zen'in",
+      "nativeTimeRange": [
+        485.741,
+        486.241
+      ],
+      "originalWhisperConfidence": 0.796,
+      "originalEnglishGroqNearbyWords": [
+        "Toji",
+        "Zen'en",
+        "had",
+        "zero"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 484.51,
+          "end": 487.98,
+          "text": "That wasn't the only intriguing thing about him, either."
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": false,
+      "groqExactRawToken": false,
+      "evidenceClass": "NO_LOCAL_EXACT_MATCH_CANONICAL_NAME_OR_OMISSION_RECHECK",
+      "pass1CitationKeys": [
+        "originalDubRawWordIssue",
+        "sourceOriginalGroqIssue",
+        "originalDubGroqExactLocalContext",
+        "ccFile",
+        "ccSha256",
+        "ccCueText",
+        "evidenceInterpretation",
+        "noClaimOfDirectHumanAudioListening"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 979,
+      "originalRawText": "And",
+      "draftEffectiveText": "Did",
+      "nativeTimeRange": [
+        523.589,
+        523.689
+      ],
+      "originalWhisperConfidence": 0.781,
+      "originalEnglishGroqNearbyWords": [
+        "Did",
+        "you",
+        "know?",
+        "Cursed"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 518.35,
+          "end": 522.04,
+          "text": "making it possible for all of humanity to control their cursed energy."
+        },
+        {
+          "start": 522.88,
+          "end": 524.04,
+          "text": "Did you know?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 999,
+      "originalRawText": "Jiu-Jitsu",
+      "draftEffectiveText": "Jujutsu",
+      "nativeTimeRange": [
+        530.073,
+        530.534
+      ],
+      "originalWhisperConfidence": 0.652,
+      "originalEnglishGroqNearbyWords": [
+        "where",
+        "the",
+        "Jujutsu",
+        "sorcerer",
+        "turns"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 527.94,
+          "end": 530.85,
+          "text": "Of course, that excludes cases where the jujutsu sorcerer"
+        },
+        {
+          "start": 530.85,
+          "end": 532.64,
+          "text": "turns themselves into a curse after death."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1011,
+      "originalRawText": "Jiu-Jitsu",
+      "draftEffectiveText": "Jujutsu",
+      "nativeTimeRange": [
+        534.957,
+        535.397
+      ],
+      "originalWhisperConfidence": 0.532,
+      "originalEnglishGroqNearbyWords": [
+        "Jujutsu",
+        "sorcerers",
+        "leak"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 533.25,
+          "end": 537.79,
+          "text": "Compared to non-sorcerers, jujutsu sorcerers leak extremely little cursed energy."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1042,
+      "originalRawText": "Jiu-Jitsu",
+      "draftEffectiveText": "Jujutsu",
+      "nativeTimeRange": [
+        545.345,
+        545.825
+      ],
+      "originalWhisperConfidence": 0.622,
+      "originalEnglishGroqNearbyWords": [
+        "Jujutsu",
+        "sorcerers",
+        "circulate"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 542.88,
+          "end": 545.16,
+          "text": "but the main reason is their flow."
+        },
+        {
+          "start": 545.16,
+          "end": 549.52,
+          "text": "Jujutsu sorcerers circulate cursed energy through their own bodies well."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1065,
+      "originalRawText": "Jiu-Jitsu",
+      "draftEffectiveText": "Jujutsu",
+      "nativeTimeRange": [
+        553.149,
+        553.629
+      ],
+      "originalWhisperConfidence": 0.559,
+      "originalEnglishGroqNearbyWords": [
+        "were",
+        "Jujutsu",
+        "sorcerers,"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 551.45,
+          "end": 554.05,
+          "text": "if all of mankind were jujutsu sorcerers,"
+        },
+        {
+          "start": 554.05,
+          "end": 555.79,
+          "text": "curses wouldn't be born."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1080,
+      "originalRawText": "non-sourcers.",
+      "draftEffectiveText": "non-sorcerers.",
+      "nativeTimeRange": [
+        560.153,
+        561.034
+      ],
+      "originalWhisperConfidence": 0.823,
+      "originalEnglishGroqNearbyWords": [
+        "all",
+        "non-sorcerers."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 557,
+          "end": 561.29,
+          "text": "Then you could solve it simply by killing all non-sorcerers."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1081,
+      "originalRawText": "Keito.",
+      "draftEffectiveText": "Geto-kun.",
+      "nativeTimeRange": [
+        563.455,
+        564.015
+      ],
+      "originalWhisperConfidence": 0.775,
+      "originalEnglishGroqNearbyWords": [
+        "Kato."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 563.32,
+          "end": 564.74,
+          "text": "Geto-kun."
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1096,
+      "originalRawText": "non-sorcurers",
+      "draftEffectiveText": "non-sorcerers",
+      "nativeTimeRange": [
+        575.801,
+        576.741
+      ],
+      "originalWhisperConfidence": 0.741,
+      "originalEnglishGroqNearbyWords": [
+        "non-sorcerers",
+        "and"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 574.75,
+          "end": 577.08,
+          "text": "Just keep culling non-sorcerers and"
+        },
+        {
+          "start": 577.08,
+          "end": 580.5,
+          "text": "force them to adapt into sorcerers as a survival strategy."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1107,
+      "originalRawText": "It",
+      "draftEffectiveText": "You",
+      "nativeTimeRange": [
+        581.144,
+        581.204
+      ],
+      "originalWhisperConfidence": 0.876,
+      "originalEnglishGroqNearbyWords": [
+        "You",
+        "would",
+        "be",
+        "forcing",
+        "them"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 577.08,
+          "end": 580.5,
+          "text": "force them to adapt into sorcerers as a survival strategy."
+        },
+        {
+          "start": 577.08,
+          "end": 580.5,
+          "text": "force them to adapt into sorcerers as a survival strategy."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1126,
+      "originalRawText": "gain",
+      "draftEffectiveText": "gained",
+      "nativeTimeRange": [
+        587.408,
+        587.648
+      ],
+      "originalWhisperConfidence": 0.632,
+      "originalEnglishGroqNearbyWords": [
+        "first",
+        "gained",
+        "wings."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 585.55,
+          "end": 588.31,
+          "text": "the same way birds gained wings."
+        },
+        {
+          "start": 588.31,
+          "end": 592.35,
+          "text": "But unfortunately, I'm not crazy enough to do that."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "cachedSameSourceDubGroqControlIssue",
+        "downloadedOriginalDubCC",
+        "sourceCCSha256",
+        "nearbyCcCues",
+        "evidenceBasis",
+        "independentAudioDirectlyListened"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1137,
+      "originalRawText": "Gaito,",
+      "draftEffectiveText": "Geto-kun,",
+      "nativeTimeRange": [
+        592.831,
+        593.351
+      ],
+      "originalWhisperConfidence": 0.853,
+      "originalEnglishGroqNearbyWords": [
+        "Kato,",
+        "do",
+        "you"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 588.31,
+          "end": 592.35,
+          "text": "But unfortunately, I'm not crazy enough to do that."
+        },
+        {
+          "start": 592.35,
+          "end": 595.57,
+          "text": "Do you hate non-sorcerers, Geto-kun?"
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "rawSourceIssue",
+        "originalDubGroqIssue",
+        "originalDubGroqContext",
+        "originalDubCcSha256",
+        "originalCcPhrase",
+        "interpretation"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1150,
+      "originalRawText": "Jujutsu's",
+      "draftEffectiveText": "jujutsu",
+      "nativeTimeRange": [
+        601.792,
+        602.232
+      ],
+      "originalWhisperConfidence": 0.321,
+      "originalEnglishGroqNearbyWords": [
+        "I",
+        "always",
+        "thought",
+        "Jujutsu",
+        "sorcery",
+        "existed"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 599.53,
+          "end": 601.29,
+          "text": "I don't know."
+        },
+        {
+          "start": 601.29,
+          "end": 605.27,
+          "text": "I always thought jujutsu sorcery existed to protect non-sorcerers."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1196,
+      "originalRawText": "non-sourcers,",
+      "draftEffectiveText": "non-sorcerers,",
+      "nativeTimeRange": [
+        619.277,
+        620.177
+      ],
+      "originalWhisperConfidence": 0.823,
+      "originalEnglishGroqNearbyWords": [
+        "non-sorcerers,",
+        "and"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 614.96,
+          "end": 618.47,
+          "text": "I find myself struggling to discern the difference and accept those things."
+        },
+        {
+          "start": 618.93,
+          "end": 620.8,
+          "text": "There's a part of me that despises non-sorcerers,"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1219,
+      "originalRawText": "Sorcercerer,",
+      "draftEffectiveText": "sorcerer",
+      "nativeTimeRange": [
+        626.421,
+        626.941
+      ],
+      "originalWhisperConfidence": 0.593,
+      "originalEnglishGroqNearbyWords": [
+        "Jujutsu",
+        "sorcerer,",
+        "it's"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 622.89,
+          "end": 625.47,
+          "text": "My vision for what lies at the end of the marathon game"
+        },
+        {
+          "start": 625.47,
+          "end": 627.89,
+          "text": "of being a jujutsu sorcerer is so vague now"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1415,
+      "originalRawText": "Namme,",
+      "draftEffectiveText": "Nanami,",
+      "nativeTimeRange": [
+        727.38,
+        727.741
+      ],
+      "originalWhisperConfidence": 0.892,
+      "originalEnglishGroqNearbyWords": [
+        "Nanami,",
+        "you",
+        "should"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 726.95,
+          "end": 729.75,
+          "text": "You need to rest for now, Nanami."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "cachedSameSourceDubGroqControlIssue",
+        "downloadedOriginalDubCC",
+        "sourceCCSha256",
+        "nearbyCcCues",
+        "evidenceBasis",
+        "independentAudioDirectlyListened"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1422,
+      "originalRawText": "Sataru",
+      "draftEffectiveText": "Satoru",
+      "nativeTimeRange": [
+        730.446,
+        730.886
+      ],
+      "originalWhisperConfidence": 0.861,
+      "originalEnglishGroqNearbyWords": [
+        "Satoru",
+        "has",
+        "taken",
+        "up",
+        "your"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 726.95,
+          "end": 729.75,
+          "text": "You need to rest for now, Nanami."
+        },
+        {
+          "start": 730.11,
+          "end": 732.2,
+          "text": "Satoru has taken up your mission."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1445,
+      "originalRawText": "Jiu-Jitsu",
+      "draftEffectiveText": "jujutsu",
+      "nativeTimeRange": [
+        741.53,
+        742.07
+      ],
+      "originalWhisperConfidence": 0.544,
+      "originalEnglishGroqNearbyWords": [
+        "being",
+        "a",
+        "jujitsu",
+        "sorcerer."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 739.39,
+          "end": 742.21,
+          "text": "This marathon game of being a jujutsu sorcerer..."
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1542,
+      "originalRawText": "non-sourcerers,",
+      "draftEffectiveText": "non-sorcerers,",
+      "nativeTimeRange": [
+        805.551,
+        806.452
+      ],
+      "originalWhisperConfidence": 0.604,
+      "originalEnglishGroqNearbyWords": [
+        "non-sorcerers,",
+        "and"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 803.56,
+          "end": 805.82,
+          "text": "This part of you despising non-sorcerers,"
+        },
+        {
+          "start": 805.82,
+          "end": 807.44,
+          "text": "and this part of you rejecting that.."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "originalDubNativeWhisperX",
+        "sameOriginalDubGroqIssue",
+        "sourceGroqWord",
+        "originalEnglishDubCc",
+        "originalCcSha256",
+        "correspondingCueIndex",
+        "ccCueLexeme",
+        "context"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1551,
+      "originalRawText": "that's",
+      "draftEffectiveText": "It's",
+      "nativeTimeRange": [
+        808.473,
+        808.633
+      ],
+      "originalWhisperConfidence": 0.26,
+      "originalEnglishGroqNearbyWords": [
+        "them.",
+        "It's",
+        "up",
+        "to",
+        "you",
+        "to",
+        "choose"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 805.82,
+          "end": 807.44,
+          "text": "and this part of you rejecting that.."
+        },
+        {
+          "start": 807.87,
+          "end": 810.16,
+          "text": "It's up to you to choose which part..."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1578,
+      "originalRawText": "Sougarou",
+      "draftEffectiveText": "Suguru",
+      "nativeTimeRange": [
+        860.347,
+        860.788
+      ],
+      "originalWhisperConfidence": 0.696,
+      "originalEnglishGroqNearbyWords": [
+        "Suguru",
+        "killed",
+        "everyone",
+        "in"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 857.96,
+          "end": 860.08,
+          "text": "Don't make me repeat myself."
+        },
+        {
+          "start": 860.08,
+          "end": 863.1,
+          "text": "Suguru killed everyone in the village and—"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1601,
+      "originalRawText": "Sugaru's",
+      "draftEffectiveText": "Suguru's",
+      "nativeTimeRange": [
+        868.002,
+        868.643
+      ],
+      "originalWhisperConfidence": 0.759,
+      "originalEnglishGroqNearbyWords": [
+        "Suguru's",
+        "old",
+        "home",
+        "was"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 867.73,
+          "end": 871.27,
+          "text": "Suguru's old home was already an empty husk, as well."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "cachedSameSourceDubGroqControlIssue",
+        "downloadedOriginalDubCC",
+        "sourceCCSha256",
+        "nearbyCcCues",
+        "evidenceBasis",
+        "independentAudioDirectlyListened"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1628,
+      "originalRawText": "Sataru!",
+      "draftEffectiveText": "Satoru!",
+      "nativeTimeRange": [
+        877.073,
+        877.693
+      ],
+      "originalWhisperConfidence": 0.836,
+      "originalEnglishGroqNearbyWords": [
+        "Satoru,",
+        "calm"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 875.47,
+          "end": 876.63,
+          "text": "Like hell he did!"
+        },
+        {
+          "start": 876.63,
+          "end": 877.98,
+          "text": "Satoru."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1739,
+      "originalRawText": "Gaito.",
+      "draftEffectiveText": "Geto.",
+      "nativeTimeRange": [
+        936.499,
+        936.919
+      ],
+      "originalWhisperConfidence": 0.902,
+      "originalEnglishGroqNearbyWords": [
+        "found",
+        "Geto."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 933.87,
+          "end": 935.48,
+          "text": "Hey, Gojo?"
+        },
+        {
+          "start": 935.82,
+          "end": 937.04,
+          "text": "I found Geto."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1750,
+      "originalRawText": "Sugeru,",
+      "draftEffectiveText": "Suguru,",
+      "nativeTimeRange": [
+        952.37,
+        952.83
+      ],
+      "originalWhisperConfidence": 0.828,
+      "originalEnglishGroqNearbyWords": [
+        "Suguru,"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 951.91,
+          "end": 954.34,
+          "text": "Explain yourself, Suguru."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1765,
+      "originalRawText": "Sataru.",
+      "draftEffectiveText": "Satoru.",
+      "nativeTimeRange": [
+        962.494,
+        962.774
+      ],
+      "originalWhisperConfidence": 0.377,
+      "originalEnglishGroqNearbyWords": [
+        "to",
+        "it,",
+        "Satoru."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 961,
+          "end": 963.31,
+          "text": "That's all there is to it."
+        },
+        {
+          "start": 963.31,
+          "end": 965.81,
+          "text": "So you're just going to kill everyone who's not a sorcerer?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": false,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_PROPOSED_CC_PARAPHRASE_OR_OUT_OF_RANGE",
+      "pass1CitationKeys": [
+        "originalDubRawWordIssue",
+        "sourceOriginalGroqIssue",
+        "originalDubGroqExactLocalContext",
+        "ccFile",
+        "ccSha256",
+        "ccCueText",
+        "evidenceInterpretation",
+        "noClaimOfDirectHumanAudioListening"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1773,
+      "originalRawText": "non-sourcerer?",
+      "draftEffectiveText": "non-sorcerer?",
+      "nativeTimeRange": [
+        964.974,
+        965.755
+      ],
+      "originalWhisperConfidence": 0.774,
+      "originalEnglishGroqNearbyWords": [
+        "every",
+        "non-sorcerer?"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 963.31,
+          "end": 965.81,
+          "text": "So you're just going to kill everyone who's not a sorcerer?"
+        },
+        {
+          "start": 966.56,
+          "end": 967.82,
+          "text": "Even your parents?!"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": false,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_PROPOSED_CC_PARAPHRASE_OR_OUT_OF_RANGE",
+      "pass1CitationKeys": [
+        "originalDubGroqIssue",
+        "originalDubTargetedControls",
+        "originalSubtitleVariant",
+        "candidateCCSha256",
+        "nearbyCues",
+        "reason"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1863,
+      "originalRawText": "Sataru,",
+      "draftEffectiveText": "Satoru,",
+      "nativeTimeRange": [
+        1001.775,
+        1002.356
+      ],
+      "originalWhisperConfidence": 0.673,
+      "originalEnglishGroqNearbyWords": [
+        "Satoru,",
+        "couldn't",
+        "you?"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1000.31,
+          "end": 1003.15,
+          "text": "You could do it, couldn't you, Satoru?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale",
+        "independentOriginalDubGroq",
+        "punctuationReason"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1893,
+      "originalRawText": "Saturu",
+      "draftEffectiveText": "Satoru",
+      "nativeTimeRange": [
+        1018.25,
+        1018.751
+      ],
+      "originalWhisperConfidence": 0.469,
+      "originalEnglishGroqNearbyWords": [
+        "you're",
+        "Satoru",
+        "Gojo?"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1016.11,
+          "end": 1019.63,
+          "text": "Are you the strongest because you're Satoru Gojo?"
+        },
+        {
+          "start": 1019.63,
+          "end": 1022.19,
+          "text": "Or does being the strongest make you Satoru Gojo?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 1898,
+      "originalRawText": "Saturu",
+      "draftEffectiveText": "Satoru",
+      "nativeTimeRange": [
+        1020.372,
+        1020.792
+      ],
+      "originalWhisperConfidence": 0.346,
+      "originalEnglishGroqNearbyWords": [
+        "Or",
+        "are",
+        "you",
+        "Satoru",
+        "Gojo",
+        "because",
+        "you're"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1016.11,
+          "end": 1019.63,
+          "text": "Are you the strongest because you're Satoru Gojo?"
+        },
+        {
+          "start": 1019.63,
+          "end": 1022.19,
+          "text": "Or does being the strongest make you Satoru Gojo?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2034,
+      "originalRawText": "the",
+      "draftEffectiveText": "their",
+      "nativeTimeRange": [
+        1104.723,
+        1104.863
+      ],
+      "originalWhisperConfidence": 0.777,
+      "originalEnglishGroqNearbyWords": [
+        "group,",
+        "but",
+        "their",
+        "roots",
+        "are",
+        "the",
+        "same."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1103.07,
+          "end": 1105.9,
+          "text": "It's a different group, but their roots are the same."
+        },
+        {
+          "start": 1105.9,
+          "end": 1108.79,
+          "text": "They're claiming they just bought the existing space as-is."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": true,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2150,
+      "originalRawText": "Sonodai,",
+      "draftEffectiveText": "Sonoda-san,",
+      "nativeTimeRange": [
+        1155.557,
+        1156.117
+      ],
+      "originalWhisperConfidence": 0.645,
+      "originalEnglishGroqNearbyWords": [
+        "Sonodon,",
+        "would",
+        "you",
+        "mind"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1153.79,
+          "end": 1155.17,
+          "text": "I know!"
+        },
+        {
+          "start": 1155.17,
+          "end": 1158.15,
+          "text": "Sonoda-san, if you wouldn't mind, please come to the stage."
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "rawSourceIssue",
+        "originalDubGroqIssue",
+        "originalDubGroqContext",
+        "originalDubCcSha256",
+        "originalCcPhrase",
+        "interpretation"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2179,
+      "originalRawText": "Megami",
+      "draftEffectiveText": "Megumi",
+      "nativeTimeRange": [
+        1175.093,
+        1175.494
+      ],
+      "originalWhisperConfidence": 0.972,
+      "originalEnglishGroqNearbyWords": [
+        "You're",
+        "Megumi",
+        "Fushiguro,"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1174.62,
+          "end": 1177.52,
+          "text": "You're Megumi Fushiguro-kun, right?"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccRelevantPhrase",
+        "matchedCCLexeme",
+        "sameSourceGroqAgreementCountWithinGap",
+        "existingCanonicalTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2199,
+      "originalRawText": "as",
+      "draftEffectiveText": "is",
+      "nativeTimeRange": [
+        1186.637,
+        1186.758
+      ],
+      "originalWhisperConfidence": 0.56,
+      "originalEnglishGroqNearbyWords": [
+        "look",
+        "like",
+        "him",
+        "is",
+        "all."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1184.88,
+          "end": 1187.29,
+          "text": "You look just like him, is all."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2215,
+      "originalRawText": "Jiu-Jutsu",
+      "draftEffectiveText": "jujutsu",
+      "nativeTimeRange": [
+        1193.744,
+        1194.205
+      ],
+      "originalWhisperConfidence": 0.388,
+      "originalEnglishGroqNearbyWords": [
+        "big",
+        "shot",
+        "jiu-jitsu",
+        "sorcerer",
+        "family,"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1190.56,
+          "end": 1192.47,
+          "text": "So listen. About your dad..."
+        },
+        {
+          "start": 1192.47,
+          "end": 1195.54,
+          "text": "He's from this big shot jujutsu sorcerer family called the Zen'in,"
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "originalDubRawWordIssue",
+        "sourceOriginalGroqIssue",
+        "originalDubGroqExactLocalContext",
+        "ccFile",
+        "ccSha256",
+        "ccCueText",
+        "evidenceInterpretation",
+        "noClaimOfDirectHumanAudioListening"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2217,
+      "originalRawText": "Sorcer",
+      "draftEffectiveText": "sorcerer",
+      "nativeTimeRange": [
+        1194.245,
+        1194.605
+      ],
+      "originalWhisperConfidence": 0.731,
+      "originalEnglishGroqNearbyWords": [
+        "jiu-jitsu",
+        "sorcerer",
+        "family,",
+        "the",
+        "Zenin."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1192.47,
+          "end": 1195.54,
+          "text": "He's from this big shot jujutsu sorcerer family called the Zen'in,"
+        },
+        {
+          "start": 1195.54,
+          "end": 1197.71,
+          "text": "but they're such scumbags they make even me sick,"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2220,
+      "originalRawText": "Zenon.",
+      "draftEffectiveText": "Zen'in",
+      "nativeTimeRange": [
+        1195.125,
+        1195.465
+      ],
+      "originalWhisperConfidence": 0.717,
+      "originalEnglishGroqNearbyWords": [
+        "family,",
+        "the",
+        "Zenin.",
+        "They're",
+        "such"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1192.47,
+          "end": 1195.54,
+          "text": "He's from this big shot jujutsu sorcerer family called the Zen'in,"
+        },
+        {
+          "start": 1195.54,
+          "end": 1197.71,
+          "text": "but they're such scumbags they make even me sick,"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2225,
+      "originalRawText": "that",
+      "draftEffectiveText": "they",
+      "nativeTimeRange": [
+        1196.766,
+        1196.866
+      ],
+      "originalWhisperConfidence": 0.534,
+      "originalEnglishGroqNearbyWords": [
+        "such",
+        "scumbags,",
+        "they",
+        "make",
+        "even",
+        "me",
+        "sick."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1192.47,
+          "end": 1195.54,
+          "text": "He's from this big shot jujutsu sorcerer family called the Zen'in,"
+        },
+        {
+          "start": 1195.54,
+          "end": 1197.71,
+          "text": "but they're such scumbags they make even me sick,"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2264,
+      "originalRawText": "Zenon",
+      "draftEffectiveText": "Zen'in",
+      "nativeTimeRange": [
+        1208.871,
+        1209.151
+      ],
+      "originalWhisperConfidence": 0.738,
+      "originalEnglishGroqNearbyWords": [
+        "The",
+        "Zenin",
+        "clan",
+        "just",
+        "loves"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1205.38,
+          "end": 1208.08,
+          "text": "You've noticed the power within yourself, too, yeah?"
+        },
+        {
+          "start": 1208.63,
+          "end": 1211.27,
+          "text": "The Zen'in clan just loves strong powers."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2294,
+      "originalRawText": "Megami,",
+      "draftEffectiveText": "Megumi-kun,",
+      "nativeTimeRange": [
+        1217.858,
+        1218.278
+      ],
+      "originalWhisperConfidence": 0.814,
+      "originalEnglishGroqNearbyWords": [
+        "Megumi,",
+        "that's",
+        "why",
+        "you"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1214.47,
+          "end": 1216.94,
+          "text": "So it's the perfect timing to sell a kid off."
+        },
+        {
+          "start": 1217.19,
+          "end": 1218.85,
+          "text": "So, Megumi-kun,"
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2313,
+      "originalRawText": "Zenon",
+      "draftEffectiveText": "Zen'in",
+      "nativeTimeRange": [
+        1222.26,
+        1222.58
+      ],
+      "originalWhisperConfidence": 0.612,
+      "originalEnglishGroqNearbyWords": [
+        "against",
+        "the",
+        "Zenon",
+        "clan."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1218.85,
+          "end": 1223.19,
+          "text": "you were the ultimate card that your dad kept on hand against the Zen'in clan."
+        },
+        {
+          "start": 1223.19,
+          "end": 1224.89,
+          "text": "Pisses you off, doesn't it?"
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": true,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2349,
+      "originalRawText": "didn't",
+      "draftEffectiveText": "don't",
+      "nativeTimeRange": [
+        1233.285,
+        1233.425
+      ],
+      "originalWhisperConfidence": 0.126,
+      "originalEnglishGroqNearbyWords": [
+        "been",
+        "so",
+        "long",
+        "I",
+        "don't",
+        "remember",
+        "what",
+        "he",
+        "looks"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1229.37,
+          "end": 1232.15,
+          "text": "I have no interest in where he is or what he's doing."
+        },
+        {
+          "start": 1232.15,
+          "end": 1235.04,
+          "text": "I haven't even seen him in years, so I don't remember what he looks like."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2366,
+      "originalRawText": "Zumiki's",
+      "draftEffectiveText": "Tsumiki's",
+      "nativeTimeRange": [
+        1238.847,
+        1239.347
+      ],
+      "originalWhisperConfidence": 0.782,
+      "originalEnglishGroqNearbyWords": [
+        "Tsumiki's",
+        "mother",
+        "hasn't",
+        "come"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1235.47,
+          "end": 1237.66,
+          "text": "Though I get the general idea from what you just said."
+        },
+        {
+          "start": 1238.33,
+          "end": 1241.49,
+          "text": "Tsumiki's mother hasn't come home for a while now, either."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "originalDubGroqIssue",
+        "originalDubTargetedControls",
+        "originalSubtitleVariant",
+        "candidateCCSha256",
+        "nearbyCues",
+        "reason"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2376,
+      "originalRawText": "Megami's",
+      "draftEffectiveText": "Megumi's",
+      "nativeTimeRange": [
+        1241.228,
+        1242.929
+      ],
+      "originalWhisperConfidence": 0.426,
+      "originalEnglishGroqNearbyWords": [
+        "Megumi's"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1238.33,
+          "end": 1241.49,
+          "text": "Tsumiki's mother hasn't come home for a while now, either."
+        },
+        {
+          "start": 1241.49,
+          "end": 1243.85,
+          "text": "Ah, Megumi's home!"
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "originalDubGroqIssue",
+        "originalDubTargetedControls",
+        "originalSubtitleVariant",
+        "candidateCCSha256",
+        "nearbyCues",
+        "reason"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2445,
+      "originalRawText": "Zenon",
+      "draftEffectiveText": "Zen'in",
+      "nativeTimeRange": [
+        1267.013,
+        1267.373
+      ],
+      "originalWhisperConfidence": 0.739,
+      "originalEnglishGroqNearbyWords": [
+        "to",
+        "go",
+        "to",
+        "the",
+        "Zenon?"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1264.11,
+          "end": 1265.78,
+          "text": "What do you want to do?"
+        },
+        {
+          "start": 1265.78,
+          "end": 1267.47,
+          "text": "Do you want to go to the Zen'in clan?"
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": true,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "sameSourceDecoderTermRationale"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2462,
+      "originalRawText": "As",
+      "draftEffectiveText": "If",
+      "nativeTimeRange": [
+        1273.42,
+        1273.5
+      ],
+      "originalWhisperConfidence": 0.5,
+      "originalEnglishGroqNearbyWords": [
+        "If",
+        "she",
+        "can,",
+        "then...",
+        "No."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1270.27,
+          "end": 1274.03,
+          "text": "If I go there, will Tsumiki be able to find happiness? It all depends on that."
+        },
+        {
+          "start": 1274.03,
+          "end": 1276.31,
+          "text": "No. A hundred percent no."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "originalDubGroqIssue",
+        "originalDubTargetedControls",
+        "originalSubtitleVariant",
+        "candidateCCSha256",
+        "nearbyCues",
+        "reason"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2481,
+      "originalRawText": "of",
+      "draftEffectiveText": "to",
+      "nativeTimeRange": [
+        1284.626,
+        1284.666
+      ],
+      "originalWhisperConfidence": 0.658,
+      "originalEnglishGroqNearbyWords": [
+        "Leave",
+        "the",
+        "rest",
+        "to",
+        "me."
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1283.84,
+          "end": 1285.75,
+          "text": "Leave the rest to me, then."
+        }
+      ],
+      "originalGroqExactProposedToken": true,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "SOURCE_GROQ_AND_CC_PROPOSED_EXACT",
+      "pass1CitationKeys": [
+        "candidateOriginalEnglishDubCC",
+        "candidateCCSha256",
+        "ccCueIndex",
+        "ccCueText",
+        "ccCueSeconds",
+        "cachedSameOriginalEnglishDubGroqAgreementTokenCount",
+        "method"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2503,
+      "originalRawText": "Long",
+      "draftEffectiveText": "",
+      "nativeTimeRange": [
+        1296.034,
+        1296.134
+      ],
+      "originalWhisperConfidence": 0.088,
+      "originalEnglishGroqNearbyWords": [
+        "Strong",
+        "enough",
+        "to",
+        "keep",
+        "up",
+        "with"
+      ],
+      "dubCcNearbyCue": [
+        {
+          "start": 1292.96,
+          "end": 1294.57,
+          "text": "Get stronger."
+        },
+        {
+          "start": 1295.42,
+          "end": 1297.98,
+          "text": "Strong enough to keep up with me."
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": false,
+      "groqExactRawToken": false,
+      "evidenceClass": "NO_LOCAL_EXACT_MATCH_CANONICAL_NAME_OR_OMISSION_RECHECK",
+      "pass1CitationKeys": [
+        "rawWhisperConfidence",
+        "originalDubGroqIssue",
+        "originalDubScopedIssue",
+        "ccCueText",
+        "reason"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    },
+    {
+      "originalIndex": 2622,
+      "originalRawText": "and",
+      "draftEffectiveText": "in",
+      "nativeTimeRange": [
+        1422.487,
+        1422.567
+      ],
+      "originalWhisperConfidence": 0.377,
+      "originalEnglishGroqNearbyWords": [],
+      "dubCcNearbyCue": [
+        {
+          "start": 1420.94,
+          "end": 1423.75,
+          "text": "How do you write \"motto\" in kanji?"
+        },
+        {
+          "start": 1423.75,
+          "end": 1426.56,
+          "text": "Wait, you use katakana? It's a foreign word?"
+        }
+      ],
+      "originalGroqExactProposedToken": false,
+      "ccExactProposedToken": true,
+      "groqExactRawToken": false,
+      "evidenceClass": "CC_LEXEME_GROQ_PHONETIC_OR_TIMING_UNCERTAIN",
+      "pass1CitationKeys": [
+        "rawSourceIssue",
+        "originalDubGroqIssue",
+        "originalDubGroqContext",
+        "originalDubCcSha256",
+        "originalCcPhrase",
+        "interpretation"
+      ],
+      "pass2Status": "INDEPENDENT_CANDIDATE_EVIDENCE_CHALLENGED_NOT_ACTOR_WORD_LISTENED_OR_ACCEPTED"
+    }
+  ]
+}
