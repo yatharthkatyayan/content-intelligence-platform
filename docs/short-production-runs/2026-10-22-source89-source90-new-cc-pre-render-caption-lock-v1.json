@@ -1,0 +1,1072 @@
+{
+  "schema": "JJK_S02_E04_E05_PRE_RENDER_CAPTION_REVIEW_LOCK_V1",
+  "createdAt": "2026-10-22",
+  "instruction": "Prepare source-grounded English-dub source captions for both episodes and future E04 original selected four Highlights. DO NOT render, queue, replace, archive, publish or mark captions approved until full lexical and native word clock validation.",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "status": "CAPTION_REVIEW_OPEN_RENDER_STRICTLY_DISABLED",
+  "renderAllowed": false,
+  "sourceIsAuthoritative": true,
+  "referenceCcIsAuditedButNotNativeWordClockAuthority": true,
+  "source89": {
+    "episode": "JJK S02E04",
+    "sourceContentId": 89,
+    "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+    "downloadedCcPath": "generated/cc/jjk/S02/04.srt",
+    "downloadedCcSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+    "priorSpringStatus": "READY_ACCEPTED_UNCHANGED",
+    "captionWordDraft": "docs/transcript-verification/source-89-E04-CC-first-native-word-caption-timing-working-2026-10-22.json",
+    "originalAudioCandidateFile": "docs/transcript-verification/source-89-s02e04-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
+    "evidenceScope": "CC-only words falling into native-audio PLAY_SOURCE scene envelopes; mapping via cue provisional midpoint ONLY for discovery, NEVER as final caption timing; some omissions may already be included as supplementary original dialogue clocks",
+    "oldReleaseCollectionManifest": "docs/short-production-runs/2026-10-22-source89-e04-all-four-owner-selected-exact-collection-v2.json",
+    "selectedHighlights": [
+      {
+        "highlightNumber": 1,
+        "selectedExistingMasterFile": "source89-jjk-s02e04-highlight-01-toji-geto-cursed-spirit-duel-amv-corner-r1.mp4",
+        "oldMasterSha256": "538f5d057019267cabbec697c4c3cbe59a1e6c3e26e3f06ea952d9e94ebac87d",
+        "basePlanFile": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-01-toji-geto-cursed-spirit-duel-p05-amv-corner-r1.json",
+        "basePlanBlobSha": "0d61e42bac3fc9e67ea7a19edbd8bcd4ec891aef",
+        "existingPlanSourceDialogueWords": 93,
+        "playSourceWindows": [
+          {
+            "start": 362.2,
+            "end": 375.94
+          },
+          {
+            "start": 405.7,
+            "end": 410.12
+          },
+          {
+            "start": 418,
+            "end": 429.1
+          },
+          {
+            "start": 450.31,
+            "end": 468.7
+          },
+          {
+            "start": 483.59,
+            "end": 500.34
+          }
+        ],
+        "unmappedCCWithinSelectedFootage": 12,
+        "alreadyPresentInOldPlanAtCueTime": 3,
+        "furtherReviewNeeded": 9,
+        "unmappedCCWordEvidence": [
+          {
+            "cueIndex": 61,
+            "ccWordIndex": 6,
+            "ccWord": "hide",
+            "ccCueStartSeconds": 361.68,
+            "ccCueEndSeconds": 364.1,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 457,
+                "text": "hide",
+                "start": 363.32,
+                "end": 363.56,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 363.334,
+              "end": 363.576,
+              "score": 0.661,
+              "controlIssue": 6135,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 63,
+            "ccWordIndex": 0,
+            "ccWord": "Riffraff.",
+            "ccCueStartSeconds": 375.17,
+            "ccCueEndSeconds": 376.43,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 71,
+            "ccWordIndex": 0,
+            "ccWord": "Then",
+            "ccCueStartSeconds": 406.79,
+            "ccCueEndSeconds": 408.62,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 406.891,
+              "end": 407.051,
+              "score": 0.459,
+              "controlIssue": 6137,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 74,
+            "ccWordIndex": 0,
+            "ccWord": "Idiot.",
+            "ccCueStartSeconds": 423.1,
+            "ccCueEndSeconds": 424.35,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 85,
+            "ccWordIndex": 4,
+            "ccWord": "brute-force",
+            "ccCueStartSeconds": 454.13,
+            "ccCueEndSeconds": 456,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 454.854,
+              "end": 455.437,
+              "score": 0.681,
+              "controlIssue": 6151,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 85,
+            "ccWordIndex": 5,
+            "ccWord": "him—",
+            "ccCueStartSeconds": 454.13,
+            "ccCueEndSeconds": 456,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 455.457,
+              "end": 455.598,
+              "score": 0.54,
+              "controlIssue": 6151,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 86,
+            "ccWordIndex": 0,
+            "ccWord": "I",
+            "ccCueStartSeconds": 483.49,
+            "ccCueEndSeconds": 486.66,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": null,
+                "text": "I",
+                "start": 483.694,
+                "end": 483.734,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 483.691,
+              "end": 483.731,
+              "score": 0.968,
+              "controlIssue": 6152,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 86,
+            "ccWordIndex": 1,
+            "ccWord": "didn't",
+            "ccCueStartSeconds": 483.49,
+            "ccCueEndSeconds": 486.66,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": null,
+                "text": "didn't",
+                "start": 483.754,
+                "end": 483.994,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 483.771,
+              "end": 483.992,
+              "score": 0.852,
+              "controlIssue": 6152,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 87,
+            "ccWordIndex": 1,
+            "ccWord": "would've",
+            "ccCueStartSeconds": 486.98,
+            "ccCueEndSeconds": 489.2,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 88,
+            "ccWordIndex": 1,
+            "ccWord": "since",
+            "ccCueStartSeconds": 489.2,
+            "ccCueEndSeconds": 491.58,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 489.704,
+              "end": 490.148,
+              "score": 0.611,
+              "controlIssue": 6152,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 88,
+            "ccWordIndex": 2,
+            "ccWord": "it's",
+            "ccCueStartSeconds": 489.2,
+            "ccCueEndSeconds": 491.58,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 490.612,
+              "end": 490.713,
+              "score": 0.603,
+              "controlIssue": 6152,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 90,
+            "ccWordIndex": 5,
+            "ccWord": "here.",
+            "ccCueStartSeconds": 497.35,
+            "ccCueEndSeconds": 499.98,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          }
+        ]
+      },
+      {
+        "highlightNumber": 2,
+        "selectedExistingMasterFile": "source89-jjk-s02e04-highlight-02-gojo-returns-red-vs-toji-amv-corner-r1.mp4",
+        "oldMasterSha256": "164d6f6831437c4d646a4d18f6b32c0b916448908615f17b5031ae3d1240955e",
+        "basePlanFile": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-02-gojo-returns-red-vs-toji-p05-amv-corner-r1.json",
+        "basePlanBlobSha": "6b61c997ca0ee3eca582e5d594dc418f1f207629",
+        "existingPlanSourceDialogueWords": 103,
+        "playSourceWindows": [
+          {
+            "start": 790.72,
+            "end": 800.92
+          },
+          {
+            "start": 836.89,
+            "end": 848.98
+          },
+          {
+            "start": 849.48,
+            "end": 855.77
+          },
+          {
+            "start": 856.4,
+            "end": 861.21
+          },
+          {
+            "start": 894.71,
+            "end": 911.35
+          }
+        ],
+        "unmappedCCWithinSelectedFootage": 9,
+        "alreadyPresentInOldPlanAtCueTime": 1,
+        "furtherReviewNeeded": 8,
+        "unmappedCCWordEvidence": [
+          {
+            "cueIndex": 164,
+            "ccWordIndex": 0,
+            "ccWord": "Hey,",
+            "ccCueStartSeconds": 791.14,
+            "ccCueEndSeconds": 793.85,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 791.602,
+              "end": 791.883,
+              "score": 0.616,
+              "controlIssue": 6163,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 185,
+            "ccWordIndex": 11,
+            "ccWord": "my",
+            "ccCueStartSeconds": 845.28,
+            "ccCueEndSeconds": 848.95,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 1349,
+                "text": "my",
+                "start": 844.399,
+                "end": 844.559,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 847.987,
+              "end": 848.068,
+              "score": 0.734,
+              "controlIssue": 6165,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 186,
+            "ccWordIndex": 1,
+            "ccWord": "going",
+            "ccCueStartSeconds": 849.45,
+            "ccCueEndSeconds": 850.95,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 849.754,
+              "end": 849.916,
+              "score": 0.638,
+              "controlIssue": 6165,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 186,
+            "ccWordIndex": 2,
+            "ccWord": "to",
+            "ccCueStartSeconds": 849.45,
+            "ccCueEndSeconds": 850.95,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 849.936,
+              "end": 849.997,
+              "score": 0.804,
+              "controlIssue": 6165,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 188,
+            "ccWordIndex": 2,
+            "ccWord": "it?",
+            "ccCueStartSeconds": 856.12,
+            "ccCueEndSeconds": 858.16,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 857.453,
+              "end": 857.514,
+              "score": 0.527,
+              "controlIssue": 6165,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 189,
+            "ccWordIndex": 0,
+            "ccWord": "Yeah...",
+            "ccCueStartSeconds": 858.16,
+            "ccCueEndSeconds": 859.67,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 858.281,
+              "end": 858.442,
+              "score": 0.504,
+              "controlIssue": 6165,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 190,
+            "ccWordIndex": 0,
+            "ccWord": "Maybe",
+            "ccCueStartSeconds": 859.67,
+            "ccCueEndSeconds": 861.46,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 195,
+            "ccWordIndex": 1,
+            "ccWord": "shock",
+            "ccCueStartSeconds": 905.46,
+            "ccCueEndSeconds": 908.88,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 905.782,
+              "end": 906.043,
+              "score": 0.932,
+              "controlIssue": 6168,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 195,
+            "ccWordIndex": 2,
+            "ccWord": "wave",
+            "ccCueStartSeconds": 905.46,
+            "ccCueEndSeconds": 908.88,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 906.084,
+              "end": 906.365,
+              "score": 0.809,
+              "controlIssue": 6168,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          }
+        ]
+      },
+      {
+        "highlightNumber": 3,
+        "selectedExistingMasterFile": "source89-jjk-s02e04-highlight-03-honored-one-hollow-purple-toji-final-amv-corner-r2-no-narration.mp4",
+        "oldMasterSha256": "2a9e2d1b244650fd5c1fcb62bcc9b236d6ee16f9841493be627434fa0b22f4ab",
+        "basePlanFile": "docs/short-production-runs/2026-10-22-source89-s02e04-highlight-03-honored-purple-toji-no-narration-native-impact-r2.json",
+        "basePlanBlobSha": "3ca76bb9973b49aa9e8c5d5991530f1d4b24661c",
+        "existingPlanSourceDialogueWords": 120,
+        "playSourceWindows": [
+          {
+            "start": 989.11,
+            "end": 998.58
+          },
+          {
+            "start": 1010.74,
+            "end": 1018.12
+          },
+          {
+            "start": 1027.2,
+            "end": 1033.85
+          },
+          {
+            "start": 1062.5,
+            "end": 1076.2
+          },
+          {
+            "start": 1079.4,
+            "end": 1083.32
+          },
+          {
+            "start": 1095.53,
+            "end": 1115.13
+          },
+          {
+            "start": 1138.86,
+            "end": 1145.6
+          },
+          {
+            "start": 1157.25,
+            "end": 1164.68
+          }
+        ],
+        "unmappedCCWithinSelectedFootage": 25,
+        "alreadyPresentInOldPlanAtCueTime": 11,
+        "furtherReviewNeeded": 14,
+        "unmappedCCWordEvidence": [
+          {
+            "cueIndex": 212,
+            "ccWordIndex": 3,
+            "ccWord": "grudge",
+            "ccCueStartSeconds": 988.88,
+            "ccCueEndSeconds": 990.88,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 1502,
+                "text": "grudge",
+                "start": 989.69,
+                "end": 989.93,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 989.688,
+              "end": 989.931,
+              "score": 0.541,
+              "controlIssue": 6171,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 0,
+            "ccWord": "\"Throughout",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 1,
+            "ccWord": "Heaven",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 2,
+            "ccWord": "and",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 1015.704,
+              "end": 1015.784,
+              "score": 0.5,
+              "controlIssue": 6172,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 3,
+            "ccWord": "Earth,",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 4,
+            "ccWord": "I",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": null,
+                "text": "I",
+                "start": 1015.49,
+                "end": 1015.61,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": null,
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 5,
+            "ccWord": "alone",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": null,
+                "text": "alone",
+                "start": 1015.71,
+                "end": 1016.19,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": null,
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 6,
+            "ccWord": "am",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": null,
+                "text": "am",
+                "start": 1016.491,
+                "end": 1016.691,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": null,
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 7,
+            "ccWord": "the",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": null,
+                "text": "the",
+                "start": 1016.771,
+                "end": 1016.911,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 1016.791,
+              "end": 1016.932,
+              "score": 0.93,
+              "controlIssue": 6172,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 8,
+            "ccWord": "honored",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": null,
+                "text": "honored",
+                "start": 1017.051,
+                "end": 1017.471,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 1017.053,
+              "end": 1017.496,
+              "score": 0.907,
+              "controlIssue": 6172,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 214,
+            "ccWordIndex": 9,
+            "ccWord": "one.\"",
+            "ccCueStartSeconds": 1015.14,
+            "ccCueEndSeconds": 1018.16,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": null,
+                "text": "one.",
+                "start": 1017.772,
+                "end": 1017.912,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 1017.757,
+              "end": 1017.898,
+              "score": 0.968,
+              "controlIssue": 6172,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 217,
+            "ccWordIndex": 1,
+            "ccWord": "demerit",
+            "ccCueStartSeconds": 1027.38,
+            "ccCueEndSeconds": 1028.92,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 1027.806,
+              "end": 1028.434,
+              "score": 0.711,
+              "controlIssue": 6172,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 217,
+            "ccWordIndex": 3,
+            "ccWord": "that",
+            "ccCueStartSeconds": 1027.38,
+            "ccCueEndSeconds": 1028.92,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 219,
+            "ccWordIndex": 6,
+            "ccWord": "Zen'in",
+            "ccCueStartSeconds": 1031.84,
+            "ccCueEndSeconds": 1034.8,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 1033.149,
+              "end": 1033.491,
+              "score": 0.625,
+              "controlIssue": 6172,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 225,
+            "ccWordIndex": 4,
+            "ccWord": "and",
+            "ccCueStartSeconds": 1061.78,
+            "ccCueEndSeconds": 1064.41,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 225,
+            "ccWordIndex": 5,
+            "ccWord": "push",
+            "ccCueStartSeconds": 1061.78,
+            "ccCueEndSeconds": 1064.41,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 225,
+            "ccWordIndex": 6,
+            "ccWord": "out",
+            "ccCueStartSeconds": 1061.78,
+            "ccCueEndSeconds": 1064.41,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 229,
+            "ccWordIndex": 2,
+            "ccWord": "would've",
+            "ccCueStartSeconds": 1082.01,
+            "ccCueEndSeconds": 1085.31,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 1082.573,
+              "end": 1082.855,
+              "score": 0.671,
+              "controlIssue": 6176,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 235,
+            "ccWordIndex": 2,
+            "ccWord": "Zen'in",
+            "ccCueStartSeconds": 1103.24,
+            "ccCueEndSeconds": 1104.87,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 1664,
+                "text": "Zenin",
+                "start": 1103.204,
+                "end": 1103.525,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": null,
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 236,
+            "ccWordIndex": 0,
+            "ccWord": "I",
+            "ccCueStartSeconds": 1105.95,
+            "ccCueEndSeconds": 1110.83,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 1105.95,
+              "end": 1106.07,
+              "score": 0.833,
+              "controlIssue": 6177,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 236,
+            "ccWordIndex": 5,
+            "ccWord": "to",
+            "ccCueStartSeconds": 1105.95,
+            "ccCueEndSeconds": 1110.83,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 1678,
+                "text": "to",
+                "start": 1109.546,
+                "end": 1109.646,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 1107.275,
+              "end": 1107.537,
+              "score": 0.677,
+              "controlIssue": 6177,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 236,
+            "ccWordIndex": 6,
+            "ccWord": "affirm",
+            "ccCueStartSeconds": 1105.95,
+            "ccCueEndSeconds": 1110.83,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 1107.557,
+              "end": 1107.777,
+              "score": 0.559,
+              "controlIssue": 6177,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 236,
+            "ccWordIndex": 7,
+            "ccWord": "myself.",
+            "ccCueStartSeconds": 1105.95,
+            "ccCueEndSeconds": 1110.83,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 1671,
+                "text": "myself",
+                "start": 1106.545,
+                "end": 1106.945,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 1107.798,
+              "end": 1108.179,
+              "score": 0.499,
+              "controlIssue": 6177,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 241,
+            "ccWordIndex": 0,
+            "ccWord": "Nah.",
+            "ccCueStartSeconds": 1144.33,
+            "ccCueEndSeconds": 1145.87,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": {
+              "start": 1144.512,
+              "end": 1144.796,
+              "score": 0.674,
+              "controlIssue": 6178,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 243,
+            "ccWordIndex": 8,
+            "ccWord": "Zen'in",
+            "ccCueStartSeconds": 1159.47,
+            "ccCueEndSeconds": 1162.14,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 1743,
+                "text": "Zenin",
+                "start": 1161.056,
+                "end": 1161.377,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 1161.056,
+              "end": 1161.377,
+              "score": 0.751,
+              "controlIssue": 6179,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          }
+        ]
+      },
+      {
+        "highlightNumber": 4,
+        "selectedExistingMasterFile": "source89-jjk-s02e04-highlight-04-gojo-geto-morality-amv-corner-r3-no-narration-facefix.mp4",
+        "oldMasterSha256": "9a5cc1585cb0f4390e52d16e152d1643d2200c1a353b618d94ea081b6f7cec2c",
+        "basePlanFile": "docs/short-production-runs/2026-10-22-source89-s02e04-highlight-04-gojo-geto-morality-no-narration-actor-crop-r3.json",
+        "basePlanBlobSha": "e455a129c206d7db03de8b5ef775726580d1e0fc",
+        "existingPlanSourceDialogueWords": 71,
+        "playSourceWindows": [
+          {
+            "start": 1356.85,
+            "end": 1359.859
+          },
+          {
+            "start": 1359.859,
+            "end": 1361.82
+          },
+          {
+            "start": 1362.56,
+            "end": 1369.81
+          },
+          {
+            "start": 1372.45,
+            "end": 1374.7
+          },
+          {
+            "start": 1388.73,
+            "end": 1399.76
+          },
+          {
+            "start": 1410.75,
+            "end": 1417.29
+          }
+        ],
+        "unmappedCCWithinSelectedFootage": 5,
+        "alreadyPresentInOldPlanAtCueTime": 3,
+        "furtherReviewNeeded": 2,
+        "unmappedCCWordEvidence": [
+          {
+            "cueIndex": 259,
+            "ccWordIndex": 0,
+            "ccWord": "Suguru,",
+            "ccCueStartSeconds": 1362.58,
+            "ccCueEndSeconds": 1366.21,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 1865,
+                "text": "Suguru,",
+                "start": 1362.686,
+                "end": 1363.246,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 1362.68,
+              "end": 1363.362,
+              "score": 0.848,
+              "controlIssue": 6182,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 260,
+            "ccWordIndex": 3,
+            "ccWord": "feel",
+            "ccCueStartSeconds": 1366.98,
+            "ccCueEndSeconds": 1369.92,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 1880,
+                "text": "feel",
+                "start": 1368.848,
+                "end": 1369.049,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": null,
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          },
+          {
+            "cueIndex": 260,
+            "ccWordIndex": 11,
+            "ccWord": "about",
+            "ccCueStartSeconds": 1366.98,
+            "ccCueEndSeconds": 1369.92,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 260,
+            "ccWordIndex": 12,
+            "ccWord": "it.",
+            "ccCueStartSeconds": 1366.98,
+            "ccCueEndSeconds": 1369.92,
+            "existingPlanEquivalent": [],
+            "acousticCandidate": null,
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+          },
+          {
+            "cueIndex": 271,
+            "ccWordIndex": 4,
+            "ccWord": "sorcerer.",
+            "ccCueStartSeconds": 1414.05,
+            "ccCueEndSeconds": 1417.01,
+            "existingPlanEquivalent": [
+              {
+                "rawIndex": 1957,
+                "text": "sorcerer.",
+                "start": 1416.538,
+                "end": 1417.018,
+                "verifiedFlagInOldPlan": true
+              }
+            ],
+            "acousticCandidate": {
+              "start": 1416.547,
+              "end": 1416.99,
+              "score": 0.719,
+              "controlIssue": 6185,
+              "status": "REVIEW_ONLY_NOT_APPROVED"
+            },
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+          }
+        ]
+      }
+    ],
+    "selectedCcOnlyCandidates": 51,
+    "selectedAlreadyRepresentedInPlanAtCueTime": 18,
+    "selectedRemainingForReview": 33,
+    "episodeWideUnscoredCandidateActorTokens": 146,
+    "episodeWideRiskCues": 70,
+    "captionNativeWordTimingApproved": false,
+    "reRenderPermitted": false
+  },
+  "source90": {
+    "episode": "JJK S02E05",
+    "sourceContentId": 90,
+    "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+    "downloadedCcPath": "generated/cc/jjk/S02/05.srt",
+    "downloadedCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+    "springP03": "NOT_READY",
+    "indexedRawOriginalWords": 2647,
+    "originalCcTokens": 2564,
+    "originalNativeMappedCcTokens": 1940,
+    "reviewOnlyScoredSupplementaryCcOnlyCandidates": 253,
+    "episodeWideUnscoredCandidateActorTokens": 356,
+    "episodeWideRiskCues": 128,
+    "existingPass1SingleIndexEvidenceChallengeCount": 56,
+    "independentFullEpisodePass2Approved": false,
+    "overlapSourceWindowSeconds": [
+      789,
+      801.11
+    ],
+    "knownLexicalOverlap": "granddaughter was — candidate supported by CC and independent Groq, conflicting simultaneous actor lines and no accepted native word clocks",
+    "captionNativeWordTimingApproved": false,
+    "episodeHighlightsPreparedForRendering": false
+  },
+  "releaseRules": {
+    "preserveOriginalVideos": true,
+    "preserveFourExistingEpisode4ReleaseSelections": true,
+    "prepareNewNamedManifestRevisionOnlyAfterWordsAndClocksApproved": true,
+    "doNotOverwriteOldRendererPlans": true,
+    "doNotInjectProvisionalSrtWordClocks": true,
+    "doNotStartHighlightrender": true,
+    "noYouTubeWrites": true
+  },
+  "exitRequirements": [
+    "E04 CC vs full original actor dialog source checked and supplementary word clocks P05 accepted for selected footage including Gojo honored line",
+    "E05 original actor whole episode two correction-integrated passes and independent Spring P03 READY with 0 ambiguous",
+    "E05 dialogue/report-text overlaps classified, CC-only words with weak/missing scores not silently accepted",
+    "E04 future four render plans independently validated against approved corrected caption-word layer",
+    "Only after explicit later owner instruction may new Highlights rendering be considered"
+  ]
+}
