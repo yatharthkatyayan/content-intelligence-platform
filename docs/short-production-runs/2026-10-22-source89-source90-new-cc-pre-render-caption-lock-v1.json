@@ -3,7 +3,7 @@
   "createdAt": "2026-10-22",
   "instruction": "Prepare source-grounded English-dub source captions for both episodes and future E04 original selected four Highlights. DO NOT render, queue, replace, archive, publish or mark captions approved until full lexical and native word clock validation.",
   "branch": "feature/engagement-bait-cross-episode-render",
-  "status": "E04_FOUR_INDEXED_SOURCE_CAPTION_PLANS_STAGED_E05_P03_R2_AND_695_SELECTED_NATIVE_CLOCKS_RECHECKED_TEN_VARIABLE_CLOCK_AUDIO_CANDIDATES_REVIEW_OPEN_NO_RENDER",
+  "status": "E04_429_WORDS_FOUR_SELECTED_SCENES_STATIC_QA_PASS_P05_OPEN_E05_R3_SPRING_READY_2555_WORDS_695_SELECTED_SCENE_R3_EXACT_WORD_CLOCK_MATCH_P05_OPEN_NO_RENDER",
   "renderAllowed": false,
   "sourceIsAuthoritative": true,
   "referenceCcIsAuditedButNotNativeWordClockAuthority": true,
@@ -1664,7 +1664,25 @@
       6294,
       6309
     ],
-    "latestSelectedSceneStructuralAudit": "429_WORDBYWORD_ENTRIES_WITHIN_SOURCE_SCENES_NO_DUPLICATE_INDEXES_NO_WORD_INTERVAL_OVERLAP_H03_LONG_EARTH_HOLD_REVIEW"
+    "latestSelectedSceneStructuralAudit": "429_WORDBYWORD_ENTRIES_WITHIN_SOURCE_SCENES_NO_DUPLICATE_INDEXES_NO_WORD_INTERVAL_OVERLAP_H03_LONG_EARTH_HOLD_REVIEW",
+    "lastStaticSelectedP05CaptionSceneAudit": {
+      "selectedHighlights": 4,
+      "totalStagedActorWords": 429,
+      "totalIndexedActorWordEntries": 414,
+      "totalSourceAudioVerifiedSupplementaryOrUnindexedActorWords": 15,
+      "allStagedWordClocksValid": 429,
+      "wordsFullyInsidePLAY_SOURCEWindows": 429,
+      "duplicateNonNullIndexedSourceWords": 0,
+      "currentH02YoureStartDispute": {
+        "originalNativeIndexStartSeconds": 859.976,
+        "newSmallEnControlIssue": 6378,
+        "mediumEnControlIssue": 6360,
+        "modelAgreementBothStartSeconds": 859.006,
+        "bothLongLowConfidenceWordDurationSeconds": 1.286,
+        "disposition": "RETAIN_NATIVE_CLOCKS_P05_PHONEME_ONSET_UNRESOLVED_NO_CC_INTERPOLATION"
+      },
+      "sourceWordAudioAndCaptionQaComplete": false
+    }
   },
   "source90": {
     "episode": "JJK S02E05",
@@ -1672,7 +1690,7 @@
     "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
     "downloadedCcPath": "generated/cc/jjk/S02/05.srt",
     "downloadedCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
-    "springP03": "READY_ZERO_AMBIGUITY_6328_R2",
+    "springP03": "READY_ZERO_AMBIGUITY_6369_R3",
     "indexedRawOriginalWords": 2647,
     "originalCcTokens": 2564,
     "originalNativeMappedCcTokens": 1940,
@@ -1688,14 +1706,14 @@
     "knownLexicalOverlap": "granddaughter was — candidate supported by CC and independent Groq, conflicting simultaneous actor lines and no accepted native word clocks",
     "captionNativeWordTimingApproved": false,
     "episodeHighlightsPreparedForRendering": false,
-    "acceptedP03VerifiedTranscriptFingerprint": "64e6326900d60bf818b1e1567ca1a94eefed32dc0ce7eed70ce1a90580721717",
-    "originalActorWordCountAfterLexicalCorrectionsAndOSTSuppression": 2557,
+    "acceptedP03VerifiedTranscriptFingerprint": "9bb3416cd8813abda5c32b154a83374c3c5bb3263eb48520066838c5ef040eae",
+    "originalActorWordCountAfterLexicalCorrectionsAndOSTSuppression": 2555,
     "nativeOriginalWhisperXIndexedSourceClocks": 2547,
     "multiWordCorrectedActorWordsAwaitingNativeClockQA": 10,
     "p03R2TwoCanonicalGetoSpellingFixesPendingControlIssue": null,
     "p03R2File": "docs/transcript-verification/source-90-p03-two-pass-original-english-dub-canonical-character-name-corrections-r2-2026-10-22.json",
-    "sourceNativeEffectiveWordMaster": "docs/transcript-verification/source-90-e05-p03-r2-accepted-2557-effective-actor-word-native-caption-master-2026-10-22.json",
-    "plannedH01H03SpringCorrectedCaptionWordStage": "docs/transcript-verification/source-90-e05-h01-h03-spring-verified-source-native-caption-words-no-render-2026-10-22.json",
+    "sourceNativeEffectiveWordMaster": "docs/transcript-verification/source-90-e05-p03-r3-accepted-2555-effective-actor-word-native-caption-master-2026-10-22.json",
+    "plannedH01H03SpringCorrectedCaptionWordStage": "docs/transcript-verification/source-90-e05-h01-h03-spring-r3-verified-695-native-actor-caption-stage-no-render-2026-10-22.json",
     "selectedProvisionalHighlightsOriginalWordSlots": 699,
     "selectedSourceCorrectedNativeActorWordClocks": 695,
     "selectedOriginalAsrDuplicateHypothesesRemoved": 4,
@@ -1728,7 +1746,30 @@
       "Jujutsu High School's",
       "candid he is"
     ],
-    "renderAllowed": false
+    "renderAllowed": false,
+    "latestSelectedR3ActorWordStage": "docs/transcript-verification/source-90-e05-h01-h03-spring-r3-verified-695-native-actor-caption-stage-no-render-2026-10-22.json",
+    "latestAcceptedP03R3": {
+      "submissionIssue": 6367,
+      "independentReadbackIssue": 6369,
+      "status": "READY",
+      "ambiguousSpanCount": 0,
+      "sourceOriginalRawIndexedWordCount": 2647,
+      "sourceEffectiveActorWordCount": 2555,
+      "verifiedTranscriptFingerprint": "9bb3416cd8813abda5c32b154a83374c3c5bb3263eb48520066838c5ef040eae",
+      "sourceR3FullIndexedSubmission": "docs/transcript-verification/source-90-p03-r3-true-duplicate-actor-index-suppression-ready-for-independent-check-2026-10-22.json",
+      "delta": {
+        "suppressedSourceOriginalIndexes": [
+          1028,
+          1042
+        ],
+        "reason": "Verified same-source dub CC plus independent Groq overlapping ASR duplicates; surviving source word clocks unchanged"
+      },
+      "r3WordMaster": "docs/transcript-verification/source-90-e05-p03-r3-accepted-2555-effective-actor-word-native-caption-master-2026-10-22.json",
+      "selectedSceneR3Stage": "docs/transcript-verification/source-90-e05-h01-h03-spring-r3-verified-695-native-actor-caption-stage-no-render-2026-10-22.json",
+      "selectedSceneActorWordCount": 695,
+      "selectedSceneLexicalAndNativeIndexedClockEqualR3Master": 695,
+      "selectedSceneR3AffectedOriginalIndexCount": 0
+    }
   },
   "releaseRules": {
     "preserveOriginalVideos": true,
@@ -1758,19 +1799,39 @@
     "noMutatingProductionActions": true
   },
   "currentCaptionPreparation20261022": {
-    "version": "E04-E05-20261022-P03-BOTH-READY-P05-ONGOING",
-    "episode4Status": "P03_READY_ALL_414_SOURCE_INDEXED_SCENE_WORDS_COVERED_15_SUPPLEMENTAL_REVIEWED_HONORED_LINE_DUAL_CONTEXT_TIME_PROOF_P05_PENDING",
-    "episode5Status": "P03_READY_VERIFIED_0_AMBIGUITY_ISSUES_6323_6324_P03_CANONICAL_NAME_R2_6328_PENDING_P05_CONTINUING",
+    "version": "E04-E05-20261022-BOTH-P03-READY-E05-R3-STAGED-P05-OPEN",
+    "episode4Status": "P03_READY_0_AMBIGUOUS_FOUR_SELECTED_SCENES_429_WORDS_414_INDEXED_PLUS_15_UNINDEXED_VALID_POSITIVE_CLOCKS_ALL_IN_PLAY_SOURCE_P05_ACOUSTIC_GATE_OPEN",
+    "episode5Status": "P03_R3_READY_ZERO_AMBIGUITY_SPRING_6367_6369_2555_FULL_EPISODE_ACTOR_WORDS_695_SELECTED_SCENES_R3_TEXT_AND_NATIVE_CLOCK_EXACT_P05_GATES_OPEN",
     "newArtifacts": [
       "docs/transcript-verification/source-90-p03-pass2-complete-2647-index-contextual-review-2026-10-22.json",
       "docs/transcript-verification/source-90-p03-two-pass-source-original-english-dub-verification-submission-prepared-2026-10-22.json",
       "docs/transcript-verification/source-90-p03-two-pass-original-english-dub-canonical-character-name-corrections-r2-2026-10-22.json",
       "docs/transcript-verification/source-90-e05-p03-accepted-2557-effective-actor-word-native-caption-master-2026-10-22.json",
       "docs/transcript-verification/source-90-e05-h01-h03-spring-verified-source-native-caption-words-no-render-2026-10-22.json",
-      "docs/transcript-verification/source-89-e04-h03-honored-one-two-model-source-dub-clock-adjudication-2026-10-22.json"
+      "docs/transcript-verification/source-89-e04-h03-honored-one-two-model-source-dub-clock-adjudication-2026-10-22.json",
+      "docs/transcript-verification/source-90-e05-p03-r3-accepted-2555-effective-actor-word-native-caption-master-2026-10-22.json",
+      "docs/transcript-verification/source-90-e05-h01-h03-spring-r3-verified-695-native-actor-caption-stage-no-render-2026-10-22.json"
     ],
     "userRequestedNoRender": true,
     "renderAllowed": false
   },
-  "lastCaptionContinuation": "2026-10-22 real E05 Spring r2 Geto lexeme master update and P05 authentic audio clock recovery; no media renders or queued production."
+  "lastCaptionContinuation": "2026-10-22 E05 r3 independent Spring P03 READY #6367/#6369; immutable r3 2555-word native master and 695-word scene stage; E04 429 staged native word inclusion QA; H02 low-confidence onset original source #6378; source P05 approval OPEN; no render.",
+  "latestCaptionContinuation20261022": {
+    "scope": "E04 E05 caption-only readiness; NO highlights/render/archives/YouTube",
+    "episode4SelectedStaged": {
+      "actorWords": 429,
+      "indexedWords": 414,
+      "supplementalActorWords": 15,
+      "sourcePlayWindowContainmentPass": 429,
+      "sourceSceneWordClockValidityPass": 429
+    },
+    "episode5AcceptedP03": "READY_6369_NEW_R3",
+    "episode5P03Fingerprint": "9bb3416cd8813abda5c32b154a83374c3c5bb3263eb48520066838c5ef040eae",
+    "episode5SourceNativeEffectiveWordMaster": "docs/transcript-verification/source-90-e05-p03-r3-accepted-2555-effective-actor-word-native-caption-master-2026-10-22.json",
+    "episode5SelectedNative695ActorWordsR3Stage": "docs/transcript-verification/source-90-e05-h01-h03-spring-r3-verified-695-native-actor-caption-stage-no-render-2026-10-22.json",
+    "episode5SelectedClockLexicalParityPassed": 695,
+    "onlyP05Pending": true,
+    "workerProbe": "6372 failed during worker restart; healthy stack #6375 and retry #6378 HTTP200 identical medium/small low-confidence 859.006 onset; native 859.976 retained pending phoneme review",
+    "renderAllowed": false
+  }
 }
