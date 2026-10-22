@@ -607,6 +607,10 @@ class CreativeRenderRequest(BaseModel):
     # standalone Fredoka/Montserrat experiments with no style ID remain valid.
     # AMV V2 is the owner's uploaded r6 Montserrat style over AMV V1 picture.
     amvStyle: str = Field(default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2)$")
+    # Named, SHA-pinned owner original image only. Never upgrade the tiny preview.
+    watermarkStyle: str = Field(
+        default="NONE", pattern=r"^(NONE|AML_NEON_BRUSH_GLITCH)$"
+    )
 
     @model_validator(mode="after")
     def lock_owner_approved_amv_v2(self):
@@ -9232,6 +9236,32 @@ def render_creative(
             detail="For a recap use recapSeriesTitle / recapPartNumber; channelBrand is for standalone Highlights",
         )
 
+    # Full-resolution watermark availability is a preflight, not a late
+    # compositing-time surprise after expensive source scenes have rendered.
+    owner_watermark_png = None
+    if request.watermarkStyle == "AML_NEON_BRUSH_GLITCH":
+        if render_profile != "NATIVE_SQUARE_1080_CAS018":
+            raise HTTPException(
+                status_code=400,
+                detail="AML Neon Brush Glitch Shift requires native-square CAS018 1080",
+            )
+        if request.channelBrand or request.recapPartNumber is not None:
+            raise HTTPException(
+                status_code=400,
+                detail="Do not combine old top-right brand with new Neon Brush image",
+            )
+        from .aml_neon_brush_production import resolve_approved_logo
+        try:
+            owner_watermark_png = resolve_approved_logo(MEDIA_ROOT)
+        except ValueError as exception:
+            raise HTTPException(status_code=409, detail=str(exception)) from exception
+        if (VIDEO_DIR / request.outputName).exists():
+            raise HTTPException(
+                status_code=409,
+                detail="Immutable branded output filename already exists",
+            )
+
+
     sorted_scenes = sorted(
         request.scenes,
         key=lambda scene: scene.order
@@ -9782,13 +9812,39 @@ def render_creative(
             brand_ass = render_highlight_brand_ass(
                 work_dir / "highlight-branding.ass",
             )
+        # Branded master is assembled privately first, then only promoted to
+        # the Windows generated/videos tree after approved image compositing.
+        # This prevents an unbranded incomplete MP4 from being mistaken for
+        # the requested owner-approved Glitch Shift result.
+        mastered_path = (
+            work_dir / "pre-logo-master.mp4"
+            if owner_watermark_png is not None
+            else output_file
+        )
         finalize_creative_video(
             concat_file,
-            output_file,
+            mastered_path,
             audio_overlays,
             brand_ass=brand_ass,
             render_profile=render_profile,
         )
+        if owner_watermark_png is not None:
+            from .aml_neon_brush_production import apply_glitch_shift_watermark
+            if get_audio_duration(mastered_path) < 9.1:
+                raise HTTPException(
+                    status_code=400,
+                    detail="4-second watermark at 5-9s requires >=9.1s video",
+                )
+            completed_branded_path = work_dir / "owner-logo-branded-master.mp4"
+            apply_glitch_shift_watermark(
+                mastered_path,
+                completed_branded_path,
+                owner_watermark_png,
+                work_dir,
+                request.outputFrameRate,
+                run_command,
+            )
+            os.replace(completed_branded_path, output_file)
 
         if handoff_diagnostics is not None:
             handoff_diagnostics["finalMaster"] = (
