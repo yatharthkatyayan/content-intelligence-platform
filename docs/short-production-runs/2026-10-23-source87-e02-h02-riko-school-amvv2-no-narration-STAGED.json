@@ -423,9 +423,9 @@
     },
     {
       "wordIndex": 715,
-      "text": "Hat-a-da!",
-      "startTimeSeconds": 425.881,
-      "endTimeSeconds": 426.121,
+      "text": "Ah-tah-tah!",
+      "startTimeSeconds": 425.72,
+      "endTimeSeconds": 426.18,
       "confidence": 0.313,
       "verified": true
     },
@@ -481,7 +481,7 @@
       "wordIndex": 722,
       "text": "going!",
       "startTimeSeconds": 427.341,
-      "endTimeSeconds": 427.582,
+      "endTimeSeconds": 428.18,
       "confidence": 0.886,
       "verified": true
     },
@@ -672,8 +672,8 @@
     {
       "wordIndex": 760,
       "text": "demands.",
-      "startTimeSeconds": 443.172,
-      "endTimeSeconds": 445.914,
+      "startTimeSeconds": 443.12,
+      "endTimeSeconds": 444.14,
       "confidence": 0.611,
       "verified": true
     },
@@ -1369,7 +1369,7 @@
       "wordIndex": 875,
       "text": "family.",
       "startTimeSeconds": 494.949,
-      "endTimeSeconds": 495.429,
+      "endTimeSeconds": 496,
       "confidence": 0.93,
       "verified": true
     }
@@ -1378,7 +1378,7 @@
     {
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 419.93,
-      "sourceEndTimeSeconds": 427.85,
+      "sourceEndTimeSeconds": 428.45,
       "visual": {
         "type": "VIDEO",
         "framing": "COVER_CROP",
@@ -1402,7 +1402,7 @@
     {
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 436.05,
-      "sourceEndTimeSeconds": 445.96,
+      "sourceEndTimeSeconds": 444.7,
       "visual": {
         "type": "VIDEO",
         "framing": "COVER_CROP",
@@ -1438,7 +1438,7 @@
     {
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 488.72,
-      "sourceEndTimeSeconds": 495.75,
+      "sourceEndTimeSeconds": 497.05,
       "visual": {
         "type": "VIDEO",
         "framing": "COVER_CROP",
@@ -1449,14 +1449,18 @@
     }
   ],
   "runPreflight": {
-    "status": "P05_PREPARED_PENDING_NATIVE_DUB_CC_AUDIO_PHONETIC_CORRECTION",
+    "status": "P05_GROQ_ORIGINAL_DUB_AND_CC_RECONCILED_READY",
     "originalPlanSha": "69bce47e07e98b41e873d4c032d421b77fd70a16",
     "sourceEffectiveTimingIssue": 4960,
     "ccReadbackIssue": 6444,
     "restoredOriginalKuroiFamilyExplanation": "480.9–488.34 original dub so narration no longer needed",
     "narrationNecessary": false,
     "knownLexicalFollowup": "Source original ASR #715 'Hat-a-da!' versus English CC 'Be quiet!'; audition original audio before rendering. Source #760 'demands' aligned to 445.914 while CC cue ends444.62; confirm natural line end. 'Yes' 498.59..499.50 lacks original ASR native word timestamp and is NOT in selected final trimmed scene; do not create invented word timing.",
-    "newOnly": true
+    "newOnly": true,
+    "groqOriginalDubIssue": 978,
+    "nativeCorrections": "Original Groq and original P03 both hear actor exclamation Ah-tah-tah (English CC localized Be quiet, not reliable lexical correction); fixes exact phrase index715 to Ah-tah-tah with Groq original timing 425.72-426.18, original spoken school going end428.18; demand word #760 restored Groq original timing443.12-444.14 and scene natural end444.7; 'Riko'/'Satoru' proper names; original Kuroi caretaker scenes and Geto family question fully retained; crop ends before separate audible Yes reply, no missing word in source selected scene.",
+    "renderReadyAfterSourceProof": true,
+    "reviewPending": false
   },
-  "renderAllowed": false
+  "renderAllowed": true
 }
