@@ -132,9 +132,39 @@
       "reason": "Different original-dub sound decoder timestamps conflict materially under simultaneous shouting. Lexical text supported, speaker-native word clocks NOT APPROVED; no CC cue time fabrication."
     },
     "criticalOther": [
-      "E05 H01 Groq extra If you ~6.5s earlier than indexed actor line: additional original-source medium acoustic control 6365 started, evaluate terminal result before any text/clock changes",
+      "Remaining global E05 overlapping village speaker daughter/was word clock and nonselected source utterance P05 QA; retain current source indexed actor clocks and no render",
       "All episode high-risk overlapping actor words, theme/credits/screen-text exclusions source-only confirmation",
       "E05 selected H02/H03 long word-hold/pause lexical and source clock QA; no visual render yet"
+    ],
+    "actorSpeechClockVerdicts": [
+      {
+        "caption": "If you want to kill me, then kill me.",
+        "acceptedOriginalRawIndexSpan": [
+          1953,
+          1961
+        ],
+        "acceptedNativeSourceStartSeconds": 1047.375,
+        "acceptedNativeSourceEndSeconds": 1048.996,
+        "downloadedOriginalEnglishDubCcCueSeconds": [
+          1047.1,
+          1048.84
+        ],
+        "originalGroqLongHypothesis": {
+          "firstTwoWordsSpan": [
+            1040.794,
+            1047.494
+          ],
+          "remainingPhraseAfterSeconds": 1047.494
+        },
+        "narrowMediumAudioIssue": 6365,
+        "mediumModelIncorrectEarlyHypothesis": [
+          1040.809,
+          1043.632
+        ],
+        "outcome": "DO_NOT_MOVE_WORD_CLOCKS_6_5_SECONDS_EARLY",
+        "rationale": "Raw original indexed WhisperX words 1953..1961 and dub-matched CC converge ~1047.1-1049.0; full Groq decoder incorrectly stretches If/you over a 6.7sec silent/dramatic lead-in before aligning the rest at 1047.5. New 14.3sec medium probe #6365 compressed the source phrase to ~1040-1043 and partly truncated downstream 'to that', showing contextual silent-gap alignment instability. Both alternative decoders' early guesses are not trustworthy original actor onset evidence; do not insert an early duplicate, retain Spring r2 native word clocks. This is cross-model rejection rather than a claim of direct human audio listening.",
+        "status": "ORIGINAL_INDEX_CLOCK_RETAINED_GROQ_GHOST_REJECTED_REVIEW_ONLY"
+      }
     ]
   },
   "renderAllowed": false,
@@ -147,6 +177,7 @@
     "docs/transcript-verification/source-89-source-90-seven-highlight-original-groq-independent-source-caption-delta-adjudication-2026-10-22.json",
     "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6359",
     "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6360",
-    "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6328"
+    "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6328",
+    "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6365"
   ]
 }
