@@ -42,3 +42,18 @@ Mandatory historical preflight rechecked latest feature branch/commit and the su
 - New `media-worker/app/aml_neon_brush_preview.py` renders four independent 720×720 H264 10s effects, 5.0–9.0 second overlay window, in new unique `generated/videos/aml-watermark-neon-brush-4s` (old circular previews remain immutable). Source helper copied from last known successful local renderer with wide 3:1 image handling, 4-second frame tracks, SHA manifest and safe no-overwrite behavior.
 - New safety endpoint `media-worker/app/main.py::POST /api/v1/media/aml-neon-brush-previews/render`, allowlisted no-args action `control-agent/app.py::media.aml-neon-brush-previews.render`. Regression `media-worker/app/test_aml_neon_brush_preview.py`, control test, local updater tests and platform capability contract updated.
 - Windows preflight command `control-agent.listener-status` submitted as [#6366](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6366). **NOT YET DEPLOYED / NOT YET RENDERED ON WINDOWS** as of this write. Next require live listener, guarded update SHA and test gates, then actual render + independent hash confirmation. No YouTube, source audio/captions or existing MP4s modified.
+
+## ✅ WINDOWS MEDIA WORKER TERMINAL RENDER — ACTUAL COMPLETED
+
+- Guarded local updater controls [#6368](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6368) and [#6374](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6374) confirm the actual Windows production stack deployed at **`fa273ea7ff58cb5564633c8bcd2da405801077d7`**, after 185 Spring tests PASS, media-worker including new Neon Brush animation regressions PASS, bridge and stickman gates PASS. API/media/control containers were healthy.
+- **Actual Windows local worker** no-args action [#6376](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6376) returned **HTTP200 / COMPLETED, reusedExisting=false**. This physically rendered the files in the Windows-bound `generated/videos/aml-watermark-neon-brush-4s` folder; this is not ChatGPT `/mnt/data`.
+- Exact source visual derivative SHA256 `8b6a7d41175fc33014a5734d7b6b9887403232b93a4a07509bed606a8515244c`; metadata `720×720`, `24fps`, `10.0s` MP4 H264 for each, watermark 5.0–9.0 seconds with intro/outro. Unique new assets are separate from the old circular-logo examples and don't modify finished Highlights/Recaps/Memes.
+  
+| Windows MP4 name | Size | SHA256 (worker actual bytes) |
+|---|---:|---|
+| `01-neon-brush-soft-fade-scale-10s.mp4` | 85,136 | `2723dd7728c781dbd0af9706f24bfa0d7166dabf911a9f9e5b79dd011b40053a` |
+| `02-neon-brush-slide-fade-10s.mp4` | 97,687 | `02f68c34b7b5391f50b039501b46b5a748e549a992a9a7e37ddc5e07b3ba8510` |
+| `03-neon-brush-energy-pop-10s.mp4` | 135,894 | `2526739711db5c1e61ff85b0520cdb7581db183fa167b627424fcf3658c532a4` |
+| `04-neon-brush-glitch-shift-10s.mp4` | 102,366 | `69c180a2ab8c2c6470502a50a7a27060afee01c6dccb6ad9483769b4d2187e32` |
+
+A no-reencode independent idempotent disk hash readback was submitted separately under [#6377](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6377). Do not claim readback verified until terminal. The initial render itself performs FFprobe and on-disk hashes and completed successfully. Permanent absolute Windows-only video-output rule is in root `AGENTS.md` and `docs/PLATFORM_CAPABILITIES.md`; do not regress to presenting ephemeral ChatGPT artifact links as delivered local files. Source asset is a 280×93 *preview derivative* of user's original 2172×724 approved transparent PNG; production Shorts should retain highest-quality original asset if one is staged and verified at full size.
