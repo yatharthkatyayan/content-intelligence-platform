@@ -1,0 +1,1087 @@
+{
+  "schema": "E04_E05_P05_SEVEN_STAGED_NATIVE_DIALOGUE_VS_INDEPENDENT_ORIGINAL_GROQ_AUDIT_V1",
+  "date": "2026-10-22",
+  "ownerInstruction": "Continue fixing captions for both episodes only; NO highlight video rendering or publication. Original English dub actor words and Spring approved lexical effective words control; downloaded CC variant and model hypothesis are not word-clock authority.",
+  "status": "COMPLETE_SEVEN_STAGED_SCENE_LEXICAL_COMPARISON_AWAIT_NATIVE_ACOUSTIC_CONFIRMATION",
+  "evidence": {
+    "source89GroqOriginalDubIssue": 5377,
+    "source90GroqOriginalDubIssue": 5958,
+    "source89SpringReadyIssue": 6273,
+    "source90SpringReadyR2Issue": 6328,
+    "source89CcSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+    "source90CcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8"
+  },
+  "method": "Compare each independently cached same-source Groq timed token to exact normalized source-native actor words inside selected footage (±0.85s E04 and ±1.35s E05); manually classify *all* unmatched ASR tokens. This is a lexical/timing risk investigation only: decoder audio hypotheses are fallible, and absence from both decoders cannot guarantee absence of speech.",
+  "counters": {
+    "selectedE04CaptionWords": 429,
+    "selectedE05CaptionWords": 695,
+    "totalSelectedNativeCaptionWords": 1124,
+    "selectedGroqWordAppearances": 1070,
+    "groqUnmatchedTokenAppearances": 27,
+    "adjudicatedAppearanceCount": 27,
+    "newSpokenActorWordsAcceptedByAutomaticDiff": 0
+  },
+  "criticalAudioOpen": [
+    {
+      "episode": 4,
+      "highlight": "H02",
+      "sourceSeconds": [
+        859.7,
+        861
+      ],
+      "risk": "Groq extra `All` interleaved between `so` and `right` may reflect a real separate utterance or ASR duplicate; original indexed staged actor phrase is `You're so right!`. No insertion without source confirmation."
+    },
+    {
+      "episode": 4,
+      "highlight": "H03",
+      "sourceSeconds": [
+        1062.5,
+        1066.2
+      ],
+      "risk": "Critical `Hollow Purple` attack phrase exists in P03-indexed caption words, but model word clocks differ by ~1.0s; source audio window required before timing revision."
+    },
+    {
+      "episode": 5,
+      "highlight": "H01",
+      "sourceSeconds": [
+        1040,
+        1048
+      ],
+      "risk": "Groq `If you` appears ~6.5 seconds before same indexed real utterance; do not inject ungrounded early duplicate."
+    },
+    {
+      "episode": 5,
+      "highlight": "all-episode",
+      "sourceSeconds": [
+        788.8,
+        793.5
+      ],
+      "risk": "Overlap of villagers under `My granddaughter was` requires explicit source timing adjudication, CC source cue alone insufficient."
+    }
+  ],
+  "otherCaps": [
+    "Matching the original Groq actor hypothesis across seven Highlight scenes does NOT establish completeness of every episode actor utterance; CC visual text and spoken audio can differ.",
+    "No exact word clock changes were made. Never substitute sentence-level downloaded CC time for original English-dub word start/end.",
+    "Preserve all old four E04 release masters, selected E04 prepared scene plans, E05 P03 r2 master and selected 695 words."
+  ],
+  "renderAllowed": false,
+  "noMediaRendersTriggered": true,
+  "highlightComparisons": [
+    {
+      "id": "E04_01",
+      "sourceContentId": 89,
+      "readOnlyPlan": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-01-toji-geto-cursed-spirit-duel-p05-amv-corner-r1.json",
+      "planBlobSha": "0d61e42bac3fc9e67ea7a19edbd8bcd4ec891aef",
+      "wordCount": 93,
+      "originalGroqWordsInScene": 88,
+      "originalGroqUnmatchedAfterLexemeAndTimeTolerance": 1,
+      "clockToleranceSeconds": 0.85,
+      "unmatchedEvidence": [
+        {
+          "sourceOriginalGroqWord": "But",
+          "groqSeconds": [
+            489.571,
+            490.571
+          ],
+          "reviewClassification": "SOURCE_AUDIO_TIMING_DRIFT_PRESENT_IN_SELECTED_CAPTION",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "I",
+              "t": 487.859
+            },
+            {
+              "text": "would",
+              "t": 487.959
+            },
+            {
+              "text": "have",
+              "t": 488.159
+            },
+            {
+              "text": "killed",
+              "t": 488.319
+            },
+            {
+              "text": "you",
+              "t": 488.614
+            },
+            {
+              "text": "if",
+              "t": 488.74
+            },
+            {
+              "text": "you",
+              "t": 488.82
+            }
+          ]
+        }
+      ],
+      "automaticSupplementalActorWordInsertsAuthorized": 0
+    },
+    {
+      "id": "E04_02",
+      "sourceContentId": 89,
+      "readOnlyPlan": "docs/short-production-runs/2026-10-22-source89-h02-r1-new-cc-hey-there-two-actor-words-caption-only-staged-v1.json",
+      "planBlobSha": "89690a73b19f1faef2373c20a6d77bd0c328403d",
+      "wordCount": 105,
+      "originalGroqWordsInScene": 100,
+      "originalGroqUnmatchedAfterLexemeAndTimeTolerance": 1,
+      "clockToleranceSeconds": 0.85,
+      "unmatchedEvidence": [
+        {
+          "sourceOriginalGroqWord": "All",
+          "groqSeconds": [
+            860.324,
+            860.684
+          ],
+          "reviewClassification": "POTENTIAL_SECOND_VOICE_OR_GROQ_DUPLICATE_NEEDS_AUDIO",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "could",
+              "t": 858.414
+            },
+            {
+              "text": "be",
+              "t": 858.554
+            },
+            {
+              "text": "right!",
+              "t": 858.715
+            },
+            {
+              "text": "You're",
+              "t": 859.976
+            },
+            {
+              "text": "so",
+              "t": 860.256
+            },
+            {
+              "text": "right!",
+              "t": 860.637
+            }
+          ]
+        }
+      ],
+      "automaticSupplementalActorWordInsertsAuthorized": 0
+    },
+    {
+      "id": "E04_03",
+      "sourceContentId": 89,
+      "readOnlyPlan": "docs/short-production-runs/2026-10-22-source89-h03-r2-dub-cc-restored-33-actor-words-natural-utterance-staged-r2.json",
+      "planBlobSha": "a9a545db67468f8725e9d591d969cb3f850f44d7",
+      "wordCount": 160,
+      "originalGroqWordsInScene": 130,
+      "originalGroqUnmatchedAfterLexemeAndTimeTolerance": 7,
+      "clockToleranceSeconds": 0.85,
+      "unmatchedEvidence": [
+        {
+          "sourceOriginalGroqWord": "Zenon",
+          "groqSeconds": [
+            1033.263,
+            1033.443
+          ],
+          "reviewClassification": "SOURCE_AUDIO_CLOCK_DISAGREEMENT_WORD_PRESENT",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "You",
+              "t": 1032.13
+            },
+            {
+              "text": "were",
+              "t": 1032.31
+            },
+            {
+              "text": "a",
+              "t": 1032.53
+            },
+            {
+              "text": "member",
+              "t": 1032.59
+            },
+            {
+              "text": "of",
+              "t": 1032.891
+            },
+            {
+              "text": "the",
+              "t": 1032.991
+            },
+            {
+              "text": "Zen'in",
+              "t": 1033.131
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "Hollow",
+          "groqSeconds": [
+            1063.383,
+            1064.723
+          ],
+          "reviewClassification": "SOURCE_AUDIO_CLOCK_DISAGREEMENT_WORD_PRESENT",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "Imaginary",
+              "t": 1062.685
+            },
+            {
+              "text": "technique.",
+              "t": 1063.405
+            },
+            {
+              "text": "Hollow,",
+              "t": 1064.445
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "Purple",
+          "groqSeconds": [
+            1064.263,
+            1065.623
+          ],
+          "reviewClassification": "GROQ_HALLUCINATION_SUSPECT_NOT_PRESENT_IN_ACCEPTED_P03",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "Imaginary",
+              "t": 1062.685
+            },
+            {
+              "text": "technique.",
+              "t": 1063.405
+            },
+            {
+              "text": "Hollow,",
+              "t": 1064.445
+            },
+            {
+              "text": "purple.",
+              "t": 1065.386
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "To",
+          "groqSeconds": [
+            1097.018,
+            1097.038
+          ],
+          "reviewClassification": "GROQ_HALLUCINATION_SUSPECT_NOT_PRESENT_IN_ACCEPTED_P03",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "I",
+              "t": 1095.602
+            },
+            {
+              "text": "wanted",
+              "t": 1095.722
+            },
+            {
+              "text": "to",
+              "t": 1096.022
+            },
+            {
+              "text": "reject",
+              "t": 1096.142
+            },
+            {
+              "text": "him.",
+              "t": 1096.543
+            },
+            {
+              "text": "I",
+              "t": 1097.663
+            },
+            {
+              "text": "wanted",
+              "t": 1097.783
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "be",
+          "groqSeconds": [
+            1097.038,
+            1097.058
+          ],
+          "reviewClassification": "GROQ_HALLUCINATION_SUSPECT_NOT_PRESENT_IN_ACCEPTED_P03",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "I",
+              "t": 1095.602
+            },
+            {
+              "text": "wanted",
+              "t": 1095.722
+            },
+            {
+              "text": "to",
+              "t": 1096.022
+            },
+            {
+              "text": "reject",
+              "t": 1096.142
+            },
+            {
+              "text": "him.",
+              "t": 1096.543
+            },
+            {
+              "text": "I",
+              "t": 1097.663
+            },
+            {
+              "text": "wanted",
+              "t": 1097.783
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "continued...",
+          "groqSeconds": [
+            1097.058,
+            1097.078
+          ],
+          "reviewClassification": "PHONETIC_NAME_ZENON_VS_ZENIN_ACTOR_WORD_PRESENT",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "I",
+              "t": 1095.602
+            },
+            {
+              "text": "wanted",
+              "t": 1095.722
+            },
+            {
+              "text": "to",
+              "t": 1096.022
+            },
+            {
+              "text": "reject",
+              "t": 1096.142
+            },
+            {
+              "text": "him.",
+              "t": 1096.543
+            },
+            {
+              "text": "I",
+              "t": 1097.663
+            },
+            {
+              "text": "wanted",
+              "t": 1097.783
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "Zenon",
+          "groqSeconds": [
+            1161.078,
+            1161.318
+          ],
+          "reviewClassification": "PHONETIC_NAME_ZENON_VS_ZENIN_ACTOR_WORD_PRESENT",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "my",
+              "t": 1159.596
+            },
+            {
+              "text": "kid",
+              "t": 1159.776
+            },
+            {
+              "text": "will",
+              "t": 1159.996
+            },
+            {
+              "text": "be",
+              "t": 1160.176
+            },
+            {
+              "text": "sold",
+              "t": 1160.296
+            },
+            {
+              "text": "off",
+              "t": 1160.656
+            },
+            {
+              "text": "to",
+              "t": 1160.836
+            }
+          ]
+        }
+      ],
+      "automaticSupplementalActorWordInsertsAuthorized": 0
+    },
+    {
+      "id": "E04_04",
+      "sourceContentId": 89,
+      "readOnlyPlan": "docs/short-production-runs/2026-10-22-source89-s02e04-highlight-04-gojo-geto-morality-no-narration-actor-crop-r3.json",
+      "planBlobSha": "e455a129c206d7db03de8b5ef775726580d1e0fc",
+      "wordCount": 71,
+      "originalGroqWordsInScene": 64,
+      "originalGroqUnmatchedAfterLexemeAndTimeTolerance": 3,
+      "clockToleranceSeconds": 0.85,
+      "unmatchedEvidence": [
+        {
+          "sourceOriginalGroqWord": "The",
+          "groqSeconds": [
+            1365.868,
+            1367.208
+          ],
+          "reviewClassification": "SOURCE_AUDIO_TIMING_DRIFT_WORD_PRESENT",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "should",
+              "t": 1364.267
+            },
+            {
+              "text": "we",
+              "t": 1364.547
+            },
+            {
+              "text": "kill",
+              "t": 1365.187
+            },
+            {
+              "text": "these",
+              "t": 1365.427
+            },
+            {
+              "text": "guys?",
+              "t": 1365.607
+            },
+            {
+              "text": "The",
+              "t": 1367.088
+            },
+            {
+              "text": "way",
+              "t": 1367.248
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "Especially",
+          "groqSeconds": [
+            1412.628,
+            1414.428
+          ],
+          "reviewClassification": "SOURCE_AUDIO_TIMING_DRIFT_WORD_PRESENT",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "It's",
+              "t": 1411.414
+            },
+            {
+              "text": "very",
+              "t": 1411.554
+            },
+            {
+              "text": "important",
+              "t": 1411.914
+            },
+            {
+              "text": "that",
+              "t": 1412.515
+            },
+            {
+              "text": "there",
+              "t": 1412.675
+            },
+            {
+              "text": "is,",
+              "t": 1412.935
+            },
+            {
+              "text": "especially",
+              "t": 1414.116
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "for",
+          "groqSeconds": [
+            1414.428,
+            1415.688
+          ],
+          "reviewClassification": "SOURCE_AUDIO_TIMING_DRIFT_WORD_PRESENT",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "that",
+              "t": 1412.515
+            },
+            {
+              "text": "there",
+              "t": 1412.675
+            },
+            {
+              "text": "is,",
+              "t": 1412.935
+            },
+            {
+              "text": "especially",
+              "t": 1414.116
+            },
+            {
+              "text": "for",
+              "t": 1415.597
+            },
+            {
+              "text": "a",
+              "t": 1415.817
+            },
+            {
+              "text": "jujutsu",
+              "t": 1415.897
+            }
+          ]
+        }
+      ],
+      "automaticSupplementalActorWordInsertsAuthorized": 0
+    },
+    {
+      "id": "E05_01",
+      "sourceContentId": 90,
+      "readOnlyPlan": "docs/transcript-verification/source-90-e05-h01-h03-spring-r2-verified-695-native-actor-caption-stage-no-render-2026-10-22.json#H01",
+      "planBlobSha": "c68f384dd199b3bb89461f1ab31c522405b6edf4",
+      "wordCount": 219,
+      "originalGroqWordsInScene": 216,
+      "originalGroqUnmatchedAfterLexemeAndTimeTolerance": 4,
+      "clockToleranceSeconds": 1.35,
+      "unmatchedEvidence": [
+        {
+          "sourceOriginalGroqWord": "already",
+          "groqSeconds": [
+            953.774,
+            959.354
+          ],
+          "reviewClassification": "GROQ_ONLY_NO_INDEPENDENT_ACTOR_CORROBORATION",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "Suguru,",
+              "t": 952.37
+            },
+            {
+              "text": "explain",
+              "t": 953.55
+            },
+            {
+              "text": "yourself.",
+              "t": 954.051
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "that",
+          "groqSeconds": [
+            1007.654,
+            1009.174
+          ],
+          "reviewClassification": "SOURCE_TIMING_DRIFT_WORD_PRESENT",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "That",
+              "t": 1006.159
+            },
+            {
+              "text": "you",
+              "t": 1006.339
+            },
+            {
+              "text": "would",
+              "t": 1006.499
+            },
+            {
+              "text": "try",
+              "t": 1006.659
+            },
+            {
+              "text": "to",
+              "t": 1006.92
+            },
+            {
+              "text": "convince",
+              "t": 1007.06
+            },
+            {
+              "text": "someone",
+              "t": 1007.48
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "If",
+          "groqSeconds": [
+            1040.794,
+            1046.054
+          ],
+          "reviewClassification": "GROQ_EARLY_DUPLICATE_SUSPECT",
+          "nearbyAcceptedActorWords": []
+        },
+        {
+          "sourceOriginalGroqWord": "you",
+          "groqSeconds": [
+            1046.054,
+            1047.494
+          ],
+          "reviewClassification": "GROQ_EARLY_DUPLICATE_SUSPECT",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "If",
+              "t": 1047.375
+            },
+            {
+              "text": "you",
+              "t": 1047.475
+            },
+            {
+              "text": "want",
+              "t": 1047.615
+            },
+            {
+              "text": "to",
+              "t": 1047.815
+            },
+            {
+              "text": "kill",
+              "t": 1047.935
+            }
+          ]
+        }
+      ],
+      "automaticSupplementalActorWordInsertsAuthorized": 0
+    },
+    {
+      "id": "E05_02",
+      "sourceContentId": 90,
+      "readOnlyPlan": "docs/transcript-verification/source-90-e05-h01-h03-spring-r2-verified-695-native-actor-caption-stage-no-render-2026-10-22.json#H02",
+      "planBlobSha": "c68f384dd199b3bb89461f1ab31c522405b6edf4",
+      "wordCount": 329,
+      "originalGroqWordsInScene": 327,
+      "originalGroqUnmatchedAfterLexemeAndTimeTolerance": 9,
+      "clockToleranceSeconds": 1.35,
+      "unmatchedEvidence": [
+        {
+          "sourceOriginalGroqWord": "jiu-jitsu",
+          "groqSeconds": [
+            1193.722,
+            1194.122
+          ],
+          "reviewClassification": "PHONETIC_JUJUTSU_SPELLING_MATCH",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "dad.",
+              "t": 1191.879
+            },
+            {
+              "text": "He's",
+              "t": 1192.84
+            },
+            {
+              "text": "from",
+              "t": 1193
+            },
+            {
+              "text": "this",
+              "t": 1193.16
+            },
+            {
+              "text": "Big",
+              "t": 1193.304
+            },
+            {
+              "text": "Shot",
+              "t": 1193.524
+            },
+            {
+              "text": "jujutsu",
+              "t": 1193.744
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "Megumi,",
+          "groqSeconds": [
+            1217.73,
+            1218.41
+          ],
+          "reviewClassification": "NAME_MEGUMI_SUFFIX_VARIANT_MATCH",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "to",
+              "t": 1215.994
+            },
+            {
+              "text": "sell",
+              "t": 1216.114
+            },
+            {
+              "text": "off",
+              "t": 1216.374
+            },
+            {
+              "text": "a",
+              "t": 1216.534
+            },
+            {
+              "text": "kid.",
+              "t": 1216.614
+            },
+            {
+              "text": "So",
+              "t": 1217.638
+            },
+            {
+              "text": "Megumi-kun,",
+              "t": 1217.858
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "Zenon",
+          "groqSeconds": [
+            1222.33,
+            1222.53
+          ],
+          "reviewClassification": "NAME_ZENIN_PRONUNCIATION_MATCH",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "hole",
+              "t": 1220.439
+            },
+            {
+              "text": "that",
+              "t": 1220.659
+            },
+            {
+              "text": "your",
+              "t": 1220.779
+            },
+            {
+              "text": "dad",
+              "t": 1220.959
+            },
+            {
+              "text": "kept",
+              "t": 1221.2
+            },
+            {
+              "text": "on",
+              "t": 1221.48
+            },
+            {
+              "text": "hand",
+              "t": 1221.6
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "kinda",
+          "groqSeconds": [
+            1227.69,
+            1227.95
+          ],
+          "reviewClassification": "ASR_SPLIT_OR_INTERRUPTED_PHRASE_MATCH",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "about",
+              "t": 1225.901
+            },
+            {
+              "text": "that",
+              "t": 1226.162
+            },
+            {
+              "text": "dad",
+              "t": 1226.342
+            },
+            {
+              "text": "of",
+              "t": 1226.582
+            },
+            {
+              "text": "yours.",
+              "t": 1226.662
+            },
+            {
+              "text": "I",
+              "t": 1227.622
+            },
+            {
+              "text": "kind",
+              "t": 1227.722
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "pro-",
+          "groqSeconds": [
+            1227.95,
+            1227.97
+          ],
+          "reviewClassification": "ASR_SPLIT_OR_INTERRUPTED_PHRASE_MATCH",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "that",
+              "t": 1226.162
+            },
+            {
+              "text": "dad",
+              "t": 1226.342
+            },
+            {
+              "text": "of",
+              "t": 1226.582
+            },
+            {
+              "text": "yours.",
+              "t": 1226.662
+            },
+            {
+              "text": "I",
+              "t": 1227.622
+            },
+            {
+              "text": "kind",
+              "t": 1227.722
+            },
+            {
+              "text": "of...",
+              "t": 1227.902
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "first",
+          "groqSeconds": [
+            1252.37,
+            1252.71
+          ],
+          "reviewClassification": "SPLIT_SINGLE_WORD_FIRST_GRADER",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "Wow,",
+              "t": 1250.828
+            },
+            {
+              "text": "are",
+              "t": 1251.789
+            },
+            {
+              "text": "you",
+              "t": 1251.869
+            },
+            {
+              "text": "really",
+              "t": 1252.049
+            },
+            {
+              "text": "a",
+              "t": 1252.329
+            },
+            {
+              "text": "first-grader?",
+              "t": 1252.449
+            },
+            {
+              "text": "Well,",
+              "t": 1253.749
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "grader?",
+          "groqSeconds": [
+            1252.71,
+            1252.99
+          ],
+          "reviewClassification": "SPLIT_SINGLE_WORD_FIRST_GRADER",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "Wow,",
+              "t": 1250.828
+            },
+            {
+              "text": "are",
+              "t": 1251.789
+            },
+            {
+              "text": "you",
+              "t": 1251.869
+            },
+            {
+              "text": "really",
+              "t": 1252.049
+            },
+            {
+              "text": "a",
+              "t": 1252.329
+            },
+            {
+              "text": "first-grader?",
+              "t": 1252.449
+            },
+            {
+              "text": "Well,",
+              "t": 1253.749
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "Zenon?",
+          "groqSeconds": [
+            1267.11,
+            1267.77
+          ],
+          "reviewClassification": "NAME_ZENIN_PRONUNCIATION_MATCH",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "do",
+              "t": 1265.173
+            },
+            {
+              "text": "you",
+              "t": 1266.133
+            },
+            {
+              "text": "want",
+              "t": 1266.333
+            },
+            {
+              "text": "to",
+              "t": 1266.553
+            },
+            {
+              "text": "go",
+              "t": 1266.653
+            },
+            {
+              "text": "to",
+              "t": 1266.813
+            },
+            {
+              "text": "the",
+              "t": 1266.893
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "Try",
+          "groqSeconds": [
+            1293.37,
+            1293.59
+          ],
+          "reviewClassification": "MORPHOLOGY_TRY_TRYING_MATCH",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "So",
+              "t": 1291.45
+            },
+            {
+              "text": "do",
+              "t": 1291.611
+            },
+            {
+              "text": "your",
+              "t": 1291.751
+            },
+            {
+              "text": "best.",
+              "t": 1291.911
+            },
+            {
+              "text": "Trying",
+              "t": 1293.432
+            },
+            {
+              "text": "to",
+              "t": 1293.692
+            },
+            {
+              "text": "get",
+              "t": 1293.772
+            }
+          ]
+        }
+      ],
+      "automaticSupplementalActorWordInsertsAuthorized": 0
+    },
+    {
+      "id": "E05_03",
+      "sourceContentId": 90,
+      "readOnlyPlan": "docs/transcript-verification/source-90-e05-h01-h03-spring-r2-verified-695-native-actor-caption-stage-no-render-2026-10-22.json#H03",
+      "planBlobSha": "c68f384dd199b3bb89461f1ab31c522405b6edf4",
+      "wordCount": 147,
+      "originalGroqWordsInScene": 145,
+      "originalGroqUnmatchedAfterLexemeAndTimeTolerance": 2,
+      "clockToleranceSeconds": 1.35,
+      "unmatchedEvidence": [
+        {
+          "sourceOriginalGroqWord": "Kato,",
+          "groqSeconds": [
+            592.647,
+            593.427
+          ],
+          "reviewClassification": "PHONETIC_GETO_KUN_ASR_VARIANT_MATCH",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "Geto-kun,",
+              "t": 592.831
+            },
+            {
+              "text": "do",
+              "t": 593.811
+            },
+            {
+              "text": "you",
+              "t": 593.952
+            },
+            {
+              "text": "hate",
+              "t": 594.172
+            },
+            {
+              "text": "non-sorcerers?",
+              "t": 594.55
+            }
+          ]
+        },
+        {
+          "sourceOriginalGroqWord": "non-zorcerers?",
+          "groqSeconds": [
+            594.427,
+            595.447
+          ],
+          "reviewClassification": "PHONETIC_NON_SORCERERS_ASR_VARIANT_MATCH",
+          "nearbyAcceptedActorWords": [
+            {
+              "text": "Geto-kun,",
+              "t": 592.831
+            },
+            {
+              "text": "do",
+              "t": 593.811
+            },
+            {
+              "text": "you",
+              "t": 593.952
+            },
+            {
+              "text": "hate",
+              "t": 594.172
+            },
+            {
+              "text": "non-sorcerers?",
+              "t": 594.55
+            }
+          ]
+        }
+      ],
+      "automaticSupplementalActorWordInsertsAuthorized": 0
+    }
+  ]
+}
