@@ -1,0 +1,285 @@
+{
+  "schema": "JJK_E05_P05_SOURCE_ACTOR_ORIGINAL_AUDIO_NATURAL_BOUNDARY_SHOT_CANDIDATE_V1",
+  "created": "2026-10-22",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "currentSpringP03Fingerprint": "9bb3416cd8813abda5c32b154a83374c3c5bb3263eb48520066838c5ef040eae",
+  "p03IndependentReadyIssue": 6369,
+  "sourceOriginalDub": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+  "sourceAudioStreamIndex": 1,
+  "sourceAudioSpeed": 1,
+  "sourceOriginalSfxPreserved": true,
+  "creativeMode": "NARRATOR_FREE_WHEN_ORIGINAL_STORY_SUFFICIENT",
+  "v1SceneBoundaryValidation": "WORD_INDEX_P03_RAW_NATIVE_TIMES_NATURAL_BOUNDARY_PROVISIONAL_SHOT_VISUAL_NOT_REVIEWED",
+  "highlights": [
+    {
+      "highlightId": "H01",
+      "editorialAngle": "Geto and Gojo's irreversible ideological separation",
+      "p05NoNarratorSourceWindows": [
+        {
+          "order": 0,
+          "sourceStartTimeSeconds": 952.1,
+          "sourceEndTimeSeconds": 954.75,
+          "durationSeconds": 2.65,
+          "selectedP03ActorWordCount": 3,
+          "firstWord": {
+            "index": 1750,
+            "text": "Suguru,",
+            "startsAt": 952.37
+          },
+          "lastWord": {
+            "index": 1752,
+            "text": "yourself.",
+            "endsAt": 954.491
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Gojo demands that Suguru explain himself; complete source utterance and expressive face hook",
+          "framingFinalActorSourceShotVerified": false
+        },
+        {
+          "order": 1,
+          "sourceStartTimeSeconds": 958.75,
+          "sourceEndTimeSeconds": 1003.15,
+          "durationSeconds": 44.4,
+          "selectedP03ActorWordCount": 113,
+          "firstWord": {
+            "index": 1753,
+            "text": "You",
+            "startsAt": 958.992
+          },
+          "lastWord": {
+            "index": 1865,
+            "text": "you?",
+            "endsAt": 1002.976
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Full original exchange grounds non-sorcerer violence, family stakes, pointlessness and the impossible-to-possible clash without narrator",
+          "framingFinalActorSourceShotVerified": false
+        },
+        {
+          "order": 2,
+          "sourceStartTimeSeconds": 1005.95,
+          "sourceEndTimeSeconds": 1038.05,
+          "durationSeconds": 32.1,
+          "selectedP03ActorWordCount": 87,
+          "firstWord": {
+            "index": 1866,
+            "text": "That",
+            "startsAt": 1006.159
+          },
+          "lastWord": {
+            "index": 1952,
+            "text": "it.",
+            "endsAt": 1037.709
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Gojo strongest identity challenge through Geto's declared decision, preserve actor pauses and reaction",
+          "framingFinalActorSourceShotVerified": false
+        },
+        {
+          "order": 3,
+          "sourceStartTimeSeconds": 1047.15,
+          "sourceEndTimeSeconds": 1052.9,
+          "durationSeconds": 5.75,
+          "selectedP03ActorWordCount": 16,
+          "firstWord": {
+            "index": 1953,
+            "text": "If",
+            "startsAt": 1047.375
+          },
+          "lastWord": {
+            "index": 1968,
+            "text": "that.",
+            "endsAt": 1052.638
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Original Gojo/Geto kill-me consequence punchline and natural final reply",
+          "framingFinalActorSourceShotVerified": false
+        }
+      ],
+      "sourceOriginalActorWordBankFile": "docs/short-production-runs/2026-10-22-source90-e05-h01-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "sourceOriginalActorWordCountInCandidateCuts": 219,
+      "sourceOriginalActorWordCountInFullPreplan": 219,
+      "intentionallySkippedActorWordCountInRemovedSourceWindows": 0,
+      "durationSeconds": 84.9,
+      "maxClipWindowSeconds": 44.4,
+      "finalShotFramingNotValidated": true,
+      "clipAudioMustRemainNaturalOneX": true,
+      "needPerShotVisualEvidence": true,
+      "applyCaptionOnlySourceIndexOverridesAfterSelectingCuts": [],
+      "p05SourceWordClippingCheck": "PASS_ZERO_PARTIAL_IMMUTABLE_INDEX_WORDS_ON_ANY_CLIP_BOUNDARY"
+    },
+    {
+      "highlightId": "H02",
+      "editorialAngle": "Gojo meets Megumi and promises to protect his and Tsumiki's future",
+      "p05NoNarratorSourceWindows": [
+        {
+          "order": 0,
+          "sourceStartTimeSeconds": 1174.65,
+          "sourceEndTimeSeconds": 1200.7,
+          "durationSeconds": 26.05,
+          "selectedP03ActorWordCount": 62,
+          "firstWord": {
+            "index": 2178,
+            "text": "You're",
+            "startsAt": 1174.853
+          },
+          "lastWord": {
+            "index": 2240,
+            "text": "you.",
+            "endsAt": 1200.487
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Gojo meets child with safe first You're phonetic onset, Toji/Zenin family exposition and consequence",
+          "framingFinalActorSourceShotVerified": false
+        },
+        {
+          "order": 1,
+          "sourceStartTimeSeconds": 1208.5,
+          "sourceEndTimeSeconds": 1253.3,
+          "durationSeconds": 44.8,
+          "selectedP03ActorWordCount": 136,
+          "firstWord": {
+            "index": 2263,
+            "text": "The",
+            "startsAt": 1208.731
+          },
+          "lastWord": {
+            "index": 2399,
+            "text": "first-grader?",
+            "endsAt": 1253.009
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Clan power/child sale stakes, Megumi's abandonment and Tsumiki context, protect intentional reactions",
+          "framingFinalActorSourceShotVerified": false
+        },
+        {
+          "order": 2,
+          "sourceStartTimeSeconds": 1262.55,
+          "sourceEndTimeSeconds": 1298.4,
+          "durationSeconds": 35.85,
+          "selectedP03ActorWordCount": 81,
+          "firstWord": {
+            "index": 2428,
+            "text": "now",
+            "startsAt": 1262.792
+          },
+          "lastWord": {
+            "index": 2509,
+            "text": "me.",
+            "endsAt": 1298.116
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Original discussion shifts to Megumi's sister happiness and Gojo's promise, full native payoff 'keep up with me'",
+          "framingFinalActorSourceShotVerified": false
+        }
+      ],
+      "sourceOriginalActorWordBankFile": "docs/short-production-runs/2026-10-22-source90-e05-h02-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "sourceOriginalActorWordCountInCandidateCuts": 279,
+      "sourceOriginalActorWordCountInFullPreplan": 329,
+      "intentionallySkippedActorWordCountInRemovedSourceWindows": 50,
+      "durationSeconds": 106.7,
+      "maxClipWindowSeconds": 44.8,
+      "finalShotFramingNotValidated": true,
+      "clipAudioMustRemainNaturalOneX": true,
+      "needPerShotVisualEvidence": true,
+      "applyCaptionOnlySourceIndexOverridesAfterSelectingCuts": [
+        2482
+      ],
+      "p05SourceWordClippingCheck": "PASS_ZERO_PARTIAL_IMMUTABLE_INDEX_WORDS_ON_ANY_CLIP_BOUNDARY"
+    },
+    {
+      "highlightId": "H03",
+      "editorialAngle": "Yuki presses Geto about the place of non-sorcerers",
+      "p05NoNarratorSourceWindows": [
+        {
+          "order": 0,
+          "sourceStartTimeSeconds": 592.65,
+          "sourceEndTimeSeconds": 600.7,
+          "durationSeconds": 8.05,
+          "selectedP03ActorWordCount": 9,
+          "firstWord": {
+            "index": 1137,
+            "text": "Geto-kun,",
+            "startsAt": 592.831
+          },
+          "lastWord": {
+            "index": 1146,
+            "text": "know.",
+            "endsAt": 600.412
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Yuki's original character question and Geto's genuine uncertain response",
+          "framingFinalActorSourceShotVerified": false
+        },
+        {
+          "order": 1,
+          "sourceStartTimeSeconds": 601,
+          "sourceEndTimeSeconds": 631.9,
+          "durationSeconds": 30.9,
+          "selectedP03ActorWordCount": 84,
+          "firstWord": {
+            "index": 1147,
+            "text": "I",
+            "startsAt": 601.232
+          },
+          "lastWord": {
+            "index": 1230,
+            "text": "feel.",
+            "endsAt": 630.747
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Geto's source-native moral conflict and 'I can't tell how I truly feel'; source-audio backed feel caption correction",
+          "framingFinalActorSourceShotVerified": false
+        },
+        {
+          "order": 2,
+          "sourceStartTimeSeconds": 631.9,
+          "sourceEndTimeSeconds": 653.5,
+          "durationSeconds": 21.6,
+          "selectedP03ActorWordCount": 54,
+          "firstWord": {
+            "index": 1231,
+            "text": "Neither",
+            "startsAt": 631.905
+          },
+          "lastWord": {
+            "index": 1284,
+            "text": "out.",
+            "endsAt": 653.158
+          },
+          "partialImmutableSourceWordCrossings": [],
+          "naturalSourceEditorialReason": "Yuki says Geto's possibilities are not settled and he can choose what becomes true",
+          "framingFinalActorSourceShotVerified": false
+        }
+      ],
+      "sourceOriginalActorWordBankFile": "docs/short-production-runs/2026-10-22-source90-e05-h03-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "sourceOriginalActorWordCountInCandidateCuts": 147,
+      "sourceOriginalActorWordCountInFullPreplan": 147,
+      "intentionallySkippedActorWordCountInRemovedSourceWindows": 0,
+      "durationSeconds": 60.55,
+      "maxClipWindowSeconds": 30.9,
+      "finalShotFramingNotValidated": true,
+      "clipAudioMustRemainNaturalOneX": true,
+      "needPerShotVisualEvidence": true,
+      "applyCaptionOnlySourceIndexOverridesAfterSelectingCuts": [
+        1230
+      ],
+      "p05SourceWordClippingCheck": "PASS_ZERO_PARTIAL_IMMUTABLE_INDEX_WORDS_ON_ANY_CLIP_BOUNDARY"
+    }
+  ],
+  "creativeProfile": {
+    "amvStyle": "AMV_V2",
+    "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+    "pictureGrade": "PREMIUM_SDR_BOLD",
+    "framing": "COVER_CROP",
+    "captionFont": "Montserrrat ExtraBold owner r6",
+    "perShotFocalFocusX": "NOT_AUDITED",
+    "ownerSelectedBrandGlitchHighResIntegrated": false
+  },
+  "p05GatesRemainOpen": true,
+  "noRendererRequestsAuthored": true,
+  "renderAllowed": false,
+  "noVideoOutputCreated": true,
+  "notes": "These are initial source-audio editorial clip candidates with zero indexed source-word clipping at in/out. Every intervening skipped original-dub span is an intentional potential editorial omission, not assumed silence. Per-shot source physical visual and utterance meaning QA remains required before converting to CreativeRenderRequest; cannot use as final render input until review."
+}
