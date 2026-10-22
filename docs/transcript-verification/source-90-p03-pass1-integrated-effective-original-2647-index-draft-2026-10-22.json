@@ -25,17 +25,17 @@
   "descriptiveScope": "Draft effective English actor text by original raw-index after integrating lexical candidate changes, ASR duplicate candidates, source opening/ending Japanese-theme/credits not actor suppression candidates, and variable-index Geto-kun/Haibara/school/granddaughter actor repairs. This DOES NOT validate actor audio or fill genuinely unindexed overlapping speech. No P03 Spring claim and no captions/render deployed.",
   "counts": {
     "DRAFT_NON_DUBBED_ACTOR_OST_CREDITS": 76,
-    "UNCHANGED_ORIGINAL_INDEX_PASS1_NEEDS_PASS2": 2484,
+    "UNCHANGED_ORIGINAL_INDEX_PASS1_NEEDS_PASS2": 2481,
     "DRAFT_SINGLE_INDEX_LEXICAL_CORRECTION": 67,
     "DRAFT_ASR_DUPLICATE_SUPPRESSION": 12,
-    "DRAFT_VARIABLE_INDEX_ACTOR_PHRASE_LEXICAL_CORRECTION": 4,
-    "VARIABLE_CORRECTION_INDEX_CONSUMED": 4
+    "DRAFT_VARIABLE_INDEX_ACTOR_PHRASE_LEXICAL_CORRECTION": 5,
+    "VARIABLE_CORRECTION_INDEX_CONSUMED": 6
   },
   "correctionDecisionEvidence": {
     "singleIndexCandidateCount": 67,
     "duplicateSuppressionCandidateCount": 12,
     "nonActorOSTCandidateCount": 76,
-    "variablePhraseCount": 4
+    "variablePhraseCount": 5
   },
   "wordRows": [
     {
@@ -6587,8 +6587,12 @@
         380.428
       ],
       "whisperConfidence": 0.797,
-      "pass1ActorText": "Kennedy",
-      "pass1Disposition": "UNCHANGED_ORIGINAL_INDEX_PASS1_NEEDS_PASS2"
+      "pass1ActorText": "candid he is.",
+      "pass1Disposition": "DRAFT_VARIABLE_INDEX_ACTOR_PHRASE_LEXICAL_CORRECTION",
+      "variableOrNonActorRange": [
+        585,
+        587
+      ]
     },
     {
       "originalWordIndex": 586,
@@ -6598,8 +6602,12 @@
         380.729
       ],
       "whisperConfidence": 0.868,
-      "pass1ActorText": "is.",
-      "pass1Disposition": "UNCHANGED_ORIGINAL_INDEX_PASS1_NEEDS_PASS2"
+      "pass1ActorText": "",
+      "pass1Disposition": "VARIABLE_CORRECTION_INDEX_CONSUMED",
+      "variableOrNonActorRange": [
+        585,
+        587
+      ]
     },
     {
       "originalWordIndex": 587,
@@ -6609,8 +6617,12 @@
         380.77
       ],
       "whisperConfidence": 0,
-      "pass1ActorText": "I",
-      "pass1Disposition": "UNCHANGED_ORIGINAL_INDEX_PASS1_NEEDS_PASS2"
+      "pass1ActorText": "",
+      "pass1Disposition": "VARIABLE_CORRECTION_INDEX_CONSUMED",
+      "variableOrNonActorRange": [
+        585,
+        587
+      ]
     },
     {
       "originalWordIndex": 588,
