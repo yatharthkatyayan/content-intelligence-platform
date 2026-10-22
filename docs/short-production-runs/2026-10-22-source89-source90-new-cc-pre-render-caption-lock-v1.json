@@ -3,7 +3,7 @@
   "createdAt": "2026-10-22",
   "instruction": "Prepare source-grounded English-dub source captions for both episodes and future E04 original selected four Highlights. DO NOT render, queue, replace, archive, publish or mark captions approved until full lexical and native word clock validation.",
   "branch": "feature/engagement-bait-cross-episode-render",
-  "status": "CAPTION_REVIEW_OPEN_RENDER_STRICTLY_DISABLED",
+  "status": "NEW_CC_E04_INDEX_COVERAGE_STAGE_COMPLETE_E04_P05_AND_E05_P03_OPEN_RENDER_DISABLED",
   "renderAllowed": false,
   "sourceIsAuthoritative": true,
   "referenceCcIsAuditedButNotNativeWordClockAuthority": true,
@@ -1686,5 +1686,54 @@
     "episode5Issue": 6274,
     "episode5Result": "HTTP404_NO_FULL_EPISODE_VERIFICATION",
     "noMutatingProductionActions": true
+  },
+  "currentCaptionPreparation20261022": {
+    "state": "E04_ALL_FOUR_ACCEPTED_ORIGINAL_P03_INDEXES_COVERED_E05_PASS1_CORRECTED_REMAINS_NOT_READY",
+    "E04": {
+      "independentCoverageFile": "docs/transcript-verification/source-89-e04-all-four-selected-accepted-original-actor-caption-index-coverage-check-2026-10-22.json",
+      "fourPlanPaths": [
+        "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-01-toji-geto-cursed-spirit-duel-p05-amv-corner-r1.json",
+        "docs/short-production-runs/2026-10-22-source89-h02-r1-new-cc-hey-there-two-actor-words-caption-only-staged-v1.json",
+        "docs/short-production-runs/2026-10-22-source89-h03-r2-dub-cc-restored-33-actor-words-natural-utterance-staged-r2.json",
+        "docs/short-production-runs/2026-10-22-source89-s02e04-highlight-04-gojo-geto-morality-no-narration-actor-crop-r3.json"
+      ],
+      "p03SourceOriginalWordsWithinScenes": 414,
+      "p03OriginalWordGapsInStagedFour": 0,
+      "totalCaptionWordEntries": 429,
+      "supplementalActorWordEntries": 15,
+      "p05FinalAcousticWordClockAndCaptionLayoutQAPending": true,
+      "renderAllowed": false
+    },
+    "E05": {
+      "pass1IntegratedFile": "docs/transcript-verification/source-90-p03-pass1-integrated-effective-original-2647-index-draft-2026-10-22.json",
+      "pass2CorrectionEvidenceFile": "docs/transcript-verification/source-90-p03-pass2-independent-dual-source-candidate-challenge-2026-10-22.json",
+      "rawOriginalIndexCount": 2647,
+      "pass1LexicalSingleIndexCandidates": 66,
+      "duplicateSuppressionCandidates": 12,
+      "variableActorLexicalSpanCandidates": 5,
+      "nonActorOSTCreditsSuppressionCandidates": 76,
+      "pass2CandidateLexicalAgreementWithGroqAndCC": 48,
+      "pass2CCOnlyLexicalCandidates": 14,
+      "pass2OtherLexicalEvidenceRisks": 4,
+      "revertedErroneousCCParaphrase": {
+        "index": 1213,
+        "kept": "this",
+        "rejected": "the"
+      },
+      "sourceOriginalActorCorrection": {
+        "indexRange": [
+          585,
+          587
+        ],
+        "actorWords": "candid he is",
+        "CCIncorrectParaphrase": "frank he is"
+      },
+      "nativeActorPreviewAuditIssue": 6314,
+      "fullSourceSecondPassComplete": false,
+      "springAcceptedP03": false,
+      "renderAllowed": false
+    },
+    "noVideoWrites": true,
+    "noHighlightRenderOrQueueActions": true
   }
 }
