@@ -547,7 +547,7 @@ class CaptionRendererTest(unittest.TestCase):
             )
             self.assertEqual([source], cues)
             ass = out.read_text(encoding="utf-8")
-            self.assertIn("Style: SourceDialogue,Fredoka,38,", ass)
+            self.assertIn("Style: SourceDialogue,Fredoka,44,", ass)
             self.assertIn("&H00F3F9FF", ass)
             self.assertEqual(3, ass.count("SourceDialogue,,0,0,0,,"))
             for layer in ("Dialogue: 0,", "Dialogue: 1,", "Dialogue: 2,"):
@@ -561,6 +561,43 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertIn(r"\t(0,180,\3a&HFF&)", ass)
             self.assertIn(r"\t(0,1750,\fscx105\fscy105)", ass)
             self.assertNotIn("Montserrat ExtraBold", ass)
+
+    def test_amv_v2_larger_fredoka_long_phrase_stays_within_square_safe_area(self):
+        from app.caption_renderer import AMV_V2_FREDOKA_FONT_PATH, measure_text_width
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "larger-fredoka.ass"
+            original = CaptionCue(
+                "Throughout heaven and earth I alone am the honored one",
+                1.125, 3.875,
+            )
+            cues = write_source_dialogue_ass(
+                [original], path, preserve_timing=True,
+                canvas_width=1080, canvas_height=1080,
+                style_preset="AMV_V2_FREDOKA_GLOW",
+            )
+            self.assertEqual([original], cues)
+            ass = path.read_text(encoding="utf-8")
+            self.assertIn("SourceDialogue,Fredoka,44,", ass)
+            main = next(line for line in ass.splitlines()
+                        if line.startswith("Dialogue: 2,"))
+            self.assertIn("0:00:01.12,0:00:03.88,SourceDialogue", main)
+            display_text = main.split("}", 1)[1]
+            lines = display_text.split(r"\N")
+            self.assertGreater(len(lines), 1)
+            self.assertLessEqual(len(lines), 3)
+            self.assertNotIn("…", display_text)
+            for text_line in lines:
+                pixel_width = measure_text_width(
+                    text_line, 44, AMV_V2_FREDOKA_FONT_PATH
+                )
+                self.assertLessEqual(pixel_width, 690)
+                # Includes 105% zoom, letterspacing, shadow and glow padding;
+                # the visible line remains within a centered 900px-safe region.
+                self.assertLess(pixel_width * 1.05 + len(text_line) + 32, 900)
+            self.assertEqual(
+                3, ass.count("0:00:01.12,0:00:03.88,SourceDialogue")
+            )
 
     def test_amv_v2_fredoka_non_square_rejected_before_font_access(self):
         with tempfile.TemporaryDirectory() as temp_dir:
