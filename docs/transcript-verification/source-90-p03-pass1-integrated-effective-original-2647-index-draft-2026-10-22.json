@@ -26,16 +26,18 @@
   "counts": {
     "DRAFT_NON_DUBBED_ACTOR_OST_CREDITS": 76,
     "UNCHANGED_ORIGINAL_INDEX_PASS1_NEEDS_PASS2": 2481,
-    "DRAFT_SINGLE_INDEX_LEXICAL_CORRECTION": 67,
+    "DRAFT_SINGLE_INDEX_LEXICAL_CORRECTION": 66,
     "DRAFT_ASR_DUPLICATE_SUPPRESSION": 12,
     "DRAFT_VARIABLE_INDEX_ACTOR_PHRASE_LEXICAL_CORRECTION": 5,
-    "VARIABLE_CORRECTION_INDEX_CONSUMED": 6
+    "VARIABLE_CORRECTION_INDEX_CONSUMED": 6,
+    "RETAINED_ORIGINAL_ACTOR_WORD_CC_PARAPHRASE_REJECTED_PASS2_PENDING": 1
   },
   "correctionDecisionEvidence": {
-    "singleIndexCandidateCount": 67,
+    "singleIndexCandidateCount": 66,
     "duplicateSuppressionCandidateCount": 12,
     "nonActorOSTCandidateCount": 76,
-    "variablePhraseCount": 5
+    "variablePhraseCount": 5,
+    "revokedCcConditionedMisrepair": 1
   },
   "wordRows": [
     {
@@ -13513,8 +13515,8 @@
         624.419
       ],
       "whisperConfidence": 0.852,
-      "pass1ActorText": "the",
-      "pass1Disposition": "DRAFT_SINGLE_INDEX_LEXICAL_CORRECTION"
+      "pass1ActorText": "this",
+      "pass1Disposition": "RETAINED_ORIGINAL_ACTOR_WORD_CC_PARAPHRASE_REJECTED_PASS2_PENDING"
     },
     {
       "originalWordIndex": 1214,
@@ -20681,7 +20683,7 @@
         1002.356
       ],
       "whisperConfidence": 0.673,
-      "pass1ActorText": "Satoru?",
+      "pass1ActorText": "Satoru,",
       "pass1Disposition": "DRAFT_SINGLE_INDEX_LEXICAL_CORRECTION"
     },
     {
