@@ -214,8 +214,8 @@
       "candidateDubCues": 387,
       "candidateDubTokens": 2545,
       "actorNativeWordTokens": 1940,
-      "actorNewAcousticallyTimedCCOnlyCandidateTokens": 247,
-      "actorCcTokensStillWithoutScoredNativeClock": 358,
+      "actorNewAcousticallyTimedCCOnlyCandidateTokens": 249,
+      "actorCcTokensStillWithoutScoredNativeClock": 356,
       "problemCueCount": 128,
       "overlappingCueCount": 15,
       "screenDocumentVoiceOverlapReviewCueCount": 2,
@@ -266,24 +266,6 @@
           "remaining": 8
         },
         {
-          "cueIndex": 349,
-          "time": [
-            1232.15,
-            1235.04
-          ],
-          "caption": "I haven't even seen him in years, so I don't remember what he looks like.",
-          "remaining": 8
-        },
-        {
-          "cueIndex": 70,
-          "time": [
-            318.2,
-            321.79
-          ],
-          "caption": "Do you think you can keep going as a jujutsu sorcerer? It's not too hard for you?",
-          "remaining": 7
-        },
-        {
           "cueIndex": 220,
           "time": [
             797.73,
@@ -300,6 +282,24 @@
           ],
           "caption": "You're going to kill all non-sorcerers and create a world of only jujutsu sorcerers?!",
           "remaining": 7
+        },
+        {
+          "cueIndex": 349,
+          "time": [
+            1232.15,
+            1235.04
+          ],
+          "caption": "I haven't even seen him in years, so I don't remember what he looks like.",
+          "remaining": 7
+        },
+        {
+          "cueIndex": 70,
+          "time": [
+            318.2,
+            321.79
+          ],
+          "caption": "Do you think you can keep going as a jujutsu sorcerer? It's not too hard for you?",
+          "remaining": 6
         },
         {
           "cueIndex": 126,
@@ -22443,8 +22443,8 @@
       "captionText": "Do you think you can keep going as a jujutsu sorcerer? It's not too hard for you?",
       "classification": "DUB_DIALOGUE_CANDIDATE",
       "nativeCount": 8,
-      "newAcousticallyScoredClockCandidates": 2,
-      "stillUnscoredCCWords": 7,
+      "newAcousticallyScoredClockCandidates": 3,
+      "stillUnscoredCCWords": 6,
       "wordCount": 17,
       "wordEvidence": [
         {
@@ -22497,9 +22497,15 @@
         {
           "word": "going",
           "wordInCueIndex": 6,
-          "sourceTimeStatus": "CC_CUE_PROVISIONAL_ONLY_NO_NATIVE_WORD_CLOCK",
+          "sourceTimeStatus": "SCORED_CC_CONDITIONED_AUDIO_CLOCK_CANDIDATE",
           "nativeSourceIndex": null,
-          "audioClockCandidate": null
+          "audioClockCandidate": {
+            "startSeconds": 319.203,
+            "endSeconds": 319.383,
+            "score": 0.491,
+            "issue": 6241,
+            "reviewOnly": true
+          }
         },
         {
           "word": "as",
@@ -40690,16 +40696,22 @@
       "captionText": "I haven't even seen him in years, so I don't remember what he looks like.",
       "classification": "DUB_DIALOGUE_CANDIDATE",
       "nativeCount": 7,
-      "newAcousticallyScoredClockCandidates": 0,
-      "stillUnscoredCCWords": 8,
+      "newAcousticallyScoredClockCandidates": 1,
+      "stillUnscoredCCWords": 7,
       "wordCount": 15,
       "wordEvidence": [
         {
           "word": "I",
           "wordInCueIndex": 0,
-          "sourceTimeStatus": "CC_CUE_PROVISIONAL_ONLY_NO_NATIVE_WORD_CLOCK",
+          "sourceTimeStatus": "SCORED_CC_CONDITIONED_AUDIO_CLOCK_CANDIDATE",
           "nativeSourceIndex": null,
-          "audioClockCandidate": null
+          "audioClockCandidate": {
+            "startSeconds": 1233.254,
+            "endSeconds": 1233.294,
+            "score": 0.497,
+            "issue": 6243,
+            "reviewOnly": true
+          }
         },
         {
           "word": "haven't",
@@ -43343,7 +43355,7 @@
     222
   ],
   "noVideoOrPublishingChanges": true,
-  "lastReviewedUtc": "2026-10-22T10:40:09.011Z",
+  "lastReviewedUtc": "2026-10-22T10:56:58.062Z",
   "targetedScreenTextTriage": {
     "confirmedE04NonVoiceScreenTitleCues": [
       12,
@@ -43362,5 +43374,23 @@
       230
     ],
     "policy": "CC overlay is not spoken-actor caption evidence. Do not infer actor words from written on-screen titles or newspaper reports."
+  },
+  "narrowFiveProbeTerminalReadback": {
+    "evidence": "docs/transcript-verification/source-89-90-five-narrow-cc-audio-terminal-review-2026-10-22.json",
+    "newWeakAudioClockCandidates": [
+      {
+        "cue": 70,
+        "word": "going",
+        "score": 0.491,
+        "issue": 6241
+      },
+      {
+        "cue": 349,
+        "word": "I",
+        "score": 0.497,
+        "issue": 6243
+      }
+    ],
+    "approval": "P03_LEXICAL_UNVERIFIED_P05_CAPTION_UNAPPROVED"
   }
 }
