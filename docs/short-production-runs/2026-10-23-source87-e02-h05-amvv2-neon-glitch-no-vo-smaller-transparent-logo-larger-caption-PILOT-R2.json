@@ -1,0 +1,838 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv",
+  "sourceContentId": 87,
+  "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+  "outputName": "source87-jjk-s02e02-highlight-05-amvv2-novo-smaller-transparent-logo-larger-captions-pilot-r2.mp4",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "imageFramingPolicy": "COVER_CROP",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "channelBrand": false,
+  "amvStyle": "AMV_V2",
+  "sourceDialogueCaptionPreset": "AMV_V2_KINETIC_CENTER",
+  "watermarkStyle": "AML_NEON_BRUSH_GLITCH",
+  "narrationPlaybackRate": 1.5,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 2080,
+      "text": "one,",
+      "startTimeSeconds": 1124.35,
+      "endTimeSeconds": 1124.511,
+      "confidence": 0.878,
+      "verified": true
+    },
+    {
+      "wordIndex": 2081,
+      "text": "two,",
+      "startTimeSeconds": 1124.611,
+      "endTimeSeconds": 1124.832,
+      "confidence": 0.783,
+      "verified": true
+    },
+    {
+      "wordIndex": 2082,
+      "text": "three,",
+      "startTimeSeconds": 1124.952,
+      "endTimeSeconds": 1125.193,
+      "confidence": 0.916,
+      "verified": true
+    },
+    {
+      "wordIndex": 2083,
+      "text": "four.",
+      "startTimeSeconds": 1125.414,
+      "endTimeSeconds": 1125.675,
+      "confidence": 0.688,
+      "verified": true
+    },
+    {
+      "wordIndex": 2084,
+      "text": "They",
+      "startTimeSeconds": 1126.056,
+      "endTimeSeconds": 1126.156,
+      "confidence": 0.849,
+      "verified": true
+    },
+    {
+      "wordIndex": 2085,
+      "text": "all",
+      "startTimeSeconds": 1126.176,
+      "endTimeSeconds": 1126.257,
+      "confidence": 0.834,
+      "verified": true
+    },
+    {
+      "wordIndex": 2086,
+      "text": "look",
+      "startTimeSeconds": 1126.277,
+      "endTimeSeconds": 1126.417,
+      "confidence": 0.7,
+      "verified": true
+    },
+    {
+      "wordIndex": 2087,
+      "text": "exactly",
+      "startTimeSeconds": 1126.457,
+      "endTimeSeconds": 1126.778,
+      "confidence": 0.816,
+      "verified": true
+    },
+    {
+      "wordIndex": 2088,
+      "text": "the",
+      "startTimeSeconds": 1126.819,
+      "endTimeSeconds": 1126.899,
+      "confidence": 0.953,
+      "verified": true
+    },
+    {
+      "wordIndex": 2089,
+      "text": "same.",
+      "startTimeSeconds": 1126.939,
+      "endTimeSeconds": 1127.22,
+      "confidence": 0.828,
+      "verified": true
+    },
+    {
+      "wordIndex": 2090,
+      "text": "Shikigami?",
+      "startTimeSeconds": 1128.123,
+      "endTimeSeconds": 1128.685,
+      "confidence": 0.682,
+      "verified": true
+    },
+    {
+      "wordIndex": 2145,
+      "text": "What",
+      "startTimeSeconds": 1155.548,
+      "endTimeSeconds": 1156.929,
+      "confidence": 0.56,
+      "verified": true
+    },
+    {
+      "wordIndex": 2146,
+      "text": "did",
+      "startTimeSeconds": 1156.949,
+      "endTimeSeconds": 1157.049,
+      "confidence": 0.233,
+      "verified": true
+    },
+    {
+      "wordIndex": 2147,
+      "text": "you",
+      "startTimeSeconds": 1157.069,
+      "endTimeSeconds": 1157.229,
+      "confidence": 0.502,
+      "verified": true
+    },
+    {
+      "wordIndex": 2148,
+      "text": "just",
+      "startTimeSeconds": 1157.249,
+      "endTimeSeconds": 1157.489,
+      "confidence": 0.756,
+      "verified": true
+    },
+    {
+      "wordIndex": 2149,
+      "text": "do?",
+      "startTimeSeconds": 1157.549,
+      "endTimeSeconds": 1157.929,
+      "confidence": 0.807,
+      "verified": true
+    },
+    {
+      "wordIndex": 2150,
+      "text": "They're",
+      "startTimeSeconds": 1158.83,
+      "endTimeSeconds": 1159.13,
+      "confidence": 0.258,
+      "verified": true
+    },
+    {
+      "wordIndex": 2151,
+      "text": "not",
+      "startTimeSeconds": 1159.15,
+      "endTimeSeconds": 1159.25,
+      "confidence": 0.299,
+      "verified": true
+    },
+    {
+      "wordIndex": 2152,
+      "text": "disappearing!",
+      "startTimeSeconds": 1159.27,
+      "endTimeSeconds": 1159.83,
+      "confidence": 0.577,
+      "verified": true
+    },
+    {
+      "wordIndex": 2153,
+      "text": "Which",
+      "startTimeSeconds": 1160.698,
+      "endTimeSeconds": 1160.838,
+      "confidence": 0.203,
+      "verified": true
+    },
+    {
+      "wordIndex": 2154,
+      "text": "is",
+      "startTimeSeconds": 1160.878,
+      "endTimeSeconds": 1160.978,
+      "confidence": 0.374,
+      "verified": true
+    },
+    {
+      "wordIndex": 2155,
+      "text": "the",
+      "startTimeSeconds": 1161.038,
+      "endTimeSeconds": 1161.098,
+      "confidence": 0.086,
+      "verified": true
+    },
+    {
+      "wordIndex": 2156,
+      "text": "real",
+      "startTimeSeconds": 1161.118,
+      "endTimeSeconds": 1161.299,
+      "confidence": 0.343,
+      "verified": true
+    },
+    {
+      "wordIndex": 2157,
+      "text": "one?",
+      "startTimeSeconds": 1161.739,
+      "endTimeSeconds": 1161.819,
+      "confidence": 0.089,
+      "verified": true
+    },
+    {
+      "wordIndex": 2158,
+      "text": "They're",
+      "startTimeSeconds": 1161.839,
+      "endTimeSeconds": 1161.999,
+      "confidence": 0.273,
+      "verified": true
+    },
+    {
+      "wordIndex": 2159,
+      "text": "not",
+      "startTimeSeconds": 1162.039,
+      "endTimeSeconds": 1162.179,
+      "confidence": 0.815,
+      "verified": true
+    },
+    {
+      "wordIndex": 2160,
+      "text": "Shikigami,",
+      "startTimeSeconds": 1162.199,
+      "endTimeSeconds": 1162.96,
+      "confidence": 0.678,
+      "verified": true
+    },
+    {
+      "wordIndex": 2161,
+      "text": "they're",
+      "startTimeSeconds": 1162.98,
+      "endTimeSeconds": 1163.12,
+      "confidence": 0.144,
+      "verified": true
+    },
+    {
+      "wordIndex": 2162,
+      "text": "clones.",
+      "startTimeSeconds": 1163.14,
+      "endTimeSeconds": 1163.56,
+      "confidence": 0.829,
+      "verified": true
+    },
+    {
+      "wordIndex": 2163,
+      "text": "And",
+      "startTimeSeconds": 1164.701,
+      "endTimeSeconds": 1164.801,
+      "confidence": 0.536,
+      "verified": true
+    },
+    {
+      "wordIndex": 2164,
+      "text": "each",
+      "startTimeSeconds": 1165.001,
+      "endTimeSeconds": 1165.321,
+      "confidence": 0.495,
+      "verified": true
+    },
+    {
+      "wordIndex": 2165,
+      "text": "one",
+      "startTimeSeconds": 1165.341,
+      "endTimeSeconds": 1165.402,
+      "confidence": 0.119,
+      "verified": true
+    },
+    {
+      "wordIndex": 2166,
+      "text": "is",
+      "startTimeSeconds": 1165.442,
+      "endTimeSeconds": 1165.482,
+      "confidence": 0.016,
+      "verified": true
+    },
+    {
+      "wordIndex": 2167,
+      "text": "the",
+      "startTimeSeconds": 1165.542,
+      "endTimeSeconds": 1165.682,
+      "confidence": 0.386,
+      "verified": true
+    },
+    {
+      "wordIndex": 2168,
+      "text": "real",
+      "startTimeSeconds": 1165.762,
+      "endTimeSeconds": 1165.982,
+      "confidence": 0.522,
+      "verified": true
+    },
+    {
+      "wordIndex": 2169,
+      "text": "one!",
+      "startTimeSeconds": 1166.095,
+      "endTimeSeconds": 1166.256,
+      "confidence": 0.592,
+      "verified": true
+    },
+    {
+      "wordIndex": 2170,
+      "text": "What",
+      "startTimeSeconds": 1171.506,
+      "endTimeSeconds": 1171.846,
+      "confidence": 0.455,
+      "verified": true
+    },
+    {
+      "wordIndex": 2171,
+      "text": "the",
+      "startTimeSeconds": 1171.886,
+      "endTimeSeconds": 1172.106,
+      "confidence": 0.39,
+      "verified": true
+    },
+    {
+      "wordIndex": 2172,
+      "text": "hell",
+      "startTimeSeconds": 1172.126,
+      "endTimeSeconds": 1172.246,
+      "confidence": 0.272,
+      "verified": true
+    },
+    {
+      "wordIndex": 2173,
+      "text": "is",
+      "startTimeSeconds": 1172.347,
+      "endTimeSeconds": 1172.467,
+      "confidence": 0.328,
+      "verified": true
+    },
+    {
+      "wordIndex": 2174,
+      "text": "this?",
+      "startTimeSeconds": 1172.567,
+      "endTimeSeconds": 1172.887,
+      "confidence": 0.514,
+      "verified": true
+    },
+    {
+      "wordIndex": 2175,
+      "text": "Infinity.",
+      "startTimeSeconds": 1172.987,
+      "endTimeSeconds": 1173.507,
+      "confidence": 0.562,
+      "verified": true
+    },
+    {
+      "wordIndex": 2176,
+      "text": "It's",
+      "startTimeSeconds": 1173.888,
+      "endTimeSeconds": 1173.988,
+      "confidence": 0.672,
+      "verified": true
+    },
+    {
+      "wordIndex": 2177,
+      "text": "Achilles",
+      "startTimeSeconds": 1174.068,
+      "endTimeSeconds": 1174.528,
+      "confidence": 0.751,
+      "verified": true
+    },
+    {
+      "wordIndex": 2178,
+      "text": "and",
+      "startTimeSeconds": 1174.588,
+      "endTimeSeconds": 1174.688,
+      "confidence": 0.574,
+      "verified": true
+    },
+    {
+      "wordIndex": 2179,
+      "text": "the",
+      "startTimeSeconds": 1174.708,
+      "endTimeSeconds": 1174.728,
+      "confidence": 0.022,
+      "verified": true
+    },
+    {
+      "wordIndex": 2180,
+      "text": "tortoise.",
+      "startTimeSeconds": 1174.808,
+      "endTimeSeconds": 1175.209,
+      "confidence": 0.664,
+      "verified": true
+    },
+    {
+      "wordIndex": 2181,
+      "text": "Read",
+      "startTimeSeconds": 1176.55,
+      "endTimeSeconds": 1176.75,
+      "confidence": 0.8,
+      "verified": true
+    },
+    {
+      "wordIndex": 2182,
+      "text": "a",
+      "startTimeSeconds": 1176.81,
+      "endTimeSeconds": 1176.87,
+      "confidence": 0.576,
+      "verified": true
+    },
+    {
+      "wordIndex": 2183,
+      "text": "book,",
+      "startTimeSeconds": 1176.97,
+      "endTimeSeconds": 1177.25,
+      "confidence": 0.513,
+      "verified": true
+    },
+    {
+      "wordIndex": 2184,
+      "text": "your",
+      "startTimeSeconds": 1177.27,
+      "endTimeSeconds": 1177.47,
+      "confidence": 0.65,
+      "verified": true
+    },
+    {
+      "wordIndex": 2185,
+      "text": "stupid",
+      "startTimeSeconds": 1177.55,
+      "endTimeSeconds": 1177.911,
+      "confidence": 0.842,
+      "verified": true
+    },
+    {
+      "wordIndex": 2186,
+      "text": "is",
+      "startTimeSeconds": 1177.951,
+      "endTimeSeconds": 1177.991,
+      "confidence": 0.012,
+      "verified": true
+    },
+    {
+      "wordIndex": 2187,
+      "text": "showing.",
+      "startTimeSeconds": 1178.096,
+      "endTimeSeconds": 1178.437,
+      "confidence": 0.592,
+      "verified": true
+    },
+    {
+      "wordIndex": 2402,
+      "text": "Protect",
+      "startTimeSeconds": 1256.546,
+      "endTimeSeconds": 1256.886,
+      "confidence": 0.918,
+      "verified": true
+    },
+    {
+      "wordIndex": 2403,
+      "text": "your",
+      "startTimeSeconds": 1256.926,
+      "endTimeSeconds": 1257.046,
+      "confidence": 0.443,
+      "verified": true
+    },
+    {
+      "wordIndex": 2404,
+      "text": "head.",
+      "startTimeSeconds": 1257.086,
+      "endTimeSeconds": 1257.326,
+      "confidence": 0.761,
+      "verified": true
+    },
+    {
+      "wordIndex": 2405,
+      "text": "This",
+      "startTimeSeconds": 1274.93,
+      "endTimeSeconds": 1275.07,
+      "confidence": 0.316,
+      "verified": true
+    },
+    {
+      "wordIndex": 2406,
+      "text": "one",
+      "startTimeSeconds": 1275.171,
+      "endTimeSeconds": 1275.251,
+      "confidence": 0.229,
+      "verified": true
+    },
+    {
+      "wordIndex": 2407,
+      "text": "is",
+      "startTimeSeconds": 1275.311,
+      "endTimeSeconds": 1275.371,
+      "confidence": 0.464,
+      "verified": true
+    },
+    {
+      "wordIndex": 2408,
+      "text": "the",
+      "startTimeSeconds": 1275.411,
+      "endTimeSeconds": 1275.491,
+      "confidence": 0.919,
+      "verified": true
+    },
+    {
+      "wordIndex": 2409,
+      "text": "divergence",
+      "startTimeSeconds": 1275.551,
+      "endTimeSeconds": 1276.133,
+      "confidence": 0.816,
+      "verified": true
+    },
+    {
+      "wordIndex": 2410,
+      "text": "of",
+      "startTimeSeconds": 1276.153,
+      "endTimeSeconds": 1276.213,
+      "confidence": 0.258,
+      "verified": true
+    },
+    {
+      "wordIndex": 2411,
+      "text": "infinity.",
+      "startTimeSeconds": 1276.253,
+      "endTimeSeconds": 1276.794,
+      "confidence": 0.742,
+      "verified": true
+    },
+    {
+      "wordIndex": 2412,
+      "text": "My",
+      "startTimeSeconds": 1279.44,
+      "endTimeSeconds": 1279.6,
+      "confidence": 0.884,
+      "verified": true
+    },
+    {
+      "wordIndex": 2413,
+      "text": "reverse",
+      "startTimeSeconds": 1279.64,
+      "endTimeSeconds": 1280.041,
+      "confidence": 0.824,
+      "verified": true
+    },
+    {
+      "wordIndex": 2414,
+      "text": "curse",
+      "startTimeSeconds": 1280.061,
+      "endTimeSeconds": 1280.302,
+      "confidence": 0.55,
+      "verified": true
+    },
+    {
+      "wordIndex": 2415,
+      "text": "technique.",
+      "startTimeSeconds": 1280.342,
+      "endTimeSeconds": 1283.128,
+      "confidence": 0.552,
+      "verified": true
+    },
+    {
+      "wordIndex": 2416,
+      "text": "Now,",
+      "startTimeSeconds": 1283.168,
+      "endTimeSeconds": 1283.348,
+      "confidence": 0.288,
+      "verified": true
+    },
+    {
+      "wordIndex": 2417,
+      "text": "red!",
+      "startTimeSeconds": 1283.368,
+      "endTimeSeconds": 1283.589,
+      "confidence": 0.67,
+      "verified": true
+    },
+    {
+      "wordIndex": 2418,
+      "text": "Huh?",
+      "startTimeSeconds": 1297.695,
+      "endTimeSeconds": 1297.935,
+      "confidence": 0.485,
+      "verified": true
+    },
+    {
+      "wordIndex": 2419,
+      "text": "I",
+      "startTimeSeconds": 1299.197,
+      "endTimeSeconds": 1299.297,
+      "confidence": 0.773,
+      "verified": true
+    },
+    {
+      "wordIndex": 2420,
+      "text": "failed!",
+      "startTimeSeconds": 1299.357,
+      "endTimeSeconds": 1299.858,
+      "confidence": 0.648,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_01",
+      "text": "It's",
+      "startTimeSeconds": 1319.24,
+      "endTimeSeconds": 1319.66,
+      "confidence": null,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_02",
+      "text": "from",
+      "startTimeSeconds": 1319.66,
+      "endTimeSeconds": 1319.9,
+      "confidence": null,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_03",
+      "text": "Kuroi.",
+      "startTimeSeconds": 1319.9,
+      "endTimeSeconds": 1320.46,
+      "confidence": null,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_04",
+      "text": "Oh,",
+      "startTimeSeconds": 1322.84,
+      "endTimeSeconds": 1323.18,
+      "confidence": null,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_05",
+      "text": "no!",
+      "startTimeSeconds": 1323.18,
+      "endTimeSeconds": 1324.1,
+      "confidence": null,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_06",
+      "text": "Kuroi",
+      "startTimeSeconds": 1324.1,
+      "endTimeSeconds": 1324.52,
+      "confidence": null,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_07",
+      "text": "has...",
+      "startTimeSeconds": 1324.52,
+      "endTimeSeconds": 1325.1,
+      "confidence": null,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_08",
+      "text": "Kuroi",
+      "startTimeSeconds": 1326.34,
+      "endTimeSeconds": 1326.92,
+      "confidence": null,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_09",
+      "text": "has",
+      "startTimeSeconds": 1326.92,
+      "endTimeSeconds": 1327.24,
+      "confidence": null,
+      "verified": true
+    },
+    {
+      "wordIndex": null,
+      "supplementaryTokenId": "SOURCE87_KUROI_ORIGINAL_DUB_5021_10",
+      "text": "been...",
+      "startTimeSeconds": 1327.24,
+      "endTimeSeconds": 1327.5,
+      "confidence": null,
+      "verified": true
+    }
+  ],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1124.28,
+      "sourceEndTimeSeconds": 1129.1,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1155.35,
+      "sourceEndTimeSeconds": 1167.1,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1171.4,
+      "sourceEndTimeSeconds": 1179.1,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1255.95,
+      "sourceEndTimeSeconds": 1274.77,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 4,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1274.8,
+      "sourceEndTimeSeconds": 1284.15,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1297.48,
+      "sourceEndTimeSeconds": 1300.15,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.53
+      }
+    },
+    {
+      "order": 6,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1318.9,
+      "sourceEndTimeSeconds": 1328.1,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    }
+  ],
+  "runPreflight": {
+    "description": "STAGED_ONLY_THROUGH_SOURCE_P03_AND_SOURCE_GROQ_ALIGNMENT_VALIDATION",
+    "sourceApprovedSpringP03Issue": 5180,
+    "ccFile": "generated/cc/jjk/S02/02.srt",
+    "ccSha256": "803b7426d72d7c1dbfa4eb734af6cc262feeac65e7220bd0e18c8cc1bfbb2f64",
+    "oldManifest": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-05-gojo-clones-kuroi-visible-p05-amv-corner-review-r2.json",
+    "oldManifestBlobSha": "d8f9e1960865926dd676049f7d4a900f66bb845e",
+    "originalEnglishDubGroqIssues": [
+      978,
+      5021
+    ],
+    "cloneCountMediumOriginalIssue": 6387,
+    "realOneSmallOriginalIssue": 6389,
+    "sourceKuroiCcAlignmentIssue": 6388,
+    "candidateNeedsKuroiOverlapPhoneticP05": false,
+    "candidateNeedsActualShotFrameQA": false,
+    "highResOwnerOriginalWindowsAssetNotConfirmed": false,
+    "renderAllowed": true,
+    "neverReuseOldArchive": true,
+    "noGeneratedNarration": true,
+    "showingOriginalDubMediumAlignmentIssue": 6390,
+    "p05ShowingPhoneticTimingSource": "ORIGINAL_1173_TO_1179P2_MEDIUM_EN_SAME_ACTOR_AUDIO",
+    "originalDubPhoneticWordingSupportedByMediumAndGroq": "It's Achilles and the tortoise. Read a book your stupid is showing.; English downloaded CC different/possibly localized, not word clock authority",
+    "currentAcceptedOriginalDubP03ReadbackIssue": 6394,
+    "currentSpringReadySubmissionIssue": 6393,
+    "expectedCurrentSpringVerifiedTranscriptFingerprint": "6a761a8e96de0dca000eba2d6037a9e174c38d907179f0149a1471c23585c7da",
+    "actorNameAndLexicalProof": "Original English dub P03 corrected indexed #2179 from 'a' to 'the' Spring HTTP200 READY ZERO_AMBIGUITY #6393 after both source ASR #978/#6390 + CC #6383",
+    "keepMeaningfulDamageImpactScene": [
+      1255.95,
+      1274.77
+    ],
+    "keepDamageVisualEvidenceIssue": 6392,
+    "damageSpeechCheck": "No actor lexical source words between1258.0–1274.77 in original source English full Groq #978 or downloaded CC #6383; explicitly preserve shots of blast, damaged wall/characters, Gojo face/reactions and power scale",
+    "totalSourceAudioSeconds": 64.30999999999972,
+    "shotFramingActualFootageSamplingSources": [
+      6392
+    ],
+    "noNarrationScenes": true,
+    "logoInspectionStatus": "OWNER_ORIGINAL_SHA_VERIFIED",
+    "logoVerificationIssue": 6417,
+    "ownerOriginalLogoPath": "generated/images/branding/anime_moment_lab_neon_brush_original.png",
+    "ownerOriginalLogoSha256": "c7ae595fc9798c832cea2d9d64712ed8aae415aeb55d7eebeef7e1d75cb4e658",
+    "ownerOriginalLogoDimensions": [
+      2172,
+      724
+    ],
+    "ownerOriginalLogoBytes": 1678926,
+    "validatorFixDeployedSha": "f8a3b1421f9809d40a86239b1e68876e32d694fd",
+    "sourceFrameChecks": [
+      6400,
+      6401
+    ],
+    "singlePilotOnly": true,
+    "otherE02E03MastersImmutable": true,
+    "r2OwnerFeedback": "R1 action/edit approved; original logo now 390px wide at 60% alpha and Montserrat caption 40px; original seven scene/audio content unchanged",
+    "r2StyleOnly": true,
+    "previousPilotOutputName": "source87-jjk-s02e02-highlight-05-clones-infinity-red-kuroi-amvv2-neon-glitch-novo-pilot-r1.mp4",
+    "requiredRenderingShaNotYetVerified": true
+  },
+  "renderAllowed": true
+}
