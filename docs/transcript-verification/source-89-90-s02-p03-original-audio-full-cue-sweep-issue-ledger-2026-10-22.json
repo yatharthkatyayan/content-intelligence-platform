@@ -11,7 +11,7 @@
   "excludedNonSpeechTitleCardWindows": 4,
   "source89P03AcceptedBaseline": true,
   "source90P03AcceptedBaseline": false,
-  "currentState": "PARTIAL_ACTUAL_ENGLISH_DUB_WORD_ALIGNMENT_E04_COMPLETE_EXCEPT_THREE_QUEUED_RETRIES_E05_RUNNING_NOT_P03_READY",
+  "currentState": "PHYSICAL_93_WINDOW_AUDIO_SWEEP_TERMINAL_LEXICAL_RECONCILIATION_OPEN_E04_PRIOR_READY_E05_NOT_READY",
   "safety": "Every response is a review-only proposed alignment with confidence and rejected words. Not a validated correction of every line. No video rendering or publication or previously accepted episode4 transcript overwrite.",
   "incident": "After first two successful E04 windows, local control worker or media-worker restarted while concurrent AMV stack deployment; three immediate failed windows need retry after healthy. Queue still open. Do not fabricate skipped results.",
   "issueIds": [
@@ -133,7 +133,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:19:44Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 5,
+      "finalRejectedWordCount": 0
     },
     {
       "issue": 6127,
@@ -150,7 +153,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:22:29Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 18,
+      "finalRejectedWordCount": 10
     },
     {
       "issue": 6128,
@@ -167,7 +173,11 @@
       "error": "RemoteDisconnected: media-worker closed connection during concurrent stack update",
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:24:10Z",
-      "latestObservedResultStatus": "FAILED_TRANSIENT_WORKER_CONNECTION"
+      "latestObservedResultStatus": "FAILED_TRANSIENT_WORKER_CONNECTION",
+      "finalTerminalDisposition": "ORIGINAL_INFRA_FAILURE_RECOVERED_BY_SUCCESSFUL_RETRY",
+      "successfulRetryIssue": 6236,
+      "finalAcceptedWordCount": 5,
+      "finalRejectedWordCount": 4
     },
     {
       "issue": 6129,
@@ -184,7 +194,11 @@
       "error": "DNS Errno -2 resolving media-worker during stack update",
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:24:22Z",
-      "latestObservedResultStatus": "FAILED_TRANSIENT_WORKER_CONNECTION"
+      "latestObservedResultStatus": "FAILED_TRANSIENT_WORKER_CONNECTION",
+      "finalTerminalDisposition": "ORIGINAL_INFRA_FAILURE_RECOVERED_BY_SUCCESSFUL_RETRY",
+      "successfulRetryIssue": 6237,
+      "finalAcceptedWordCount": 64,
+      "finalRejectedWordCount": 15
     },
     {
       "issue": 6130,
@@ -201,7 +215,11 @@
       "error": "DNS Errno -2 resolving media-worker during stack update",
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:24:40Z",
-      "latestObservedResultStatus": "FAILED_TRANSIENT_WORKER_CONNECTION"
+      "latestObservedResultStatus": "FAILED_TRANSIENT_WORKER_CONNECTION",
+      "finalTerminalDisposition": "ORIGINAL_INFRA_FAILURE_RECOVERED_BY_SUCCESSFUL_RETRY",
+      "successfulRetryIssue": 6238,
+      "finalAcceptedWordCount": 12,
+      "finalRejectedWordCount": 1
     },
     {
       "issue": 6131,
@@ -218,7 +236,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:27:28Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 52,
+      "finalRejectedWordCount": 23
     },
     {
       "issue": 6132,
@@ -235,7 +256,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:29:40Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 51,
+      "finalRejectedWordCount": 22
     },
     {
       "issue": 6133,
@@ -252,7 +276,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:31:21Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 61,
+      "finalRejectedWordCount": 12
     },
     {
       "issue": 6134,
@@ -269,7 +296,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:32:53Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 34,
+      "finalRejectedWordCount": 11
     },
     {
       "issue": 6135,
@@ -286,7 +316,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:33:40Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 8,
+      "finalRejectedWordCount": 1
     },
     {
       "issue": 6136,
@@ -303,7 +336,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:34:21Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 2,
+      "finalRejectedWordCount": 1
     },
     {
       "issue": 6137,
@@ -320,7 +356,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:34:55Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 36,
+      "finalRejectedWordCount": 4
     },
     {
       "issue": 6138,
@@ -337,7 +376,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:35:28Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 64,
+      "finalRejectedWordCount": 30
     },
     {
       "issue": 6139,
@@ -354,7 +396,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:35:51Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 56,
+      "finalRejectedWordCount": 16
     },
     {
       "issue": 6140,
@@ -371,7 +416,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:36:25Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 41,
+      "finalRejectedWordCount": 16
     },
     {
       "issue": 6141,
@@ -388,7 +436,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:36:56Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 37,
+      "finalRejectedWordCount": 9
     },
     {
       "issue": 6142,
@@ -405,7 +456,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:37:16Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 30,
+      "finalRejectedWordCount": 1
     },
     {
       "issue": 6143,
@@ -422,7 +476,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:38:11Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 8,
+      "finalRejectedWordCount": 2
     },
     {
       "issue": 6144,
@@ -439,7 +496,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:38:57Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 32,
+      "finalRejectedWordCount": 6
     },
     {
       "issue": 6149,
@@ -456,7 +516,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:39:34Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 5,
+      "finalRejectedWordCount": 0
     },
     {
       "issue": 6150,
@@ -473,7 +536,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:40:28Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 26,
+      "finalRejectedWordCount": 29
     },
     {
       "issue": 6151,
@@ -490,7 +556,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:41:06Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 9,
+      "finalRejectedWordCount": 6
     },
     {
       "issue": 6152,
@@ -507,7 +576,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:41:34Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 53,
+      "finalRejectedWordCount": 18
     },
     {
       "issue": 6153,
@@ -524,7 +596,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:41:59Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 18,
+      "finalRejectedWordCount": 6
     },
     {
       "issue": 6154,
@@ -541,7 +616,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:42:25Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 40,
+      "finalRejectedWordCount": 2
     },
     {
       "issue": 6155,
@@ -558,7 +636,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:42:46Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 41,
+      "finalRejectedWordCount": 26
     },
     {
       "issue": 6156,
@@ -575,7 +656,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:43:09Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 34,
+      "finalRejectedWordCount": 40
     },
     {
       "issue": 6157,
@@ -592,7 +676,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:43:29Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 56,
+      "finalRejectedWordCount": 21
     },
     {
       "issue": 6158,
@@ -609,7 +696,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:43:46Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 28,
+      "finalRejectedWordCount": 13
     },
     {
       "issue": 6160,
@@ -626,7 +716,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:44:15Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 66,
+      "finalRejectedWordCount": 5
     },
     {
       "issue": 6161,
@@ -643,7 +736,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:44:40Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 35,
+      "finalRejectedWordCount": 22
     },
     {
       "issue": 6162,
@@ -660,7 +756,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:44:59Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 42,
+      "finalRejectedWordCount": 18
     },
     {
       "issue": 6163,
@@ -677,7 +776,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:45:17Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 31,
+      "finalRejectedWordCount": 15
     },
     {
       "issue": 6164,
@@ -694,7 +796,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:45:35Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 39,
+      "finalRejectedWordCount": 34
     },
     {
       "issue": 6165,
@@ -711,7 +816,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:46:00Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 40,
+      "finalRejectedWordCount": 3
     },
     {
       "issue": 6166,
@@ -728,7 +836,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:46:14Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 2,
+      "finalRejectedWordCount": 2
     },
     {
       "issue": 6167,
@@ -745,7 +856,8 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:46:28Z",
-      "latestObservedResultStatus": "FAILED_HTTP500_EXISTING_NATIVE_FALLBACK"
+      "latestObservedResultStatus": "FAILED_HTTP500_EXISTING_NATIVE_FALLBACK",
+      "finalTerminalDisposition": "ORIGINAL_HTTP500_WITH_NATIVE_WHISPERX_WORD_INDEX_1389_FALLBACK"
     },
     {
       "issue": 6168,
@@ -762,7 +874,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:46:49Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 46,
+      "finalRejectedWordCount": 16
     },
     {
       "issue": 6169,
@@ -779,7 +894,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:47:05Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 8,
+      "finalRejectedWordCount": 12
     },
     {
       "issue": 6170,
@@ -796,7 +914,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:47:20Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 8,
+      "finalRejectedWordCount": 1
     },
     {
       "issue": 6171,
@@ -813,7 +934,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:47:37Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 17,
+      "finalRejectedWordCount": 10
     },
     {
       "issue": 6172,
@@ -830,7 +954,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:47:55Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 47,
+      "finalRejectedWordCount": 16
     },
     {
       "issue": 6173,
@@ -847,7 +974,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:48:11Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 5,
+      "finalRejectedWordCount": 2
     },
     {
       "issue": 6174,
@@ -864,7 +994,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:48:27Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 4,
+      "finalRejectedWordCount": 21
     },
     {
       "issue": 6176,
@@ -881,7 +1014,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:48:46Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 68,
+      "finalRejectedWordCount": 9
     },
     {
       "issue": 6177,
@@ -898,7 +1034,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:49:02Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 12,
+      "finalRejectedWordCount": 2
     },
     {
       "issue": 6178,
@@ -915,7 +1054,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:49:19Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 19,
+      "finalRejectedWordCount": 5
     },
     {
       "issue": 6179,
@@ -932,7 +1074,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:49:40Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 21,
+      "finalRejectedWordCount": 1
     },
     {
       "issue": 6180,
@@ -949,7 +1094,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:49:56Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 3,
+      "finalRejectedWordCount": 0
     },
     {
       "issue": 6181,
@@ -966,7 +1114,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:50:18Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 36,
+      "finalRejectedWordCount": 13
     },
     {
       "issue": 6182,
@@ -983,7 +1134,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:50:39Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 51,
+      "finalRejectedWordCount": 7
     },
     {
       "issue": 6183,
@@ -1000,7 +1154,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:50:56Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 35,
+      "finalRejectedWordCount": 1
     },
     {
       "issue": 6185,
@@ -1017,7 +1174,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:51:16Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 38,
+      "finalRejectedWordCount": 18
     },
     {
       "issue": 6186,
@@ -1034,7 +1194,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:51:38Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 34,
+      "finalRejectedWordCount": 14
     },
     {
       "issue": 6187,
@@ -1051,7 +1214,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:52:04Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 28,
+      "finalRejectedWordCount": 17
     },
     {
       "issue": 6188,
@@ -1068,7 +1234,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:52:28Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 41,
+      "finalRejectedWordCount": 11
     },
     {
       "issue": 6189,
@@ -1085,7 +1254,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:52:58Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 44,
+      "finalRejectedWordCount": 14
     },
     {
       "issue": 6190,
@@ -1102,7 +1274,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:53:18Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 50,
+      "finalRejectedWordCount": 17
     },
     {
       "issue": 6191,
@@ -1119,7 +1294,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:53:45Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 64,
+      "finalRejectedWordCount": 9
     },
     {
       "issue": 6192,
@@ -1136,7 +1314,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:54:14Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 47,
+      "finalRejectedWordCount": 37
     },
     {
       "issue": 6193,
@@ -1153,7 +1334,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:54:44Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 60,
+      "finalRejectedWordCount": 15
     },
     {
       "issue": 6194,
@@ -1170,7 +1354,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:55:08Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 57,
+      "finalRejectedWordCount": 16
     },
     {
       "issue": 6195,
@@ -1187,7 +1374,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:55:35Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 36,
+      "finalRejectedWordCount": 15
     },
     {
       "issue": 6196,
@@ -1204,7 +1394,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:55:56Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 45,
+      "finalRejectedWordCount": 4
     },
     {
       "issue": 6197,
@@ -1221,7 +1414,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:56:17Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 43,
+      "finalRejectedWordCount": 42
     },
     {
       "issue": 6199,
@@ -1238,7 +1434,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:56:38Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 57,
+      "finalRejectedWordCount": 7
     },
     {
       "issue": 6200,
@@ -1255,7 +1454,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:57:10Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 45,
+      "finalRejectedWordCount": 15
     },
     {
       "issue": 6201,
@@ -1272,7 +1474,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:57:43Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 25,
+      "finalRejectedWordCount": 5
     },
     {
       "issue": 6202,
@@ -1289,7 +1494,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:58:11Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 39,
+      "finalRejectedWordCount": 8
     },
     {
       "issue": 6203,
@@ -1306,7 +1514,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:58:45Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 12,
+      "finalRejectedWordCount": 4
     },
     {
       "issue": 6204,
@@ -1323,7 +1534,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:00:28Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 11,
+      "finalRejectedWordCount": 7
     },
     {
       "issue": 6205,
@@ -1340,7 +1554,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:02:33Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 42,
+      "finalRejectedWordCount": 29
     },
     {
       "issue": 6206,
@@ -1357,7 +1574,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:03:51Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 16,
+      "finalRejectedWordCount": 8
     },
     {
       "issue": 6207,
@@ -1374,7 +1594,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:04:19Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 1,
+      "finalRejectedWordCount": 4
     },
     {
       "issue": 6208,
@@ -1391,7 +1614,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:04:52Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 2,
+      "finalRejectedWordCount": 1
     },
     {
       "issue": 6210,
@@ -1408,7 +1634,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:05:11Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 53,
+      "finalRejectedWordCount": 6
     },
     {
       "issue": 6211,
@@ -1425,7 +1654,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:05:29Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 36,
+      "finalRejectedWordCount": 12
     },
     {
       "issue": 6212,
@@ -1442,7 +1674,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:06:01Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 45,
+      "finalRejectedWordCount": 3
     },
     {
       "issue": 6213,
@@ -1459,7 +1694,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:07:00Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 55,
+      "finalRejectedWordCount": 11
     },
     {
       "issue": 6214,
@@ -1476,7 +1714,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:07:30Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 43,
+      "finalRejectedWordCount": 23
     },
     {
       "issue": 6215,
@@ -1493,7 +1734,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:07:54Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 56,
+      "finalRejectedWordCount": 19
     },
     {
       "issue": 6217,
@@ -1510,7 +1754,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:13:32Z",
-      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE"
+      "latestObservedResultStatus": "HTTP200_SCORED_REVIEW_CANDIDATE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 15,
+      "finalRejectedWordCount": 1
     },
     {
       "issue": 6218,
@@ -1527,7 +1774,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:14:18Z",
-      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 20,
+      "finalRejectedWordCount": 14
     },
     {
       "issue": 6219,
@@ -1544,7 +1794,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:14:56Z",
-      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 68,
+      "finalRejectedWordCount": 8
     },
     {
       "issue": 6220,
@@ -1561,7 +1814,10 @@
       "error": null,
       "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:15:20Z",
-      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE"
+      "latestObservedResultStatus": "CLOSED_NEEDS_RESULT_PARSE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 46,
+      "finalRejectedWordCount": 4
     },
     {
       "issue": 6221,
@@ -1576,9 +1832,12 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
+      "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T10:15:21Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 34,
+      "finalRejectedWordCount": 12
     },
     {
       "issue": 6222,
@@ -1593,9 +1852,12 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
+      "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:26:18Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 57,
+      "finalRejectedWordCount": 12
     },
     {
       "issue": 6223,
@@ -1610,9 +1872,12 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
+      "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:26:22Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 77,
+      "finalRejectedWordCount": 9
     },
     {
       "issue": 6224,
@@ -1627,9 +1892,12 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
+      "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:26:25Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 57,
+      "finalRejectedWordCount": 17
     },
     {
       "issue": 6226,
@@ -1644,9 +1912,12 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
+      "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:26:29Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 52,
+      "finalRejectedWordCount": 16
     },
     {
       "issue": 6228,
@@ -1661,9 +1932,12 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
+      "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:26:31Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 33,
+      "finalRejectedWordCount": 13
     },
     {
       "issue": 6230,
@@ -1678,9 +1952,12 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
+      "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:26:34Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 28,
+      "finalRejectedWordCount": 15
     },
     {
       "issue": 6232,
@@ -1695,51 +1972,54 @@
       "state": "open",
       "resultState": "PENDING_RESULT_AS_OF_LEDGER",
       "error": null,
-      "latestObservedIssueState": "open",
+      "latestObservedIssueState": "closed",
       "latestObservedIssueUpdatedAt": "2026-10-22T09:26:37Z",
-      "latestObservedResultStatus": "PENDING_WORKER_QUEUE"
+      "latestObservedResultStatus": "PENDING_WORKER_QUEUE",
+      "finalTerminalDisposition": "AUDIO_HTTP200_REVIEW_CANDIDATE",
+      "finalAcceptedWordCount": 23,
+      "finalRejectedWordCount": 12
     }
   ],
-  "latestObservedAtUTC": "2026-10-22T10:15:56.533Z",
+  "latestObservedAtUTC": "2026-10-22T10:34:08.600Z",
   "latestObservedTotals": {
     "episode4": {
-      "success": 42,
-      "transientFailed": 3,
-      "existingNativeFallback": 1,
-      "pending": 0,
-      "closedUnparsed": 0
+      "originalSuccessful": 42,
+      "successfulRetries": 3,
+      "nativeSingleWordFallback": 1,
+      "pending": 0
     },
     "episode5": {
-      "success": 36,
-      "transientFailed": 0,
-      "existingNativeFallback": 0,
-      "pending": 8,
-      "closedUnparsed": 3
+      "originalSuccessful": 47,
+      "pending": 0
     },
-    "retryIssues": [
+    "retries": [
       {
-        "issue": 6236,
-        "state": "open"
+        "originalFailedIssue": 6128,
+        "successfulRetryIssue": 6236
       },
       {
-        "issue": 6237,
-        "state": "open"
+        "originalFailedIssue": 6129,
+        "successfulRetryIssue": 6237
       },
       {
-        "issue": 6238,
-        "state": "open"
+        "originalFailedIssue": 6130,
+        "successfulRetryIssue": 6238
       }
     ],
-    "scoredResultsSnapshotPath": "docs/transcript-verification/source-89-90-s02-cc-original-audio-terminal-alignment-evidence-2026-10-22.json",
-    "e04CcOnlyCandidatePath": "docs/transcript-verification/source-89-s02e04-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
-    "e05CcOnlyCandidatePath": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
-    "e05Pass1WorkingPath": "docs/transcript-verification/source-90-p03-first-pass-actor-evidence-working-2026-10-22.json",
-    "caution": "Source89 accepted lexical P03/Spring READY unchanged; Source90 P03 unfinished. CC-conditioned source audio scores not independent lexical approval."
+    "source89P03StillReady": true,
+    "source90P03StillNotReady": true,
+    "evidencePath": "docs/transcript-verification/source-89-90-s02-cc-original-audio-terminal-alignment-evidence-2026-10-22.json",
+    "ccClockCandidatePaths": [
+      "docs/transcript-verification/source-89-s02e04-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
+      "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json"
+    ],
+    "caution": "A terminal audio-control sweep means bounded source-dub CC-conditioned forced-alignment attempts finished; it does NOT mean approved 100% actor wording, no missing captions, Spring source90 READY or accepted P05 caption delivery."
   },
   "latestReviewNotes": [
     "Source90 Pass1 now has 50 individual CC + original-source-Groq/context supported indexed draft word corrections; independent full original actor Pass2 not yet run to approval.",
     "S02E05 cues 229/230 at ~842.86–847.57s are 61 CC words of nonspoken on-screen investigative report; do not invent actor captions. Audio control #6208 reported 64 estimates but 2 scored and 1 rejected, leaving 61 unaccounted.",
     "S02E05 village #6205 overlaps voices; CC granddaughter etc are NOT proven by acoustic scores and remain source-evidence open.",
     "Source89 E04 kept its working accepted Spring-ready verification unchanged; source90 Spring NOT ready; no videos/Highlights/publishing edits."
-  ]
+  ],
+  "finalSnapshotMethod": "Reconciled actual terminal GitHub CONTROL RESULT comments into source/CC-pinned word-score evidence, retaining skipped cues, rejected words, 6230 count-estimate anomaly and one existing native-clock fallback."
 }
