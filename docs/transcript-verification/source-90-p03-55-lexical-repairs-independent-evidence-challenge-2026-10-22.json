@@ -1,0 +1,1611 @@
+{
+  "schema": "JJK_SOURCE90_P03_PASS1_DRAFT_CORRECTION_INDEPENDENT_EVIDENCE_CHALLENGE_V1",
+  "createdUtc": "2026-10-22T10:27:37.663Z",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+  "sourceCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+  "originalIndexedCoverage": 2647,
+  "challengeScope": "Every currently persisted Pass1 lexical replacement; full 0..2646 independent Pass2, actor omissions and acoustic listening are NOT complete",
+  "methods": "Independently re-read each immutable original word index against original downloaded source-variant CC cues and scored original-English-audio CC-conditioned forced aligner result, recording contradictions. Acoustic alignment is NOT independent lexical confirmation.",
+  "statistics": {
+    "challengedDraftEdits": 55,
+    "exactCCLexemeMatch": 53,
+    "scoredAcousticMatches": 44,
+    "scoredAbove065": 26,
+    "scoredAbove085": 7,
+    "noMatchingOriginalCCToken": [
+      1773,
+      2503
+    ],
+    "unscoredCorrectedWords": [
+      265,
+      1107,
+      1150,
+      1196,
+      1750,
+      1773,
+      1898,
+      2349,
+      2462,
+      2481
+    ],
+    "suppressionDraftIndexes": [
+      2503
+    ]
+  },
+  "approval": "CHALLENGE_EVIDENCE_ONLY_DO_NOT_PROMOTE_AS_COMPLETED_PASS2_OR_SPRING_READY",
+  "reviewRows": [
+    {
+      "wordIndex": 203,
+      "rawOriginalText": "Hi.",
+      "draftCorrectedText": "High.",
+      "rawIndexTimeSeconds": [
+        158.965,
+        159.205
+      ],
+      "rawWhisperScore": 0.827,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 24,
+          "cueText": "some courses without any obstacles in Jujutsu High."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6139,
+          "text": "High.",
+          "start": 158.965,
+          "end": 159.207,
+          "score": 0.585
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 207,
+      "rawOriginalText": "let",
+      "draftCorrectedText": "lend",
+      "rawIndexTimeSeconds": [
+        161.445,
+        161.545
+      ],
+      "rawWhisperScore": 0.948,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 25,
+          "cueText": "Shoko, could you lend me some lab rats?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6139,
+          "text": "lend",
+          "start": 161.435,
+          "end": 161.535,
+          "score": 0.494
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 214,
+      "rawOriginalText": "Sataru",
+      "draftCorrectedText": "Satoru",
+      "rawIndexTimeSeconds": [
+        164.539,
+        165.061
+      ],
+      "rawWhisperScore": 0.879,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 27,
+          "cueText": "Satoru had become the \"strongest.\""
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6139,
+          "text": "Satoru",
+          "start": 164.512,
+          "end": 165.077,
+          "score": 0.869
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 219,
+      "rawOriginalText": "Sugaru!",
+      "draftCorrectedText": "Suguru!",
+      "rawIndexTimeSeconds": [
+        166.87,
+        167.453
+      ],
+      "rawWhisperScore": 0.78,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 28,
+          "cueText": "Suguru, have you lost weight?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6139,
+          "text": "Suguru,",
+          "start": 166.871,
+          "end": 167.433,
+          "score": 0.743
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 265,
+      "rawOriginalText": "he",
+      "draftCorrectedText": "you",
+      "rawIndexTimeSeconds": [
+        185.815,
+        185.895
+      ],
+      "rawWhisperScore": 0.796,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 35,
+          "cueText": "Did you eat too much somen?"
+        }
+      ],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 269,
+      "rawOriginalText": "Soman",
+      "draftCorrectedText": "somen",
+      "rawIndexTimeSeconds": [
+        186.356,
+        186.676
+      ],
+      "rawWhisperScore": 0.61,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 35,
+          "cueText": "Did you eat too much somen?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6140,
+          "text": "somen?",
+          "start": 186.359,
+          "end": 186.703,
+          "score": 0.708
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 361,
+      "rawOriginalText": "Jiu-Jutsu",
+      "draftCorrectedText": "jujutsu",
+      "rawIndexTimeSeconds": [
+        241.54,
+        242.041
+      ],
+      "rawWhisperScore": 0.665,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 52,
+          "cueText": "\"and still chose to be a jujutsu sorcerer to save others.\""
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6142,
+          "text": "jujutsu",
+          "start": 241.529,
+          "end": 242.032,
+          "score": 0.743
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 379,
+      "rawOriginalText": "Gaito!",
+      "draftCorrectedText": "Geto-san!",
+      "rawIndexTimeSeconds": [
+        282.157,
+        282.717
+      ],
+      "rawWhisperScore": 0.903,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 56,
+          "cueText": "Geto-san!"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6144,
+          "text": "Geto-san!",
+          "start": 282.166,
+          "end": 282.714,
+          "score": 0.605
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 434,
+      "rawOriginalText": "Sataru",
+      "draftCorrectedText": "Satoru",
+      "rawIndexTimeSeconds": [
+        307.798,
+        308.299
+      ],
+      "rawWhisperScore": 0.653,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 67,
+          "cueText": "Satoru might eat some, too, so... sweet, I guess?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6186,
+          "text": "Satoru",
+          "start": 307.783,
+          "end": 308.305,
+          "score": 0.564
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 454,
+      "rawOriginalText": "Sorcer?",
+      "draftCorrectedText": "sorcerer?",
+      "rawIndexTimeSeconds": [
+        319.67,
+        320.111
+      ],
+      "rawWhisperScore": 0.807,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 70,
+          "cueText": "Do you think you can keep going as a jujutsu sorcerer? It's not too hard for you?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6186,
+          "text": "sorcerer?",
+          "start": 319.664,
+          "end": 320.105,
+          "score": 0.837
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 624,
+      "rawOriginalText": "Sukumo.",
+      "draftCorrectedText": "Tsukumo.",
+      "rawIndexTimeSeconds": [
+        394.648,
+        395.188
+      ],
+      "rawWhisperScore": 0.91,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 95,
+          "cueText": "Special-grade sorcerer Yuki Tsukumo."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6189,
+          "text": "Tsukumo.",
+          "start": 394.637,
+          "end": 395.159,
+          "score": 0.814
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 668,
+      "rawOriginalText": "Jiu-Jitsu",
+      "draftCorrectedText": "Jujutsu",
+      "rawIndexTimeSeconds": [
+        411.505,
+        412.026
+      ],
+      "rawWhisperScore": 0.598,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 101,
+          "cueText": "I hate Jujutsu High."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6189,
+          "text": "Jujutsu",
+          "start": 411.523,
+          "end": 412.026,
+          "score": 0.592
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 672,
+      "rawOriginalText": "bowing.",
+      "draftCorrectedText": "pouting.",
+      "rawIndexTimeSeconds": [
+        412.986,
+        413.386
+      ],
+      "rawWhisperScore": 0.721,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 102,
+          "cueText": "She's pouting..."
+        },
+        {
+          "cueIndex": 103,
+          "cueText": "She's pouting."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6190,
+          "text": "pouting...",
+          "start": 413,
+          "end": 413.47,
+          "score": 0.592
+        },
+        {
+          "issue": 6190,
+          "text": "pouting.",
+          "start": 413,
+          "end": 413.388,
+          "score": 0.517
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 832,
+      "rawOriginalText": "Zenon.",
+      "draftCorrectedText": "Zen'in.",
+      "rawIndexTimeSeconds": [
+        471.635,
+        472.115
+      ],
+      "rawWhisperScore": 0.856,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 123,
+          "cueText": "Toji Zen'in."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6192,
+          "text": "Zen'in.",
+          "start": 471.63,
+          "end": 472.137,
+          "score": 0.726
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 979,
+      "rawOriginalText": "And",
+      "draftCorrectedText": "Did",
+      "rawIndexTimeSeconds": [
+        523.589,
+        523.689
+      ],
+      "rawWhisperScore": 0.781,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 141,
+          "cueText": "Did you know?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6193,
+          "text": "Did",
+          "start": 523.552,
+          "end": 523.714,
+          "score": 0.451
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 999,
+      "rawOriginalText": "Jiu-Jitsu",
+      "draftCorrectedText": "Jujutsu",
+      "rawIndexTimeSeconds": [
+        530.073,
+        530.534
+      ],
+      "rawWhisperScore": 0.652,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 143,
+          "cueText": "Of course, that excludes cases where the jujutsu sorcerer"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6194,
+          "text": "jujutsu",
+          "start": 530.067,
+          "end": 530.529,
+          "score": 0.849
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1011,
+      "rawOriginalText": "Jiu-Jitsu",
+      "draftCorrectedText": "Jujutsu",
+      "rawIndexTimeSeconds": [
+        534.957,
+        535.397
+      ],
+      "rawWhisperScore": 0.532,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 145,
+          "cueText": "Compared to non-sorcerers, jujutsu sorcerers leak extremely little cursed energy."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6194,
+          "text": "jujutsu",
+          "start": 534.937,
+          "end": 535.399,
+          "score": 0.569
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1042,
+      "rawOriginalText": "Jiu-Jitsu",
+      "draftCorrectedText": "Jujutsu",
+      "rawIndexTimeSeconds": [
+        545.345,
+        545.825
+      ],
+      "rawWhisperScore": 0.622,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 149,
+          "cueText": "Jujutsu sorcerers circulate cursed energy through their own bodies well."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6194,
+          "text": "Jujutsu",
+          "start": 545.341,
+          "end": 545.823,
+          "score": 0.607
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1065,
+      "rawOriginalText": "Jiu-Jitsu",
+      "draftCorrectedText": "Jujutsu",
+      "rawIndexTimeSeconds": [
+        553.149,
+        553.629
+      ],
+      "rawWhisperScore": 0.559,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 151,
+          "cueText": "if all of mankind were jujutsu sorcerers,"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6195,
+          "text": "jujutsu",
+          "start": 553.143,
+          "end": 553.687,
+          "score": 0.569
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1080,
+      "rawOriginalText": "non-sourcers.",
+      "draftCorrectedText": "non-sorcerers.",
+      "rawIndexTimeSeconds": [
+        560.153,
+        561.034
+      ],
+      "rawWhisperScore": 0.823,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 153,
+          "cueText": "Then you could solve it simply by killing all non-sorcerers."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6195,
+          "text": "non-sorcerers.",
+          "start": 560.147,
+          "end": 561.009,
+          "score": 0.824
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1081,
+      "rawOriginalText": "Keito.",
+      "draftCorrectedText": "Geto-kun.",
+      "rawIndexTimeSeconds": [
+        563.455,
+        564.015
+      ],
+      "rawWhisperScore": 0.775,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 154,
+          "cueText": "Geto-kun."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6195,
+          "text": "Geto-kun.",
+          "start": 563.442,
+          "end": 564.01,
+          "score": 0.635
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1096,
+      "rawOriginalText": "non-sorcurers",
+      "draftCorrectedText": "non-sorcerers",
+      "rawIndexTimeSeconds": [
+        575.801,
+        576.741
+      ],
+      "rawWhisperScore": 0.741,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 158,
+          "cueText": "Just keep culling non-sorcerers and"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6195,
+          "text": "non-sorcerers",
+          "start": 575.794,
+          "end": 576.718,
+          "score": 0.909
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1107,
+      "rawOriginalText": "It",
+      "draftCorrectedText": "You",
+      "rawIndexTimeSeconds": [
+        581.144,
+        581.204
+      ],
+      "rawWhisperScore": 0.876,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 160,
+          "cueText": "You would be forcing them to evolve using fear and danger,"
+        }
+      ],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1150,
+      "rawOriginalText": "Jujutsu's",
+      "draftCorrectedText": "jujutsu",
+      "rawIndexTimeSeconds": [
+        601.792,
+        602.232
+      ],
+      "rawWhisperScore": 0.321,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 165,
+          "cueText": "I always thought jujutsu sorcery existed to protect non-sorcerers."
+        }
+      ],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1196,
+      "rawOriginalText": "non-sourcers,",
+      "draftCorrectedText": "non-sorcerers,",
+      "rawIndexTimeSeconds": [
+        619.277,
+        620.177
+      ],
+      "rawWhisperScore": 0.823,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 171,
+          "cueText": "There's a part of me that despises non-sorcerers,"
+        }
+      ],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1213,
+      "rawOriginalText": "this",
+      "draftCorrectedText": "the",
+      "rawIndexTimeSeconds": [
+        624.279,
+        624.419
+      ],
+      "rawWhisperScore": 0.852,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 173,
+          "cueText": "My vision for what lies at the end of the marathon game"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6197,
+          "text": "the",
+          "start": 624.261,
+          "end": 624.361,
+          "score": 0.527
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1219,
+      "rawOriginalText": "Sorcercerer,",
+      "draftCorrectedText": "sorcerer",
+      "rawIndexTimeSeconds": [
+        626.421,
+        626.941
+      ],
+      "rawWhisperScore": 0.593,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 174,
+          "cueText": "of being a jujutsu sorcerer is so vague now"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6197,
+          "text": "sorcerer",
+          "start": 626.418,
+          "end": 626.962,
+          "score": 0.903
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1422,
+      "rawOriginalText": "Sataru",
+      "draftCorrectedText": "Satoru",
+      "rawIndexTimeSeconds": [
+        730.446,
+        730.886
+      ],
+      "rawWhisperScore": 0.861,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 203,
+          "cueText": "Satoru has taken up your mission."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6202,
+          "text": "Satoru",
+          "start": 730.432,
+          "end": 730.894,
+          "score": 0.805
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1445,
+      "rawOriginalText": "Jiu-Jitsu",
+      "draftCorrectedText": "jujutsu",
+      "rawIndexTimeSeconds": [
+        741.53,
+        742.07
+      ],
+      "rawWhisperScore": 0.544,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 205,
+          "cueText": "This marathon game of being a jujutsu sorcerer..."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6202,
+          "text": "jujutsu",
+          "start": 741.545,
+          "end": 741.888,
+          "score": 0.462
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1551,
+      "rawOriginalText": "that's",
+      "draftCorrectedText": "It's",
+      "rawIndexTimeSeconds": [
+        808.473,
+        808.633
+      ],
+      "rawWhisperScore": 0.26,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 223,
+          "cueText": "It's up to you to choose which part..."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6206,
+          "text": "It's",
+          "start": 808.513,
+          "end": 808.653,
+          "score": 0.659
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1578,
+      "rawOriginalText": "Sougarou",
+      "draftCorrectedText": "Suguru",
+      "rawIndexTimeSeconds": [
+        860.347,
+        860.788
+      ],
+      "rawWhisperScore": 0.696,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 234,
+          "cueText": "Suguru killed everyone in the village and—"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6210,
+          "text": "Suguru",
+          "start": 860.342,
+          "end": 860.805,
+          "score": 0.687
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1628,
+      "rawOriginalText": "Sataru!",
+      "draftCorrectedText": "Satoru!",
+      "rawIndexTimeSeconds": [
+        877.073,
+        877.693
+      ],
+      "rawWhisperScore": 0.836,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 240,
+          "cueText": "Satoru."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6210,
+          "text": "Satoru.",
+          "start": 877.053,
+          "end": 877.416,
+          "score": 0.657
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1687,
+      "rawOriginalText": "Jiu-Zutsu",
+      "draftCorrectedText": "jujutsu",
+      "rawIndexTimeSeconds": [
+        918.279,
+        918.799
+      ],
+      "rawWhisperScore": 0.674,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 252,
+          "cueText": "I'm going to create a world of only jujutsu sorcerers."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6211,
+          "text": "jujutsu",
+          "start": 918.29,
+          "end": 918.815,
+          "score": 0.773
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1739,
+      "rawOriginalText": "Gaito.",
+      "draftCorrectedText": "Geto.",
+      "rawIndexTimeSeconds": [
+        936.499,
+        936.919
+      ],
+      "rawWhisperScore": 0.902,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 259,
+          "cueText": "I found Geto."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6212,
+          "text": "Geto.",
+          "start": 936.511,
+          "end": 936.877,
+          "score": 0.888
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1750,
+      "rawOriginalText": "Sugeru,",
+      "draftCorrectedText": "Suguru,",
+      "rawIndexTimeSeconds": [
+        952.37,
+        952.83
+      ],
+      "rawWhisperScore": 0.828,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 262,
+          "cueText": "Explain yourself, Suguru."
+        }
+      ],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1773,
+      "rawOriginalText": "non-sourcerer?",
+      "draftCorrectedText": "non-sorcerer?",
+      "rawIndexTimeSeconds": [
+        964.974,
+        965.755
+      ],
+      "rawWhisperScore": 0.774,
+      "ccLexemeMatched": false,
+      "ccCueReferences": [],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CC_LEXICAL_DISAGREEMENT_REQUIRES_SOURCE_SPECIFIC_RECHECK",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1863,
+      "rawOriginalText": "Sataru,",
+      "draftCorrectedText": "Satoru?",
+      "rawIndexTimeSeconds": [
+        1001.775,
+        1002.356
+      ],
+      "rawWhisperScore": 0.673,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 280,
+          "cueText": "You could do it, couldn't you, Satoru?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6214,
+          "text": "Satoru?",
+          "start": 1001.941,
+          "end": 1002.344,
+          "score": 0.465
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1893,
+      "rawOriginalText": "Saturu",
+      "draftCorrectedText": "Satoru",
+      "rawIndexTimeSeconds": [
+        1018.25,
+        1018.751
+      ],
+      "rawWhisperScore": 0.469,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 283,
+          "cueText": "Are you the strongest because you're Satoru Gojo?"
+        },
+        {
+          "cueIndex": 284,
+          "cueText": "Or does being the strongest make you Satoru Gojo?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6215,
+          "text": "Satoru",
+          "start": 1018.242,
+          "end": 1018.725,
+          "score": 0.811
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 1898,
+      "rawOriginalText": "Saturu",
+      "draftCorrectedText": "Satoru",
+      "rawIndexTimeSeconds": [
+        1020.372,
+        1020.792
+      ],
+      "rawWhisperScore": 0.346,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 283,
+          "cueText": "Are you the strongest because you're Satoru Gojo?"
+        },
+        {
+          "cueIndex": 284,
+          "cueText": "Or does being the strongest make you Satoru Gojo?"
+        }
+      ],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2034,
+      "rawOriginalText": "the",
+      "draftCorrectedText": "their",
+      "rawIndexTimeSeconds": [
+        1104.723,
+        1104.863
+      ],
+      "rawWhisperScore": 0.777,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 302,
+          "cueText": "It's a different group, but their roots are the same."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6219,
+          "text": "their",
+          "start": 1104.716,
+          "end": 1104.856,
+          "score": 0.571
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2179,
+      "rawOriginalText": "Megami",
+      "draftCorrectedText": "Megumi",
+      "rawIndexTimeSeconds": [
+        1175.093,
+        1175.494
+      ],
+      "rawWhisperScore": 0.972,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 328,
+          "cueText": "You're Megumi Fushiguro-kun, right?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6222,
+          "text": "Megumi",
+          "start": 1175.083,
+          "end": 1175.486,
+          "score": 0.89
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2199,
+      "rawOriginalText": "as",
+      "draftCorrectedText": "is",
+      "rawIndexTimeSeconds": [
+        1186.637,
+        1186.758
+      ],
+      "rawWhisperScore": 0.56,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 331,
+          "cueText": "You look just like him, is all."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6222,
+          "text": "is",
+          "start": 1186.647,
+          "end": 1186.748,
+          "score": 0.914
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2217,
+      "rawOriginalText": "Sorcer",
+      "draftCorrectedText": "sorcerer",
+      "rawIndexTimeSeconds": [
+        1194.245,
+        1194.605
+      ],
+      "rawWhisperScore": 0.731,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 334,
+          "cueText": "He's from this big shot jujutsu sorcerer family called the Zen'in,"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6222,
+          "text": "sorcerer",
+          "start": 1194.236,
+          "end": 1194.617,
+          "score": 0.732
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2220,
+      "rawOriginalText": "Zenon.",
+      "draftCorrectedText": "Zen'in",
+      "rawIndexTimeSeconds": [
+        1195.125,
+        1195.465
+      ],
+      "rawWhisperScore": 0.717,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 334,
+          "cueText": "He's from this big shot jujutsu sorcerer family called the Zen'in,"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6222,
+          "text": "Zen'in,",
+          "start": 1195.199,
+          "end": 1195.48,
+          "score": 0.726
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2225,
+      "rawOriginalText": "that",
+      "draftCorrectedText": "they",
+      "rawIndexTimeSeconds": [
+        1196.766,
+        1196.866
+      ],
+      "rawWhisperScore": 0.534,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 335,
+          "cueText": "but they're such scumbags they make even me sick,"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6222,
+          "text": "they",
+          "start": 1196.766,
+          "end": 1196.866,
+          "score": 0.953
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2264,
+      "rawOriginalText": "Zenon",
+      "draftCorrectedText": "Zen'in",
+      "rawIndexTimeSeconds": [
+        1208.871,
+        1209.151
+      ],
+      "rawWhisperScore": 0.738,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 340,
+          "cueText": "The Zen'in clan just loves strong powers."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6223,
+          "text": "Zen'in",
+          "start": 1208.872,
+          "end": 1209.154,
+          "score": 0.734
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2294,
+      "rawOriginalText": "Megami,",
+      "draftCorrectedText": "Megumi-kun,",
+      "rawIndexTimeSeconds": [
+        1217.858,
+        1218.278
+      ],
+      "rawWhisperScore": 0.814,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 343,
+          "cueText": "So, Megumi-kun,"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6223,
+          "text": "Megumi-kun,",
+          "start": 1217.858,
+          "end": 1218.324,
+          "score": 0.585
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2313,
+      "rawOriginalText": "Zenon",
+      "draftCorrectedText": "Zen'in",
+      "rawIndexTimeSeconds": [
+        1222.26,
+        1222.58
+      ],
+      "rawWhisperScore": 0.612,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 344,
+          "cueText": "you were the ultimate card that your dad kept on hand against the Zen'in clan."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6223,
+          "text": "Zen'in",
+          "start": 1222.266,
+          "end": 1222.587,
+          "score": 0.604
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2349,
+      "rawOriginalText": "didn't",
+      "draftCorrectedText": "don't",
+      "rawIndexTimeSeconds": [
+        1233.285,
+        1233.425
+      ],
+      "rawWhisperScore": 0.126,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 349,
+          "cueText": "I haven't even seen him in years, so I don't remember what he looks like."
+        }
+      ],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2366,
+      "rawOriginalText": "Zumiki's",
+      "draftCorrectedText": "Tsumiki's",
+      "rawIndexTimeSeconds": [
+        1238.847,
+        1239.347
+      ],
+      "rawWhisperScore": 0.782,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 351,
+          "cueText": "Tsumiki's mother hasn't come home for a while now, either."
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6224,
+          "text": "Tsumiki's",
+          "start": 1238.813,
+          "end": 1239.356,
+          "score": 0.69
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2376,
+      "rawOriginalText": "Megami's",
+      "draftCorrectedText": "Megumi's",
+      "rawIndexTimeSeconds": [
+        1241.228,
+        1242.929
+      ],
+      "rawWhisperScore": 0.426,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 352,
+          "cueText": "Ah, Megumi's home!"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6224,
+          "text": "Megumi's",
+          "start": 1242.458,
+          "end": 1242.922,
+          "score": 0.572
+        }
+      ],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2445,
+      "rawOriginalText": "Zenon",
+      "draftCorrectedText": "Zen'in",
+      "rawIndexTimeSeconds": [
+        1267.013,
+        1267.373
+      ],
+      "rawWhisperScore": 0.739,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 362,
+          "cueText": "Do you want to go to the Zen'in clan?"
+        }
+      ],
+      "scoredAcousticMatch": [
+        {
+          "issue": 6226,
+          "text": "Zen'in",
+          "start": 1267.027,
+          "end": 1267.289,
+          "score": 0.759
+        }
+      ],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CONTEXT_AND_CC_PLUS_CC_CONDITIONED_ACOUSTIC_SUPPORTED_NOT_INDEPENDENT_LEXICAL",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2462,
+      "rawOriginalText": "As",
+      "draftCorrectedText": "If",
+      "rawIndexTimeSeconds": [
+        1273.42,
+        1273.5
+      ],
+      "rawWhisperScore": 0.5,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 364,
+          "cueText": "If I go there, will Tsumiki be able to find happiness? It all depends on that."
+        }
+      ],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2481,
+      "rawOriginalText": "of",
+      "draftCorrectedText": "to",
+      "rawIndexTimeSeconds": [
+        1284.626,
+        1284.666
+      ],
+      "rawWhisperScore": 0.658,
+      "ccLexemeMatched": true,
+      "ccCueReferences": [
+        {
+          "cueIndex": 368,
+          "cueText": "Leave the rest to me, then."
+        }
+      ],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": null,
+      "pass2EvidenceDisposition": "CC_ORIGINAL_CONTEXT_SUPPORTED_NATIVE_LEXICAL_ADJUDICATION_PENDING",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    },
+    {
+      "wordIndex": 2503,
+      "rawOriginalText": "Long",
+      "draftCorrectedText": "",
+      "rawIndexTimeSeconds": [
+        1296.034,
+        1296.134
+      ],
+      "rawWhisperScore": 0.088,
+      "ccLexemeMatched": false,
+      "ccCueReferences": [],
+      "scoredAcousticMatch": [],
+      "independentOriginalSourceDecoderContext": 5958,
+      "pass2EvidenceDisposition": "POTENTIAL_NON_SPOKEN_ARTIFACT_CHECK_WITH_ORIGINAL_AUDIO_AND_CONTEXT",
+      "fullEpisodePass2Approved": false,
+      "p03SpringPersisted": false
+    }
+  ]
+}
