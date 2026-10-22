@@ -60,8 +60,21 @@ class HighlightPhonkPreviewTests(unittest.TestCase):
                     audio_video_sha256="b" * 64,
                 )
 
+    def test_r2_music_is_audible_and_native_bus_remains_unattenuated(self):
+        filtergraph = audio.make_phonk_mix_filtergraph(64.523)
+        self.assertIn("[0:a:0]aresample=48000,asetpts=PTS-STARTPTS[native]", filtergraph)
+        self.assertIn("loudnorm=I=-14:TP=-2:LRA=8", filtergraph)
+        self.assertIn("volume='0.76+0.12", filtergraph)
+        self.assertIn("ratio=1.35", filtergraph)
+        self.assertIn("threshold=0.25", filtergraph)
+        self.assertIn("alimiter=limit=0.78", filtergraph)
+        self.assertNotIn("ratio=7", filtergraph)
+        self.assertNotIn("volume='0.105+", filtergraph)
+        self.assertIn("[native][ducked]amix=", filtergraph)
+        self.assertIn("afade=t=out:st=62.423:d=2.1", filtergraph)
+
     def test_output_is_immutable_and_preview_only(self):
-        self.assertTrue(audio.OUTPUT.endswith("-roomlost-phonk-review-r1.mp4"))
+        self.assertTrue(audio.OUTPUT.endswith("-roomlost-phonk-review-r2-louder.mp4"))
         self.assertNotEqual(audio.OUTPUT, audio.MASTER)
         self.assertIn("r2", audio.MASTER)
         self.assertEqual(len(audio.MASTER_SHA256), 64)
