@@ -15,7 +15,7 @@ import tempfile
 
 MASTER = "source87-jjk-s02e02-highlight-05-amvv2-novo-smaller-transparent-logo-larger-captions-pilot-r2.mp4"
 MASTER_SHA256 = "8c6f68390ca463f38a59c781ca0c6edf6a524d957b5707b62eec4930134209a2"
-OUTPUT = "source87-jjk-s02e02-highlight-05-amvv2-r2-roomlost-phonk-review-r1.mp4"
+OUTPUT = "source87-jjk-s02e02-highlight-05-amvv2-r2-roomlost-phonk-review-r2-louder.mp4"
 SUFFIXES = {".mp4", ".mkv", ".mov", ".webm", ".m4v"}
 FILENAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._ ()-]{0,170}\.(?:mp4|mkv|mov|webm|m4v)\Z", re.I)
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
@@ -103,7 +103,7 @@ def list_phonk_videos(root: Path) -> dict:
 
 def render_preview(root: Path, *, audio_video_file_name: str,
                    audio_video_sha256: str, start_seconds: float = 0.0) -> dict:
-    """Copy approved H05 video bitstream; re-encode only a conservative mixed AAC track."""
+    """Copy approved H05 video bitstream; re-encode only a newly balanced AAC track."""
     if not isinstance(audio_video_sha256, str) or not SHA256.fullmatch(audio_video_sha256):
         raise ValueError("An actual verified phonk source SHA256 is required")
     if isinstance(start_seconds, bool) or not isinstance(start_seconds, (int, float)):
@@ -141,20 +141,25 @@ def render_preview(root: Path, *, audio_video_file_name: str,
     if destination.exists() or sidecar.exists():
         raise ValueError("Immutable phonk preview already exists; refusing overwrite")
 
-    # Native anime stream is NOT modified. The phonk bed is kept about -20dB,
-    # rises modestly during the action, and dynamically ducks behind the native
-    # audio (dialogue and impact SFX). The r2 original score remains intact.
+    # Owner listened to phonk review r1 and found it inaudible. Normalize the
+    # isolated phonk source to -14 LUFS, then place it about 2-4 dB below the
+    # unchanged native bus (roughly -14 LUFS). This is an audible soundtrack,
+    # NOT the old 0.105 / 0.16 gain plus 7:1 near-continuous ducking. Use only
+    # mild attenuation under actors and impacts, with modest action swell.
+    # Original anime audio (dub, SFX and source score) stays at unity gain.
+    # The image, captions, and watermark are copied as H264, not re-rendered.
     fade_out_start = max(0.0, duration - 2.1)
-    envelope = ("0.105+0.055*max(0,min(1,(t-23)/6))"
+    envelope = ("0.76+0.12*max(0,min(1,(t-23)/6))"
                 "*max(0,min(1,(46-t)/6))")
     filtergraph = (
         "[0:a:0]aresample=48000,asetpts=PTS-STARTPTS[native];"
         "[1:a:0]aresample=48000,asetpts=PTS-STARTPTS,"
-        "highpass=f=55,lowpass=f=7000,"
+        "highpass=f=45,lowpass=f=12500,"
+        "loudnorm=I=-14:TP=-2:LRA=8,"
         f"volume='{envelope}':eval=frame,"
         f"afade=t=in:st=0:d=1,afade=t=out:st={fade_out_start:.3f}:d=2.1[bed];"
-        "[bed][native]sidechaincompress=threshold=0.065:ratio=7:"
-        "attack=15:release=420:makeup=1[ducked];"
+        "[bed][native]sidechaincompress=threshold=0.25:ratio=1.35:"
+        "attack=15:release=300:makeup=1[ducked];"
         "[native][ducked]amix=inputs=2:duration=first:normalize=0,"
         "alimiter=limit=0.78:level=0:attack=5:release=70[mix]"
     )
@@ -197,8 +202,10 @@ def render_preview(root: Path, *, audio_video_file_name: str,
             "videoCodecCopied": True,
             "originalDubAndSfxRetained": True,
             "generatedNarrationAdded": False,
-            "musicEnvelopes": {"quietBaseLinear": 0.105, "fightPeakLinear": 0.16,
-                               "sidechainThreshold": 0.065, "sidechainRatio": 7.0},
+            "musicEnvelopes": {"sourceLoudnessTargetLufs": -14.0,
+                               "quietBaseLinear": 0.76, "fightPeakLinear": 0.88,
+                               "sidechainThreshold": 0.25, "sidechainRatio": 1.35,
+                               "ownerLoudnessRevision": "r2-more-audible-than-r1"},
             "videoDurationSeconds": round(output_duration, 3),
             "previewRelativePath": "generated/videos/" + OUTPUT,
             "previewSha256": mixed_sha,
