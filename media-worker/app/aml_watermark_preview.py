@@ -130,7 +130,7 @@ def render_overlay_frames(folder: Path, logo: Image.Image, effect: int) -> None:
         scaled.putalpha(scaled.getchannel("A").point(lambda a: round(a * opacity)))
         tile.alpha_composite(scaled, (x, y))
 
-        if effect == 2 and (t < .15 or 1.67 < t < 1.86):
+        if effect == 2 and (0 < t < .15 or 1.67 < t < 1.86):
             power = (1 - t / .15) if t < .15 else (1 - (t - 1.67) / .19)
             if power > 0:
                 painter = ImageDraw.Draw(tile)
