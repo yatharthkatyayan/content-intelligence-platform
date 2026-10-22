@@ -953,14 +953,14 @@ def write_source_dialogue_ass(
             cue_end = _format_ass_time(cue.end_seconds)
             layers = (
                 (0, f"\\pos({scaled_position_x},{scaled_position_y + 5}){zoom}"
-                    f"\\1c&H00202024&\\bord0\\shad0\\blur3.6\\alpha&H58&"
+                    f"\\1c&H00181820&\\3c&H00181820&\\bord4\\shad0\\blur4.0\\alpha&H48&"
                     f"\\fad({fade_ms},{fade_ms})"),
                 (1, f"\\pos({scaled_position_x},{scaled_position_y}){zoom}"
                     f"\\1a&HFF&\\3c&H00F5FAFF&\\3a&H64&"
                     f"\\bord5\\shad0\\blur4.2\\t(0,{glow_ms},\\3a&HFF&)"),
                 (2, f"\\pos({scaled_position_x},{scaled_position_y}){zoom}"
-                    f"\\1c&H00F3F9FF&\\3c&H00202024&\\bord1.4"
-                    f"\\shad1\\blur0.35\\fad({fade_ms},{fade_ms})"),
+                    f"\\1c&H00F3F9FF&\\3c&H00202024&\\bord2.0"
+                    f"\\shad1.8\\blur0.30\\fad({fade_ms},{fade_ms})"),
             )
             for layer, overrides in layers:
                 lines.append(
