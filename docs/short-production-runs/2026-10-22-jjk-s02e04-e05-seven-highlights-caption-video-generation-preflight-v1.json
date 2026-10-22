@@ -79,7 +79,12 @@
       "p05GatesOpen": [
         "FINAL_ALL_ACTOR_AUDIO_AND_FRAME_QA"
       ],
-      "oldSelectedMasterPreserved": true
+      "oldSelectedMasterPreserved": true,
+      "r6AMVV2FullCreativeRenderRequestStagedButBlocked": "docs/short-production-runs/2026-10-22-source89-e04-h01-newcc-r6-amvv2-creativeplan-STAGED-NO-RENDER-v1.json",
+      "r6AMVV2FullCreativeRenderRequestBlobSha": "0fbf92a2e249595160655d9bfba903b73cea8ec8",
+      "productionWatermarkAbsentInCurrentDraft": true,
+      "ownerSelectedGlitchBrandMustBeReinforcedAfterAssetValidation": true,
+      "stageOnlyRendererSchemaFieldsPass": true
     },
     {
       "episode": 4,
@@ -120,7 +125,12 @@
         "YOURE_WORD_ONSET_SOURCE_DUB_EXACT_PHONEME_UNRESOLVED",
         "FINAL_ALL_ACTOR_AUDIO_FRAME_QA"
       ],
-      "oldSelectedMasterPreserved": true
+      "oldSelectedMasterPreserved": true,
+      "r6AMVV2FullCreativeRenderRequestStagedButBlocked": "docs/short-production-runs/2026-10-22-source89-e04-h02-newcc-r6-amvv2-creativeplan-STAGED-NO-RENDER-v1.json",
+      "r6AMVV2FullCreativeRenderRequestBlobSha": "dc788a54d03ce8cab5b0c5d3eea5ab1050901ff1",
+      "productionWatermarkAbsentInCurrentDraft": true,
+      "ownerSelectedGlitchBrandMustBeReinforcedAfterAssetValidation": true,
+      "stageOnlyRendererSchemaFieldsPass": true
     },
     {
       "episode": 4,
@@ -173,7 +183,12 @@
         "HONORED_EARTH_LONG_PAUSE_CAPTION_DISPLAY_ADJUDICATION",
         "FINAL_ALL_ACTOR_AUDIO_FRAME_QA"
       ],
-      "oldSelectedMasterPreserved": true
+      "oldSelectedMasterPreserved": true,
+      "r6AMVV2FullCreativeRenderRequestStagedButBlocked": "docs/short-production-runs/2026-10-22-source89-e04-h03-newcc-r6-amvv2-creativeplan-STAGED-NO-RENDER-v1.json",
+      "r6AMVV2FullCreativeRenderRequestBlobSha": "679d96a30f4c364c91a78e9f02b58d8e7de0b333",
+      "productionWatermarkAbsentInCurrentDraft": true,
+      "ownerSelectedGlitchBrandMustBeReinforcedAfterAssetValidation": true,
+      "stageOnlyRendererSchemaFieldsPass": true
     },
     {
       "episode": 4,
@@ -217,7 +232,12 @@
       "p05GatesOpen": [
         "FINAL_ALL_ACTOR_AUDIO_AND_FRAME_QA"
       ],
-      "oldSelectedMasterPreserved": true
+      "oldSelectedMasterPreserved": true,
+      "r6AMVV2FullCreativeRenderRequestStagedButBlocked": "docs/short-production-runs/2026-10-22-source89-e04-h04-newcc-r6-amvv2-creativeplan-STAGED-NO-RENDER-v1.json",
+      "r6AMVV2FullCreativeRenderRequestBlobSha": "d0f856ae39b83a251f1bc6ad20513cf14f564778",
+      "productionWatermarkAbsentInCurrentDraft": true,
+      "ownerSelectedGlitchBrandMustBeReinforcedAfterAssetValidation": true,
+      "stageOnlyRendererSchemaFieldsPass": true
     },
     {
       "episode": 5,
@@ -379,6 +399,16 @@
   "existingVideosChanged": false,
   "archiveChanged": false,
   "uploadOrPublicationActions": 0,
-  "acceptanceClassification": "P03_COMPLETE_AND_SEVEN_CAPTION_INPUTS_STAGED; P05_FINAL_APPROVAL_AND_WATERMARK_PRODUCTION_NOT_COMPLETE; DO_NOT_RENDER",
-  "ownerRequestToStartRendersNotInThisTurn": true
+  "acceptanceClassification": "7/7 CAPTION_BANKS_STAGED_E04_4x_R6_RENDERER_PAYLOADS_FUTURE_ONLY_E05_3x_SOURCE_CUT_CANDIDATES; P05 PHONETIC_AND_VISUAL_QA_OPEN; WATERMARK_ORIGINAL_HIGHRES_RENDERER_NOT_INTEGRATED; NO RENDER",
+  "ownerRequestToStartRendersNotInThisTurn": true,
+  "fourEpisode4OwnerR6CaptionAndGlobalGradePlansPrepared": true,
+  "episode5NoNarratorNaturalAudioCutCandidatesFile": "docs/short-production-runs/2026-10-22-source90-e05-three-highlights-natural-audio-cut-boundary-candidates-no-render-v1.json",
+  "episode5SafeH02OpeningProof": "docs/short-production-runs/2026-10-22-source90-e05-h02-first-word-natural-audio-boundary-generation-prep-v1.json",
+  "rendererPreparationProgress": {
+    "episode4FourImmutableFullWorkerPayloadsStagedButUnrenderablePendingP05AndBrand": true,
+    "episode5ThreeRendererCompatibleNativeCaptionWordBanksStaged": true,
+    "episode5ThreeAudioCutCandidateTimelinesStagedAndIndexedBoundaryChecked": true,
+    "currentRenderPermission": false,
+    "currentActualWindowsVideoOutputsThisTurn": 0
+  }
 }
