@@ -1,6 +1,6 @@
 {
   "schema": "source90-episode5-original-dub-p03-pass1-evidence-checkpoint-v1",
-  "status": "PASS1_EXPANDED_67_SINGLE_12_DUPLICATE_5_VARIABLE_76_OST_DRAFTS_FULL_PASS2_AND_SPRING_OPEN",
+  "status": "PASS1_EVIDENCE_REFINED_66_SINGLE_12_DUPLICATE_5_VARIABLE_76_OST_SOURCE_DUB_CHALLENGE_FULL_PASS2_AND_SPRING_OPEN",
   "sourceContentId": 90,
   "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
   "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
@@ -1157,7 +1157,7 @@
     "note": "CC is a version-specific candidate cross-checked against independently decoded original dub; availability newly established since original first-pass evidence. CC-conditioned forced alignment is not independent text proof."
   },
   "pass1LexicalDraftAdoptions": {
-    "resultCount": 67,
+    "resultCount": 66,
     "classification": "P03_PASS1_DRAFT_EFFECTIVE_WORD_REPAIRS_PENDING_INDEPENDENT_PASS2",
     "method": "Only single indexed original English ASR mishearings with exact downloaded English-dub CC lexical match plus previously identified canonical/contextual evidence; restore spelling/lexeme preserving raw source clock. Exclude ambiguous longer speech and most morphology changes.",
     "source": "existing 44 proposal review, no duplicate full ASR",
@@ -1984,33 +1984,6 @@
         "p05ExactNewWordClockApproval": false
       },
       {
-        "wordIndex": 1213,
-        "originalRawText": "this",
-        "pass1EffectiveText": "the",
-        "immutableOriginalWordClock": [
-          624.279,
-          624.419
-        ],
-        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
-        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
-        "evidence": {
-          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
-          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
-          "ccCueIndex": 173,
-          "ccCueText": "My vision for what lies at the end of the marathon game",
-          "ccCueSeconds": [
-            622.89,
-            625.47
-          ],
-          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
-          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
-        },
-        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
-        "pass2IndependentApproval": false,
-        "springPersisted": false,
-        "p05ExactNewWordClockApproval": false
-      },
-      {
         "wordIndex": 1219,
         "originalRawText": "Sorcercerer,",
         "pass1EffectiveText": "sorcerer",
@@ -2362,7 +2335,7 @@
       {
         "wordIndex": 1863,
         "originalRawText": "Sataru,",
-        "pass1EffectiveText": "Satoru?",
+        "pass1EffectiveText": "Satoru,",
         "immutableOriginalWordClock": [
           1001.775,
           1002.356
@@ -2378,9 +2351,11 @@
             1000.31,
             1003.15
           ],
-          "sameSourceDecoderTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
+          "sameSourceDecoderTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru",
+          "independentOriginalDubGroq": "You could do it yourself, Satoru, couldn't you? (source original dub Groq #5958; note caption cue changes word order to '..., Satoru?')",
+          "punctuationReason": "The actor's name occurs before 'couldn't you?' in original English-dub Groq, so comma after vocative is supported; the English CC reorders phrase and cannot determine native punctuation."
         },
-        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass1Disposition": "DRAFT_CORRECT_CANONICAL_SATORU_AND_ACTOR_NATIVE_CLAUSE_PUNCTUATION_PASS2_PENDING",
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
@@ -3557,5 +3532,31 @@
     "originalDubP03LexicalActorReviewUnaffected": true,
     "fullEpisodeP03Pass2Complete": false,
     "noHighlightsRender": true
-  }
+  },
+  "pass1SecondOpinionReversals": [
+    {
+      "originalWordIndex": 1213,
+      "originalRawText": "this",
+      "revokedProposedText": "the",
+      "retainedSourceOriginalActorText": "this",
+      "sourceRawContext": "My vision for the end of this marathon, for being a Jujutsu sorcerer",
+      "sourceOriginalEnglishDubGroqIssue": 5958,
+      "originalWhisperXIssue": 6081,
+      "downloadedDubCcParaphrase": "My vision for what lies at the end of the marathon game",
+      "downloadedCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "reason": "Both original-English-dub recognizers independently show 'this'; the replacement English-dub CC paraphrases the sentence and provides no original-spoken lexical proof for 'the'. The previous CC-conditioned one-index draft was incorrect.",
+      "pass2IndependentApproval": false,
+      "springPersisted": false
+    },
+    {
+      "originalWordIndex": 1863,
+      "originalRawText": "Sataru,",
+      "priorDraft": "Satoru?",
+      "revisedPass1": "Satoru,",
+      "sourceOriginalGroqIssue": 5958,
+      "reason": "Original-dub actor voicing puts Satoru as an internal vocative before 'couldn't you?', unlike CC reordering. Preserve native comma rather than erroneously copying CC line-final question mark.",
+      "pass2IndependentApproval": false,
+      "springPersisted": false
+    }
+  ]
 }
