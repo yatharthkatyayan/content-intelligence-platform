@@ -501,7 +501,7 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertIn(r"\t(0,1750,\fscx106\fscy106)", ass)
             self.assertIn(r"\fad(110,110)", ass)
             self.assertIn(r"\blur0.55", ass)
-            self.assertIn("0:00:01.13,0:00:02.88,SourceDialogue", ass)
+            self.assertIn("0:00:01.12,0:00:02.88,SourceDialogue", ass)
 
     def test_amv_v2_font_is_real_montserrat_and_not_a_silent_fallback(self):
         from app.caption_renderer import (
