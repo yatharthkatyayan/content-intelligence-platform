@@ -3,7 +3,7 @@
   "createdAt": "2026-10-22",
   "instruction": "Prepare source-grounded English-dub source captions for both episodes and future E04 original selected four Highlights. DO NOT render, queue, replace, archive, publish or mark captions approved until full lexical and native word clock validation.",
   "branch": "feature/engagement-bait-cross-episode-render",
-  "status": "E04_FOUR_STAGE_RENDERER_CANDIDATE_INPUTS_429_WORDS_E05_THREE_R3_RENDERER_WORD_BANKS_695_WORDS_AND_ORIGINAL_AUDIO_CUTS_PROVISIONAL_252P15_SECONDS_P05_LOCKED_NO_RENDER",
+  "status": "E04_FOUR_AMVV2_R6_CREATIVE_PLANS_STAGED_429_SOURCE_WORDS_E05_THREE_R3_WORD_BANKS_695_AND_NO_NARRATOR_CUT_CANDIDATES_STAGED_P05_AND_PRODUCTION_BRAND_GATES_OPEN_DO_NOT_RENDER",
   "renderAllowed": false,
   "sourceIsAuthoritative": true,
   "referenceCcIsAuditedButNotNativeWordClockAuthority": true,
@@ -1868,7 +1868,7 @@
     "userRequestedNoRender": true,
     "renderAllowed": false
   },
-  "lastCaptionContinuation": "2026-10-22 video-generation preparation: 7 caption source sets staged (E04 429, E05 695), E05 source-audio no-narrator editorial cut candidates 84.9/106.7/60.55s, H02 first actor You're source window start moved 1175→1174.65 to avoid clipping, H02 me/H03 feel audio-backed P05 end overrides preserved. Live Windows agent IDLE deployed fa273ea... #6382. Source lexeme and index structural QA passes; precise E04 You're, E05 Megumi onset, E04 Honored earth visual phrase hold, E05 final shot visual/editorial and highres Glitch Shift watermark production integration still NOT approved. renderAllowed false. No videos, archives or YouTube changed.",
+  "lastCaptionContinuation": "2026-10-22 owner continued caption correction and generation readiness. Active branch source truth current; E04 4 owner-selected immutable AMV V2 (Montserrat r6, 1080 square V1 SDR BOLD) CreativeRenderRequest drafts with 429 verified staged words, all never dispatched; E05 3 r3 native word banks 695 selected actor words with 2 audio-backed P05 overrides, H02 original first-word source lead adjusted 1175->1174.65, narrator-free original audio cut candidates H01 84.9s/H02 106.7s/H03 60.55s, all selected source-index word boundaries pass; final source shot focus/framing review OPEN. E04 You're and earth phrase, E05 Megumi's onset acoustically unresolved. Glitch Shift high-res original logo not yet hosted and full-resolution production integration missing. Host #6382 IDLE healthy deployed SHA fa273ea7ff58cb5564633c8bcd2da405801077d7, E05 P03 READY #6369. No videos, queues, archive modifications, publication.",
   "latestCaptionContinuation20261022": {
     "scope": "E04 E05 caption-only readiness; NO highlights/render/archives/YouTube",
     "episode4SelectedStaged": {
@@ -1929,6 +1929,45 @@
     "selectedFullSourceVisuallyRenderQAReady": false,
     "renderAllowed": false,
     "noVideoJobsStarted": true,
-    "branch": "feature/engagement-bait-cross-episode-render"
+    "branch": "feature/engagement-bait-cross-episode-render",
+    "episode4FourOwnerR6AMVV2StagedCreativeRenderRequestFiles": [
+      {
+        "highlight": "H01",
+        "path": "docs/short-production-runs/2026-10-22-source89-e04-h01-newcc-r6-amvv2-creativeplan-STAGED-NO-RENDER-v1.json",
+        "gitBlobSha": "0fbf92a2e249595160655d9bfba903b73cea8ec8",
+        "sourceDialogueWords": 93,
+        "notDispatched": true,
+        "notYetProductionApproved": true
+      },
+      {
+        "highlight": "H02",
+        "path": "docs/short-production-runs/2026-10-22-source89-e04-h02-newcc-r6-amvv2-creativeplan-STAGED-NO-RENDER-v1.json",
+        "gitBlobSha": "dc788a54d03ce8cab5b0c5d3eea5ab1050901ff1",
+        "sourceDialogueWords": 105,
+        "notDispatched": true,
+        "notYetProductionApproved": true
+      },
+      {
+        "highlight": "H03",
+        "path": "docs/short-production-runs/2026-10-22-source89-e04-h03-newcc-r6-amvv2-creativeplan-STAGED-NO-RENDER-v1.json",
+        "gitBlobSha": "679d96a30f4c364c91a78e9f02b58d8e7de0b333",
+        "sourceDialogueWords": 160,
+        "notDispatched": true,
+        "notYetProductionApproved": true
+      },
+      {
+        "highlight": "H04",
+        "path": "docs/short-production-runs/2026-10-22-source89-e04-h04-newcc-r6-amvv2-creativeplan-STAGED-NO-RENDER-v1.json",
+        "gitBlobSha": "d0f856ae39b83a251f1bc6ad20513cf14f564778",
+        "sourceDialogueWords": 71,
+        "notDispatched": true,
+        "notYetProductionApproved": true
+      }
+    ],
+    "episode4AllFourWorkerPayloadShapePreflightPassed": true,
+    "episode4ExactOwnerStyle": "amvStyle AMV_V2 -> AMV_V2_KINETIC_CENTER, Montserrat ExtraBold 36px, full-square CAS018, PREMIUM_SDR_BOLD",
+    "productionGlitchWatermarkStatus": "BLOCKED_HIGH_RES_ORIGINAL_ASSET_NOT_STAGED_PRODUCTION_EFFECT_NOT_INTEGRATED_PREVIEW_DOWNSAMPLE_FORBIDDEN",
+    "finalAuditoryAndVisualP05SignoffComplete": false,
+    "userNotRequestedVideoRender": true
   }
 }
