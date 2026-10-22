@@ -376,7 +376,7 @@
     },
     {
       "wordIndex": 2179,
-      "text": "a",
+      "text": "the",
       "startTimeSeconds": 1174.708,
       "endTimeSeconds": 1174.728,
       "confidence": 0.022,
@@ -730,7 +730,7 @@
       "order": 3,
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 1255.95,
-      "sourceEndTimeSeconds": 1258.55,
+      "sourceEndTimeSeconds": 1274.77,
       "visual": {
         "type": "VIDEO",
         "framing": "COVER_CROP",
@@ -797,7 +797,22 @@
     "noGeneratedNarration": true,
     "showingOriginalDubMediumAlignmentIssue": 6390,
     "p05ShowingPhoneticTimingSource": "ORIGINAL_1173_TO_1179P2_MEDIUM_EN_SAME_ACTOR_AUDIO",
-    "originalDubPhoneticWordingSupportedByMediumAndGroq": "It's Achilles and the tortoise. Read a book your stupid is showing.; English downloaded CC different/possibly localized, not word clock authority"
+    "originalDubPhoneticWordingSupportedByMediumAndGroq": "It's Achilles and the tortoise. Read a book your stupid is showing.; English downloaded CC different/possibly localized, not word clock authority",
+    "currentAcceptedOriginalDubP03ReadbackIssue": 6394,
+    "currentSpringReadySubmissionIssue": 6393,
+    "expectedCurrentSpringVerifiedTranscriptFingerprint": "6a761a8e96de0dca000eba2d6037a9e174c38d907179f0149a1471c23585c7da",
+    "actorNameAndLexicalProof": "Original English dub P03 corrected indexed #2179 from 'a' to 'the' Spring HTTP200 READY ZERO_AMBIGUITY #6393 after both source ASR #978/#6390 + CC #6383",
+    "keepMeaningfulDamageImpactScene": [
+      1255.95,
+      1274.77
+    ],
+    "keepDamageVisualEvidenceIssue": 6392,
+    "damageSpeechCheck": "No actor lexical source words between1258.0–1274.77 in original source English full Groq #978 or downloaded CC #6383; explicitly preserve shots of blast, damaged wall/characters, Gojo face/reactions and power scale",
+    "totalSourceAudioSeconds": 64.30999999999972,
+    "shotFramingActualFootageSamplingSources": [
+      6392
+    ],
+    "noNarrationScenes": true
   },
   "renderAllowed": false
 }
