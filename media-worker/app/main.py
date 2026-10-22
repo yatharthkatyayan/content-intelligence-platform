@@ -603,6 +603,46 @@ class CreativeRenderRequest(BaseModel):
     sourceDialogueCaptionPreset: str = Field(
         default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2_KINETIC_CENTER|AMV_V2_FREDOKA_GLOW)$"
     )
+    # Binding style identifier for NEW owner-approved AMV V2 videos. Historical
+    # standalone Fredoka/Montserrat experiments with no style ID remain valid.
+    # AMV V2 is the owner's uploaded r6 Montserrat style over AMV V1 picture.
+    amvStyle: str = Field(default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2)$")
+
+    @model_validator(mode="after")
+    def lock_owner_approved_amv_v2(self):
+        if self.amvStyle != "AMV_V2":
+            return self
+        if self.renderProfile != "NATIVE_SQUARE_1080_CAS018":
+            raise ValueError(
+                "AMV_V2 requires NATIVE_SQUARE_1080_CAS018 (uploaded r6)"
+            )
+        if self.pictureGrade != "PREMIUM_SDR_BOLD":
+            raise ValueError(
+                "AMV_V2 uses AMV V1 pictureGrade PREMIUM_SDR_BOLD only"
+            )
+        if self.videoFramingPolicy not in {"SCENE", "COVER_CROP"}:
+            raise ValueError(
+                "AMV_V2 requires full-bleed actor-safe SCENE or COVER_CROP framing"
+            )
+        if self.sourceDialogueCaptionPreset not in {
+            "DEFAULT", "AMV_V2_KINETIC_CENTER",
+        }:
+            raise ValueError(
+                "AMV_V2 uses uploaded r6 Montserrat kinetic caption style, "
+                "not an unrelated Fredoka or neon experimental preset"
+            )
+        for scene in self.scenes:
+            if (
+                scene.visual is not None
+                and scene.visual.pictureGrade not in {None, "PREMIUM_SDR_BOLD"}
+            ):
+                raise ValueError(
+                    f"AMV_V2 scene {scene.order} overrides AMV V1 global SDR BOLD"
+                )
+        # Normalize the named style into the existing byte-for-byte r6
+        # caption path (36px Montserrat, original phrase clocks and animation).
+        self.sourceDialogueCaptionPreset = "AMV_V2_KINETIC_CENTER"
+        return self
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
