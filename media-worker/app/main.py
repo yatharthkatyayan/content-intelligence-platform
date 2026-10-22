@@ -49,7 +49,7 @@ from .whisperx_transcriber import (
     transcription_config_fingerprint as local_whisperx_config_fingerprint,
     force_align_caption_cues as local_whisperx_force_align_caption_cues,
 )
-from .cc_alignment_cues import select_caption_candidate_segments
+from .cc_alignment_cues import select_caption_candidate_segments, load_pinned_jjk_season2_cc
 
 from .meme_short_renderer import MemeRenderRequest, render_meme_short
 
@@ -853,6 +853,39 @@ class LocalDubForcedAlignmentWindowRequest(LocalEpisodeRequest):
         if not 0 < self.endTimeSeconds - self.startTimeSeconds <= 30.0:
             raise ValueError("Local CC-guided forced alignment is bounded to 30s")
         return self
+
+
+class LocalJjkSeason2SrtAlignmentRequest(LocalEpisodeRequest):
+    ccRelativePath: str
+    ccSha256: str
+    startTimeSeconds: float = Field(ge=0)
+    endTimeSeconds: float = Field(gt=0)
+    audioStreamIndex: Optional[int] = Field(default=None, ge=0)
+    language: str = "en"
+    cueEndSlackSeconds: float = Field(default=0.0, ge=0.0, le=1.25)
+
+    @model_validator(mode="after")
+    def validate_bounded_srt_alignment(self):
+        if self.language != "en":
+            raise ValueError("Original English dub alignment only")
+        if not all(math.isfinite(v) for v in (
+            self.startTimeSeconds, self.endTimeSeconds, self.cueEndSlackSeconds
+        )) or not 0 < self.endTimeSeconds - self.startTimeSeconds <= 30:
+            raise ValueError("Review-only S02 CC source window must be <=30s")
+        return self
+
+
+class LocalJjkSeason2SrtAlignmentResponse(LocalEpisodeDubTranscriptResponse):
+    ccRelativePath: str
+    ccSha256: str
+    alignmentMethod: str = "DOWNLOADED_S02_CC_AUDIO_FORCED_ALIGNMENT_REVIEW"
+    cueCount: int
+    skippedCues: List[dict] = Field(default_factory=list)
+    candidateWordEstimate: int
+    rejectedWordCount: int
+    rejectedWords: List[dict] = Field(default_factory=list)
+    reviewRequired: bool = True
+    cacheHit: bool = False
 
 
 class LocalDubForcedAlignmentResponse(LocalEpisodeDubTranscriptResponse):
@@ -7430,6 +7463,118 @@ def forced_align_local_dub_cc_window(
         return response
     except Exception as exception:
         fail_media_task(task_id, task_type, started_at, exception)
+        raise
+    finally:
+        if work_dir is not None:
+            shutil.rmtree(work_dir, ignore_errors=True)
+
+
+@app.post(
+    "/api/v1/media/local-episode/dub-transcript/local-s02-cc-force-align",
+    response_model=LocalJjkSeason2SrtAlignmentResponse,
+)
+def force_align_downloaded_s02_cc_window(
+    request: LocalJjkSeason2SrtAlignmentRequest = Body(...),
+):
+    """Pinned host SRT -> original English dub 30s CPU forced-alignment (review only)."""
+    task_type = "LOCAL_S02_CC_ORIGINAL_DUB_AUDIO_FORCED_ALIGNMENT"
+    task_id, began = start_media_task(
+        task_type, source=request.relativePath,
+        cc=request.ccRelativePath, startTimeSeconds=request.startTimeSeconds,
+        endTimeSeconds=request.endTimeSeconds,
+    )
+    work_dir = None
+    try:
+        cc_source = load_pinned_jjk_season2_cc(
+            MEDIA_ROOT, request.ccRelativePath, request.ccSha256,
+        )
+        episode_no = request.ccRelativePath.split("/")[-1][:-4]
+        if f"S02E{episode_no}" not in request.relativePath.upper():
+            raise HTTPException(status_code=400, detail="CC episode does not match dub episode")
+        path = resolve_local_episode(request.relativePath)
+        probe = probe_local_episode(path)
+        audio_stream = select_english_audio_stream(probe, request.audioStreamIndex)
+        duration = float(probe.get("format", {}).get("duration") or 0)
+        start = round(float(request.startTimeSeconds), 3)
+        end = round(min(float(request.endTimeSeconds), duration), 3)
+        if end <= start or end - start > 30:
+            raise HTTPException(status_code=400, detail="Invalid local S02 original dub audio range")
+        selected, skipped = select_caption_candidate_segments(
+            parse_srt_cues(cc_source), start, end,
+            cue_end_slack_seconds=request.cueEndSlackSeconds,
+        )
+        if not selected:
+            raise HTTPException(status_code=422, detail="No complete CC speech cue in the requested source range")
+        source_sha = source_fingerprint(path)
+        config_sha = hashlib.sha256((
+            "pinned-local-s02-srt-whisperx-cc-align-v1|"
+            + local_whisperx_config_fingerprint()
+            + "|cc=" + request.ccSha256
+            + f"|audioStream={audio_stream['index']}|slack={request.cueEndSlackSeconds:.3f}"
+        ).encode("utf-8")).hexdigest()
+        cache_key = hashlib.sha256((
+            source_sha + config_sha + f"|{start:.3f}|{end:.3f}"
+        ).encode("utf-8")).hexdigest()
+        cache_dir = SOURCE_DIR / "s02-cc-dub-word-alignment-cache"
+        cache_path = cache_dir / (cache_key + ".json")
+        if cache_path.is_file():
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+            cached["cacheHit"] = True
+            complete_media_task(task_id, task_type, began, cacheHit=True)
+            return LocalJjkSeason2SrtAlignmentResponse(**cached)
+        work_dir = Path(tempfile.mkdtemp(
+            prefix="local-jjk-s02-cc-align-", dir=str(SOURCE_DIR),
+        ))
+        audio_path = work_dir / "original-English-dub.wav"
+        run_command([
+            "ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}",
+            "-i", str(path), "-t", f"{end - start:.3f}",
+            "-map", f"0:{audio_stream['index']}",
+            "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le",
+            str(audio_path),
+        ], "EXTRACT PINNED S02 ENGLISH DUB AUDIO FOR CC WORD ALIGNMENT")
+        media_task_progress(
+            task_id, task_type, "CC_AUDIO_FORCED_ALIGN",
+            cues=len(selected), start=start, end=end,
+        )
+        alignment = local_whisperx_force_align_caption_cues(audio_path, selected)
+        words = [
+            AlignedDubWord(
+                wordIndex=i, text=w["text"],
+                startTimeSeconds=round(start + w["startTimeSeconds"], 3),
+                endTimeSeconds=round(start + w["endTimeSeconds"], 3),
+                confidence=w["confidence"],
+            ) for i, w in enumerate(alignment["words"])
+        ]
+        response = LocalJjkSeason2SrtAlignmentResponse(
+            relativePath=request.relativePath,
+            sourceFingerprint=source_sha,
+            transcriptionConfigFingerprint=config_sha,
+            windowStartTimeSeconds=start, windowEndTimeSeconds=end,
+            audioStreamIndex=audio_stream["index"],
+            language="en", engine="WHISPER_X",
+            model="medium.en", ccRelativePath=request.ccRelativePath,
+            ccSha256=request.ccSha256, cueCount=len(selected),
+            skippedCues=skipped[:50],
+            candidateWordEstimate=sum(len(x["text"].split()) for x in selected),
+            rejectedWordCount=alignment["rejectedWordCount"],
+            rejectedWords=alignment["rejectedWords"],
+            text=" ".join(w.text for w in words), words=words,
+        )
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        tmp_path = cache_dir / (cache_key + "." + uuid.uuid4().hex + ".tmp")
+        try:
+            tmp_path.write_text(response.model_dump_json(), encoding="utf-8")
+            tmp_path.replace(cache_path)
+        finally:
+            tmp_path.unlink(missing_ok=True)
+        complete_media_task(
+            task_id, task_type, began, cacheHit=False,
+            wordCount=len(words), rejectedWordCount=response.rejectedWordCount,
+        )
+        return response
+    except Exception as exc:
+        fail_media_task(task_id, task_type, began, exc)
         raise
     finally:
         if work_dir is not None:
