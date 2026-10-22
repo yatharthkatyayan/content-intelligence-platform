@@ -1,0 +1,419 @@
+{
+  "schema": "SOURCE90_E05_ALL_TEN_R2_VARIABLE_ACTOR_WORDS_ACOUSTIC_R2_SOURCE_STAGING_V2",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "actorOriginalEnglishSpringR2Issue": 6328,
+  "springR2Fp": "64e6326900d60bf818b1e1567ca1a94eefed32dc0ce7eed70ce1a90580721717",
+  "priorAudioEvidence": "docs/transcript-verification/source-90-e05-p03-r2-variable-original-actor-real-audio-word-clock-candidates-2026-10-22.json",
+  "priorEvidenceSha": "83f00cbb0c975bafc8da80ec1ccce6576ccad14b",
+  "sourceControls": [
+    6187,
+    6290,
+    6326,
+    6327,
+    6329,
+    6330,
+    6331,
+    6332,
+    6333
+  ],
+  "stillPendingIndependentVillageControlIssue": 6334,
+  "sourceNativeOriginalImmutableIndexClockUnchanged": true,
+  "provisionalDubbedCCWordClocksImported": false,
+  "renderAllowed": false,
+  "twoModelExtraConfirms": 8,
+  "wordClockCandidates": [
+    {
+      "effectiveOrder": 484,
+      "sourceOriginalIndex": 507,
+      "originalAcceptedActorText": "Geto-kun?",
+      "proposedOriginalSoundtrackClockSeconds": [
+        344.836,
+        345.118
+      ],
+      "audioModelScore": 0.465,
+      "originalActorAudioControlIssue": 6187,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_READY_R2_6328",
+      "audioLexemeIsCanonicalPhoneticVariant": false,
+      "sourceAudioModelTranscriptWord": "Geto-kun?",
+      "confidenceClass": "SCORED_AUDIO_CANDIDATE_LOW_NEEDS_SECOND_OPINION",
+      "wordClockState": "P05_AUDIO_SOURCE_MODEL_CANDIDATE_NOT_FINAL_RENDER_APPROVAL",
+      "originalCandidateClock": [
+        344.836,
+        345.118
+      ],
+      "review": "R2_INDEPENDENT_SOURCE_AUDIO",
+      "independentDecoderIssue": 6329,
+      "independentAudioWords": [
+        {
+          "text": "gay,",
+          "start": 345.152,
+          "end": 345.372,
+          "conf": 0.586
+        },
+        {
+          "text": "Tom?",
+          "start": 345.392,
+          "end": 345.693,
+          "conf": 0.868
+        }
+      ],
+      "independentSourceAudioTimingEnvelope": [
+        345.152,
+        345.693
+      ],
+      "originalAudioModelTimingDeviationMs": 575,
+      "twoModelAdjudication": "CANONICAL_GETO_KUN_PHONETIC_TWO_WORDS_MATCH_SPRING_LEXEME_AND_ORIGINAL_INDEX_ENVELOPE; CC conditioned #6187 .465 early by ~0.3-0.6s; medium source #6329 favors raw index [345.16,345.72] and decoder [345.152,345.693] over conditioned #6187.",
+      "safestNonSrtAcousticCandidate": [
+        345.152,
+        345.693
+      ],
+      "r2StageStatus": "P05_TWO_MODEL_SOURCE_ACOUSTIC_REVIEW_EVIDENCE_RENDER_LOCKED"
+    },
+    {
+      "effectiveOrder": 509,
+      "sourceOriginalIndex": 533,
+      "originalAcceptedActorText": "Haibara.",
+      "proposedOriginalSoundtrackClockSeconds": [
+        356.707,
+        357.437
+      ],
+      "audioModelScore": 0.754,
+      "originalActorAudioControlIssue": 6187,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_READY_R2_6328",
+      "audioLexemeIsCanonicalPhoneticVariant": true,
+      "sourceAudioModelTranscriptWord": "Haibara...",
+      "confidenceClass": "SCORED_AUDIO_CANDIDATE_MEDIUM_TO_HIGH",
+      "wordClockState": "P05_AUDIO_SOURCE_MODEL_CANDIDATE_NOT_FINAL_RENDER_APPROVAL",
+      "originalCandidateClock": [
+        356.707,
+        357.437
+      ],
+      "review": "R2_INDEPENDENT_SOURCE_AUDIO",
+      "independentDecoderIssue": 6330,
+      "independentAudioWords": [
+        {
+          "text": "Hi,",
+          "start": 356.725,
+          "end": 356.965,
+          "conf": 0.679
+        },
+        {
+          "text": "Barra.",
+          "start": 357.005,
+          "end": 357.426,
+          "conf": 0.89
+        }
+      ],
+      "independentSourceAudioTimingEnvelope": [
+        356.725,
+        357.426
+      ],
+      "originalAudioModelTimingDeviationMs": 18,
+      "twoModelAdjudication": "HAIBARA_CANONICAL_NAME_TWO_PHONETIC_DECODE_PARTS; small original source #6330 aligns 356.725-357.426, CC conditioned #6187 Haibara .754 356.707-357.437 agrees to ~0.02s; medium #6326 Bara 356.994-357.415.",
+      "safestNonSrtAcousticCandidate": [
+        356.725,
+        357.426
+      ],
+      "r2StageStatus": "P05_TWO_MODEL_SOURCE_ACOUSTIC_REVIEW_EVIDENCE_RENDER_LOCKED"
+    },
+    {
+      "effectiveOrder": 559,
+      "sourceOriginalIndex": 585,
+      "originalAcceptedActorText": "candid",
+      "proposedOriginalSoundtrackClockSeconds": [
+        379.99,
+        380.412
+      ],
+      "audioModelScore": 0.716,
+      "originalActorAudioControlIssue": 6290,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_READY_R2_6328",
+      "audioLexemeIsCanonicalPhoneticVariant": false,
+      "sourceAudioModelTranscriptWord": "candid",
+      "confidenceClass": "SCORED_AUDIO_CANDIDATE_MEDIUM_TO_HIGH",
+      "wordClockState": "P05_AUDIO_SOURCE_MODEL_CANDIDATE_NOT_FINAL_RENDER_APPROVAL",
+      "originalCandidateClock": [
+        379.99,
+        380.412
+      ],
+      "review": "R2_INDEPENDENT_SOURCE_AUDIO",
+      "independentDecoderIssue": 6332,
+      "independentAudioWords": [
+        {
+          "text": "candid",
+          "start": 379.997,
+          "end": 380.32,
+          "conf": 0.773
+        }
+      ],
+      "independentSourceAudioTimingEnvelope": [
+        379.997,
+        380.32
+      ],
+      "originalAudioModelTimingDeviationMs": 92,
+      "twoModelAdjudication": "AGREED_ACTOR_LEXEME_CANDID_NOT_CC_PARAPHRASE_FRANK; small and medium source start times <0.01s apart and final times 0.092s apart.",
+      "safestNonSrtAcousticCandidate": [
+        379.99,
+        380.412
+      ],
+      "r2StageStatus": "P05_TWO_MODEL_SOURCE_ACOUSTIC_REVIEW_EVIDENCE_RENDER_LOCKED"
+    },
+    {
+      "effectiveOrder": 560,
+      "sourceOriginalIndex": 585,
+      "originalAcceptedActorText": "he",
+      "proposedOriginalSoundtrackClockSeconds": [
+        380.432,
+        380.693
+      ],
+      "audioModelScore": 0.632,
+      "originalActorAudioControlIssue": 6290,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_READY_R2_6328",
+      "audioLexemeIsCanonicalPhoneticVariant": false,
+      "sourceAudioModelTranscriptWord": "he",
+      "confidenceClass": "SCORED_AUDIO_CANDIDATE_LOW_NEEDS_SECOND_OPINION",
+      "wordClockState": "P05_AUDIO_SOURCE_MODEL_CANDIDATE_NOT_FINAL_RENDER_APPROVAL",
+      "originalCandidateClock": [
+        380.432,
+        380.693
+      ],
+      "review": "R2_INDEPENDENT_SOURCE_AUDIO",
+      "independentDecoderIssue": 6332,
+      "independentAudioWords": [
+        {
+          "text": "he",
+          "start": 380.381,
+          "end": 380.442,
+          "conf": 0.151
+        }
+      ],
+      "independentSourceAudioTimingEnvelope": [
+        380.381,
+        380.442
+      ],
+      "originalAudioModelTimingDeviationMs": 251,
+      "twoModelAdjudication": "ACTOR_LEXEME_CONFIRMED_BUT_SMALL_HE_SCORE_0.151_AND_MODEL_END_TIMES_DIFFER_0.251S; explicit P05 final timing review required.",
+      "safestNonSrtAcousticCandidate": [
+        380.432,
+        380.693
+      ],
+      "r2StageStatus": "P05_TWO_MODEL_SOURCE_ACOUSTIC_REVIEW_EVIDENCE_RENDER_LOCKED"
+    },
+    {
+      "effectiveOrder": 561,
+      "sourceOriginalIndex": 585,
+      "originalAcceptedActorText": "is.",
+      "proposedOriginalSoundtrackClockSeconds": [
+        380.713,
+        380.773
+      ],
+      "audioModelScore": 0.333,
+      "originalActorAudioControlIssue": 6290,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_READY_R2_6328",
+      "audioLexemeIsCanonicalPhoneticVariant": false,
+      "sourceAudioModelTranscriptWord": "is.",
+      "confidenceClass": "SCORED_AUDIO_CANDIDATE_LOW_NEEDS_SECOND_OPINION",
+      "wordClockState": "P05_AUDIO_SOURCE_MODEL_CANDIDATE_NOT_FINAL_RENDER_APPROVAL",
+      "originalCandidateClock": [
+        380.713,
+        380.773
+      ],
+      "review": "R2_INDEPENDENT_SOURCE_AUDIO",
+      "independentDecoderIssue": 6332,
+      "independentAudioWords": [
+        {
+          "text": "is.",
+          "start": 380.583,
+          "end": 380.664,
+          "conf": 0.949
+        }
+      ],
+      "independentSourceAudioTimingEnvelope": [
+        380.583,
+        380.664
+      ],
+      "originalAudioModelTimingDeviationMs": 130,
+      "twoModelAdjudication": "ACTOR_LEXEME_CONFIRMED_BUT_SMALL_IS_SCORE_0.949_VS_MEDIUM_0.333_AND_SOURCE_TIMING_DIFF_0.109_TO_0.130S; do not pretend certain word boundary.",
+      "safestNonSrtAcousticCandidate": [
+        380.713,
+        380.773
+      ],
+      "r2StageStatus": "P05_TWO_MODEL_SOURCE_ACOUSTIC_REVIEW_EVIDENCE_RENDER_LOCKED"
+    },
+    {
+      "effectiveOrder": 658,
+      "sourceOriginalIndex": 684,
+      "originalAcceptedActorText": "Jujutsu",
+      "proposedOriginalSoundtrackClockSeconds": [
+        417.106,
+        417.567
+      ],
+      "audioModelScore": 0.457,
+      "originalActorAudioControlIssue": 6327,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_READY_R2_6328",
+      "audioLexemeIsCanonicalPhoneticVariant": true,
+      "sourceAudioModelTranscriptWord": "Jiu-Jitsu",
+      "confidenceClass": "SCORED_AUDIO_CANDIDATE_LOW_NEEDS_SECOND_OPINION",
+      "wordClockState": "P05_AUDIO_SOURCE_MODEL_CANDIDATE_NOT_FINAL_RENDER_APPROVAL",
+      "originalCandidateClock": [
+        417.106,
+        417.567
+      ],
+      "review": "R2_INDEPENDENT_SOURCE_AUDIO",
+      "independentDecoderIssue": 6333,
+      "independentAudioWords": [
+        {
+          "text": "Jiu-Jitsu",
+          "start": 417.112,
+          "end": 417.574,
+          "conf": 0.41
+        }
+      ],
+      "independentSourceAudioTimingEnvelope": [
+        417.112,
+        417.574
+      ],
+      "originalAudioModelTimingDeviationMs": 7,
+      "twoModelAdjudication": "CANONICAL_JUJUTSU_ACCEPTED_SPRING_ACTOR_PHONETIC_DECODERS_WRITE_JIU_JITSU; independent original English small/medium source clock align within 0.007s.",
+      "safestNonSrtAcousticCandidate": [
+        417.106,
+        417.567
+      ],
+      "r2StageStatus": "P05_TWO_MODEL_SOURCE_ACOUSTIC_REVIEW_EVIDENCE_RENDER_LOCKED"
+    },
+    {
+      "effectiveOrder": 659,
+      "sourceOriginalIndex": 684,
+      "originalAcceptedActorText": "High",
+      "proposedOriginalSoundtrackClockSeconds": [
+        417.607,
+        417.707
+      ],
+      "audioModelScore": 0.978,
+      "originalActorAudioControlIssue": 6327,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_READY_R2_6328",
+      "audioLexemeIsCanonicalPhoneticVariant": false,
+      "sourceAudioModelTranscriptWord": "High",
+      "confidenceClass": "SCORED_AUDIO_CANDIDATE_MEDIUM_TO_HIGH",
+      "wordClockState": "P05_AUDIO_SOURCE_MODEL_CANDIDATE_NOT_FINAL_RENDER_APPROVAL",
+      "originalCandidateClock": [
+        417.607,
+        417.707
+      ],
+      "review": "R2_INDEPENDENT_SOURCE_AUDIO",
+      "independentDecoderIssue": 6333,
+      "independentAudioWords": [
+        {
+          "text": "High",
+          "start": 417.594,
+          "end": 417.714,
+          "conf": 0.8
+        }
+      ],
+      "independentSourceAudioTimingEnvelope": [
+        417.594,
+        417.714
+      ],
+      "originalAudioModelTimingDeviationMs": 13,
+      "twoModelAdjudication": "TWO_SOURCE_AUDIO_MODEL_WORD_CLOCKS_WITHIN_0.013S.",
+      "safestNonSrtAcousticCandidate": [
+        417.607,
+        417.707
+      ],
+      "r2StageStatus": "P05_TWO_MODEL_SOURCE_ACOUSTIC_REVIEW_EVIDENCE_RENDER_LOCKED"
+    },
+    {
+      "effectiveOrder": 660,
+      "sourceOriginalIndex": 684,
+      "originalAcceptedActorText": "School's",
+      "proposedOriginalSoundtrackClockSeconds": [
+        417.727,
+        417.988
+      ],
+      "audioModelScore": 0.843,
+      "originalActorAudioControlIssue": 6327,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_READY_R2_6328",
+      "audioLexemeIsCanonicalPhoneticVariant": false,
+      "sourceAudioModelTranscriptWord": "School's",
+      "confidenceClass": "SCORED_AUDIO_CANDIDATE_MEDIUM_TO_HIGH",
+      "wordClockState": "P05_AUDIO_SOURCE_MODEL_CANDIDATE_NOT_FINAL_RENDER_APPROVAL",
+      "originalCandidateClock": [
+        417.727,
+        417.988
+      ],
+      "review": "R2_INDEPENDENT_SOURCE_AUDIO",
+      "independentDecoderIssue": 6333,
+      "independentAudioWords": [
+        {
+          "text": "School's",
+          "start": 417.734,
+          "end": 417.995,
+          "conf": 0.831
+        }
+      ],
+      "independentSourceAudioTimingEnvelope": [
+        417.734,
+        417.995
+      ],
+      "originalAudioModelTimingDeviationMs": 7,
+      "twoModelAdjudication": "TWO_SOURCE_AUDIO_MODEL_WORD_CLOCKS_WITHIN_0.008S.",
+      "safestNonSrtAcousticCandidate": [
+        417.727,
+        417.988
+      ],
+      "r2StageStatus": "P05_TWO_MODEL_SOURCE_ACOUSTIC_REVIEW_EVIDENCE_RENDER_LOCKED"
+    }
+  ],
+  "overlappingVillagersNotClockApproved": [
+    {
+      "effectiveOrder": 1483,
+      "rawActorIndex": 1509,
+      "actorText": "granddaughter",
+      "smallOriginalSourceAcousticClockCandidate": [
+        788.994,
+        789.475
+      ],
+      "independentSourceIssue": 6331,
+      "underlyingOriginalSourceWordIndexEnvelope": [
+        790.065,
+        790.605
+      ],
+      "mediaModelConf": [
+        0.269
+      ],
+      "approval": "LOW_SCORE_ORIGINAL_AUDIO_CANDIDATE_CONFLICTS_WITH_IMMUTABLE_ORIGINAL_INDEX_CLOCKS_AND_OVERLAPPING_SPEAKERS",
+      "timingUncertaintyReason": "Small-en window 788.8-793.5 recovers granddaughter was but onset precedes independently indexed My at 789.845-790.005 and previous actor incidents ends789.244. Prior medium 789-798 missed. Independent medium with leading original audio pending #6334. Not a safe final word clock."
+    },
+    {
+      "effectiveOrder": 1484,
+      "rawActorIndex": 1509,
+      "actorText": "was",
+      "smallOriginalSourceAcousticClockCandidate": [
+        789.836,
+        789.996
+      ],
+      "independentSourceIssue": 6331,
+      "underlyingOriginalSourceWordIndexEnvelope": [
+        790.065,
+        790.605
+      ],
+      "mediaModelConf": [
+        0.523
+      ],
+      "approval": "LOW_SCORE_ORIGINAL_AUDIO_CANDIDATE_CONFLICTS_WITH_IMMUTABLE_ORIGINAL_INDEX_CLOCKS_AND_OVERLAPPING_SPEAKERS",
+      "timingUncertaintyReason": "Small-en window 788.8-793.5 recovers granddaughter was but onset precedes independently indexed My at 789.845-790.005 and previous actor incidents ends789.244. Prior medium 789-798 missed. Independent medium with leading original audio pending #6334. Not a safe final word clock."
+    }
+  ],
+  "remainingMissingActorAudioCandidateCount": 0,
+  "remainingUnapprovedNativeWordClocks": 10,
+  "approval": "ALL_TEN_SOURCE_AUDIO_CANDIDATES_REVIEWED_NOT_PER_WORD_READY",
+  "notes": "Two decoders provide temporally consistent source evidence for Jujutsu High School's and Haibara, evidence for Geto-kun but conditioned forced align earlier, and mild disagreement over he/is phrase. Overlapping villager daughter phrase small-en temporal hypothesis conflicts with raw and needs independent phoneme evidence. All are original-audio model hypotheses, not a proven 100% accurate renderer timeline."
+}
