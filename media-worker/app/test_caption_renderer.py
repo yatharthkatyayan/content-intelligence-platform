@@ -527,5 +527,48 @@ class CaptionRendererTest(unittest.TestCase):
                 )
 
 
+    def test_amv_v2_fredoka_has_authentic_bold_face_and_layered_entrance(self):
+        from app.caption_renderer import (
+            AMV_V2_FREDOKA_FONT_NAME,
+            AMV_V2_FREDOKA_FONT_PATH,
+            _require_amv_v2_fredoka,
+        )
+        self.assertEqual(AMV_V2_FREDOKA_FONT_NAME, "Fredoka")
+        self.assertEqual(AMV_V2_FREDOKA_FONT_PATH.name, "Fredoka-Bold.ttf")
+        _require_amv_v2_fredoka()
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            out = Path(temp_dir) / "fredoka-glow.ass"
+            source = CaptionCue("Unleashed Pure", 1.125, 2.875)
+            cues = write_source_dialogue_ass(
+                [source], out, preserve_timing=True,
+                canvas_width=1080, canvas_height=1080,
+                style_preset="AMV_V2_FREDOKA_GLOW",
+            )
+            self.assertEqual([source], cues)
+            ass = out.read_text(encoding="utf-8")
+            self.assertIn("Style: SourceDialogue,Fredoka,38,", ass)
+            self.assertIn("&H00F3F9FF", ass)
+            self.assertEqual(3, ass.count("SourceDialogue,,0,0,0,,"))
+            for layer in ("Dialogue: 0,", "Dialogue: 1,", "Dialogue: 2,"):
+                self.assertIn(layer + "0:00:01.12,0:00:02.88,", ass)
+            self.assertIn(r"\pos(540,562)", ass)
+            self.assertIn(r"\pos(540,567)", ass)
+            self.assertIn(r"\blur3.6", ass)
+            self.assertIn(r"\blur4.2", ass)
+            self.assertIn(r"\t(0,180,\3a&HFF&)", ass)
+            self.assertIn(r"\t(0,1750,\fscx105\fscy105)", ass)
+            self.assertNotIn("Montserrat ExtraBold", ass)
+
+    def test_amv_v2_fredoka_non_square_rejected_before_font_access(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with self.assertRaisesRegex(ValueError, "require 1080x1080"):
+                write_source_dialogue_ass(
+                    [CaptionCue("TEST", 0, 1)],
+                    Path(temp_dir) / "out.ass",
+                    style_preset="AMV_V2_FREDOKA_GLOW",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
