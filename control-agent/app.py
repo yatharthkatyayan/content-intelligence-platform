@@ -241,6 +241,7 @@ MUTATING_ACTIONS = {
     "media.render-repo-file",
     "media.render-meme-repo-file",
     "media.aml-watermark-previews.render",
+    "media.aml-neon-brush-previews.render",
     "media.meme-sound-preview",
     "media.meme-batch-flat-replace",
     "recap.series.register",
@@ -5578,6 +5579,14 @@ def command_to_call(
         return HttpCall(
             "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/meme/sound-preview",
             payload,
+        )
+
+    if action == "media.aml-neon-brush-previews.render":
+        if args:
+            raise ValueError("Neon Brush preview render takes no caller-controlled inputs")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/aml-neon-brush-previews/render",
         )
 
     if action == "media.aml-watermark-previews.render":
