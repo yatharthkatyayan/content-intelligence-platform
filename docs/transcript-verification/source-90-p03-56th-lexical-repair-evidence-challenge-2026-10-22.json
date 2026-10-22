@@ -1,0 +1,62 @@
+{
+  "schema": "JJK_SOURCE90_P03_PASS1_56TH_ORIGINAL_DUB_LEXICAL_EVIDENCE_CHALLENGE_V1",
+  "date": "2026-10-22",
+  "scope": "Episode5 source90 caption lexical reconciliation only; read-only reviewer adjudication, no Spring or media write",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+  "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+  "previous55ChallengePath": "docs/transcript-verification/source-90-p03-55-lexical-repairs-independent-evidence-challenge-2026-10-22.json",
+  "challengedCombined56Count": 56,
+  "wordIndex": 1542,
+  "originalText": "non-sourcerers,",
+  "candidateText": "non-sorcerers,",
+  "originalNativeEnvelopeSeconds": [
+    805.551,
+    806.452
+  ],
+  "originalWhisperConfidence": 0.604,
+  "matchingDubCC": {
+    "path": "generated/cc/jjk/S02/05.srt",
+    "cueIndex": 221,
+    "token": "non-sorcerers",
+    "match": true
+  },
+  "separateOriginalEnglishDubASR": {
+    "issue": 5958,
+    "token": "non-sorcerers,",
+    "lexicalMatch": true
+  },
+  "decision": "PROVISIONAL_DUAL_TEXT_SOURCE_CORROBORATED_LEXEME_NOT_INDEPENDENTLY_LISTENED_TO",
+  "nativeTimeStatus": "PRESERVE_RAW_INDEX_TIMING_NOT_NEW_ADDED_WORD_CLOCK",
+  "unresolved": "Complete full source90 correction-integrated actor pass1/pass2, unindexed actor overlap and strict Spring READY; do not promote just 56 candidates",
+  "p05Approval": false,
+  "p03SpringPersisted": false,
+  "prior55StatsRetained": {
+    "challengedDraftEdits": 55,
+    "exactCCLexemeMatch": 53,
+    "scoredAcousticMatches": 44,
+    "scoredAbove065": 26,
+    "scoredAbove085": 7,
+    "noMatchingOriginalCCToken": [
+      1773,
+      2503
+    ],
+    "unscoredCorrectedWords": [
+      265,
+      1107,
+      1150,
+      1196,
+      1750,
+      1773,
+      1898,
+      2349,
+      2462,
+      2481
+    ],
+    "suppressionDraftIndexes": [
+      2503
+    ]
+  },
+  "noNewAudioRequested": true
+}
