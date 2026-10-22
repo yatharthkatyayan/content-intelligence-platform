@@ -1,0 +1,1683 @@
+{
+  "schema": "SOURCE90_E05_H03_PREPARED_R3_ACCEPTED_ENGLISH_ACTOR_CAPTION_WORDS_WITH_P05_AUDIO_CORRECTED_FEEL_V2",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "sourceSpringP03R2Fingerprint": "64e6326900d60bf818b1e1567ca1a94eefed32dc0ce7eed70ce1a90580721717",
+  "sourceCaptionStage": "docs/transcript-verification/source-90-e05-h01-h03-spring-r3-verified-695-native-actor-caption-stage-no-render-2026-10-22.json",
+  "sourceCaptionStageBlobSha": "2fb896c770c787fea86f1dee1a6a6ebde22f09ee",
+  "originalDownloadedDubCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+  "selectedPlannedHighlightId": "H03",
+  "sourceOriginalFootageRangeSeconds": [
+    592,
+    654
+  ],
+  "originalSourceEffectiveActorWordCount": 147,
+  "sourceActorLexicalChangeFromAcceptedP03": 0,
+  "sourceNativeWordTimeChangeCount": 1,
+  "p05AudioClockCorrection": {
+    "sourceOriginalIndex": 1230,
+    "actorText": "feel.",
+    "previousOriginalASRClock": [
+      630.424,
+      631.825
+    ],
+    "correctedCaptionOnlyClock": [
+      630.426,
+      630.747
+    ],
+    "originalEnglishDubEvidenceIssues": [
+      5958,
+      6349
+    ],
+    "modelEndAgreementSeconds": 0.028,
+    "sourceOriginalIndexClockUnchanged": true
+  },
+  "renderAllowed": false,
+  "canAutomaticallyReplaceOriginalExistingVideo": false,
+  "existingVideoMastersUntouched": true,
+  "sourceDialogueWords": [
+    {
+      "sourceOriginalWordIndex": 1137,
+      "text": "Geto-kun,",
+      "startTimeSeconds": 592.831,
+      "endTimeSeconds": 593.351,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1138,
+      "text": "do",
+      "startTimeSeconds": 593.811,
+      "endTimeSeconds": 593.891,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1139,
+      "text": "you",
+      "startTimeSeconds": 593.952,
+      "endTimeSeconds": 594.092,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1140,
+      "text": "hate",
+      "startTimeSeconds": 594.172,
+      "endTimeSeconds": 594.432,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1141,
+      "text": "non-sorcerers?",
+      "startTimeSeconds": 594.55,
+      "endTimeSeconds": 595.41,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1143,
+      "text": "Uh...",
+      "startTimeSeconds": 597.934,
+      "endTimeSeconds": 598.094,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1144,
+      "text": "I",
+      "startTimeSeconds": 599.932,
+      "endTimeSeconds": 599.992,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1145,
+      "text": "don't",
+      "startTimeSeconds": 600.032,
+      "endTimeSeconds": 600.172,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1146,
+      "text": "know.",
+      "startTimeSeconds": 600.212,
+      "endTimeSeconds": 600.412,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1147,
+      "text": "I",
+      "startTimeSeconds": 601.232,
+      "endTimeSeconds": 601.312,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1148,
+      "text": "always",
+      "startTimeSeconds": 601.352,
+      "endTimeSeconds": 601.572,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1149,
+      "text": "thought",
+      "startTimeSeconds": 601.592,
+      "endTimeSeconds": 601.772,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1150,
+      "text": "jujutsu",
+      "startTimeSeconds": 601.792,
+      "endTimeSeconds": 602.232,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1151,
+      "text": "sorcery",
+      "startTimeSeconds": 602.292,
+      "endTimeSeconds": 602.772,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1152,
+      "text": "existed",
+      "startTimeSeconds": 602.812,
+      "endTimeSeconds": 603.233,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1153,
+      "text": "to",
+      "startTimeSeconds": 603.253,
+      "endTimeSeconds": 603.293,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1154,
+      "text": "protect",
+      "startTimeSeconds": 603.373,
+      "endTimeSeconds": 603.793,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1155,
+      "text": "non-sorcerers.",
+      "startTimeSeconds": 603.853,
+      "endTimeSeconds": 604.693,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1156,
+      "text": "But",
+      "startTimeSeconds": 605.413,
+      "endTimeSeconds": 605.553,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1157,
+      "text": "lately,",
+      "startTimeSeconds": 605.593,
+      "endTimeSeconds": 605.953,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1158,
+      "text": "the",
+      "startTimeSeconds": 606.233,
+      "endTimeSeconds": 606.333,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1159,
+      "text": "value",
+      "startTimeSeconds": 606.373,
+      "endTimeSeconds": 606.713,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1160,
+      "text": "of",
+      "startTimeSeconds": 606.753,
+      "endTimeSeconds": 606.814,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1161,
+      "text": "non-sorcerers",
+      "startTimeSeconds": 606.874,
+      "endTimeSeconds": 607.794,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1162,
+      "text": "has",
+      "startTimeSeconds": 608.074,
+      "endTimeSeconds": 608.194,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1163,
+      "text": "been",
+      "startTimeSeconds": 608.234,
+      "endTimeSeconds": 608.394,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1164,
+      "text": "wavering",
+      "startTimeSeconds": 608.454,
+      "endTimeSeconds": 608.914,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1165,
+      "text": "in",
+      "startTimeSeconds": 608.954,
+      "endTimeSeconds": 609.014,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1166,
+      "text": "my",
+      "startTimeSeconds": 609.054,
+      "endTimeSeconds": 609.174,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1167,
+      "text": "mind.",
+      "startTimeSeconds": 609.234,
+      "endTimeSeconds": 609.574,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1168,
+      "text": "The",
+      "startTimeSeconds": 610.374,
+      "endTimeSeconds": 610.475,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1169,
+      "text": "admirability",
+      "startTimeSeconds": 610.535,
+      "endTimeSeconds": 611.195,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1170,
+      "text": "of",
+      "startTimeSeconds": 611.215,
+      "endTimeSeconds": 611.275,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1171,
+      "text": "the",
+      "startTimeSeconds": 611.315,
+      "endTimeSeconds": 611.415,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1172,
+      "text": "weak,",
+      "startTimeSeconds": 611.455,
+      "endTimeSeconds": 611.735,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1173,
+      "text": "the",
+      "startTimeSeconds": 612.235,
+      "endTimeSeconds": 612.355,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1174,
+      "text": "ugliness",
+      "startTimeSeconds": 612.415,
+      "endTimeSeconds": 612.955,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1175,
+      "text": "of",
+      "startTimeSeconds": 612.995,
+      "endTimeSeconds": 613.075,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1176,
+      "text": "the",
+      "startTimeSeconds": 613.115,
+      "endTimeSeconds": 613.215,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1177,
+      "text": "weak,",
+      "startTimeSeconds": 613.275,
+      "endTimeSeconds": 613.515,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1178,
+      "text": "and",
+      "startTimeSeconds": 613.935,
+      "endTimeSeconds": 614.035,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1179,
+      "text": "I",
+      "startTimeSeconds": 614.076,
+      "endTimeSeconds": 614.156,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1180,
+      "text": "find",
+      "startTimeSeconds": 614.196,
+      "endTimeSeconds": 614.396,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1181,
+      "text": "myself",
+      "startTimeSeconds": 614.436,
+      "endTimeSeconds": 614.736,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1182,
+      "text": "struggling",
+      "startTimeSeconds": 614.796,
+      "endTimeSeconds": 615.216,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1183,
+      "text": "to",
+      "startTimeSeconds": 615.256,
+      "endTimeSeconds": 615.316,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1184,
+      "text": "discern",
+      "startTimeSeconds": 615.376,
+      "endTimeSeconds": 615.696,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1185,
+      "text": "the",
+      "startTimeSeconds": 615.736,
+      "endTimeSeconds": 615.816,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1186,
+      "text": "difference",
+      "startTimeSeconds": 615.876,
+      "endTimeSeconds": 616.256,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1187,
+      "text": "and",
+      "startTimeSeconds": 616.316,
+      "endTimeSeconds": 616.376,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1188,
+      "text": "accept",
+      "startTimeSeconds": 616.416,
+      "endTimeSeconds": 616.796,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1189,
+      "text": "those",
+      "startTimeSeconds": 616.856,
+      "endTimeSeconds": 617.116,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1190,
+      "text": "traits.",
+      "startTimeSeconds": 617.156,
+      "endTimeSeconds": 617.496,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1191,
+      "text": "A",
+      "startTimeSeconds": 618.017,
+      "endTimeSeconds": 618.077,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1192,
+      "text": "part",
+      "startTimeSeconds": 618.137,
+      "endTimeSeconds": 618.317,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1193,
+      "text": "of",
+      "startTimeSeconds": 618.337,
+      "endTimeSeconds": 618.397,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1194,
+      "text": "me",
+      "startTimeSeconds": 618.417,
+      "endTimeSeconds": 618.537,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1195,
+      "text": "despises",
+      "startTimeSeconds": 618.577,
+      "endTimeSeconds": 619.217,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1196,
+      "text": "non-sorcerers,",
+      "startTimeSeconds": 619.277,
+      "endTimeSeconds": 620.177,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1197,
+      "text": "and",
+      "startTimeSeconds": 620.757,
+      "endTimeSeconds": 620.837,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1198,
+      "text": "a",
+      "startTimeSeconds": 620.857,
+      "endTimeSeconds": 620.917,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1199,
+      "text": "part",
+      "startTimeSeconds": 620.957,
+      "endTimeSeconds": 621.177,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1200,
+      "text": "of",
+      "startTimeSeconds": 621.197,
+      "endTimeSeconds": 621.257,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1201,
+      "text": "me",
+      "startTimeSeconds": 621.318,
+      "endTimeSeconds": 621.398,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1202,
+      "text": "wants",
+      "startTimeSeconds": 621.418,
+      "endTimeSeconds": 621.638,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1203,
+      "text": "to",
+      "startTimeSeconds": 621.678,
+      "endTimeSeconds": 621.758,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1204,
+      "text": "reject",
+      "startTimeSeconds": 621.798,
+      "endTimeSeconds": 622.178,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1205,
+      "text": "those",
+      "startTimeSeconds": 622.218,
+      "endTimeSeconds": 622.418,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1206,
+      "text": "feelings.",
+      "startTimeSeconds": 622.478,
+      "endTimeSeconds": 622.918,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1207,
+      "text": "My",
+      "startTimeSeconds": 623.278,
+      "endTimeSeconds": 623.398,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1208,
+      "text": "vision",
+      "startTimeSeconds": 623.438,
+      "endTimeSeconds": 623.698,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1209,
+      "text": "for",
+      "startTimeSeconds": 623.738,
+      "endTimeSeconds": 623.839,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1210,
+      "text": "the",
+      "startTimeSeconds": 623.879,
+      "endTimeSeconds": 623.959,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1211,
+      "text": "end",
+      "startTimeSeconds": 624.019,
+      "endTimeSeconds": 624.139,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1212,
+      "text": "of",
+      "startTimeSeconds": 624.179,
+      "endTimeSeconds": 624.219,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1213,
+      "text": "this",
+      "startTimeSeconds": 624.279,
+      "endTimeSeconds": 624.419,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1214,
+      "text": "marathon,",
+      "startTimeSeconds": 624.479,
+      "endTimeSeconds": 625.1,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1215,
+      "text": "for",
+      "startTimeSeconds": 625.32,
+      "endTimeSeconds": 625.46,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1216,
+      "text": "being",
+      "startTimeSeconds": 625.5,
+      "endTimeSeconds": 625.76,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1217,
+      "text": "a",
+      "startTimeSeconds": 625.82,
+      "endTimeSeconds": 625.84,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1218,
+      "text": "Jujutsu",
+      "startTimeSeconds": 625.88,
+      "endTimeSeconds": 626.361,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1219,
+      "text": "sorcerer",
+      "startTimeSeconds": 626.421,
+      "endTimeSeconds": 626.941,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1220,
+      "text": "it's",
+      "startTimeSeconds": 627.421,
+      "endTimeSeconds": 627.542,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1221,
+      "text": "so",
+      "startTimeSeconds": 627.562,
+      "endTimeSeconds": 627.722,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1222,
+      "text": "vague",
+      "startTimeSeconds": 627.782,
+      "endTimeSeconds": 628.082,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1223,
+      "text": "now.",
+      "startTimeSeconds": 628.102,
+      "endTimeSeconds": 628.342,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1224,
+      "text": "I",
+      "startTimeSeconds": 628.903,
+      "endTimeSeconds": 628.963,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1225,
+      "text": "can't",
+      "startTimeSeconds": 629.023,
+      "endTimeSeconds": 629.263,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1226,
+      "text": "tell",
+      "startTimeSeconds": 629.363,
+      "endTimeSeconds": 629.643,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1227,
+      "text": "how",
+      "startTimeSeconds": 629.703,
+      "endTimeSeconds": 629.863,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1228,
+      "text": "I",
+      "startTimeSeconds": 629.903,
+      "endTimeSeconds": 629.943,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1229,
+      "text": "truly",
+      "startTimeSeconds": 630.004,
+      "endTimeSeconds": 630.344,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1230,
+      "text": "feel.",
+      "startTimeSeconds": 630.426,
+      "endTimeSeconds": 630.747,
+      "sourceNativeClockStatus": "P05_TWO_INDEPENDENT_ORIGINAL_DUB_AUDIO_MODELS_CORROBORATED_CAPTION_CLOCK",
+      "originalImmutableNativeClock": [
+        630.424,
+        631.825
+      ],
+      "provenanceIssues": [
+        5958,
+        6349,
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1231,
+      "text": "Neither",
+      "startTimeSeconds": 631.905,
+      "endTimeSeconds": 632.305,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1232,
+      "text": "one",
+      "startTimeSeconds": 632.486,
+      "endTimeSeconds": 632.606,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1233,
+      "text": "is",
+      "startTimeSeconds": 632.666,
+      "endTimeSeconds": 632.766,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1234,
+      "text": "how",
+      "startTimeSeconds": 632.806,
+      "endTimeSeconds": 632.926,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1235,
+      "text": "you",
+      "startTimeSeconds": 632.986,
+      "endTimeSeconds": 633.186,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1236,
+      "text": "truly",
+      "startTimeSeconds": 633.246,
+      "endTimeSeconds": 633.727,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1237,
+      "text": "feel.",
+      "startTimeSeconds": 633.787,
+      "endTimeSeconds": 634.127,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1238,
+      "text": "You're",
+      "startTimeSeconds": 637.61,
+      "endTimeSeconds": 637.89,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1239,
+      "text": "not",
+      "startTimeSeconds": 637.93,
+      "endTimeSeconds": 638.07,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1240,
+      "text": "ready",
+      "startTimeSeconds": 638.13,
+      "endTimeSeconds": 638.37,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1241,
+      "text": "to",
+      "startTimeSeconds": 638.41,
+      "endTimeSeconds": 638.49,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1242,
+      "text": "decide",
+      "startTimeSeconds": 638.53,
+      "endTimeSeconds": 638.911,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1243,
+      "text": "that",
+      "startTimeSeconds": 638.951,
+      "endTimeSeconds": 639.111,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1244,
+      "text": "yet.",
+      "startTimeSeconds": 639.131,
+      "endTimeSeconds": 639.391,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1245,
+      "text": "The",
+      "startTimeSeconds": 640.092,
+      "endTimeSeconds": 640.172,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1246,
+      "text": "part",
+      "startTimeSeconds": 640.212,
+      "endTimeSeconds": 640.432,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1247,
+      "text": "of",
+      "startTimeSeconds": 640.472,
+      "endTimeSeconds": 640.532,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1248,
+      "text": "you",
+      "startTimeSeconds": 640.592,
+      "endTimeSeconds": 640.772,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1249,
+      "text": "who",
+      "startTimeSeconds": 640.832,
+      "endTimeSeconds": 640.952,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1250,
+      "text": "despises",
+      "startTimeSeconds": 640.992,
+      "endTimeSeconds": 641.613,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1251,
+      "text": "non-sorcerers",
+      "startTimeSeconds": 641.673,
+      "endTimeSeconds": 642.534,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1252,
+      "text": "and",
+      "startTimeSeconds": 642.854,
+      "endTimeSeconds": 642.934,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1253,
+      "text": "the",
+      "startTimeSeconds": 642.974,
+      "endTimeSeconds": 643.034,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1254,
+      "text": "part",
+      "startTimeSeconds": 643.074,
+      "endTimeSeconds": 643.254,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1255,
+      "text": "of",
+      "startTimeSeconds": 643.274,
+      "endTimeSeconds": 643.314,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1256,
+      "text": "you",
+      "startTimeSeconds": 643.354,
+      "endTimeSeconds": 643.475,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1257,
+      "text": "who",
+      "startTimeSeconds": 643.515,
+      "endTimeSeconds": 643.655,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1258,
+      "text": "rejects",
+      "startTimeSeconds": 643.695,
+      "endTimeSeconds": 644.115,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1259,
+      "text": "that",
+      "startTimeSeconds": 644.155,
+      "endTimeSeconds": 644.395,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1260,
+      "text": "are",
+      "startTimeSeconds": 644.876,
+      "endTimeSeconds": 644.976,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1261,
+      "text": "both",
+      "startTimeSeconds": 645.016,
+      "endTimeSeconds": 645.256,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1262,
+      "text": "just",
+      "startTimeSeconds": 645.316,
+      "endTimeSeconds": 645.496,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1263,
+      "text": "possibilities",
+      "startTimeSeconds": 645.536,
+      "endTimeSeconds": 646.257,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1264,
+      "text": "that",
+      "startTimeSeconds": 646.297,
+      "endTimeSeconds": 646.397,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1265,
+      "text": "you're",
+      "startTimeSeconds": 646.417,
+      "endTimeSeconds": 646.577,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1266,
+      "text": "considering",
+      "startTimeSeconds": 646.617,
+      "endTimeSeconds": 647.158,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1267,
+      "text": "right",
+      "startTimeSeconds": 647.198,
+      "endTimeSeconds": 647.358,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1268,
+      "text": "now.",
+      "startTimeSeconds": 647.398,
+      "endTimeSeconds": 647.598,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1269,
+      "text": "It's",
+      "startTimeSeconds": 648.754,
+      "endTimeSeconds": 648.874,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1270,
+      "text": "up",
+      "startTimeSeconds": 648.93,
+      "endTimeSeconds": 649.011,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1271,
+      "text": "to",
+      "startTimeSeconds": 649.051,
+      "endTimeSeconds": 649.131,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1272,
+      "text": "you",
+      "startTimeSeconds": 649.191,
+      "endTimeSeconds": 649.351,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1273,
+      "text": "to",
+      "startTimeSeconds": 649.411,
+      "endTimeSeconds": 649.511,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1274,
+      "text": "choose",
+      "startTimeSeconds": 649.535,
+      "endTimeSeconds": 649.855,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1275,
+      "text": "which",
+      "startTimeSeconds": 650.012,
+      "endTimeSeconds": 650.213,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1276,
+      "text": "part",
+      "startTimeSeconds": 650.313,
+      "endTimeSeconds": 650.633,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1277,
+      "text": "becomes",
+      "startTimeSeconds": 650.936,
+      "endTimeSeconds": 651.316,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1278,
+      "text": "your",
+      "startTimeSeconds": 651.355,
+      "endTimeSeconds": 651.515,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1279,
+      "text": "true",
+      "startTimeSeconds": 651.596,
+      "endTimeSeconds": 651.856,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1280,
+      "text": "feelings",
+      "startTimeSeconds": 651.916,
+      "endTimeSeconds": 652.297,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1281,
+      "text": "from",
+      "startTimeSeconds": 652.376,
+      "endTimeSeconds": 652.517,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1282,
+      "text": "here",
+      "startTimeSeconds": 652.557,
+      "endTimeSeconds": 652.697,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1283,
+      "text": "on",
+      "startTimeSeconds": 652.777,
+      "endTimeSeconds": 652.877,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    },
+    {
+      "sourceOriginalWordIndex": 1284,
+      "text": "out.",
+      "startTimeSeconds": 652.977,
+      "endTimeSeconds": 653.158,
+      "sourceNativeClockStatus": "ORIGINAL_INDEX_WHISPERX_WORD_CLOCK",
+      "provenanceIssues": [
+        6328,
+        6369
+      ]
+    }
+  ],
+  "approval": "SOURCE_ACTOR_CAPTION_147_R3_VERIFIED_AND_H03_FEEL_P05_AUDIO_CLOCK_CORRECTED_REVIEW_ONLY_P05_SCENE_COMPLETE_SPEECH_AND_RENDER_QA_NOT_YET_APPROVED",
+  "sourceSpringP03R3Fingerprint": "9bb3416cd8813abda5c32b154a83374c3c5bb3263eb48520066838c5ef040eae",
+  "historicalR2CorrectionFile": "docs/transcript-verification/source-90-e05-h03-original-actor-147-word-p05-feel-caption-clock-corrected-stage-2026-10-22.json",
+  "historicalR2CorrectionBlobSha": "454f94f45f88bc9f6013f0e77b6d89cc435c943f",
+  "currentSpringP03R3IndependentGetIssue": 6369,
+  "currentSpringP03R3SubmissionIssue": 6367,
+  "r3P05InvariantProof": {
+    "all147AcceptedR3LexemesExact": true,
+    "all147SourceOriginalIndexesPresent": true,
+    "onlyP05ClockOverrideOriginalIndex": 1230,
+    "onlyP05ClockOverrideWord": "feel.",
+    "correctedSpokenEndSeconds": 630.747,
+    "immutableP03OriginalWordEndSeconds": 631.825,
+    "twoOriginalAudioIssues": [
+      5958,
+      6349
+    ],
+    "noSrtSyntheticClocks": true,
+    "noRender": true
+  }
+}
