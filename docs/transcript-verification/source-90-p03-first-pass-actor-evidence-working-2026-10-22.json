@@ -1,6 +1,6 @@
 {
   "schema": "source90-episode5-original-dub-p03-pass1-evidence-checkpoint-v1",
-  "status": "PASS1_EXPANDED_62_LEXICAL_3_DUPLICATE_76_OST_NON_ACTOR_DRAFT_REPAIRS_COMPLETE_INVENTORY_STILL_NEEDS_INDEPENDENT_FULL_PASS2_AND_SPRING",
+  "status": "PASS1_EXPANDED_65_LEXICAL_3_DUPLICATE_76_OST_NON_ACTOR_DRAFT_REPAIRS_FULL_PASS2_AND_SPRING_STILL_PENDING",
   "sourceContentId": 90,
   "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
   "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
@@ -1157,7 +1157,7 @@
     "note": "CC is a version-specific candidate cross-checked against independently decoded original dub; availability newly established since original first-pass evidence. CC-conditioned forced alignment is not independent text proof."
   },
   "pass1LexicalDraftAdoptions": {
-    "resultCount": 62,
+    "resultCount": 65,
     "classification": "P03_PASS1_DRAFT_EFFECTIVE_WORD_REPAIRS_PENDING_INDEPENDENT_PASS2",
     "method": "Only single indexed original English ASR mishearings with exact downloaded English-dub CC lexical match plus previously identified canonical/contextual evidence; restore spelling/lexeme preserving raw source clock. Exclude ambiguous longer speech and most morphology changes.",
     "source": "existing 44 proposal review, no duplicate full ASR",
@@ -1616,6 +1616,31 @@
           "sameSourceDecoderTermRationale": "Zenin clan; original family name and character context"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 875,
+        "originalRawText": "Zenon",
+        "pass1EffectiveText": "Zen'in",
+        "immutableOriginalWordClock": [
+          485.741,
+          486.241
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "originalDubRawWordIssue": 6081,
+          "sourceOriginalGroqIssue": 5958,
+          "originalDubGroqExactLocalContext": "Even though Toji Zen'en had zero cursed energy",
+          "ccFile": "generated/cc/jjk/S02/05.srt",
+          "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueText": "Even though Zen'in Toji had zero cursed energy,",
+          "evidenceInterpretation": "Original English-dub names Toji's Zen'in lineage; Groq decoded Zen'en, new exact dub CC spells Zen'in. Canonical romanization correction, not invented actor audio word.",
+          "noClaimOfDirectHumanAudioListening": true
+        },
+        "pass1Disposition": "DRAFT_CORROBORATED_CANONICAL_ORIGINAL_DUB_LEXICAL_REPAIR_PASS2_REQUIRED",
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
@@ -2277,6 +2302,31 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 1765,
+        "originalRawText": "Sataru.",
+        "pass1EffectiveText": "Satoru.",
+        "immutableOriginalWordClock": [
+          962.494,
+          962.774
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "originalDubRawWordIssue": 6081,
+          "sourceOriginalGroqIssue": 5958,
+          "originalDubGroqExactLocalContext": "That's all there is to it, Satoru.",
+          "ccFile": "generated/cc/jjk/S02/05.srt",
+          "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueText": "That's all there is to it.",
+          "evidenceInterpretation": "Actor original dub Groq explicitly includes final vocative Satoru; new CC cue omits vocative despite original indexed 'Sataru'. Preserve source actor over literal CC and canonical spelling.",
+          "noClaimOfDirectHumanAudioListening": true
+        },
+        "pass1Disposition": "DRAFT_CORROBORATED_CANONICAL_ORIGINAL_DUB_LEXICAL_REPAIR_PASS2_REQUIRED",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 1773,
         "originalRawText": "non-sourcerer?",
         "pass1EffectiveText": "non-sorcerer?",
@@ -2460,6 +2510,31 @@
           "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2215,
+        "originalRawText": "Jiu-Jutsu",
+        "pass1EffectiveText": "jujutsu",
+        "immutableOriginalWordClock": [
+          1193.744,
+          1194.205
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "originalDubRawWordIssue": 6081,
+          "sourceOriginalGroqIssue": 5958,
+          "originalDubGroqExactLocalContext": "He's from this big shot jiu-jitsu sorcerer family",
+          "ccFile": "generated/cc/jjk/S02/05.srt",
+          "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueText": "He's from this big shot jujutsu sorcerer family called the Zen'in,",
+          "evidenceInterpretation": "Same original English-dub family explanation and canonical jujutsu-sorcerer terminology; Groq phonetic transliteration Jiu-Jitsu, exact dub CC 'jujutsu', native indexed word retained.",
+          "noClaimOfDirectHumanAudioListening": true
+        },
+        "pass1Disposition": "DRAFT_CORROBORATED_CANONICAL_ORIGINAL_DUB_LEXICAL_REPAIR_PASS2_REQUIRED",
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
@@ -2829,7 +2904,7 @@
     "note": "Working original-dub+same-version CC lexical repairs; 0..2646 full Pass1/independent Pass2, missed actual dialogue, Spring READY remain UNFINISHED."
   },
   "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
-  "latestOwnerContinuation": "Original user demands both E04/E05 updated CC caption readiness and no Highlight render; six additional tri-source actor word repairs and three no-duplicate caption suppressions now in same source90 authoritative Pass1 draft; no readiness claimed.",
+  "latestOwnerContinuation": "Added three native-index source-phonetic/dub-CC grounded repairs 875 Zen'in, 1765 Satoru (CC omission but independent source Groq retains vocative), 2215 jujutsu; 65 lexical drafts, 3 duplicate suppression candidates, 76 OST candidates. All need full independent second correction-integrated pass and Spring READY; no source word clocks fabricated or render started.",
   "pass1VariableLengthActorReconciliations": [
     {
       "rawIndexStart": 1509,
