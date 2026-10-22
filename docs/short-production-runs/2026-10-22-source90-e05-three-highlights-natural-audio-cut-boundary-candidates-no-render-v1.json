@@ -10,7 +10,7 @@
   "sourceAudioSpeed": 1,
   "sourceOriginalSfxPreserved": true,
   "creativeMode": "NARRATOR_FREE_WHEN_ORIGINAL_STORY_SUFFICIENT",
-  "v1SceneBoundaryValidation": "WORD_INDEX_P03_RAW_NATIVE_TIMES_NATURAL_BOUNDARY_PROVISIONAL_SHOT_VISUAL_NOT_REVIEWED",
+  "v1SceneBoundaryValidation": "WORD_INDEX_P03_RAW_NATIVE_TIMES_NATURAL_BOUNDARY_PROVISIONAL_SHOT_VISUAL_NOT_REVIEWED_H03_NO_ZERO_PREROLL_AUDIO_SPLIT",
   "highlights": [
     {
       "highlightId": "H01",
@@ -215,33 +215,13 @@
         {
           "order": 1,
           "sourceStartTimeSeconds": 601,
-          "sourceEndTimeSeconds": 631.9,
-          "durationSeconds": 30.9,
-          "selectedP03ActorWordCount": 84,
+          "sourceEndTimeSeconds": 653.5,
+          "durationSeconds": 52.5,
+          "selectedP03ActorWordCount": 138,
           "firstWord": {
             "index": 1147,
             "text": "I",
             "startsAt": 601.232
-          },
-          "lastWord": {
-            "index": 1230,
-            "text": "feel.",
-            "endsAt": 630.747
-          },
-          "partialImmutableSourceWordCrossings": [],
-          "naturalSourceEditorialReason": "Geto's source-native moral conflict and 'I can't tell how I truly feel'; source-audio backed feel caption correction",
-          "framingFinalActorSourceShotVerified": false
-        },
-        {
-          "order": 2,
-          "sourceStartTimeSeconds": 631.9,
-          "sourceEndTimeSeconds": 653.5,
-          "durationSeconds": 21.6,
-          "selectedP03ActorWordCount": 54,
-          "firstWord": {
-            "index": 1231,
-            "text": "Neither",
-            "startsAt": 631.905
           },
           "lastWord": {
             "index": 1284,
@@ -249,7 +229,7 @@
             "endsAt": 653.158
           },
           "partialImmutableSourceWordCrossings": [],
-          "naturalSourceEditorialReason": "Yuki says Geto's possibilities are not settled and he can choose what becomes true",
+          "naturalSourceEditorialReason": "Continuous original native actor speech Geto crisis -> Yuki response, no unnecessary zero-preroll splice at631.9; visually motivated internal video-shot changes may later be planned without slicing original audio",
           "framingFinalActorSourceShotVerified": false
         }
       ],
@@ -258,14 +238,15 @@
       "sourceOriginalActorWordCountInFullPreplan": 147,
       "intentionallySkippedActorWordCountInRemovedSourceWindows": 0,
       "durationSeconds": 60.55,
-      "maxClipWindowSeconds": 30.9,
+      "maxClipWindowSeconds": 52.5,
       "finalShotFramingNotValidated": true,
       "clipAudioMustRemainNaturalOneX": true,
       "needPerShotVisualEvidence": true,
       "applyCaptionOnlySourceIndexOverridesAfterSelectingCuts": [
         1230
       ],
-      "p05SourceWordClippingCheck": "PASS_ZERO_PARTIAL_IMMUTABLE_INDEX_WORDS_ON_ANY_CLIP_BOUNDARY"
+      "p05SourceWordClippingCheck": "PASS_ZERO_PARTIAL_IMMUTABLE_INDEX_WORDS_ON_ANY_CLIP_BOUNDARY",
+      "sourceAudioSeamDecision": "Avoid a source-audio scene transition at631.9 where next actor word begins631.905 only5ms after the cut; preserve uninterrupted native Geto/Yuki exchange in 601–653.5 scene while allowing later shot-level video reaction cuts."
     }
   ],
   "creativeProfile": {
