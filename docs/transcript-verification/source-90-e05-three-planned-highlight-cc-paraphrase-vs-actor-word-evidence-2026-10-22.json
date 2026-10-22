@@ -1,0 +1,1474 @@
+{
+  "schema": "JJK_E05_SELECTED_H01_H03_SOURCE_DUB_CC_PARAPHRASE_RISK_RECONCILIATION_V1",
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "ccOriginalEnglishDubSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+  "springTranscriptVerified": "READY_6323_6324",
+  "proposedSpringGetoSpellingRevision": "PENDING_6328",
+  "sourceEvidence": {
+    "originalWhisperX": 6081,
+    "originalEnglishGroq": 5958,
+    "dubCc": [
+      6067,
+      6068,
+      6069
+    ]
+  },
+  "method": "Research-only lexical presence check: exact normalized CC words against both original-time-indexed source WhisperX effective transcript and independently decoded original-dub Groq within +/-1s of CC cue. CC can paraphrase, shorten, shift, or translate screen text; unmatched words are NOT established audible omissions and MUST NOT be assigned CC cue-interpolated word clocks.",
+  "nonSpeechScreenTextExample": "H02 CC date card October 19, 2018 is not actor speech",
+  "noRender": true,
+  "autoInsertMissingCcWords": false,
+  "sourceOriginalP03Ready": true,
+  "sourceSelectedNativeClockFile": "docs/transcript-verification/source-90-e05-h01-h03-spring-verified-source-native-caption-words-no-render-2026-10-22.json",
+  "scenes": [
+    {
+      "highlightId": "H01",
+      "sourceWindowSeconds": [
+        950,
+        1053
+      ],
+      "cueCount": 30,
+      "ccWordsUnmatchedByEitherModel": 37,
+      "reviewRows": [
+        {
+          "ccCueSeconds": [
+            951.91,
+            954.34
+          ],
+          "ccWordCount": 3,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 3,
+          "sourceEnglishGroqNearbyWordCount": 3,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            958.76,
+            960.67
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "right"
+          ],
+          "sourceNativeIndexedWordCount": 8,
+          "sourceEnglishGroqNearbyWordCount": 8,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            961,
+            963.31
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            963.31,
+            965.81
+          ],
+          "ccWordCount": 11,
+          "unmatchedCcVariantWordCount": 5,
+          "unmatchedCcVariantWords": [
+            "everyone",
+            "who's",
+            "not",
+            "a",
+            "sorcerer"
+          ],
+          "sourceNativeIndexedWordCount": 11,
+          "sourceEnglishGroqNearbyWordCount": 11,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            966.56,
+            967.82
+          ],
+          "ccWordCount": 3,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "Even"
+          ],
+          "sourceNativeIndexedWordCount": 8,
+          "sourceEnglishGroqNearbyWordCount": 9,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            967.82,
+            970.87
+          ],
+          "ccWordCount": 10,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 16,
+          "sourceEnglishGroqNearbyWordCount": 17,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            970.87,
+            974.07
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "aren't"
+          ],
+          "sourceNativeIndexedWordCount": 16,
+          "sourceEnglishGroqNearbyWordCount": 16,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            974.07,
+            975.94
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            976.3,
+            979.12
+          ],
+          "ccWordCount": 13,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 15,
+          "sourceEnglishGroqNearbyWordCount": 15,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            979.82,
+            982.27
+          ],
+          "ccWordCount": 8,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "to",
+            "too"
+          ],
+          "sourceNativeIndexedWordCount": 10,
+          "sourceEnglishGroqNearbyWordCount": 10,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            982.27,
+            983.66
+          ],
+          "ccWordCount": 4,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "Even",
+            "great"
+          ],
+          "sourceNativeIndexedWordCount": 8,
+          "sourceEnglishGroqNearbyWordCount": 9,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            983.66,
+            985.15
+          ],
+          "ccWordCount": 2,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 9,
+          "sourceEnglishGroqNearbyWordCount": 9,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            985.15,
+            988.73
+          ],
+          "ccWordCount": 14,
+          "unmatchedCcVariantWordCount": 8,
+          "unmatchedCcVariantWords": [
+            "non-sorcerers",
+            "and",
+            "create",
+            "a",
+            "world",
+            "of",
+            "only",
+            "jujutsu"
+          ],
+          "sourceNativeIndexedWordCount": 16,
+          "sourceEnglishGroqNearbyWordCount": 16,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            988.73,
+            990.17
+          ],
+          "ccWordCount": 4,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 7,
+          "sourceEnglishGroqNearbyWordCount": 7,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            990.88,
+            992.92
+          ],
+          "ccWordCount": 9,
+          "unmatchedCcVariantWordCount": 3,
+          "unmatchedCcVariantWords": [
+            "bit",
+            "by",
+            "bit"
+          ],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 11,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            992.92,
+            994.68
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "do"
+          ],
+          "sourceNativeIndexedWordCount": 8,
+          "sourceEnglishGroqNearbyWordCount": 8,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            996.37,
+            997.68
+          ],
+          "ccWordCount": 2,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "How"
+          ],
+          "sourceNativeIndexedWordCount": 3,
+          "sourceEnglishGroqNearbyWordCount": 3,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            998.65,
+            999.81
+          ],
+          "ccWordCount": 1,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 3,
+          "sourceEnglishGroqNearbyWordCount": 2,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1000.31,
+            1003.15
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 9,
+          "sourceEnglishGroqNearbyWordCount": 8,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1005.91,
+            1007.98
+          ],
+          "ccWordCount": 8,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "Yet"
+          ],
+          "sourceNativeIndexedWordCount": 8,
+          "sourceEnglishGroqNearbyWordCount": 9,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1008.57,
+            1012.9
+          ],
+          "ccWordCount": 10,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "that's"
+          ],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1016.11,
+            1019.63
+          ],
+          "ccWordCount": 8,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 14,
+          "sourceEnglishGroqNearbyWordCount": 14,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1019.63,
+            1022.19
+          ],
+          "ccWordCount": 9,
+          "unmatchedCcVariantWordCount": 3,
+          "unmatchedCcVariantWords": [
+            "does",
+            "being",
+            "make"
+          ],
+          "sourceNativeIndexedWordCount": 14,
+          "sourceEnglishGroqNearbyWordCount": 14,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            1022.19,
+            1024.32
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 15,
+          "sourceEnglishGroqNearbyWordCount": 15,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1024.32,
+            1027.07
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 16,
+          "sourceEnglishGroqNearbyWordCount": 16,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1027.54,
+            1031.12
+          ],
+          "ccWordCount": 14,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "ideal"
+          ],
+          "sourceNativeIndexedWordCount": 15,
+          "sourceEnglishGroqNearbyWordCount": 15,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1032.87,
+            1034.75
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 5,
+          "unmatchedCcVariantWords": [
+            "decided",
+            "how",
+            "I'll",
+            "live",
+            "life"
+          ],
+          "sourceNativeIndexedWordCount": 9,
+          "sourceEnglishGroqNearbyWordCount": 9,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            1034.75,
+            1037.63
+          ],
+          "ccWordCount": 14,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "that"
+          ],
+          "sourceNativeIndexedWordCount": 16,
+          "sourceEnglishGroqNearbyWordCount": 16,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1047.1,
+            1048.84
+          ],
+          "ccWordCount": 9,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 9,
+          "sourceEnglishGroqNearbyWordCount": 8,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1050.85,
+            1052.6
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 7,
+          "sourceEnglishGroqNearbyWordCount": 7,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        }
+      ]
+    },
+    {
+      "highlightId": "H02",
+      "sourceWindowSeconds": [
+        1175,
+        1300
+      ],
+      "cueCount": 46,
+      "ccWordsUnmatchedByEitherModel": 49,
+      "reviewRows": [
+        {
+          "ccCueSeconds": [
+            1174.62,
+            1177.52
+          ],
+          "ccWordCount": 4,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "Fushiguro-kun"
+          ],
+          "sourceNativeIndexedWordCount": 4,
+          "sourceEnglishGroqNearbyWordCount": 4,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1179.65,
+            1181.07
+          ],
+          "ccWordCount": 3,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "Who",
+            "are"
+          ],
+          "sourceNativeIndexedWordCount": 8,
+          "sourceEnglishGroqNearbyWordCount": 8,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1181.07,
+            1183.36
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "And"
+          ],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1184.88,
+            1187.29
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 7,
+          "sourceEnglishGroqNearbyWordCount": 7,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1188.65,
+            1190.19
+          ],
+          "ccWordCount": 3,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 6,
+          "sourceEnglishGroqNearbyWordCount": 6,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1190.56,
+            1192.47
+          ],
+          "ccWordCount": 5,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 10,
+          "sourceEnglishGroqNearbyWordCount": 10,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1192.47,
+            1195.54
+          ],
+          "ccWordCount": 11,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "called"
+          ],
+          "sourceNativeIndexedWordCount": 17,
+          "sourceEnglishGroqNearbyWordCount": 16,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1195.54,
+            1197.71
+          ],
+          "ccWordCount": 9,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 17,
+          "sourceEnglishGroqNearbyWordCount": 16,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1197.71,
+            1200.79
+          ],
+          "ccWordCount": 11,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "the"
+          ],
+          "sourceNativeIndexedWordCount": 19,
+          "sourceEnglishGroqNearbyWordCount": 19,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1200.79,
+            1203.33
+          ],
+          "ccWordCount": 10,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 17,
+          "sourceEnglishGroqNearbyWordCount": 16,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1203.33,
+            1204.83
+          ],
+          "ccWordCount": 5,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "there",
+            "right"
+          ],
+          "sourceNativeIndexedWordCount": 11,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1205.38,
+            1208.08
+          ],
+          "ccWordCount": 8,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "yeah"
+          ],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1208.63,
+            1211.27
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 11,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1211.27,
+            1214.47
+          ],
+          "ccWordCount": 11,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "4-6"
+          ],
+          "sourceNativeIndexedWordCount": 19,
+          "sourceEnglishGroqNearbyWordCount": 19,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1214.47,
+            1216.94
+          ],
+          "ccWordCount": 10,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 17,
+          "sourceEnglishGroqNearbyWordCount": 17,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1217.19,
+            1218.85
+          ],
+          "ccWordCount": 2,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1218.85,
+            1223.19
+          ],
+          "ccWordCount": 15,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "card"
+          ],
+          "sourceNativeIndexedWordCount": 24,
+          "sourceEnglishGroqNearbyWordCount": 24,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1223.19,
+            1224.89
+          ],
+          "ccWordCount": 5,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 9,
+          "sourceEnglishGroqNearbyWordCount": 10,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1224.89,
+            1228.78
+          ],
+          "ccWordCount": 8,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "ki"
+          ],
+          "sourceNativeIndexedWordCount": 18,
+          "sourceEnglishGroqNearbyWordCount": 19,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1227.78,
+            1228.78
+          ],
+          "ccWordCount": 3,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 10,
+          "sourceEnglishGroqNearbyWordCount": 10,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1229.37,
+            1232.15
+          ],
+          "ccWordCount": 12,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 17,
+          "sourceEnglishGroqNearbyWordCount": 17,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1232.15,
+            1235.04
+          ],
+          "ccWordCount": 15,
+          "unmatchedCcVariantWordCount": 6,
+          "unmatchedCcVariantWords": [
+            "haven't",
+            "even",
+            "seen",
+            "him",
+            "in",
+            "years"
+          ],
+          "sourceNativeIndexedWordCount": 15,
+          "sourceEnglishGroqNearbyWordCount": 16,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            1235.47,
+            1237.66
+          ],
+          "ccWordCount": 11,
+          "unmatchedCcVariantWordCount": 8,
+          "unmatchedCcVariantWords": [
+            "get",
+            "the",
+            "general",
+            "idea",
+            "from",
+            "you",
+            "just",
+            "said"
+          ],
+          "sourceNativeIndexedWordCount": 11,
+          "sourceEnglishGroqNearbyWordCount": 11,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            1238.33,
+            1241.49
+          ],
+          "ccWordCount": 10,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 14,
+          "sourceEnglishGroqNearbyWordCount": 14,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1241.49,
+            1243.85
+          ],
+          "ccWordCount": 3,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "Ah"
+          ],
+          "sourceNativeIndexedWordCount": 8,
+          "sourceEnglishGroqNearbyWordCount": 8,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1244.29,
+            1246.59
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1246.59,
+            1249.09
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "elsewhere",
+            "right"
+          ],
+          "sourceNativeIndexedWordCount": 10,
+          "sourceEnglishGroqNearbyWordCount": 10,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1250.38,
+            1253.08
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 7,
+          "sourceEnglishGroqNearbyWordCount": 9,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1253.68,
+            1254.99
+          ],
+          "ccWordCount": 2,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 7,
+          "sourceEnglishGroqNearbyWordCount": 9,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1254.99,
+            1258.11
+          ],
+          "ccWordCount": 13,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 17,
+          "sourceEnglishGroqNearbyWordCount": 17,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1258.11,
+            1259.92
+          ],
+          "ccWordCount": 1,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "Hup"
+          ],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 14,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1259.92,
+            1262.39
+          ],
+          "ccWordCount": 8,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 15,
+          "sourceEnglishGroqNearbyWordCount": 15,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1262.39,
+            1264.11
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "on"
+          ],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1264.11,
+            1265.78
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 14,
+          "sourceEnglishGroqNearbyWordCount": 15,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1265.78,
+            1267.47
+          ],
+          "ccWordCount": 9,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "clan"
+          ],
+          "sourceNativeIndexedWordCount": 11,
+          "sourceEnglishGroqNearbyWordCount": 11,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1268.39,
+            1269.95
+          ],
+          "ccWordCount": 5,
+          "unmatchedCcVariantWordCount": 5,
+          "unmatchedCcVariantWords": [
+            "What",
+            "will",
+            "happen",
+            "to",
+            "Tsumiki"
+          ],
+          "sourceNativeIndexedWordCount": 9,
+          "sourceEnglishGroqNearbyWordCount": 10,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            1270.27,
+            1274.03
+          ],
+          "ccWordCount": 16,
+          "unmatchedCcVariantWordCount": 7,
+          "unmatchedCcVariantWords": [
+            "I",
+            "Tsumiki",
+            "It",
+            "all",
+            "depends",
+            "on",
+            "that"
+          ],
+          "sourceNativeIndexedWordCount": 18,
+          "sourceEnglishGroqNearbyWordCount": 18,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            1274.03,
+            1276.31
+          ],
+          "ccWordCount": 5,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1276.31,
+            1278.13
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 9,
+          "sourceEnglishGroqNearbyWordCount": 9,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1281.48,
+            1282.99
+          ],
+          "ccWordCount": 1,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 2,
+          "sourceEnglishGroqNearbyWordCount": 2,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1283.84,
+            1285.75
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "then"
+          ],
+          "sourceNativeIndexedWordCount": 5,
+          "sourceEnglishGroqNearbyWordCount": 5,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1287.61,
+            1290.87
+          ],
+          "ccWordCount": 10,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 14,
+          "sourceEnglishGroqNearbyWordCount": 15,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1291.19,
+            1292.55
+          ],
+          "ccWordCount": 4,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 6,
+          "sourceEnglishGroqNearbyWordCount": 5,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1292.96,
+            1294.57
+          ],
+          "ccWordCount": 2,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "stronger"
+          ],
+          "sourceNativeIndexedWordCount": 5,
+          "sourceEnglishGroqNearbyWordCount": 5,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1295.42,
+            1297.98
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 8,
+          "sourceEnglishGroqNearbyWordCount": 8,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            1299.38,
+            1303.3
+          ],
+          "ccWordCount": 3,
+          "unmatchedCcVariantWordCount": 3,
+          "unmatchedCcVariantWords": [
+            "October",
+            "19",
+            "2018"
+          ],
+          "sourceNativeIndexedWordCount": 0,
+          "sourceEnglishGroqNearbyWordCount": 1,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SCREEN_DATE_NOT_ACTOR_SPEECH"
+        }
+      ]
+    },
+    {
+      "highlightId": "H03",
+      "sourceWindowSeconds": [
+        592,
+        654
+      ],
+      "cueCount": 21,
+      "ccWordsUnmatchedByEitherModel": 20,
+      "reviewRows": [
+        {
+          "ccCueSeconds": [
+            588.31,
+            592.35
+          ],
+          "ccWordCount": 9,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            592.35,
+            595.57
+          ],
+          "ccWordCount": 5,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 9,
+          "sourceEnglishGroqNearbyWordCount": 9,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            599.53,
+            601.29
+          ],
+          "ccWordCount": 3,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 7,
+          "sourceEnglishGroqNearbyWordCount": 8,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            601.29,
+            605.27
+          ],
+          "ccWordCount": 9,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            605.27,
+            608.06
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            608.06,
+            610.61
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            611.11,
+            613.04
+          ],
+          "ccWordCount": 5,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 11,
+          "sourceEnglishGroqNearbyWordCount": 11,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            613.04,
+            614.96
+          ],
+          "ccWordCount": 5,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 14,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            614.96,
+            618.47
+          ],
+          "ccWordCount": 12,
+          "unmatchedCcVariantWordCount": 1,
+          "unmatchedCcVariantWords": [
+            "things"
+          ],
+          "sourceNativeIndexedWordCount": 19,
+          "sourceEnglishGroqNearbyWordCount": 18,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            618.93,
+            620.8
+          ],
+          "ccWordCount": 8,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "There's",
+            "that"
+          ],
+          "sourceNativeIndexedWordCount": 14,
+          "sourceEnglishGroqNearbyWordCount": 14,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            620.8,
+            622.89
+          ],
+          "ccWordCount": 11,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "that",
+            "that"
+          ],
+          "sourceNativeIndexedWordCount": 15,
+          "sourceEnglishGroqNearbyWordCount": 15,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            622.89,
+            625.47
+          ],
+          "ccWordCount": 12,
+          "unmatchedCcVariantWordCount": 4,
+          "unmatchedCcVariantWords": [
+            "what",
+            "lies",
+            "at",
+            "game"
+          ],
+          "sourceNativeIndexedWordCount": 16,
+          "sourceEnglishGroqNearbyWordCount": 16,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            625.47,
+            627.89
+          ],
+          "ccWordCount": 9,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "of",
+            "is"
+          ],
+          "sourceNativeIndexedWordCount": 10,
+          "sourceEnglishGroqNearbyWordCount": 11,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            628.44,
+            630.63
+          ],
+          "ccWordCount": 10,
+          "unmatchedCcVariantWordCount": 3,
+          "unmatchedCcVariantWords": [
+            "that",
+            "which",
+            "represents"
+          ],
+          "sourceNativeIndexedWordCount": 11,
+          "sourceEnglishGroqNearbyWordCount": 11,
+          "automaticImportAllowed": false,
+          "reviewPriority": "CHECK_CC_PARAPHRASE_VERSUS_ACTOR_NOT_A_CONFIRMED_OMISSION"
+        },
+        {
+          "ccCueSeconds": [
+            631.62,
+            633.91
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 8,
+          "sourceEnglishGroqNearbyWordCount": 8,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            637.52,
+            639.65
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "at",
+            "stage"
+          ],
+          "sourceNativeIndexedWordCount": 11,
+          "sourceEnglishGroqNearbyWordCount": 11,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            639.65,
+            642.15
+          ],
+          "ccWordCount": 6,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "This",
+            "despising"
+          ],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            642.15,
+            644.41
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 2,
+          "unmatchedCcVariantWords": [
+            "this",
+            "rejecting"
+          ],
+          "sourceNativeIndexedWordCount": 13,
+          "sourceEnglishGroqNearbyWordCount": 13,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            644.63,
+            647.73
+          ],
+          "ccWordCount": 7,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            648.16,
+            650.4
+          ],
+          "ccWordCount": 8,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        },
+        {
+          "ccCueSeconds": [
+            650.4,
+            653.02
+          ],
+          "ccWordCount": 8,
+          "unmatchedCcVariantWordCount": 0,
+          "unmatchedCcVariantWords": [],
+          "sourceNativeIndexedWordCount": 12,
+          "sourceEnglishGroqNearbyWordCount": 12,
+          "automaticImportAllowed": false,
+          "reviewPriority": "SOURCE_DUB_INDEX_WORDS_TAKE_PRECEDENCE"
+        }
+      ]
+    }
+  ],
+  "totalReviewedSelectedCcCues": 97,
+  "totalCcVariantTokensNotExactInOriginalWhisperXOrGroq": 106
+}
