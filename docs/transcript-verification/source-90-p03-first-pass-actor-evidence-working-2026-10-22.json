@@ -1,6 +1,6 @@
 {
   "schema": "source90-episode5-original-dub-p03-pass1-evidence-checkpoint-v1",
-  "status": "PASS1_EXPANDED_65_LEXICAL_3_DUPLICATE_76_OST_NON_ACTOR_DRAFT_REPAIRS_FULL_PASS2_AND_SPRING_STILL_PENDING",
+  "status": "PASS1_EXPANDED_65_LEXICAL_9_DUPLICATE_76_OST_NON_ACTOR_DRAFTS_PASS2_SPRING_OPEN",
   "sourceContentId": 90,
   "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
   "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
@@ -2904,7 +2904,7 @@
     "note": "Working original-dub+same-version CC lexical repairs; 0..2646 full Pass1/independent Pass2, missed actual dialogue, Spring READY remain UNFINISHED."
   },
   "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
-  "latestOwnerContinuation": "Added three native-index source-phonetic/dub-CC grounded repairs 875 Zen'in, 1765 Satoru (CC omission but independent source Groq retains vocative), 2215 jujutsu; 65 lexical drafts, 3 duplicate suppression candidates, 76 OST candidates. All need full independent second correction-integrated pass and Spring READY; no source word clocks fabricated or render started.",
+  "latestOwnerContinuation": "Latest owner: continue E04/E05 caption preparation only; no Highlight render. E04 H03 prepared future-only r2 closes two cut sentences. E05 current P03 first-pass 65 lexical proposals, 9 potential ASR duplicate suppressions grounded in native original Groq+updated CC, 76 opening/ending song mis-ASR word suppressions; full independent correction-integrated Pass2 and real Spring READY still open.",
   "pass1VariableLengthActorReconciliations": [
     {
       "rawIndexStart": 1509,
@@ -3009,6 +3009,114 @@
       "originalDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
       "pass2IndependentApproval": false,
       "springPersisted": false
+    },
+    {
+      "wordIndex": 1142,
+      "originalRawText": "non-sorcercerers?",
+      "immutableOriginalWordClock": [
+        594.572,
+        595.412
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_SOURCE_ASR_DUPLICATE_SUPPRESSION_REQUIRES_INDEPENDENT_FULL_INDEX_PASS2",
+      "reason": "Raw 1141 'non-sorcerers?' and overlapping malformed 1142 'non-sorcercerers?' represent one source-original question; original full dubbed Groq has exactly one 'non-zorcerers?' and CC exactly one 'non-sorcerers'. Preserve 1141; independently verify suppression in Pass2.",
+      "originalDubGroqIssue": 5958,
+      "originalEnglishDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "originalWhisperXContextIssue": 6081,
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "noSyntheticWordClocks": true
+    },
+    {
+      "wordIndex": 1595,
+      "originalRawText": "heart",
+      "immutableOriginalWordClock": [
+        865.219,
+        865.479
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_SOURCE_ASR_DUPLICATE_SUPPRESSION_REQUIRES_INDEPENDENT_FULL_INDEX_PASS2",
+      "reason": "Raw 'That's why I said heart huh to what you said' adds phantom 'heart' immediately before genuine raw 1596 'huh,'. Both original dubbed Groq and CC contain single 'huh', not 'heart'; preserve 1596.",
+      "originalDubGroqIssue": 5958,
+      "originalEnglishDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "originalWhisperXContextIssue": 6081,
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "noSyntheticWordClocks": true
+    },
+    {
+      "wordIndex": 1607,
+      "originalRawText": "impact.",
+      "immutableOriginalWordClock": [
+        869.839,
+        869.979
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_SOURCE_ASR_DUPLICATE_SUPPRESSION_REQUIRES_INDEPENDENT_FULL_INDEX_PASS2",
+      "reason": "Raw 'was already an impact. empty husk' has spurious 'impact.' before genuine raw 1608 'empty'. Independent dubbed Groq and new dub CC both have only 'an empty husk'; keep raw 1608 and original clocks.",
+      "originalDubGroqIssue": 5958,
+      "originalEnglishDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "originalWhisperXContextIssue": 6081,
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "noSyntheticWordClocks": true
+    },
+    {
+      "wordIndex": 1690,
+      "originalRawText": "Sorceres.",
+      "immutableOriginalWordClock": [
+        918.839,
+        919.399
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_SOURCE_ASR_DUPLICATE_SUPPRESSION_REQUIRES_INDEPENDENT_FULL_INDEX_PASS2",
+      "reason": "Raw 'Jiu-Zutsu only Jujutsu Sorceres. sorcerers.' duplicates a misspelled 'Sorceres.' before raw 1691 'sorcerers.' Same-source English Groq and dub CC have one sorcerers; keep 1691, leave separate 1686-1689 duplication for broader independent Pass2.",
+      "originalDubGroqIssue": 5958,
+      "originalEnglishDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "originalWhisperXContextIssue": 6081,
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "noSyntheticWordClocks": true
+    },
+    {
+      "wordIndex": 2216,
+      "originalRawText": "you'd",
+      "immutableOriginalWordClock": [
+        1193.76,
+        1193.88
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_SOURCE_ASR_DUPLICATE_SUPPRESSION_REQUIRES_INDEPENDENT_FULL_INDEX_PASS2",
+      "reason": "Raw overlapping 'big shot Jiu-Jutsu you'd Sorcer family' has spurious 'you'd' embedded between Jiu-Jutsu and Sorcer. Both dubbed Groq and new English CC have 'jujutsu sorcerer family' without 'you'd'; keep 2215, separately repair 2217 lexical later.",
+      "originalDubGroqIssue": 5958,
+      "originalEnglishDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "originalWhisperXContextIssue": 6081,
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "noSyntheticWordClocks": true
+    },
+    {
+      "wordIndex": 2390,
+      "originalRawText": "them.",
+      "immutableOriginalWordClock": [
+        1247.839,
+        1247.96
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "firstPassDisposition": "DRAFT_SOURCE_ASR_DUPLICATE_SUPPRESSION_REQUIRES_INDEPENDENT_FULL_INDEX_PASS2",
+      "reason": "Raw 'and they're off enjoying them. themselves' duplicates broken 'them.' before intact raw 2391 'themselves'; independent original Groq and new dubbed CC contain a single 'themselves'; preserve native raw 2391.",
+      "originalDubGroqIssue": 5958,
+      "originalEnglishDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "originalWhisperXContextIssue": 6081,
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "noSyntheticWordClocks": true
     }
   ],
   "pass1FurtherReviewFindings": [
