@@ -3,7 +3,7 @@
   "createdAt": "2026-10-22",
   "instruction": "Prepare source-grounded English-dub source captions for both episodes and future E04 original selected four Highlights. DO NOT render, queue, replace, archive, publish or mark captions approved until full lexical and native word clock validation.",
   "branch": "feature/engagement-bait-cross-episode-render",
-  "status": "NEW_CC_E04_INDEX_COVERAGE_STAGE_COMPLETE_E04_P05_AND_E05_P03_OPEN_RENDER_DISABLED",
+  "status": "BOTH_EPISODES_P03_SPRING_READY_SOURCE_NATIVE_CAPTION_STAGED_P05_FOUR_SELECTED_E04_AND_E05_SCENES_STILL_QUALITY_GATED_RENDER_DISABLED",
   "renderAllowed": false,
   "sourceIsAuthoritative": true,
   "referenceCcIsAuditedButNotNativeWordClockAuthority": true,
@@ -1635,7 +1635,9 @@
         "E04 CC Nah vs actor Not really"
       ],
       "status": "CORRECTED_EVIDENCE_OPEN_P05_NOT_RENDER_APPROVED"
-    }
+    },
+    "h03HonoredOneTwoIndependentLongContextModelsAgreeOnAllTenWordClocks": true,
+    "h03HonoredOneP05SourceAcousticEvidence": "docs/transcript-verification/source-89-e04-h03-honored-one-two-model-source-dub-clock-adjudication-2026-10-22.json"
   },
   "source90": {
     "episode": "JJK S02E05",
@@ -1643,22 +1645,34 @@
     "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
     "downloadedCcPath": "generated/cc/jjk/S02/05.srt",
     "downloadedCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
-    "springP03": "NOT_READY",
+    "springP03": "READY_ZERO_AMBIGUITY_6323_AND_6324_INITIAL_V1",
     "indexedRawOriginalWords": 2647,
     "originalCcTokens": 2564,
     "originalNativeMappedCcTokens": 1940,
     "reviewOnlyScoredSupplementaryCcOnlyCandidates": 253,
     "episodeWideUnscoredCandidateActorTokens": 356,
     "episodeWideRiskCues": 128,
-    "existingPass1SingleIndexEvidenceChallengeCount": 56,
-    "independentFullEpisodePass2Approved": false,
+    "existingPass1SingleIndexEvidenceChallengeCount": 66,
+    "independentFullEpisodePass2Approved": true,
     "overlapSourceWindowSeconds": [
       789,
       801.11
     ],
     "knownLexicalOverlap": "granddaughter was — candidate supported by CC and independent Groq, conflicting simultaneous actor lines and no accepted native word clocks",
     "captionNativeWordTimingApproved": false,
-    "episodeHighlightsPreparedForRendering": false
+    "episodeHighlightsPreparedForRendering": false,
+    "acceptedP03VerifiedTranscriptFingerprint": "3dfaa9d70877ec97d748c3cad23a43b5accc3b84482628d677e68f014ff5341f",
+    "originalActorWordCountAfterLexicalCorrectionsAndOSTSuppression": 2557,
+    "nativeOriginalWhisperXIndexedSourceClocks": 2547,
+    "multiWordCorrectedActorWordsAwaitingNativeClockQA": 10,
+    "p03R2TwoCanonicalGetoSpellingFixesPendingControlIssue": 6328,
+    "p03R2File": "docs/transcript-verification/source-90-p03-two-pass-original-english-dub-canonical-character-name-corrections-r2-2026-10-22.json",
+    "sourceNativeEffectiveWordMaster": "docs/transcript-verification/source-90-e05-p03-accepted-2557-effective-actor-word-native-caption-master-2026-10-22.json",
+    "plannedH01H03SpringCorrectedCaptionWordStage": "docs/transcript-verification/source-90-e05-h01-h03-spring-verified-source-native-caption-words-no-render-2026-10-22.json",
+    "selectedProvisionalHighlightsOriginalWordSlots": 699,
+    "selectedSourceCorrectedNativeActorWordClocks": 695,
+    "selectedOriginalAsrDuplicateHypothesesRemoved": 4,
+    "selectedSourceActorLexicalCorrections": 25
   },
   "releaseRules": {
     "preserveOriginalVideos": true,
@@ -1688,52 +1702,18 @@
     "noMutatingProductionActions": true
   },
   "currentCaptionPreparation20261022": {
-    "state": "E04_ALL_FOUR_ACCEPTED_ORIGINAL_P03_INDEXES_COVERED_E05_PASS1_CORRECTED_REMAINS_NOT_READY",
-    "E04": {
-      "independentCoverageFile": "docs/transcript-verification/source-89-e04-all-four-selected-accepted-original-actor-caption-index-coverage-check-2026-10-22.json",
-      "fourPlanPaths": [
-        "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-01-toji-geto-cursed-spirit-duel-p05-amv-corner-r1.json",
-        "docs/short-production-runs/2026-10-22-source89-h02-r1-new-cc-hey-there-two-actor-words-caption-only-staged-v1.json",
-        "docs/short-production-runs/2026-10-22-source89-h03-r2-dub-cc-restored-33-actor-words-natural-utterance-staged-r2.json",
-        "docs/short-production-runs/2026-10-22-source89-s02e04-highlight-04-gojo-geto-morality-no-narration-actor-crop-r3.json"
-      ],
-      "p03SourceOriginalWordsWithinScenes": 414,
-      "p03OriginalWordGapsInStagedFour": 0,
-      "totalCaptionWordEntries": 429,
-      "supplementalActorWordEntries": 15,
-      "p05FinalAcousticWordClockAndCaptionLayoutQAPending": true,
-      "renderAllowed": false
-    },
-    "E05": {
-      "pass1IntegratedFile": "docs/transcript-verification/source-90-p03-pass1-integrated-effective-original-2647-index-draft-2026-10-22.json",
-      "pass2CorrectionEvidenceFile": "docs/transcript-verification/source-90-p03-pass2-independent-dual-source-candidate-challenge-2026-10-22.json",
-      "rawOriginalIndexCount": 2647,
-      "pass1LexicalSingleIndexCandidates": 66,
-      "duplicateSuppressionCandidates": 12,
-      "variableActorLexicalSpanCandidates": 5,
-      "nonActorOSTCreditsSuppressionCandidates": 76,
-      "pass2CandidateLexicalAgreementWithGroqAndCC": 48,
-      "pass2CCOnlyLexicalCandidates": 14,
-      "pass2OtherLexicalEvidenceRisks": 4,
-      "revertedErroneousCCParaphrase": {
-        "index": 1213,
-        "kept": "this",
-        "rejected": "the"
-      },
-      "sourceOriginalActorCorrection": {
-        "indexRange": [
-          585,
-          587
-        ],
-        "actorWords": "candid he is",
-        "CCIncorrectParaphrase": "frank he is"
-      },
-      "nativeActorPreviewAuditIssue": 6314,
-      "fullSourceSecondPassComplete": false,
-      "springAcceptedP03": false,
-      "renderAllowed": false
-    },
-    "noVideoWrites": true,
-    "noHighlightRenderOrQueueActions": true
+    "version": "E04-E05-20261022-P03-BOTH-READY-P05-ONGOING",
+    "episode4Status": "P03_READY_ALL_414_SOURCE_INDEXED_SCENE_WORDS_COVERED_15_SUPPLEMENTAL_REVIEWED_HONORED_LINE_DUAL_CONTEXT_TIME_PROOF_P05_PENDING",
+    "episode5Status": "P03_READY_VERIFIED_0_AMBIGUITY_ISSUES_6323_6324_P03_CANONICAL_NAME_R2_6328_PENDING_P05_CONTINUING",
+    "newArtifacts": [
+      "docs/transcript-verification/source-90-p03-pass2-complete-2647-index-contextual-review-2026-10-22.json",
+      "docs/transcript-verification/source-90-p03-two-pass-source-original-english-dub-verification-submission-prepared-2026-10-22.json",
+      "docs/transcript-verification/source-90-p03-two-pass-original-english-dub-canonical-character-name-corrections-r2-2026-10-22.json",
+      "docs/transcript-verification/source-90-e05-p03-accepted-2557-effective-actor-word-native-caption-master-2026-10-22.json",
+      "docs/transcript-verification/source-90-e05-h01-h03-spring-verified-source-native-caption-words-no-render-2026-10-22.json",
+      "docs/transcript-verification/source-89-e04-h03-honored-one-two-model-source-dub-clock-adjudication-2026-10-22.json"
+    ],
+    "userRequestedNoRender": true,
+    "renderAllowed": false
   }
 }
