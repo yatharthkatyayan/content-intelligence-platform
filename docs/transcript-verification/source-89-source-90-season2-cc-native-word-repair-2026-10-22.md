@@ -32,3 +32,20 @@ Initial bounded actual-source pilots submitted:
 - E04 existing Spring READY remains valid for prior approved version; any newly discovered dub CC error must be validated first and then submitted as versioned full-span revision only if substantiated.
 - E05 remains not Spring READY until full original English dialogue transcription Pass1/Pass2, confident lexical repairs, omissions and actual backend acceptance. The village shouted-overlap actor words remain under review.
 - Do not load or render any provisional CC-only token with fabricated interpolated clock into published captions. Do not work on Highlights in this phase.
+
+
+## 2026-10-22 — owner continuation: full CC original-dub audio alignment control sweep
+
+Owner explicitly repeated **continue** with **ONLY S02 Episode4/Episode5 caption wording, missing actor speech and timing; no Highlights/Recaps production or prior approved video changes.** Active branch reviewed against latest P03 contract and source87 accepted two-pass provenance, source89 already Spring READY and source90 not READY. The two full audits/candidate timelines from previous step remain working (not evidence of final audible actor correction).
+
+**Execution completed at orchestration level:** The existing audited `source-89-90-season2-full-srt-forced-audio-align-bounded-window-plan-2026-10-22.json` contains **48 E04 + 49 E05 = 97 SRT bounded windows**. Excluded four text-only/title-card windows (no spoken dialogue). Submitted **93 actual source-audio CPU WhisperX original-dub alignment controls**, 46 for Episode4, 47 for Episode5, with SHA-pinned `S02/04.srt` and `S02/05.srt`, original original episode files and English audio stream1. Exact issue IDs/bounds and progress preserved in `docs/transcript-verification/source-89-90-s02-p03-original-audio-full-cue-sweep-issue-ledger-2026-10-22.json`, first issue **#6126**, last **#6232**. The controls are real, review-only and cached by source/CC/config/window; they do not update Spring P03, video or source transcript themselves. All windows are 30 seconds or less.
+
+**Verified early samples, actual HTTP200 (not completion of whole sweep):**
+- **#6126 E04 1.09–5.60:** 2 SRT cues, 5/5 acoustic scored words, 0 rejected: `Let's` [1.360,1.562], `go` [1.582,1.723], `home` [1.784,1.985], `Riko-chan` [2.631,3.095], `Yeah` [4.714,5.219].
+- **#6127 E04 16.11–37.93:** 18 accepted out of 28, 10 rejected (e.g. `Why`, `here?`, `that's`), no false per-word clocks.
+- **#6131 E04 216.72–246.05:** 52/75 accepted, 23 rejected, real `See` [220.640,220.881], `I` [220.941,221.001].
+- **#6132 E04 245.50–275.04:** 51/73 accepted, 22 rejected, real `organs` [246.051,246.232], `invisible` [246.472,246.914].
+- **#6128/#6129/#6130**, same-source 72.12–77.47, 176.14–205.68 and 205.53–209.77, failed for `RemoteDisconnected` / local `media-worker` DNS resolution during concurrent guarded stack restart; these are **INFRASTRUCTURE TRANSIENT**, not invalid words. Recreated exact read-only requests using distinct idempotency keys in **#6236/#6237/#6238** once downstream control resumed; no changes to accepted successful controls.
+- Local caption/control workflow currently processes work **serially**; open GitHub control issue is not a completed audio alignment, even though all 93 have been submitted. A partially processed source episode cannot be stamped `P03 READY` merely from queued controls or their SRT claims.
+
+**Quality gate on remaining work:** For each result, compare accepted phoneme scores, rejected words and cue-vs-native timing against original immutable WhisperX source word indexes and corroborating independent real English-dub Groq. Rejected or absent speech remains unresolved, not silently dropped or interpolated as native word timings. E04 existing READY must remain unchanged until supported correction; E05 requires actual evidence-grounded independent Pass1/Pass2 and Spring acceptance. The village 789–800 overlap needs separate corroboration for rejected `granddaughter` phoneme onset and shouted actor overlaps, as already recorded in #6096/#6100/#6101. **Do not render any highlights while caption repair is ongoing.**
