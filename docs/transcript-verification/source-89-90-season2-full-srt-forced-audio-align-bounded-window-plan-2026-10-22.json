@@ -1,0 +1,903 @@
+{
+  "schema": "jkk-S02-E04-E05-pinned-CC-original-audio-30second-alignment-plan-v1",
+  "date": "2026-10-22",
+  "method": "split source CC cues into complete bounded groups, max30s, no duplicate/audio processing until control invoked, source/audio text independently validated",
+  "status": "PLANNED_NOT_QUEUED_OR_AUDIO_VERIFIED",
+  "episodes": [
+    {
+      "ep": 4,
+      "sourceContentId": 89,
+      "ccRelativePath": "S02/04.srt",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "sourceFile": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "actualCcCueCount": 278,
+      "windowCount": 48,
+      "windows": [
+        {
+          "startTimeSeconds": 1.09,
+          "endTimeSeconds": 5.6,
+          "cueCount": 2,
+          "firstCueStart": 1.34,
+          "lastCueEnd": 5.3,
+          "exampleFirstCue": "Let's go home, Riko-chan.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 16.11,
+          "endTimeSeconds": 37.93,
+          "cueCount": 9,
+          "firstCueStart": 16.36,
+          "lastCueEnd": 37.63,
+          "exampleFirstCue": "Riko-chan?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 72.12,
+          "endTimeSeconds": 77.47,
+          "cueCount": 2,
+          "firstCueStart": 72.37,
+          "lastCueEnd": 77.17,
+          "exampleFirstCue": "Don't be so impatient.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 86.05,
+          "endTimeSeconds": 91.61,
+          "cueCount": 1,
+          "firstCueStart": 86.3,
+          "lastCueEnd": 91.31,
+          "exampleFirstCue": "JUJUTSU KAISEN Hidden Inventory/Premature Death",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 176.14,
+          "endTimeSeconds": 205.68,
+          "cueCount": 11,
+          "firstCueStart": 176.39,
+          "lastCueEnd": 205.38,
+          "exampleFirstCue": "The Tombs of the Star and the Forbidden Vault",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 205.53,
+          "endTimeSeconds": 209.77,
+          "cueCount": 1,
+          "firstCueStart": 205.78,
+          "lastCueEnd": 209.47,
+          "exampleFirstCue": "the cursed energy from it will stop me from being an invisible man.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 216.72,
+          "endTimeSeconds": 246.05,
+          "cueCount": 8,
+          "firstCueStart": 216.97,
+          "lastCueEnd": 245.75,
+          "exampleFirstCue": "Now, there's more to this story.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 245.5,
+          "endTimeSeconds": 275.04,
+          "cueCount": 8,
+          "firstCueStart": 245.75,
+          "lastCueEnd": 274.74,
+          "exampleFirstCue": "After all, the organs of the invisible man are invisible, too, right?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 274.49,
+          "endTimeSeconds": 302.28,
+          "cueCount": 10,
+          "firstCueStart": 274.74,
+          "lastCueEnd": 301.98,
+          "exampleFirstCue": "Enough.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 302.02,
+          "endTimeSeconds": 320.96,
+          "cueCount": 9,
+          "firstCueStart": 302.27,
+          "lastCueEnd": 320.66,
+          "exampleFirstCue": "There should have been another woman on the way here.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 361.43,
+          "endTimeSeconds": 364.4,
+          "cueCount": 1,
+          "firstCueStart": 361.68,
+          "lastCueEnd": 364.1,
+          "exampleFirstCue": "That Rainbow Dragon has the toughest hide there is!",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 372.09,
+          "endTimeSeconds": 376.73,
+          "cueCount": 2,
+          "firstCueStart": 372.34,
+          "lastCueEnd": 376.43,
+          "exampleFirstCue": "Curse Manipulation...",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 389.2,
+          "endTimeSeconds": 410.19,
+          "cueCount": 9,
+          "firstCueStart": 389.45,
+          "lastCueEnd": 409.89,
+          "exampleFirstCue": "Hey, am...",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 415.42,
+          "endTimeSeconds": 417.68,
+          "cueCount": 1,
+          "firstCueStart": 415.67,
+          "lastCueEnd": 417.38,
+          "exampleFirstCue": "So that's how it is.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 422.85,
+          "endTimeSeconds": 450.28,
+          "cueCount": 10,
+          "firstCueStart": 423.1,
+          "lastCueEnd": 449.98,
+          "exampleFirstCue": "Idiot.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 450.29,
+          "endTimeSeconds": 456.3,
+          "cueCount": 2,
+          "firstCueStart": 450.54,
+          "lastCueEnd": 456,
+          "exampleFirstCue": "I can absorb it. That'll lock down his armory.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 483.24,
+          "endTimeSeconds": 510.82,
+          "cueCount": 8,
+          "firstCueStart": 483.49,
+          "lastCueEnd": 510.52,
+          "exampleFirstCue": "I didn't cut you badly enough to kill you.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 511,
+          "endTimeSeconds": 524.71,
+          "cueCount": 4,
+          "firstCueStart": 511.25,
+          "lastCueEnd": 524.41,
+          "exampleFirstCue": "If you want to live a long life, never forget that.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 531.12,
+          "endTimeSeconds": 537.23,
+          "cueCount": 2,
+          "firstCueStart": 531.37,
+          "lastCueEnd": 536.93,
+          "exampleFirstCue": "JUJUTSU KAISEN JUJUTSU KAISEN",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 550.07,
+          "endTimeSeconds": 579.19,
+          "cueCount": 9,
+          "firstCueStart": 550.32,
+          "lastCueEnd": 578.89,
+          "exampleFirstCue": "Go on, now.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 578.64,
+          "endTimeSeconds": 604.66,
+          "cueCount": 9,
+          "firstCueStart": 578.89,
+          "lastCueEnd": 604.36,
+          "exampleFirstCue": "Huh?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 604.74,
+          "endTimeSeconds": 632.86,
+          "cueCount": 8,
+          "firstCueStart": 604.99,
+          "lastCueEnd": 632.56,
+          "exampleFirstCue": "Jujutsu society and religious corporations are at complete odds with each other.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 632.69,
+          "endTimeSeconds": 661.48,
+          "cueCount": 9,
+          "firstCueStart": 632.94,
+          "lastCueEnd": 661.18,
+          "exampleFirstCue": "Our Star Religious Group has evolved to",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 660.93,
+          "endTimeSeconds": 680.2,
+          "cueCount": 4,
+          "firstCueStart": 661.18,
+          "lastCueEnd": 679.9,
+          "exampleFirstCue": "and now we have it all!",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 691.31,
+          "endTimeSeconds": 716.49,
+          "cueCount": 8,
+          "firstCueStart": 691.56,
+          "lastCueEnd": 716.19,
+          "exampleFirstCue": "Were you referring to Okinawa when you said they helped us?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 716.44,
+          "endTimeSeconds": 741.76,
+          "cueCount": 7,
+          "firstCueStart": 716.69,
+          "lastCueEnd": 741.46,
+          "exampleFirstCue": "You often ignore the lines of communication and toss out whatever I was planning, right?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 741.59,
+          "endTimeSeconds": 770.13,
+          "cueCount": 9,
+          "firstCueStart": 741.84,
+          "lastCueEnd": 769.83,
+          "exampleFirstCue": "But get this. The president owned his own private jet.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 786.75,
+          "endTimeSeconds": 815.96,
+          "cueCount": 11,
+          "firstCueStart": 787,
+          "lastCueEnd": 815.66,
+          "exampleFirstCue": "Huh?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 815.41,
+          "endTimeSeconds": 841.98,
+          "cueCount": 10,
+          "firstCueStart": 815.66,
+          "lastCueEnd": 841.68,
+          "exampleFirstCue": "While it can enhance the body, it can't regenerate it.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 841.43,
+          "endTimeSeconds": 861.76,
+          "cueCount": 7,
+          "firstCueStart": 841.68,
+          "lastCueEnd": 861.46,
+          "exampleFirstCue": "The reason you're going to lose is because you didn't chop my head off,",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 874.56,
+          "endTimeSeconds": 879.65,
+          "cueCount": 2,
+          "firstCueStart": 874.81,
+          "lastCueEnd": 879.35,
+          "exampleFirstCue": "Cursed Technique Reversal:",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 894.41,
+          "endTimeSeconds": 896.41,
+          "cueCount": 1,
+          "firstCueStart": 894.66,
+          "lastCueEnd": 896.11,
+          "exampleFirstCue": "Monster.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 903,
+          "endTimeSeconds": 931.62,
+          "cueCount": 9,
+          "firstCueStart": 903.25,
+          "lastCueEnd": 931.32,
+          "exampleFirstCue": "No bones are broken.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 932.15,
+          "endTimeSeconds": 945.8,
+          "cueCount": 4,
+          "firstCueStart": 932.4,
+          "lastCueEnd": 945.5,
+          "exampleFirstCue": "And three, the power to repel:",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 951.13,
+          "endTimeSeconds": 961.48,
+          "cueCount": 3,
+          "firstCueStart": 951.38,
+          "lastCueEnd": 961.18,
+          "exampleFirstCue": "Something's off.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 981.11,
+          "endTimeSeconds": 998.2,
+          "cueCount": 4,
+          "firstCueStart": 981.36,
+          "lastCueEnd": 997.9,
+          "exampleFirstCue": "Sorry, Amanai.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1014.89,
+          "endTimeSeconds": 1043.82,
+          "cueCount": 8,
+          "firstCueStart": 1015.14,
+          "lastCueEnd": 1043.52,
+          "exampleFirstCue": "\"Throughout Heaven and Earth, I alone am the honored one.\"",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1043.27,
+          "endTimeSeconds": 1046.11,
+          "cueCount": 1,
+          "firstCueStart": 1043.52,
+          "lastCueEnd": 1045.81,
+          "exampleFirstCue": "only a scant few know about this.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1056.63,
+          "endTimeSeconds": 1067.47,
+          "cueCount": 4,
+          "firstCueStart": 1056.88,
+          "lastCueEnd": 1067.17,
+          "exampleFirstCue": "Take the amplified and the reversal,",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1076.05,
+          "endTimeSeconds": 1105.17,
+          "cueCount": 9,
+          "firstCueStart": 1076.3,
+          "lastCueEnd": 1104.87,
+          "exampleFirstCue": "Something's off.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1105.7,
+          "endTimeSeconds": 1115.18,
+          "cueCount": 2,
+          "firstCueStart": 1105.95,
+          "lastCueEnd": 1114.88,
+          "exampleFirstCue": "I twisted myself to try to affirm myself.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1124.35,
+          "endTimeSeconds": 1146.17,
+          "cueCount": 4,
+          "firstCueStart": 1124.6,
+          "lastCueEnd": 1145.87,
+          "exampleFirstCue": "I thought you had abandoned that pride.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1157.01,
+          "endTimeSeconds": 1165.1,
+          "cueCount": 3,
+          "firstCueStart": 1157.26,
+          "lastCueEnd": 1164.8,
+          "exampleFirstCue": "Two or three years from now,",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1284.17,
+          "endTimeSeconds": 1289.14,
+          "cueCount": 2,
+          "firstCueStart": 1284.42,
+          "lastCueEnd": 1288.84,
+          "exampleFirstCue": "Mommy!",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1327.58,
+          "endTimeSeconds": 1356.88,
+          "cueCount": 9,
+          "firstCueStart": 1327.83,
+          "lastCueEnd": 1356.58,
+          "exampleFirstCue": "You're late, Suguru.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1356.69,
+          "endTimeSeconds": 1386.28,
+          "cueCount": 9,
+          "firstCueStart": 1356.94,
+          "lastCueEnd": 1385.98,
+          "exampleFirstCue": "I screwed up.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1385.73,
+          "endTimeSeconds": 1400.17,
+          "cueCount": 5,
+          "firstCueStart": 1385.98,
+          "lastCueEnd": 1399.87,
+          "exampleFirstCue": "they won't be able to talk their way out of this.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1411.3,
+          "endTimeSeconds": 1435.08,
+          "cueCount": 8,
+          "firstCueStart": 1411.55,
+          "lastCueEnd": 1434.78,
+          "exampleFirstCue": "It's very important that there is.",
+          "status": "NOT_EXECUTED"
+        }
+      ]
+    },
+    {
+      "ep": 5,
+      "sourceContentId": 90,
+      "ccRelativePath": "S02/05.srt",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "sourceFile": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "actualCcCueCount": 391,
+      "windowCount": 49,
+      "windows": [
+        {
+          "startTimeSeconds": 8.86,
+          "endTimeSeconds": 14.54,
+          "cueCount": 1,
+          "firstCueStart": 9.11,
+          "lastCueEnd": 14.24,
+          "exampleFirstCue": "JUJUTSU KAISEN Hidden Inventory/Premature Death",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 89.73,
+          "endTimeSeconds": 116.72,
+          "cueCount": 9,
+          "firstCueStart": 89.98,
+          "lastCueEnd": 116.42,
+          "exampleFirstCue": "1 Year Later August 2007",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 116.46,
+          "endTimeSeconds": 145.05,
+          "cueCount": 10,
+          "firstCueStart": 116.71,
+          "lastCueEnd": 144.75,
+          "exampleFirstCue": "based on the strength of its cursed energy, its mass, its velocity, and its shape.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 144.5,
+          "endTimeSeconds": 173.94,
+          "cueCount": 11,
+          "firstCueStart": 144.75,
+          "lastCueEnd": 173.64,
+          "exampleFirstCue": "So I can also activate multiple instances of Blue and Red simultaneously.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 173.39,
+          "endTimeSeconds": 200.14,
+          "cueCount": 8,
+          "firstCueStart": 173.64,
+          "lastCueEnd": 199.84,
+          "exampleFirstCue": "and Shoko was never sent out on dangerous missions in the first place,",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 200.3,
+          "endTimeSeconds": 228.71,
+          "cueCount": 10,
+          "firstCueStart": 200.55,
+          "lastCueEnd": 228.41,
+          "exampleFirstCue": "cursed spirits were springing up like maggots.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 229.14,
+          "endTimeSeconds": 244.14,
+          "cueCount": 4,
+          "firstCueStart": 229.39,
+          "lastCueEnd": 243.84,
+          "exampleFirstCue": "Ever since that day, I've been telling myself,",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 253.04,
+          "endTimeSeconds": 257.65,
+          "cueCount": 2,
+          "firstCueStart": 253.29,
+          "lastCueEnd": 257.35,
+          "exampleFirstCue": "\"Don't waver.\"",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 276.66,
+          "endTimeSeconds": 303.78,
+          "cueCount": 11,
+          "firstCueStart": 276.91,
+          "lastCueEnd": 303.48,
+          "exampleFirstCue": "Damn monkeys...",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 303.23,
+          "endTimeSeconds": 329.81,
+          "cueCount": 7,
+          "firstCueStart": 303.48,
+          "lastCueEnd": 329.51,
+          "exampleFirstCue": "Do you prefer sweet stuff or salty stuff?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 329.58,
+          "endTimeSeconds": 357.96,
+          "cueCount": 9,
+          "firstCueStart": 329.83,
+          "lastCueEnd": 357.66,
+          "exampleFirstCue": "so it feels really good to be able to give my all to something I can actually do.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 357.41,
+          "endTimeSeconds": 384.39,
+          "cueCount": 10,
+          "firstCueStart": 357.66,
+          "lastCueEnd": 384.09,
+          "exampleFirstCue": "It's okay.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 383.84,
+          "endTimeSeconds": 412.87,
+          "cueCount": 10,
+          "firstCueStart": 384.09,
+          "lastCueEnd": 412.57,
+          "exampleFirstCue": "So, are you not going to answer?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 412.26,
+          "endTimeSeconds": 440.95,
+          "cueCount": 11,
+          "firstCueStart": 412.51,
+          "lastCueEnd": 440.65,
+          "exampleFirstCue": "She's pouting...",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 440.4,
+          "endTimeSeconds": 468.81,
+          "cueCount": 9,
+          "firstCueStart": 440.65,
+          "lastCueEnd": 468.51,
+          "exampleFirstCue": "They're creatures that take shape when cursed energy",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 468.26,
+          "endTimeSeconds": 496.73,
+          "cueCount": 10,
+          "firstCueStart": 468.51,
+          "lastCueEnd": 496.43,
+          "exampleFirstCue": "Someone you know well.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 496.18,
+          "endTimeSeconds": 524.34,
+          "cueCount": 10,
+          "firstCueStart": 496.43,
+          "lastCueEnd": 524.04,
+          "exampleFirstCue": "his body drew a hard line",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 524.27,
+          "endTimeSeconds": 551.75,
+          "cueCount": 9,
+          "firstCueStart": 524.52,
+          "lastCueEnd": 551.45,
+          "exampleFirstCue": "Cursed spirits aren't born from sorcerers.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 551.2,
+          "endTimeSeconds": 580.8,
+          "cueCount": 9,
+          "firstCueStart": 551.45,
+          "lastCueEnd": 580.5,
+          "exampleFirstCue": "if all of mankind were jujutsu sorcerers,",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 580.25,
+          "endTimeSeconds": 608.36,
+          "cueCount": 7,
+          "firstCueStart": 580.5,
+          "lastCueEnd": 608.06,
+          "exampleFirstCue": "You would be forcing them to evolve using fear and danger,",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 607.81,
+          "endTimeSeconds": 634.21,
+          "cueCount": 10,
+          "firstCueStart": 608.06,
+          "lastCueEnd": 633.91,
+          "exampleFirstCue": "has been wavering in my mind.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 637.27,
+          "endTimeSeconds": 663.38,
+          "cueCount": 9,
+          "firstCueStart": 637.52,
+          "lastCueEnd": 663.08,
+          "exampleFirstCue": "You're not at that stage yet.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 663.3,
+          "endTimeSeconds": 688.39,
+          "cueCount": 7,
+          "firstCueStart": 663.55,
+          "lastCueEnd": 688.09,
+          "exampleFirstCue": "I hope the three of us can all get along as fellow special-grades.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 691.94,
+          "endTimeSeconds": 710.77,
+          "cueCount": 6,
+          "firstCueStart": 692.19,
+          "lastCueEnd": 710.47,
+          "exampleFirstCue": "I'm sure.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 715.31,
+          "endTimeSeconds": 742.51,
+          "cueCount": 7,
+          "firstCueStart": 715.56,
+          "lastCueEnd": 742.21,
+          "exampleFirstCue": "Their faith in Ubusunagami...",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 744.23,
+          "endTimeSeconds": 752.07,
+          "cueCount": 2,
+          "firstCueStart": 744.48,
+          "lastCueEnd": 751.77,
+          "exampleFirstCue": "If the only thing waiting at the end",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 762.98,
+          "endTimeSeconds": 773.51,
+          "cueCount": 4,
+          "firstCueStart": 763.23,
+          "lastCueEnd": 773.21,
+          "exampleFirstCue": "What is this?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 779.67,
+          "endTimeSeconds": 807.74,
+          "cueCount": 11,
+          "firstCueStart": 779.92,
+          "lastCueEnd": 807.44,
+          "exampleFirstCue": "These two are crazy!",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 807.62,
+          "endTimeSeconds": 817.42,
+          "cueCount": 3,
+          "firstCueStart": 807.87,
+          "lastCueEnd": 817.12,
+          "exampleFirstCue": "It's up to you to choose which part...",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 822.26,
+          "endTimeSeconds": 829.2,
+          "cueCount": 3,
+          "firstCueStart": 822.51,
+          "lastCueEnd": 828.9,
+          "exampleFirstCue": "What?!",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 842.61,
+          "endTimeSeconds": 851.25,
+          "cueCount": 3,
+          "firstCueStart": 842.86,
+          "lastCueEnd": 850.95,
+          "exampleFirstCue": "...112 residents of the village were killed, after which a fire... (By the time Jujutsu High investigated on S",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 855.98,
+          "endTimeSeconds": 881.78,
+          "cueCount": 10,
+          "firstCueStart": 856.23,
+          "lastCueEnd": 881.48,
+          "exampleFirstCue": "Huh?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 889.99,
+          "endTimeSeconds": 919.64,
+          "cueCount": 11,
+          "firstCueStart": 890.24,
+          "lastCueEnd": 919.34,
+          "exampleFirstCue": "Huh? A high schooler?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 920.21,
+          "endTimeSeconds": 942.92,
+          "cueCount": 9,
+          "firstCueStart": 920.46,
+          "lastCueEnd": 942.62,
+          "exampleFirstCue": "I don't get it.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 951.66,
+          "endTimeSeconds": 979.42,
+          "cueCount": 9,
+          "firstCueStart": 951.91,
+          "lastCueEnd": 979.12,
+          "exampleFirstCue": "Explain yourself, Suguru.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 979.57,
+          "endTimeSeconds": 1008.28,
+          "cueCount": 11,
+          "firstCueStart": 979.82,
+          "lastCueEnd": 1007.98,
+          "exampleFirstCue": "There is a point to it. Significance, too.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1008.32,
+          "endTimeSeconds": 1037.93,
+          "cueCount": 8,
+          "firstCueStart": 1008.57,
+          "lastCueEnd": 1037.63,
+          "exampleFirstCue": "that it's impossible to do something that's possible for you?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1046.85,
+          "endTimeSeconds": 1052.9,
+          "cueCount": 2,
+          "firstCueStart": 1047.1,
+          "lastCueEnd": 1052.6,
+          "exampleFirstCue": "If you want to kill me, then kill me.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1062.35,
+          "endTimeSeconds": 1090.51,
+          "cueCount": 7,
+          "firstCueStart": 1062.6,
+          "lastCueEnd": 1090.21,
+          "exampleFirstCue": "Why didn't you pursue him?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1090.6,
+          "endTimeSeconds": 1119.66,
+          "cueCount": 9,
+          "firstCueStart": 1090.85,
+          "lastCueEnd": 1119.36,
+          "exampleFirstCue": "The only ones I can save",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1119.5,
+          "endTimeSeconds": 1146.66,
+          "cueCount": 9,
+          "firstCueStart": 1119.75,
+          "lastCueEnd": 1146.36,
+          "exampleFirstCue": "Geto-sama...",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1146.11,
+          "endTimeSeconds": 1172.37,
+          "cueCount": 11,
+          "firstCueStart": 1146.36,
+          "lastCueEnd": 1172.07,
+          "exampleFirstCue": "so everyone, please be sure to follow me.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1174.37,
+          "endTimeSeconds": 1203.63,
+          "cueCount": 10,
+          "firstCueStart": 1174.62,
+          "lastCueEnd": 1203.33,
+          "exampleFirstCue": "You're Megumi Fushiguro-kun, right?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1203.08,
+          "endTimeSeconds": 1232.45,
+          "cueCount": 11,
+          "firstCueStart": 1203.33,
+          "lastCueEnd": 1232.15,
+          "exampleFirstCue": "so you're privileged there, right?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1231.9,
+          "endTimeSeconds": 1260.22,
+          "cueCount": 10,
+          "firstCueStart": 1232.15,
+          "lastCueEnd": 1259.92,
+          "exampleFirstCue": "I haven't even seen him in years, so I don't remember what he looks like.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1259.67,
+          "endTimeSeconds": 1286.05,
+          "cueCount": 10,
+          "firstCueStart": 1259.92,
+          "lastCueEnd": 1285.75,
+          "exampleFirstCue": "I think it'll be pretty interesting to hear.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1287.36,
+          "endTimeSeconds": 1314.73,
+          "cueCount": 10,
+          "firstCueStart": 1287.61,
+          "lastCueEnd": 1314.43,
+          "exampleFirstCue": "I might need you to push yourself a bit, though.",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1314.18,
+          "endTimeSeconds": 1329.63,
+          "cueCount": 7,
+          "firstCueStart": 1314.43,
+          "lastCueEnd": 1329.33,
+          "exampleFirstCue": "Hey, that's one of those expensive chairs, isn't it?",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "startTimeSeconds": 1420.69,
+          "endTimeSeconds": 1435.29,
+          "cueCount": 5,
+          "firstCueStart": 1420.94,
+          "lastCueEnd": 1433.43,
+          "exampleFirstCue": "How do you write \"motto\" in kanji?",
+          "status": "NOT_EXECUTED"
+        }
+      ]
+    }
+  ]
+}
