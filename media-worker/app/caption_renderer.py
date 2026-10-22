@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -56,6 +57,31 @@ FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 CONDENSED_FONT_PATH = Path(
     "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"
 )
+# Installed by fonts-montserrat in the media-worker Dockerfile (SIL OFL 1.1).
+# Deliberately opt-in: unchanged V1 source and creator captions use DejaVu.
+AMV_V2_MONT_FONT_PATH = Path(
+    "/usr/share/fonts/opentype/montserrat/Montserrat-ExtraBold.otf"
+)
+AMV_V2_MONT_FONT_NAME = "Montserrat ExtraBold"
+
+
+@lru_cache(maxsize=1)
+def _require_amv_v2_montserrat() -> None:
+    if not AMV_V2_MONT_FONT_PATH.is_file():
+        raise RuntimeError(
+            f"AMV V2 caption font missing: {AMV_V2_MONT_FONT_PATH}"
+        )
+    # ASS/libass resolves family names through fontconfig, not PIL font paths.
+    # Abort rather than silently substitute an unrelated font in a video.
+    resolved = subprocess.run(
+        ["fc-match", "-f", "%{file}", AMV_V2_MONT_FONT_NAME],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    if Path(resolved).name != AMV_V2_MONT_FONT_PATH.name:
+        raise RuntimeError(
+            "AMV V2 libass/fontconfig would substitute a font: "
+            f"{AMV_V2_MONT_FONT_NAME} resolved to {resolved}"
+        )
 
 
 @dataclass(frozen=True)
@@ -793,6 +819,8 @@ def write_source_dialogue_ass(
     amv_v2 = style_preset == "AMV_V2_KINETIC_CENTER"
     if amv_v2 and not is_square:
         raise ValueError("AMV V2 source-dialogue captions require 1080x1080 square")
+    if amv_v2:
+        _require_amv_v2_montserrat()
     dialogue_font_size = (
         36 if amv_v2 else
         SQUARE_SOURCE_DIALOGUE_FONT_SIZE if is_square else SOURCE_DIALOGUE_FONT_SIZE
@@ -819,6 +847,7 @@ def write_source_dialogue_ass(
             max_words=SOURCE_DIALOGUE_MAX_WORDS,
             max_width_pixels=SOURCE_DIALOGUE_MAX_WIDTH,
             font_size=dialogue_font_size,
+            font_path=AMV_V2_MONT_FONT_PATH if amv_v2 else FONT_PATH,
         )
         if not phrases:
             continue
@@ -878,7 +907,7 @@ def write_source_dialogue_ass(
             "Alignment, MarginL, MarginR, MarginV, Encoding"
         ),
         (
-            "Style: SourceDialogue,DejaVu Sans,"
+            f"Style: SourceDialogue,{AMV_V2_MONT_FONT_NAME if amv_v2 else 'DejaVu Sans'},"
             f"{scaled_font_size},&H00FFFFFF,"
             "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,"
             f"{1 if amv_v2 else 0},0,1,"
@@ -894,7 +923,8 @@ def write_source_dialogue_ass(
         display_text = _wrap_caption_lines(
             cue.text,
             dialogue_font_size,
-            SOURCE_DIALOGUE_MAX_WIDTH,
+            750 if amv_v2 else SOURCE_DIALOGUE_MAX_WIDTH,
+            font_path=AMV_V2_MONT_FONT_PATH if amv_v2 else FONT_PATH,
         )
         display_text = _escape_ass_text(display_text, preserve_line_break=True)
         if amv_v2:
