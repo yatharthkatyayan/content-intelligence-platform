@@ -495,7 +495,7 @@ class CaptionRendererTest(unittest.TestCase):
             )
             self.assertEqual(cues, [original])
             ass = output.read_text(encoding="utf-8")
-            self.assertIn("Style: SourceDialogue,Montserrat ExtraBold,36,", ass)
+            self.assertIn("Style: SourceDialogue,Montserrat ExtraBold,40,", ass)
             self.assertIn(r"\pos(540,562)", ass)
             self.assertIn(r"\fscx95\fscy95", ass)
             self.assertIn(r"\t(0,1750,\fscx106\fscy106)", ass)
