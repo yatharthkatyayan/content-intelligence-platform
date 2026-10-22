@@ -78,6 +78,23 @@ RUN python -c "from anime_face_detector import create_detector; create_detector(
 
 # Application code is copied only after all heavy dependencies and model
 # setup. Normal source/test changes therefore keep those layers cached.
+# AMV V2 caption font (SIL OFL 1.1) is pinned to the official Google
+# Fonts release; instantiate a real static Bold face so PIL text widths and
+# FFmpeg/libass fontconfig rendering use exactly the same 700-weight outlines.
+# Build after the large inference dependencies to keep those cached.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install --no-deps "fonttools==4.60.1" \
+    && mkdir -p /usr/local/share/fonts/truetype/fredoka \
+    && curl --fail --location --silent --show-error --retry 3 \
+        'https://raw.githubusercontent.com/google/fonts/eda3fe521878f70de0e2d91fd6d800f93f8c4758/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf' \
+        --output /tmp/Fredoka-variable.ttf \
+    && python -m fontTools.varLib.instancer \
+        /tmp/Fredoka-variable.ttf wdth=100 wght=700 \
+        --output=/usr/local/share/fonts/truetype/fredoka/Fredoka-Bold.ttf \
+    && fc-cache -f \
+    && fc-match -f '%{file}' 'Fredoka:style=Bold' | grep -F 'Fredoka-Bold.ttf' \
+    && rm /tmp/Fredoka-variable.ttf
+
 COPY app ./app
 COPY gpu-esrgan-anime6b-full-video.py /app/gpu-esrgan-anime6b-full-video.py
 
