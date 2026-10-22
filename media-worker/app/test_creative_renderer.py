@@ -2254,5 +2254,46 @@ class CreativeRendererTest(unittest.TestCase):
             self.assertFalse(work_dir.exists())
 
 
+    def test_amv_v2_neon_grade_uses_bounded_bloom_before_caption(self):
+        graph, output_label = main._picture_grade_source_prefix(
+            "AMV_V2_NEON_CRISP"
+        )
+        self.assertEqual(output_label, "[graded_source]")
+        self.assertIn("unsharp=5:5:0.32", graph)
+        self.assertIn("gblur=sigma=3.0", graph)
+        self.assertIn("blend=all_mode=screen:all_opacity=0.095", graph)
+        self.assertIn("format=yuv420p[graded_source];", graph)
+        legacy_graph, legacy_label = main._picture_grade_source_prefix(
+            "PREMIUM_SDR_BOLD"
+        )
+        self.assertNotIn("amv_v2_", legacy_graph)
+        self.assertEqual(legacy_label, "[graded_source]")
+
+    def test_amv_v2_caption_preset_is_explicit_opt_in(self):
+        default = CreativeRenderRequest(
+            outputName="amv-default.mp4",
+            scenes=[CreativeScene(
+                order=0, type="PLAY_SOURCE",
+                sourceStartTimeSeconds=0, sourceEndTimeSeconds=2,
+            )],
+        )
+        self.assertEqual(default.sourceDialogueCaptionPreset, "DEFAULT")
+        approved = default.model_copy(update={
+            "sourceDialogueCaptionPreset": "AMV_V2_KINETIC_CENTER",
+        })
+        self.assertEqual(
+            approved.sourceDialogueCaptionPreset, "AMV_V2_KINETIC_CENTER"
+        )
+        with self.assertRaises(ValueError):
+            CreativeRenderRequest(
+                outputName="amv-typo.mp4",
+                sourceDialogueCaptionPreset="AMV_V3_UNKNOWN",
+                scenes=[CreativeScene(
+                    order=0, type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=0, sourceEndTimeSeconds=2,
+                )],
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
