@@ -19,3 +19,15 @@ No claim of media-worker Windows delivery, host SHA or production approval until
 
 ## Local implementation direction
 Reuse the successful no-args constrained local render endpoint/control pattern, stage an immutable SHA-pinned preview derivative of the owner-supplied wide PNG, create a new scoped `media.aml-neon-brush-previews.render` route to render under `generated/videos/aml-watermark-neon-brush-4s/` without altering old circular assets/previews, test 5–9-second timing/visible frames and all outputs, guarded deploy and terminal control. Record real receipts here when available. Do not ask owner to repeat asset or claim GPU required.
+
+## Container preview validation and delivery — terminal
+
+The four actual chat-runtime MP4s have ffprobe readback **10.000s, H264, 640×640**, and decoded rendered frame samples at 4.80s, 5.50s, 7.00s, 8.50s, 9.25s. Mean absolute RGB difference in the watermark region against 4.80s background for the four respective effects was:
+- Fade: [0, 24.10, 24.13, 24.13, 0.37]
+- Slide: [0, 24.13, 24.16, 24.16, 0.52]
+- Electric: [0, 24.35, 24.35, 24.35, 0.63]
+- Glitch: [0, 24.59, 24.58, 24.58, 0.56]
+
+The after-9.0 deltas are only normal H264/background animation noise, confirming all four new logos are absent by 9.25s. The actual new brush lettering is fully legible, retains its original 3:1 aspect ratio and three-color neon treatment, and sits bottom center. Four MP4 files and `manifest.json` were packaged in `/mnt/data/Anime_Moment_Lab_Neon_Brush_Four_Animations_4s.zip` (456,987 bytes) for direct File Explorer extraction.
+
+**Delivery distinction is intentional and important:** File creation/FFprobe frame QA completed in ChatGPT container, but no Windows-host control issue was dispatched for these *new* Neon Brush assets, and no new logo asset was transferred to the Windows media-worker bind mount in this turn. Do not reuse old circular logo #6357 as evidence these Neon Brush files are already on the user's D: drive.
