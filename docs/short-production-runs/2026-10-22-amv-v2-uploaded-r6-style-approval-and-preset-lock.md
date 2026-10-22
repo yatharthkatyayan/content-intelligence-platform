@@ -29,3 +29,21 @@ The **uploaded r6 edit is not automatically approved as a finished Highlight** m
 ## Verification and implementation
 
 Check active GitHub branch/history, root AGENTS.md, existing caption renderer, actual uploaded MP4 pixels/ffprobe, and current r6 manifest before changing anything. Implement server-side named `amvStyle="AMV_V2"` validation in `media-worker/app/main.py` requiring r6's square profile, V1 SDR Bold grade, and Montserrat style; regression-test identical source cue clock/font/motion; update top-level project agent and AMV contract to state latest owner choice supersedes conflicting Fredoka-first guidance. Preserve all old manifests, do not render or publish without a separate user request. Test/deployment results must be recorded as real evidence, not guessed.
+
+## Full-timeline spot-check extension (25 real sampled frames; approx 3-second spacing)
+
+After the first 13 targeted frames, the uploaded MP4 was decoded again uniformly via FFmpeg over the **entire ~76-second timeline** into 25 sequential 260×260 real frame samples. The actual *chronologically sorted* contact sheet confirms the earlier audit and adds:
+- Opening ~1.5–19.5s: Gojo reveal, eye/face/power, strong original footage but centered subtitle can cross face/eyes. Several closeups show yellow-white source highlights with relatively little local definition because the source scene is very bright; **not** the rejected separate V2 neon grade.
+- ~25.5–40.5s: strong Hollow Purple launch/impact with Toji chain/action/payoff, including very bright/brief mostly white impact source shot ~37.5s. Preserve high-impact effects; flag visibility only if actual consecutive played frames show sustained overexposure.
+- **~43.5–55.5s:** not just a few seconds — several samples show **repetitive dark circular/rear/chain closeups** under dubbed Toji dialogue, causing long low-information visual hold. This is a **P06 editorial visual clarity defect** in the reference *edit* (not in the typeface). Retain as a future source-edit improvement, do not silently re-cut reference footage in this style-only task.
+- ~61.5–73.5s: Toji hand/chain, visible Toji and Gojo closeups, sunset colors, final short Gojo/Toji exchange. Some captions can be low-contrast at bright sunset transition frames, and center wording may cross face/eyes.
+- The 25-frame sample is *not* a full listening or lexical/timing audit of all 120 words; do not infer perfect source caption correctness merely from sampled imagery. Preserve separate P03 source-audio alignment and QA gates.
+
+This creates two independent owner decisions: **(1) use EXACT r6 Montserrat text + AMV V1 picture in all new AMV V2 (APPROVED as style)**; **(2) review source editing/caption coverage/face obstruction per generated video (NOT waived).**
+
+## Code implementation committed
+
+- `media-worker/app/main.py` now accepts explicit **`amvStyle: "AMV_V2"`**, and Pydantic after-validation normalizes to the existing original r6 `AMV_V2_KINETIC_CENTER`. It rejects incompatible Fredoka experiment, `AMV_V2_NEON_CRISP`, non-CAS native-square profiles, FIT_BLUR framing, and per-scene alternate picture grades. Commit `2e140b2ce2905332be1a01da21b3c254b4329f78`.
+- `media-worker/app/test_creative_renderer.py` verifies canonical r6 style, shape/grade lock and rejection paths, while preserving old standalone Fredoka experiment manifests. Commit `fdbf7a1dd92aa8754e0a4eb451a9b6a9421a5813`.
+- Binding creative style contract [`docs/AMV_SHORTS_EDITORIAL_PACING_AND_VISUAL_FINISHING_CONTRACT.md`](../AMV_SHORTS_EDITORIAL_PACING_AND_VISUAL_FINISHING_CONTRACT.md), commit `97c274cacc47d25fb4f697c1675f50742b1e7df5`; root `AGENTS.md` updated at commit `8460d8c5e7e04d1b9210ed86511ef9e45595a413`. The code intentionally does *not* modify r6 typography fields inside `media-worker/app/caption_renderer.py` because that existing path is already the actual source of its verified style; altering it would have defeated "exactly".
+- Guarded host deployment requested [#6312](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6312) HTTP202; final test/deployed SHA to be appended after actual evidence. No new video render requested, scheduled, or attempted.
