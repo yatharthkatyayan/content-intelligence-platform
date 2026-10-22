@@ -601,7 +601,7 @@ class CreativeRenderRequest(BaseModel):
     channelBrand: bool = False
     # Explicit opt-in: original-dub text animation without changing word timing.
     sourceDialogueCaptionPreset: str = Field(
-        default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2_KINETIC_CENTER)$"
+        default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2_KINETIC_CENTER|AMV_V2_FREDOKA_GLOW)$"
     )
 
     # None preserves legacy subtitle-track fallback for older callers.
