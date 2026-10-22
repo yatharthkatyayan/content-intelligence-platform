@@ -1,0 +1,120 @@
+{
+  "schema": "JJK_E05_P05_CURRENT_SOURCE_R2_THREE_PLANNED_SELECTED_SCENES_NATIVE_WORD_CAPTION_CROSSCHECK_V1",
+  "actorEnglishSource": true,
+  "sourceContentId": 90,
+  "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "springP03R2Issue": 6328,
+  "springReadyFingerprint": "64e6326900d60bf818b1e1567ca1a94eefed32dc0ce7eed70ce1a90580721717",
+  "globalActorWordMasterR2": "docs/transcript-verification/source-90-e05-p03-r2-accepted-2557-effective-actor-word-native-caption-master-2026-10-22.json",
+  "globalActorWordMasterR2BlobSha": "823f6414690bbbbf8c486d595df42a7449edad5c",
+  "selectedSceneActorWordStage": "docs/transcript-verification/source-90-e05-h01-h03-spring-verified-source-native-caption-words-no-render-2026-10-22.json",
+  "selectedSceneWordStageBlobSha": "4cbc9aa130de64aaf11e499e8c74bcb813da6d6e",
+  "sourceSelectedCaptionWordsAcrossThreePlans": 695,
+  "sourceSelectedActorCaptionWordsNativeClockPresent": 695,
+  "selectedActorWordTextExactMatchAcceptedCurrentSpringR2": 695,
+  "nativeSourceClocksPreservedExactly": 695,
+  "selectedActorUnknownOverlapWordsInsertions": 0,
+  "originalIndexedStageWordGaps": 0,
+  "originalOverlappingWordClockIntervals": 0,
+  "checks": [
+    {
+      "highlightId": "H01",
+      "plannedOriginalSourceRangeSeconds": [
+        950,
+        1053
+      ],
+      "verifiedActorCaptionWords": 219,
+      "excludedOriginalASRDuplicateWords": 0,
+      "counters": {
+        "missingIndices": 0,
+        "lexicalMismatches": 0,
+        "clockMismatches": 0,
+        "negativeClocks": 0,
+        "duplicateIndices": 0,
+        "overlapGt75ms": 0
+      },
+      "extendedNativeCaptionWords": [],
+      "actorUnindexedExtraSpeechAuditedToCompletion": false,
+      "visualCaptionRenderQAPassed": false,
+      "sourceAudioFinalP05WordClockApproved": false
+    },
+    {
+      "highlightId": "H02",
+      "plannedOriginalSourceRangeSeconds": [
+        1175,
+        1300
+      ],
+      "verifiedActorCaptionWords": 329,
+      "excludedOriginalASRDuplicateWords": 3,
+      "counters": {
+        "missingIndices": 0,
+        "lexicalMismatches": 0,
+        "clockMismatches": 0,
+        "negativeClocks": 0,
+        "duplicateIndices": 0,
+        "overlapGt75ms": 0
+      },
+      "extendedNativeCaptionWords": [
+        {
+          "originalIndex": 2376,
+          "text": "Megumi's",
+          "timing": [
+            1241.228,
+            1242.929
+          ],
+          "duration": 1.701,
+          "qaStatus": "REVIEW_SOURCE_AUDIO_POTENTIAL_PAUSE_HOLD_NOT_AUTO_ERROR"
+        },
+        {
+          "originalIndex": 2482,
+          "text": "me.",
+          "timing": [
+            1284.706,
+            1286.307
+          ],
+          "duration": 1.601,
+          "qaStatus": "REVIEW_SOURCE_AUDIO_POTENTIAL_PAUSE_HOLD_NOT_AUTO_ERROR"
+        }
+      ],
+      "actorUnindexedExtraSpeechAuditedToCompletion": false,
+      "visualCaptionRenderQAPassed": false,
+      "sourceAudioFinalP05WordClockApproved": false
+    },
+    {
+      "highlightId": "H03",
+      "plannedOriginalSourceRangeSeconds": [
+        592,
+        654
+      ],
+      "verifiedActorCaptionWords": 147,
+      "excludedOriginalASRDuplicateWords": 1,
+      "counters": {
+        "missingIndices": 0,
+        "lexicalMismatches": 0,
+        "clockMismatches": 0,
+        "negativeClocks": 0,
+        "duplicateIndices": 0,
+        "overlapGt75ms": 0
+      },
+      "extendedNativeCaptionWords": [
+        {
+          "originalIndex": 1230,
+          "text": "feel.",
+          "timing": [
+            630.424,
+            631.825
+          ],
+          "duration": 1.401,
+          "qaStatus": "REVIEW_SOURCE_AUDIO_POTENTIAL_PAUSE_HOLD_NOT_AUTO_ERROR"
+        }
+      ],
+      "actorUnindexedExtraSpeechAuditedToCompletion": false,
+      "visualCaptionRenderQAPassed": false,
+      "sourceAudioFinalP05WordClockApproved": false
+    }
+  ],
+  "globalEpisode10VariablePhraseNoIndividualWordClocksAreOutsideThreePlannedH01H03Scenes": true,
+  "criticalCaveat": "All indexed actor words present and same P03 effective text/native raw clocks. Other unindexed audible speaker utterances, true phoneme precision, frame-aware caption layout and renderer output have NOT been independently proven. No highlight rendering requested; old videos untouched.",
+  "approval": "SELECTED_P05_INDEXED_WORD_INTEGRITY_PASS_ONLY_SOURCE_ACTOR_COMPLETENESS_AND_RENDER_QUALITY_OPEN",
+  "renderAllowed": false
+}
