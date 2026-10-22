@@ -272,6 +272,8 @@ PICTURE_GRADE_FILTERS = {
         "curves=all='0/0 0.18/0.070 0.50/0.560 0.82/0.930 1/1',"
         "eq=contrast=1.035:saturation=1.260"
     ),
+    # Special split/bright-bloom graph handled in _picture_grade_source_prefix.
+    "AMV_V2_NEON_CRISP": "__AMV_V2_GRAPH__",
 }
 
 # Named creative-render profiles keep the legacy 1080 contract unchanged while
@@ -597,6 +599,10 @@ class CreativeRenderRequest(BaseModel):
     # Standalone source-first Highlight/AMV only: small persistent upper-right
     # channel watermark. Old manifests default False and are not altered.
     channelBrand: bool = False
+    # Explicit opt-in: original-dub text animation without changing word timing.
+    sourceDialogueCaptionPreset: str = Field(
+        default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2_KINETIC_CENTER)$"
+    )
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -3355,6 +3361,22 @@ def _picture_grade_source_prefix(
         )
 
     grade_filter = PICTURE_GRADE_FILTERS[profile]
+    if profile == "AMV_V2_NEON_CRISP":
+        # Graded/luma-bright bloom is resolved before square crop and caption
+        # rendering. Only highlights glow; lower-mid scene detail stays legible.
+        return (
+            "[0:v]curves=all='0/0 0.16/0.095 0.50/0.545 0.83/0.910 1/1',"
+            "eq=contrast=1.025:saturation=1.195,"
+            "colorbalance=rs=-0.010:bs=0.020:rh=0.012:bh=-0.010:pl=1,"
+            "unsharp=5:5:0.32:5:5:0.0,"
+            "split=2[amv_v2_base][amv_v2_bright];"
+            "[amv_v2_bright]eq=brightness=-0.115:contrast=1.75,"
+            "gblur=sigma=3.0[amv_v2_glow];"
+            "[amv_v2_base][amv_v2_glow]"
+            "blend=all_mode=screen:all_opacity=0.095,"
+            "format=yuv420p[graded_source];",
+            "[graded_source]",
+        )
     if grade_filter is None:
         return "", "[0:v]"
 
@@ -5299,6 +5321,7 @@ def render_play_source_scene(
     picture_grade: str = "NONE",
     render_profile: str = "STANDARD_1080",
     video_reaction_inserts: Optional[List[SourceVideoReactionInsert]] = None,
+    source_dialogue_caption_preset: str = "DEFAULT",
 ) -> None:
 
     if (
@@ -5365,6 +5388,7 @@ def render_play_source_scene(
             preserve_timing=preserve_aligned_timing,
             canvas_width=int(profile["width"]),
             canvas_height=int(profile["height"]),
+            style_preset=source_dialogue_caption_preset,
         )
         if written_cues:
             caption_file = candidate_caption_file
@@ -9431,6 +9455,7 @@ def render_creative(
                     scene_picture_grade(scene, request.pictureGrade),
                     render_profile,
                     request.videoReactionInserts,
+                    request.sourceDialogueCaptionPreset,
                 )
 
                 if (
