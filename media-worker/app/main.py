@@ -611,6 +611,12 @@ class CreativeRenderRequest(BaseModel):
     watermarkStyle: str = Field(
         default="NONE", pattern=r"^(NONE|AML_NEON_BRUSH_GLITCH)$"
     )
+    # Narration is deliberately absent from the AMV V2 template. A new V2 edit
+    # may add a minimal voiceover only after its editor documents what exact
+    # causal context native actor dialogue and video fail to communicate.
+    amvV2NarrationJustification: Optional[str] = Field(
+        default=None, max_length=1500,
+    )
 
     @model_validator(mode="after")
     def lock_owner_approved_amv_v2(self):
@@ -647,6 +653,17 @@ class CreativeRenderRequest(BaseModel):
         # 40px Montserrat original-dub captions and the 390px / 60%-opacity
         # SHA-pinned Glitch Shift logo at 5-9s. Existing non-V2 requests are
         # unaffected. The image resolver still fails closed if PNG is absent.
+        narrated = [
+            scene for scene in self.scenes
+            if scene.type in {"NARRATION", "NARRATION_OVER_SOURCE", "END"}
+            and (scene.voiceoverText or "").strip()
+        ]
+        if narrated and len((self.amvV2NarrationJustification or "").strip()) < 80:
+            raise ValueError(
+                "AMV_V2 defaults to no narration. A narrated AMV V2 requires "
+                "amvV2NarrationJustification of at least 80 characters "
+                "describing the missing original-dub causal context"
+            )
         self.sourceDialogueCaptionPreset = "AMV_V2_KINETIC_CENTER"
         if self.watermarkStyle == "NONE":
             self.watermarkStyle = "AML_NEON_BRUSH_GLITCH"
