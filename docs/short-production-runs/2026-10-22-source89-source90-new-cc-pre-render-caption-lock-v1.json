@@ -74,7 +74,17 @@
               "controlIssue": 6135,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "rainbow dragon has the toughest hide there is.",
+              "springEffectiveWords": "Dragon has the toughest tide there is.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 63,
@@ -84,7 +94,17 @@
             "ccCueEndSeconds": 376.43,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC Riffraff vs actual actor Worthless; do not add",
+              "groqActualActorWords": "Worthless.",
+              "springEffectiveWords": "Worthless.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 71,
@@ -100,7 +120,17 @@
               "controlIssue": 6137,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC Then vs actor Well... I'll just; do not add",
+              "groqActualActorWords": "well I... I'll just come out and say it. You're not my type.",
+              "springEffectiveWords": "Well, I... I'll just come out and say it. You're not my type.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 74,
@@ -110,7 +140,17 @@
             "ccCueEndSeconds": 424.35,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC Idiot vs actor Hey. It's over; do not add",
+              "groqActualActorWords": "Hey. It's over.",
+              "springEffectiveWords": "Hey. It's over.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 85,
@@ -126,7 +166,17 @@
               "controlIssue": 6151,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC brute-force him vs actor brute force it (present as two words); do not duplicate",
+              "groqActualActorWords": "down his armory. Then I can just brute force it.",
+              "springEffectiveWords": "down his armory. Then I can just brute force it.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 85,
@@ -142,7 +192,17 @@
               "controlIssue": 6151,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC brute-force him vs actor brute force it (present as two words); do not duplicate",
+              "groqActualActorWords": "down his armory. Then I can just brute force it.",
+              "springEffectiveWords": "down his armory. Then I can just brute force it.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 86,
@@ -166,7 +226,17 @@
               "controlIssue": 6152,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "cut you badly enough to kill you. Although, I would have",
+              "springEffectiveWords": "Cut you badly enough to kill you. Although, I would have",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 86,
@@ -190,7 +260,17 @@
               "controlIssue": 6152,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "cut you badly enough to kill you. Although, I would have",
+              "springEffectiveWords": "Cut you badly enough to kill you. Although, I would have",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 87,
@@ -200,7 +280,17 @@
             "ccCueEndSeconds": 489.2,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC would've vs actor would have (present); do not duplicate",
+              "groqActualActorWords": "kill you. Although, I would have killed you if you were a Shikigami But user. with",
+              "springEffectiveWords": "kill you. Although, I would have killed you if you were a Shikigami user, but with",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 88,
@@ -216,7 +306,17 @@
               "controlIssue": 6152,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC since it's differs from actor but with curse manipulation there's; do not add",
+              "groqActualActorWords": "I would have killed you if you were a Shikigami But user. with curse manipulation, there's no telling what might happen to",
+              "springEffectiveWords": "I would have killed you if you were a Shikigami user, but with curse manipulation, there's no telling what might happen",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 88,
@@ -232,7 +332,17 @@
               "controlIssue": 6152,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC since it's differs from actor but with curse manipulation there's; do not add",
+              "groqActualActorWords": "I would have killed you if you were a Shikigami But user. with curse manipulation, there's no telling what might happen to",
+              "springEffectiveWords": "I would have killed you if you were a Shikigami user, but with curse manipulation, there's no telling what might happen",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 90,
@@ -242,7 +352,17 @@
             "ccCueEndSeconds": 499.98,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC here differs from actor if I can; do not add",
+              "groqActualActorWords": "I'd rather avoid the extra trouble if I can. You have the blessing",
+              "springEffectiveWords": "I'd rather avoid the extra trouble if I can. You have the blessing",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           }
         ]
       },
@@ -293,7 +413,17 @@
               "controlIssue": 6163,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "Original actor Groq Hey there at 791.346–792.326 absent raw/old plan; pending independent clock #6294",
+              "groqActualActorWords": "Hey there. It's been a while, huh? Are",
+              "springEffectiveWords": "It's been a while, huh? Are",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 185,
@@ -317,7 +447,17 @@
               "controlIssue": 6165,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "you didn't chop my head off. And because you didn't use that cursed tool when you stabbed me in the head. I'm gonna lose.",
+              "springEffectiveWords": "you didn't chop my head off! And because you didn't use that cursed tool when you stabbed me in the head! I'm gonna lose.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 186,
@@ -333,7 +473,17 @@
               "controlIssue": 6165,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC going to vs source gonna in old plan; do not duplicate",
+              "groqActualActorWords": "me in the head. I'm gonna lose.",
+              "springEffectiveWords": "me in the head! I'm gonna lose.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 186,
@@ -349,7 +499,17 @@
               "controlIssue": 6165,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC going to vs source gonna in old plan; do not duplicate",
+              "groqActualActorWords": "me in the head. I'm gonna lose.",
+              "springEffectiveWords": "me in the head! I'm gonna lose.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 188,
@@ -365,7 +525,17 @@
               "controlIssue": 6165,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC it vs source Oh? Is that right; do not add",
+              "groqActualActorWords": "just getting started. Huh? Is that right? You could be right.",
+              "springEffectiveWords": "is just getting started. Oh? Is that right? You could be right!",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 189,
@@ -381,7 +551,17 @@
               "controlIssue": 6165,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC Yeah vs actor You could be right; do not add",
+              "groqActualActorWords": "that right? You could be right. You're so All right! right!",
+              "springEffectiveWords": "Oh? Is that right? You could be right! You're so right!",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 190,
@@ -391,7 +571,17 @@
             "ccCueEndSeconds": 861.46,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC Maybe vs actor You could be right; do not add",
+              "groqActualActorWords": "could be right. You're so All right! right!",
+              "springEffectiveWords": "You could be right! You're so right!",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 195,
@@ -407,7 +597,17 @@
               "controlIssue": 6168,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC shock wave vs original actor shockwave indexed 1395; do not split/duplicate",
+              "groqActualActorWords": "are broken. That shockwave was an application of Limitless, the Cursed Technique Reversal Red,",
+              "springEffectiveWords": "are broken. That shockwave was an application of Limitless, the cursed technique reversal red,",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 195,
@@ -423,7 +623,17 @@
               "controlIssue": 6168,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC shock wave vs original actor shockwave indexed 1395; do not split/duplicate",
+              "groqActualActorWords": "are broken. That shockwave was an application of Limitless, the Cursed Technique Reversal Red,",
+              "springEffectiveWords": "are broken. That shockwave was an application of Limitless, the cursed technique reversal red,",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           }
         ]
       },
@@ -494,7 +704,17 @@
               "controlIssue": 6171,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "you anymore. I bear no grudge against anyone.",
+              "springEffectiveWords": "you anymore. I bear no crutch against anyone.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -504,7 +724,17 @@
             "ccCueEndSeconds": 1018.16,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC cue late 4 seconds; phrase already has ten supplemental old-plan words. Independent medium.en #6278 disagrees with previous Groq/CPU clocks; await #6288",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -514,7 +744,17 @@
             "ccCueEndSeconds": 1018.16,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC cue late 4 seconds; phrase already has ten supplemental old-plan words. Independent medium.en #6278 disagrees with previous Groq/CPU clocks; await #6288",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -530,7 +770,17 @@
               "controlIssue": 6172,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC cue late 4 seconds; phrase already has ten supplemental old-plan words. Independent medium.en #6278 disagrees with previous Groq/CPU clocks; await #6288",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -540,7 +790,17 @@
             "ccCueEndSeconds": 1018.16,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC cue late 4 seconds; phrase already has ten supplemental old-plan words. Independent medium.en #6278 disagrees with previous Groq/CPU clocks; await #6288",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -558,7 +818,17 @@
               }
             ],
             "acousticCandidate": null,
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -576,7 +846,17 @@
               }
             ],
             "acousticCandidate": null,
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -594,7 +874,17 @@
               }
             ],
             "acousticCandidate": null,
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -618,7 +908,17 @@
               "controlIssue": 6172,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -642,7 +942,17 @@
               "controlIssue": 6172,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 214,
@@ -666,7 +976,17 @@
               "controlIssue": 6172,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "I alone am the honored one.",
+              "springEffectiveWords": "",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 217,
@@ -682,7 +1002,17 @@
               "controlIssue": 6172,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC demerit that differs from actor The downside is; actual 18-word zero-caption scene native indexes1528–1545 to patch",
+              "groqActualActorWords": "user's manual. The downside is information about the technique is easily",
+              "springEffectiveWords": "a user's manual. The downside is information about the technique is",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 217,
@@ -692,7 +1022,17 @@
             "ccCueEndSeconds": 1028.92,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC demerit that differs from actor The downside is; actual 18-word zero-caption scene native indexes1528–1545 to patch",
+              "groqActualActorWords": "user's manual. The downside is information about the technique is easily",
+              "springEffectiveWords": "a user's manual. The downside is information about the technique is",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 219,
@@ -708,7 +1048,17 @@
               "controlIssue": 6172,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC Zen'in canonical spelling vs raw/Groq phonetic Zenon; zero-caption scene will include source index1544 with orthographic check",
+              "groqActualActorWords": "easily leaked. You were a member of the Zenon clan, weren't you? That's why you know",
+              "springEffectiveWords": "easily leaked. You were a member of the Zenon clan, weren't you? That's why you know",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 225,
@@ -718,7 +1068,17 @@
             "ccCueEndSeconds": 1064.41,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC and push out differs from actor Imaginary technique Hollow Purple; already captioned",
+              "groqActualActorWords": "create imaginary mass Imaginary technique Hollow Purple",
+              "springEffectiveWords": "to create imaginary mass. Imaginary technique. Hollow, purple.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 225,
@@ -728,7 +1088,17 @@
             "ccCueEndSeconds": 1064.41,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC and push out differs from actor Imaginary technique Hollow Purple; already captioned",
+              "groqActualActorWords": "create imaginary mass Imaginary technique Hollow Purple",
+              "springEffectiveWords": "to create imaginary mass. Imaginary technique. Hollow, purple.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 225,
@@ -738,7 +1108,17 @@
             "ccCueEndSeconds": 1064.41,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC and push out differs from actor Imaginary technique Hollow Purple; already captioned",
+              "groqActualActorWords": "create imaginary mass Imaginary technique Hollow Purple",
+              "springEffectiveWords": "to create imaginary mass. Imaginary technique. Hollow, purple.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 229,
@@ -754,7 +1134,17 @@
               "controlIssue": 6176,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC would've = actor would have in second zero-caption source scene raw1592–1606",
+              "groqActualActorWords": "",
+              "springEffectiveWords": "any work for free. Normally I would have said that and high-tailed hightailed it out of there. Yet the freshly awakened",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 235,
@@ -772,7 +1162,17 @@
               }
             ],
             "acousticCandidate": null,
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "the Jujutsu world and the Zenin clan that rejected me. I've twisted",
+              "springEffectiveWords": "the jujutsu world and the Zenin clan that rejected me. I've twisted",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 236,
@@ -788,7 +1188,17 @@
               "controlIssue": 6177,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC I affirm differs from actor I've twisted myself ... justifying my life; already captioned",
+              "groqActualActorWords": "rejected me. I've twisted myself into knots for so long, all to try justifying my life. But",
+              "springEffectiveWords": "that rejected me. I've twisted myself into knots for so long. all to try justifying my life. But",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 236,
@@ -812,7 +1222,17 @@
               "controlIssue": 6177,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "rejected me. I've twisted myself into knots for so long, all to try justifying my life. But",
+              "springEffectiveWords": "that rejected me. I've twisted myself into knots for so long. all to try justifying my life. But",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 236,
@@ -828,7 +1248,17 @@
               "controlIssue": 6177,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC I affirm differs from actor I've twisted myself ... justifying my life; already captioned",
+              "groqActualActorWords": "rejected me. I've twisted myself into knots for so long, all to try justifying my life. But",
+              "springEffectiveWords": "that rejected me. I've twisted myself into knots for so long. all to try justifying my life. But",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 236,
@@ -852,7 +1282,17 @@
               "controlIssue": 6177,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "rejected me. I've twisted myself into knots for so long, all to try justifying my life. But",
+              "springEffectiveWords": "that rejected me. I've twisted myself into knots for so long. all to try justifying my life. But",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 241,
@@ -868,7 +1308,17 @@
               "controlIssue": 6178,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC Nah vs original actor Not really; do not add",
+              "groqActualActorWords": "Not really. Not really.",
+              "springEffectiveWords": "Not really.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 243,
@@ -892,7 +1342,17 @@
               "controlIssue": 6179,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "years from now, my kid will be sold off to the Zenon clan. Do what you will",
+              "springEffectiveWords": "years from now, my kid will be sold off to the Zenin clan. Do what you will",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           }
         ]
       },
@@ -955,7 +1415,17 @@
               "controlIssue": 6182,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "Let's head back. Suguru, should we kill these guys? The way I am",
+              "springEffectiveWords": "Let's head back. Sugeru, should we kill these guys? The way I am",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 260,
@@ -973,7 +1443,17 @@
               }
             ],
             "acousticCandidate": null,
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "these guys? The way I am right now, I doubt I'd feel anything.",
+              "springEffectiveWords": "these guys? The way I am right now, I doubt I'd feel anything.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 260,
@@ -983,7 +1463,17 @@
             "ccCueEndSeconds": 1369.92,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC feel about it vs original actor feel anything; old plan already has correct actor line",
+              "groqActualActorWords": "these guys? The way I am right now, I doubt I'd feel anything.",
+              "springEffectiveWords": "these guys? The way I am right now, I doubt I'd feel anything.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 260,
@@ -993,7 +1483,17 @@
             "ccCueEndSeconds": 1369.92,
             "existingPlanEquivalent": [],
             "acousticCandidate": null,
-            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT"
+            "disposition": "EVIDENCE_REVIEW_REQUIRED_NO_AUTO_INSERT",
+            "actorSourceCrossCheck": {
+              "disposition": "CC feel about it vs original actor feel anything; old plan already has correct actor line",
+              "groqActualActorWords": "these guys? The way I am right now, I doubt I'd feel anything.",
+              "springEffectiveWords": "these guys? The way I am right now, I doubt I'd feel anything.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           },
           {
             "cueIndex": 271,
@@ -1017,7 +1517,17 @@
               "controlIssue": 6185,
               "status": "REVIEW_ONLY_NOT_APPROVED"
             },
-            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING"
+            "disposition": "OLD_PLAN_HAS_WORD_CHECK_PROVENANCE_AND_TIMING",
+            "actorSourceCrossCheck": {
+              "disposition": "EXISTING_PLAN_EQUIVALENT_NO_DUPLICATE",
+              "groqActualActorWords": "Especially there is for a Jujutsu sorcerer",
+              "springEffectiveWords": "that there is, especially for a jujutsu sorcer.",
+              "evidenceIssues": [
+                5377,
+                6080
+              ],
+              "approvedAsNativeCaption": false
+            }
           }
         ]
       }
@@ -1092,7 +1602,40 @@
         ],
         "reason": "Original selected plan maps feel but CC-only about and it may require native timing and lexical completion."
       }
-    ]
+    ],
+    "furtherActorCaptionCoverageFindings": {
+      "highlight03NativeActorWordsMissingFromOldCaptionPlan": 33,
+      "rawRanges": [
+        [
+          1528,
+          1545
+        ],
+        [
+          1592,
+          1606
+        ]
+      ],
+      "exactNativeClocksPatch": "docs/transcript-verification/source-89-e04-h03-selected-actual-dialogue-33-word-caption-coverage-repair-2026-10-22.json",
+      "crossingClipBoundaryIndexes": [
+        1545,
+        1606
+      ],
+      "highlight02PotentialUnindexedActorWords": [
+        "Hey",
+        "there."
+      ],
+      "extraGroqSpan": [
+        791.346,
+        792.326
+      ],
+      "independentH02AudioCheck": 6294,
+      "captionCCNotActorVerbatim": [
+        "E04 CC Riffraff vs actor Worthless",
+        "E04 CC feel about it vs actor feel anything",
+        "E04 CC Nah vs actor Not really"
+      ],
+      "status": "CORRECTED_EVIDENCE_OPEN_P05_NOT_RENDER_APPROVED"
+    }
   },
   "source90": {
     "episode": "JJK S02E05",
