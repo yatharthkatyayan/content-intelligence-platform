@@ -9,6 +9,7 @@ RUN apt-get update \
         espeak-ng \
         libespeak1 \
         fonts-dejavu \
+        fonts-montserrat \
         libsndfile1 \
         libgomp1 \
     && rm -rf /var/lib/apt/lists/*
