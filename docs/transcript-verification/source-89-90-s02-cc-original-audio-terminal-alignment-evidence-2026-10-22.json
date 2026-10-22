@@ -22,17 +22,17 @@
       "score065To084": 481,
       "score045To064": 195,
       "skippedPartialWindowCues": 10,
-      "note": "Overlaps and excluded partial cues; not unique/approved."
+      "note": "Overlap and excluded partial cues; not unique or approved."
     },
     "episode5": {
-      "completedWindows": 41,
-      "scoredAlignmentTokens": 1595,
-      "rejectedTokens": 504,
-      "scoreAtLeast085": 727,
-      "score065To084": 612,
-      "score045To064": 256,
-      "skippedPartialWindowCues": 23,
-      "note": "Overlap and excluded partial cues; not unique/approved."
+      "completedWindows": 44,
+      "scoredAlignmentTokens": 1781,
+      "rejectedTokens": 546,
+      "scoreAtLeast085": 815,
+      "score065To084": 680,
+      "score045To064": 286,
+      "skippedPartialWindowCues": 28,
+      "note": "Overlap and excluded partial cues; not unique or approved."
     }
   },
   "infrastructureFailedOriginalIssues": [
@@ -45,7 +45,7 @@
     6237,
     6238
   ],
-  "pendingOriginalAlignmentIssueCountAsOfSnapshot": 6,
+  "pendingOriginalAlignmentIssueCountAsOfSnapshot": 3,
   "reviewFlags": [
     {
       "episode": 5,
@@ -29234,9 +29234,1777 @@
         }
       ],
       "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6222#issuecomment-6338342222"
+    },
+    {
+      "issue": 6223,
+      "episode": 5,
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "window": [
+        1203.08,
+        1232.45
+      ],
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "configFingerprint": "206565d5adb370c9964ddae7b23d087020dd1cdf36e405437684919909426387",
+      "candidateWordEstimate": 86,
+      "skippedCues": [
+        {
+          "start": 1200.79,
+          "end": 1203.33,
+          "reason": "partial_window_cue"
+        },
+        {
+          "start": 1232.15,
+          "end": 1235.04,
+          "reason": "partial_window_cue"
+        }
+      ],
+      "skippedCueTokensWithinCandidateEstimate": 0,
+      "acceptedWordCount": 77,
+      "rejectedWordCount": 9,
+      "confidenceDistribution": {
+        "atLeast085": 43,
+        "between065And084": 24,
+        "between045And064": 10
+      },
+      "acceptedWordClocks": [
+        {
+          "wordIndexWithinAccepted": 0,
+          "text": "so",
+          "startTimeSeconds": 1203.837,
+          "endTimeSeconds": 1203.958,
+          "alignmentScore": 0.976,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 1,
+          "text": "you're",
+          "startTimeSeconds": 1203.979,
+          "endTimeSeconds": 1204.141,
+          "alignmentScore": 0.812,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 2,
+          "text": "privileged",
+          "startTimeSeconds": 1204.202,
+          "endTimeSeconds": 1204.546,
+          "alignmentScore": 0.581,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 3,
+          "text": "noticed",
+          "startTimeSeconds": 1205.521,
+          "endTimeSeconds": 1205.723,
+          "alignmentScore": 0.639,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 4,
+          "text": "the",
+          "startTimeSeconds": 1205.743,
+          "endTimeSeconds": 1205.823,
+          "alignmentScore": 0.83,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 5,
+          "text": "power",
+          "startTimeSeconds": 1205.864,
+          "endTimeSeconds": 1206.146,
+          "alignmentScore": 0.84,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 6,
+          "text": "within",
+          "startTimeSeconds": 1206.186,
+          "endTimeSeconds": 1206.428,
+          "alignmentScore": 0.833,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 7,
+          "text": "yourself,",
+          "startTimeSeconds": 1206.468,
+          "endTimeSeconds": 1206.871,
+          "alignmentScore": 0.905,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 8,
+          "text": "too,",
+          "startTimeSeconds": 1206.931,
+          "endTimeSeconds": 1207.153,
+          "alignmentScore": 0.974,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 9,
+          "text": "yeah?",
+          "startTimeSeconds": 1207.173,
+          "endTimeSeconds": 1207.355,
+          "alignmentScore": 0.493,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 10,
+          "text": "The",
+          "startTimeSeconds": 1208.731,
+          "endTimeSeconds": 1208.832,
+          "alignmentScore": 0.952,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 11,
+          "text": "Zen'in",
+          "startTimeSeconds": 1208.872,
+          "endTimeSeconds": 1209.154,
+          "alignmentScore": 0.734,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 12,
+          "text": "clan",
+          "startTimeSeconds": 1209.174,
+          "endTimeSeconds": 1209.416,
+          "alignmentScore": 0.966,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 13,
+          "text": "just",
+          "startTimeSeconds": 1209.456,
+          "endTimeSeconds": 1209.617,
+          "alignmentScore": 0.822,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 14,
+          "text": "loves",
+          "startTimeSeconds": 1209.779,
+          "endTimeSeconds": 1210.141,
+          "alignmentScore": 0.834,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 15,
+          "text": "strong",
+          "startTimeSeconds": 1210.222,
+          "endTimeSeconds": 1210.524,
+          "alignmentScore": 0.936,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 16,
+          "text": "powers.",
+          "startTimeSeconds": 1210.585,
+          "endTimeSeconds": 1210.968,
+          "alignmentScore": 0.906,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 17,
+          "text": "Most",
+          "startTimeSeconds": 1211.491,
+          "endTimeSeconds": 1211.693,
+          "alignmentScore": 0.847,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 18,
+          "text": "become",
+          "startTimeSeconds": 1211.733,
+          "endTimeSeconds": 1211.954,
+          "alignmentScore": 0.983,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 19,
+          "text": "aware",
+          "startTimeSeconds": 1211.995,
+          "endTimeSeconds": 1212.216,
+          "alignmentScore": 0.88,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 20,
+          "text": "of",
+          "startTimeSeconds": 1212.256,
+          "endTimeSeconds": 1212.296,
+          "alignmentScore": 1,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 21,
+          "text": "their",
+          "startTimeSeconds": 1212.317,
+          "endTimeSeconds": 1212.457,
+          "alignmentScore": 0.808,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 22,
+          "text": "cursed",
+          "startTimeSeconds": 1212.498,
+          "endTimeSeconds": 1212.719,
+          "alignmentScore": 0.865,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 23,
+          "text": "techniques",
+          "startTimeSeconds": 1212.739,
+          "endTimeSeconds": 1213.142,
+          "alignmentScore": 0.83,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 24,
+          "text": "around",
+          "startTimeSeconds": 1213.182,
+          "endTimeSeconds": 1213.383,
+          "alignmentScore": 0.878,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 25,
+          "text": "4-6",
+          "startTimeSeconds": 1213.403,
+          "endTimeSeconds": 1213.584,
+          "alignmentScore": 0.996,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 26,
+          "text": "So",
+          "startTimeSeconds": 1214.811,
+          "endTimeSeconds": 1214.912,
+          "alignmentScore": 0.879,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 27,
+          "text": "it's",
+          "startTimeSeconds": 1214.972,
+          "endTimeSeconds": 1215.072,
+          "alignmentScore": 0.893,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 28,
+          "text": "the",
+          "startTimeSeconds": 1215.093,
+          "endTimeSeconds": 1215.173,
+          "alignmentScore": 0.827,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 29,
+          "text": "perfect",
+          "startTimeSeconds": 1215.273,
+          "endTimeSeconds": 1215.615,
+          "alignmentScore": 0.879,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 30,
+          "text": "timing",
+          "startTimeSeconds": 1215.655,
+          "endTimeSeconds": 1215.976,
+          "alignmentScore": 0.688,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 31,
+          "text": "to",
+          "startTimeSeconds": 1215.996,
+          "endTimeSeconds": 1216.056,
+          "alignmentScore": 0.918,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 32,
+          "text": "sell",
+          "startTimeSeconds": 1216.117,
+          "endTimeSeconds": 1216.498,
+          "alignmentScore": 0.853,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 33,
+          "text": "a",
+          "startTimeSeconds": 1216.538,
+          "endTimeSeconds": 1216.579,
+          "alignmentScore": 0.884,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 34,
+          "text": "kid",
+          "startTimeSeconds": 1216.619,
+          "endTimeSeconds": 1216.84,
+          "alignmentScore": 0.995,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 35,
+          "text": "So,",
+          "startTimeSeconds": 1217.635,
+          "endTimeSeconds": 1217.818,
+          "alignmentScore": 0.977,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 36,
+          "text": "Megumi-kun,",
+          "startTimeSeconds": 1217.858,
+          "endTimeSeconds": 1218.324,
+          "alignmentScore": 0.585,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 37,
+          "text": "you",
+          "startTimeSeconds": 1219.011,
+          "endTimeSeconds": 1219.111,
+          "alignmentScore": 0.924,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 38,
+          "text": "were",
+          "startTimeSeconds": 1219.131,
+          "endTimeSeconds": 1219.292,
+          "alignmentScore": 0.789,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 39,
+          "text": "the",
+          "startTimeSeconds": 1219.312,
+          "endTimeSeconds": 1219.413,
+          "alignmentScore": 0.873,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 40,
+          "text": "ultimate",
+          "startTimeSeconds": 1219.593,
+          "endTimeSeconds": 1219.935,
+          "alignmentScore": 0.91,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 41,
+          "text": "that",
+          "startTimeSeconds": 1220.658,
+          "endTimeSeconds": 1220.759,
+          "alignmentScore": 0.98,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 42,
+          "text": "your",
+          "startTimeSeconds": 1220.799,
+          "endTimeSeconds": 1220.94,
+          "alignmentScore": 0.88,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 43,
+          "text": "dad",
+          "startTimeSeconds": 1220.96,
+          "endTimeSeconds": 1221.161,
+          "alignmentScore": 0.887,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 44,
+          "text": "kept",
+          "startTimeSeconds": 1221.201,
+          "endTimeSeconds": 1221.422,
+          "alignmentScore": 0.831,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 45,
+          "text": "on",
+          "startTimeSeconds": 1221.502,
+          "endTimeSeconds": 1221.583,
+          "alignmentScore": 0.836,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 46,
+          "text": "hand",
+          "startTimeSeconds": 1221.603,
+          "endTimeSeconds": 1221.804,
+          "alignmentScore": 0.788,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 47,
+          "text": "against",
+          "startTimeSeconds": 1221.864,
+          "endTimeSeconds": 1222.105,
+          "alignmentScore": 0.919,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 48,
+          "text": "the",
+          "startTimeSeconds": 1222.145,
+          "endTimeSeconds": 1222.226,
+          "alignmentScore": 0.973,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 49,
+          "text": "Zen'in",
+          "startTimeSeconds": 1222.266,
+          "endTimeSeconds": 1222.587,
+          "alignmentScore": 0.604,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 50,
+          "text": "clan.",
+          "startTimeSeconds": 1222.607,
+          "endTimeSeconds": 1222.969,
+          "alignmentScore": 0.959,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 51,
+          "text": "Pisses",
+          "startTimeSeconds": 1223.473,
+          "endTimeSeconds": 1223.757,
+          "alignmentScore": 0.575,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 52,
+          "text": "you",
+          "startTimeSeconds": 1223.797,
+          "endTimeSeconds": 1223.919,
+          "alignmentScore": 0.923,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 53,
+          "text": "off,",
+          "startTimeSeconds": 1224.02,
+          "endTimeSeconds": 1224.202,
+          "alignmentScore": 0.595,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 54,
+          "text": "doesn't",
+          "startTimeSeconds": 1224.263,
+          "endTimeSeconds": 1224.546,
+          "alignmentScore": 0.78,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 55,
+          "text": "it?",
+          "startTimeSeconds": 1224.566,
+          "endTimeSeconds": 1224.627,
+          "alignmentScore": 0.992,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 56,
+          "text": "So,",
+          "startTimeSeconds": 1225.351,
+          "endTimeSeconds": 1225.532,
+          "alignmentScore": 0.689,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 57,
+          "text": "about",
+          "startTimeSeconds": 1225.893,
+          "endTimeSeconds": 1226.113,
+          "alignmentScore": 0.885,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 58,
+          "text": "that",
+          "startTimeSeconds": 1226.153,
+          "endTimeSeconds": 1226.294,
+          "alignmentScore": 0.887,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 59,
+          "text": "dad",
+          "startTimeSeconds": 1226.334,
+          "endTimeSeconds": 1226.554,
+          "alignmentScore": 0.61,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 60,
+          "text": "of",
+          "startTimeSeconds": 1226.574,
+          "endTimeSeconds": 1226.614,
+          "alignmentScore": 0.998,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 61,
+          "text": "yours.",
+          "startTimeSeconds": 1226.655,
+          "endTimeSeconds": 1226.895,
+          "alignmentScore": 0.884,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 62,
+          "text": "ki—",
+          "startTimeSeconds": 1227.737,
+          "endTimeSeconds": 1227.838,
+          "alignmentScore": 0.979,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 63,
+          "text": "I",
+          "startTimeSeconds": 1227.902,
+          "endTimeSeconds": 1227.964,
+          "alignmentScore": 0.611,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 64,
+          "text": "don't",
+          "startTimeSeconds": 1227.984,
+          "endTimeSeconds": 1228.229,
+          "alignmentScore": 0.609,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 65,
+          "text": "care.",
+          "startTimeSeconds": 1228.249,
+          "endTimeSeconds": 1228.413,
+          "alignmentScore": 0.728,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 66,
+          "text": "have",
+          "startTimeSeconds": 1229.551,
+          "endTimeSeconds": 1229.672,
+          "alignmentScore": 0.83,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 67,
+          "text": "no",
+          "startTimeSeconds": 1229.712,
+          "endTimeSeconds": 1229.813,
+          "alignmentScore": 0.895,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 68,
+          "text": "interest",
+          "startTimeSeconds": 1229.853,
+          "endTimeSeconds": 1230.196,
+          "alignmentScore": 0.908,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 69,
+          "text": "in",
+          "startTimeSeconds": 1230.256,
+          "endTimeSeconds": 1230.357,
+          "alignmentScore": 0.748,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 70,
+          "text": "where",
+          "startTimeSeconds": 1230.418,
+          "endTimeSeconds": 1230.599,
+          "alignmentScore": 0.844,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 71,
+          "text": "he",
+          "startTimeSeconds": 1230.619,
+          "endTimeSeconds": 1230.7,
+          "alignmentScore": 0.982,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 72,
+          "text": "is",
+          "startTimeSeconds": 1230.8,
+          "endTimeSeconds": 1230.901,
+          "alignmentScore": 0.86,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 73,
+          "text": "or",
+          "startTimeSeconds": 1230.982,
+          "endTimeSeconds": 1231.062,
+          "alignmentScore": 0.676,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 74,
+          "text": "what",
+          "startTimeSeconds": 1231.123,
+          "endTimeSeconds": 1231.243,
+          "alignmentScore": 0.898,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 75,
+          "text": "he's",
+          "startTimeSeconds": 1231.284,
+          "endTimeSeconds": 1231.405,
+          "alignmentScore": 0.835,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 76,
+          "text": "doing.",
+          "startTimeSeconds": 1231.445,
+          "endTimeSeconds": 1231.727,
+          "alignmentScore": 0.911,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        }
+      ],
+      "rejectedWords": [
+        {
+          "word": "there,",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "right?",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "You've",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "years",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "old.",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "off.",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "card",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "I",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "I",
+          "reason": "unscored_or_low_score"
+        }
+      ],
+      "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6223#issuecomment-6338359663"
+    },
+    {
+      "issue": 6224,
+      "episode": 5,
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "window": [
+        1231.9,
+        1260.22
+      ],
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "configFingerprint": "206565d5adb370c9964ddae7b23d087020dd1cdf36e405437684919909426387",
+      "candidateWordEstimate": 74,
+      "skippedCues": [
+        {
+          "start": 1229.37,
+          "end": 1232.15,
+          "reason": "partial_window_cue"
+        },
+        {
+          "start": 1259.92,
+          "end": 1262.39,
+          "reason": "partial_window_cue"
+        }
+      ],
+      "skippedCueTokensWithinCandidateEstimate": 0,
+      "acceptedWordCount": 57,
+      "rejectedWordCount": 17,
+      "confidenceDistribution": {
+        "atLeast085": 20,
+        "between065And084": 23,
+        "between045And064": 14
+      },
+      "acceptedWordClocks": [
+        {
+          "wordIndexWithinAccepted": 0,
+          "text": "I",
+          "startTimeSeconds": 1232.23,
+          "endTimeSeconds": 1232.331,
+          "alignmentScore": 0.799,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 1,
+          "text": "remember",
+          "startTimeSeconds": 1233.495,
+          "endTimeSeconds": 1233.816,
+          "alignmentScore": 0.797,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 2,
+          "text": "what",
+          "startTimeSeconds": 1233.836,
+          "endTimeSeconds": 1233.936,
+          "alignmentScore": 0.883,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 3,
+          "text": "he",
+          "startTimeSeconds": 1233.956,
+          "endTimeSeconds": 1233.996,
+          "alignmentScore": 0.992,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 4,
+          "text": "looks",
+          "startTimeSeconds": 1234.037,
+          "endTimeSeconds": 1234.217,
+          "alignmentScore": 0.851,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 5,
+          "text": "like.",
+          "startTimeSeconds": 1234.257,
+          "endTimeSeconds": 1234.418,
+          "alignmentScore": 0.955,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 6,
+          "text": "Though",
+          "startTimeSeconds": 1235.832,
+          "endTimeSeconds": 1236.012,
+          "alignmentScore": 0.909,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 7,
+          "text": "the",
+          "startTimeSeconds": 1236.153,
+          "endTimeSeconds": 1236.254,
+          "alignmentScore": 0.665,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 8,
+          "text": "idea",
+          "startTimeSeconds": 1236.515,
+          "endTimeSeconds": 1236.676,
+          "alignmentScore": 0.601,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 9,
+          "text": "what",
+          "startTimeSeconds": 1236.897,
+          "endTimeSeconds": 1237.017,
+          "alignmentScore": 0.571,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 10,
+          "text": "Tsumiki's",
+          "startTimeSeconds": 1238.813,
+          "endTimeSeconds": 1239.356,
+          "alignmentScore": 0.69,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 11,
+          "text": "mother",
+          "startTimeSeconds": 1239.377,
+          "endTimeSeconds": 1239.578,
+          "alignmentScore": 0.957,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 12,
+          "text": "hasn't",
+          "startTimeSeconds": 1239.618,
+          "endTimeSeconds": 1239.86,
+          "alignmentScore": 0.609,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 13,
+          "text": "come",
+          "startTimeSeconds": 1239.9,
+          "endTimeSeconds": 1240.041,
+          "alignmentScore": 0.809,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 14,
+          "text": "home",
+          "startTimeSeconds": 1240.081,
+          "endTimeSeconds": 1240.202,
+          "alignmentScore": 0.865,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 15,
+          "text": "for",
+          "startTimeSeconds": 1240.262,
+          "endTimeSeconds": 1240.383,
+          "alignmentScore": 0.889,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 16,
+          "text": "a",
+          "startTimeSeconds": 1240.403,
+          "endTimeSeconds": 1240.443,
+          "alignmentScore": 0.709,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 17,
+          "text": "while",
+          "startTimeSeconds": 1240.484,
+          "endTimeSeconds": 1240.685,
+          "alignmentScore": 0.903,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 18,
+          "text": "now,",
+          "startTimeSeconds": 1240.725,
+          "endTimeSeconds": 1240.926,
+          "alignmentScore": 0.69,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 19,
+          "text": "either.",
+          "startTimeSeconds": 1241.007,
+          "endTimeSeconds": 1241.188,
+          "alignmentScore": 0.707,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 20,
+          "text": "Ah,",
+          "startTimeSeconds": 1242.156,
+          "endTimeSeconds": 1242.418,
+          "alignmentScore": 0.561,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 21,
+          "text": "Megumi's",
+          "startTimeSeconds": 1242.458,
+          "endTimeSeconds": 1242.922,
+          "alignmentScore": 0.572,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 22,
+          "text": "home!",
+          "startTimeSeconds": 1242.983,
+          "endTimeSeconds": 1243.285,
+          "alignmentScore": 0.783,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 23,
+          "text": "That",
+          "startTimeSeconds": 1244.835,
+          "endTimeSeconds": 1244.996,
+          "alignmentScore": 0.623,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 24,
+          "text": "means",
+          "startTimeSeconds": 1245.016,
+          "endTimeSeconds": 1245.198,
+          "alignmentScore": 0.833,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 25,
+          "text": "they're",
+          "startTimeSeconds": 1245.238,
+          "endTimeSeconds": 1245.42,
+          "alignmentScore": 0.633,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 26,
+          "text": "finished",
+          "startTimeSeconds": 1245.46,
+          "endTimeSeconds": 1245.743,
+          "alignmentScore": 0.808,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 27,
+          "text": "with",
+          "startTimeSeconds": 1245.763,
+          "endTimeSeconds": 1245.904,
+          "alignmentScore": 0.848,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 28,
+          "text": "us,",
+          "startTimeSeconds": 1246.005,
+          "endTimeSeconds": 1246.106,
+          "alignmentScore": 0.976,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 29,
+          "text": "and",
+          "startTimeSeconds": 1246.852,
+          "endTimeSeconds": 1246.953,
+          "alignmentScore": 0.858,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 30,
+          "text": "they're",
+          "startTimeSeconds": 1246.973,
+          "endTimeSeconds": 1247.155,
+          "alignmentScore": 0.58,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 31,
+          "text": "off",
+          "startTimeSeconds": 1247.215,
+          "endTimeSeconds": 1247.336,
+          "alignmentScore": 0.801,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 32,
+          "text": "enjoying",
+          "startTimeSeconds": 1247.376,
+          "endTimeSeconds": 1247.82,
+          "alignmentScore": 0.661,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 33,
+          "text": "themselves",
+          "startTimeSeconds": 1247.84,
+          "endTimeSeconds": 1248.284,
+          "alignmentScore": 0.611,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 34,
+          "text": "elsewhere,",
+          "startTimeSeconds": 1248.324,
+          "endTimeSeconds": 1248.707,
+          "alignmentScore": 0.71,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 35,
+          "text": "Are",
+          "startTimeSeconds": 1251.79,
+          "endTimeSeconds": 1251.871,
+          "alignmentScore": 0.66,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 36,
+          "text": "you",
+          "startTimeSeconds": 1251.911,
+          "endTimeSeconds": 1252.032,
+          "alignmentScore": 0.622,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 37,
+          "text": "really",
+          "startTimeSeconds": 1252.073,
+          "endTimeSeconds": 1252.294,
+          "alignmentScore": 0.812,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 38,
+          "text": "a",
+          "startTimeSeconds": 1252.334,
+          "endTimeSeconds": 1252.355,
+          "alignmentScore": 0.979,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 39,
+          "text": "first",
+          "startTimeSeconds": 1252.455,
+          "endTimeSeconds": 1252.737,
+          "alignmentScore": 0.893,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 40,
+          "text": "grader?",
+          "startTimeSeconds": 1252.758,
+          "endTimeSeconds": 1253.02,
+          "alignmentScore": 0.608,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 41,
+          "text": "Well,",
+          "startTimeSeconds": 1253.761,
+          "endTimeSeconds": 1253.962,
+          "alignmentScore": 0.609,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 42,
+          "text": "whatever.",
+          "startTimeSeconds": 1254.224,
+          "endTimeSeconds": 1254.728,
+          "alignmentScore": 0.932,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 43,
+          "text": "If",
+          "startTimeSeconds": 1255.473,
+          "endTimeSeconds": 1255.533,
+          "alignmentScore": 0.75,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 44,
+          "text": "you",
+          "startTimeSeconds": 1255.554,
+          "endTimeSeconds": 1255.614,
+          "alignmentScore": 0.598,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 45,
+          "text": "ever",
+          "startTimeSeconds": 1255.654,
+          "endTimeSeconds": 1255.775,
+          "alignmentScore": 0.807,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 46,
+          "text": "want",
+          "startTimeSeconds": 1255.815,
+          "endTimeSeconds": 1255.956,
+          "alignmentScore": 0.822,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 47,
+          "text": "to",
+          "startTimeSeconds": 1255.996,
+          "endTimeSeconds": 1256.057,
+          "alignmentScore": 0.793,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 48,
+          "text": "know",
+          "startTimeSeconds": 1256.077,
+          "endTimeSeconds": 1256.238,
+          "alignmentScore": 0.82,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 49,
+          "text": "about",
+          "startTimeSeconds": 1256.278,
+          "endTimeSeconds": 1256.439,
+          "alignmentScore": 0.921,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 50,
+          "text": "your",
+          "startTimeSeconds": 1256.459,
+          "endTimeSeconds": 1256.58,
+          "alignmentScore": 0.755,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 51,
+          "text": "father,",
+          "startTimeSeconds": 1256.62,
+          "endTimeSeconds": 1256.902,
+          "alignmentScore": 0.86,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 52,
+          "text": "you",
+          "startTimeSeconds": 1257.043,
+          "endTimeSeconds": 1257.144,
+          "alignmentScore": 0.904,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 53,
+          "text": "can",
+          "startTimeSeconds": 1257.164,
+          "endTimeSeconds": 1257.285,
+          "alignmentScore": 0.906,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 54,
+          "text": "ask",
+          "startTimeSeconds": 1257.365,
+          "endTimeSeconds": 1257.526,
+          "alignmentScore": 0.87,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 55,
+          "text": "me.",
+          "startTimeSeconds": 1257.567,
+          "endTimeSeconds": 1257.667,
+          "alignmentScore": 0.953,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 56,
+          "text": "Hup.",
+          "startTimeSeconds": 1258.532,
+          "endTimeSeconds": 1258.693,
+          "alignmentScore": 0.509,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        }
+      ],
+      "rejectedWords": [
+        {
+          "word": "haven't",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "even",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "seen",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "him",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "in",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "years,",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "so",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "I",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "don't",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "I",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "get",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "general",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "from",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "you",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "just",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "said.",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "right?",
+          "reason": "unscored_or_low_score"
+        }
+      ],
+      "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6224#issuecomment-6338385250"
+    },
+    {
+      "issue": 6226,
+      "episode": 5,
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "window": [
+        1259.67,
+        1286.05
+      ],
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "configFingerprint": "206565d5adb370c9964ddae7b23d087020dd1cdf36e405437684919909426387",
+      "candidateWordEstimate": 68,
+      "skippedCues": [
+        {
+          "start": 1258.11,
+          "end": 1259.92,
+          "reason": "partial_window_cue"
+        }
+      ],
+      "skippedCueTokensWithinCandidateEstimate": 0,
+      "acceptedWordCount": 52,
+      "rejectedWordCount": 16,
+      "confidenceDistribution": {
+        "atLeast085": 25,
+        "between065And084": 21,
+        "between045And064": 6
+      },
+      "acceptedWordClocks": [
+        {
+          "wordIndexWithinAccepted": 0,
+          "text": "I",
+          "startTimeSeconds": 1260.422,
+          "endTimeSeconds": 1260.482,
+          "alignmentScore": 0.951,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 1,
+          "text": "think",
+          "startTimeSeconds": 1260.502,
+          "endTimeSeconds": 1260.663,
+          "alignmentScore": 0.801,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 2,
+          "text": "it'll",
+          "startTimeSeconds": 1260.683,
+          "endTimeSeconds": 1260.864,
+          "alignmentScore": 0.973,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 3,
+          "text": "be",
+          "startTimeSeconds": 1260.884,
+          "endTimeSeconds": 1260.924,
+          "alignmentScore": 1,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 4,
+          "text": "pretty",
+          "startTimeSeconds": 1260.964,
+          "endTimeSeconds": 1261.185,
+          "alignmentScore": 0.903,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 5,
+          "text": "interesting",
+          "startTimeSeconds": 1261.245,
+          "endTimeSeconds": 1261.627,
+          "alignmentScore": 0.871,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 6,
+          "text": "to",
+          "startTimeSeconds": 1261.667,
+          "endTimeSeconds": 1261.727,
+          "alignmentScore": 0.98,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 7,
+          "text": "hear.",
+          "startTimeSeconds": 1261.767,
+          "endTimeSeconds": 1262.008,
+          "alignmentScore": 0.854,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 8,
+          "text": "Now,",
+          "startTimeSeconds": 1262.795,
+          "endTimeSeconds": 1263.017,
+          "alignmentScore": 0.967,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 9,
+          "text": "to",
+          "startTimeSeconds": 1263.098,
+          "endTimeSeconds": 1263.179,
+          "alignmentScore": 0.981,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 10,
+          "text": "the",
+          "startTimeSeconds": 1263.22,
+          "endTimeSeconds": 1263.301,
+          "alignmentScore": 0.836,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 11,
+          "text": "main",
+          "startTimeSeconds": 1263.341,
+          "endTimeSeconds": 1263.543,
+          "alignmentScore": 0.835,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 12,
+          "text": "point.",
+          "startTimeSeconds": 1263.584,
+          "endTimeSeconds": 1263.827,
+          "alignmentScore": 0.886,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 13,
+          "text": "What",
+          "startTimeSeconds": 1264.372,
+          "endTimeSeconds": 1264.492,
+          "alignmentScore": 0.874,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 14,
+          "text": "do",
+          "startTimeSeconds": 1264.512,
+          "endTimeSeconds": 1264.613,
+          "alignmentScore": 0.714,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 15,
+          "text": "you",
+          "startTimeSeconds": 1264.653,
+          "endTimeSeconds": 1264.814,
+          "alignmentScore": 0.641,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 16,
+          "text": "want",
+          "startTimeSeconds": 1264.875,
+          "endTimeSeconds": 1265.036,
+          "alignmentScore": 0.669,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 17,
+          "text": "to",
+          "startTimeSeconds": 1265.076,
+          "endTimeSeconds": 1265.156,
+          "alignmentScore": 0.791,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 18,
+          "text": "do?",
+          "startTimeSeconds": 1265.197,
+          "endTimeSeconds": 1265.378,
+          "alignmentScore": 0.961,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 19,
+          "text": "you",
+          "startTimeSeconds": 1266.142,
+          "endTimeSeconds": 1266.283,
+          "alignmentScore": 0.916,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 20,
+          "text": "want",
+          "startTimeSeconds": 1266.323,
+          "endTimeSeconds": 1266.524,
+          "alignmentScore": 0.822,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 21,
+          "text": "to",
+          "startTimeSeconds": 1266.545,
+          "endTimeSeconds": 1266.605,
+          "alignmentScore": 0.75,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 22,
+          "text": "go",
+          "startTimeSeconds": 1266.645,
+          "endTimeSeconds": 1266.766,
+          "alignmentScore": 0.84,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 23,
+          "text": "to",
+          "startTimeSeconds": 1266.806,
+          "endTimeSeconds": 1266.866,
+          "alignmentScore": 0.747,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 24,
+          "text": "the",
+          "startTimeSeconds": 1266.907,
+          "endTimeSeconds": 1266.967,
+          "alignmentScore": 0.995,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 25,
+          "text": "Zen'in",
+          "startTimeSeconds": 1267.027,
+          "endTimeSeconds": 1267.289,
+          "alignmentScore": 0.759,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 26,
+          "text": "What",
+          "startTimeSeconds": 1268.431,
+          "endTimeSeconds": 1268.755,
+          "alignmentScore": 0.509,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 27,
+          "text": "to",
+          "startTimeSeconds": 1269.342,
+          "endTimeSeconds": 1269.504,
+          "alignmentScore": 0.852,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 28,
+          "text": "go",
+          "startTimeSeconds": 1270.531,
+          "endTimeSeconds": 1270.652,
+          "alignmentScore": 0.497,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 29,
+          "text": "there,",
+          "startTimeSeconds": 1270.672,
+          "endTimeSeconds": 1270.853,
+          "alignmentScore": 0.575,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 30,
+          "text": "be",
+          "startTimeSeconds": 1271.637,
+          "endTimeSeconds": 1271.698,
+          "alignmentScore": 0.899,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 31,
+          "text": "able",
+          "startTimeSeconds": 1271.738,
+          "endTimeSeconds": 1271.879,
+          "alignmentScore": 0.823,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 32,
+          "text": "to",
+          "startTimeSeconds": 1271.919,
+          "endTimeSeconds": 1271.979,
+          "alignmentScore": 0.818,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 33,
+          "text": "find",
+          "startTimeSeconds": 1272.039,
+          "endTimeSeconds": 1272.281,
+          "alignmentScore": 0.712,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 34,
+          "text": "happiness?",
+          "startTimeSeconds": 1272.361,
+          "endTimeSeconds": 1272.783,
+          "alignmentScore": 0.96,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 35,
+          "text": "all",
+          "startTimeSeconds": 1273.145,
+          "endTimeSeconds": 1273.366,
+          "alignmentScore": 0.458,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 36,
+          "text": "that.",
+          "startTimeSeconds": 1273.728,
+          "endTimeSeconds": 1274.03,
+          "alignmentScore": 0.683,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 37,
+          "text": "No.",
+          "startTimeSeconds": 1274.171,
+          "endTimeSeconds": 1274.494,
+          "alignmentScore": 0.949,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 38,
+          "text": "A",
+          "startTimeSeconds": 1275.18,
+          "endTimeSeconds": 1275.241,
+          "alignmentScore": 0.763,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 39,
+          "text": "hundred",
+          "startTimeSeconds": 1275.301,
+          "endTimeSeconds": 1275.563,
+          "alignmentScore": 0.9,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 40,
+          "text": "percent",
+          "startTimeSeconds": 1275.604,
+          "endTimeSeconds": 1275.967,
+          "alignmentScore": 0.947,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 41,
+          "text": "no.",
+          "startTimeSeconds": 1276.007,
+          "endTimeSeconds": 1276.229,
+          "alignmentScore": 0.963,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 42,
+          "text": "I",
+          "startTimeSeconds": 1276.714,
+          "endTimeSeconds": 1276.775,
+          "alignmentScore": 0.671,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 43,
+          "text": "can",
+          "startTimeSeconds": 1276.795,
+          "endTimeSeconds": 1276.957,
+          "alignmentScore": 0.913,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 44,
+          "text": "say",
+          "startTimeSeconds": 1277.018,
+          "endTimeSeconds": 1277.159,
+          "alignmentScore": 0.881,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 45,
+          "text": "that",
+          "startTimeSeconds": 1277.22,
+          "endTimeSeconds": 1277.321,
+          "alignmentScore": 0.873,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 46,
+          "text": "with",
+          "startTimeSeconds": 1277.362,
+          "endTimeSeconds": 1277.483,
+          "alignmentScore": 0.564,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 47,
+          "text": "certainty.",
+          "startTimeSeconds": 1277.564,
+          "endTimeSeconds": 1278.029,
+          "alignmentScore": 0.812,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 48,
+          "text": "Okay!",
+          "startTimeSeconds": 1281.661,
+          "endTimeSeconds": 1282.346,
+          "alignmentScore": 0.846,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 49,
+          "text": "Leave",
+          "startTimeSeconds": 1284.001,
+          "endTimeSeconds": 1284.182,
+          "alignmentScore": 0.723,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 50,
+          "text": "the",
+          "startTimeSeconds": 1284.222,
+          "endTimeSeconds": 1284.302,
+          "alignmentScore": 0.846,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 51,
+          "text": "rest",
+          "startTimeSeconds": 1284.343,
+          "endTimeSeconds": 1284.564,
+          "alignmentScore": 0.927,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        }
+      ],
+      "rejectedWords": [
+        {
+          "word": "on",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "Do",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "clan?",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "will",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "happen",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "Tsumiki?",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "If",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "I",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "will",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "Tsumiki",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "It",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "depends",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "on",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "to",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "me,",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "then.",
+          "reason": "unscored_or_low_score"
+        }
+      ],
+      "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6226#issuecomment-6338436577"
     }
   ],
-  "lastExpandedUTC": "2026-10-22T10:17:43.635Z",
+  "lastExpandedUTC": "2026-10-22T10:24:23.945Z",
   "knownNonTransientWindowFailures": [
     {
       "issue": 6167,
