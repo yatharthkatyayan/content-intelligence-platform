@@ -1157,11 +1157,65 @@
     "note": "CC is a version-specific candidate cross-checked against independently decoded original dub; availability newly established since original first-pass evidence. CC-conditioned forced alignment is not independent text proof."
   },
   "pass1LexicalDraftAdoptions": {
-    "resultCount": 36,
+    "resultCount": 50,
     "classification": "P03_PASS1_DRAFT_EFFECTIVE_WORD_REPAIRS_PENDING_INDEPENDENT_PASS2",
     "method": "Only single indexed original English ASR mishearings with exact downloaded English-dub CC lexical match plus previously identified canonical/contextual evidence; restore spelling/lexeme preserving raw source clock. Exclude ambiguous longer speech and most morphology changes.",
     "source": "existing 44 proposal review, no duplicate full ASR",
     "replacements": [
+      {
+        "wordIndex": 203,
+        "originalRawText": "Hi.",
+        "pass1EffectiveText": "High.",
+        "immutableOriginalWordClock": [
+          158.965,
+          159.205
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 24,
+          "ccCueText": "some courses without any obstacles in Jujutsu High.",
+          "ccCueSeconds": [
+            156.83,
+            159.67
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 207,
+        "originalRawText": "let",
+        "pass1EffectiveText": "lend",
+        "immutableOriginalWordClock": [
+          161.445,
+          161.545
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 25,
+          "ccCueText": "Shoko, could you lend me some lab rats?",
+          "ccCueSeconds": [
+            160.09,
+            162.96
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
       {
         "wordIndex": 214,
         "originalRawText": "Sataru",
@@ -1209,6 +1263,33 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 265,
+        "originalRawText": "he",
+        "pass1EffectiveText": "you",
+        "immutableOriginalWordClock": [
+          185.815,
+          185.895
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 35,
+          "ccCueText": "Did you eat too much somen?",
+          "ccCueSeconds": [
+            185.55,
+            187.29
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 269,
         "originalRawText": "Soman",
         "pass1EffectiveText": "somen",
@@ -1225,6 +1306,33 @@
           "matchedCCLexeme": true,
           "sameSourceGroqAgreementCountWithinGap": 2,
           "existingCanonicalTermRationale": "Somen noodles dish name supported by source context and Groq"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 361,
+        "originalRawText": "Jiu-Jutsu",
+        "pass1EffectiveText": "jujutsu",
+        "immutableOriginalWordClock": [
+          241.54,
+          242.041
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 52,
+          "ccCueText": "\"and still chose to be a jujutsu sorcerer to save others.\"",
+          "ccCueSeconds": [
+            239.44,
+            243.84
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -1353,6 +1461,33 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 672,
+        "originalRawText": "bowing.",
+        "pass1EffectiveText": "pouting.",
+        "immutableOriginalWordClock": [
+          412.986,
+          413.386
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 102,
+          "ccCueText": "She's pouting...",
+          "ccCueSeconds": [
+            412.51,
+            413.47
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 832,
         "originalRawText": "Zenon.",
         "pass1EffectiveText": "Zen'in.",
@@ -1372,6 +1507,33 @@
             472.4
           ],
           "sameSourceDecoderTermRationale": "Zenin clan; original family name and character context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 979,
+        "originalRawText": "And",
+        "pass1EffectiveText": "Did",
+        "immutableOriginalWordClock": [
+          523.589,
+          523.689
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 141,
+          "ccCueText": "Did you know?",
+          "ccCueSeconds": [
+            522.88,
+            524.04
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -1552,6 +1714,33 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 1107,
+        "originalRawText": "It",
+        "pass1EffectiveText": "You",
+        "immutableOriginalWordClock": [
+          581.144,
+          581.204
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 160,
+          "ccCueText": "You would be forcing them to evolve using fear and danger,",
+          "ccCueSeconds": [
+            580.5,
+            585.55
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 1150,
         "originalRawText": "Jujutsu's",
         "pass1EffectiveText": "jujutsu",
@@ -1594,6 +1783,33 @@
           "matchedCCLexeme": true,
           "sameSourceGroqAgreementCountWithinGap": 1,
           "existingCanonicalTermRationale": "Canonical Jujutsu world term; singular/plural must be checked in phrase"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1213,
+        "originalRawText": "this",
+        "pass1EffectiveText": "the",
+        "immutableOriginalWordClock": [
+          624.279,
+          624.419
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 173,
+          "ccCueText": "My vision for what lies at the end of the marathon game",
+          "ccCueSeconds": [
+            622.89,
+            625.47
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -1669,6 +1885,33 @@
             742.21
           ],
           "sameSourceDecoderTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1551,
+        "originalRawText": "that's",
+        "pass1EffectiveText": "It's",
+        "immutableOriginalWordClock": [
+          808.473,
+          808.633
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 223,
+          "ccCueText": "It's up to you to choose which part...",
+          "ccCueSeconds": [
+            807.87,
+            810.16
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -1875,6 +2118,33 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 2034,
+        "originalRawText": "the",
+        "pass1EffectiveText": "their",
+        "immutableOriginalWordClock": [
+          1104.723,
+          1104.863
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 302,
+          "ccCueText": "It's a different group, but their roots are the same.",
+          "ccCueSeconds": [
+            1103.07,
+            1105.9
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 2179,
         "originalRawText": "Megami",
         "pass1EffectiveText": "Megumi",
@@ -1891,6 +2161,33 @@
           "matchedCCLexeme": true,
           "sameSourceGroqAgreementCountWithinGap": 1,
           "existingCanonicalTermRationale": "Megumi Fushiguro; source-specific character and Groq corroboration"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2199,
+        "originalRawText": "as",
+        "pass1EffectiveText": "is",
+        "immutableOriginalWordClock": [
+          1186.637,
+          1186.758
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 331,
+          "ccCueText": "You look just like him, is all.",
+          "ccCueSeconds": [
+            1184.88,
+            1187.29
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -1943,6 +2240,33 @@
             1195.54
           ],
           "sameSourceDecoderTermRationale": "Zenin clan; original family name and character context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2225,
+        "originalRawText": "that",
+        "pass1EffectiveText": "they",
+        "immutableOriginalWordClock": [
+          1196.766,
+          1196.866
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 335,
+          "ccCueText": "but they're such scumbags they make even me sick,",
+          "ccCueSeconds": [
+            1195.54,
+            1197.71
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -2028,6 +2352,33 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 2349,
+        "originalRawText": "didn't",
+        "pass1EffectiveText": "don't",
+        "immutableOriginalWordClock": [
+          1233.285,
+          1233.425
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 349,
+          "ccCueText": "I haven't even seen him in years, so I don't remember what he looks like.",
+          "ccCueSeconds": [
+            1232.15,
+            1235.04
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 2445,
         "originalRawText": "Zenon",
         "pass1EffectiveText": "Zen'in",
@@ -2052,9 +2403,36 @@
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2481,
+        "originalRawText": "of",
+        "pass1EffectiveText": "to",
+        "immutableOriginalWordClock": [
+          1284.626,
+          1284.666
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 368,
+          "ccCueText": "Leave the rest to me, then.",
+          "ccCueSeconds": [
+            1283.84,
+            1285.75
+          ],
+          "cachedSameOriginalEnglishDubGroqAgreementTokenCount": 1,
+          "method": "single raw index, single source CC token, prior original-dub Groq lexical agreement in difference audit"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
       }
     ],
-    "note": "Working source-fingerprinted lexical edits only; full original 0..2646 correction-integrated Pass1/Pass2, missing actual actor words and Spring READY not yet completed."
+    "note": "Working original-dub+same-version CC lexical repairs; 0..2646 full Pass1/independent Pass2, missed actual dialogue, Spring READY remain UNFINISHED."
   },
   "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json"
 }
