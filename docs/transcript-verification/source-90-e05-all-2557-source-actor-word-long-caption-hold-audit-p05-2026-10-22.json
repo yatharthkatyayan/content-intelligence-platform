@@ -1,0 +1,176 @@
+{
+  "schema": "SOURCE90_E05_P05_FIVE_LONG_SOURCE_ACTOR_WORD_NATIVE_CAPTION_HOLD_AUDIT_V1",
+  "date": "2026-10-22",
+  "sourceContentId": 90,
+  "originalSourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+  "springP03R2AcceptedFingerprint": "64e6326900d60bf818b1e1567ca1a94eefed32dc0ce7eed70ce1a90580721717",
+  "sourceActorMasterFile": "docs/transcript-verification/source-90-e05-p03-r2-accepted-2557-effective-actor-word-native-caption-master-2026-10-22.json",
+  "sourceActorMasterBlobSha": "823f6414690bbbbf8c486d595df42a7449edad5c",
+  "selectedH01H03StageFile": "docs/transcript-verification/source-90-e05-h01-h03-spring-r2-verified-695-native-actor-caption-stage-no-render-2026-10-22.json",
+  "selectedStageBlobSha": "c68f384dd199b3bb89461f1ab31c522405b6edf4",
+  "originalDubGroqIssue": 5958,
+  "localSourceMediumIssue": 6348,
+  "sourceOriginalWordCount": 2557,
+  "nativeIndexedWordsAudited": 2547,
+  "thresholdSecondsStrictGreaterThan": 1,
+  "numberLongNativeIndexedWords": 5,
+  "noRender": true,
+  "lexicalAndRawWordClockInvariant": "Never edit accepted Spring P03 actor text, source word index or immutable original WhisperX timestamp; any correction must be in a named independent P05 caption-only overlay, tied to original audio and source hash.",
+  "severity": "FIVE_SOURCE_NATIVE_WORDCLOCK_CANDIDATES_WITH_LONG_OR_MISPLACED_HOLDS; ONE_DUAL_AUDIO_STRONG_ISSUE; OTHERS_PENDING_PHONETIC_PASS",
+  "wordClockReviewRows": [
+    {
+      "sourceOriginalIndex": 1230,
+      "springAcceptedActorWord": "feel.",
+      "existingImmutableNativeWordClockSeconds": [
+        630.424,
+        631.825
+      ],
+      "originalRawIntervalSeconds": 1.401,
+      "additionalSourceOriginalAudioWordEvidence": [
+        {
+          "source": "SAME_SOURCE_ENGLISH_DUB_GROQ_WORD",
+          "issue": 5958,
+          "text": "feel.",
+          "seconds": [
+            630.279,
+            630.719
+          ],
+          "confidence": "MODEL_UNREPORTED"
+        }
+      ],
+      "inSelectedEpisode5PreparedHighlight": [
+        "H03"
+      ],
+      "reviewClassification": "PROBABLE_UNNATURAL_CAPTION_HOLD_GROQ_SOURCE_ONLY_MEDIUM_PENDING_6349",
+      "sourceMasterClockImmutable": true,
+      "noDownloadedCcClockImported": true,
+      "sourceNativeWordClockOverrideApproved": false
+    },
+    {
+      "sourceOriginalIndex": 1528,
+      "springAcceptedActorWord": "little",
+      "existingImmutableNativeWordClockSeconds": [
+        795.603,
+        796.964
+      ],
+      "originalRawIntervalSeconds": 1.361,
+      "additionalSourceOriginalAudioWordEvidence": [
+        {
+          "source": "SAME_SOURCE_ENGLISH_DUB_GROQ_WORD",
+          "issue": 5958,
+          "text": "little",
+          "seconds": [
+            794.53,
+            794.79
+          ],
+          "confidence": "MODEL_UNREPORTED"
+        }
+      ],
+      "inSelectedEpisode5PreparedHighlight": [],
+      "reviewClassification": "ACTOR_OVERLAP_VILLAGER_SPEECH_SOURCE_ASR_CLOCK_CONFLICT_GROQ_ONLY",
+      "sourceMasterClockImmutable": true,
+      "noDownloadedCcClockImported": true,
+      "sourceNativeWordClockOverrideApproved": false
+    },
+    {
+      "sourceOriginalIndex": 1568,
+      "springAcceptedActorWord": "second?",
+      "existingImmutableNativeWordClockSeconds": [
+        813.977,
+        815.298
+      ],
+      "originalRawIntervalSeconds": 1.321,
+      "additionalSourceOriginalAudioWordEvidence": [
+        {
+          "source": "SAME_SOURCE_ENGLISH_DUB_GROQ_WORD",
+          "issue": 5958,
+          "text": "second?",
+          "seconds": [
+            813.95,
+            814.43
+          ],
+          "confidence": "MODEL_UNREPORTED"
+        }
+      ],
+      "inSelectedEpisode5PreparedHighlight": [],
+      "reviewClassification": "PROBABLE_UNNATURAL_CAPTION_HOLD_GROQ_SOURCE_ONLY",
+      "sourceMasterClockImmutable": true,
+      "noDownloadedCcClockImported": true,
+      "sourceNativeWordClockOverrideApproved": false
+    },
+    {
+      "sourceOriginalIndex": 2376,
+      "springAcceptedActorWord": "Megumi's",
+      "existingImmutableNativeWordClockSeconds": [
+        1241.228,
+        1242.929
+      ],
+      "originalRawIntervalSeconds": 1.701,
+      "additionalSourceOriginalAudioWordEvidence": [
+        {
+          "source": "SAME_SOURCE_ENGLISH_DUB_GROQ_WORD",
+          "issue": 5958,
+          "text": "Megumi's",
+          "seconds": [
+            1241.89,
+            1242.99
+          ],
+          "confidence": "MODEL_UNREPORTED"
+        }
+      ],
+      "inSelectedEpisode5PreparedHighlight": [
+        "H02"
+      ],
+      "reviewClassification": "ORIGINAL_SOURCE_CLOCK_EARLY_START_GROQ_1241.89_MEDIUM_RETRY_REQUIRED_6347_FAILED_DNS",
+      "sourceMasterClockImmutable": true,
+      "noDownloadedCcClockImported": true,
+      "sourceNativeWordClockOverrideApproved": false
+    },
+    {
+      "sourceOriginalIndex": 2482,
+      "springAcceptedActorWord": "me.",
+      "existingImmutableNativeWordClockSeconds": [
+        1284.706,
+        1286.307
+      ],
+      "originalRawIntervalSeconds": 1.601,
+      "additionalSourceOriginalAudioWordEvidence": [
+        {
+          "source": "SAME_SOURCE_ENGLISH_DUB_GROQ_WORD",
+          "issue": 5958,
+          "text": "me.",
+          "seconds": [
+            1284.79,
+            1285.43
+          ],
+          "confidence": "MODEL_UNREPORTED"
+        },
+        {
+          "source": "ORIGINAL_SOURCE_MEDIA_WORKER_MEDIUM_EN_MODEL",
+          "issue": 6348,
+          "text": "me",
+          "seconds": [
+            1284.694,
+            1284.994
+          ],
+          "confidence": 0.656
+        }
+      ],
+      "inSelectedEpisode5PreparedHighlight": [
+        "H02"
+      ],
+      "reviewClassification": "LONG_HOLD_SHOWN_UNSAFE_BY_INDEPENDENT_MEDIUM_EN_SOURCE_6348_AND_GROQ_5958",
+      "sourceMasterClockImmutable": true,
+      "noDownloadedCcClockImported": true,
+      "sourceNativeWordClockOverrideApproved": false,
+      "p05CandidateNote": "Both original-audio models put spoken `me` at about 1284.7–1285.4s, whereas original WhisperX leaves source caption through 1286.307s; the local medium decoder places exact word 1284.694–1284.994 (.656 score), Groq 1284.79–1285.43. Prefer first obtaining independent small.en phonetic boundary before finalizing a single end timestamp."
+    }
+  ],
+  "unindexedAcceptedVariableActorClocksTrackedSeparately": "docs/transcript-verification/source-90-e05-p03-r2-ten-variable-actor-words-two-model-native-clock-adjudication-2026-10-22.json",
+  "pendingOriginalDubAudioIssues": [
+    6347,
+    6349
+  ],
+  "conclusion": "This closes episode-wide enumeration of all source90 indexed source words >1.0s, not acoustic approval. At least `me.` has confirmed original-index caption overhang; do not imply timed caption master is 100% native-source accurate or render approved.",
+  "approvedP05WordClockOverrides": 0
+}
