@@ -101,6 +101,31 @@ def list_phonk_videos(root: Path) -> dict:
             "folderExists": True, "videoCount": len(files), "files": files}
 
 
+def make_phonk_mix_filtergraph(duration: float) -> str:
+    """Audible normalized phonk bed, mild actor/SFX ducking and peak safety."""
+    # Owner listened to phonk review r1 and found it inaudible. Normalize the
+    # isolated phonk source to -14 LUFS, then place it about 2-4 dB below the
+    # unchanged native bus (roughly -14 LUFS). This is an audible soundtrack,
+    # NOT the old 0.105 / 0.16 gain plus 7:1 near-continuous ducking. Use only
+    # mild attenuation under actors and impacts, with modest action swell.
+    # Original anime audio (dub, SFX and source score) stays at unity gain.
+    # The image, captions, and watermark are copied as H264, not re-rendered.
+    fade_out_start = max(0.0, duration - 2.1)
+    envelope = ("0.76+0.12*max(0,min(1,(t-23)/6))"
+                "*max(0,min(1,(46-t)/6))")
+    return (
+        "[0:a:0]aresample=48000,asetpts=PTS-STARTPTS[native];"
+        "[1:a:0]aresample=48000,asetpts=PTS-STARTPTS,"
+        "highpass=f=45,lowpass=f=12500,"
+        "loudnorm=I=-14:TP=-2:LRA=8,"
+        f"volume='{envelope}':eval=frame,"
+        f"afade=t=in:st=0:d=1,afade=t=out:st={fade_out_start:.3f}:d=2.1[bed];"
+        "[bed][native]sidechaincompress=threshold=0.25:ratio=1.35:"
+        "attack=15:release=300:makeup=1[ducked];"
+        "[native][ducked]amix=inputs=2:duration=first:normalize=0,"
+        "alimiter=limit=0.78:level=0:attack=5:release=70[mix]"
+    )
+
 def render_preview(root: Path, *, audio_video_file_name: str,
                    audio_video_sha256: str, start_seconds: float = 0.0) -> dict:
     """Copy approved H05 video bitstream; re-encode only a newly balanced AAC track."""
@@ -141,28 +166,7 @@ def render_preview(root: Path, *, audio_video_file_name: str,
     if destination.exists() or sidecar.exists():
         raise ValueError("Immutable phonk preview already exists; refusing overwrite")
 
-    # Owner listened to phonk review r1 and found it inaudible. Normalize the
-    # isolated phonk source to -14 LUFS, then place it about 2-4 dB below the
-    # unchanged native bus (roughly -14 LUFS). This is an audible soundtrack,
-    # NOT the old 0.105 / 0.16 gain plus 7:1 near-continuous ducking. Use only
-    # mild attenuation under actors and impacts, with modest action swell.
-    # Original anime audio (dub, SFX and source score) stays at unity gain.
-    # The image, captions, and watermark are copied as H264, not re-rendered.
-    fade_out_start = max(0.0, duration - 2.1)
-    envelope = ("0.76+0.12*max(0,min(1,(t-23)/6))"
-                "*max(0,min(1,(46-t)/6))")
-    filtergraph = (
-        "[0:a:0]aresample=48000,asetpts=PTS-STARTPTS[native];"
-        "[1:a:0]aresample=48000,asetpts=PTS-STARTPTS,"
-        "highpass=f=45,lowpass=f=12500,"
-        "loudnorm=I=-14:TP=-2:LRA=8,"
-        f"volume='{envelope}':eval=frame,"
-        f"afade=t=in:st=0:d=1,afade=t=out:st={fade_out_start:.3f}:d=2.1[bed];"
-        "[bed][native]sidechaincompress=threshold=0.25:ratio=1.35:"
-        "attack=15:release=300:makeup=1[ducked];"
-        "[native][ducked]amix=inputs=2:duration=first:normalize=0,"
-        "alimiter=limit=0.78:level=0:attack=5:release=70[mix]"
-    )
+    filtergraph = make_phonk_mix_filtergraph(duration)
     handle, filename = tempfile.mkstemp(prefix=".h05-phonk-", suffix=".mp4", dir=videos)
     os.close(handle)
     temp = Path(filename)
