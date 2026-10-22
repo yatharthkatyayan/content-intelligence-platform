@@ -25,14 +25,14 @@
       "note": "Overlapping and skipped partial cues; not unique/approved"
     },
     "episode5": {
-      "completedWindows": 24,
-      "scoredAlignmentTokens": 995,
-      "rejectedTokens": 330,
-      "scoreAtLeast085": 455,
-      "score065To084": 383,
-      "score045To064": 157,
+      "completedWindows": 25,
+      "scoredAlignmentTokens": 1006,
+      "rejectedTokens": 337,
+      "scoreAtLeast085": 459,
+      "score065To084": 387,
+      "score045To064": 160,
       "skippedPartialWindowCues": 20,
-      "note": "Overlapping and skipped partial cues; not unique/approved"
+      "note": "Overlap and excluded partial cues; not unique or approved."
     }
   },
   "infrastructureFailedOriginalIssues": [
@@ -45,7 +45,7 @@
     6237,
     6238
   ],
-  "pendingOriginalAlignmentIssueCountAsOfSnapshot": 23,
+  "pendingOriginalAlignmentIssueCountAsOfSnapshot": 22,
   "reviewFlags": [
     {
       "episode": 5,
@@ -23215,9 +23215,153 @@
         }
       ],
       "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6203#issuecomment-6338001449"
+    },
+    {
+      "issue": 6204,
+      "episode": 5,
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "window": [
+        762.98,
+        773.51
+      ],
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "configFingerprint": "206565d5adb370c9964ddae7b23d087020dd1cdf36e405437684919909426387",
+      "candidateWordEstimate": 18,
+      "skippedCues": [],
+      "skippedCueTokensWithinCandidateEstimate": 0,
+      "acceptedWordCount": 11,
+      "rejectedWordCount": 7,
+      "confidenceDistribution": {
+        "atLeast085": 4,
+        "between065And084": 4,
+        "between045And064": 3
+      },
+      "acceptedWordClocks": [
+        {
+          "wordIndexWithinAccepted": 0,
+          "text": "What",
+          "startTimeSeconds": 763.693,
+          "endTimeSeconds": 763.834,
+          "alignmentScore": 0.902,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 1,
+          "text": "is",
+          "startTimeSeconds": 763.895,
+          "endTimeSeconds": 763.955,
+          "alignmentScore": 0.752,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 2,
+          "text": "this?",
+          "startTimeSeconds": 764.015,
+          "endTimeSeconds": 764.277,
+          "alignmentScore": 0.936,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 3,
+          "text": "What,",
+          "startTimeSeconds": 765.143,
+          "endTimeSeconds": 765.485,
+          "alignmentScore": 0.496,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 4,
+          "text": "ask?",
+          "startTimeSeconds": 765.947,
+          "endTimeSeconds": 766.108,
+          "alignmentScore": 0.676,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 5,
+          "text": "These",
+          "startTimeSeconds": 766.491,
+          "endTimeSeconds": 766.893,
+          "alignmentScore": 0.57,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 6,
+          "text": "for",
+          "startTimeSeconds": 767.739,
+          "endTimeSeconds": 767.86,
+          "alignmentScore": 0.764,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 7,
+          "text": "the",
+          "startTimeSeconds": 767.88,
+          "endTimeSeconds": 767.96,
+          "alignmentScore": 0.816,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 8,
+          "text": "incidents,",
+          "startTimeSeconds": 768.363,
+          "endTimeSeconds": 768.766,
+          "alignmentScore": 0.551,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 9,
+          "text": "No,",
+          "startTimeSeconds": 772.436,
+          "endTimeSeconds": 772.68,
+          "alignmentScore": 0.885,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        },
+        {
+          "wordIndexWithinAccepted": 10,
+          "text": "not.",
+          "startTimeSeconds": 772.945,
+          "endTimeSeconds": 773.19,
+          "alignmentScore": 0.928,
+          "classification": "ACOUSTIC_ALIGNMENT_CANDIDATE_NOT_LEXICALLY_APPROVED"
+        }
+      ],
+      "rejectedWords": [
+        {
+          "word": "you",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "two",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "are",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "responsible",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "latest",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "right?",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "they're",
+          "reason": "unscored_or_low_score"
+        }
+      ],
+      "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6204#issuecomment-6338033036"
     }
   ],
-  "lastExpandedUTC": "2026-10-22T10:00:29.957Z",
+  "lastExpandedUTC": "2026-10-22T10:02:10.136Z",
   "knownNonTransientWindowFailures": [
     {
       "issue": 6167,
