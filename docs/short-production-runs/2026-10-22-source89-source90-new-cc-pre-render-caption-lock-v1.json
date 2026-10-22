@@ -1681,7 +1681,11 @@
         "bothLongLowConfidenceWordDurationSeconds": 1.286,
         "disposition": "RETAIN_NATIVE_CLOCKS_P05_PHONEME_ONSET_UNRESOLVED_NO_CC_INTERPOLATION"
       },
-      "sourceWordAudioAndCaptionQaComplete": false
+      "sourceWordAudioAndCaptionQaComplete": false,
+      "indexedSourceActorLexemesExactMatchPreviouslyAcceptedP03Submission": 414,
+      "indexedSourceActorLexicalMismatchesWithAcceptedP03": 0,
+      "acceptedP03EvidenceFile": "docs/transcript-verification/source-89-final-verification-submission-2026-10-21.json",
+      "selectedSupplementaryWordLexicalP03DirectIndexNotClaimed": 15
     }
   },
   "source90": {
@@ -1773,7 +1777,22 @@
     "latestSelectedH03P05OriginalDubFeelClockCorrectedStageR3": "docs/transcript-verification/source-90-e05-h03-original-actor-147-word-p05-feel-caption-clock-corrected-stage-r3-2026-10-22.json",
     "latestSelectedH03P05OriginalDubFeelClockCorrectedSourceIndex": 1230,
     "latestSelectedH03P05OriginalDubFeelClockCorrectedCaptionEnd": 630.747,
-    "latestSelectedH03P05OriginalDubFeelClockOldRawEnd": 631.825
+    "latestSelectedH03P05OriginalDubFeelClockOldRawEnd": 631.825,
+    "latestP05AcousticControlOutcomes20261022": {
+      "villageOverlapSmallRetryIssue": 6379,
+      "villageRetryHttpStatus": 200,
+      "villageRetryDecodedOnlyPrimarySpeaker": true,
+      "villageOverlapSpeakerAcousticWordClocksStillOpen": true,
+      "h02LongMegumisProbeIssue": 6380,
+      "h02LongMeProbeIssue": 6381,
+      "h02ProbeResultStateAtWrite": "QUEUED_OR_PROCESSING_NOT_ACOUSTICALLY_ACCEPTED",
+      "h02OriginalDubGroqIssue": 5958,
+      "h02OriginalWordIndexes": [
+        2376,
+        2482
+      ],
+      "h02P03IndexedClocksMustRemainImmutable": true
+    }
   },
   "releaseRules": {
     "preserveOriginalVideos": true,
@@ -1820,7 +1839,7 @@
     "userRequestedNoRender": true,
     "renderAllowed": false
   },
-  "lastCaptionContinuation": "2026-10-22 E05 Spring r3 independently READY #6367/#6369, immutable r3 2555-word episode master and 695-word selected stage; E05 H03 P05 'feel.' approved audio-backed end 630.747 kept as separate immutable overlay; E04 429 positive valid fully PLAY_SOURCE staged source words; E04 You're onset disputed despite 2 low-confidence identical alignments #6360/#6378; P05 overall OPEN; no renders/archives/YouTube.",
+  "lastCaptionContinuation": "2026-10-22 E05 Spring r3 independently READY #6367/#6369, immutable r3 2555-word episode master and 695-word selected stage; E05 H03 P05 'feel.' approved audio-backed end 630.747 kept as separate immutable overlay; E04 429 positive valid fully PLAY_SOURCE staged source words; E04 You're onset disputed despite 2 low-confidence identical alignments #6360/#6378; P05 overall OPEN; no renders/archives/YouTube. E04 selected 414/414 indexed actor lexemes exact Spring P03 accepted (0 mismatches); E05 source-village retry #6379 HTTP200 only primary speaker decoded; H02 audio probes #6380 #6381 open as of update.",
   "latestCaptionContinuation20261022": {
     "scope": "E04 E05 caption-only readiness; NO highlights/render/archives/YouTube",
     "episode4SelectedStaged": {
@@ -1838,6 +1857,8 @@
     "onlyP05Pending": true,
     "workerProbe": "6372 failed during worker restart; healthy stack #6375 and retry #6378 HTTP200 identical medium/small low-confidence 859.006 onset; native 859.976 retained pending phoneme review",
     "renderAllowed": false,
-    "episode5SelectedH03P05ValidatedActorFeelEndOverride": "docs/transcript-verification/source-90-e05-h03-original-actor-147-word-p05-feel-caption-clock-corrected-stage-r3-2026-10-22.json"
+    "episode5SelectedH03P05ValidatedActorFeelEndOverride": "docs/transcript-verification/source-90-e05-h03-original-actor-147-word-p05-feel-caption-clock-corrected-stage-r3-2026-10-22.json",
+    "episode4IndexedCaptionLexicalP03ParityVerified": 414,
+    "episode4IndexedCaptionLexicalP03Mismatches": 0
   }
 }
