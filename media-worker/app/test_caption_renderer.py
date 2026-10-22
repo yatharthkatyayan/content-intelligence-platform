@@ -495,13 +495,22 @@ class CaptionRendererTest(unittest.TestCase):
             )
             self.assertEqual(cues, [original])
             ass = output.read_text(encoding="utf-8")
-            self.assertIn("Style: SourceDialogue,DejaVu Sans,36,", ass)
+            self.assertIn("Style: SourceDialogue,Montserrat ExtraBold,36,", ass)
             self.assertIn(r"\pos(540,562)", ass)
             self.assertIn(r"\fscx95\fscy95", ass)
             self.assertIn(r"\t(0,1750,\fscx106\fscy106)", ass)
             self.assertIn(r"\fad(110,110)", ass)
             self.assertIn(r"\blur0.55", ass)
             self.assertIn("0:00:01.13,0:00:02.88,SourceDialogue", ass)
+
+    def test_amv_v2_font_is_real_montserrat_and_not_a_silent_fallback(self):
+        from app.caption_renderer import (
+            AMV_V2_MONT_FONT_PATH, AMV_V2_MONT_FONT_NAME,
+            _require_amv_v2_montserrat,
+        )
+        self.assertEqual(AMV_V2_MONT_FONT_NAME, "Montserrat ExtraBold")
+        self.assertEqual(AMV_V2_MONT_FONT_PATH.name, "Montserrat-ExtraBold.otf")
+        _require_amv_v2_montserrat()
 
     def test_amv_v2_rejects_non_square_and_invalid_preset(self):
         with tempfile.TemporaryDirectory() as temp_dir:
