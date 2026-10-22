@@ -9062,6 +9062,24 @@ def sendai_recap_series_archive():
 # Source files and the owner-approved Batch One releases are never mutated.
 # Owner-selected Highlight 05 phonk from a local music VIDEO, not the meme audio.
 # Preview-only route: native dub/SFX stay in the approved master, H264 copied.
+# Owner-only native-score quiet-pause cleanup for the ORIGINAL approved H05 r2.
+# Unlike the separately rendered ROOMLOST tests, this NEVER adds phonk music.
+@app.post("/api/v1/media/highlight/h05-original-r2-native-score-quiet-gap-cleanup")
+def render_original_h05_r2_native_quiet_gap_cleanup():
+    from .highlight_h05_native_score_cleanup import run_original_h05_r2_cleanup
+    try:
+        return run_original_h05_r2_cleanup(MEDIA_ROOT)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except (OSError, subprocess.SubprocessError) as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"H05 r2 quiet-gap cleanup failed: {type(error).__name__}",
+        ) from error
+
+
 @app.get("/api/v1/media/highlight/phonk-videos")
 def list_highlight_phonk_videos():
     from .highlight_phonk_preview import list_phonk_videos
