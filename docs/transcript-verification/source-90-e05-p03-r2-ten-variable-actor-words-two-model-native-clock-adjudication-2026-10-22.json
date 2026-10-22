@@ -15,9 +15,10 @@
     6330,
     6331,
     6332,
-    6333
+    6333,
+    6334
   ],
-  "stillPendingIndependentVillageControlIssue": 6334,
+  "stillPendingIndependentVillageControlIssue": 6346,
   "sourceNativeOriginalImmutableIndexClockUnchanged": true,
   "provisionalDubbedCCWordClocksImported": false,
   "renderAllowed": false,
@@ -370,6 +371,58 @@
         417.988
       ],
       "r2StageStatus": "P05_TWO_MODEL_SOURCE_ACOUSTIC_REVIEW_EVIDENCE_RENDER_LOCKED"
+    },
+    {
+      "effectiveOrder": 1483,
+      "sourceOriginalIndex": 1509,
+      "originalAcceptedActorText": "granddaughter",
+      "proposedOriginalSoundtrackClockSeconds": [
+        790.05,
+        790.472
+      ],
+      "audioModelScore": 0.22,
+      "originalActorAudioControlIssue": 6334,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_R2_6328_AND_SAME_ORIGINAL_AUDIO_GROQ_5958_AND_DUB_CC",
+      "sourceAudioModelTranscriptWord": "granddaughter",
+      "confidenceClass": "LOW_ACOUSTIC_SCORE_OVERLAPPING_SPEAKERS",
+      "wordClockState": "P05_ORIGINAL_AUDIO_IN_CONTEXT_CANDIDATE_NOT_FINAL_RENDER_APPROVED",
+      "safestNonSrtAcousticCandidate": [
+        790.05,
+        790.472
+      ],
+      "r2StageStatus": "P05_FINGERPRINTED_NATIVE_AUDIO_CANDIDATE_DOUBLE_CONTEXT_PENDING_AUDITION",
+      "rawOriginalActorIndexEnvelope": [
+        790.065,
+        790.605
+      ],
+      "sourceModelComparison": "Prior small.en #6331 false early onset; independent medium.en #6334 with previous sentence included returns both words inside raw 3-index envelope and after My [789.83,790.01]. Phonetic confidence remains low; preserve same-speaker overlap uncertainty."
+    },
+    {
+      "effectiveOrder": 1484,
+      "sourceOriginalIndex": 1509,
+      "originalAcceptedActorText": "was",
+      "proposedOriginalSoundtrackClockSeconds": [
+        790.492,
+        790.592
+      ],
+      "audioModelScore": 0.352,
+      "originalActorAudioControlIssue": 6334,
+      "audioModel": "medium.en",
+      "actorLexemeEvidence": "SPRING_P03_R2_6328_AND_SAME_ORIGINAL_AUDIO_GROQ_5958_AND_DUB_CC",
+      "sourceAudioModelTranscriptWord": "was",
+      "confidenceClass": "LOW_ACOUSTIC_SCORE_OVERLAPPING_SPEAKERS",
+      "wordClockState": "P05_ORIGINAL_AUDIO_IN_CONTEXT_CANDIDATE_NOT_FINAL_RENDER_APPROVED",
+      "safestNonSrtAcousticCandidate": [
+        790.492,
+        790.592
+      ],
+      "r2StageStatus": "P05_FINGERPRINTED_NATIVE_AUDIO_CANDIDATE_DOUBLE_CONTEXT_PENDING_AUDITION",
+      "rawOriginalActorIndexEnvelope": [
+        790.065,
+        790.605
+      ],
+      "sourceModelComparison": "Prior small.en #6331 false early onset; independent medium.en #6334 with previous sentence included returns both words inside raw 3-index envelope and after My [789.83,790.01]. Phonetic confidence remains low; preserve same-speaker overlap uncertainty."
     }
   ],
   "overlappingVillagersNotClockApproved": [
@@ -414,6 +467,33 @@
   ],
   "remainingMissingActorAudioCandidateCount": 0,
   "remainingUnapprovedNativeWordClocks": 10,
-  "approval": "ALL_TEN_SOURCE_AUDIO_CANDIDATES_REVIEWED_NOT_PER_WORD_READY",
-  "notes": "Two decoders provide temporally consistent source evidence for Jujutsu High School's and Haibara, evidence for Geto-kun but conditioned forced align earlier, and mild disagreement over he/is phrase. Overlapping villager daughter phrase small-en temporal hypothesis conflicts with raw and needs independent phoneme evidence. All are original-audio model hypotheses, not a proven 100% accurate renderer timeline."
+  "approval": "ALL_TEN_SOURCE_ORIGINAL_AUDIO_CLOCK_CANDIDATES_RECOVERED; 8 TWO_MODEL_CORROBORATED, 2 LOW_SCORE_VILLAGE_REVIEW_OPEN; NO_RENDER",
+  "notes": "Two decoders provide temporally consistent source evidence for Jujutsu High School's and Haibara, evidence for Geto-kun but conditioned forced align earlier, and mild disagreement over he/is phrase. Overlapping villager daughter phrase small-en temporal hypothesis conflicts with raw and needs independent phoneme evidence. All are original-audio model hypotheses, not a proven 100% accurate renderer timeline.",
+  "latestLongContextVillageEvidence": {
+    "issue": 6334,
+    "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+    "model": "medium.en",
+    "fullQuote": "terminated the cause of those incidents My granddaughter was nearly killed by two depraved girls as well",
+    "preSpeechMy": [
+      789.83,
+      790.01
+    ],
+    "granddaughter": [
+      790.05,
+      790.472
+    ],
+    "was": [
+      790.492,
+      790.592
+    ],
+    "acousticModelScores": [
+      0.22,
+      0.352
+    ],
+    "originalIndexEnvelope": [
+      790.065,
+      790.605
+    ],
+    "evidenceJudgment": "A source-original long-context model resolves the original-audio onset shift and agrees with immutable actor indexed envelope; confidence is low, speaker overlap is unresolved. Do not auto-publish or silently certify individual clocks."
+  }
 }
