@@ -1157,7 +1157,7 @@
     "note": "CC is a version-specific candidate cross-checked against independently decoded original dub; availability newly established since original first-pass evidence. CC-conditioned forced alignment is not independent text proof."
   },
   "pass1LexicalDraftAdoptions": {
-    "resultCount": 50,
+    "resultCount": 55,
     "classification": "P03_PASS1_DRAFT_EFFECTIVE_WORD_REPAIRS_PENDING_INDEPENDENT_PASS2",
     "method": "Only single indexed original English ASR mishearings with exact downloaded English-dub CC lexical match plus previously identified canonical/contextual evidence; restore spelling/lexeme preserving raw source clock. Exclude ambiguous longer speech and most morphology changes.",
     "source": "existing 44 proposal review, no duplicate full ASR",
@@ -2043,6 +2043,42 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 1773,
+        "originalRawText": "non-sourcerer?",
+        "pass1EffectiveText": "non-sorcerer?",
+        "immutableOriginalWordClock": [
+          964.974,
+          965.755
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "originalDubGroqIssue": 5958,
+          "originalDubTargetedControls": [],
+          "originalSubtitleVariant": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCues": [
+            {
+              "cueIndex": 264,
+              "text": "That's all there is to it."
+            },
+            {
+              "cueIndex": 265,
+              "text": "So you're just going to kill everyone who's not a sorcerer?"
+            },
+            {
+              "cueIndex": 266,
+              "text": "Even your parents?!"
+            }
+          ],
+          "reason": "Original raw actor sentence 'every non-sourcerer?' corroborated by Groq as non-sorcerer, canonical noun spelling; preserve singular."
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 1863,
         "originalRawText": "Sataru,",
         "pass1EffectiveText": "Satoru?",
@@ -2379,6 +2415,74 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 2366,
+        "originalRawText": "Zumiki's",
+        "pass1EffectiveText": "Tsumiki's",
+        "immutableOriginalWordClock": [
+          1238.847,
+          1239.347
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "originalDubGroqIssue": 5958,
+          "originalDubTargetedControls": [],
+          "originalSubtitleVariant": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCues": [
+            {
+              "cueIndex": 350,
+              "text": "Though I get the general idea from what you just said."
+            },
+            {
+              "cueIndex": 351,
+              "text": "Tsumiki's mother hasn't come home for a while now, either."
+            }
+          ],
+          "reason": "English-dub Groq and downloaded CC spell Toji/Megumi's stepsister Tsumiki, original ASR misheard proper name."
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2376,
+        "originalRawText": "Megami's",
+        "pass1EffectiveText": "Megumi's",
+        "immutableOriginalWordClock": [
+          1241.228,
+          1242.929
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "originalDubGroqIssue": 5958,
+          "originalDubTargetedControls": [],
+          "originalSubtitleVariant": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCues": [
+            {
+              "cueIndex": 351,
+              "text": "Tsumiki's mother hasn't come home for a while now, either."
+            },
+            {
+              "cueIndex": 352,
+              "text": "Ah, Megumi's home!"
+            },
+            {
+              "cueIndex": 353,
+              "text": "That means they're finished with us,"
+            }
+          ],
+          "reason": "Actual cue reads 'Ah, Megumi's home!' and same original-dub Groq context; original ASR Megami's is an orthographic misrecognition."
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 2445,
         "originalRawText": "Zenon",
         "pass1EffectiveText": "Zen'in",
@@ -2398,6 +2502,40 @@
             1267.47
           ],
           "sameSourceDecoderTermRationale": "Zenin clan; original family name and character context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2462,
+        "originalRawText": "As",
+        "pass1EffectiveText": "If",
+        "immutableOriginalWordClock": [
+          1273.42,
+          1273.5
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "originalDubGroqIssue": 5958,
+          "originalDubTargetedControls": [
+            5997
+          ],
+          "originalSubtitleVariant": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "nearbyCues": [
+            {
+              "cueIndex": 364,
+              "text": "If I go there, will Tsumiki be able to find happiness? It all depends on that."
+            },
+            {
+              "cueIndex": 365,
+              "text": "No. A hundred percent no."
+            }
+          ],
+          "reason": "Original dub Groq and scoped original CPU #5997 corroborate 'If she can'; fix only conditional prefix, not full CC paraphrase."
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -2430,9 +2568,32 @@
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2503,
+        "originalRawText": "Long",
+        "pass1EffectiveText": "",
+        "immutableOriginalWordClock": [
+          1296.034,
+          1296.134
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "rawWhisperConfidence": 0.088,
+          "originalDubGroqIssue": 5958,
+          "originalDubScopedIssue": 6014,
+          "ccCueText": "Strong enough to keep up with me.",
+          "reason": "Unnaturally duplicated 'Long' between 'Strong' and 'enough' with 0.088 original score, absent from two original-dub ASR/context witnesses."
+        },
+        "pass1Disposition": "DRAFT_NON_SPOKEN_ASR_SUPPRESSION_REQUIRES_PASS2",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
       }
     ],
     "note": "Working original-dub+same-version CC lexical repairs; 0..2646 full Pass1/independent Pass2, missed actual dialogue, Spring READY remain UNFINISHED."
   },
-  "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json"
+  "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json",
+  "latestOwnerContinuation": "2026-10-22: 4 additional original-dub lexemes + 1 low-confidence likely duplicate suppression; no Spring/renderer writes."
 }
