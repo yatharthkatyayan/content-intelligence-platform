@@ -1,0 +1,971 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+  "sourceContentId": 89,
+  "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+  "outputName": "source89-jjk-s02e04-highlight-02-gojo-returns-red-vs-toji-amv-corner-r1-new-cc-caption-prepared-v1.mp4",
+  "imageFramingPolicy": "COVER_CROP",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "channelBrand": true,
+  "sourceDialogueWords": [
+    {
+      "supplementaryTokenId": "source89-h02-original-en-dub-dual-actor-6294-6309-hey",
+      "text": "Hey",
+      "startTimeSeconds": 791.314,
+      "endTimeSeconds": 791.515,
+      "confidence": 0.812,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source89-h02-original-en-dub-dual-actor-6294-6309-there",
+      "text": "there,",
+      "startTimeSeconds": 791.575,
+      "endTimeSeconds": 791.875,
+      "confidence": 0.878,
+      "verified": true
+    },
+    {
+      "wordIndex": 1214,
+      "text": "It's",
+      "startTimeSeconds": 792.354,
+      "endTimeSeconds": 792.474,
+      "confidence": 0.354,
+      "verified": true
+    },
+    {
+      "wordIndex": 1215,
+      "text": "been",
+      "startTimeSeconds": 792.514,
+      "endTimeSeconds": 792.674,
+      "confidence": 0.611,
+      "verified": true
+    },
+    {
+      "wordIndex": 1216,
+      "text": "a",
+      "startTimeSeconds": 792.714,
+      "endTimeSeconds": 792.754,
+      "confidence": 0.827,
+      "verified": true
+    },
+    {
+      "wordIndex": 1217,
+      "text": "while,",
+      "startTimeSeconds": 792.794,
+      "endTimeSeconds": 793.054,
+      "confidence": 0.864,
+      "verified": true
+    },
+    {
+      "wordIndex": 1218,
+      "text": "huh?",
+      "startTimeSeconds": 793.114,
+      "endTimeSeconds": 793.414,
+      "confidence": 0.691,
+      "verified": true
+    },
+    {
+      "wordIndex": 1219,
+      "text": "Are",
+      "startTimeSeconds": 795.315,
+      "endTimeSeconds": 795.395,
+      "confidence": 0.472,
+      "verified": true
+    },
+    {
+      "wordIndex": 1220,
+      "text": "you",
+      "startTimeSeconds": 795.415,
+      "endTimeSeconds": 795.595,
+      "confidence": 0.888,
+      "verified": true
+    },
+    {
+      "wordIndex": 1221,
+      "text": "for",
+      "startTimeSeconds": 795.635,
+      "endTimeSeconds": 795.775,
+      "confidence": 0.824,
+      "verified": true
+    },
+    {
+      "wordIndex": 1222,
+      "text": "real?",
+      "startTimeSeconds": 795.795,
+      "endTimeSeconds": 796.055,
+      "confidence": 0.891,
+      "verified": true
+    },
+    {
+      "wordIndex": 1223,
+      "text": "I'm",
+      "startTimeSeconds": 796.755,
+      "endTimeSeconds": 796.915,
+      "confidence": 0.72,
+      "verified": true
+    },
+    {
+      "wordIndex": 1224,
+      "text": "for",
+      "startTimeSeconds": 796.935,
+      "endTimeSeconds": 797.075,
+      "confidence": 0.589,
+      "verified": true
+    },
+    {
+      "wordIndex": 1225,
+      "text": "real,",
+      "startTimeSeconds": 797.135,
+      "endTimeSeconds": 797.395,
+      "confidence": 0.783,
+      "verified": true
+    },
+    {
+      "wordIndex": 1226,
+      "text": "real.",
+      "startTimeSeconds": 797.455,
+      "endTimeSeconds": 797.735,
+      "confidence": 0.977,
+      "verified": true
+    },
+    {
+      "wordIndex": 1227,
+      "text": "I'm",
+      "startTimeSeconds": 799.256,
+      "endTimeSeconds": 799.376,
+      "confidence": 0.139,
+      "verified": true
+    },
+    {
+      "wordIndex": 1228,
+      "text": "still",
+      "startTimeSeconds": 799.456,
+      "endTimeSeconds": 799.696,
+      "confidence": 0.856,
+      "verified": true
+    },
+    {
+      "wordIndex": 1229,
+      "text": "alive",
+      "startTimeSeconds": 799.756,
+      "endTimeSeconds": 800.076,
+      "confidence": 0.94,
+      "verified": true
+    },
+    {
+      "wordIndex": 1230,
+      "text": "and",
+      "startTimeSeconds": 800.136,
+      "endTimeSeconds": 800.236,
+      "confidence": 0.65,
+      "verified": true
+    },
+    {
+      "wordIndex": 1231,
+      "text": "kicking.",
+      "startTimeSeconds": 800.276,
+      "endTimeSeconds": 800.656,
+      "confidence": 0.904,
+      "verified": true
+    },
+    {
+      "wordIndex": 1322,
+      "text": "But",
+      "startTimeSeconds": 836.988,
+      "endTimeSeconds": 837.108,
+      "confidence": 0.944,
+      "verified": true
+    },
+    {
+      "wordIndex": 1323,
+      "text": "I",
+      "startTimeSeconds": 837.168,
+      "endTimeSeconds": 837.268,
+      "confidence": 0.789,
+      "verified": true
+    },
+    {
+      "wordIndex": 1324,
+      "text": "finally",
+      "startTimeSeconds": 837.408,
+      "endTimeSeconds": 837.809,
+      "confidence": 0.822,
+      "verified": true
+    },
+    {
+      "wordIndex": 1325,
+      "text": "grasped",
+      "startTimeSeconds": 837.889,
+      "endTimeSeconds": 838.309,
+      "confidence": 0.886,
+      "verified": true
+    },
+    {
+      "wordIndex": 1326,
+      "text": "it",
+      "startTimeSeconds": 838.389,
+      "endTimeSeconds": 838.449,
+      "confidence": 0.833,
+      "verified": true
+    },
+    {
+      "wordIndex": 1327,
+      "text": "on",
+      "startTimeSeconds": 838.509,
+      "endTimeSeconds": 838.569,
+      "confidence": 0.754,
+      "verified": true
+    },
+    {
+      "wordIndex": 1328,
+      "text": "the",
+      "startTimeSeconds": 838.589,
+      "endTimeSeconds": 838.669,
+      "confidence": 0.872,
+      "verified": true
+    },
+    {
+      "wordIndex": 1329,
+      "text": "verge",
+      "startTimeSeconds": 838.749,
+      "endTimeSeconds": 839.03,
+      "confidence": 0.617,
+      "verified": true
+    },
+    {
+      "wordIndex": 1330,
+      "text": "of",
+      "startTimeSeconds": 839.07,
+      "endTimeSeconds": 839.13,
+      "confidence": 0.757,
+      "verified": true
+    },
+    {
+      "wordIndex": 1331,
+      "text": "death.",
+      "startTimeSeconds": 839.23,
+      "endTimeSeconds": 839.47,
+      "confidence": 0.955,
+      "verified": true
+    },
+    {
+      "wordIndex": 1332,
+      "text": "The",
+      "startTimeSeconds": 840.014,
+      "endTimeSeconds": 840.114,
+      "confidence": 0.644,
+      "verified": true
+    },
+    {
+      "wordIndex": 1333,
+      "text": "true",
+      "startTimeSeconds": 840.214,
+      "endTimeSeconds": 840.515,
+      "confidence": 0.836,
+      "verified": true
+    },
+    {
+      "wordIndex": 1334,
+      "text": "essence",
+      "startTimeSeconds": 840.595,
+      "endTimeSeconds": 840.915,
+      "confidence": 0.686,
+      "verified": true
+    },
+    {
+      "wordIndex": 1335,
+      "text": "of",
+      "startTimeSeconds": 840.955,
+      "endTimeSeconds": 841.035,
+      "confidence": 0.81,
+      "verified": true
+    },
+    {
+      "wordIndex": 1336,
+      "text": "cursed",
+      "startTimeSeconds": 841.075,
+      "endTimeSeconds": 841.396,
+      "confidence": 0.786,
+      "verified": true
+    },
+    {
+      "wordIndex": 1337,
+      "text": "energy!",
+      "startTimeSeconds": 841.496,
+      "endTimeSeconds": 841.896,
+      "confidence": 0.917,
+      "verified": true
+    },
+    {
+      "wordIndex": 1338,
+      "text": "The",
+      "startTimeSeconds": 842.176,
+      "endTimeSeconds": 842.277,
+      "confidence": 0.935,
+      "verified": true
+    },
+    {
+      "wordIndex": 1339,
+      "text": "reason",
+      "startTimeSeconds": 842.317,
+      "endTimeSeconds": 842.537,
+      "confidence": 0.854,
+      "verified": true
+    },
+    {
+      "wordIndex": 1340,
+      "text": "you're",
+      "startTimeSeconds": 842.557,
+      "endTimeSeconds": 842.717,
+      "confidence": 0.788,
+      "verified": true
+    },
+    {
+      "wordIndex": 1341,
+      "text": "going",
+      "startTimeSeconds": 842.737,
+      "endTimeSeconds": 842.877,
+      "confidence": 0.806,
+      "verified": true
+    },
+    {
+      "wordIndex": 1342,
+      "text": "to",
+      "startTimeSeconds": 842.917,
+      "endTimeSeconds": 842.977,
+      "confidence": 0.778,
+      "verified": true
+    },
+    {
+      "wordIndex": 1343,
+      "text": "lose",
+      "startTimeSeconds": 843.037,
+      "endTimeSeconds": 843.278,
+      "confidence": 0.812,
+      "verified": true
+    },
+    {
+      "wordIndex": 1344,
+      "text": "is",
+      "startTimeSeconds": 843.318,
+      "endTimeSeconds": 843.398,
+      "confidence": 0.678,
+      "verified": true
+    },
+    {
+      "wordIndex": 1345,
+      "text": "because",
+      "startTimeSeconds": 843.438,
+      "endTimeSeconds": 843.698,
+      "confidence": 0.859,
+      "verified": true
+    },
+    {
+      "wordIndex": 1346,
+      "text": "you",
+      "startTimeSeconds": 843.718,
+      "endTimeSeconds": 843.818,
+      "confidence": 0.827,
+      "verified": true
+    },
+    {
+      "wordIndex": 1347,
+      "text": "didn't",
+      "startTimeSeconds": 843.858,
+      "endTimeSeconds": 844.038,
+      "confidence": 0.862,
+      "verified": true
+    },
+    {
+      "wordIndex": 1348,
+      "text": "chop",
+      "startTimeSeconds": 844.099,
+      "endTimeSeconds": 844.359,
+      "confidence": 0.638,
+      "verified": true
+    },
+    {
+      "wordIndex": 1349,
+      "text": "my",
+      "startTimeSeconds": 844.399,
+      "endTimeSeconds": 844.559,
+      "confidence": 0.851,
+      "verified": true
+    },
+    {
+      "wordIndex": 1350,
+      "text": "head",
+      "startTimeSeconds": 844.619,
+      "endTimeSeconds": 844.839,
+      "confidence": 0.85,
+      "verified": true
+    },
+    {
+      "wordIndex": 1351,
+      "text": "off!",
+      "startTimeSeconds": 844.959,
+      "endTimeSeconds": 845.24,
+      "confidence": 0.89,
+      "verified": true
+    },
+    {
+      "wordIndex": 1352,
+      "text": "And",
+      "startTimeSeconds": 845.66,
+      "endTimeSeconds": 845.74,
+      "confidence": 0.317,
+      "verified": true
+    },
+    {
+      "wordIndex": 1353,
+      "text": "because",
+      "startTimeSeconds": 845.78,
+      "endTimeSeconds": 846.041,
+      "confidence": 0.921,
+      "verified": true
+    },
+    {
+      "wordIndex": 1354,
+      "text": "you",
+      "startTimeSeconds": 846.061,
+      "endTimeSeconds": 846.161,
+      "confidence": 0.874,
+      "verified": true
+    },
+    {
+      "wordIndex": 1355,
+      "text": "didn't",
+      "startTimeSeconds": 846.201,
+      "endTimeSeconds": 846.381,
+      "confidence": 0.762,
+      "verified": true
+    },
+    {
+      "wordIndex": 1356,
+      "text": "use",
+      "startTimeSeconds": 846.441,
+      "endTimeSeconds": 846.541,
+      "confidence": 0.782,
+      "verified": true
+    },
+    {
+      "wordIndex": 1357,
+      "text": "that",
+      "startTimeSeconds": 846.581,
+      "endTimeSeconds": 846.721,
+      "confidence": 0.575,
+      "verified": true
+    },
+    {
+      "wordIndex": 1358,
+      "text": "cursed",
+      "startTimeSeconds": 846.761,
+      "endTimeSeconds": 847.022,
+      "confidence": 0.938,
+      "verified": true
+    },
+    {
+      "wordIndex": 1359,
+      "text": "tool",
+      "startTimeSeconds": 847.062,
+      "endTimeSeconds": 847.342,
+      "confidence": 0.81,
+      "verified": true
+    },
+    {
+      "wordIndex": 1360,
+      "text": "when",
+      "startTimeSeconds": 847.362,
+      "endTimeSeconds": 847.502,
+      "confidence": 0.694,
+      "verified": true
+    },
+    {
+      "wordIndex": 1361,
+      "text": "you",
+      "startTimeSeconds": 847.522,
+      "endTimeSeconds": 847.622,
+      "confidence": 0.899,
+      "verified": true
+    },
+    {
+      "wordIndex": 1362,
+      "text": "stabbed",
+      "startTimeSeconds": 847.662,
+      "endTimeSeconds": 847.963,
+      "confidence": 0.474,
+      "verified": true
+    },
+    {
+      "wordIndex": 1363,
+      "text": "me",
+      "startTimeSeconds": 847.983,
+      "endTimeSeconds": 848.103,
+      "confidence": 0.758,
+      "verified": true
+    },
+    {
+      "wordIndex": 1364,
+      "text": "in",
+      "startTimeSeconds": 848.143,
+      "endTimeSeconds": 848.203,
+      "confidence": 0.812,
+      "verified": true
+    },
+    {
+      "wordIndex": 1365,
+      "text": "the",
+      "startTimeSeconds": 848.243,
+      "endTimeSeconds": 848.363,
+      "confidence": 0.744,
+      "verified": true
+    },
+    {
+      "wordIndex": 1366,
+      "text": "head!",
+      "startTimeSeconds": 848.403,
+      "endTimeSeconds": 848.764,
+      "confidence": 0.527,
+      "verified": true
+    },
+    {
+      "wordIndex": 1367,
+      "text": "I'm",
+      "startTimeSeconds": 849.585,
+      "endTimeSeconds": 849.725,
+      "confidence": 0.721,
+      "verified": true
+    },
+    {
+      "wordIndex": 1368,
+      "text": "gonna",
+      "startTimeSeconds": 849.765,
+      "endTimeSeconds": 850.025,
+      "confidence": 0.565,
+      "verified": true
+    },
+    {
+      "wordIndex": 1369,
+      "text": "lose.",
+      "startTimeSeconds": 850.065,
+      "endTimeSeconds": 850.466,
+      "confidence": 0.86,
+      "verified": true
+    },
+    {
+      "wordIndex": 1370,
+      "text": "Our",
+      "startTimeSeconds": 853.989,
+      "endTimeSeconds": 854.11,
+      "confidence": 0.948,
+      "verified": true
+    },
+    {
+      "wordIndex": 1371,
+      "text": "fight",
+      "startTimeSeconds": 854.17,
+      "endTimeSeconds": 854.43,
+      "confidence": 0.921,
+      "verified": true
+    },
+    {
+      "wordIndex": 1372,
+      "text": "is",
+      "startTimeSeconds": 854.49,
+      "endTimeSeconds": 854.57,
+      "confidence": 0.825,
+      "verified": true
+    },
+    {
+      "wordIndex": 1373,
+      "text": "just",
+      "startTimeSeconds": 854.61,
+      "endTimeSeconds": 854.81,
+      "confidence": 0.775,
+      "verified": true
+    },
+    {
+      "wordIndex": 1374,
+      "text": "getting",
+      "startTimeSeconds": 854.85,
+      "endTimeSeconds": 855.111,
+      "confidence": 0.937,
+      "verified": true
+    },
+    {
+      "wordIndex": 1375,
+      "text": "started.",
+      "startTimeSeconds": 855.171,
+      "endTimeSeconds": 855.611,
+      "confidence": 0.864,
+      "verified": true
+    },
+    {
+      "wordIndex": 1376,
+      "text": "Oh?",
+      "startTimeSeconds": 856.472,
+      "endTimeSeconds": 856.592,
+      "confidence": 0.48,
+      "verified": true
+    },
+    {
+      "wordIndex": 1377,
+      "text": "Is",
+      "startTimeSeconds": 857.373,
+      "endTimeSeconds": 857.453,
+      "confidence": 0.738,
+      "verified": true
+    },
+    {
+      "wordIndex": 1378,
+      "text": "that",
+      "startTimeSeconds": 857.493,
+      "endTimeSeconds": 857.653,
+      "confidence": 0.922,
+      "verified": true
+    },
+    {
+      "wordIndex": 1379,
+      "text": "right?",
+      "startTimeSeconds": 857.754,
+      "endTimeSeconds": 858.014,
+      "confidence": 0.9,
+      "verified": true
+    },
+    {
+      "wordIndex": 1380,
+      "text": "You",
+      "startTimeSeconds": 858.274,
+      "endTimeSeconds": 858.394,
+      "confidence": 0.892,
+      "verified": true
+    },
+    {
+      "wordIndex": 1381,
+      "text": "could",
+      "startTimeSeconds": 858.414,
+      "endTimeSeconds": 858.534,
+      "confidence": 0.827,
+      "verified": true
+    },
+    {
+      "wordIndex": 1382,
+      "text": "be",
+      "startTimeSeconds": 858.554,
+      "endTimeSeconds": 858.655,
+      "confidence": 0.852,
+      "verified": true
+    },
+    {
+      "wordIndex": 1383,
+      "text": "right!",
+      "startTimeSeconds": 858.715,
+      "endTimeSeconds": 858.995,
+      "confidence": 0.78,
+      "verified": true
+    },
+    {
+      "wordIndex": 1384,
+      "text": "You're",
+      "startTimeSeconds": 859.976,
+      "endTimeSeconds": 860.176,
+      "confidence": 0.505,
+      "verified": true
+    },
+    {
+      "wordIndex": 1385,
+      "text": "so",
+      "startTimeSeconds": 860.256,
+      "endTimeSeconds": 860.557,
+      "confidence": 0.572,
+      "verified": true
+    },
+    {
+      "wordIndex": 1386,
+      "text": "right!",
+      "startTimeSeconds": 860.637,
+      "endTimeSeconds": 861.077,
+      "confidence": 0.825,
+      "verified": true
+    },
+    {
+      "wordIndex": 1387,
+      "text": "What",
+      "startTimeSeconds": 894.85,
+      "endTimeSeconds": 894.93,
+      "confidence": 0,
+      "verified": true
+    },
+    {
+      "wordIndex": 1388,
+      "text": "a",
+      "startTimeSeconds": 894.95,
+      "endTimeSeconds": 894.97,
+      "confidence": 0,
+      "verified": true
+    },
+    {
+      "wordIndex": 1389,
+      "text": "monster!",
+      "startTimeSeconds": 894.99,
+      "endTimeSeconds": 895.59,
+      "confidence": 0.918,
+      "verified": true
+    },
+    {
+      "wordIndex": 1390,
+      "text": "No",
+      "startTimeSeconds": 903.373,
+      "endTimeSeconds": 903.513,
+      "confidence": 0.994,
+      "verified": true
+    },
+    {
+      "wordIndex": 1391,
+      "text": "bones",
+      "startTimeSeconds": 903.573,
+      "endTimeSeconds": 903.933,
+      "confidence": 0.654,
+      "verified": true
+    },
+    {
+      "wordIndex": 1392,
+      "text": "are",
+      "startTimeSeconds": 903.993,
+      "endTimeSeconds": 904.053,
+      "confidence": 0.378,
+      "verified": true
+    },
+    {
+      "wordIndex": 1393,
+      "text": "broken.",
+      "startTimeSeconds": 904.093,
+      "endTimeSeconds": 904.533,
+      "confidence": 0.901,
+      "verified": true
+    },
+    {
+      "wordIndex": 1394,
+      "text": "That",
+      "startTimeSeconds": 905.574,
+      "endTimeSeconds": 905.714,
+      "confidence": 0.688,
+      "verified": true
+    },
+    {
+      "wordIndex": 1395,
+      "text": "shockwave",
+      "startTimeSeconds": 905.774,
+      "endTimeSeconds": 906.354,
+      "confidence": 0.755,
+      "verified": true
+    },
+    {
+      "wordIndex": 1396,
+      "text": "was",
+      "startTimeSeconds": 906.394,
+      "endTimeSeconds": 906.514,
+      "confidence": 0.806,
+      "verified": true
+    },
+    {
+      "wordIndex": 1397,
+      "text": "an",
+      "startTimeSeconds": 906.554,
+      "endTimeSeconds": 906.614,
+      "confidence": 0.87,
+      "verified": true
+    },
+    {
+      "wordIndex": 1398,
+      "text": "application",
+      "startTimeSeconds": 906.654,
+      "endTimeSeconds": 907.294,
+      "confidence": 0.939,
+      "verified": true
+    },
+    {
+      "wordIndex": 1399,
+      "text": "of",
+      "startTimeSeconds": 907.314,
+      "endTimeSeconds": 907.394,
+      "confidence": 0.662,
+      "verified": true
+    },
+    {
+      "wordIndex": 1400,
+      "text": "Limitless,",
+      "startTimeSeconds": 907.494,
+      "endTimeSeconds": 907.995,
+      "confidence": 0.884,
+      "verified": true
+    },
+    {
+      "wordIndex": 1401,
+      "text": "the",
+      "startTimeSeconds": 908.695,
+      "endTimeSeconds": 908.795,
+      "confidence": 0.921,
+      "verified": true
+    },
+    {
+      "wordIndex": 1402,
+      "text": "cursed",
+      "startTimeSeconds": 908.855,
+      "endTimeSeconds": 909.135,
+      "confidence": 0.793,
+      "verified": true
+    },
+    {
+      "wordIndex": 1403,
+      "text": "technique",
+      "startTimeSeconds": 909.175,
+      "endTimeSeconds": 909.575,
+      "confidence": 0.548,
+      "verified": true
+    },
+    {
+      "wordIndex": 1404,
+      "text": "reversal",
+      "startTimeSeconds": 909.595,
+      "endTimeSeconds": 910.095,
+      "confidence": 0.88,
+      "verified": true
+    },
+    {
+      "wordIndex": 1405,
+      "text": "red,",
+      "startTimeSeconds": 910.195,
+      "endTimeSeconds": 910.515,
+      "confidence": 0.886,
+      "verified": true
+    },
+    {
+      "wordIndex": 1406,
+      "text": "huh?",
+      "startTimeSeconds": 910.535,
+      "endTimeSeconds": 910.936,
+      "confidence": 0.56,
+      "verified": true
+    }
+  ],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 790.72,
+      "sourceEndTimeSeconds": 800.92,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 810.4,
+      "sourceEndTimeSeconds": 816.7,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "voiceoverText": "Toji thought that was the end. But Gojo had finally learned how to heal himself.",
+      "captionText": "Toji thought that was the end. But Gojo had finally learned how to heal himself.",
+      "captionStyle": "EMPHASIS"
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 836.89,
+      "sourceEndTimeSeconds": 848.98,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 849.48,
+      "sourceEndTimeSeconds": 855.77,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.49
+      }
+    },
+    {
+      "order": 4,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 856.4,
+      "sourceEndTimeSeconds": 861.21,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.51
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 882.1,
+      "sourceEndTimeSeconds": 889.22,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "voiceoverText": "Gojo unleashed Red. Even Toji wasn't ready for that impact.",
+      "captionText": "Gojo unleashed Red. Even Toji wasn't ready for that impact.",
+      "captionStyle": "EMPHASIS"
+    },
+    {
+      "order": 6,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 894.71,
+      "sourceEndTimeSeconds": 911.35,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.53
+      }
+    }
+  ],
+  "captionRevisionPreparation": {
+    "state": "SOURCE_DUB_LEXICAL_AND_SCOPED_NATIVE_WORD_CLOCK_SUPPORTED_FOR_TWO_SUPPLEMENTAL_ACTOR_WORDS_OTHER_SELECTED_DIALOGUE_P05_GATE_STILL_PENDING_NO_RENDER",
+    "created": "2026-10-22",
+    "baseSelectedSourcePlan": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-02-gojo-returns-red-vs-toji-p05-amv-corner-r1.json",
+    "basePlanBlobSha": "6b61c997ca0ee3eca582e5d594dc418f1f207629",
+    "oldVideoAndReleasedFourUntouched": true,
+    "originalWordCount": 103,
+    "newWordCount": 2,
+    "stagedWordCount": 105,
+    "wordsRecovered": "Hey there,",
+    "originalActorEnglishAudioEvidence": [
+      6294,
+      6309
+    ],
+    "modelAgreement": "Original audio source small.en 791.306-791.868 and independent longer-window medium.en 791.314-791.875, exact same words. Use medium original-sound native clock, not interpolated SRT cue.",
+    "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+    "englishDubCC": "generated/cc/jjk/S02/04.srt",
+    "englishDubCCSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+    "springP03": "READY",
+    "nativeCaptionTimingOfOtherSelectedDialogueNotAllApproved": true,
+    "renderAllowed": false,
+    "rendererDeploymentNotRequested": true,
+    "publicationNotRequested": true
+  }
+}
