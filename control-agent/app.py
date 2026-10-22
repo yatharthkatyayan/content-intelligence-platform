@@ -243,6 +243,7 @@ MUTATING_ACTIONS = {
     "media.aml-watermark-previews.render",
     "media.aml-neon-brush-previews.render",
     "media.meme-sound-preview",
+    "media.highlight-phonk-preview",
     "media.meme-batch-flat-replace",
     "recap.series.register",
     "publication.prepare",
@@ -5592,6 +5593,31 @@ def command_to_call(
             raise ValueError("Flat Batch One replacement requires exact owner-approved 10-video manifest")
         return HttpCall(
             "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/meme/batch-flat-replace",
+            payload,
+        )
+
+    if action == "media.highlight-phonk-video-list":
+        if args:
+            raise ValueError("Phonk source inspection accepts no arbitrary path or arguments")
+        return HttpCall(
+            "GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/highlight/phonk-videos"
+        )
+
+    if action == "media.highlight-phonk-preview":
+        if set(args) - {"repoFile", "ref"}:
+            raise ValueError("H05 phonk preview only accepts repoFile/ref")
+        path = required_text(args, "repoFile")
+        if (not path.startswith("docs/short-production-runs/")
+                or not path.endswith(".json") or ".." in path or "\\" in path):
+            raise ValueError("Unsafe H05 phonk preview manifest path")
+        payload = repo_file_json(path, args.get("ref"))
+        if (not isinstance(payload, dict)
+                or set(payload) != {"formatType", "audioVideoFileName",
+                                   "audioVideoSha256", "startSeconds"}
+                or payload.get("formatType") != "H05_PHONK_VIDEO_AUDIO_REVIEW_V1"):
+            raise ValueError("Invalid H05 hash-pinned phonk review manifest")
+        return HttpCall(
+            "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/highlight/phonk-preview",
             payload,
         )
 
