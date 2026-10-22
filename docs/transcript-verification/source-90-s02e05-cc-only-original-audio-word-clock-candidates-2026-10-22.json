@@ -10,10 +10,10 @@
   "referencedFullCueDraft": "docs/transcript-verification/source-90-E05-CC-first-native-word-caption-timing-working-2026-10-22.json",
   "referencedAcousticEvidence": "docs/transcript-verification/source-89-90-s02-cc-original-audio-terminal-alignment-evidence-2026-10-22.json",
   "alignmentAlgorithm": "Monotone exact normalized-token match within pin-matched CC cue +/-0.8s; audio aligner CC-conditioned not independent lexical proof. Preserve raw native timestamps.",
-  "forcedWindowsReconciled": 35,
-  "acousticallyScoredTokens": 1355,
-  "matchedToOriginalCCTokens": 1354,
-  "originalNativeMappedRetained": 1168,
+  "forcedWindowsReconciled": 36,
+  "acousticallyScoredTokens": 1370,
+  "matchedToOriginalCCTokens": 1369,
+  "originalNativeMappedRetained": 1183,
   "newCcOnlyAcousticCandidates": 186,
   "newAtLeastScore085": 18,
   "newScore065To084": 75,
@@ -3376,8 +3376,8 @@
       "nativeClockStatus": "SCORED_ACOUSTIC_CANDIDATE_NOT_RENDERER_APPROVED"
     }
   ],
-  "lastExpandedUTC": "2026-10-22T10:13:34.138Z",
-  "uniqueMatchedOriginalCCTokens": 1354,
+  "lastExpandedUTC": "2026-10-22T10:15:17.897Z",
+  "uniqueMatchedOriginalCCTokens": 1369,
   "duplicateOverlappingControlTokenAppearances": 0,
   "unmappedAcousticTokens": [
     [
