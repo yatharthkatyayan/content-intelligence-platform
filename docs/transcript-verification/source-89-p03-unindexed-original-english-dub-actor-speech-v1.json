@@ -141,7 +141,43 @@
       ],
       "sourceActorLexicalDisposition": "INDEPENDENT_ORIGINAL_DUB_GROQ_PLUS_SMALL_EN_CORROBORATED_MISSING_PREFIX",
       "captionNativeClockStatus": "P05_IF_SELECTED_SOURCE_WORD_ALIGNMENT",
-      "note": "False same-source Groq start 'I'm sorry' is not independently supported, exclude it. Preserve true Toji native actor phrase 'I didn't' in unindexed gap with existing raw 'Cut...' once; no new raw word clocks."
+      "note": "False same-source Groq start 'I'm sorry' is not independently supported, exclude it. Preserve true Toji native actor phrase 'I didn't' in unindexed gap with existing raw 'Cut...' once; no new raw word clocks.",
+      "additionalOriginalAudioWordAlignment": {
+        "method": "SHA_PINNED_S02_CC_GUIDED_REAL_ORIGINAL_ENGLISH_AUDIO_WHISPERX_CPU_SCORING",
+        "sourceIssue": 6099,
+        "sourceContentId": 89,
+        "originalAudioStreamIndex": 1,
+        "ccRelativePath": "S02/04.srt",
+        "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+        "sourceAudioWindow": [
+          482,
+          500
+        ],
+        "matchedSpeech": [
+          {
+            "text": "I",
+            "startTimeSeconds": 483.691,
+            "endTimeSeconds": 483.731,
+            "score": 0.968
+          },
+          {
+            "text": "didn't",
+            "startTimeSeconds": 483.771,
+            "endTimeSeconds": 483.992,
+            "score": 0.849
+          },
+          {
+            "text": "cut",
+            "startTimeSeconds": 484.052,
+            "endTimeSeconds": 484.252,
+            "score": 0.893
+          }
+        ],
+        "originalIndexedContinuation": "cut at original raw index572 must appear ONCE, not duplicated",
+        "audioClockVerifiedForMissingTwoWords": true,
+        "reviewRequired": true,
+        "sourceRawWhisperxTimestampsUnmodified": true
+      }
     },
     {
       "speaker": "Gojo Satoru",
@@ -169,5 +205,7 @@
     "These actor sidecar source times are only approximate model hypotheses; not native per-word clocks",
     "Original unchanged 2003 indexed words/immutable time authority may not be silently shifted or inserted into"
   ],
-  "next": "Use these source-original lexical recovery items during independent P03 Pass2; if chosen PLAY_SOURCE audio in P05, source-match each actual word onset and caption, else narration over muted source may avoid false source dialogue captions."
+  "next": "Use these source-original lexical recovery items during independent P03 Pass2; if chosen PLAY_SOURCE audio in P05, source-match each actual word onset and caption, else narration over muted source may avoid false source dialogue captions.",
+  "latestEvidenceDate": "2026-10-22",
+  "captionEvidenceCorrectionStatus": "SOURCE89_MISSING_I_DIDNT_AUDIO_ALIGNED_REVIEW_PROOF_ADDED; NO_SPRING_P03_REPLACEMENT_OR_MP4_CHANGES"
 }
