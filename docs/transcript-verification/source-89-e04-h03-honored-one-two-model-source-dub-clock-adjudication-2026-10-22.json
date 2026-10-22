@@ -1,0 +1,231 @@
+{
+  "schema": "JJK_E04_H03_HONORED_ONE_DUAL_CONTEXT_ORIGINAL_ENGLISH_DUB_NATIVE_CLOCK_ADJUDICATION_V1",
+  "episode": 4,
+  "sourceContentId": 89,
+  "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+  "originalGroqTextVerified": false,
+  "ccIsLexicalReferenceNotSourceWordClock": true,
+  "sourceOriginalEnglishDubReadbacks": [
+    {
+      "issue": 5386,
+      "model": "small.en",
+      "audioWindowSeconds": [
+        1005,
+        1029
+      ]
+    },
+    {
+      "issue": 6307,
+      "model": "medium.en",
+      "audioWindowSeconds": [
+        1005,
+        1029
+      ]
+    },
+    {
+      "issue": 6278,
+      "model": "medium.en",
+      "audioWindowSeconds": [
+        1008.5,
+        1019
+      ]
+    }
+  ],
+  "lexicalAllThreeRunsAgree": true,
+  "tenWordLongContextClocksExactlyAgree": true,
+  "acceptOriginalLongContextClocksForExistingSupplementalWords": true,
+  "doNotSubstituteShortWindowOrSrtInterpolatedClocks": true,
+  "verifiedDirectHumanListening": false,
+  "earthLongHoldNotProvenAsContinuousPhoneme": true,
+  "sourceNativePauseIsIncludedByLongWordEnvelope": true,
+  "captionSemanticRisk": "Word earth spans 1012.127–1015.290 including pause prior to I; resolve display phrase boundary/hold separately in P05 if needed, but never interpolate SRT cue start 1015.14 into spoken 'Throughout' at 1010.846.",
+  "correctedWordEvidence": [
+    {
+      "word": "throughout",
+      "source5386SmallSeconds": [
+        1010.846,
+        1011.306
+      ],
+      "source6307MediumLongSeconds": [
+        1010.846,
+        1011.306
+      ],
+      "source6278MediumShortSeconds": [
+        1010.838,
+        1011.299
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -0.008,
+      "longWordDurationSeconds": 0.46
+    },
+    {
+      "word": "heaven",
+      "source5386SmallSeconds": [
+        1011.426,
+        1011.807
+      ],
+      "source6307MediumLongSeconds": [
+        1011.426,
+        1011.807
+      ],
+      "source6278MediumShortSeconds": [
+        1011.359,
+        1011.8
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -0.067,
+      "longWordDurationSeconds": 0.381
+    },
+    {
+      "word": "and",
+      "source5386SmallSeconds": [
+        1011.867,
+        1011.987
+      ],
+      "source6307MediumLongSeconds": [
+        1011.867,
+        1011.987
+      ],
+      "source6278MediumShortSeconds": [
+        1011.86,
+        1012
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -0.007,
+      "longWordDurationSeconds": 0.12
+    },
+    {
+      "word": "earth",
+      "source5386SmallSeconds": [
+        1012.127,
+        1015.29
+      ],
+      "source6307MediumLongSeconds": [
+        1012.127,
+        1015.29
+      ],
+      "source6278MediumShortSeconds": [
+        1012.1,
+        1012.621
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -0.027,
+      "longWordDurationSeconds": 3.163
+    },
+    {
+      "word": "i",
+      "source5386SmallSeconds": [
+        1015.49,
+        1015.61
+      ],
+      "source6307MediumLongSeconds": [
+        1015.49,
+        1015.61
+      ],
+      "source6278MediumShortSeconds": [
+        1012.741,
+        1012.802
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -2.749,
+      "longWordDurationSeconds": 0.12
+    },
+    {
+      "word": "alone",
+      "source5386SmallSeconds": [
+        1015.71,
+        1016.19
+      ],
+      "source6307MediumLongSeconds": [
+        1015.71,
+        1016.19
+      ],
+      "source6278MediumShortSeconds": [
+        1013.002,
+        1013.363
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -2.708,
+      "longWordDurationSeconds": 0.48
+    },
+    {
+      "word": "am",
+      "source5386SmallSeconds": [
+        1016.491,
+        1016.691
+      ],
+      "source6307MediumLongSeconds": [
+        1016.491,
+        1016.691
+      ],
+      "source6278MediumShortSeconds": [
+        1013.443,
+        1013.663
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -3.048,
+      "longWordDurationSeconds": 0.2
+    },
+    {
+      "word": "the",
+      "source5386SmallSeconds": [
+        1016.771,
+        1016.911
+      ],
+      "source6307MediumLongSeconds": [
+        1016.771,
+        1016.911
+      ],
+      "source6278MediumShortSeconds": [
+        1013.743,
+        1014.424
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -3.028,
+      "longWordDurationSeconds": 0.14
+    },
+    {
+      "word": "honored",
+      "source5386SmallSeconds": [
+        1017.051,
+        1017.471
+      ],
+      "source6307MediumLongSeconds": [
+        1017.051,
+        1017.471
+      ],
+      "source6278MediumShortSeconds": [
+        1015.266,
+        1015.787
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -1.785,
+      "longWordDurationSeconds": 0.42
+    },
+    {
+      "word": "one",
+      "source5386SmallSeconds": [
+        1017.772,
+        1017.912
+      ],
+      "source6307MediumLongSeconds": [
+        1017.772,
+        1017.912
+      ],
+      "source6278MediumShortSeconds": [
+        1015.967,
+        1016.108
+      ],
+      "longWindowSmallVsMediumClockExact": true,
+      "shortWindowDeviationSeconds": -1.805,
+      "longWordDurationSeconds": 0.14
+    }
+  ],
+  "approvedReuse": "H03 r2 supplemental ten entries already match two distinct original dub ASR models with same long-context word clocks. No duplicate speech insertion needed.",
+  "gate": {
+    "sourceLexicalP03": "READY",
+    "selectedSceneNativeWordClockReview": "HONORED_QUOTE_DUAL_LONG_CONTEXT_CORROBORATED_OTHER_SCENES_STILL_OPEN",
+    "futureHighlightsRenderAllowed": false
+  },
+  "noExistingVideosModified": true
+}
