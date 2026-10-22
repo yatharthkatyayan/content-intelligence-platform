@@ -120,7 +120,7 @@ def render_overlay_frames(folder: Path, logo: Image.Image, effect: int) -> None:
         s_alpha = s_alpha.filter(ImageFilter.GaussianBlur(5)).point(lambda v: round(v * .48 * opacity))
         tile.alpha_composite(Image.new("RGBA", tile.size, (0, 0, 0, 0)))
         shadow.putalpha(s_alpha)
-        tile.alpha_composite(shadow, (2, 3))
+        tile.alpha_composite(shadow, (0, 0))
 
         if effect == 3 and opacity > .05 and (t < .33 or t > 1.66):
             for dx, color in ((-4, (55, 183, 255)), (4, (255, 53, 171))):
