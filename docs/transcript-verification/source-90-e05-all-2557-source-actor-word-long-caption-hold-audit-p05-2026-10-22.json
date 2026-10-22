@@ -16,7 +16,7 @@
   "numberLongNativeIndexedWords": 5,
   "noRender": true,
   "lexicalAndRawWordClockInvariant": "Never edit accepted Spring P03 actor text, source word index or immutable original WhisperX timestamp; any correction must be in a named independent P05 caption-only overlay, tied to original audio and source hash.",
-  "severity": "FIVE_SOURCE_NATIVE_WORDCLOCK_CANDIDATES_WITH_LONG_OR_MISPLACED_HOLDS; ONE_DUAL_AUDIO_STRONG_ISSUE; OTHERS_PENDING_PHONETIC_PASS",
+  "severity": "ONE_SOURCE_AUDIO_CROSSCHECKED_P05_CAPTION_ONLY_WORDCLOCK_OVERRIDE_STAGED; FOUR_OTHER_LONG_HOLDS_STILL_OPEN",
   "wordClockReviewRows": [
     {
       "sourceOriginalIndex": 1230,
@@ -36,15 +36,41 @@
             630.719
           ],
           "confidence": "MODEL_UNREPORTED"
+        },
+        {
+          "source": "SOURCE_ORIGINAL_LOCAL_MEDIUM_EN",
+          "issue": 6349,
+          "text": "feel",
+          "seconds": [
+            630.426,
+            630.747
+          ],
+          "confidence": 0.759
         }
       ],
       "inSelectedEpisode5PreparedHighlight": [
         "H03"
       ],
-      "reviewClassification": "PROBABLE_UNNATURAL_CAPTION_HOLD_GROQ_SOURCE_ONLY_MEDIUM_PENDING_6349",
+      "reviewClassification": "P05_SAME_ORIGINAL_AUDIO_GROQ_AND_MEDIUM_SUPPORT_SHORTER_FEEL_WORD_CLOCK",
       "sourceMasterClockImmutable": true,
       "noDownloadedCcClockImported": true,
-      "sourceNativeWordClockOverrideApproved": false
+      "sourceNativeWordClockOverrideApproved": true,
+      "p05ApprovedCaptionClockSeconds": [
+        630.426,
+        630.747
+      ],
+      "verification": {
+        "independentSourceOriginalDubModels": [
+          5958,
+          6349
+        ],
+        "independentModelEndTimeAgreementSeconds": 0.028,
+        "mediumAcousticScore": 0.759,
+        "semanticWordVerifiedSpringR2": true,
+        "noSubtitleCueInterpolation": true,
+        "captionOnly": true,
+        "renderAllowed": false
+      }
     },
     {
       "sourceOriginalIndex": 1528,
@@ -172,5 +198,21 @@
     6349
   ],
   "conclusion": "This closes episode-wide enumeration of all source90 indexed source words >1.0s, not acoustic approval. At least `me.` has confirmed original-index caption overhang; do not imply timed caption master is 100% native-source accurate or render approved.",
-  "approvedP05WordClockOverrides": 0
+  "approvedP05WordClockOverrides": 1,
+  "newSourceAudioResult": {
+    "issue": 6349,
+    "word": "feel",
+    "sourceClock": [
+      630.426,
+      630.747
+    ],
+    "originalRawClock": [
+      630.424,
+      631.825
+    ],
+    "independentGroqWordClock": [
+      630.279,
+      630.719
+    ]
+  }
 }
