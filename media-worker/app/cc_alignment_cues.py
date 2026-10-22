@@ -51,7 +51,7 @@ def load_pinned_jjk_season2_cc(root, relative_path: str, expected_sha256: str) -
     import hashlib
     from pathlib import Path
 
-    if not isinstance(relative_path, str) or not re.fullmatch(r"S02/(?:0[1-9]|1[0-9]|2[0-3])\\.srt", relative_path):
+    if not isinstance(relative_path, str) or not re.fullmatch(r"S02/(?:0[1-9]|1[0-9]|2[0-3])\.srt", relative_path):
         raise ValueError("Only generated/cc/jjk/S02/01.srt through 23.srt are allowed")
     if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
         raise ValueError("An exact lowercase S02 CC SHA256 is required")
