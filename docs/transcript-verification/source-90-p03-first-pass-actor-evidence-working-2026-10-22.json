@@ -1,6 +1,6 @@
 {
   "schema": "source90-episode5-original-dub-p03-pass1-evidence-checkpoint-v1",
-  "status": "PASS1_EXPANDED_67_SINGLE_12_DUPLICATE_4_VARIABLE_76_OST_DRAFTS_FULL_PASS2_AND_SPRING_OPEN",
+  "status": "PASS1_EXPANDED_67_SINGLE_12_DUPLICATE_5_VARIABLE_76_OST_DRAFTS_FULL_PASS2_AND_SPRING_OPEN",
   "sourceContentId": 90,
   "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
   "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
@@ -3003,6 +3003,56 @@
       "pass2IndependentApproval": false,
       "springPersisted": false,
       "nativeClockStatus": "P05_MERGED_NATIVE_ENVELOPE_ONLY",
+      "noSyntheticWordTimings": true
+    },
+    {
+      "rawIndexStart": 585,
+      "rawIndexEnd": 587,
+      "originalRawTokens": [
+        "Kennedy",
+        "is.",
+        "I"
+      ],
+      "immutableEnvelopeSeconds": [
+        379.986,
+        380.77
+      ],
+      "pass1CandidateEffectiveText": "candid he is.",
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+      "sourceEvidence": {
+        "rawOriginalDubWhisperxIssue": 6081,
+        "originalDubFullGroqIssue": 5958,
+        "independentSourceOriginalAudioMediumIssue": 6290,
+        "mediumSourceWordEvidence": [
+          {
+            "word": "candid",
+            "start": 379.99,
+            "end": 380.412,
+            "confidence": 0.716
+          },
+          {
+            "word": "he",
+            "start": 380.432,
+            "end": 380.693,
+            "confidence": 0.632
+          },
+          {
+            "word": "is.",
+            "start": 380.713,
+            "end": 380.773,
+            "confidence": 0.333
+          }
+        ],
+        "sourceDubCcFile": "generated/cc/jjk/S02/05.srt",
+        "sourceDubCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+        "ccMismatch": "Downloaded dubbed CC reads 'I like how frank he is', original English-dub Groq and newly scoped real original-dub medium.en both independently say 'candid he is'. Do not overwrite actor words with paraphrased 'frank'.",
+        "interpretation": "Original full Groq and independent scoped original-audio model corroborate candid he is. Source raw Kennedy is I is a misrecognized token + missing he + phantom I and needs three-index corrected span. Approved for Pass1 proposal, not independently finished Pass2 or Spring READY."
+      },
+      "pass1Disposition": "SOURCE_DUB_TRIANGULATED_VARIABLE_INDEX_ACTOR_LEXICAL_PASS1_REPAIR_PENDING_PASS2",
+      "pass2IndependentApproval": false,
+      "springPersisted": false,
+      "nativeClockStatus": "P05_GROUP_NATIVE_ENVELOPE_KEEP_TIME_INTEGRITY_SCOPED_INDEPENDENT_MODEL_WORD_TIMES_REVIEW_ONLY",
       "noSyntheticWordTimings": true
     },
     {
