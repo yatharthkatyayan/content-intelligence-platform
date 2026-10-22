@@ -9119,6 +9119,21 @@ def render_meme_sound_on_pilot(request: MemeSoundPreviewRequest):
 
 # Review-only local Anime Moment Lab emblem animation demos.
 # Uses the bundled, SHA-pinned approved emblem, no arbitrary paths or input.
+# Owner-reviewed Neon Brush brand: immutable local preview set, no caller-controlled paths.
+@app.post("/api/v1/media/aml-neon-brush-previews/render")
+def render_aml_neon_brush_motion_previews():
+    from .aml_neon_brush_preview import render_aml_neon_brush_previews
+    try:
+        return render_aml_neon_brush_previews(MEDIA_ROOT)
+    except (ValueError, FileNotFoundError) as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except (OSError, subprocess.SubprocessError) as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"AML neon brush preview render failed: {type(error).__name__}",
+        ) from error
+
+
 @app.post("/api/v1/media/aml-watermark-previews/render")
 def render_aml_branding_motion_previews():
     from .aml_watermark_preview import render_aml_watermark_previews
