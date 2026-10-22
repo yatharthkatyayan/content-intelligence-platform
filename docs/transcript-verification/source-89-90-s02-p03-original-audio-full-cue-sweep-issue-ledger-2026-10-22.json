@@ -1,0 +1,1424 @@
+{
+  "schema": "S02-E04-E05-p03-all-complete-cc-cue-audio-window-controls-with-terminal-evidence-v1",
+  "createdAtLocal": "2026-10-22",
+  "ownerRequest": "Finish all missing/incorrect S02 Episode4 and Episode5 original-dub captions word-by-word and timing, no highlights",
+  "scopedTo": "Original English dubbed episode audio and pinned generated/cc/jjk/S02/04.srt,05.srt only",
+  "planFile": "docs/transcript-verification/source-89-90-season2-full-srt-forced-audio-align-bounded-window-plan-2026-10-22.json",
+  "controlAction": "local-media.jjk-s02-cc-force-align",
+  "windowMaxSeconds": 30,
+  "plannedWindows": 97,
+  "submittedSpeechWindows": 93,
+  "excludedNonSpeechTitleCardWindows": 4,
+  "source89P03AcceptedBaseline": true,
+  "source90P03AcceptedBaseline": false,
+  "currentState": "PHYSICAL_AUDIO_ALIGNMENT_CONTROL_SWEEP_QUEUED_PROCESSING_PARTIAL_IN_PROGRESS_NO_NEW_P03_ACCEPTANCE",
+  "safety": "Every response is a review-only proposed alignment with confidence and rejected words. Not a validated correction of every line. No video rendering or publication or previously accepted episode4 transcript overwrite.",
+  "incident": "After first two successful E04 windows, local control worker or media-worker restarted while concurrent AMV stack deployment; three immediate failed windows need retry after healthy. Queue still open. Do not fabricate skipped results.",
+  "issueIds": [
+    6126,
+    6127,
+    6128,
+    6129,
+    6130,
+    6131,
+    6132,
+    6133,
+    6134,
+    6135,
+    6136,
+    6137,
+    6138,
+    6139,
+    6140,
+    6141,
+    6142,
+    6143,
+    6144,
+    6149,
+    6150,
+    6151,
+    6152,
+    6153,
+    6154,
+    6155,
+    6156,
+    6157,
+    6158,
+    6160,
+    6161,
+    6162,
+    6163,
+    6164,
+    6165,
+    6166,
+    6167,
+    6168,
+    6169,
+    6170,
+    6171,
+    6172,
+    6173,
+    6174,
+    6176,
+    6177,
+    6178,
+    6179,
+    6180,
+    6181,
+    6182,
+    6183,
+    6185,
+    6186,
+    6187,
+    6188,
+    6189,
+    6190,
+    6191,
+    6192,
+    6193,
+    6194,
+    6195,
+    6196,
+    6197,
+    6199,
+    6200,
+    6201,
+    6202,
+    6203,
+    6204,
+    6205,
+    6206,
+    6207,
+    6208,
+    6210,
+    6211,
+    6212,
+    6213,
+    6214,
+    6215,
+    6217,
+    6218,
+    6219,
+    6220,
+    6221,
+    6222,
+    6223,
+    6224,
+    6226,
+    6228,
+    6230,
+    6232
+  ],
+  "totals": {
+    "episode4": 46,
+    "HTTP200_WORDS5_REJECT0": 1,
+    "HTTP200_WORDS18_REJECT10": 1,
+    "CONTROL_FAILED_INFRASTRUCTURE": 3,
+    "PENDING_RESULT_AS_OF_LEDGER": 88,
+    "episode5": 47
+  },
+  "windows": [
+    {
+      "issue": 6126,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6126",
+      "ep": 4,
+      "window": [
+        1.09,
+        5.6
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "closed",
+      "resultState": "HTTP200_WORDS5_REJECT0",
+      "error": null
+    },
+    {
+      "issue": 6127,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6127",
+      "ep": 4,
+      "window": [
+        16.11,
+        37.93
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "closed",
+      "resultState": "HTTP200_WORDS18_REJECT10",
+      "error": null
+    },
+    {
+      "issue": 6128,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6128",
+      "ep": 4,
+      "window": [
+        72.12,
+        77.47
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "closed",
+      "resultState": "CONTROL_FAILED_INFRASTRUCTURE",
+      "error": "RemoteDisconnected: media-worker closed connection during concurrent stack update"
+    },
+    {
+      "issue": 6129,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6129",
+      "ep": 4,
+      "window": [
+        176.14,
+        205.68
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "closed",
+      "resultState": "CONTROL_FAILED_INFRASTRUCTURE",
+      "error": "DNS Errno -2 resolving media-worker during stack update"
+    },
+    {
+      "issue": 6130,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6130",
+      "ep": 4,
+      "window": [
+        205.53,
+        209.77
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "closed",
+      "resultState": "CONTROL_FAILED_INFRASTRUCTURE",
+      "error": "DNS Errno -2 resolving media-worker during stack update"
+    },
+    {
+      "issue": 6131,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6131",
+      "ep": 4,
+      "window": [
+        216.72,
+        246.05
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "closed",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6132,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6132",
+      "ep": 4,
+      "window": [
+        245.5,
+        275.04
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6133,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6133",
+      "ep": 4,
+      "window": [
+        274.49,
+        302.28
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6134,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6134",
+      "ep": 4,
+      "window": [
+        302.02,
+        320.96
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6135,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6135",
+      "ep": 4,
+      "window": [
+        361.43,
+        364.4
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6136,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6136",
+      "ep": 4,
+      "window": [
+        372.09,
+        376.73
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6137,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6137",
+      "ep": 4,
+      "window": [
+        389.2,
+        410.19
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6138,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6138",
+      "ep": 5,
+      "window": [
+        116.46,
+        145.05
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6139,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6139",
+      "ep": 5,
+      "window": [
+        144.5,
+        173.94
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6140,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6140",
+      "ep": 5,
+      "window": [
+        173.39,
+        200.14
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6141,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6141",
+      "ep": 5,
+      "window": [
+        200.3,
+        228.71
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6142,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6142",
+      "ep": 5,
+      "window": [
+        229.14,
+        244.14
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6143,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6143",
+      "ep": 5,
+      "window": [
+        253.04,
+        257.65
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6144,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6144",
+      "ep": 5,
+      "window": [
+        276.66,
+        303.78
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6149,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6149",
+      "ep": 4,
+      "window": [
+        415.42,
+        417.68
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6150,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6150",
+      "ep": 4,
+      "window": [
+        422.85,
+        450.28
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6151,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6151",
+      "ep": 4,
+      "window": [
+        450.29,
+        456.3
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6152,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6152",
+      "ep": 4,
+      "window": [
+        483.24,
+        510.82
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6153,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6153",
+      "ep": 4,
+      "window": [
+        511,
+        524.71
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6154,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6154",
+      "ep": 4,
+      "window": [
+        550.07,
+        579.19
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6155,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6155",
+      "ep": 4,
+      "window": [
+        578.64,
+        604.66
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6156,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6156",
+      "ep": 4,
+      "window": [
+        604.74,
+        632.86
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6157,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6157",
+      "ep": 4,
+      "window": [
+        632.69,
+        661.48
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6158,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6158",
+      "ep": 4,
+      "window": [
+        660.93,
+        680.2
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6160,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6160",
+      "ep": 4,
+      "window": [
+        691.31,
+        716.49
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6161,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6161",
+      "ep": 4,
+      "window": [
+        716.44,
+        741.76
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6162,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6162",
+      "ep": 4,
+      "window": [
+        741.59,
+        770.13
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6163,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6163",
+      "ep": 4,
+      "window": [
+        786.75,
+        815.96
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6164,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6164",
+      "ep": 4,
+      "window": [
+        815.41,
+        841.98
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6165,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6165",
+      "ep": 4,
+      "window": [
+        841.43,
+        861.76
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6166,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6166",
+      "ep": 4,
+      "window": [
+        874.56,
+        879.65
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6167,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6167",
+      "ep": 4,
+      "window": [
+        894.41,
+        896.41
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6168,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6168",
+      "ep": 4,
+      "window": [
+        903,
+        931.62
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6169,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6169",
+      "ep": 4,
+      "window": [
+        932.15,
+        945.8
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6170,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6170",
+      "ep": 4,
+      "window": [
+        951.13,
+        961.48
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6171,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6171",
+      "ep": 4,
+      "window": [
+        981.11,
+        998.2
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6172,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6172",
+      "ep": 4,
+      "window": [
+        1014.89,
+        1043.82
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6173,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6173",
+      "ep": 4,
+      "window": [
+        1043.27,
+        1046.11
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6174,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6174",
+      "ep": 4,
+      "window": [
+        1056.63,
+        1067.47
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6176,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6176",
+      "ep": 4,
+      "window": [
+        1076.05,
+        1105.17
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6177,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6177",
+      "ep": 4,
+      "window": [
+        1105.7,
+        1115.18
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6178,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6178",
+      "ep": 4,
+      "window": [
+        1124.35,
+        1146.17
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6179,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6179",
+      "ep": 4,
+      "window": [
+        1157.01,
+        1165.1
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6180,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6180",
+      "ep": 4,
+      "window": [
+        1284.17,
+        1289.14
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6181,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6181",
+      "ep": 4,
+      "window": [
+        1327.58,
+        1356.88
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6182,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6182",
+      "ep": 4,
+      "window": [
+        1356.69,
+        1386.28
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6183,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6183",
+      "ep": 4,
+      "window": [
+        1385.73,
+        1400.17
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6185,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6185",
+      "ep": 4,
+      "window": [
+        1411.3,
+        1435.08
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6186,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6186",
+      "ep": 5,
+      "window": [
+        303.23,
+        329.81
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6187,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6187",
+      "ep": 5,
+      "window": [
+        329.58,
+        357.96
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6188,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6188",
+      "ep": 5,
+      "window": [
+        357.41,
+        384.39
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6189,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6189",
+      "ep": 5,
+      "window": [
+        383.84,
+        412.87
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6190,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6190",
+      "ep": 5,
+      "window": [
+        412.26,
+        440.95
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6191,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6191",
+      "ep": 5,
+      "window": [
+        440.4,
+        468.81
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6192,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6192",
+      "ep": 5,
+      "window": [
+        468.26,
+        496.73
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6193,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6193",
+      "ep": 5,
+      "window": [
+        496.18,
+        524.34
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6194,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6194",
+      "ep": 5,
+      "window": [
+        524.27,
+        551.75
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6195,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6195",
+      "ep": 5,
+      "window": [
+        551.2,
+        580.8
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6196,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6196",
+      "ep": 5,
+      "window": [
+        580.25,
+        608.36
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6197,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6197",
+      "ep": 5,
+      "window": [
+        607.81,
+        634.21
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6199,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6199",
+      "ep": 5,
+      "window": [
+        637.27,
+        663.38
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6200,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6200",
+      "ep": 5,
+      "window": [
+        663.3,
+        688.39
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6201,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6201",
+      "ep": 5,
+      "window": [
+        691.94,
+        710.77
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6202,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6202",
+      "ep": 5,
+      "window": [
+        715.31,
+        742.51
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6203,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6203",
+      "ep": 5,
+      "window": [
+        744.23,
+        752.07
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6204,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6204",
+      "ep": 5,
+      "window": [
+        762.98,
+        773.51
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6205,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6205",
+      "ep": 5,
+      "window": [
+        779.67,
+        807.74
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6206,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6206",
+      "ep": 5,
+      "window": [
+        807.62,
+        817.42
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6207,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6207",
+      "ep": 5,
+      "window": [
+        822.26,
+        829.2
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6208,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6208",
+      "ep": 5,
+      "window": [
+        842.61,
+        851.25
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6210,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6210",
+      "ep": 5,
+      "window": [
+        855.98,
+        881.78
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6211,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6211",
+      "ep": 5,
+      "window": [
+        889.99,
+        919.64
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6212,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6212",
+      "ep": 5,
+      "window": [
+        920.21,
+        942.92
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6213,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6213",
+      "ep": 5,
+      "window": [
+        951.66,
+        979.42
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6214,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6214",
+      "ep": 5,
+      "window": [
+        979.57,
+        1008.28
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6215,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6215",
+      "ep": 5,
+      "window": [
+        1008.32,
+        1037.93
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6217,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6217",
+      "ep": 5,
+      "window": [
+        1046.85,
+        1052.9
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6218,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6218",
+      "ep": 5,
+      "window": [
+        1062.35,
+        1090.51
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6219,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6219",
+      "ep": 5,
+      "window": [
+        1090.6,
+        1119.66
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6220,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6220",
+      "ep": 5,
+      "window": [
+        1119.5,
+        1146.66
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6221,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6221",
+      "ep": 5,
+      "window": [
+        1146.11,
+        1172.37
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6222,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6222",
+      "ep": 5,
+      "window": [
+        1174.37,
+        1203.63
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6223,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6223",
+      "ep": 5,
+      "window": [
+        1203.08,
+        1232.45
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6224,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6224",
+      "ep": 5,
+      "window": [
+        1231.9,
+        1260.22
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6226,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6226",
+      "ep": 5,
+      "window": [
+        1259.67,
+        1286.05
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6228,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6228",
+      "ep": 5,
+      "window": [
+        1287.36,
+        1314.73
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6230,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6230",
+      "ep": 5,
+      "window": [
+        1314.18,
+        1329.63
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    },
+    {
+      "issue": 6232,
+      "githubIssueUrl": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6232",
+      "ep": 5,
+      "window": [
+        1420.69,
+        1435.29
+      ],
+      "source": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+      "state": "open",
+      "resultState": "PENDING_RESULT_AS_OF_LEDGER",
+      "error": null
+    }
+  ]
+}
