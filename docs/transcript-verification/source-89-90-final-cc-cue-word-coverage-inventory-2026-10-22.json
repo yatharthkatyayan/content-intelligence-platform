@@ -15,14 +15,15 @@
     "episode4": {
       "sourceContentId": 89,
       "downloadedCues": 278,
-      "explicitScreenTextExcludedCues": 2,
-      "candidateDubCues": 276,
-      "candidateDubTokens": 1859,
+      "explicitScreenTextExcludedCues": 4,
+      "candidateDubCues": 274,
+      "candidateDubTokens": 1843,
       "actorNativeWordTokens": 1577,
-      "actorNewAcousticallyTimedCCOnlyCandidateTokens": 121,
-      "actorCcTokensStillWithoutScoredNativeClock": 161,
-      "problemCueCount": 72,
+      "actorNewAcousticallyTimedCCOnlyCandidateTokens": 120,
+      "actorCcTokensStillWithoutScoredNativeClock": 146,
+      "problemCueCount": 70,
       "overlappingCueCount": 0,
+      "screenDocumentVoiceOverlapReviewCueCount": 0,
       "mostMissingActorCandidateCues": [
         {
           "cueIndex": 180,
@@ -32,15 +33,6 @@
           ],
           "caption": "He's blabbing on and on... And I couldn't understand anything the one person who could do it said!",
           "remaining": 13
-        },
-        {
-          "cueIndex": 99,
-          "time": [
-            534.17,
-            536.93
-          ],
-          "caption": "Star Religious Group Headquarters House of the Children of the Star",
-          "remaining": 11
         },
         {
           "cueIndex": 129,
@@ -104,15 +96,6 @@
           ],
           "caption": "of infinity to create and push out imaginary mass.",
           "remaining": 5
-        },
-        {
-          "cueIndex": 12,
-          "time": [
-            74.16,
-            77.17
-          ],
-          "caption": "Episode 27 Hidden Inventory 4",
-          "remaining": 4
         },
         {
           "cueIndex": 28,
@@ -203,6 +186,24 @@
           ],
           "caption": "Then I keep it inside my stomach.",
           "remaining": 2
+        },
+        {
+          "cueIndex": 39,
+          "time": [
+            266.02,
+            268.61
+          ],
+          "caption": "would be pointless if I wasn't invisible.",
+          "remaining": 2
+        },
+        {
+          "cueIndex": 97,
+          "time": [
+            522.2,
+            524.41
+          ],
+          "caption": "I named him Megumi.",
+          "remaining": 2
         }
       ]
     },
@@ -217,6 +218,7 @@
       "actorCcTokensStillWithoutScoredNativeClock": 358,
       "problemCueCount": 128,
       "overlappingCueCount": 15,
+      "screenDocumentVoiceOverlapReviewCueCount": 2,
       "mostMissingActorCandidateCues": [
         {
           "cueIndex": 229,
@@ -893,7 +895,7 @@
         77.17
       ],
       "captionText": "Episode 27 Hidden Inventory 4",
-      "classification": "DUB_DIALOGUE_CANDIDATE",
+      "classification": "SCREEN_TEXT_NON_ACTOR_NOT_AUTO_CAPTION",
       "nativeCount": 0,
       "newAcousticallyScoredClockCandidates": 1,
       "stillUnscoredCCWords": 4,
@@ -939,7 +941,8 @@
             "issue": 6236
           }
         }
-      ]
+      ],
+      "nonActorEvidence": "Explicit episode/chapter/location on-screen title; no phoneme word-level claim from CC. Recheck in actual scene before treating title text as spoken."
     },
     {
       "cueIndex": 13,
@@ -6536,7 +6539,7 @@
         536.93
       ],
       "captionText": "Star Religious Group Headquarters House of the Children of the Star",
-      "classification": "DUB_DIALOGUE_CANDIDATE",
+      "classification": "SCREEN_TEXT_NON_ACTOR_NOT_AUTO_CAPTION",
       "nativeCount": 0,
       "newAcousticallyScoredClockCandidates": 0,
       "stillUnscoredCCWords": 11,
@@ -6619,7 +6622,8 @@
           "nativeSourceIndex": null,
           "audioClockCandidate": null
         }
-      ]
+      ],
+      "nonActorEvidence": "Explicit episode/chapter/location on-screen title; no phoneme word-level claim from CC. Recheck in actual scene before treating title text as spoken."
     },
     {
       "cueIndex": 100,
@@ -32923,7 +32927,7 @@
         845.19
       ],
       "captionText": "...112 residents of the village were killed, after which a fire... (By the time Jujutsu High investigated on September 23rd... Investigations confirmed that all 112 were... ...residuals revealed to be the work of Suguru Geto's curse manipulation.",
-      "classification": "DUB_DIALOGUE_CANDIDATE",
+      "classification": "SCREEN_DOCUMENT_AND_ACTOR_AUDIO_OVERLAP_REVIEW_REQUIRED",
       "nativeCount": 0,
       "newAcousticallyScoredClockCandidates": 0,
       "stillUnscoredCCWords": 37,
@@ -33188,7 +33192,9 @@
           "nativeSourceIndex": null,
           "audioClockCandidate": null
         }
-      ]
+      ],
+      "reconciliationPriority": "VERY_HIGH_SOURCE_AUDIO_VS_ONSCREEN_TEXT_SEPARATION",
+      "classificationEvidence": "Long investigation report-style subtitle/document strings exceed plausible spoken word rate in 2–3s and overlap source cues; retain as evidence but DO NOT automatically synthesize every word as voiced dialogue or remove potential actual announcer speech."
     },
     {
       "cueIndex": 230,
@@ -33197,7 +33203,7 @@
         847.57
       ],
       "captionText": "Investigations confirmed that all 112 were killed by a cursed spirit, which the residuals revealed to be the work of Suguru Geto's curse manipulation.",
-      "classification": "DUB_DIALOGUE_CANDIDATE",
+      "classification": "SCREEN_DOCUMENT_AND_ACTOR_AUDIO_OVERLAP_REVIEW_REQUIRED",
       "nativeCount": 0,
       "newAcousticallyScoredClockCandidates": 0,
       "stillUnscoredCCWords": 24,
@@ -33371,7 +33377,9 @@
           "nativeSourceIndex": null,
           "audioClockCandidate": null
         }
-      ]
+      ],
+      "reconciliationPriority": "VERY_HIGH_SOURCE_AUDIO_VS_ONSCREEN_TEXT_SEPARATION",
+      "classificationEvidence": "Long investigation report-style subtitle/document strings exceed plausible spoken word rate in 2–3s and overlap source cues; retain as evidence but DO NOT automatically synthesize every word as voiced dialogue or remove potential actual announcer speech."
     },
     {
       "cueIndex": 231,
@@ -43334,5 +43342,25 @@
     221,
     222
   ],
-  "noVideoOrPublishingChanges": true
+  "noVideoOrPublishingChanges": true,
+  "lastReviewedUtc": "2026-10-22T10:40:09.011Z",
+  "targetedScreenTextTriage": {
+    "confirmedE04NonVoiceScreenTitleCues": [
+      12,
+      13,
+      98,
+      99
+    ],
+    "e05NonVoiceScreenTitleCues": [
+      0,
+      1,
+      37,
+      389
+    ],
+    "e05InvestigationDocumentSpeechOverlapRequiresVideoAudioReview": [
+      229,
+      230
+    ],
+    "policy": "CC overlay is not spoken-actor caption evidence. Do not infer actor words from written on-screen titles or newspaper reports."
+  }
 }
