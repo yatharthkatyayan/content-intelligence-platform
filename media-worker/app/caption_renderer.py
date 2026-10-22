@@ -63,6 +63,8 @@ AMV_V2_MONT_FONT_PATH = Path(
     "/usr/share/fonts/opentype/montserrat/Montserrat-ExtraBold.otf"
 )
 AMV_V2_MONT_FONT_NAME = "Montserrat ExtraBold"
+AMV_V2_FREDOKA_FONT_PATH = Path("/usr/local/share/fonts/truetype/fredoka/Fredoka-Bold.ttf")
+AMV_V2_FREDOKA_FONT_NAME = "Fredoka"
 
 
 @lru_cache(maxsize=1)
@@ -82,6 +84,18 @@ def _require_amv_v2_montserrat() -> None:
             "AMV V2 libass/fontconfig would substitute a font: "
             f"{AMV_V2_MONT_FONT_NAME} resolved to {resolved}"
         )
+
+
+@lru_cache(maxsize=1)
+def _require_amv_v2_fredoka() -> None:
+    if not AMV_V2_FREDOKA_FONT_PATH.is_file():
+        raise RuntimeError(f"AMV V2 Fredoka Bold missing: {AMV_V2_FREDOKA_FONT_PATH}")
+    resolved = subprocess.run(
+        ["fc-match", "-f", "%{file}", "Fredoka:style=Bold"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    if Path(resolved).name != AMV_V2_FREDOKA_FONT_PATH.name:
+        raise RuntimeError(f"AMV V2 Fredoka Bold substituted by {resolved}")
 
 
 @dataclass(frozen=True)
@@ -814,17 +828,19 @@ def write_source_dialogue_ass(
     """
     is_square = (canvas_width, canvas_height) == SQUARE_CANVAS
     style_preset = (style_preset or "DEFAULT").upper()
-    if style_preset not in {"DEFAULT", "AMV_V2_KINETIC_CENTER"}:
+    if style_preset not in {"DEFAULT", "AMV_V2_KINETIC_CENTER", "AMV_V2_FREDOKA_GLOW"}:
         raise ValueError(f"Unsupported source-dialogue caption preset: {style_preset}")
     amv_v2 = style_preset == "AMV_V2_KINETIC_CENTER"
-    if amv_v2 and not is_square:
+    fredoka_glow = style_preset == "AMV_V2_FREDOKA_GLOW"
+    centered = amv_v2 or fredoka_glow
+    if centered and not is_square:
         raise ValueError("AMV V2 source-dialogue captions require 1080x1080 square")
     if amv_v2:
         _require_amv_v2_montserrat()
-    dialogue_font_size = (
-        36 if amv_v2 else
-        SQUARE_SOURCE_DIALOGUE_FONT_SIZE if is_square else SOURCE_DIALOGUE_FONT_SIZE
-    )
+    if fredoka_glow:
+        _require_amv_v2_fredoka()
+    caption_font_path = AMV_V2_FREDOKA_FONT_PATH if fredoka_glow else AMV_V2_MONT_FONT_PATH if amv_v2 else FONT_PATH
+    dialogue_font_size = 38 if fredoka_glow else 36 if amv_v2 else SQUARE_SOURCE_DIALOGUE_FONT_SIZE if is_square else SOURCE_DIALOGUE_FONT_SIZE
     normalized_cues: list[CaptionCue] = []
 
     for cue in cues:
@@ -847,7 +863,7 @@ def write_source_dialogue_ass(
             max_words=SOURCE_DIALOGUE_MAX_WORDS,
             max_width_pixels=SOURCE_DIALOGUE_MAX_WIDTH,
             font_size=dialogue_font_size,
-            font_path=AMV_V2_MONT_FONT_PATH if amv_v2 else FONT_PATH,
+            font_path=caption_font_path,
         )
         if not phrases:
             continue
@@ -877,7 +893,7 @@ def write_source_dialogue_ass(
         dialogue_font_size,
         canvas_scale,
     )
-    scaled_outline = _scaled_caption_metric(2 if amv_v2 else 3 if is_square else 4, canvas_scale)
+    scaled_outline = _scaled_caption_metric(1 if fredoka_glow else 2 if amv_v2 else 3 if is_square else 4, canvas_scale)
     scaled_shadow = _scaled_caption_metric(1, canvas_scale)
     scaled_safe_margin = _scaled_caption_metric(
         SOURCE_DIALOGUE_SAFE_MARGIN_X,
@@ -885,7 +901,7 @@ def write_source_dialogue_ass(
     )
     scaled_position_x = int(round(SOURCE_DIALOGUE_POSITION_X * canvas_scale))
     scaled_position_y = (
-        562 if amv_v2 else SQUARE_SOURCE_POSITION_Y if is_square
+        562 if centered else SQUARE_SOURCE_POSITION_Y if is_square
         else int(round(SOURCE_DIALOGUE_POSITION_Y * canvas_scale))
     )
 
@@ -907,10 +923,10 @@ def write_source_dialogue_ass(
             "Alignment, MarginL, MarginR, MarginV, Encoding"
         ),
         (
-            f"Style: SourceDialogue,{AMV_V2_MONT_FONT_NAME if amv_v2 else 'DejaVu Sans'},"
-            f"{scaled_font_size},&H00FFFFFF,"
+            f"Style: SourceDialogue,{AMV_V2_FREDOKA_FONT_NAME if fredoka_glow else AMV_V2_MONT_FONT_NAME if amv_v2 else 'DejaVu Sans'},"
+            f"{scaled_font_size},{'&H00F3F9FF' if fredoka_glow else '&H00FFFFFF'},"
             "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,"
-            f"{1 if amv_v2 else 0},0,1,"
+            f"{1 if centered else 0},0,1,"
             f"{scaled_outline},{scaled_shadow},5,"
             f"{scaled_safe_margin},{scaled_safe_margin},0,1"
         ),
@@ -923,10 +939,36 @@ def write_source_dialogue_ass(
         display_text = _wrap_caption_lines(
             cue.text,
             dialogue_font_size,
-            750 if amv_v2 else SOURCE_DIALOGUE_MAX_WIDTH,
-            font_path=AMV_V2_MONT_FONT_PATH if amv_v2 else FONT_PATH,
+            750 if centered else SOURCE_DIALOGUE_MAX_WIDTH,
+            font_path=caption_font_path,
         )
         display_text = _escape_ass_text(display_text, preserve_line_break=True)
+        if fredoka_glow:
+            # Three visible ASS layers share exactly the original actor timecodes.
+            cue_ms = max(1, int(round((cue.end_seconds - cue.start_seconds) * 1000)))
+            fade_ms = min(105, max(0, int(cue_ms * 0.14)))
+            glow_ms = min(180, max(40, int(cue_ms * 0.38)))
+            zoom = r"\fscx95\fscy95" + f"\\t(0,{cue_ms},\\fscx105\\fscy105)"
+            cue_start = _format_ass_time(cue.start_seconds)
+            cue_end = _format_ass_time(cue.end_seconds)
+            layers = (
+                (0, f"\\pos({scaled_position_x},{scaled_position_y + 5}){zoom}"
+                    f"\\1c&H00202024&\\bord0\\shad0\\blur3.6\\alpha&H58&"
+                    f"\\fad({fade_ms},{fade_ms})"),
+                (1, f"\\pos({scaled_position_x},{scaled_position_y}){zoom}"
+                    f"\\1a&HFF&\\3c&H00F5FAFF&\\3a&H64&"
+                    f"\\bord5\\shad0\\blur4.2\\t(0,{glow_ms},\\3a&HFF&)"),
+                (2, f"\\pos({scaled_position_x},{scaled_position_y}){zoom}"
+                    f"\\1c&H00F3F9FF&\\3c&H00202024&\\bord1.4"
+                    f"\\shad1\\blur0.35\\fad({fade_ms},{fade_ms})"),
+            )
+            for layer, overrides in layers:
+                lines.append(
+                    f"Dialogue: {layer},{cue_start},{cue_end},"
+                    "SourceDialogue,,0,0,0,,"
+                    "{\\an5" + overrides + "}" + display_text
+                )
+            continue
         if amv_v2:
             # Animate only the rendered glyphs; preserve the actor speech clocks.
             cue_ms = max(1, int(round((cue.end_seconds - cue.start_seconds) * 1000)))
