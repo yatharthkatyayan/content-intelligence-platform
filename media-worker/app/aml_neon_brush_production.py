@@ -13,7 +13,10 @@ from PIL import Image, ImageFilter, ImageChops
 
 APPROVED_SHA256 = "c7ae595fc9798c832cea2d9d64712ed8aae415aeb55d7eebeef7e1d75cb4e658"
 APPROVED_SIZE = (2172, 724)
-TARGET_WIDTH = 560
+TARGET_WIDTH = 390
+# Understated owner identity: 60% of the composed logo (including glitch/shadow).
+# Do not downsample the original source twice or increase its sharpness artificially.
+TARGET_OPACITY = 0.60
 LOGO_START_SECONDS = 5.0
 LOGO_END_SECONDS = 9.0
 BOTTOM_MARGIN_PX = 42
@@ -89,6 +92,9 @@ def _glitch_logo_frame(logo: Image.Image, elapsed_seconds: float) -> Image.Image
     canvas.alpha_composite(foreground, xy)
     if fade < 1:
         canvas.putalpha(canvas.getchannel("A").point(lambda a: round(a * fade)))
+    # Apply opacity *after* foreground/shadow/glitch composite so the entire
+    # brand treatment is equally unobtrusive without changing animation timing.
+    canvas.putalpha(canvas.getchannel("A").point(lambda value: round(value * TARGET_OPACITY)))
     return canvas
 
 
