@@ -778,6 +778,7 @@ def write_source_dialogue_ass(
     preserve_timing: bool = False,
     canvas_width: int = CANVAS_WIDTH,
     canvas_height: int = CANVAS_HEIGHT,
+    style_preset: str = "DEFAULT",
 ) -> list[CaptionCue]:
     """Write lower-third phrase captions for dubbed source dialogue.
 
@@ -786,7 +787,14 @@ def write_source_dialogue_ass(
     visually matches the Shorts editing language without re-timing the audio.
     """
     is_square = (canvas_width, canvas_height) == SQUARE_CANVAS
+    style_preset = (style_preset or "DEFAULT").upper()
+    if style_preset not in {"DEFAULT", "AMV_V2_KINETIC_CENTER"}:
+        raise ValueError(f"Unsupported source-dialogue caption preset: {style_preset}")
+    amv_v2 = style_preset == "AMV_V2_KINETIC_CENTER"
+    if amv_v2 and not is_square:
+        raise ValueError("AMV V2 source-dialogue captions require 1080x1080 square")
     dialogue_font_size = (
+        36 if amv_v2 else
         SQUARE_SOURCE_DIALOGUE_FONT_SIZE if is_square else SOURCE_DIALOGUE_FONT_SIZE
     )
     normalized_cues: list[CaptionCue] = []
@@ -840,7 +848,7 @@ def write_source_dialogue_ass(
         dialogue_font_size,
         canvas_scale,
     )
-    scaled_outline = _scaled_caption_metric(3 if is_square else 4, canvas_scale)
+    scaled_outline = _scaled_caption_metric(2 if amv_v2 else 3 if is_square else 4, canvas_scale)
     scaled_shadow = _scaled_caption_metric(1, canvas_scale)
     scaled_safe_margin = _scaled_caption_metric(
         SOURCE_DIALOGUE_SAFE_MARGIN_X,
@@ -848,7 +856,7 @@ def write_source_dialogue_ass(
     )
     scaled_position_x = int(round(SOURCE_DIALOGUE_POSITION_X * canvas_scale))
     scaled_position_y = (
-        SQUARE_SOURCE_POSITION_Y if is_square
+        562 if amv_v2 else SQUARE_SOURCE_POSITION_Y if is_square
         else int(round(SOURCE_DIALOGUE_POSITION_Y * canvas_scale))
     )
 
@@ -872,7 +880,8 @@ def write_source_dialogue_ass(
         (
             "Style: SourceDialogue,DejaVu Sans,"
             f"{scaled_font_size},&H00FFFFFF,"
-            "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,"
+            "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,"
+            f"{1 if amv_v2 else 0},0,1,"
             f"{scaled_outline},{scaled_shadow},5,"
             f"{scaled_safe_margin},{scaled_safe_margin},0,1"
         ),
@@ -888,9 +897,22 @@ def write_source_dialogue_ass(
             SOURCE_DIALOGUE_MAX_WIDTH,
         )
         display_text = _escape_ass_text(display_text, preserve_line_break=True)
+        if amv_v2:
+            # Animate only the rendered glyphs; preserve the actor speech clocks.
+            cue_ms = max(1, int(round((cue.end_seconds - cue.start_seconds) * 1000)))
+            fade_ms = min(110, max(0, int(cue_ms * 0.14)))
+            animation = (
+                r"\fscx95\fscy95"
+                f"\\t(0,{cue_ms},\\fscx106\\fscy106)"
+                f"\\fad({fade_ms},{fade_ms})"
+                r"\blur0.55"
+            )
+        else:
+            animation = ""
         positioned_text = (
             "{\\an5"
             f"\\pos({scaled_position_x},{scaled_position_y})"
+            f"{animation}"
             "}"
             f"{display_text}"
         )
