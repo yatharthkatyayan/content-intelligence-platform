@@ -3363,6 +3363,48 @@ def execute_gridshare_action(
 
 
 
+def inspect_aml_production_source(args: dict[str, Any]) -> dict[str, Any]:
+    """Read-only owner-original logo preflight inside Windows generated bind mount.
+
+    Never return pixel bytes, accept user paths, or treat 280px test preview as
+    the source logo. The renderer itself repeats the SHA/dimensions check.
+    """
+    if args:
+        raise ValueError("Owner PNG production inspection has no arguments")
+    import struct
+    expected_sha = "c7ae595fc9798c832cea2d9d64712ed8aae415aeb55d7eebeef7e1d75cb4e658"
+    relative = "images/branding/anime_moment_lab_neon_brush_original.png"
+    root = Path("/app/generated").resolve()
+    path = root / relative
+    if not path.exists() or path.is_symlink() or not path.is_file():
+        return {
+            "status": "OWNER_ORIGINAL_NOT_STAGED",
+            "expectedRelativePath": "generated/" + relative,
+            "expectedSha256": expected_sha,
+            "sourceBytesTransferred": False,
+            "canRenderOwnerSelectedLogo": False,
+        }
+    path.resolve().relative_to(root)
+    if not 0 < path.stat().st_size < 12_000_000:
+        raise ValueError("Owner original PNG violates file-size limit")
+    raw = path.read_bytes()
+    if raw[:8] != b"\\x89PNG\\r\\n\\x1a\\n" or raw[12:16] != b"IHDR":
+        raise ValueError("Original logo staged path does not contain PNG")
+    width, height = struct.unpack(">II", raw[16:24])
+    digest = hashlib.sha256(raw).hexdigest()
+    approved = digest == expected_sha and (width, height) == (2172, 724)
+    return {
+        "status": "OWNER_ORIGINAL_SHA_VERIFIED" if approved else "WRONG_OR_DEGRADED_LOGO_REJECTED",
+        "relativePath": "generated/" + relative,
+        "sizeBytes": len(raw),
+        "dimensions": [width, height],
+        "sha256": digest,
+        "expectedSha256": expected_sha,
+        "sourceBytesTransferred": False,
+        "canRenderOwnerSelectedLogo": approved,
+    }
+
+
 def inspect_local_jjk_cc(args: dict[str, Any]) -> dict[str, Any]:
     """Read-only, bounded CC inspection inside generated/cc/jjk; never auto-approve captions."""
     import re
@@ -3866,6 +3908,9 @@ def execute_action(
             action,
             args,
         )
+
+    if action == "local-media.aml-production-logo-inspect":
+        return {"httpStatus": 200, "body": inspect_aml_production_source(args)}
 
     if action == "local-media.jjk-cc-inspect":
         return {"httpStatus": 200, "body": inspect_local_jjk_cc(args)}
