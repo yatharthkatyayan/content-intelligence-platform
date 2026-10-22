@@ -3388,7 +3388,7 @@ def inspect_aml_production_source(args: dict[str, Any]) -> dict[str, Any]:
     if not 0 < path.stat().st_size < 12_000_000:
         raise ValueError("Owner original PNG violates file-size limit")
     raw = path.read_bytes()
-    if raw[:8] != b"\\x89PNG\\r\\n\\x1a\\n" or raw[12:16] != b"IHDR":
+    if raw[:8] != b"\x89PNG\r\n\x1a\n" or raw[12:16] != b"IHDR":
         raise ValueError("Original logo staged path does not contain PNG")
     width, height = struct.unpack(">II", raw[16:24])
     digest = hashlib.sha256(raw).hexdigest()
