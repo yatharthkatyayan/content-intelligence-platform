@@ -3,7 +3,7 @@
   "createdAt": "2026-10-22",
   "instruction": "Prepare source-grounded English-dub source captions for both episodes and future E04 original selected four Highlights. DO NOT render, queue, replace, archive, publish or mark captions approved until full lexical and native word clock validation.",
   "branch": "feature/engagement-bait-cross-episode-render",
-  "status": "BOTH_EPISODES_SPRING_P03_R2_READY_E04_FOUR_CORRECTED_CAPTION_PLANS_STAGED_E05_R2_NATIVE_MASTER_AND_EIGHT_ACOUSTIC_CANDIDATES_RENDER_DISABLED",
+  "status": "E04_FOUR_INDEXED_SOURCE_CAPTION_PLANS_STAGED_E05_P03_R2_AND_695_SELECTED_NATIVE_CLOCKS_RECHECKED_TEN_VARIABLE_CLOCK_AUDIO_CANDIDATES_REVIEW_OPEN_NO_RENDER",
   "renderAllowed": false,
   "sourceIsAuthoritative": true,
   "referenceCcIsAuditedButNotNativeWordClockAuthority": true,
@@ -1711,7 +1711,24 @@
       6330,
       6331
     ],
-    "zeroUnindexedActorOmissionsNotCertified": true
+    "zeroUnindexedActorOmissionsNotCertified": true,
+    "latestSelectedR2ActorWordStage": "docs/transcript-verification/source-90-e05-h01-h03-spring-r2-verified-695-native-actor-caption-stage-no-render-2026-10-22.json",
+    "latestSelectedR2ActorWordIntegrityAudit": "docs/transcript-verification/source-90-e05-h01-h03-current-spring-r2-selected-695-word-clock-integrity-audit-2026-10-22.json",
+    "nativeWordAcousticV2Adjudication": "docs/transcript-verification/source-90-e05-p03-r2-ten-variable-actor-words-two-model-native-clock-adjudication-2026-10-22.json",
+    "allTenVariableCorrectedActorWordsHaveSourceAudioModelClockHypotheses": true,
+    "confirmedZeroActualSpokenOmissions": false,
+    "remainingOverlappingActorTimingDispute": [
+      "granddaughter",
+      "was"
+    ],
+    "remainingIndependentVillageControlIssue": 6334,
+    "selectedH01H03ExactR2ActorTextAndClockMatches": 695,
+    "r2DoubleDecodedCanonicalTerms": [
+      "Haibara",
+      "Jujutsu High School's",
+      "candid he is"
+    ],
+    "renderAllowed": false
   },
   "releaseRules": {
     "preserveOriginalVideos": true,
