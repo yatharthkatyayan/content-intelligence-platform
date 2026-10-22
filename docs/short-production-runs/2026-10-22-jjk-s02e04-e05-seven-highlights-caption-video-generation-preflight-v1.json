@@ -1,0 +1,384 @@
+{
+  "schema": "JJK_S02E04_E05_SEVEN_SOURCE_VERIFIED_CAPTION_PRE_RENDER_INPUT_INVENTORY_V1",
+  "captureDate": "2026-10-22",
+  "scope": "Caption data and preparation only for Episode4 four owner-selected existing Highlights and Episode5 three planned new Highlights; no rendering, scheduling, replacing, archiving or publication.",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprints": {
+    "source89": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+    "source90": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb"
+  },
+  "p03SpringAccepted": {
+    "source89": {
+      "status": "READY",
+      "zeroAmbiguousSpans": true,
+      "readbackIssue": 6273
+    },
+    "source90": {
+      "status": "READY",
+      "zeroAmbiguousSpans": true,
+      "readbackIssue": 6369,
+      "verifiedTranscriptFingerprint": "9bb3416cd8813abda5c32b154a83374c3c5bb3263eb48520066838c5ef040eae",
+      "fullOriginalRawIndexedWordCount": 2647,
+      "currentEffectiveSpokenCaptionWordCount": 2555
+    }
+  },
+  "sourceS02EnglishCC": {
+    "episode4": {
+      "path": "generated/cc/jjk/S02/04.srt",
+      "sha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904"
+    },
+    "episode5": {
+      "path": "generated/cc/jjk/S02/05.srt",
+      "sha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8"
+    }
+  },
+  "captionMetrics": {
+    "episode4SelectedSourceIndexedWords": 414,
+    "episode4SupplementaryActorWords": 15,
+    "episode4SelectedTotalActorWords": 429,
+    "episode5SelectedSourceIndexedWords": 695,
+    "episode5P05AudioEvidenceClockOverrides": 2,
+    "episode5SourceOriginalActorAcceptedR3FullEpisodeWords": 2555
+  },
+  "sevenHighlights": [
+    {
+      "episode": 4,
+      "highlightId": "H01",
+      "sourceContentId": 89,
+      "captionStageFile": "docs/short-production-runs/2026-10-22-source89-e04-h01-r1-selected-original-dub-new-cc-caption-only-no-render-r1.json",
+      "captionStageBlobSha": "2c48720e50b2837456da5229d78703914895fec0",
+      "sourceDialogueWordCount": 93,
+      "sourceIndexedWordCount": 91,
+      "originalDubSupplementaryWordCount": 2,
+      "allWordsValidAndWithinScene": true,
+      "editorialSceneCount": 7,
+      "selectedRawAudioWindows": [
+        [
+          362.2,
+          375.94
+        ],
+        [
+          405.7,
+          410.12
+        ],
+        [
+          418,
+          429.1
+        ],
+        [
+          450.31,
+          468.7
+        ],
+        [
+          483.59,
+          500.34
+        ]
+      ],
+      "candidateIsExecutableWorkerShapeAfterGates": true,
+      "currentStageNoRender": true,
+      "p05GatesOpen": [
+        "FINAL_ALL_ACTOR_AUDIO_AND_FRAME_QA"
+      ],
+      "oldSelectedMasterPreserved": true
+    },
+    {
+      "episode": 4,
+      "highlightId": "H02",
+      "sourceContentId": 89,
+      "captionStageFile": "docs/short-production-runs/2026-10-22-source89-h02-r1-new-cc-hey-there-two-actor-words-caption-only-staged-v1.json",
+      "captionStageBlobSha": "89690a73b19f1faef2373c20a6d77bd0c328403d",
+      "sourceDialogueWordCount": 105,
+      "sourceIndexedWordCount": 103,
+      "originalDubSupplementaryWordCount": 2,
+      "allWordsValidAndWithinScene": true,
+      "editorialSceneCount": 7,
+      "selectedRawAudioWindows": [
+        [
+          790.72,
+          800.92
+        ],
+        [
+          836.89,
+          848.98
+        ],
+        [
+          849.48,
+          855.77
+        ],
+        [
+          856.4,
+          861.21
+        ],
+        [
+          894.71,
+          911.35
+        ]
+      ],
+      "candidateIsExecutableWorkerShapeAfterGates": true,
+      "currentStageNoRender": true,
+      "p05GatesOpen": [
+        "YOURE_WORD_ONSET_SOURCE_DUB_EXACT_PHONEME_UNRESOLVED",
+        "FINAL_ALL_ACTOR_AUDIO_FRAME_QA"
+      ],
+      "oldSelectedMasterPreserved": true
+    },
+    {
+      "episode": 4,
+      "highlightId": "H03",
+      "sourceContentId": 89,
+      "captionStageFile": "docs/short-production-runs/2026-10-22-source89-h03-r2-dub-cc-restored-33-actor-words-natural-utterance-staged-r2.json",
+      "captionStageBlobSha": "a9a545db67468f8725e9d591d969cb3f850f44d7",
+      "sourceDialogueWordCount": 160,
+      "sourceIndexedWordCount": 149,
+      "originalDubSupplementaryWordCount": 11,
+      "allWordsValidAndWithinScene": true,
+      "editorialSceneCount": 8,
+      "selectedRawAudioWindows": [
+        [
+          989.11,
+          998.58
+        ],
+        [
+          1010.74,
+          1018.12
+        ],
+        [
+          1027.2,
+          1034.65
+        ],
+        [
+          1062.5,
+          1076.2
+        ],
+        [
+          1079.4,
+          1084.6
+        ],
+        [
+          1095.53,
+          1115.13
+        ],
+        [
+          1138.86,
+          1145.6
+        ],
+        [
+          1157.25,
+          1164.68
+        ]
+      ],
+      "candidateIsExecutableWorkerShapeAfterGates": true,
+      "currentStageNoRender": true,
+      "p05GatesOpen": [
+        "HONORED_EARTH_LONG_PAUSE_CAPTION_DISPLAY_ADJUDICATION",
+        "FINAL_ALL_ACTOR_AUDIO_FRAME_QA"
+      ],
+      "oldSelectedMasterPreserved": true
+    },
+    {
+      "episode": 4,
+      "highlightId": "H04",
+      "sourceContentId": 89,
+      "captionStageFile": "docs/short-production-runs/2026-10-22-source89-e04-h04-r3-selected-original-dub-new-cc-caption-only-no-render-r1.json",
+      "captionStageBlobSha": "3da75b0c0013a80982d847b22b042792071bf079",
+      "sourceDialogueWordCount": 71,
+      "sourceIndexedWordCount": 71,
+      "originalDubSupplementaryWordCount": 0,
+      "allWordsValidAndWithinScene": true,
+      "editorialSceneCount": 6,
+      "selectedRawAudioWindows": [
+        [
+          1356.85,
+          1359.859
+        ],
+        [
+          1359.859,
+          1361.82
+        ],
+        [
+          1362.56,
+          1369.81
+        ],
+        [
+          1372.45,
+          1374.7
+        ],
+        [
+          1388.73,
+          1399.76
+        ],
+        [
+          1410.75,
+          1417.29
+        ]
+      ],
+      "candidateIsExecutableWorkerShapeAfterGates": true,
+      "currentStageNoRender": true,
+      "p05GatesOpen": [
+        "FINAL_ALL_ACTOR_AUDIO_AND_FRAME_QA"
+      ],
+      "oldSelectedMasterPreserved": true
+    },
+    {
+      "episode": 5,
+      "highlightId": "H01",
+      "sourceContentId": 90,
+      "rendererCompatibleSourceDialogueWordBankFile": "docs/short-production-runs/2026-10-22-source90-e05-h01-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "rendererCompatibleWordBankBlobSha": "be104afb83dbdd64cb78acb385cda9c9d71629b1",
+      "sourceDialogueWordCount": 219,
+      "sourceIndexedWordCount": 219,
+      "captionOnlyP05WordClockOverrides": [],
+      "provisionalSafeSourceEnvelopeSeconds": [
+        950,
+        1053
+      ],
+      "firstLastActorCaptionWordSourceTimesSeconds": [
+        952.37,
+        1052.638
+      ],
+      "allCaptionWordsInsideProvisionalSafeSourceEnvelope": true,
+      "storyAndSourceShotTimelineFinal": false,
+      "p05GatesOpen": [
+        "UNINDEXED_ACTOR_UTTERANCE_COVERAGE_NOT_INDEPENDENTLY_PROVEN",
+        "UNEDITED_STORY_ENVELOPE_NOT_FINAL_SCENE_CUTS",
+        "ACTUAL_RENDER_AUDIO_FRAME_QA"
+      ],
+      "currentStageNoRender": true
+    },
+    {
+      "episode": 5,
+      "highlightId": "H02",
+      "sourceContentId": 90,
+      "rendererCompatibleSourceDialogueWordBankFile": "docs/short-production-runs/2026-10-22-source90-e05-h02-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "rendererCompatibleWordBankBlobSha": "0269701ef6ab15555eb9de67b0e6c3f523039560",
+      "sourceDialogueWordCount": 329,
+      "sourceIndexedWordCount": 329,
+      "captionOnlyP05WordClockOverrides": [
+        {
+          "wordIndex": 2482,
+          "word": "me.",
+          "previous": [
+            1284.706,
+            1286.307
+          ],
+          "new": [
+            1284.706,
+            1284.994
+          ]
+        }
+      ],
+      "provisionalSafeSourceEnvelopeSeconds": [
+        1174.65,
+        1300
+      ],
+      "firstLastActorCaptionWordSourceTimesSeconds": [
+        1174.853,
+        1298.116
+      ],
+      "allCaptionWordsInsideProvisionalSafeSourceEnvelope": true,
+      "storyAndSourceShotTimelineFinal": false,
+      "p05GatesOpen": [
+        "MEGUMI_WORD_ONSET_PHONETICALLY_UNRESOLVED",
+        "UNINDEXED_SECOND_SPEAKER_AND_CUTS_SOURCE_AUDIO_AUDIT",
+        "UNEDITED_STORY_ENVELOPE_NOT_FINAL_SCENE_CUTS",
+        "ACTUAL_RENDER_AUDIO_FRAME_QA"
+      ],
+      "currentStageNoRender": true
+    },
+    {
+      "episode": 5,
+      "highlightId": "H03",
+      "sourceContentId": 90,
+      "rendererCompatibleSourceDialogueWordBankFile": "docs/short-production-runs/2026-10-22-source90-e05-h03-accepted-r3-renderer-word-bank-p05-staged-no-render-v1.json",
+      "rendererCompatibleWordBankBlobSha": "0d7aa39ce605ced2d76b659106a63a8b600a0d99",
+      "sourceDialogueWordCount": 147,
+      "sourceIndexedWordCount": 147,
+      "captionOnlyP05WordClockOverrides": [
+        {
+          "wordIndex": 1230,
+          "word": "feel.",
+          "previous": [
+            630.424,
+            631.825
+          ],
+          "new": [
+            630.426,
+            630.747
+          ]
+        }
+      ],
+      "provisionalSafeSourceEnvelopeSeconds": [
+        592,
+        654
+      ],
+      "firstLastActorCaptionWordSourceTimesSeconds": [
+        592.831,
+        653.158
+      ],
+      "allCaptionWordsInsideProvisionalSafeSourceEnvelope": true,
+      "storyAndSourceShotTimelineFinal": false,
+      "p05GatesOpen": [
+        "UNINDEXED_ACTOR_UTTERANCE_COVERAGE_NOT_INDEPENDENTLY_PROVEN",
+        "UNEDITED_STORY_ENVELOPE_NOT_FINAL_SCENE_CUTS",
+        "ACTUAL_RENDER_AUDIO_FRAME_QA"
+      ],
+      "currentStageNoRender": true
+    }
+  ],
+  "rendererStyleForFutureNewAMVV2": {
+    "ownerApprovedCaptionPreset": "AMV_V2_KINETIC_CENTER",
+    "requiredField": {
+      "amvStyle": "AMV_V2"
+    },
+    "captionFont": "Montserrat ExtraBold 36px at 1080x1080 center 540,562; owner uploaded r6 reference",
+    "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+    "pictureGrade": "PREMIUM_SDR_BOLD",
+    "videoFramingPolicy": "SCENE",
+    "imageFramingPolicy": "COVER_CROP",
+    "videoFramingPerScene": "COVER_CROP",
+    "sourceAudioSpeed": 1,
+    "perScenePictureGradeOverridesAllowed": false,
+    "legacyR9FredokaNotDefault": true
+  },
+  "watermarkProductionGate": {
+    "ownerSelected": "Anime Moment Lab Neon Brush original PNG Glitch Shift",
+    "visibleFromSeconds": 5,
+    "hiddenBySeconds": 9,
+    "position": "bottom-center",
+    "originalTransparentSourceSize": [
+      2172,
+      724
+    ],
+    "originalSourceSha256": "c7ae595fc9798c832cea2d9d64712ed8aae415aeb55d7eebeef7e1d75cb4e658",
+    "originalHighResolutionAssetConfirmedStagedOnWindows": false,
+    "productionRendererIntegrated": false,
+    "lowResolution280x93PreviewAssetForbiddenForProduction": true,
+    "legacyUpperRightChannelBrandIsNotReplacementForSelectedGlitch": true,
+    "blockingBeforeBrandedProductionRender": true
+  },
+  "verifiedLocalHost": {
+    "controlIssue": 6382,
+    "readOnlyStatus": "IDLE",
+    "deployedCodeSha": "fa273ea7ff58cb5564633c8bcd2da405801077d7",
+    "appSpringTestCountPassed": 185,
+    "localWorkerContainerPresent": true,
+    "physicalNewVideoOrBrandPilotNotPerformed": true
+  },
+  "preservedExistingEpisode4ReleaseMasterCollection": "docs/short-production-runs/2026-10-22-source89-e04-all-four-owner-selected-exact-collection-v2.json",
+  "newEpisode5H02FirstWordSafeOpeningBoundary": "docs/short-production-runs/2026-10-22-source90-e05-h02-first-word-natural-audio-boundary-generation-prep-v1.json",
+  "p05RemainingReleaseConditions": [
+    "Finish independently source-grounded audio onset and caption display holding at E04 H02 You're ~859s and E04 H03 earth pause ~1012–1015s",
+    "Finish E05 H02 Megumi's onset ~1242s using actual phonetic source evidence; do not use CC cue interpolation",
+    "Complete utterance-boundary and unindexed speaker coverage validation for all selected audio clips; E05 village overlaps ~790s are outside selected H01-H03 but still episode-wide P05 risk",
+    "Select final source-authentic editorial cut, speaker/shot focus and retention beats for E05 H01-H03; preliminary source windows are NOT ready to feed unedited directly to rendering",
+    "Stage and visually validate high-resolution sharp watermark production implementation on Windows for branded output",
+    "When the user authorizes rendering, create immutable new filenames and perform local Windows worker MP4 output FFprobe, audio, caption, face obstruction, watermark QA before any archival selection"
+  ],
+  "renderAllowed": false,
+  "queuedVideoJobs": 0,
+  "existingVideosChanged": false,
+  "archiveChanged": false,
+  "uploadOrPublicationActions": 0,
+  "acceptanceClassification": "P03_COMPLETE_AND_SEVEN_CAPTION_INPUTS_STAGED; P05_FINAL_APPROVAL_AND_WATERMARK_PRODUCTION_NOT_COMPLETE; DO_NOT_RENDER",
+  "ownerRequestToStartRendersNotInThisTurn": true
+}
