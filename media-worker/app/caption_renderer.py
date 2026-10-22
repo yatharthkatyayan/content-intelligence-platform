@@ -840,7 +840,7 @@ def write_source_dialogue_ass(
     if fredoka_glow:
         _require_amv_v2_fredoka()
     caption_font_path = AMV_V2_FREDOKA_FONT_PATH if fredoka_glow else AMV_V2_MONT_FONT_PATH if amv_v2 else FONT_PATH
-    dialogue_font_size = 38 if fredoka_glow else 36 if amv_v2 else SQUARE_SOURCE_DIALOGUE_FONT_SIZE if is_square else SOURCE_DIALOGUE_FONT_SIZE
+    dialogue_font_size = 44 if fredoka_glow else 36 if amv_v2 else SQUARE_SOURCE_DIALOGUE_FONT_SIZE if is_square else SOURCE_DIALOGUE_FONT_SIZE
     normalized_cues: list[CaptionCue] = []
 
     for cue in cues:
@@ -939,7 +939,7 @@ def write_source_dialogue_ass(
         display_text = _wrap_caption_lines(
             cue.text,
             dialogue_font_size,
-            750 if centered else SOURCE_DIALOGUE_MAX_WIDTH,
+            690 if fredoka_glow else 750 if centered else SOURCE_DIALOGUE_MAX_WIDTH,
             font_path=caption_font_path,
         )
         display_text = _escape_ass_text(display_text, preserve_line_break=True)
