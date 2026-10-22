@@ -1157,7 +1157,7 @@
     "note": "CC is a version-specific candidate cross-checked against independently decoded original dub; availability newly established since original first-pass evidence. CC-conditioned forced alignment is not independent text proof."
   },
   "pass1LexicalDraftAdoptions": {
-    "resultCount": 15,
+    "resultCount": 36,
     "classification": "P03_PASS1_DRAFT_EFFECTIVE_WORD_REPAIRS_PENDING_INDEPENDENT_PASS2",
     "method": "Only single indexed original English ASR mishearings with exact downloaded English-dub CC lexical match plus previously identified canonical/contextual evidence; restore spelling/lexeme preserving raw source clock. Exclude ambiguous longer speech and most morphology changes.",
     "source": "existing 44 proposal review, no duplicate full ASR",
@@ -1232,6 +1232,32 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 379,
+        "originalRawText": "Gaito!",
+        "pass1EffectiveText": "Geto-san!",
+        "immutableOriginalWordClock": [
+          282.157,
+          282.717
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 56,
+          "ccCueText": "Geto-san!",
+          "ccCueSeconds": [
+            281.8,
+            283.08
+          ],
+          "sameSourceDecoderTermRationale": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 434,
         "originalRawText": "Sataru",
         "pass1EffectiveText": "Satoru",
@@ -1248,6 +1274,32 @@
           "matchedCCLexeme": true,
           "sameSourceGroqAgreementCountWithinGap": 2,
           "existingCanonicalTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 454,
+        "originalRawText": "Sorcer?",
+        "pass1EffectiveText": "sorcerer?",
+        "immutableOriginalWordClock": [
+          319.67,
+          320.111
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 70,
+          "ccCueText": "Do you think you can keep going as a jujutsu sorcerer? It's not too hard for you?",
+          "ccCueSeconds": [
+            318.2,
+            321.79
+          ],
+          "sameSourceDecoderTermRationale": "English sorcerer actor term, check morphology"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -1301,6 +1353,32 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 832,
+        "originalRawText": "Zenon.",
+        "pass1EffectiveText": "Zen'in.",
+        "immutableOriginalWordClock": [
+          471.635,
+          472.115
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 123,
+          "ccCueText": "Toji Zen'in.",
+          "ccCueSeconds": [
+            470.78,
+            472.4
+          ],
+          "sameSourceDecoderTermRationale": "Zenin clan; original family name and character context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 999,
         "originalRawText": "Jiu-Jitsu",
         "pass1EffectiveText": "Jujutsu",
@@ -1347,6 +1425,32 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 1042,
+        "originalRawText": "Jiu-Jitsu",
+        "pass1EffectiveText": "Jujutsu",
+        "immutableOriginalWordClock": [
+          545.345,
+          545.825
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 149,
+          "ccCueText": "Jujutsu sorcerers circulate cursed energy through their own bodies well.",
+          "ccCueSeconds": [
+            545.16,
+            549.52
+          ],
+          "sameSourceDecoderTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 1065,
         "originalRawText": "Jiu-Jitsu",
         "pass1EffectiveText": "Jujutsu",
@@ -1363,6 +1467,110 @@
           "matchedCCLexeme": true,
           "sameSourceGroqAgreementCountWithinGap": 1,
           "existingCanonicalTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1080,
+        "originalRawText": "non-sourcers.",
+        "pass1EffectiveText": "non-sorcerers.",
+        "immutableOriginalWordClock": [
+          560.153,
+          561.034
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 153,
+          "ccCueText": "Then you could solve it simply by killing all non-sorcerers.",
+          "ccCueSeconds": [
+            557,
+            561.29
+          ],
+          "sameSourceDecoderTermRationale": "Canonical Jujutsu world term; singular/plural must be checked in phrase"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1081,
+        "originalRawText": "Keito.",
+        "pass1EffectiveText": "Geto-kun.",
+        "immutableOriginalWordClock": [
+          563.455,
+          564.015
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 154,
+          "ccCueText": "Geto-kun.",
+          "ccCueSeconds": [
+            563.32,
+            564.74
+          ],
+          "sameSourceDecoderTermRationale": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1096,
+        "originalRawText": "non-sorcurers",
+        "pass1EffectiveText": "non-sorcerers",
+        "immutableOriginalWordClock": [
+          575.801,
+          576.741
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 158,
+          "ccCueText": "Just keep culling non-sorcerers and",
+          "ccCueSeconds": [
+            574.75,
+            577.08
+          ],
+          "sameSourceDecoderTermRationale": "Canonical Jujutsu world term; singular/plural must be checked in phrase"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1150,
+        "originalRawText": "Jujutsu's",
+        "pass1EffectiveText": "jujutsu",
+        "immutableOriginalWordClock": [
+          601.792,
+          602.232
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 165,
+          "ccCueText": "I always thought jujutsu sorcery existed to protect non-sorcerers.",
+          "ccCueSeconds": [
+            601.29,
+            605.27
+          ],
+          "sameSourceDecoderTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -1393,6 +1601,32 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 1219,
+        "originalRawText": "Sorcercerer,",
+        "pass1EffectiveText": "sorcerer",
+        "immutableOriginalWordClock": [
+          626.421,
+          626.941
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 174,
+          "ccCueText": "of being a jujutsu sorcerer is so vague now",
+          "ccCueSeconds": [
+            625.47,
+            627.89
+          ],
+          "sameSourceDecoderTermRationale": "English sorcerer actor term, check morphology"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 1422,
         "originalRawText": "Sataru",
         "pass1EffectiveText": "Satoru",
@@ -1409,6 +1643,58 @@
           "matchedCCLexeme": true,
           "sameSourceGroqAgreementCountWithinGap": 2,
           "existingCanonicalTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1445,
+        "originalRawText": "Jiu-Jitsu",
+        "pass1EffectiveText": "jujutsu",
+        "immutableOriginalWordClock": [
+          741.53,
+          742.07
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 205,
+          "ccCueText": "This marathon game of being a jujutsu sorcerer...",
+          "ccCueSeconds": [
+            739.39,
+            742.21
+          ],
+          "sameSourceDecoderTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1578,
+        "originalRawText": "Sougarou",
+        "pass1EffectiveText": "Suguru",
+        "immutableOriginalWordClock": [
+          860.347,
+          860.788
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 234,
+          "ccCueText": "Suguru killed everyone in the village and—",
+          "ccCueSeconds": [
+            860.08,
+            863.1
+          ],
+          "sameSourceDecoderTermRationale": "Geto Suguru given name; source episode and Groq context"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -1439,6 +1725,32 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 1687,
+        "originalRawText": "Jiu-Zutsu",
+        "pass1EffectiveText": "jujutsu",
+        "immutableOriginalWordClock": [
+          918.279,
+          918.799
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 252,
+          "ccCueText": "I'm going to create a world of only jujutsu sorcerers.",
+          "ccCueSeconds": [
+            917.22,
+            919.34
+          ],
+          "sameSourceDecoderTermRationale": "Jujutsu terminology; apostrophe/syntactic phrasing still check"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 1739,
         "originalRawText": "Gaito.",
         "pass1EffectiveText": "Geto.",
@@ -1455,6 +1767,58 @@
           "matchedCCLexeme": true,
           "sameSourceGroqAgreementCountWithinGap": 1,
           "existingCanonicalTermRationale": "Canonical Geto surname in dialogue context; model-only proposal pending source passage confirmation"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1750,
+        "originalRawText": "Sugeru,",
+        "pass1EffectiveText": "Suguru,",
+        "immutableOriginalWordClock": [
+          952.37,
+          952.83
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 262,
+          "ccCueText": "Explain yourself, Suguru.",
+          "ccCueSeconds": [
+            951.91,
+            954.34
+          ],
+          "sameSourceDecoderTermRationale": "Geto Suguru given name; source episode and Groq context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 1863,
+        "originalRawText": "Sataru,",
+        "pass1EffectiveText": "Satoru?",
+        "immutableOriginalWordClock": [
+          1001.775,
+          1002.356
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 280,
+          "ccCueText": "You could do it, couldn't you, Satoru?",
+          "ccCueSeconds": [
+            1000.31,
+            1003.15
+          ],
+          "sameSourceDecoderTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
         },
         "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
         "pass2IndependentApproval": false,
@@ -1485,6 +1849,32 @@
         "p05ExactNewWordClockApproval": false
       },
       {
+        "wordIndex": 1898,
+        "originalRawText": "Saturu",
+        "pass1EffectiveText": "Satoru",
+        "immutableOriginalWordClock": [
+          1020.372,
+          1020.792
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 283,
+          "ccCueText": "Are you the strongest because you're Satoru Gojo?",
+          "ccCueSeconds": [
+            1016.11,
+            1019.63
+          ],
+          "sameSourceDecoderTermRationale": "Canonical Gojo given name; original source second opinion and CPU 994–1023 confirm Satoru"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
         "wordIndex": 2179,
         "originalRawText": "Megami",
         "pass1EffectiveText": "Megumi",
@@ -1506,8 +1896,165 @@
         "pass2IndependentApproval": false,
         "springPersisted": false,
         "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2217,
+        "originalRawText": "Sorcer",
+        "pass1EffectiveText": "sorcerer",
+        "immutableOriginalWordClock": [
+          1194.245,
+          1194.605
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 334,
+          "ccCueText": "He's from this big shot jujutsu sorcerer family called the Zen'in,",
+          "ccCueSeconds": [
+            1192.47,
+            1195.54
+          ],
+          "sameSourceDecoderTermRationale": "English sorcerer actor term, check morphology"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2220,
+        "originalRawText": "Zenon.",
+        "pass1EffectiveText": "Zen'in",
+        "immutableOriginalWordClock": [
+          1195.125,
+          1195.465
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 334,
+          "ccCueText": "He's from this big shot jujutsu sorcerer family called the Zen'in,",
+          "ccCueSeconds": [
+            1192.47,
+            1195.54
+          ],
+          "sameSourceDecoderTermRationale": "Zenin clan; original family name and character context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2264,
+        "originalRawText": "Zenon",
+        "pass1EffectiveText": "Zen'in",
+        "immutableOriginalWordClock": [
+          1208.871,
+          1209.151
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 340,
+          "ccCueText": "The Zen'in clan just loves strong powers.",
+          "ccCueSeconds": [
+            1208.63,
+            1211.27
+          ],
+          "sameSourceDecoderTermRationale": "Zenin clan; original family name and character context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2294,
+        "originalRawText": "Megami,",
+        "pass1EffectiveText": "Megumi-kun,",
+        "immutableOriginalWordClock": [
+          1217.858,
+          1218.278
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 343,
+          "ccCueText": "So, Megumi-kun,",
+          "ccCueSeconds": [
+            1217.19,
+            1218.85
+          ],
+          "sameSourceDecoderTermRationale": "Megumi Fushiguro; source-specific character and Groq corroboration"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2313,
+        "originalRawText": "Zenon",
+        "pass1EffectiveText": "Zen'in",
+        "immutableOriginalWordClock": [
+          1222.26,
+          1222.58
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 344,
+          "ccCueText": "you were the ultimate card that your dad kept on hand against the Zen'in clan.",
+          "ccCueSeconds": [
+            1218.85,
+            1223.19
+          ],
+          "sameSourceDecoderTermRationale": "Zenin clan; original family name and character context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
+      },
+      {
+        "wordIndex": 2445,
+        "originalRawText": "Zenon",
+        "pass1EffectiveText": "Zen'in",
+        "immutableOriginalWordClock": [
+          1267.013,
+          1267.373
+        ],
+        "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+        "rawTranscriptFingerprint": "c1321a5381cc6b7a4d54ad29bdd1d4e0e8d2183f9908a79532b3cf57cdd255c2",
+        "evidence": {
+          "candidateOriginalEnglishDubCC": "generated/cc/jjk/S02/05.srt",
+          "candidateCCSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
+          "ccCueIndex": 362,
+          "ccCueText": "Do you want to go to the Zen'in clan?",
+          "ccCueSeconds": [
+            1265.78,
+            1267.47
+          ],
+          "sameSourceDecoderTermRationale": "Zenin clan; original family name and character context"
+        },
+        "pass1Disposition": "DRAFT_LEXEME_ADOPTED_FOR_NEXT_RECONCILIATION",
+        "pass2IndependentApproval": false,
+        "springPersisted": false,
+        "p05ExactNewWordClockApproval": false
       }
-    ]
+    ],
+    "note": "Working source-fingerprinted lexical edits only; full original 0..2646 correction-integrated Pass1/Pass2, missing actual actor words and Spring READY not yet completed."
   },
   "newP05CandidateOverlay": "docs/transcript-verification/source-90-s02e05-cc-only-original-audio-word-clock-candidates-2026-10-22.json"
 }
