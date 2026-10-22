@@ -14,6 +14,14 @@
   "watermarkStyle": "AML_NEON_BRUSH_GLITCH",
   "sourceDialogueWords": [
     {
+      "wordIndex": 1758,
+      "text": "Hey!",
+      "startTimeSeconds": 972.793,
+      "endTimeSeconds": 973.233,
+      "confidence": 0.744,
+      "verified": true
+    },
+    {
       "wordIndex": 1759,
       "text": "quit",
       "startTimeSeconds": 973.215,
@@ -649,7 +657,7 @@
   "scenes": [
     {
       "type": "PLAY_SOURCE",
-      "sourceStartTimeSeconds": 973.05,
+      "sourceStartTimeSeconds": 972.76,
       "sourceEndTimeSeconds": 982.65,
       "visual": {
         "type": "VIDEO",
@@ -720,7 +728,8 @@
     "groqOriginalDubIssue": 978,
     "exactImprovement": "Starts with original source 973.05 actor HEY QUIT GETTING CARRIED AWAY! (not old garden and not partial uncaptioned 960s chorus); preserves full teacher quiet/disgrace/curious crowd response then full 'This is inappropriate' / 'family emergency', original Riko admonition, floating and Jujutsu High extraction. Original word clocks and separate Groq end times on last 'air', 'now', 'Sorry'. Removed duplicated overlap words in source WhisperX. No filler narration.",
     "noNarration": true,
-    "reviewPending": false
+    "reviewPending": false,
+    "finalOriginalDubHeyCorrection": "Independent original Groq #978 Hey at972.793-973.233 and CC #6445 Hey starts973.02; start scene972.76 to avoid deleting first interjection and add exact original word. Old raw P03 Hey envelope970.793–973.135 overlaps previous unrelated classmate line and was excluded."
   },
   "renderAllowed": true
 }
