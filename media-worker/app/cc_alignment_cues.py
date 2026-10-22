@@ -44,3 +44,28 @@ def select_caption_candidate_segments(
     if len(selected) > 50:
         raise ValueError("At most 50 candidate captions per local audio window")
     return selected, skipped
+
+
+def load_pinned_jjk_season2_cc(root, relative_path: str, expected_sha256: str) -> str:
+    """Read only SHA-pinned, locally curated S02 dialogue candidates for review."""
+    import hashlib
+    from pathlib import Path
+
+    if not isinstance(relative_path, str) or not re.fullmatch(r"S02/(?:0[1-9]|1[0-9]|2[0-3])\\.srt", relative_path):
+        raise ValueError("Only generated/cc/jjk/S02/01.srt through 23.srt are allowed")
+    if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
+        raise ValueError("An exact lowercase S02 CC SHA256 is required")
+    base = (Path(root) / "cc" / "jjk").resolve()
+    path = base / relative_path
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Requested local Season 2 subtitle is missing or symlinked")
+    path = path.resolve()
+    path.relative_to(base)
+    if not path.is_file() or path.stat().st_size > 1_048_576:
+        raise ValueError("CC file is missing or exceeds one MiB")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError("CC file content changed: SHA256 mismatch")
+    return raw.decode("utf-8-sig")
+
+
