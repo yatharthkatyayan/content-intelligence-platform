@@ -9060,6 +9060,45 @@ def sendai_recap_series_archive():
 # source-actor-audio/caption invariants for Recaps and Highlights.
 # The local asset inventory is scoped solely to generated/audio/meme.
 # Source files and the owner-approved Batch One releases are never mutated.
+# Owner-selected Highlight 05 phonk from a local music VIDEO, not the meme audio.
+# Preview-only route: native dub/SFX stay in the approved master, H264 copied.
+@app.get("/api/v1/media/highlight/phonk-videos")
+def list_highlight_phonk_videos():
+    from .highlight_phonk_preview import list_phonk_videos
+    try:
+        return list_phonk_videos(MEDIA_ROOT)
+    except (ValueError, FileNotFoundError) as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+
+
+class HighlightPhonkPreviewRequest(BaseModel):
+    formatType: str
+    audioVideoFileName: str
+    audioVideoSha256: str
+    startSeconds: float = 0.0
+
+
+@app.post("/api/v1/media/highlight/phonk-preview")
+def render_highlight_phonk_preview(request: HighlightPhonkPreviewRequest):
+    if request.formatType != "H05_PHONK_VIDEO_AUDIO_REVIEW_V1":
+        raise HTTPException(status_code=400, detail="Invalid highlight phonk formatType")
+    from .highlight_phonk_preview import render_preview
+    try:
+        return render_preview(
+            MEDIA_ROOT, audio_video_file_name=request.audioVideoFileName,
+            audio_video_sha256=request.audioVideoSha256,
+            start_seconds=request.startSeconds,
+        )
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except (OSError, subprocess.SubprocessError) as error:
+        raise HTTPException(
+            status_code=500, detail=f"H05 phonk preview failed: {type(error).__name__}"
+        ) from error
+
+
 @app.get("/api/v1/media/meme/audio-list")
 def inspect_meme_sound_assets():
     from .meme_audio_preview import list_meme_audio
