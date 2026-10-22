@@ -1028,7 +1028,71 @@
     "episodeWideUnscoredCandidateActorTokens": 146,
     "episodeWideRiskCues": 70,
     "captionNativeWordTimingApproved": false,
-    "reRenderPermitted": false
+    "reRenderPermitted": false,
+    "additionalTimingHazards": [
+      {
+        "highlightNumber": 3,
+        "word": "earth.",
+        "oldSourceDialogueWordSeconds": [
+          1012.127,
+          1015.29
+        ],
+        "oldDurationSeconds": 3.163,
+        "issue": "POTENTIALLY_EXTENDED_WORD_CLOCK_NEEDS_SOURCE_AUDIO_VERIFICATION",
+        "ccCueIndex": 214,
+        "ccCueStartSeconds": 1015.14,
+        "ccCueEndSeconds": 1018.16,
+        "implication": "Existing supplemental first 4 quoted words are already in old H03 but fall before downloaded CC cue window; do not duplicate or replace by SRT interpolation."
+      },
+      {
+        "highlightNumber": 3,
+        "word": "so,",
+        "oldSourceDialogueWordSeconds": [
+          994.872,
+          996.513
+        ],
+        "oldDurationSeconds": 1.641,
+        "issue": "POTENTIALLY_EXTENDED_WORD_CLOCK_CHECK_NATURAL_SPEECH_PAUSE"
+      }
+    ],
+    "priorityCaptionValidation": [
+      {
+        "highlightNumber": 1,
+        "terms": [
+          "Riffraff.",
+          "Idiot.",
+          "brute-force",
+          "would've"
+        ],
+        "reason": "CC tokens not independently native word-clock approved in selected original-dub scenes."
+      },
+      {
+        "highlightNumber": 2,
+        "terms": [
+          "Hey,",
+          "going to",
+          "Maybe",
+          "shock wave"
+        ],
+        "reason": "Verify original dub actor speech, audio timing and previously unlisted CC phrases."
+      },
+      {
+        "highlightNumber": 3,
+        "terms": [
+          "Throughout Heaven and Earth, I alone am the honored one.",
+          "Zen'in",
+          "affirm myself"
+        ],
+        "reason": "Entire first phrase already exists as old plan supplemental actor word entries; first four terms start ~4 seconds before CC cue, requiring source-clock verification, not duplicate SRT injection."
+      },
+      {
+        "highlightNumber": 4,
+        "terms": [
+          "feel about it"
+        ],
+        "reason": "Original selected plan maps feel but CC-only about and it may require native timing and lexical completion."
+      }
+    ]
   },
   "source90": {
     "episode": "JJK S02E05",
@@ -1068,5 +1132,16 @@
     "E05 dialogue/report-text overlaps classified, CC-only words with weak/missing scores not silently accepted",
     "E04 future four render plans independently validated against approved corrected caption-word layer",
     "Only after explicit later owner instruction may new Highlights rendering be considered"
-  ]
+  ],
+  "liveReadOnlyVerification": {
+    "controlAgentIssue": 6275,
+    "status": "IDLE",
+    "deployedSha": "c20132b0285701fa3478c4ce188c8fad4ec0497d",
+    "episode4Issue": 6273,
+    "episode4Spring": "READY",
+    "episode4AmbiguousSpans": 0,
+    "episode5Issue": 6274,
+    "episode5Result": "HTTP404_NO_FULL_EPISODE_VERIFICATION",
+    "noMutatingProductionActions": true
+  }
 }
