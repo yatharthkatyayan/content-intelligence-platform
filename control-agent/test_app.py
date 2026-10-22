@@ -3849,3 +3849,21 @@ class Season2SrtForceAlignControlTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AMLWatermarkLocalPreviewControlTests(unittest.TestCase):
+    def test_approved_brand_render_is_local_only_and_requires_no_args(self):
+        self.assertIn("media.aml-watermark-previews.render", app.MUTATING_ACTIONS)
+        self.assertNotIn("media.aml-watermark-previews.render", app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        call = app.command_to_call("media.aml-watermark-previews.render", {})
+        self.assertEqual(call.method, "POST")
+        self.assertTrue(call.url.endswith("/api/v1/media/aml-watermark-previews/render"))
+        self.assertTrue(not call.body or call.body == {})
+        for unsafe in (
+            {"path": "../generated/videos"},
+            {"sourceUrl": "https://attacker.test"},
+            {"overwrite": True},
+            {"effect": "arbitrary"},
+        ):
+            with self.assertRaises(ValueError):
+                app.command_to_call("media.aml-watermark-previews.render", unsafe)
