@@ -441,9 +441,9 @@
     {
       "wordIndex": 2187,
       "text": "showing.",
-      "startTimeSeconds": 1178.019,
-      "endTimeSeconds": 1178.839,
-      "confidence": null,
+      "startTimeSeconds": 1178.096,
+      "endTimeSeconds": 1178.437,
+      "confidence": 0.592,
       "verified": true
     },
     {
@@ -794,7 +794,10 @@
     "highResOwnerOriginalWindowsAssetNotConfirmed": true,
     "renderAllowed": false,
     "neverReuseOldArchive": true,
-    "noGeneratedNarration": true
+    "noGeneratedNarration": true,
+    "showingOriginalDubMediumAlignmentIssue": 6390,
+    "p05ShowingPhoneticTimingSource": "ORIGINAL_1173_TO_1179P2_MEDIUM_EN_SAME_ACTOR_AUDIO",
+    "originalDubPhoneticWordingSupportedByMediumAndGroq": "It's Achilles and the tortoise. Read a book your stupid is showing.; English downloaded CC different/possibly localized, not word clock authority"
   },
   "renderAllowed": false
 }
