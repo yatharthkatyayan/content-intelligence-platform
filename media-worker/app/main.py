@@ -643,9 +643,18 @@ class CreativeRenderRequest(BaseModel):
                 raise ValueError(
                     f"AMV_V2 scene {scene.order} overrides AMV V1 global SDR BOLD"
                 )
-        # Normalize the named style into the existing byte-for-byte r6
-        # caption path (36px Montserrat, original phrase clocks and animation).
+        # Owner-locked AMV V2 (Episode 2 H05 r2, approved 2026-10-23):
+        # 40px Montserrat original-dub captions and the 390px / 60%-opacity
+        # SHA-pinned Glitch Shift logo at 5-9s. Existing non-V2 requests are
+        # unaffected. The image resolver still fails closed if PNG is absent.
         self.sourceDialogueCaptionPreset = "AMV_V2_KINETIC_CENTER"
+        if self.watermarkStyle == "NONE":
+            self.watermarkStyle = "AML_NEON_BRUSH_GLITCH"
+        if self.channelBrand:
+            raise ValueError(
+                "AMV_V2 uses the brief bottom-center Neon Brush logo, "
+                "not persistent channelBrand"
+            )
         return self
 
     # None preserves legacy subtitle-track fallback for older callers.
