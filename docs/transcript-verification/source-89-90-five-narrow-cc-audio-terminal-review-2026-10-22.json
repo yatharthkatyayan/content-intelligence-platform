@@ -1,0 +1,787 @@
+{
+  "schema": "JJK_S02_EP04_EP05_FIVE_NARROW_ORIGINAL_DUB_CC_AUDIO_ALIGNMENT_TERMINAL_ADJUDICATION_V1",
+  "createdUtc": "2026-10-22T10:50:57.930Z",
+  "activeBranch": "feature/engagement-bait-cross-episode-render",
+  "sourceOfTruth": "Original actor dub audio plus SHA-pinned season 2 CC, original WhisperX clock remains immutable",
+  "ownerScope": "Caption-only research for E04/E05; no media rendering, publishing, or accepted Spring transcript edit",
+  "inputPlanPath": "docs/transcript-verification/source-89-90-five-narrow-original-dub-caption-recovery-probes-2026-10-22.json",
+  "baseSweep": "docs/transcript-verification/source-89-90-s02-cc-original-audio-terminal-alignment-evidence-2026-10-22.json",
+  "coverageInventory": "docs/transcript-verification/source-89-90-final-cc-cue-word-coverage-inventory-2026-10-22.json",
+  "resultStatus": "COMPLETE_REVIEW_ONLY_NO_P03_OR_P05_APPROVAL",
+  "statistics": {
+    "controls": 5,
+    "http200": 4,
+    "http500": 1,
+    "scoredAppearances": 26,
+    "rejectedAppearances": 31,
+    "newCcOnlyCandidateCount": 2,
+    "newCandidateScoreAbove065": 0,
+    "unmatchedPunctuation": [
+      "!"
+    ]
+  },
+  "criticalDispositions": [
+    {
+      "issue": 6239,
+      "status": "WORKER_HTTP500",
+      "decision": "DO_NOT_RETRY_IDENTICAL_CUE_OR_ASSUME_UNSPOKEN; retain original approved native evidence and 13 still-uncertain CC words in E04 cue180"
+    },
+    {
+      "issue": 6240,
+      "status": "NO_NEW_RECOVERED_CC_ONLY_WORDS",
+      "decision": "Retain original Gojo supplementary actor line; 6 opening words of cue214 remain acoustically unscored by this controlled aligner"
+    },
+    {
+      "issue": 6241,
+      "status": "ONE_WEAK_ADDITIONAL_ALIGNMENT",
+      "decision": "E05 cue70 'going' 319.203–319.383, score .491; acoustic candidate only; 7 other rejected words remain unresolved"
+    },
+    {
+      "issue": 6242,
+      "status": "NO_ADDITIONAL_ALIGNED_CC_ONLY_WORDS",
+      "decision": "Punctuation-only ! score .999 is an aligner artifact, not actor speech. 9 dialogue candidates rejected, do not turn accepted phrase into broken words"
+    },
+    {
+      "issue": 6243,
+      "status": "ONE_WEAK_ADDITIONAL_ALIGNMENT",
+      "decision": "E05 cue349 'I' 1233.254–1233.294, score .497; very short low-score clock, not approved; 8 rejected words, including 'don't', remain unresolved"
+    }
+  ],
+  "probes": [
+    {
+      "issue": 6239,
+      "episode": 4,
+      "sourceContentId": 89,
+      "aimedCueIndex": 180,
+      "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6239#issuecomment-6338823244",
+      "ccCueText": "He's blabbing on and on... And I couldn't understand anything the one person who could do it said!",
+      "window": null,
+      "httpStatus": null,
+      "overallStatus": "HTTP500_WORKER_ERROR",
+      "error": "{\"endpoint\": \"http://media-worker:8090/api/v1/media/local-episode/dub-transcript/local-s02-cc-force-align\", \"httpStatus\": 500, \"body\": {\"rawResponse\": \"Internal Server Error\"}}",
+      "acceptedWordCount": 0,
+      "rejectedWordCount": 0,
+      "candidateWordEstimate": null,
+      "acceptedWords": [],
+      "rejectedWords": [],
+      "skippedCues": [],
+      "newScoredCcOnlyCandidates": [],
+      "previouslyScoredOrNative": [],
+      "acousticNonLexicalArtifacts": [],
+      "unmatched": [],
+      "sourceFingerprint": null,
+      "ccSha256": null
+    },
+    {
+      "issue": 6240,
+      "episode": 4,
+      "sourceContentId": 89,
+      "aimedCueIndex": 214,
+      "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6240#issuecomment-6338833878",
+      "ccCueText": "\"Throughout Heaven and Earth, I alone am the honored one.\"",
+      "window": [
+        1014.84,
+        1018.46
+      ],
+      "httpStatus": 200,
+      "overallStatus": "HTTP200_ACOUSTIC_REVIEW_ONLY",
+      "error": null,
+      "acceptedWordCount": 4,
+      "rejectedWordCount": 6,
+      "candidateWordEstimate": 10,
+      "acceptedWords": [
+        {
+          "wordIndex": 0,
+          "text": "and",
+          "startTimeSeconds": 1015.704,
+          "endTimeSeconds": 1015.784,
+          "confidence": 0.5
+        },
+        {
+          "wordIndex": 1,
+          "text": "the",
+          "startTimeSeconds": 1016.791,
+          "endTimeSeconds": 1016.932,
+          "confidence": 0.839
+        },
+        {
+          "wordIndex": 2,
+          "text": "honored",
+          "startTimeSeconds": 1017.053,
+          "endTimeSeconds": 1017.496,
+          "confidence": 0.908
+        },
+        {
+          "wordIndex": 3,
+          "text": "one.\"",
+          "startTimeSeconds": 1017.757,
+          "endTimeSeconds": 1017.898,
+          "confidence": 0.981
+        }
+      ],
+      "rejectedWords": [
+        {
+          "word": "\"Throughout",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "Heaven",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "Earth,",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "I",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "alone",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "am",
+          "reason": "unscored_or_low_score"
+        }
+      ],
+      "skippedCues": [],
+      "newScoredCcOnlyCandidates": [],
+      "previouslyScoredOrNative": [
+        {
+          "cueIndex": 214,
+          "wordInCueIndex": 2,
+          "word": "and",
+          "acousticStartSeconds": 1015.704,
+          "acousticEndSeconds": 1015.784,
+          "score": 0.5,
+          "previousClockStatus": "SCORED_CC_CONDITIONED_AUDIO_CLOCK_CANDIDATE",
+          "sourceNativeIndex": null
+        },
+        {
+          "cueIndex": 214,
+          "wordInCueIndex": 7,
+          "word": "the",
+          "acousticStartSeconds": 1016.791,
+          "acousticEndSeconds": 1016.932,
+          "score": 0.839,
+          "previousClockStatus": "SCORED_CC_CONDITIONED_AUDIO_CLOCK_CANDIDATE",
+          "sourceNativeIndex": null
+        },
+        {
+          "cueIndex": 214,
+          "wordInCueIndex": 8,
+          "word": "honored",
+          "acousticStartSeconds": 1017.053,
+          "acousticEndSeconds": 1017.496,
+          "score": 0.908,
+          "previousClockStatus": "SCORED_CC_CONDITIONED_AUDIO_CLOCK_CANDIDATE",
+          "sourceNativeIndex": null
+        },
+        {
+          "cueIndex": 214,
+          "wordInCueIndex": 9,
+          "word": "one.\"",
+          "acousticStartSeconds": 1017.757,
+          "acousticEndSeconds": 1017.898,
+          "score": 0.981,
+          "previousClockStatus": "SCORED_CC_CONDITIONED_AUDIO_CLOCK_CANDIDATE",
+          "sourceNativeIndex": null
+        }
+      ],
+      "acousticNonLexicalArtifacts": [],
+      "unmatched": [],
+      "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+      "ccSha256": "eb38d2d2a5048c340246d184af61b3d828439eecd7898303a89bf3fa2ac0b904"
+    },
+    {
+      "issue": 6241,
+      "episode": 5,
+      "sourceContentId": 90,
+      "aimedCueIndex": 70,
+      "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6241#issuecomment-6338839267",
+      "ccCueText": "Do you think you can keep going as a jujutsu sorcerer? It's not too hard for you?",
+      "window": [
+        317.9,
+        322.09
+      ],
+      "httpStatus": 200,
+      "overallStatus": "HTTP200_ACOUSTIC_REVIEW_ONLY",
+      "error": null,
+      "acceptedWordCount": 9,
+      "rejectedWordCount": 8,
+      "candidateWordEstimate": 17,
+      "acceptedWords": [
+        {
+          "wordIndex": 0,
+          "text": "Do",
+          "startTimeSeconds": 318.34,
+          "endTimeSeconds": 318.421,
+          "confidence": 0.901
+        },
+        {
+          "wordIndex": 1,
+          "text": "you",
+          "startTimeSeconds": 318.441,
+          "endTimeSeconds": 318.561,
+          "confidence": 0.836
+        },
+        {
+          "wordIndex": 2,
+          "text": "think",
+          "startTimeSeconds": 318.581,
+          "endTimeSeconds": 318.822,
+          "confidence": 0.518
+        },
+        {
+          "wordIndex": 3,
+          "text": "going",
+          "startTimeSeconds": 319.203,
+          "endTimeSeconds": 319.383,
+          "confidence": 0.491
+        },
+        {
+          "wordIndex": 4,
+          "text": "sorcerer?",
+          "startTimeSeconds": 319.664,
+          "endTimeSeconds": 320.105,
+          "confidence": 0.84
+        },
+        {
+          "wordIndex": 5,
+          "text": "It's",
+          "startTimeSeconds": 320.727,
+          "endTimeSeconds": 320.867,
+          "confidence": 0.83
+        },
+        {
+          "wordIndex": 6,
+          "text": "not",
+          "startTimeSeconds": 320.908,
+          "endTimeSeconds": 321.068,
+          "confidence": 0.764
+        },
+        {
+          "wordIndex": 7,
+          "text": "too",
+          "startTimeSeconds": 321.088,
+          "endTimeSeconds": 321.248,
+          "confidence": 0.763
+        },
+        {
+          "wordIndex": 8,
+          "text": "hard",
+          "startTimeSeconds": 321.309,
+          "endTimeSeconds": 321.549,
+          "confidence": 0.973
+        }
+      ],
+      "rejectedWords": [
+        {
+          "word": "you",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "can",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "keep",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "as",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "a",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "jujutsu",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "for",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "you?",
+          "reason": "unscored_or_low_score"
+        }
+      ],
+      "skippedCues": [],
+      "newScoredCcOnlyCandidates": [
+        {
+          "cueIndex": 70,
+          "wordInCueIndex": 6,
+          "word": "going",
+          "acousticStartSeconds": 319.203,
+          "acousticEndSeconds": 319.383,
+          "score": 0.491,
+          "previousClockStatus": "CC_CUE_PROVISIONAL_ONLY_NO_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": null
+        }
+      ],
+      "previouslyScoredOrNative": [
+        {
+          "cueIndex": 70,
+          "wordInCueIndex": 0,
+          "word": "Do",
+          "acousticStartSeconds": 318.34,
+          "acousticEndSeconds": 318.421,
+          "score": 0.901,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 448
+        },
+        {
+          "cueIndex": 70,
+          "wordInCueIndex": 1,
+          "word": "you",
+          "acousticStartSeconds": 318.441,
+          "acousticEndSeconds": 318.561,
+          "score": 0.836,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 449
+        },
+        {
+          "cueIndex": 70,
+          "wordInCueIndex": 2,
+          "word": "think",
+          "acousticStartSeconds": 318.581,
+          "acousticEndSeconds": 318.822,
+          "score": 0.518,
+          "previousClockStatus": "SCORED_CC_CONDITIONED_AUDIO_CLOCK_CANDIDATE",
+          "sourceNativeIndex": null
+        },
+        {
+          "cueIndex": 70,
+          "wordInCueIndex": 10,
+          "word": "sorcerer?",
+          "acousticStartSeconds": 319.664,
+          "acousticEndSeconds": 320.105,
+          "score": 0.84,
+          "previousClockStatus": "SCORED_CC_CONDITIONED_AUDIO_CLOCK_CANDIDATE",
+          "sourceNativeIndex": null
+        },
+        {
+          "cueIndex": 70,
+          "wordInCueIndex": 11,
+          "word": "It's",
+          "acousticStartSeconds": 320.727,
+          "acousticEndSeconds": 320.867,
+          "score": 0.83,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 455
+        },
+        {
+          "cueIndex": 70,
+          "wordInCueIndex": 12,
+          "word": "not",
+          "acousticStartSeconds": 320.908,
+          "acousticEndSeconds": 321.068,
+          "score": 0.764,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 456
+        },
+        {
+          "cueIndex": 70,
+          "wordInCueIndex": 13,
+          "word": "too",
+          "acousticStartSeconds": 321.088,
+          "acousticEndSeconds": 321.248,
+          "score": 0.763,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 457
+        },
+        {
+          "cueIndex": 70,
+          "wordInCueIndex": 14,
+          "word": "hard",
+          "acousticStartSeconds": 321.309,
+          "acousticEndSeconds": 321.549,
+          "score": 0.973,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 458
+        }
+      ],
+      "acousticNonLexicalArtifacts": [],
+      "unmatched": [],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8"
+    },
+    {
+      "issue": 6242,
+      "episode": 5,
+      "sourceContentId": 90,
+      "aimedCueIndex": 274,
+      "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6242#issuecomment-6338846967",
+      "ccCueText": "You're going to kill all non-sorcerers and create a world of only jujutsu sorcerers?!",
+      "window": [
+        984.85,
+        989.03
+      ],
+      "httpStatus": 200,
+      "overallStatus": "HTTP200_ACOUSTIC_REVIEW_ONLY",
+      "error": null,
+      "acceptedWordCount": 6,
+      "rejectedWordCount": 9,
+      "candidateWordEstimate": 14,
+      "acceptedWords": [
+        {
+          "wordIndex": 0,
+          "text": "You're",
+          "startTimeSeconds": 985.592,
+          "endTimeSeconds": 986.015,
+          "confidence": 0.613
+        },
+        {
+          "wordIndex": 1,
+          "text": "going",
+          "startTimeSeconds": 986.035,
+          "endTimeSeconds": 986.196,
+          "confidence": 0.472
+        },
+        {
+          "wordIndex": 2,
+          "text": "to",
+          "startTimeSeconds": 986.216,
+          "endTimeSeconds": 986.276,
+          "confidence": 0.952
+        },
+        {
+          "wordIndex": 3,
+          "text": "kill",
+          "startTimeSeconds": 986.317,
+          "endTimeSeconds": 986.477,
+          "confidence": 0.584
+        },
+        {
+          "wordIndex": 4,
+          "text": "sorcerers?!",
+          "startTimeSeconds": 987.825,
+          "endTimeSeconds": 988.167,
+          "confidence": 0.513
+        },
+        {
+          "wordIndex": 5,
+          "text": "!",
+          "startTimeSeconds": 988.147,
+          "endTimeSeconds": 988.167,
+          "confidence": 0.999
+        }
+      ],
+      "rejectedWords": [
+        {
+          "word": "all",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "non-sorcerers",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "and",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "create",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "a",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "world",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "of",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "only",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "jujutsu",
+          "reason": "unscored_or_low_score"
+        }
+      ],
+      "skippedCues": [
+        {
+          "start": 983.66,
+          "end": 985.15,
+          "reason": "partial_window_cue"
+        },
+        {
+          "start": 988.73,
+          "end": 990.17,
+          "reason": "partial_window_cue"
+        }
+      ],
+      "newScoredCcOnlyCandidates": [],
+      "previouslyScoredOrNative": [
+        {
+          "cueIndex": 274,
+          "wordInCueIndex": 0,
+          "word": "You're",
+          "acousticStartSeconds": 985.592,
+          "acousticEndSeconds": 986.015,
+          "score": 0.613,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 1829
+        },
+        {
+          "cueIndex": 274,
+          "wordInCueIndex": 1,
+          "word": "going",
+          "acousticStartSeconds": 986.035,
+          "acousticEndSeconds": 986.196,
+          "score": 0.472,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 1831
+        },
+        {
+          "cueIndex": 274,
+          "wordInCueIndex": 2,
+          "word": "to",
+          "acousticStartSeconds": 986.216,
+          "acousticEndSeconds": 986.276,
+          "score": 0.952,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 1832
+        },
+        {
+          "cueIndex": 274,
+          "wordInCueIndex": 3,
+          "word": "kill",
+          "acousticStartSeconds": 986.317,
+          "acousticEndSeconds": 986.477,
+          "score": 0.584,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 1833
+        },
+        {
+          "cueIndex": 274,
+          "wordInCueIndex": 13,
+          "word": "sorcerers?!",
+          "acousticStartSeconds": 987.825,
+          "acousticEndSeconds": 988.167,
+          "score": 0.513,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 1836
+        }
+      ],
+      "acousticNonLexicalArtifacts": [
+        {
+          "wordIndex": 5,
+          "text": "!",
+          "startTimeSeconds": 988.147,
+          "endTimeSeconds": 988.167,
+          "confidence": 0.999
+        }
+      ],
+      "unmatched": [
+        {
+          "wordIndex": 5,
+          "text": "!",
+          "startTimeSeconds": 988.147,
+          "endTimeSeconds": 988.167,
+          "confidence": 0.999
+        }
+      ],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8"
+    },
+    {
+      "issue": 6243,
+      "episode": 5,
+      "sourceContentId": 90,
+      "aimedCueIndex": 349,
+      "sourceIssueComment": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6243#issuecomment-6338865178",
+      "ccCueText": "I haven't even seen him in years, so I don't remember what he looks like.",
+      "window": [
+        1231.85,
+        1235.34
+      ],
+      "httpStatus": 200,
+      "overallStatus": "HTTP200_ACOUSTIC_REVIEW_ONLY",
+      "error": null,
+      "acceptedWordCount": 7,
+      "rejectedWordCount": 8,
+      "candidateWordEstimate": 15,
+      "acceptedWords": [
+        {
+          "wordIndex": 0,
+          "text": "I",
+          "startTimeSeconds": 1232.29,
+          "endTimeSeconds": 1232.331,
+          "confidence": 0.5
+        },
+        {
+          "wordIndex": 1,
+          "text": "I",
+          "startTimeSeconds": 1233.254,
+          "endTimeSeconds": 1233.294,
+          "confidence": 0.497
+        },
+        {
+          "wordIndex": 2,
+          "text": "remember",
+          "startTimeSeconds": 1233.495,
+          "endTimeSeconds": 1233.816,
+          "confidence": 0.81
+        },
+        {
+          "wordIndex": 3,
+          "text": "what",
+          "startTimeSeconds": 1233.836,
+          "endTimeSeconds": 1233.936,
+          "confidence": 0.896
+        },
+        {
+          "wordIndex": 4,
+          "text": "he",
+          "startTimeSeconds": 1233.956,
+          "endTimeSeconds": 1233.996,
+          "confidence": 0.99
+        },
+        {
+          "wordIndex": 5,
+          "text": "looks",
+          "startTimeSeconds": 1234.037,
+          "endTimeSeconds": 1234.217,
+          "confidence": 0.865
+        },
+        {
+          "wordIndex": 6,
+          "text": "like.",
+          "startTimeSeconds": 1234.257,
+          "endTimeSeconds": 1234.418,
+          "confidence": 0.947
+        }
+      ],
+      "rejectedWords": [
+        {
+          "word": "haven't",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "even",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "seen",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "him",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "in",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "years,",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "so",
+          "reason": "unscored_or_low_score"
+        },
+        {
+          "word": "don't",
+          "reason": "unscored_or_low_score"
+        }
+      ],
+      "skippedCues": [
+        {
+          "start": 1229.37,
+          "end": 1232.15,
+          "reason": "partial_window_cue"
+        }
+      ],
+      "newScoredCcOnlyCandidates": [
+        {
+          "cueIndex": 349,
+          "wordInCueIndex": 0,
+          "word": "I",
+          "acousticStartSeconds": 1233.254,
+          "acousticEndSeconds": 1233.294,
+          "score": 0.497,
+          "previousClockStatus": "CC_CUE_PROVISIONAL_ONLY_NO_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": null
+        }
+      ],
+      "previouslyScoredOrNative": [
+        {
+          "cueIndex": 348,
+          "wordInCueIndex": 0,
+          "word": "I",
+          "acousticStartSeconds": 1232.29,
+          "acousticEndSeconds": 1232.331,
+          "score": 0.5,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 2332
+        },
+        {
+          "cueIndex": 349,
+          "wordInCueIndex": 10,
+          "word": "remember",
+          "acousticStartSeconds": 1233.495,
+          "acousticEndSeconds": 1233.816,
+          "score": 0.81,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 2350
+        },
+        {
+          "cueIndex": 349,
+          "wordInCueIndex": 11,
+          "word": "what",
+          "acousticStartSeconds": 1233.836,
+          "acousticEndSeconds": 1233.936,
+          "score": 0.896,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 2351
+        },
+        {
+          "cueIndex": 349,
+          "wordInCueIndex": 12,
+          "word": "he",
+          "acousticStartSeconds": 1233.956,
+          "acousticEndSeconds": 1233.996,
+          "score": 0.99,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 2352
+        },
+        {
+          "cueIndex": 349,
+          "wordInCueIndex": 13,
+          "word": "looks",
+          "acousticStartSeconds": 1234.037,
+          "acousticEndSeconds": 1234.217,
+          "score": 0.865,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 2353
+        },
+        {
+          "cueIndex": 349,
+          "wordInCueIndex": 14,
+          "word": "like.",
+          "acousticStartSeconds": 1234.257,
+          "acousticEndSeconds": 1234.418,
+          "score": 0.947,
+          "previousClockStatus": "ORIGINAL_WHISPERX_NATIVE_WORD_CLOCK",
+          "sourceNativeIndex": 2354
+        }
+      ],
+      "acousticNonLexicalArtifacts": [],
+      "unmatched": [],
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "ccSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8"
+    }
+  ]
+}
