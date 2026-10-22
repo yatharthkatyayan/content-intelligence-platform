@@ -92,7 +92,7 @@ def render_overlay_frames(folder: Path, logo: Image.Image, effect: int) -> None:
             scale = (.72 + .38 * pop) if t < .19 else 1.10 - .10 * ease((t - .19) / .22)
             ring_alpha = 0
             rad = 80
-            if t < .52:
+            if 0 < t < .52:
                 ring_alpha = round(190 * (1 - t / .52))
                 rad = round(72 + 46 * ease(t / .40))
             elif 1.62 < t < 1.95:
