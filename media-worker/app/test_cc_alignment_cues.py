@@ -55,5 +55,28 @@ class CaptionCandidateTest(unittest.TestCase):
                     cues, 345.9, 349.0, cue_end_slack_seconds=bad,
                 )
 
+class PinnedSeason2CcTest(unittest.TestCase):
+    def test_local_original_dub_candidate_requires_exact_file_identity(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from app.cc_alignment_cues import load_pinned_jjk_season2_cc
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            file = root / "cc" / "jjk" / "S02" / "05.srt"
+            file.parent.mkdir(parents=True)
+            file.write_text("1\\n00:13:09,430 --> 00:13:12,550\\nMy granddaughter was nearly killed!\\n", encoding="utf-8")
+            digest = hashlib.sha256(file.read_bytes()).hexdigest()
+            self.assertIn("granddaughter", load_pinned_jjk_season2_cc(root, "S02/05.srt", digest))
+            for bad_path in ("../05.srt", "S03/05.srt", "S02/../../05.srt", "S02/05.mp4"):
+                with self.subTest(path=bad_path), self.assertRaises(ValueError):
+                    load_pinned_jjk_season2_cc(root, bad_path, digest)
+            with self.assertRaises(ValueError):
+                load_pinned_jjk_season2_cc(root, "S02/05.srt", "0" * 64)
+            file.write_text("some other edit", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_pinned_jjk_season2_cc(root, "S02/05.srt", digest)
+
+
 if __name__ == "__main__":
     unittest.main()
