@@ -3867,3 +3867,16 @@ class AMLWatermarkLocalPreviewControlTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 app.command_to_call("media.aml-watermark-previews.render", unsafe)
+
+
+class AMLNeonBrushWindowsPreviewControlTests(unittest.TestCase):
+    def test_neon_brush_previews_are_only_local_and_no_args(self):
+        self.assertIn("media.aml-neon-brush-previews.render", app.MUTATING_ACTIONS)
+        self.assertNotIn("media.aml-neon-brush-previews.render", app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        call = app.command_to_call("media.aml-neon-brush-previews.render", {})
+        self.assertEqual(call.method, "POST")
+        self.assertTrue(call.url.endswith("/api/v1/media/aml-neon-brush-previews/render"))
+        self.assertFalse(call.body)
+        for unsafe in ({"path": "../"}, {"overwrite": True}, {"image": "http://example.test"}, {"duration": 9}):
+            with self.assertRaises(ValueError):
+                app.command_to_call("media.aml-neon-brush-previews.render", unsafe)
