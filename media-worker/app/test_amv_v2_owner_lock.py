@@ -37,6 +37,36 @@ class ApprovedAmvV2OwnerLockTests(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, "not persistent channelBrand"):
             sample_request(channelBrand=True)
 
+    def test_new_amv_v2_narration_fails_without_specific_causal_exception(self):
+        voice_scene = CreativeScene(
+            order=0, type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=10, sourceEndTimeSeconds=14,
+            voiceoverText="For context, the hidden order changed what happened.",
+            captionText="For context, the hidden order changed what happened.",
+            visual=CreativeVisual(type="VIDEO", framing="COVER_CROP"),
+        )
+        with self.assertRaisesRegex(ValidationError, "defaults to no narration"):
+            sample_request(scenes=[voice_scene])
+        with self.assertRaisesRegex(ValidationError, "defaults to no narration"):
+            sample_request(scenes=[voice_scene], amvV2NarrationJustification="Because context")
+
+    def test_rare_exception_requires_meaningful_written_causal_explanation(self):
+        voice_scene = CreativeScene(
+            order=0, type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=10, sourceEndTimeSeconds=14,
+            voiceoverText="That decision made him the target.",
+            captionText="That decision made him the target.",
+            visual=CreativeVisual(type="VIDEO", framing="COVER_CROP"),
+        )
+        explanation = (
+            "The original dub clips show the attack but never identify the off-screen "
+            "bounty decision, which is essential to understand the character's motive; "
+            "add one concise setup line before the original attack audio resumes."
+        )
+        req = sample_request(scenes=[voice_scene], amvV2NarrationJustification=explanation)
+        self.assertEqual(req.amvV2NarrationJustification, explanation)
+        self.assertEqual(req.watermarkStyle, "AML_NEON_BRUSH_GLITCH")
+
     def test_legacy_render_is_not_modified(self):
         req = sample_request(amvStyle="DEFAULT", watermarkStyle="NONE",
                              sourceDialogueCaptionPreset="DEFAULT", channelBrand=True)
