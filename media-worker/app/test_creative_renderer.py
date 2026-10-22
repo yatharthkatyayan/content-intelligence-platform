@@ -2269,6 +2269,74 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertNotIn("amv_v2_", legacy_graph)
         self.assertEqual(legacy_label, "[graded_source]")
 
+    def test_named_amv_v2_matches_uploaded_r6_montserrat_and_v1_picture(self):
+        scenes = [CreativeScene(
+            order=0, type="PLAY_SOURCE",
+            sourceStartTimeSeconds=0, sourceEndTimeSeconds=2,
+            visual=CreativeVisual(
+                type="VIDEO", framing="COVER_CROP", motion="STATIC",
+            ),
+        )]
+        manifest = {
+            "outputName": "owner-r6-style.mp4",
+            "scenes": scenes,
+            "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+            "videoFramingPolicy": "SCENE",
+            "pictureGrade": "PREMIUM_SDR_BOLD",
+            "amvStyle": "AMV_V2",
+        }
+        request = CreativeRenderRequest(**manifest)
+        self.assertEqual("AMV_V2", request.amvStyle)
+        self.assertEqual("PREMIUM_SDR_BOLD", request.pictureGrade)
+        self.assertEqual("NATIVE_SQUARE_1080_CAS018", request.renderProfile)
+        self.assertEqual(
+            "AMV_V2_KINETIC_CENTER", request.sourceDialogueCaptionPreset,
+        )
+        explicit = CreativeRenderRequest(
+            **{**manifest, "sourceDialogueCaptionPreset": "AMV_V2_KINETIC_CENTER"}
+        )
+        self.assertEqual(
+            "AMV_V2_KINETIC_CENTER", explicit.sourceDialogueCaptionPreset
+        )
+
+        # Historical Fredoka experiments remain renderable but MUST NOT be
+        # mistaken for the owner-approved, named AMV V2 production contract.
+        old_experiment = CreativeRenderRequest(
+            **{
+                **{k: v for k, v in manifest.items() if k != "amvStyle"},
+                "sourceDialogueCaptionPreset": "AMV_V2_FREDOKA_GLOW",
+            }
+        )
+        self.assertEqual("DEFAULT", old_experiment.amvStyle)
+        self.assertEqual(
+            "AMV_V2_FREDOKA_GLOW", old_experiment.sourceDialogueCaptionPreset
+        )
+        for illegal_preset in ("AMV_V2_FREDOKA_GLOW",):
+            with self.assertRaisesRegex(ValueError, "not an unrelated"):
+                CreativeRenderRequest(
+                    **{**manifest, "sourceDialogueCaptionPreset": illegal_preset}
+                )
+        with self.assertRaisesRegex(ValueError, "AMV V1 pictureGrade"):
+            CreativeRenderRequest(
+                **{**manifest, "pictureGrade": "AMV_V2_NEON_CRISP"}
+            )
+        with self.assertRaisesRegex(ValueError, "NATIVE_SQUARE_1080_CAS018"):
+            CreativeRenderRequest(
+                **{**manifest, "renderProfile": "STANDARD_1080"}
+            )
+        with self.assertRaisesRegex(ValueError, "full-bleed"):
+            CreativeRenderRequest(
+                **{**manifest, "videoFramingPolicy": "FIT_BLUR"}
+            )
+        overridden = [scenes[0].model_copy(update={
+            "visual": CreativeVisual(
+                type="VIDEO", framing="COVER_CROP",
+                pictureGrade="PREMIUM_SDR_LIGHT",
+            ),
+        })]
+        with self.assertRaisesRegex(ValueError, "global SDR BOLD"):
+            CreativeRenderRequest(**{**manifest, "scenes": overridden})
+
     def test_amv_v2_caption_preset_is_explicit_opt_in(self):
         default = CreativeRenderRequest(
             outputName="amv-default.mp4",
