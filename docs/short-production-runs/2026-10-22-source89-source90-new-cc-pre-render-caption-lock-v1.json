@@ -3,7 +3,7 @@
   "createdAt": "2026-10-22",
   "instruction": "Prepare source-grounded English-dub source captions for both episodes and future E04 original selected four Highlights. DO NOT render, queue, replace, archive, publish or mark captions approved until full lexical and native word clock validation.",
   "branch": "feature/engagement-bait-cross-episode-render",
-  "status": "BOTH_EPISODES_P03_SPRING_READY_SOURCE_NATIVE_CAPTION_STAGED_P05_FOUR_SELECTED_E04_AND_E05_SCENES_STILL_QUALITY_GATED_RENDER_DISABLED",
+  "status": "BOTH_EPISODES_SPRING_P03_R2_READY_E04_FOUR_CORRECTED_CAPTION_PLANS_STAGED_E05_R2_NATIVE_MASTER_AND_EIGHT_ACOUSTIC_CANDIDATES_RENDER_DISABLED",
   "renderAllowed": false,
   "sourceIsAuthoritative": true,
   "referenceCcIsAuditedButNotNativeWordClockAuthority": true,
@@ -364,7 +364,11 @@
               "approvedAsNativeCaption": false
             }
           }
-        ]
+        ],
+        "latestCorrectedCaptionStagingPlan": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-01-toji-geto-cursed-spirit-duel-p05-amv-corner-r1.json",
+        "latestStagedNativeSourceDialogueWordCount": 93,
+        "latestStagedCaptionReview": "ALL_SELECTED_WORD_TIMES_FALL_WITHIN_PLAY_SOURCE_AND_NO_DUPLICATE_NATIVE_INDEXES; ORIGINAL_ACTOR_ACOUSTIC_P05_QA_STILL_OPEN",
+        "renderAllowed": false
       },
       {
         "highlightNumber": 2,
@@ -635,7 +639,11 @@
               "approvedAsNativeCaption": false
             }
           }
-        ]
+        ],
+        "latestCorrectedCaptionStagingPlan": "docs/short-production-runs/2026-10-22-source89-h02-r1-new-cc-hey-there-two-actor-words-caption-only-staged-v1.json",
+        "latestStagedNativeSourceDialogueWordCount": 105,
+        "latestStagedCaptionReview": "ALL_SELECTED_WORD_TIMES_FALL_WITHIN_PLAY_SOURCE_AND_NO_DUPLICATE_NATIVE_INDEXES; ORIGINAL_ACTOR_ACOUSTIC_P05_QA_STILL_OPEN",
+        "renderAllowed": false
       },
       {
         "highlightNumber": 3,
@@ -1354,7 +1362,11 @@
               "approvedAsNativeCaption": false
             }
           }
-        ]
+        ],
+        "latestCorrectedCaptionStagingPlan": "docs/short-production-runs/2026-10-22-source89-h03-r2-dub-cc-restored-33-actor-words-natural-utterance-staged-r2.json",
+        "latestStagedNativeSourceDialogueWordCount": 160,
+        "latestStagedCaptionReview": "ALL_SELECTED_WORD_TIMES_FALL_WITHIN_PLAY_SOURCE_AND_NO_DUPLICATE_NATIVE_INDEXES; ORIGINAL_ACTOR_ACOUSTIC_P05_QA_STILL_OPEN",
+        "renderAllowed": false
       },
       {
         "highlightNumber": 4,
@@ -1529,7 +1541,11 @@
               "approvedAsNativeCaption": false
             }
           }
-        ]
+        ],
+        "latestCorrectedCaptionStagingPlan": "docs/short-production-runs/2026-10-22-source89-s02e04-highlight-04-gojo-geto-morality-no-narration-actor-crop-r3.json",
+        "latestStagedNativeSourceDialogueWordCount": 71,
+        "latestStagedCaptionReview": "ALL_SELECTED_WORD_TIMES_FALL_WITHIN_PLAY_SOURCE_AND_NO_DUPLICATE_NATIVE_INDEXES; ORIGINAL_ACTOR_ACOUSTIC_P05_QA_STILL_OPEN",
+        "renderAllowed": false
       }
     ],
     "selectedCcOnlyCandidates": 51,
@@ -1637,7 +1653,18 @@
       "status": "CORRECTED_EVIDENCE_OPEN_P05_NOT_RENDER_APPROVED"
     },
     "h03HonoredOneTwoIndependentLongContextModelsAgreeOnAllTenWordClocks": true,
-    "h03HonoredOneP05SourceAcousticEvidence": "docs/transcript-verification/source-89-e04-h03-honored-one-two-model-source-dub-clock-adjudication-2026-10-22.json"
+    "h03HonoredOneP05SourceAcousticEvidence": "docs/transcript-verification/source-89-e04-h03-honored-one-two-model-source-dub-clock-adjudication-2026-10-22.json",
+    "latestSelectedCaptionWordTotal": 429,
+    "latestSelectedCaptionPlansUpdatedForDownloadedDubCc": true,
+    "currentH03HonoredOneActorWordAudioEvidenceIssues": [
+      5386,
+      6307
+    ],
+    "currentH02HeyThereActorWordAudioEvidenceIssues": [
+      6294,
+      6309
+    ],
+    "latestSelectedSceneStructuralAudit": "429_WORDBYWORD_ENTRIES_WITHIN_SOURCE_SCENES_NO_DUPLICATE_INDEXES_NO_WORD_INTERVAL_OVERLAP_H03_LONG_EARTH_HOLD_REVIEW"
   },
   "source90": {
     "episode": "JJK S02E05",
@@ -1645,7 +1672,7 @@
     "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
     "downloadedCcPath": "generated/cc/jjk/S02/05.srt",
     "downloadedCcSha256": "1f6d538e8db037c4dc81bf47db4f2065fab5da2aa0f87b27911d3d93cb4ee7f8",
-    "springP03": "READY_ZERO_AMBIGUITY_6323_AND_6324_INITIAL_V1",
+    "springP03": "READY_ZERO_AMBIGUITY_6328_R2",
     "indexedRawOriginalWords": 2647,
     "originalCcTokens": 2564,
     "originalNativeMappedCcTokens": 1940,
@@ -1661,18 +1688,30 @@
     "knownLexicalOverlap": "granddaughter was — candidate supported by CC and independent Groq, conflicting simultaneous actor lines and no accepted native word clocks",
     "captionNativeWordTimingApproved": false,
     "episodeHighlightsPreparedForRendering": false,
-    "acceptedP03VerifiedTranscriptFingerprint": "3dfaa9d70877ec97d748c3cad23a43b5accc3b84482628d677e68f014ff5341f",
+    "acceptedP03VerifiedTranscriptFingerprint": "64e6326900d60bf818b1e1567ca1a94eefed32dc0ce7eed70ce1a90580721717",
     "originalActorWordCountAfterLexicalCorrectionsAndOSTSuppression": 2557,
     "nativeOriginalWhisperXIndexedSourceClocks": 2547,
     "multiWordCorrectedActorWordsAwaitingNativeClockQA": 10,
-    "p03R2TwoCanonicalGetoSpellingFixesPendingControlIssue": 6328,
+    "p03R2TwoCanonicalGetoSpellingFixesPendingControlIssue": null,
     "p03R2File": "docs/transcript-verification/source-90-p03-two-pass-original-english-dub-canonical-character-name-corrections-r2-2026-10-22.json",
-    "sourceNativeEffectiveWordMaster": "docs/transcript-verification/source-90-e05-p03-accepted-2557-effective-actor-word-native-caption-master-2026-10-22.json",
+    "sourceNativeEffectiveWordMaster": "docs/transcript-verification/source-90-e05-p03-r2-accepted-2557-effective-actor-word-native-caption-master-2026-10-22.json",
     "plannedH01H03SpringCorrectedCaptionWordStage": "docs/transcript-verification/source-90-e05-h01-h03-spring-verified-source-native-caption-words-no-render-2026-10-22.json",
     "selectedProvisionalHighlightsOriginalWordSlots": 699,
     "selectedSourceCorrectedNativeActorWordClocks": 695,
     "selectedOriginalAsrDuplicateHypothesesRemoved": 4,
-    "selectedSourceActorLexicalCorrections": 25
+    "selectedSourceActorLexicalCorrections": 25,
+    "p03R2AcceptedIssue": 6328,
+    "p03R2SpringStatus": "READY_ZERO_AMBIGUITY",
+    "variableOriginalActorAcousticWordClockEvidence": "docs/transcript-verification/source-90-e05-p03-r2-variable-original-actor-real-audio-word-clock-candidates-2026-10-22.json",
+    "variableActorP05AcousticScoredCandidateWords": 8,
+    "variableActorP05RemainingZeroClockCandidates": 2,
+    "variableActorP05NativeTimingApprovalPending": true,
+    "latestP05DiagnosticIssues": [
+      6329,
+      6330,
+      6331
+    ],
+    "zeroUnindexedActorOmissionsNotCertified": true
   },
   "releaseRules": {
     "preserveOriginalVideos": true,
@@ -1715,5 +1754,6 @@
     ],
     "userRequestedNoRender": true,
     "renderAllowed": false
-  }
+  },
+  "lastCaptionContinuation": "2026-10-22 real E05 Spring r2 Geto lexeme master update and P05 authentic audio clock recovery; no media renders or queued production."
 }
