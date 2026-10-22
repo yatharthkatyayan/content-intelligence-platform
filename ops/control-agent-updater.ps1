@@ -807,6 +807,7 @@ Invoke-Checked "docker" @(
     "app.test_caption_renderer",
     "app.test_creative_renderer",
     "app.test_meme_short_renderer",
+    "app.test_aml_watermark_preview",
     "app.test_task_notifications",
     "app.test_whisperx_transcriber",
     "app.test_cc_alignment_cues",
