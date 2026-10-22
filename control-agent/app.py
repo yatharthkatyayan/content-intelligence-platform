@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import os
 import shlex
 import shutil
@@ -4011,6 +4012,42 @@ def command_to_call(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/local-episode/dub-transcript/cache-key",
             {"relativePath": relative_path},
+        )
+
+    if action == "local-media.jjk-s02-cc-force-align":
+        relative_path = required_text(args, "relativePath")
+        cc_path = required_text(args, "ccRelativePath")
+        cc_sha = required_text(args, "ccSha256")
+        if not re.fullmatch(r"S02/(?:0[1-9]|1[0-9]|2[0-3])\.srt", cc_path):
+            raise ValueError("Only exact numbered Season 2 CC paths are allowed")
+        if not re.fullmatch(r"[0-9a-f]{64}", cc_sha):
+            raise ValueError("S02 CC SHA256 must be an exact lowercase digest")
+        try:
+            start = float(args.get("startTimeSeconds"))
+            end = float(args.get("endTimeSeconds"))
+        except (ValueError, TypeError) as exc:
+            raise ValueError("Bounded local S02 audio range required") from exc
+        if not math.isfinite(start) or not math.isfinite(end) or start < 0 or not 0 < end - start <= 30:
+            raise ValueError("Original audio window must be within 30 seconds")
+        if args.get("language", "en") != "en":
+            raise ValueError("Original English audio only")
+        audio_index = args.get("audioStreamIndex")
+        if audio_index is not None and (type(audio_index) is not int or audio_index < 0):
+            raise ValueError("audioStreamIndex must be a nonnegative integer")
+        slack = args.get("cueEndSlackSeconds", 0)
+        if isinstance(slack, bool) or not isinstance(slack, (float, int)) or not math.isfinite(slack) or not 0 <= slack <= 1.25:
+            raise ValueError("cueEndSlackSeconds must be between 0 and 1.25")
+        payload = {
+            "relativePath": relative_path, "ccRelativePath": cc_path, "ccSha256": cc_sha,
+            "startTimeSeconds": start, "endTimeSeconds": end, "language": "en",
+            "cueEndSlackSeconds": float(slack),
+        }
+        if audio_index is not None:
+            payload["audioStreamIndex"] = audio_index
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/local-episode/dub-transcript/local-s02-cc-force-align",
+            payload,
         )
 
     if action == "local-media.dub-cc-forced-align-window":
