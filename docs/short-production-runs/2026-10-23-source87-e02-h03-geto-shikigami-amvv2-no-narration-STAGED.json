@@ -150,14 +150,6 @@
       "verified": true
     },
     {
-      "wordIndex": 1419,
-      "text": "of",
-      "startTimeSeconds": 761.919,
-      "endTimeSeconds": 761.999,
-      "confidence": 0.02,
-      "verified": true
-    },
-    {
       "wordIndex": 1420,
       "text": "and",
       "startTimeSeconds": 761.983,
@@ -383,7 +375,7 @@
     },
     {
       "wordIndex": 1448,
-      "text": "along",
+      "text": "a long",
       "startTimeSeconds": 775.427,
       "endTimeSeconds": 775.667,
       "confidence": 0.756,
@@ -503,7 +495,7 @@
     },
     {
       "wordIndex": 1491,
-      "text": "Shikami",
+      "text": "Shikigami",
       "startTimeSeconds": 788.583,
       "endTimeSeconds": 789.244,
       "confidence": 0.746,
@@ -519,7 +511,7 @@
     },
     {
       "wordIndex": 1493,
-      "text": "Had",
+      "text": "Add",
       "startTimeSeconds": 790.224,
       "endTimeSeconds": 790.324,
       "confidence": 0.515,
@@ -782,6 +774,270 @@
       "verified": true
     },
     {
+      "wordIndex": 1530,
+      "text": "that",
+      "startTimeSeconds": 803.432,
+      "endTimeSeconds": 803.572,
+      "confidence": 0.86,
+      "verified": true
+    },
+    {
+      "wordIndex": 1531,
+      "text": "a",
+      "startTimeSeconds": 803.612,
+      "endTimeSeconds": 803.652,
+      "confidence": 0.654,
+      "verified": true
+    },
+    {
+      "wordIndex": 1532,
+      "text": "Shikigami",
+      "startTimeSeconds": 803.732,
+      "endTimeSeconds": 804.473,
+      "confidence": 0.733,
+      "verified": true
+    },
+    {
+      "wordIndex": 1533,
+      "text": "user",
+      "startTimeSeconds": 804.493,
+      "endTimeSeconds": 804.793,
+      "confidence": 0.462,
+      "verified": true
+    },
+    {
+      "wordIndex": 1534,
+      "text": "like",
+      "startTimeSeconds": 804.813,
+      "endTimeSeconds": 804.973,
+      "confidence": 0.887,
+      "verified": true
+    },
+    {
+      "wordIndex": 1535,
+      "text": "me",
+      "startTimeSeconds": 805.013,
+      "endTimeSeconds": 805.133,
+      "confidence": 0.986,
+      "verified": true
+    },
+    {
+      "wordIndex": 1536,
+      "text": "would",
+      "startTimeSeconds": 805.173,
+      "endTimeSeconds": 805.333,
+      "confidence": 0.926,
+      "verified": true
+    },
+    {
+      "wordIndex": 1537,
+      "text": "never",
+      "startTimeSeconds": 805.394,
+      "endTimeSeconds": 805.614,
+      "confidence": 0.734,
+      "verified": true
+    },
+    {
+      "wordIndex": 1538,
+      "text": "dare",
+      "startTimeSeconds": 805.674,
+      "endTimeSeconds": 805.874,
+      "confidence": 0.896,
+      "verified": true
+    },
+    {
+      "wordIndex": 1539,
+      "text": "to",
+      "startTimeSeconds": 805.894,
+      "endTimeSeconds": 805.954,
+      "confidence": 0.534,
+      "verified": true
+    },
+    {
+      "wordIndex": 1540,
+      "text": "get",
+      "startTimeSeconds": 805.994,
+      "endTimeSeconds": 806.114,
+      "confidence": 0.844,
+      "verified": true
+    },
+    {
+      "wordIndex": 1541,
+      "text": "close",
+      "startTimeSeconds": 806.174,
+      "endTimeSeconds": 806.414,
+      "confidence": 0.896,
+      "verified": true
+    },
+    {
+      "wordIndex": 1542,
+      "text": "enough",
+      "startTimeSeconds": 806.454,
+      "endTimeSeconds": 806.634,
+      "confidence": 0.759,
+      "verified": true
+    },
+    {
+      "wordIndex": 1543,
+      "text": "to",
+      "startTimeSeconds": 806.674,
+      "endTimeSeconds": 806.754,
+      "confidence": 0.774,
+      "verified": true
+    },
+    {
+      "wordIndex": 1544,
+      "text": "fight",
+      "startTimeSeconds": 806.834,
+      "endTimeSeconds": 807.055,
+      "confidence": 0.815,
+      "verified": true
+    },
+    {
+      "wordIndex": 1545,
+      "text": "him.",
+      "startTimeSeconds": 807.095,
+      "endTimeSeconds": 807.255,
+      "confidence": 0.952,
+      "verified": true
+    },
+    {
+      "wordIndex": 1546,
+      "text": "He's",
+      "startTimeSeconds": 807.895,
+      "endTimeSeconds": 808.175,
+      "confidence": 0.879,
+      "verified": true
+    },
+    {
+      "wordIndex": 1547,
+      "text": "someone",
+      "startTimeSeconds": 808.275,
+      "endTimeSeconds": 808.575,
+      "confidence": 0.966,
+      "verified": true
+    },
+    {
+      "wordIndex": 1548,
+      "text": "who",
+      "startTimeSeconds": 808.595,
+      "endTimeSeconds": 808.736,
+      "confidence": 0.725,
+      "verified": true
+    },
+    {
+      "wordIndex": 1549,
+      "text": "hates",
+      "startTimeSeconds": 808.776,
+      "endTimeSeconds": 808.996,
+      "confidence": 0.932,
+      "verified": true
+    },
+    {
+      "wordIndex": 1550,
+      "text": "close",
+      "startTimeSeconds": 809.076,
+      "endTimeSeconds": 809.316,
+      "confidence": 0.865,
+      "verified": true
+    },
+    {
+      "wordIndex": 1551,
+      "text": "combat,",
+      "startTimeSeconds": 809.356,
+      "endTimeSeconds": 809.656,
+      "confidence": 0.793,
+      "verified": true
+    },
+    {
+      "wordIndex": 1552,
+      "text": "and",
+      "startTimeSeconds": 809.676,
+      "endTimeSeconds": 809.756,
+      "confidence": 0.87,
+      "verified": true
+    },
+    {
+      "wordIndex": 1553,
+      "text": "yet",
+      "startTimeSeconds": 809.796,
+      "endTimeSeconds": 809.976,
+      "confidence": 0.874,
+      "verified": true
+    },
+    {
+      "wordIndex": 1554,
+      "text": "he",
+      "startTimeSeconds": 810.016,
+      "endTimeSeconds": 810.096,
+      "confidence": 0.976,
+      "verified": true
+    },
+    {
+      "wordIndex": 1555,
+      "text": "isn't",
+      "startTimeSeconds": 810.156,
+      "endTimeSeconds": 810.357,
+      "confidence": 0.819,
+      "verified": true
+    },
+    {
+      "wordIndex": 1556,
+      "text": "wary",
+      "startTimeSeconds": 810.437,
+      "endTimeSeconds": 810.757,
+      "confidence": 0.753,
+      "verified": true
+    },
+    {
+      "wordIndex": 1557,
+      "text": "of",
+      "startTimeSeconds": 810.797,
+      "endTimeSeconds": 810.857,
+      "confidence": 0.749,
+      "verified": true
+    },
+    {
+      "wordIndex": 1558,
+      "text": "it.",
+      "startTimeSeconds": 810.937,
+      "endTimeSeconds": 811.017,
+      "confidence": 0.988,
+      "verified": true
+    },
+    {
+      "wordIndex": 1559,
+      "text": "The",
+      "startTimeSeconds": 811.467,
+      "endTimeSeconds": 811.587,
+      "confidence": 0.411,
+      "verified": true
+    },
+    {
+      "wordIndex": 1560,
+      "text": "type",
+      "startTimeSeconds": 811.657,
+      "endTimeSeconds": 811.897,
+      "confidence": 0.988,
+      "verified": true
+    },
+    {
+      "wordIndex": 1561,
+      "text": "like",
+      "startTimeSeconds": 811.927,
+      "endTimeSeconds": 812.088,
+      "confidence": 0.908,
+      "verified": true
+    },
+    {
+      "wordIndex": 1562,
+      "text": "him",
+      "startTimeSeconds": 812.158,
+      "endTimeSeconds": 812.338,
+      "confidence": 0.89,
+      "verified": true
+    },
+    {
       "wordIndex": 1568,
       "text": "Looks",
       "startTimeSeconds": 815.71,
@@ -942,6 +1198,14 @@
       "verified": true
     },
     {
+      "wordIndex": 1588,
+      "text": "off?",
+      "startTimeSeconds": 828.619,
+      "endTimeSeconds": 828.799,
+      "confidence": 0.441,
+      "verified": true
+    },
+    {
       "wordIndex": 1589,
       "text": "Now,",
       "startTimeSeconds": 833.904,
@@ -1023,7 +1287,7 @@
       "order": 3,
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 786.55,
-      "sourceEndTimeSeconds": 795.87,
+      "sourceEndTimeSeconds": 795.72,
       "visual": {
         "type": "VIDEO",
         "framing": "COVER_CROP",
@@ -1047,7 +1311,7 @@
       "order": 5,
       "type": "PLAY_SOURCE",
       "sourceStartTimeSeconds": 800.258,
-      "sourceEndTimeSeconds": 803.3,
+      "sourceEndTimeSeconds": 812.35,
       "visual": {
         "type": "VIDEO",
         "framing": "COVER_CROP",
@@ -1117,14 +1381,18 @@
     }
   ],
   "runPreflight": {
-    "status": "PREPARED_PENDING_ORIGINAL_DUB_LEXICAL_SPOT_CHECK",
+    "status": "P05_NATIVE_GROQ_GPT_CC_RECONCILED_RENDER_READY",
     "ccWindowIssue": 6445,
     "verifiedSourceEffectiveWordsIssue": 4960,
     "originalPlanSha": "765e49282e8f968adfd6354d4b191654fd7586b4",
     "noNarrationRequired": true,
     "interpolatedWordClocks": false,
     "sourcePreservation": "Original hunter shikigami setup, Curse Manipulation identification, hunter's expected close-combat weakness, Geto plan reversal, decoy realization, and natural action end before unaligned 'You're mine!' line.",
-    "reviewPending": true
+    "reviewPending": false,
+    "groqOriginalDubIssue": 978,
+    "ccIssue": 6445,
+    "lexicalCorrectionDetails": "Removed spurious raw index 1419 'end.' (native original Groq #978 says 'in front and behind'); original native 'a long' and 'Add his youth' + Shikigami aligned to same verified source slots, corrected single 'off?' with independently timestamped Groq original dub 828.619–828.799 where old WhisperX exaggerated to830.802. Extend source 800.258–812.35 to preserve complete Plus... thought instead of clipping beginning of next sentence.",
+    "noTts": true
   },
-  "renderAllowed": false
+  "renderAllowed": true
 }
