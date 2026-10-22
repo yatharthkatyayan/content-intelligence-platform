@@ -3822,5 +3822,30 @@ class YouTubeLivePreflightControlTests(unittest.TestCase):
                 app.command_to_call(action, unsafe)
 
 
+class Season2SrtForceAlignControlTests(unittest.TestCase):
+    def test_bounded_pinned_original_audio_control(self):
+        args = {
+            "relativePath": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub].mkv",
+            "ccRelativePath": "S02/05.srt",
+            "ccSha256": "a" * 64,
+            "startTimeSeconds": 780,
+            "endTimeSeconds": 807,
+            "language": "en",
+        }
+        call = app.command_to_call("local-media.jjk-s02-cc-force-align", args)
+        self.assertEqual("POST", call.method)
+        self.assertIn("local-s02-cc-force-align", call.url)
+        self.assertEqual("S02/05.srt", call.body["ccRelativePath"])
+        self.assertEqual(807, call.body["endTimeSeconds"])
+        for broken in [
+            {**args, "ccRelativePath": "S03/05.srt"},
+            {**args, "ccRelativePath": "S02/../../05.srt"},
+            {**args, "ccSha256": "not-a-sha"},
+            {**args, "endTimeSeconds": 815},
+        ]:
+            with self.assertRaises(ValueError):
+                app.command_to_call("local-media.jjk-s02-cc-force-align", broken)
+
+
 if __name__ == "__main__":
     unittest.main()
