@@ -273,6 +273,16 @@ PICTURE_GRADE_FILTERS = {
         "eq=contrast=1.035:saturation=1.260"
     ),
     # Special split/bright-bloom graph handled in _picture_grade_source_prefix.
+    # Fishing owner-supplied 720p viral footage: gentle compression/noise cleanup,
+    # natural warm-neutral skin/wood tones, protected white highlights, and
+    # restrained detail recovery before quality upscale to portrait 1080p.
+    # Distinct from anime SDR BOLD; never apply to all anime source scenes.
+    "FISHING_HOOK_HD": (
+        "hqdn3d=1.2:1.0:2.5:2.0,"
+        "curves=all='0/0 0.16/0.135 0.48/0.495 0.80/0.855 1/1',"
+        "eq=contrast=1.035:saturation=1.12:brightness=0.004,"
+        "unsharp=5:5:0.22:3:3:0.0"
+    ),
     "AMV_V2_NEON_CRISP": "__AMV_V2_GRAPH__",
 }
 
@@ -302,6 +312,17 @@ CREATIVE_RENDER_PROFILES = {
     # Native 1:1 compositing: crop/refocus source at its real shot cuts,
     # then add measured TTS and square-safe ASS without post-cropping captions.
     # The final selector may use CAS018 after compositing but before subtitles.
+    # Fishing vertical phone-screen final; gentle CAS after 1080×1920
+    # composition, before source dialogue ASS burn-in. No false 4K upscaling.
+    "FISHING_VERTICAL_1080_HD": {
+        "width": 1080,
+        "height": 1920,
+        "finishFilter": "cas=strength=0.12,format=yuv420p",
+        "x264Preset": CREATIVE_VIDEO_PRESET,
+        "x264Crf": CREATIVE_VIDEO_CRF,
+        "x264Threads": None,
+        "nvencCq": CREATIVE_NVENC_CQ,
+    },
     "NATIVE_SQUARE_1080": {
         "width": 1080,
         "height": 1080,
