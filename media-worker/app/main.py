@@ -524,6 +524,14 @@ class VideoShotEdit(BaseModel):
     confidence: Optional[float] = None
 
 
+from .amv_v3_transitions import (
+    V3ReactionTransition,
+    reaction_layer_filter,
+    parent_camera_finish,
+    validate_timing as validate_v3_reaction_timing,
+)
+
+
 class SourceVideoReactionInsert(BaseModel):
     # Only the VIDEO of a PLAY_SOURCE scene is replaced over this interval.
     # The original source AUDIO and immutable dialogue captions remain tied
@@ -538,6 +546,8 @@ class SourceVideoReactionInsert(BaseModel):
     focusX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     focusEndX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
+    # Explicitly opt-in. None/HARD preserves old instantaneous insertion.
+    transition: Optional[V3ReactionTransition] = None
 
 
 class BackgroundBedConfig(BaseModel):
@@ -5457,12 +5467,14 @@ def _source_v3_multiple_reaction_graph(
     clip_start: float,
     picture_grade: str,
     render_profile: str,
+    output_frame_rate: str = "24000/1001",
 ) -> str:
-    """Stable 0:audio spine, multiple independent source VIDEO inserts.
+    """Composite V3 reactions with paired motion without touching input 0 audio.
 
-    Every insert is from the same verified episode backing this scene; edits
-    do not split, retime or remap original dialogue or its word captions.
-    Cuts are frame-local hard edits, rather than choppy global speed changes.
+    Normalized parent movie continues behind the entering/exiting reaction.
+    Both sides share an intentional small zoom pulse on dynamic bridges,
+    and the reaction layer uses smooth directional travel, alpha and optional
+    controlled edge blur. No extra frame or audio speed change is introduced.
     """
     graph = (
         base_video_graph
@@ -5470,14 +5482,25 @@ def _source_v3_multiple_reaction_graph(
         + f"duration={clip_duration:.6f},"
         + "setpts=PTS-STARTPTS[v3-main-clock]"
     )
-    previous = "[v3-main-clock]"
+    config_and_time = []
+    for item in inserts:
+        tr = item.transition or V3ReactionTransition()
+        st = item.destinationStartTimeSeconds - clip_start
+        en = item.destinationEndTimeSeconds - clip_start
+        validate_v3_reaction_timing(tr, en - st, output_frame_rate)
+        config_and_time.append((st, en, tr))
+    graph += ";" + parent_camera_finish(
+        "[v3-main-clock]", "[v3-main-animated]",
+        inserts=config_and_time,
+        frame_rate=output_frame_rate,
+    )
+    previous = "[v3-main-animated]"
     labels = (
         "[graded_source]", "[bg]", "[fg]", "[background]",
         "[foreground]", "[portrait]", "[square]", "[video]",
     )
     for index, insert in enumerate(inserts):
-        start = insert.destinationStartTimeSeconds - clip_start
-        end = insert.destinationEndTimeSeconds - clip_start
+        start, end, tr = config_and_time[index]
         duration = end - start
         segment = _vertical_video_filter(
             insert.framing,
@@ -5496,20 +5519,28 @@ def _source_v3_multiple_reaction_graph(
             )
         graph += ";" + segment
         source_label = f"[v3react{index}-video]"
-        timed = f"[v3react{index}-timed]"
+        local_label = f"[v3react{index}-local]"
         graph += (
             f";{source_label}trim=duration={duration:.6f},"
-            f"setpts=PTS-STARTPTS+({start:.6f})/TB{timed}"
+            f"setpts=PTS-STARTPTS{local_label}"
         )
+        filter_fragment, motion_x = reaction_layer_filter(
+            input_label=local_label,
+            output_label=f"[v3react{index}-timed]",
+            transition=tr, duration=duration, start=start,
+            frame_rate=output_frame_rate, idx=index,
+        )
+        graph += ";" + filter_fragment
         output = (
             "[reaction-composite]"
             if index == len(inserts) - 1
             else f"[v3-composite-{index}]"
         )
         graph += (
-            f";{previous}{timed}"
-            "overlay=shortest=0:repeatlast=0:eof_action=pass:"
-            f"enable='between(t,{start:.6f},{end:.6f})'{output}"
+            f";{previous}[v3react{index}-timed]"
+            + f"overlay=x='{motion_x}':y=0:format=auto:"
+            + "shortest=0:repeatlast=0:eof_action=pass:eval=frame:"
+            + f"enable='between(t,{start:.6f},{end:.6f})'{output}"
         )
         previous = output
     return graph
@@ -5699,7 +5730,25 @@ def render_play_source_scene(
         )
     scene_inserts.sort(key=lambda item: item.destinationStartTimeSeconds)
     for index, item in enumerate(scene_inserts):
+        if item.transition is not None and (
+            source_dialogue_caption_preset not in {
+                "AMV_V3_KINETIC_EMPHASIS", "AMV_V3_CAMERA_ONLY"
+            }
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="Animated reaction transitions are AMV V3-only",
+            )
         _validate_original_audio_reaction_insert(scene, item)
+        if item.transition is not None:
+            try:
+                validate_v3_reaction_timing(
+                    item.transition,
+                    item.destinationEndTimeSeconds - item.destinationStartTimeSeconds,
+                    output_frame_rate,
+                )
+            except ValueError as error:
+                raise HTTPException(status_code=400, detail=str(error)) from error
         if len(scene_inserts) > 1 and (
             item.destinationEndTimeSeconds - item.destinationStartTimeSeconds < 0.42
             or (
@@ -5746,7 +5795,10 @@ def render_play_source_scene(
                 focus_end_x=(scene.visual.focusEndX if scene.visual else None),
                 zoom_scale=(scene.visual.zoomScale if scene.visual else None),
             )
-        if len(scene_inserts) > 1:
+        if len(scene_inserts) > 1 or (
+            reaction.transition is not None
+            and reaction.transition.style != "HARD"
+        ):
             filter_graph = _source_v3_multiple_reaction_graph(
                 uncaptioned,
                 precise_start_offset=precise_start_offset,
@@ -5755,6 +5807,7 @@ def render_play_source_scene(
                 clip_start=scene.sourceStartTimeSeconds,
                 picture_grade=picture_grade,
                 render_profile=render_profile,
+                output_frame_rate=output_frame_rate,
             )
         else:
             filter_graph = _source_reaction_video_graph(
@@ -9837,6 +9890,11 @@ def render_creative(
             raise HTTPException(
                 status_code=400,
                 detail="Too many original-audio-preserving reaction edits in one scene",
+            )
+        if insert.transition is not None and request.amvStyle != "AMV_V3":
+            raise HTTPException(
+                status_code=400,
+                detail="Animated reaction effects require explicit AMV_V3",
             )
         target = scene_by_order.get(insert.sceneOrder)
         if target is None:
