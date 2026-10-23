@@ -278,12 +278,12 @@ PICTURE_GRADE_FILTERS = {
     # restrained detail recovery before quality upscale to portrait 1080p.
     # Distinct from anime SDR BOLD; never apply to all anime source scenes.
     # Fishing-owned hook uploads may contain hard black letterboxes baked into
-    # their 9:16 pixels. Crop only the center 80% source-height and retain 100%
-    # source width before portrait COVER_CROP. This removes ~10% hard bars on
+    # their 9:16 pixels. Crop only the center 70% source-height and retain 100%
+    # source width before portrait COVER_CROP. This removes ~15% hard bars on
     # both ends and leaves the act/cleaver inside the central frame. The post
     # crop finishing is the same restrained hook grade as FISHING_HOOK_HD.
     "FISHING_HOOK_HD_FULLBLEED": (
-        "crop=iw:trunc(ih*0.80/2)*2:0:trunc(ih*0.10/2)*2,"
+        "crop=iw:trunc(ih*0.70/2)*2:0:trunc(ih*0.15/2)*2,"
         "hqdn3d=1.2:1.0:2.5:2.0,"
         "curves=all='0/0 0.16/0.135 0.48/0.495 0.80/0.855 1/1',"
         "eq=contrast=1.035:saturation=1.12:brightness=0.004,"
