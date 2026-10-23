@@ -5,7 +5,6 @@ presentation-local frame clock, with eased, independently animated entry/exit.
 Works with actor video input 1..N muted; audio is always from parent source.
 """
 from __future__ import annotations
-from .amv_v3_editorial import V3EditorialEvidence
 
 MASK_STYLES = frozenset({
     "MASK_REVEAL_LEFT", "MASK_REVEAL_RIGHT",
@@ -52,8 +51,8 @@ def feather_mask_graph(
     coord = f"({dx}-{slope:.4f}*(Y-H/2))"
     extent = f"(W+2*{f}+{slope:.4f}*H)"
     max_slope = f"({slope:.4f}*H/2)"
-    intro = _smooth(f"t/{entry_seconds:.6f}")
-    outro = f"(1-{_smooth(f'(t-{local_duration-exit_seconds:.6f})/{exit_seconds:.6f}')})"
+    intro = _smooth(f"T/{entry_seconds:.6f}")
+    outro = f"(1-{_smooth(f'(T-{local_duration-exit_seconds:.6f})/{exit_seconds:.6f}')})"
     def alpha(progress: str):
         front = f"({extent}*({progress})-{f}-{max_slope})"
         return f"clip((({front})-{coord})/{f},0,1)"
