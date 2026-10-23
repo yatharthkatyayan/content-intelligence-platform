@@ -466,6 +466,11 @@ class CreativeScene(BaseModel):
 
     freezeTimeSeconds: Optional[float] = None
 
+    # V3 only: select a safe fixed caption band per shot, never jitter each
+    # token across a speaking face. AI/editor chooses after source-frame review.
+    v3CaptionAnchor: str = Field(
+        default="CENTER", pattern=r"^(UPPER|CENTER|LOWER)$"
+    )
     visual: Optional[CreativeVisual] = None
 
 
@@ -607,6 +612,12 @@ class CreativeRenderRequest(BaseModel):
     # standalone Fredoka/Montserrat experiments with no style ID remain valid.
     # AMV V2 is the owner's uploaded r6 Montserrat style over AMV V1 picture.
     amvStyle: str = Field(default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2|AMV_V3)$")
+    # Editorial selection happens in P04/P05; renderer only executes approved
+    # source-clocked shots and effects. Dialogue can be engaging with ONE episode.
+    amvV3Mode: str = Field(
+        default="DIALOGUE_KINETIC",
+        pattern=r"^(DIALOGUE_KINETIC|ACTION_KINETIC)$",
+    )
     # Named, SHA-pinned owner original image only. Never upgrade the tiny preview.
     watermarkStyle: str = Field(
         default="NONE", pattern=r"^(NONE|AML_NEON_BRUSH_GLITCH)$"
@@ -5418,6 +5429,74 @@ def _source_reaction_video_graph(
     )
 
 
+
+def _source_v3_multiple_reaction_graph(
+    base_video_graph: str,
+    *,
+    precise_start_offset: float,
+    clip_duration: float,
+    inserts: List[SourceVideoReactionInsert],
+    clip_start: float,
+    picture_grade: str,
+    render_profile: str,
+) -> str:
+    """Stable 0:audio spine, multiple independent source VIDEO inserts.
+
+    Every insert is from the same verified episode backing this scene; edits
+    do not split, retime or remap original dialogue or its word captions.
+    Cuts are frame-local hard edits, rather than choppy global speed changes.
+    """
+    graph = (
+        base_video_graph
+        + f";[video]trim=start={precise_start_offset:.6f}:"
+        + f"duration={clip_duration:.6f},"
+        + "setpts=PTS-STARTPTS[v3-main-clock]"
+    )
+    previous = "[v3-main-clock]"
+    labels = (
+        "[graded_source]", "[bg]", "[fg]", "[background]",
+        "[foreground]", "[portrait]", "[square]", "[video]",
+    )
+    for index, insert in enumerate(inserts):
+        start = insert.destinationStartTimeSeconds - clip_start
+        end = insert.destinationEndTimeSeconds - clip_start
+        duration = end - start
+        segment = _vertical_video_filter(
+            insert.framing,
+            motion=insert.motion,
+            duration_seconds=duration,
+            picture_grade=picture_grade,
+            focus_x=insert.focusX,
+            focus_end_x=insert.focusEndX,
+            zoom_scale=insert.zoomScale,
+            render_profile=render_profile,
+        )
+        segment = segment.replace("[0:v]", f"[{index + 1}:v]")
+        for label in labels:
+            segment = segment.replace(
+                label, f"[v3react{index}-{label[1:-1]}]"
+            )
+        graph += ";" + segment
+        source_label = f"[v3react{index}-video]"
+        timed = f"[v3react{index}-timed]"
+        graph += (
+            f";{source_label}trim=duration={duration:.6f},"
+            f"setpts=PTS-STARTPTS+({start:.6f})/TB{timed}"
+        )
+        output = (
+            "[reaction-composite]"
+            if index == len(inserts) - 1
+            else f"[v3-composite-{index}]"
+        )
+        graph += (
+            f";{previous}{timed}"
+            "overlay=shortest=0:repeatlast=0:eof_action=pass:"
+            f"enable='between(t,{start:.6f},{end:.6f})'{output}"
+        )
+        previous = output
+    return graph
+
+
 # ============================================================
 # PLAY_SOURCE
 #
@@ -5496,7 +5575,57 @@ def render_play_source_scene(
         preserve_aligned_timing = False
 
     caption_file: Optional[Path] = None
-    if scene_dialogue_cues:
+    if source_dialogue_caption_preset == "AMV_V3_KINETIC_EMPHASIS":
+        # Bypass V2 phrase grouping. Real WhisperX/GPT-verified word boundaries
+        # own each entry, while stable three-word phrase geometry prevents the
+        # resizing/jumping legacy cumulative-karaoke effect.
+        if aligned_source_dialogue_words is None:
+            raise HTTPException(
+                status_code=400,
+                detail="AMV V3 kinetic captions require source-verified word clocks",
+            )
+        from .amv_v3_kinetic import V3Word, write_v3_word_track
+        v3_words = []
+        for source_word in sorted(
+            aligned_source_dialogue_words,
+            key=lambda w: (w.startTimeSeconds, w.endTimeSeconds),
+        ):
+            if (
+                source_word.endTimeSeconds <= scene.sourceStartTimeSeconds
+                or source_word.startTimeSeconds >= scene.sourceEndTimeSeconds
+            ):
+                continue
+            if not source_word.verified:
+                raise HTTPException(
+                    status_code=400,
+                    detail="AMV V3 cannot animate unverified original actor words",
+                )
+            if (
+                source_word.startTimeSeconds < scene.sourceStartTimeSeconds - 0.02
+                or source_word.endTimeSeconds > scene.sourceEndTimeSeconds + 0.02
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="AMV V3 shot boundary cuts into an audible actor word",
+                )
+            v3_words.append(V3Word(
+                text=source_word.text,
+                start=max(0.0, source_word.startTimeSeconds - scene.sourceStartTimeSeconds),
+                end=min(duration, source_word.endTimeSeconds - scene.sourceStartTimeSeconds),
+                verified=True,
+            ))
+        if v3_words:
+            candidate_caption_file = work_dir / f"play-{scene.order}-v3-kinetic.ass"
+            try:
+                write_v3_word_track(
+                    v3_words, candidate_caption_file,
+                    anchor=scene.v3CaptionAnchor,
+                    canvas_width=1080, canvas_height=1080,
+                )
+            except ValueError as error:
+                raise HTTPException(status_code=400, detail=str(error)) from error
+            caption_file = candidate_caption_file
+    elif scene_dialogue_cues:
         candidate_caption_file = work_dir / f"play-{scene.order}-dialogue.ass"
         profile = _creative_render_profile_settings(render_profile)
         written_cues = write_source_dialogue_ass(
@@ -5515,11 +5644,32 @@ def render_play_source_scene(
         item for item in (video_reaction_inserts or [])
         if item.sceneOrder == scene.order
     ]
-    if len(scene_inserts) > 1:
+    # V3 may express up to three reviewed visual-only reactions inside an
+    # otherwise continuous original actor speech scene. V2 retains 1-insert
+    # behavior through its existing validation and filter graph.
+    if len(scene_inserts) > 3 or (
+        len(scene_inserts) > 1
+        and source_dialogue_caption_preset != "AMV_V3_KINETIC_EMPHASIS"
+    ):
         raise HTTPException(
             status_code=400,
-            detail="Only one original-source reaction insert per scene is supported",
+            detail="Only AMV V3 permits two or three verified visual inserts per scene",
         )
+    scene_inserts.sort(key=lambda item: item.destinationStartTimeSeconds)
+    for index, item in enumerate(scene_inserts):
+        _validate_original_audio_reaction_insert(scene, item)
+        if len(scene_inserts) > 1 and (
+            item.destinationEndTimeSeconds - item.destinationStartTimeSeconds < 0.42
+            or (
+                index > 0 and
+                item.destinationStartTimeSeconds <
+                scene_inserts[index - 1].destinationEndTimeSeconds + 0.09
+            )
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="V3 montage inserts must be >=0.42s, nonoverlapping and 90ms apart",
+            )
     reaction = scene_inserts[0] if scene_inserts else None
     if reaction is not None:
         insert_duration = _validate_original_audio_reaction_insert(
@@ -5552,15 +5702,26 @@ def render_play_source_scene(
                 focus_end_x=(scene.visual.focusEndX if scene.visual else None),
                 zoom_scale=(scene.visual.zoomScale if scene.visual else None),
             )
-        filter_graph = _source_reaction_video_graph(
-            uncaptioned,
-            precise_start_offset=precise_start_offset,
-            clip_duration=duration,
-            insert=reaction,
-            clip_start=scene.sourceStartTimeSeconds,
-            picture_grade=picture_grade,
-            render_profile=render_profile,
-        )
+        if len(scene_inserts) > 1:
+            filter_graph = _source_v3_multiple_reaction_graph(
+                uncaptioned,
+                precise_start_offset=precise_start_offset,
+                clip_duration=duration,
+                inserts=scene_inserts,
+                clip_start=scene.sourceStartTimeSeconds,
+                picture_grade=picture_grade,
+                render_profile=render_profile,
+            )
+        else:
+            filter_graph = _source_reaction_video_graph(
+                uncaptioned,
+                precise_start_offset=precise_start_offset,
+                clip_duration=duration,
+                insert=reaction,
+                clip_start=scene.sourceStartTimeSeconds,
+                picture_grade=picture_grade,
+                render_profile=render_profile,
+            )
         filter_graph, video_map = _apply_creative_finish_and_caption(
             filter_graph,
             "[reaction-composite]",
@@ -5628,13 +5789,14 @@ def render_play_source_scene(
         "-i", str(source_file),
     ]
     if reaction is not None:
-        # An independent muted VIDEO input from the same authoritative source.
-        # Map original actor audio ONLY from input 0 below.
-        input_command.extend([
-            "-ss", f"{reaction.visualSourceStartTimeSeconds:.6f}",
-            "-t", f"{insert_duration:.6f}",
-            "-i", str(source_file),
-        ])
+        # Each independent clip is VIDEO-only in the final mix; actor
+        # dialogue and sound effects always come from source input 0.
+        for visual_insert in scene_inserts:
+            input_command.extend([
+                "-ss", f"{visual_insert.visualSourceStartTimeSeconds:.6f}",
+                "-t", f"{visual_insert.destinationEndTimeSeconds - visual_insert.destinationStartTimeSeconds:.6f}",
+                "-i", str(source_file),
+            ])
     input_command.extend([
         "-t", f"{duration:.6f}",
         "-filter_complex", filter_graph,
@@ -9618,10 +9780,12 @@ def render_creative(
         reaction_insert_counts[insert.sceneOrder] = (
             reaction_insert_counts.get(insert.sceneOrder, 0) + 1
         )
-        if reaction_insert_counts[insert.sceneOrder] > 1:
+        if reaction_insert_counts[insert.sceneOrder] > (
+            3 if request.amvStyle == "AMV_V3" else 1
+        ):
             raise HTTPException(
                 status_code=400,
-                detail="Only one source-video reaction insert is supported per PLAY_SOURCE scene",
+                detail="Too many original-audio-preserving reaction edits in one scene",
             )
         target = scene_by_order.get(insert.sceneOrder)
         if target is None:
