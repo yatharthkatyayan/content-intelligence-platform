@@ -119,6 +119,39 @@ class GraphTests(unittest.TestCase):
         self.assertIn("[next]", parent)
         self.assertNotIn("[1:a]", parent)
 
+    def test_parent_slides_in_same_direction_as_reaction(self):
+        for style in ("SLIDE_LEFT", "SLIDE_RIGHT"):
+            graph = parent_camera_finish(
+                "[base]", "[out]",
+                inserts=[(1.0, 1.9, V3ReactionTransition(
+                    style=style, parentShiftPx=18.0,
+                ))],
+                frame_rate="24000/1001",
+            )
+            self.assertIn("scale=w=", graph)
+            self.assertIn("0.050000*", graph)
+            self.assertIn("crop=1080:1080", graph)
+            self.assertIn("max(0,min(iw-1080", graph)
+            self.assertIn(
+                "18.000000" if style == "SLIDE_LEFT" else "-18.000000",
+                graph,
+            )
+        with self.assertRaises(ValidationError):
+            V3ReactionTransition(style="SLIDE_LEFT", parentShiftPx=80)
+
+    def test_slide_edge_blur_is_local_to_motion_not_full_reaction(self):
+        graph, x = reaction_layer_filter(
+            input_label="[shot]", output_label="[composited]",
+            idx=2, start=2.42, duration=.75,
+            transition=V3ReactionTransition(style="SLIDE_LEFT", edgeBlur=.7),
+            frame_rate="24000/1001",
+        )
+        self.assertIn("gblur=sigma=0.700000", graph)
+        self.assertIn("enable='lt(t,", graph)
+        self.assertIn("fade=t=in", graph)
+        self.assertIn("setpts=PTS-STARTPTS+", graph)
+        self.assertIn("1080*", x)
+
     def test_multi_shot_original_dub_stays_input_zero(self):
         base = _vertical_video_filter(
             "COVER_CROP", picture_grade="PREMIUM_SDR_BOLD",
