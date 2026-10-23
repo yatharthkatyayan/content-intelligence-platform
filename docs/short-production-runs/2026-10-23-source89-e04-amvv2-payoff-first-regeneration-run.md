@@ -27,3 +27,20 @@
 4. On user final playback acceptance, hash-promote selected masters solely to `generated/highlights/JJK - Season 02 - Episode 04/`. Do not auto-delete any prior release files, modify approved masters or write to YouTube.
 
 **Status at preflight:** episode ready and four high-quality story routes selected; new render manifests and controls **not yet** started.
+
+
+## Actual first Windows execution / required continuing proof
+
+**Four new immutable source89 AMV V2 renderer JSON manifests committed:**
+1. H01 `docs/short-production-runs/2026-10-23-source89-e04-h01-toji-geto-payoff-amvv2-no-vo-r2-review.json` — 7 native 1x source clips, planned 76.33s, 89 selected English actor source-caption entries, P03-index619–654 native clock restoration from #6080; 2 old narration scenes removed. Adds original Toji/Geto unvoiced combat 470.5–483.3 and 500.78–513.75 original warning.
+2. H02 `docs/short-production-runs/2026-10-23-source89-e04-h02-gojo-red-impact-payoff-amvv2-no-vo-r2-review.json` — 6 original native clips, source Red impact 882.1–889.22 instead of generated voice, 105 indexed/supplemental word entries and reaction/technique identification conclusion, both old narration scenes removed.
+3. H03 `docs/short-production-runs/2026-10-23-source89-e04-h03-purple-megumi-payoff-amvv2-no-vo-r2-review.json` — 8 native clips, 160 source-word and manually reconciled supplementary caption units, planned 78.29s, final Toji utterance completed + source aftermath to 1166.0, no VO.
+4. H04 `docs/short-production-runs/2026-10-23-source89-e04-h04-gojo-geto-moral-payoff-amvv2-no-vo-r2-review.json` — 6 native clips, 71 source words, planned 33.45s, final moral close + source atmosphere until 1418.7, no VO. H04 source face-aware crop X=0.35/0.49 precedent retained.
+
+**Guarded actual Windows render controls:** [H01 #6598](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6598), [H02 #6599](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6599), [H03 #6600](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6600), [H04 #6601](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6601), all submitted with unique idempotency keys, repository files and exact active branch; do not duplicate enqueue.
+
+**First terminal render result:** H01 #6598 CLOSED, `media.render-repo-file` **HTTP200** confirmed actual Windows worker wrote `generated/videos/source89-jjk-s02e04-highlight-01-toji-defeats-geto-final-warning-amvv2-no-vo-r2-review.mp4`, worker-reported whole-second duration **77s**. This is real local render evidence, **NOT** yet a hash-verified P06 / owner-approved release. The other H02–H04 render issues were still open/queued at initial result read.
+
+**Post-render read-only verification scheduled:** full set [#6602–#6621](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/6602) with five distinct checks for each output: metadata/full SHA/duration, AAC packet gaps, numerical loudness, 4.9–9.2s original Neon Brush Glitch/caption visual, and final-scene frames including payoff. The initial selected review frame windows' `endTimeSeconds` may slightly exceed the precise unrounded final MP4 duration; if the worker rejects a control for that reason, submit a **new** properly in-bounds `review.frames` read only after real metadata duration, without repeating renders. Original dialogue/source dynamic impacts merit additional middle-source frame check if final scene samples cannot establish them. These are QUEUED observations, **not a claimed QA pass**.
+
+All old approved Episode4 folder releases, H03 r2 source file, H04 r3 native source and previous experiments remain intact. No source preprocessing restart, paid GPU, local worker redeployment, source media change or YouTube writes. Continue to retrieve terminal renders and QA; owner needs actual MP4 playback to accept final story/edit payoff. Copyright permission/Studio claim risk is unresolved independently of new editorial cuts.
