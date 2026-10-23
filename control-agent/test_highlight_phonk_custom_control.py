@@ -32,6 +32,14 @@ class PhonkOverlayControlTests(unittest.TestCase):
         self.assertEqual(call.method, "POST")
         self.assertTrue(call.url.endswith("/api/v1/media/highlight/phonk-overlay-preview"))
         self.assertEqual(call.body, manifest)
+        repo_json.return_value = dict(manifest, mixProfile="DIALOGUE_75_PERCENT",
+                                      outputFileName="jjk-phonk-r2-review.mp4")
+        louder = app.command_to_call("media.highlight-phonk-overlay-preview", args)
+        self.assertEqual(louder.body["mixProfile"], "DIALOGUE_75_PERCENT")
+        repo_json.return_value = dict(manifest, mixProfile="INVALID")
+        with self.assertRaisesRegex(ValueError, "supported mix profile"):
+            app.command_to_call("media.highlight-phonk-overlay-preview", args)
+        repo_json.return_value = manifest
         with self.assertRaisesRegex(ValueError, "only repoFile/ref"):
             app.command_to_call("media.highlight-phonk-overlay-preview", dict(args, shell="rm -rf"))
         repo_json.return_value = dict(manifest, userPath="C:\\")
