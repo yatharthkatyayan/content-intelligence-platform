@@ -30,6 +30,15 @@ class FishingMobileFinishTests(unittest.TestCase):
         self.assertEqual((p["width"], p["height"]), (1080, 1920))
         self.assertEqual(p["finishFilter"], "cas=strength=0.12,format=yuv420p")
 
+    def test_fullbleed_hook_hides_original_hard_black_bars(self):
+        filtergraph = PICTURE_GRADE_FILTERS["FISHING_HOOK_HD_FULLBLEED"]
+        self.assertIn("crop=iw:trunc(ih*0.80/2)*2", filtergraph)
+        self.assertIn("hqdn3d=", filtergraph)
+        self.assertIn("curves=", filtergraph)
+        graph, label = _picture_grade_source_prefix("FISHING_HOOK_HD_FULLBLEED")
+        self.assertIn("crop=iw:", graph)
+        self.assertEqual("[graded_source]", label)
+
     def test_mobile_hd_is_native_portrait_and_sharpens_after_crop(self):
         profile = CREATIVE_RENDER_PROFILES["FISHING_VERTICAL_1080_HD"]
         self.assertEqual((profile["width"], profile["height"]), (1080, 1920))
