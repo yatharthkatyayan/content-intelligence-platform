@@ -7382,6 +7382,29 @@ def normalize_source_intervals(
 # Local episode ingestion endpoints
 # ============================================================
 
+class AMVV3SubjectFocusPreviewRequest(BaseModel):
+    # Source-local bounded sampling, not silent/expensive full-episode analysis.
+    relativePath: str
+    timestampsSeconds: List[float] = Field(min_length=1, max_length=5)
+    minimumConfidence: float = Field(default=0.72, ge=0.5, le=0.98)
+
+
+@app.post("/api/v1/media/amv-v3/subject-focus-preview")
+def preview_v3_anime_subject_focus(request: AMVV3SubjectFocusPreviewRequest):
+    # LOCAL_MEDIA_ROOT path validation and containment are delegated to the
+    # existing authorized local episode resolver. This endpoint is read-only
+    # and never writes a CreativePlan or labels a model prediction verified.
+    source = resolve_local_episode(request.relativePath)
+    from .amv_v3_subjects import face_focus_preview
+    try:
+        return face_focus_preview(
+            source, request.timestampsSeconds,
+            min_confidence=request.minimumConfidence,
+        )
+    except (ValueError, FileNotFoundError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 @app.post(
     "/api/v1/media/local-episode/inspect",
     response_model=LocalEpisodeInspectionResponse
