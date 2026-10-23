@@ -178,6 +178,7 @@ def parent_camera_finish(
     output_label: str,
     *,
     inserts: Sequence[tuple[float, float, V3ReactionTransition]],
+    frame_rate: str = "24000/1001",
     width: int = 1080,
 ) -> str:
     """Tiny linked outgoing parent-camera push across reaction boundaries.
@@ -190,7 +191,7 @@ def parent_camera_finish(
     for start, end, config in inserts:
         if config.style not in {"ZOOM_BRIDGE", "MATCH_MOTION", "WHIP_LEFT", "WHIP_RIGHT"}:
             continue
-        e, x = validate_timing(config, end-start, "24000/1001")
+        e, x = validate_timing(config, end-start, frame_rate)
         entry = _edge_pulse("t", start, e)
         exit_ = _edge_pulse("t", end-x, x)
         pulses.append(f"{config.parentPush-1:.6f}*({entry}+{exit_})")
