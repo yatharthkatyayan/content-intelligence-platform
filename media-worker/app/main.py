@@ -9173,6 +9173,7 @@ class HighlightPhonkOverlayRequest(BaseModel):
     startSeconds: float = 0
     fightStartSeconds: float
     fightEndSeconds: float
+    mixProfile: str = "BALANCED_R1"
 
 
 @app.post("/api/v1/media/highlight/phonk-overlay-preview")
@@ -9191,6 +9192,7 @@ def render_highlight_phonk_overlay(request: HighlightPhonkOverlayRequest):
             start_seconds=request.startSeconds,
             fight_start_seconds=request.fightStartSeconds,
             fight_end_seconds=request.fightEndSeconds,
+            mix_profile=request.mixProfile,
         )
     except FileNotFoundError as error:
         raise HTTPException(status_code=404, detail=str(error)) from error
