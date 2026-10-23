@@ -4001,6 +4001,56 @@ def command_to_call(
     action: str,
     args: dict[str, Any],
 ) -> HttpCall:
+    if action == "media.amv-v3-subject-focus-preview":
+        # Bounded read-only source detector preview; never authorizes crop,
+        # actor identity, source processing, release or arbitrary commands.
+        permitted = {
+            "relativePath", "timestampsSeconds",
+            "minimumConfidence", "squareCropFocusX",
+        }
+        if set(args) - permitted:
+            raise ValueError("V3 subject preview has unknown arguments")
+        relative_path = required_text(args, "relativePath")
+        if (
+            Path(relative_path).is_absolute()
+            or ".." in Path(relative_path.replace("\\\\", "/")).parts
+            or not relative_path.lower().endswith(
+                (".mkv", ".mp4", ".mov", ".webm")
+            )
+        ):
+            raise ValueError("V3 preview requires a contained relative video path")
+        raw_times = args.get("timestampsSeconds")
+        if not isinstance(raw_times, list) or not 1 <= len(raw_times) <= 5:
+            raise ValueError("V3 preview accepts 1–5 source timestamps")
+        times = []
+        for value in raw_times:
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError("V3 preview timestamps must be numeric")
+            time_value = float(value)
+            if not math.isfinite(time_value) or not 0 <= time_value <= 14400:
+                raise ValueError("V3 preview source timestamps must be 0..14400")
+            times.append(time_value)
+        conf = args.get("minimumConfidence", 0.72)
+        square = args.get("squareCropFocusX", 0.5)
+        for label, value, lower, upper in (
+            ("minimumConfidence", conf, .5, .98),
+            ("squareCropFocusX", square, 0., 1.),
+        ):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError(f"V3 preview {label} must be numeric")
+            if not math.isfinite(float(value)) or not lower <= float(value) <= upper:
+                raise ValueError(f"V3 preview {label} is out of bounds")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/amv-v3/subject-focus-preview",
+            {
+                "relativePath": relative_path,
+                "timestampsSeconds": times,
+                "minimumConfidence": float(conf),
+                "squareCropFocusX": float(square),
+            },
+        )
+
     if action == "local-media.inspect":
         relative_path = required_text(
             args,
