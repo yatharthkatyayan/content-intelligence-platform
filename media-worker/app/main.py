@@ -601,12 +601,12 @@ class CreativeRenderRequest(BaseModel):
     channelBrand: bool = False
     # Explicit opt-in: original-dub text animation without changing word timing.
     sourceDialogueCaptionPreset: str = Field(
-        default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2_KINETIC_CENTER|AMV_V2_FREDOKA_GLOW)$"
+        default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2_KINETIC_CENTER|AMV_V2_FREDOKA_GLOW|AMV_V3_KINETIC_EMPHASIS)$"
     )
     # Binding style identifier for NEW owner-approved AMV V2 videos. Historical
     # standalone Fredoka/Montserrat experiments with no style ID remain valid.
     # AMV V2 is the owner's uploaded r6 Montserrat style over AMV V1 picture.
-    amvStyle: str = Field(default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2)$")
+    amvStyle: str = Field(default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2|AMV_V3)$")
     # Named, SHA-pinned owner original image only. Never upgrade the tiny preview.
     watermarkStyle: str = Field(
         default="NONE", pattern=r"^(NONE|AML_NEON_BRUSH_GLITCH)$"
@@ -672,6 +672,53 @@ class CreativeRenderRequest(BaseModel):
                 "AMV_V2 uses the brief bottom-center Neon Brush logo, "
                 "not persistent channelBrand"
             )
+        return self
+
+    @model_validator(mode="after")
+    def lock_amv_v3_kinetic_pilot(self):
+        """Keep AMV V3 opt-in, validated, and separate from locked AMV V2."""
+        if self.amvStyle != "AMV_V3":
+            return self
+        if self.renderProfile != "NATIVE_SQUARE_1080_CAS018":
+            raise ValueError("AMV_V3 requires 1080-square CAS018")
+        if self.pictureGrade != "PREMIUM_SDR_BOLD":
+            raise ValueError("AMV_V3 requires whole-film PREMIUM_SDR_BOLD")
+        if self.videoFramingPolicy not in {"SCENE", "COVER_CROP"}:
+            raise ValueError("AMV_V3 requires full-bleed scene framing")
+        if self.watermarkStyle != "NONE":
+            raise ValueError("AMV_V3 uses one subtle corner brand, not the V2 animated logo")
+        if not self.channelBrand:
+            raise ValueError("AMV_V3 requires the subtle Anime Moment Lab corner identity")
+        if self.sourceDialogueCaptionPreset not in {
+            "DEFAULT", "AMV_V3_KINETIC_EMPHASIS",
+        }:
+            raise ValueError("AMV_V3 requires its separate large kinetic caption style")
+        for scene in self.scenes:
+            if scene.type not in {"PLAY_SOURCE", "NARRATION_OVER_SOURCE"}:
+                raise ValueError("AMV_V3 square pilot needs moving-source scenes")
+            if scene.visual is not None and (
+                scene.visual.framing != "COVER_CROP"
+                or scene.visual.pictureGrade not in {None, "PREMIUM_SDR_BOLD"}
+            ):
+                raise ValueError(
+                    f"AMV_V3 scene {scene.order} must use source-safe COVER_CROP and inherit grade"
+                )
+        if any(
+            (scene.voiceoverText or "").strip()
+            for scene in self.scenes
+        ):
+            raise ValueError(
+                "AMV_V3 pilot preserves original dub with no narration. "
+                "Add a separately reviewed narrated edition only if needed."
+            )
+        if not self.sourceDialogueWords and not self.sourceDialogueWordsBySource:
+            raise ValueError("AMV_V3 requires source-aligned verified dub captions")
+        all_words = list(self.sourceDialogueWords or [])
+        for source_words in (self.sourceDialogueWordsBySource or {}).values():
+            all_words.extend(source_words)
+        if not all_words or any(not item.verified for item in all_words):
+            raise ValueError("AMV_V3 needs verified source word timestamps")
+        self.sourceDialogueCaptionPreset = "AMV_V3_KINETIC_EMPHASIS"
         return self
 
     # None preserves legacy subtitle-track fallback for older callers.
