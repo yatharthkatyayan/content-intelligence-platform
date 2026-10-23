@@ -51,6 +51,20 @@ class MotionEditorialTests(unittest.TestCase):
         self.assertIn("iw*0.480000-540", graph)
         self.assertIn("ih*0.520000-540", graph)
 
+    def test_verified_face_bridge_uses_one_frame_alpha_but_eased_camera(self):
+        cue = V3ReactionTransition(
+            style="AUTO", editorialEvidence=evidence(),
+            entryFrames=6, exitFrames=6,
+        )
+        graph, _ = reaction_layer_filter(
+            input_label="[r]", output_label="[out]",
+            transition=cue, start=2.42, duration=.75,
+            frame_rate="24000/1001", idx=0,
+        )
+        self.assertIn("fade=t=in:st=0:d=0.041708", graph)
+        self.assertIn("fade=t=out:st=0.708292:d=0.041708", graph)
+        self.assertIn("eval=frame", graph)
+
     def test_safe_fallback_when_confidence_or_direction_missing(self):
         self.assertEqual(
             pick_safe_style(evidence(confidence=.50)), "SOFT_DISSOLVE"
