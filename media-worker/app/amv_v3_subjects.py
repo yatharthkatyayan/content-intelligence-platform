@@ -48,6 +48,7 @@ def face_focus_preview(
     timestamps_seconds: list[float],
     *,
     min_confidence: float = .72,
+    square_crop_focus_x: float = .50,
 ) -> dict:
     if not 1 <= len(timestamps_seconds) <= 5:
         raise ValueError("Choose 1–5 exact source time points")
@@ -55,6 +56,8 @@ def face_focus_preview(
         raise FileNotFoundError("Source video not found")
     if not .5 <= min_confidence <= .98:
         raise ValueError("Invalid face confidence floor")
+    if not .0 <= square_crop_focus_x <= 1.0:
+        raise ValueError("Invalid verified source crop focus")
     detector = _detector()
     frames = []
     for t in timestamps_seconds:
@@ -72,8 +75,17 @@ def face_focus_preview(
             cx = max(0., min(1., (x0 + x1) / (2. * w)))
             cy = max(0., min(1., (y0 + y1) / (2. * h)))
             area = max(0., min(1., ((x1-x0)*(y1-y0))/(w*h)))
+            side = min(w, h)
+            crop_left = max(0.0, (w-side) * square_crop_focus_x)
+            crop_top = max(0.0, (h-side) / 2)
+            crop_x = (cx * w - crop_left) / side
+            crop_y = (cy * h - crop_top) / side
+            inside_square = .0 <= crop_x <= 1.0 and .0 <= crop_y <= 1.0
             suggestions.append({
                 "focusX": round(cx, 5), "focusY": round(cy, 5),
+                "squareCropFocusX": round(crop_x, 5) if inside_square else None,
+                "squareCropFocusY": round(crop_y, 5) if inside_square else None,
+                "insideSquareCrop": inside_square,
                 "confidence": round(score, 5),
                 "relativeArea": round(area, 5),
                 "bboxNormalized": [
@@ -97,8 +109,9 @@ def face_focus_preview(
         "frames": frames,
         "detector": "anime-face-detector-yolov3-cpu",
         "warning": (
-            "Coordinates refer to 960px-scaled uncropped source frames, "
-            "not necessarily 1080-square crop. Do not transfer to verified "
-            "V3 focus or infer same character across cuts without review."
+            "Source coordinates are normalized; square crop suggestions "
+            "assume approved centered cover crop and need source-frame "
+            "review. No actor identity or persistent tracking is inferred. "
+            "V3VerifiedFocus must still be explicitly approved by an editor."
         ),
     }
