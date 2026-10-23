@@ -13,11 +13,15 @@ from fractions import Fraction
 from typing import Sequence
 
 from pydantic import BaseModel, Field, model_validator
+from .amv_v3_editorial import V3EditorialEvidence, pick_safe_style
+from .amv_v3_masks import MASK_STYLES, feather_mask_graph
 
 PRESETS = frozenset({
     "HARD", "SOFT_DISSOLVE", "ZOOM_BRIDGE", "SLIDE_LEFT", "SLIDE_RIGHT",
     "WHIP_LEFT", "WHIP_RIGHT", "MATCH_MOTION", "BLUR_DISSOLVE",
     "SOFT_WIPE_LEFT", "SOFT_WIPE_RIGHT",
+    "MASK_REVEAL_LEFT", "MASK_REVEAL_RIGHT",
+    "MASK_DIAGONAL_LEFT", "MASK_DIAGONAL_RIGHT",
 })
 ANIMATED = PRESETS - {"HARD"}
 FRAME_MIN = 3
@@ -36,11 +40,25 @@ class V3ReactionTransition(BaseModel):
     parentShiftPx: float = Field(default=18.0, ge=0.0, le=24.0)
     # Modest optional blur only at the moving transition edges.
     edgeBlur: float = Field(default=0.75, ge=0, le=1.5)
+    editorialEvidence: V3EditorialEvidence | None = None
+    maskSoftnessPx: int = Field(default=40, ge=12, le=85)
+    maskTilt: float = Field(default=.22, ge=0, le=.35)
 
     @model_validator(mode="after")
     def check_style(self):
+        if self.style == "AUTO":
+            if self.editorialEvidence is None:
+                raise ValueError("AMV V3 AUTO motion needs scene-verified editorial evidence")
+            self.style = pick_safe_style(self.editorialEvidence)
         if self.style not in PRESETS:
             raise ValueError(f"Unsupported AMV V3 reaction transition: {self.style}")
+        if self.style in MASK_STYLES and (
+            self.editorialEvidence is None
+            or not self.editorialEvidence.permitGeometricMask
+        ):
+            raise ValueError(
+                "Geometric masks require explicit verified editorial mask permission"
+            )
         return self
 
 
@@ -140,9 +158,20 @@ def reaction_layer_filter(
         zoom = _intro_outro_zoom("t", duration, enter, leave, transition.zoom)
         w = f"ceil(iw*({zoom})/2)*2"
         h = f"ceil(ih*({zoom})/2)*2"
+        incoming = (
+            transition.editorialEvidence.incomingFocus
+            if transition.editorialEvidence is not None else None
+        )
+        if incoming is not None:
+            # Align the verified actor's eye/face in the square, not the
+            # generic geometric center. Bounds preserve full-bleed crop.
+            cx = f"max(0,min(iw-1080,iw*{incoming.x:.6f}-540))"
+            cy = f"max(0,min(ih-1080,ih*{incoming.y:.6f}-540))"
+        else:
+            cx, cy = "(iw-1080)/2", "(ih-1080)/2"
         graph += (
             f"{initial}scale=w='{w}':h='{h}':eval=frame,"
-            "crop=1080:1080:'(iw-1080)/2':'(ih-1080)/2'"
+            f"crop=1080:1080:'{cx}':'{cy}'"
             f"[v3fx{idx}-zoom];"
         )
         initial = f"[v3fx{idx}-zoom]"
@@ -161,11 +190,33 @@ def reaction_layer_filter(
             f"enable='{enable}'[v3fx{idx}-blur];"
         )
         initial = f"[v3fx{idx}-blur]"
-    is_faded = style != "HARD"
-    graph += initial + _fade_filter(
-        duration, enter, leave,
-        enabled=is_faded, style=style, frame_rate=frame_rate,
-    ) + f"setpts=PTS-STARTPTS+({start:.6f})/TB{label}"
+    if style in {"SLIDE_LEFT", "SLIDE_RIGHT",
+                 "SOFT_WIPE_LEFT", "SOFT_WIPE_RIGHT"} and transition.edgeBlur > 0:
+        # Mild directional horizontal blur around the moving edge.
+        # This is a bounded spatial approximation, not optical-flow blur.
+        blur_size = max(2, min(9, round(3 + transition.edgeBlur * 3)))
+        enable = f"lt(t,{enter:.6f})+gte(t,{duration-leave:.6f})"
+        graph += (
+            f"{initial}avgblur=sizeX={blur_size}:sizeY=1:"
+            f"enable='{enable}'[v3fx{idx}-directional];"
+        )
+        initial = f"[v3fx{idx}-directional]"
+    if style in MASK_STYLES:
+        graph += feather_mask_graph(
+            initial,
+            local_duration=duration,
+            entry_seconds=enter,
+            exit_seconds=leave,
+            style=style,
+            softness_px=transition.maskSoftnessPx,
+            diagonal_slope=transition.maskTilt,
+        ) + f",setpts=PTS-STARTPTS+({start:.6f})/TB{label}"
+    else:
+        is_faded = style != "HARD"
+        graph += initial + _fade_filter(
+            duration, enter, leave,
+            enabled=is_faded, style=style, frame_rate=frame_rate,
+        ) + f"setpts=PTS-STARTPTS+({start:.6f})/TB{label}"
 
     x_expr = "0"
     if style in {
