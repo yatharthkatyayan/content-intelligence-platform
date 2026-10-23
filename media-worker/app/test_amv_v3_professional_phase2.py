@@ -11,7 +11,7 @@ from app.amv_v3_editorial import (
 )
 from app.amv_v3_masks import feather_mask_graph, MASK_STYLES
 from app.amv_v3_transitions import (
-    V3ReactionTransition, reaction_layer_filter,
+    V3ReactionTransition, reaction_layer_filter, validate_timing,
 )
 
 
@@ -139,6 +139,47 @@ class MotionEditorialTests(unittest.TestCase):
                 exit_seconds=.2, style="MASK_REVEAL_LEFT",
                 softness_px=400,
             )
+
+    def test_cinematic_reaction_requires_a_real_visible_hold(self):
+        transition = V3ReactionTransition(
+            style="ZOOM_BRIDGE", entryFrames=8, exitFrames=8,
+            minimumHoldSeconds=.6, holdZoomDrift=.018,
+        )
+        with self.assertRaisesRegex(ValueError, "clear facial reaction hold"):
+            validate_timing(transition, .74, "24000/1001")
+        entry, exit_ = validate_timing(transition, 1.39, "24000/1001")
+        self.assertGreater(1.39 - entry - exit_, .7)
+
+    def test_cinematic_reaction_video_keeps_gently_moving_during_hold(self):
+        transition = V3ReactionTransition(
+            style="ZOOM_BRIDGE", entryFrames=8, exitFrames=8,
+            minimumHoldSeconds=.6, holdZoomDrift=.018,
+        )
+        graph, _ = reaction_layer_filter(
+            input_label="[r]", output_label="[out]", transition=transition,
+            start=2.42, duration=1.39,
+            frame_rate="24000/1001", idx=0,
+        )
+        self.assertIn("+0.018000*", graph)
+        self.assertIn("scale=w=", graph)
+        self.assertIn("eval=frame", graph)
+
+    def test_cinematic_geometric_reveal_animates_its_picture_as_well_as_mask(self):
+        transition = V3ReactionTransition(
+            style="MASK_DIAGONAL_LEFT", entryFrames=9, exitFrames=9,
+            minimumHoldSeconds=.7, holdZoomDrift=.012,
+            editorialEvidence=evidence(
+                beat="OBJECT_REVEAL", mask=True, focus=False,
+            ),
+        )
+        graph, _ = reaction_layer_filter(
+            input_label="[r]", output_label="[out]", transition=transition,
+            start=6.7, duration=1.65, frame_rate="24000/1001", idx=1,
+        )
+        self.assertIn("[v3fx1-mask-glide]", graph)
+        self.assertIn("0.012000", graph)
+        self.assertIn("format=yuva444p,geq=", graph)
+        self.assertNotIn("fade=t=in", graph)
 
 
 if __name__ == "__main__":
