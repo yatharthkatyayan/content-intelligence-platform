@@ -10947,3 +10947,22 @@ def export_fishing_action_pickups(payload: dict = Body(...)):
             detail="Fishing supplemental source action extraction failed",
         ) from error
 
+
+# Fishing: inspect existing owner-supplied hook footage under the host generated
+# and local-media hook folders. No moving, downloading or editing source videos.
+@app.get("/api/v1/media/fishing/hooks")
+def list_fishing_hook_videos():
+    from .fishing_hooks import inventory
+    return inventory(MEDIA_ROOT, LOCAL_MEDIA_ROOT)
+
+
+@app.post("/api/v1/media/fishing/hooks/preview")
+def preview_fishing_hook_video(payload: dict = Body(...)):
+    from .fishing_hooks import preview
+    try:
+        return preview(MEDIA_ROOT, LOCAL_MEDIA_ROOT, payload)
+    except (ValueError, FileNotFoundError) as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except subprocess.CalledProcessError as error:
+        raise HTTPException(status_code=500, detail="Hook source frame extraction failed") from error
+
