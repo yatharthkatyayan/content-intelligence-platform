@@ -40,6 +40,9 @@ class V3ReactionTransition(BaseModel):
     parentShiftPx: float = Field(default=18.0, ge=0.0, le=24.0)
     # Modest optional blur only at the moving transition edges.
     edgeBlur: float = Field(default=0.75, ge=0, le=1.5)
+    # Optional pro pacing controls; all prior manifests retain identical behavior.
+    minimumHoldSeconds: float = Field(default=0.12, ge=0.12, le=1.50)
+    holdZoomDrift: float = Field(default=0.0, ge=0.0, le=0.035)
     editorialEvidence: V3EditorialEvidence | None = None
     maskSoftnessPx: int = Field(default=40, ge=12, le=85)
     maskTilt: float = Field(default=.22, ge=0, le=.35)
@@ -79,10 +82,10 @@ def validate_timing(
     fps = as_fps(frame_rate)
     a = transition.entryFrames / fps
     b = transition.exitFrames / fps
-    if transition.style != "HARD" and duration < a + b + 0.12:
+    if transition.style != "HARD" and duration < a + b + transition.minimumHoldSeconds:
         raise ValueError(
-            "Animated reaction needs >=120ms of clear facial reaction "
-            "between its entry and exit animations"
+            "Animated reaction needs the configured clear facial reaction hold "
+            "between entry and exit animations"
         )
     return a, b
 
@@ -99,11 +102,14 @@ def _edge_pulse(t: str, begin: float, width: float) -> str:
     return f"(4*({p})*(1-({p})))"
 
 
-def _intro_outro_zoom(t: str, duration: float, enter: float, leave: float, peak: float) -> str:
+def _intro_outro_zoom(t: str, duration: float, enter: float, leave: float, peak: float, drift: float = 0.0) -> str:
     in_curve = _ease(f"{t}/{enter:.6f}")
     out_curve = _ease(f"({t}-{duration-leave:.6f})/{leave:.6f}")
     # Incoming shot starts enlarged and settles; exit re-accelerates outward.
-    return f"(1+{peak-1:.6f}*(1-({in_curve})+({out_curve})))"
+    # A small constant-progress motion across the hold avoids a frozen reaction.
+    # For drift=0, preserve the original FFmpeg filter expression.
+    glide = f"+{drift:.6f}*({_ease(f'{t}/{duration:.6f}')})" if drift else ""
+    return f"(1+{peak-1:.6f}*(1-({in_curve})+({out_curve})){glide})"
 
 
 def _fade_filter(
@@ -160,7 +166,7 @@ def reaction_layer_filter(
     initial = input_label
     graph = ""
     if style in {"ZOOM_BRIDGE", "WHIP_LEFT", "WHIP_RIGHT", "MATCH_MOTION"}:
-        zoom = _intro_outro_zoom("t", duration, enter, leave, transition.zoom)
+        zoom = _intro_outro_zoom("t", duration, enter, leave, transition.zoom, transition.holdZoomDrift)
         w = f"ceil(iw*({zoom})/2)*2"
         h = f"ceil(ih*({zoom})/2)*2"
         incoming = (
@@ -180,6 +186,17 @@ def reaction_layer_filter(
             f"[v3fx{idx}-zoom];"
         )
         initial = f"[v3fx{idx}-zoom]"
+    if style in MASK_STYLES and transition.holdZoomDrift > 0:
+        # A feathered reveal should still move the underlying inserted picture.
+        glide = _ease(f"t/{duration:.6f}")
+        z = f"(1+{transition.holdZoomDrift:.6f}*({glide}))"
+        graph += (
+            f"{initial}scale=w='ceil(iw*({z})/2)*2':"
+            f"h='ceil(ih*({z})/2)*2':eval=frame,"
+            f"crop=1080:1080:'(iw-1080)/2':'(ih-1080)/2'"
+            f"[v3fx{idx}-mask-glide];"
+        )
+        initial = f"[v3fx{idx}-mask-glide]"
     if transition.edgeBlur > 0 and style in {
         "WHIP_LEFT", "WHIP_RIGHT", "BLUR_DISSOLVE",
         "SLIDE_LEFT", "SLIDE_RIGHT",
