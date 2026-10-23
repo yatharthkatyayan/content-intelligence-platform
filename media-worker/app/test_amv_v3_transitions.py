@@ -93,6 +93,20 @@ class GraphTests(unittest.TestCase):
                     self.assertNotIn("fade=t=in", graph)
                     self.assertEqual(movement, "0")
 
+    def test_zoom_and_slide_do_not_ghost_faces_for_whole_motion(self):
+        for style in ("ZOOM_BRIDGE", "SLIDE_LEFT", "SLIDE_RIGHT", "MATCH_MOTION"):
+            graph, _ = reaction_layer_filter(
+                input_label="[r]", output_label="[out]", idx=0,
+                transition=V3ReactionTransition(
+                    style=style, entryFrames=6, exitFrames=6,
+                ),
+                start=2.42, duration=.75, frame_rate="24000/1001",
+            )
+            # Five/six-frame animated travel but at most 2-frame opacity
+            # blending. This avoids transparent doubled Gojo/Toji faces.
+            self.assertIn("fade=t=in:st=0:d=0.083417", graph)
+            self.assertIn("fade=t=out:st=0.666583:d=0.083417", graph)
+
     def test_parent_camera_links_motion_to_reaction(self):
         parent = parent_camera_finish(
             "[base]", "[next]",
