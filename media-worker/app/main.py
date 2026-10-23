@@ -432,6 +432,9 @@ class NarrationVideoBeat(BaseModel):
     zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
 
 
+from .amv_v3_camera import V3CameraKeyframe, v3_camera_video_filter, validate_camera_beats
+
+
 class CreativeScene(BaseModel):
     order: int
     type: str
@@ -470,6 +473,9 @@ class CreativeScene(BaseModel):
     # token across a speaking face. AI/editor chooses after source-frame review.
     v3CaptionAnchor: str = Field(
         default="CENTER", pattern=r"^(UPPER|CENTER|LOWER)$"
+    )
+    v3CameraKeyframes: Optional[list["V3CameraKeyframe"]] = Field(
+        default=None, min_length=2, max_length=8,
     )
     visual: Optional[CreativeVisual] = None
 
@@ -606,7 +612,7 @@ class CreativeRenderRequest(BaseModel):
     channelBrand: bool = False
     # Explicit opt-in: original-dub text animation without changing word timing.
     sourceDialogueCaptionPreset: str = Field(
-        default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2_KINETIC_CENTER|AMV_V2_FREDOKA_GLOW|AMV_V3_KINETIC_EMPHASIS)$"
+        default="DEFAULT", pattern=r"^(DEFAULT|AMV_V2_KINETIC_CENTER|AMV_V2_FREDOKA_GLOW|AMV_V3_KINETIC_EMPHASIS|AMV_V3_CAMERA_ONLY)$"
     )
     # Binding style identifier for NEW owner-approved AMV V2 videos. Historical
     # standalone Fredoka/Montserrat experiments with no style ID remain valid.
@@ -701,10 +707,21 @@ class CreativeRenderRequest(BaseModel):
         if not self.channelBrand:
             raise ValueError("AMV_V3 requires the subtle Anime Moment Lab corner identity")
         if self.sourceDialogueCaptionPreset not in {
-            "DEFAULT", "AMV_V3_KINETIC_EMPHASIS",
+            "DEFAULT", "AMV_V3_KINETIC_EMPHASIS", "AMV_V3_CAMERA_ONLY",
         }:
-            raise ValueError("AMV_V3 requires its separate large kinetic caption style")
+            raise ValueError("AMV_V3 only supports its own kinetic or camera-only preset")
         for scene in self.scenes:
+            if scene.v3CameraKeyframes:
+                if scene.type != "PLAY_SOURCE":
+                    raise ValueError("V3 camera keyframes require PLAY_SOURCE moving actor video")
+                if scene.sourceStartTimeSeconds is None or scene.sourceEndTimeSeconds is None:
+                    raise ValueError("V3 camera keyframes require exact original source window")
+                if scene.visual is None or scene.visual.motion != "STATIC":
+                    raise ValueError("V3 camera timeline replaces, not stacks, scene camera motion")
+                validate_camera_beats(
+                    scene.v3CameraKeyframes,
+                    scene.sourceEndTimeSeconds - scene.sourceStartTimeSeconds,
+                )
             if scene.type not in {"PLAY_SOURCE", "NARRATION_OVER_SOURCE"}:
                 raise ValueError("AMV_V3 square pilot needs moving-source scenes")
             if scene.visual is not None and (
@@ -729,7 +746,8 @@ class CreativeRenderRequest(BaseModel):
             all_words.extend(source_words)
         if not all_words or any(not item.verified for item in all_words):
             raise ValueError("AMV_V3 needs verified source word timestamps")
-        self.sourceDialogueCaptionPreset = "AMV_V3_KINETIC_EMPHASIS"
+        if self.sourceDialogueCaptionPreset == "DEFAULT":
+            self.sourceDialogueCaptionPreset = "AMV_V3_KINETIC_EMPHASIS"
         return self
 
     # None preserves legacy subtitle-track fallback for older callers.
@@ -5575,7 +5593,10 @@ def render_play_source_scene(
         preserve_aligned_timing = False
 
     caption_file: Optional[Path] = None
-    if source_dialogue_caption_preset == "AMV_V3_KINETIC_EMPHASIS":
+    if source_dialogue_caption_preset == "AMV_V3_CAMERA_ONLY":
+        # No ASS text or subtitles; native source dub remains unchanged.
+        pass
+    elif source_dialogue_caption_preset == "AMV_V3_KINETIC_EMPHASIS":
         # Bypass V2 phrase grouping. Real WhisperX/GPT-verified word boundaries
         # own each entry, while stable three-word phrase geometry prevents the
         # resizing/jumping legacy cumulative-karaoke effect.
@@ -5640,6 +5661,25 @@ def render_play_source_scene(
             caption_file = candidate_caption_file
 
     scene_edits = _scene_shot_edits(video_shot_edits, scene.order)
+    if scene.v3CameraKeyframes and scene_edits:
+        raise HTTPException(
+            status_code=400,
+            detail="V3 camera keyframes cannot stack with shot crop edits",
+        )
+
+    def v3_animated_source_video() -> str:
+        profile = _creative_render_profile_settings(render_profile)
+        prefix, source_label = _picture_grade_source_prefix(picture_grade)
+        return v3_camera_video_filter(
+            beats=scene.v3CameraKeyframes,
+            duration_seconds=duration,
+            preroll_seconds=precise_start_offset,
+            grade_prefix=prefix,
+            source_label=source_label,
+            width=int(profile["width"]),
+            height=int(profile["height"]),
+        )
+
     scene_inserts = [
         item for item in (video_reaction_inserts or [])
         if item.sceneOrder == scene.order
@@ -5649,7 +5689,9 @@ def render_play_source_scene(
     # behavior through its existing validation and filter graph.
     if len(scene_inserts) > 3 or (
         len(scene_inserts) > 1
-        and source_dialogue_caption_preset != "AMV_V3_KINETIC_EMPHASIS"
+        and source_dialogue_caption_preset not in {
+            "AMV_V3_KINETIC_EMPHASIS", "AMV_V3_CAMERA_ONLY"
+        }
     ):
         raise HTTPException(
             status_code=400,
@@ -5675,7 +5717,9 @@ def render_play_source_scene(
         insert_duration = _validate_original_audio_reaction_insert(
             scene, reaction,
         )
-        if scene_edits:
+        if scene.v3CameraKeyframes:
+            uncaptioned = v3_animated_source_video()
+        elif scene_edits:
             uncaptioned = _vertical_video_filter_with_shot_edits(
                 scene.sourceStartTimeSeconds,
                 duration,
@@ -6386,6 +6430,13 @@ def render_narration_over_source_scene(
             "[held]",
             caption_file,
             render_profile,
+        )
+    elif scene.v3CameraKeyframes:
+        filter_graph = v3_animated_source_video()
+        filter_graph, video_map = _apply_creative_finish_and_caption(
+            filter_graph, "[video]", caption_file, render_profile,
+            source_clip_duration_seconds=duration,
+            source_clip_start_offset_seconds=precise_start_offset,
         )
     elif scene_edits:
         filter_graph = _vertical_video_filter_with_shot_edits(
