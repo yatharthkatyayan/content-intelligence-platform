@@ -114,6 +114,7 @@ def _fade_filter(
     enabled: bool,
     style: str,
     frame_rate: str,
+    verified_face_match: bool = False,
 ) -> str:
     if not enabled:
         return ""
@@ -125,8 +126,12 @@ def _fade_filter(
     if style in {"SOFT_DISSOLVE", "BLUR_DISSOLVE"}:
         fade_in, fade_out = enter, leave
     else:
-        fade_in = min(2.0 / fps, enter * .48)
-        fade_out = min(2.0 / fps, leave * .48)
+        # With source-verified face geometry a multi-frame opacity overlap
+        # still produces an obvious doubled mouth/eyes. Retain smooth camera
+        # travel over 5–12 frames, but expose no more than ONE blended frame.
+        alpha_frames = 1.0 if verified_face_match else 2.0
+        fade_in = min(alpha_frames / fps, enter * .48)
+        fade_out = min(alpha_frames / fps, leave * .48)
     return (
         "format=yuva420p,"
         + f"fade=t=in:st=0:d={fade_in:.6f}:alpha=1,"
@@ -216,6 +221,11 @@ def reaction_layer_filter(
         graph += initial + _fade_filter(
             duration, enter, leave,
             enabled=is_faded, style=style, frame_rate=frame_rate,
+            verified_face_match=(
+                style in {"ZOOM_BRIDGE", "MATCH_MOTION"}
+                and transition.editorialEvidence is not None
+                and transition.editorialEvidence.incomingFocus is not None
+            ),
         ) + f"setpts=PTS-STARTPTS+({start:.6f})/TB{label}"
 
     x_expr = "0"
