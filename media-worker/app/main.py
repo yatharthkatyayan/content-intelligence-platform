@@ -283,6 +283,17 @@ PICTURE_GRADE_FILTERS = {
         "eq=contrast=1.035:saturation=1.12:brightness=0.004,"
         "unsharp=5:5:0.22:3:3:0.0"
     ),
+    # The owner's original portrait viral hook has letterbox bars baked into
+    # its H.264 pixels (roughly top/bottom 12–14%). Remove ONLY these inert
+    # bands before portrait COVER_CROP: native hook action becomes full-bleed
+    # and mobile readable. Never use for another hook without inspecting bars.
+    "FISHING_CLEAVER_FULLBLEED_HD": (
+        "crop=iw:floor(ih*0.72/2)*2:0:floor(ih*0.125/2)*2,"
+        "hqdn3d=1.2:1.0:2.5:2.0,"
+        "curves=all='0/0 0.16/0.135 0.48/0.495 0.80/0.855 1/1',"
+        "eq=contrast=1.035:saturation=1.12:brightness=0.004,"
+        "unsharp=5:5:0.22:3:3:0.0"
+    ),
     "AMV_V2_NEON_CRISP": "__AMV_V2_GRAPH__",
 }
 
@@ -315,6 +326,17 @@ CREATIVE_RENDER_PROFILES = {
     # Fishing vertical phone-screen final; gentle CAS after 1080×1920
     # composition, before source dialogue ASS burn-in. No false 4K upscaling.
     "FISHING_VERTICAL_1080_HD": {
+        "width": 1080,
+        "height": 1920,
+        "finishFilter": "cas=strength=0.12,format=yuv420p",
+        "x264Preset": CREATIVE_VIDEO_PRESET,
+        "x264Crf": CREATIVE_VIDEO_CRF,
+        "x264Threads": None,
+        "nvencCq": CREATIVE_NVENC_CQ,
+    },
+    # Identical 9:16 visual finish with a post-loudnorm peak-safety limiter.
+    # Separate opt-in profile preserves r3's historical render semantics.
+    "FISHING_VERTICAL_1080_HD_SAFE": {
         "width": 1080,
         "height": 1920,
         "finishFilter": "cas=strength=0.12,format=yuv420p",
@@ -4898,8 +4920,15 @@ def finalize_creative_video(
     # scene/concat packet-duration metadata. This does not change source
     # clips, tempo, captions, video PTS or the measured loudness recipe.
     # Proven on source95 with genuine original-dub words and video framing.
+    # AAC encoding can overshoot the measured loudnorm true-peak target.
+    # Fishing's mobile-safe profile reins in real source impact transients
+    # without globally changing accepted AMV/Recap mastering or original files.
+    peak_safety = (
+        ",alimiter=limit=0.84:attack=5:release=75:level=0"
+        if render_profile == "FISHING_VERTICAL_1080_HD_SAFE" else ""
+    )
     final_audio_filter = (
-        loudnorm + ",aresample=48000:async=0,asetpts=N/SR/TB"
+        loudnorm + peak_safety + ",aresample=48000:async=0,asetpts=N/SR/TB"
     )
     command = _creative_audio_input_command(
         concat_file,
