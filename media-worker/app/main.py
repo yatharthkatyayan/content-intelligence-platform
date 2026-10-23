@@ -9154,6 +9154,52 @@ def render_highlight_phonk_preview(request: HighlightPhonkPreviewRequest):
         ) from error
 
 
+@app.get("/api/v1/media/highlight/phonk-assets")
+def inspect_highlight_phonk_assets():
+    from .highlight_phonk_custom import list_phonk_assets
+    try:
+        return list_phonk_assets(MEDIA_ROOT)
+    except (FileNotFoundError, ValueError) as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+
+
+class HighlightPhonkOverlayRequest(BaseModel):
+    formatType: str
+    sourceFileName: str
+    sourceSha256: str
+    phonkFileName: str
+    phonkSha256: str
+    outputFileName: str
+    startSeconds: float = 0
+    fightStartSeconds: float
+    fightEndSeconds: float
+
+
+@app.post("/api/v1/media/highlight/phonk-overlay-preview")
+def render_highlight_phonk_overlay(request: HighlightPhonkOverlayRequest):
+    if request.formatType != "AMV_PHONK_OVERLAY_PREVIEW_V1":
+        raise HTTPException(status_code=400, detail="Invalid phonk overlay preview format")
+    from .highlight_phonk_custom import render_phonk_overlay
+    try:
+        return render_phonk_overlay(
+            MEDIA_ROOT,
+            source_file_name=request.sourceFileName,
+            source_sha256=request.sourceSha256,
+            phonk_file_name=request.phonkFileName,
+            phonk_sha256=request.phonkSha256,
+            output_file_name=request.outputFileName,
+            start_seconds=request.startSeconds,
+            fight_start_seconds=request.fightStartSeconds,
+            fight_end_seconds=request.fightEndSeconds,
+        )
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except (OSError, subprocess.SubprocessError) as error:
+        raise HTTPException(status_code=500, detail=f"Phonk overlay preview failed: {type(error).__name__}") from error
+
+
 @app.get("/api/v1/media/meme/audio-list")
 def inspect_meme_sound_assets():
     from .meme_audio_preview import list_meme_audio
