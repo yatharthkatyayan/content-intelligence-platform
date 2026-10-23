@@ -1,0 +1,1003 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E03%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B4F28667B%5D.mkv",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "outputName": "source88-jjk-s02e03-highlight-01-amvv3-4-cinematic-reaction-pacing-r7-caption-free-review.mp4",
+  "imageFramingPolicy": "COVER_CROP",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "renderProfile": "NATIVE_SQUARE_1080_CAS018",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "channelBrand": true,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 782,
+      "text": "again,",
+      "startTimeSeconds": 599.139,
+      "endTimeSeconds": 599.419,
+      "confidence": 0.899,
+      "verified": true
+    },
+    {
+      "wordIndex": 783,
+      "text": "babysitting",
+      "startTimeSeconds": 599.535,
+      "endTimeSeconds": 600.095,
+      "confidence": 0.909,
+      "verified": true
+    },
+    {
+      "wordIndex": 784,
+      "text": "some",
+      "startTimeSeconds": 600.115,
+      "endTimeSeconds": 600.295,
+      "confidence": 0.852,
+      "verified": true
+    },
+    {
+      "wordIndex": 785,
+      "text": "kid.",
+      "startTimeSeconds": 600.375,
+      "endTimeSeconds": 600.695,
+      "confidence": 0.957,
+      "verified": true
+    },
+    {
+      "wordIndex": 787,
+      "text": "No,",
+      "startTimeSeconds": 611.02,
+      "endTimeSeconds": 611.34,
+      "confidence": 0.814,
+      "verified": true
+    },
+    {
+      "wordIndex": 788,
+      "text": "impossible.",
+      "startTimeSeconds": 612.18,
+      "endTimeSeconds": 613.561,
+      "confidence": 0.918,
+      "verified": true
+    },
+    {
+      "wordIndex": 789,
+      "text": "We're",
+      "startTimeSeconds": 614.181,
+      "endTimeSeconds": 614.381,
+      "confidence": 0.847,
+      "verified": true
+    },
+    {
+      "wordIndex": 790,
+      "text": "inside",
+      "startTimeSeconds": 614.421,
+      "endTimeSeconds": 614.761,
+      "confidence": 0.916,
+      "verified": true
+    },
+    {
+      "wordIndex": 791,
+      "text": "Jujutsu",
+      "startTimeSeconds": 614.781,
+      "endTimeSeconds": 615.222,
+      "confidence": 0.423,
+      "verified": true
+    },
+    {
+      "wordIndex": 792,
+      "text": "High's",
+      "startTimeSeconds": 615.282,
+      "endTimeSeconds": 615.542,
+      "confidence": 0.578,
+      "verified": true
+    },
+    {
+      "wordIndex": 793,
+      "text": "barrier.",
+      "startTimeSeconds": 615.582,
+      "endTimeSeconds": 616.062,
+      "confidence": 0.847,
+      "verified": true
+    },
+    {
+      "wordIndex": 794,
+      "text": "Excuse",
+      "startTimeSeconds": 616.922,
+      "endTimeSeconds": 617.583,
+      "confidence": 0.887,
+      "verified": true
+    },
+    {
+      "wordIndex": 795,
+      "text": "me,",
+      "startTimeSeconds": 617.663,
+      "endTimeSeconds": 617.863,
+      "confidence": 0.836,
+      "verified": true
+    },
+    {
+      "wordIndex": 796,
+      "text": "but",
+      "startTimeSeconds": 618.323,
+      "endTimeSeconds": 618.463,
+      "confidence": 0.393,
+      "verified": true
+    },
+    {
+      "wordIndex": 797,
+      "text": "have",
+      "startTimeSeconds": 618.503,
+      "endTimeSeconds": 618.663,
+      "confidence": 0.787,
+      "verified": true
+    },
+    {
+      "wordIndex": 798,
+      "text": "we",
+      "startTimeSeconds": 618.703,
+      "endTimeSeconds": 618.843,
+      "confidence": 0.818,
+      "verified": true
+    },
+    {
+      "wordIndex": 799,
+      "text": "met",
+      "startTimeSeconds": 618.923,
+      "endTimeSeconds": 619.143,
+      "confidence": 0.686,
+      "verified": true
+    },
+    {
+      "wordIndex": 800,
+      "text": "before?",
+      "startTimeSeconds": 619.203,
+      "endTimeSeconds": 619.603,
+      "confidence": 0.957,
+      "verified": true
+    },
+    {
+      "wordIndex": 801,
+      "text": "Yeah,",
+      "startTimeSeconds": 620.484,
+      "endTimeSeconds": 620.784,
+      "confidence": 0.829,
+      "verified": true
+    },
+    {
+      "wordIndex": 802,
+      "text": "we",
+      "startTimeSeconds": 620.824,
+      "endTimeSeconds": 620.964,
+      "confidence": 0.994,
+      "verified": true
+    },
+    {
+      "wordIndex": 803,
+      "text": "have,",
+      "startTimeSeconds": 621.004,
+      "endTimeSeconds": 621.384,
+      "confidence": 0.913,
+      "verified": true
+    },
+    {
+      "wordIndex": 804,
+      "text": "but",
+      "startTimeSeconds": 621.624,
+      "endTimeSeconds": 621.784,
+      "confidence": 0.777,
+      "verified": true
+    },
+    {
+      "wordIndex": 805,
+      "text": "don't",
+      "startTimeSeconds": 621.804,
+      "endTimeSeconds": 621.944,
+      "confidence": 0.303,
+      "verified": true
+    },
+    {
+      "wordIndex": 806,
+      "text": "worry",
+      "startTimeSeconds": 621.964,
+      "endTimeSeconds": 622.225,
+      "confidence": 0.895,
+      "verified": true
+    },
+    {
+      "wordIndex": 807,
+      "text": "about",
+      "startTimeSeconds": 622.265,
+      "endTimeSeconds": 622.525,
+      "confidence": 0.904,
+      "verified": true
+    },
+    {
+      "wordIndex": 808,
+      "text": "it.",
+      "startTimeSeconds": 622.565,
+      "endTimeSeconds": 622.625,
+      "confidence": 0.977,
+      "verified": true
+    },
+    {
+      "wordIndex": 809,
+      "text": "I'm",
+      "startTimeSeconds": 623.425,
+      "endTimeSeconds": 623.565,
+      "confidence": 0.71,
+      "verified": true
+    },
+    {
+      "wordIndex": 810,
+      "text": "terrible",
+      "startTimeSeconds": 623.605,
+      "endTimeSeconds": 623.985,
+      "confidence": 0.966,
+      "verified": true
+    },
+    {
+      "wordIndex": 811,
+      "text": "at",
+      "startTimeSeconds": 624.005,
+      "endTimeSeconds": 624.045,
+      "confidence": 0.004,
+      "verified": true
+    },
+    {
+      "wordIndex": 812,
+      "text": "remembering",
+      "startTimeSeconds": 624.105,
+      "endTimeSeconds": 624.506,
+      "confidence": 0.901,
+      "verified": true
+    },
+    {
+      "wordIndex": 813,
+      "text": "guys'",
+      "startTimeSeconds": 624.546,
+      "endTimeSeconds": 624.826,
+      "confidence": 0.588,
+      "verified": true
+    },
+    {
+      "wordIndex": 814,
+      "text": "names",
+      "startTimeSeconds": 624.866,
+      "endTimeSeconds": 625.106,
+      "confidence": 0.804,
+      "verified": true
+    },
+    {
+      "wordIndex": 815,
+      "text": "too.",
+      "startTimeSeconds": 625.206,
+      "endTimeSeconds": 625.346,
+      "confidence": 0.69,
+      "verified": true
+    },
+    {
+      "wordIndex": 887,
+      "text": "I",
+      "startTimeSeconds": 694.627,
+      "endTimeSeconds": 694.687,
+      "confidence": 0.751,
+      "verified": true
+    },
+    {
+      "wordIndex": 888,
+      "text": "then",
+      "startTimeSeconds": 694.707,
+      "endTimeSeconds": 694.847,
+      "confidence": 0.848,
+      "verified": true
+    },
+    {
+      "wordIndex": 889,
+      "text": "strengthened",
+      "startTimeSeconds": 694.907,
+      "endTimeSeconds": 695.267,
+      "confidence": 0.865,
+      "verified": true
+    },
+    {
+      "wordIndex": 890,
+      "text": "myself",
+      "startTimeSeconds": 695.307,
+      "endTimeSeconds": 695.588,
+      "confidence": 0.916,
+      "verified": true
+    },
+    {
+      "wordIndex": 891,
+      "text": "with",
+      "startTimeSeconds": 695.608,
+      "endTimeSeconds": 695.748,
+      "confidence": 0.335,
+      "verified": true
+    },
+    {
+      "wordIndex": 892,
+      "text": "cursed",
+      "startTimeSeconds": 695.788,
+      "endTimeSeconds": 696.048,
+      "confidence": 0.721,
+      "verified": true
+    },
+    {
+      "wordIndex": 893,
+      "text": "energy",
+      "startTimeSeconds": 696.108,
+      "endTimeSeconds": 696.429,
+      "confidence": 0.914,
+      "verified": true
+    },
+    {
+      "wordIndex": 894,
+      "text": "so",
+      "startTimeSeconds": 696.469,
+      "endTimeSeconds": 696.549,
+      "confidence": 0.974,
+      "verified": true
+    },
+    {
+      "wordIndex": 895,
+      "text": "the",
+      "startTimeSeconds": 696.589,
+      "endTimeSeconds": 696.669,
+      "confidence": 0.814,
+      "verified": true
+    },
+    {
+      "wordIndex": 896,
+      "text": "blade",
+      "startTimeSeconds": 696.709,
+      "endTimeSeconds": 696.97,
+      "confidence": 0.877,
+      "verified": true
+    },
+    {
+      "wordIndex": 897,
+      "text": "couldn't",
+      "startTimeSeconds": 697.01,
+      "endTimeSeconds": 697.23,
+      "confidence": 0.846,
+      "verified": true
+    },
+    {
+      "wordIndex": 898,
+      "text": "be",
+      "startTimeSeconds": 697.25,
+      "endTimeSeconds": 697.33,
+      "confidence": 0.996,
+      "verified": true
+    },
+    {
+      "wordIndex": 899,
+      "text": "drawn",
+      "startTimeSeconds": 697.37,
+      "endTimeSeconds": 697.63,
+      "confidence": 0.832,
+      "verified": true
+    },
+    {
+      "wordIndex": 900,
+      "text": "out.",
+      "startTimeSeconds": 697.71,
+      "endTimeSeconds": 697.811,
+      "confidence": 0.972,
+      "verified": true
+    },
+    {
+      "wordIndex": 901,
+      "text": "It",
+      "startTimeSeconds": 699.032,
+      "endTimeSeconds": 699.132,
+      "confidence": 0.298,
+      "verified": true
+    },
+    {
+      "wordIndex": 902,
+      "text": "felt",
+      "startTimeSeconds": 699.172,
+      "endTimeSeconds": 699.352,
+      "confidence": 0.854,
+      "verified": true
+    },
+    {
+      "wordIndex": 903,
+      "text": "like",
+      "startTimeSeconds": 699.392,
+      "endTimeSeconds": 699.513,
+      "confidence": 0.87,
+      "verified": true
+    },
+    {
+      "wordIndex": 904,
+      "text": "nothing",
+      "startTimeSeconds": 699.593,
+      "endTimeSeconds": 699.853,
+      "confidence": 0.838,
+      "verified": true
+    },
+    {
+      "wordIndex": 905,
+      "text": "more",
+      "startTimeSeconds": 699.913,
+      "endTimeSeconds": 700.073,
+      "confidence": 0.88,
+      "verified": true
+    },
+    {
+      "wordIndex": 906,
+      "text": "than",
+      "startTimeSeconds": 700.133,
+      "endTimeSeconds": 700.254,
+      "confidence": 0.874,
+      "verified": true
+    },
+    {
+      "wordIndex": 907,
+      "text": "passing",
+      "startTimeSeconds": 700.314,
+      "endTimeSeconds": 700.634,
+      "confidence": 0.921,
+      "verified": true
+    },
+    {
+      "wordIndex": 908,
+      "text": "a",
+      "startTimeSeconds": 700.674,
+      "endTimeSeconds": 700.714,
+      "confidence": 0.501,
+      "verified": true
+    },
+    {
+      "wordIndex": 909,
+      "text": "safety",
+      "startTimeSeconds": 700.834,
+      "endTimeSeconds": 701.155,
+      "confidence": 0.911,
+      "verified": true
+    },
+    {
+      "wordIndex": 910,
+      "text": "pin",
+      "startTimeSeconds": 701.195,
+      "endTimeSeconds": 701.355,
+      "confidence": 0.628,
+      "verified": true
+    },
+    {
+      "wordIndex": 911,
+      "text": "through",
+      "startTimeSeconds": 701.375,
+      "endTimeSeconds": 701.595,
+      "confidence": 0.297,
+      "verified": true
+    },
+    {
+      "wordIndex": 912,
+      "text": "a",
+      "startTimeSeconds": 701.715,
+      "endTimeSeconds": 701.735,
+      "confidence": 0,
+      "verified": true
+    },
+    {
+      "wordIndex": 913,
+      "text": "big",
+      "startTimeSeconds": 701.755,
+      "endTimeSeconds": 702.016,
+      "confidence": 0.982,
+      "verified": true
+    },
+    {
+      "wordIndex": 914,
+      "text": "hole",
+      "startTimeSeconds": 702.056,
+      "endTimeSeconds": 702.256,
+      "confidence": 0.706,
+      "verified": true
+    },
+    {
+      "wordIndex": 915,
+      "text": "in",
+      "startTimeSeconds": 702.296,
+      "endTimeSeconds": 702.376,
+      "confidence": 0.653,
+      "verified": true
+    },
+    {
+      "wordIndex": 916,
+      "text": "a",
+      "startTimeSeconds": 702.394,
+      "endTimeSeconds": 702.454,
+      "confidence": 0.366,
+      "verified": true
+    },
+    {
+      "wordIndex": 917,
+      "text": "knit",
+      "startTimeSeconds": 702.474,
+      "endTimeSeconds": 702.614,
+      "confidence": 0.531,
+      "verified": true
+    },
+    {
+      "wordIndex": 918,
+      "text": "sweater.",
+      "startTimeSeconds": 702.657,
+      "endTimeSeconds": 702.977,
+      "confidence": 0.72,
+      "verified": true
+    },
+    {
+      "wordIndex": 948,
+      "text": "Just",
+      "startTimeSeconds": 723.343,
+      "endTimeSeconds": 723.543,
+      "confidence": 0.863,
+      "verified": true
+    },
+    {
+      "wordIndex": 949,
+      "text": "be",
+      "startTimeSeconds": 723.583,
+      "endTimeSeconds": 723.703,
+      "confidence": 0.937,
+      "verified": true
+    },
+    {
+      "wordIndex": 950,
+      "text": "careful.",
+      "startTimeSeconds": 723.743,
+      "endTimeSeconds": 724.183,
+      "confidence": 0.844,
+      "verified": true
+    },
+    {
+      "wordIndex": 951,
+      "text": "Follow",
+      "startTimeSeconds": 724.884,
+      "endTimeSeconds": 725.304,
+      "confidence": 0.63,
+      "verified": true
+    },
+    {
+      "wordIndex": 952,
+      "text": "me.",
+      "startTimeSeconds": 725.344,
+      "endTimeSeconds": 725.444,
+      "confidence": 0.545,
+      "verified": true
+    },
+    {
+      "wordIndex": 953,
+      "text": "Right!",
+      "startTimeSeconds": 726.544,
+      "endTimeSeconds": 726.865,
+      "confidence": 0.746,
+      "verified": true
+    }
+  ],
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 599.098,
+      "sourceEndTimeSeconds": 607.816,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.52
+      },
+      "v3CaptionAnchor": "LOWER",
+      "v3CameraKeyframes": [
+        {
+          "atSeconds": 0,
+          "focusX": 0.52,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 1.65,
+          "focusX": 0.52,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 3.65,
+          "focusX": 0.5,
+          "zoomScale": 1.045
+        },
+        {
+          "atSeconds": 5.05,
+          "focusX": 0.5,
+          "zoomScale": 1.045
+        },
+        {
+          "atSeconds": 6.85,
+          "focusX": 0.52,
+          "zoomScale": 1.012
+        },
+        {
+          "atSeconds": 8.718,
+          "focusX": 0.52,
+          "zoomScale": 1.012
+        }
+      ]
+    },
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 136.6,
+      "sourceEndTimeSeconds": 139.35,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.39
+      },
+      "v3CaptionAnchor": "LOWER"
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 609.317,
+      "sourceEndTimeSeconds": 616.33,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "v3CaptionAnchor": "LOWER",
+      "v3CameraKeyframes": [
+        {
+          "atSeconds": 0,
+          "focusX": 0.5,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 1.45,
+          "focusX": 0.5,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 3.65,
+          "focusX": 0.56,
+          "zoomScale": 1.04
+        },
+        {
+          "atSeconds": 5.45,
+          "focusX": 0.56,
+          "zoomScale": 1.04
+        },
+        {
+          "atSeconds": 7.013,
+          "focusX": 0.55,
+          "zoomScale": 1.035
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 616.5,
+      "sourceEndTimeSeconds": 625.346,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "v3CaptionAnchor": "LOWER",
+      "v3CameraKeyframes": [
+        {
+          "atSeconds": 0,
+          "focusX": 0.5,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 1.85,
+          "focusX": 0.5,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 3.9,
+          "focusX": 0.53,
+          "zoomScale": 1.04
+        },
+        {
+          "atSeconds": 6.3,
+          "focusX": 0.53,
+          "zoomScale": 1.04
+        },
+        {
+          "atSeconds": 8.846,
+          "focusX": 0.5,
+          "zoomScale": 1.01
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 694.627,
+      "sourceEndTimeSeconds": 703.35,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "v3CaptionAnchor": "LOWER",
+      "v3CameraKeyframes": [
+        {
+          "atSeconds": 0,
+          "focusX": 0.5,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 2.2,
+          "focusX": 0.5,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 4.65,
+          "focusX": 0.54,
+          "zoomScale": 1.045
+        },
+        {
+          "atSeconds": 6.2,
+          "focusX": 0.54,
+          "zoomScale": 1.045
+        },
+        {
+          "atSeconds": 8.723,
+          "focusX": 0.51,
+          "zoomScale": 1.01
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 723.337,
+      "sourceEndTimeSeconds": 727.06,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.48
+      },
+      "v3CaptionAnchor": "CENTER"
+    },
+    {
+      "order": 6,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 734.525,
+      "sourceEndTimeSeconds": 737.26,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "focusX": 0.5
+      },
+      "v3CaptionAnchor": "LOWER",
+      "v3CameraKeyframes": [
+        {
+          "atSeconds": 0,
+          "focusX": 0.5,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 0.6,
+          "focusX": 0.5,
+          "zoomScale": 1
+        },
+        {
+          "atSeconds": 2.735,
+          "focusX": 0.52,
+          "zoomScale": 1.045
+        }
+      ]
+    }
+  ],
+  "amvStyle": "AMV_V3",
+  "sourceDialogueCaptionPreset": "AMV_V3_CAMERA_ONLY",
+  "watermarkStyle": "NONE",
+  "renderAllowed": true,
+  "runPreflight": {
+    "status": "REVIEW_R7_STAGE_PENDING_HOST_RENDER",
+    "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+    "baseline": "generated/videos/source88-jjk-s02e03-highlight-01-amvv3-3-source-aware-reactions-r6-caption-free-review.mp4",
+    "ownerFinding": "Around output 21s source reactions flash like a slideshow; two 0.74/0.75s reaction windows devote most frames to entry/exit and virtually no readable hold.",
+    "target": "Keep full 43.167s original PLAY_SOURCE timing and audio; increase only first reaction 1.39s and second 1.65s, add opt-in cinematic hold validator/slow picture drift, keep other scenes/CC muted and no upload.",
+    "sourceToOutputTime": "scene3 original source 616.500 maps to output ~18.481; first window ~20.901-22.291, second ~25.181-26.831",
+    "cinematicTimingQA": {
+      "sourceReaction1Seconds": 1.39,
+      "sourceReaction2Seconds": 1.65,
+      "fps": "24000/1001",
+      "expectedHold1Seconds": 0.723,
+      "expectedHold2Seconds": 0.899,
+      "antiFlash": "At least 0.6/0.7 seconds clear reaction between camera entrance and exit; motion continues slowly during shot."
+    },
+    "needsHostDeploy": true,
+    "renderAllowed": true,
+    "immutableOutputs": true,
+    "noCaptions": true,
+    "originalAudio1x": true,
+    "noYoutubeWrites": true,
+    "sourceFaceIdentityNotVerified": true,
+    "qaMustPass": [
+      "new renderer code deployed with tests",
+      "explicit frame-by-frame comparison of 20.5-27s to r6",
+      "natural shot change and gaze/story fit",
+      "0 AAC gaps/overlaps",
+      "100% preserved native-dialogue/impacts",
+      "1080x1080 24000/1001 and full source crop",
+      "r6 and older masters immutable"
+    ]
+  },
+  "sourceDialogueWordsBySource": {
+    "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E02%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B3A63997E%5D.mkv": [
+      {
+        "wordIndex": 237,
+        "text": "I",
+        "startTimeSeconds": 136.736,
+        "endTimeSeconds": 136.756,
+        "confidence": 0.686,
+        "verified": true
+      },
+      {
+        "wordIndex": 238,
+        "text": "have",
+        "startTimeSeconds": 136.776,
+        "endTimeSeconds": 136.876,
+        "confidence": 0.395,
+        "verified": true
+      },
+      {
+        "wordIndex": 239,
+        "text": "to",
+        "startTimeSeconds": 136.916,
+        "endTimeSeconds": 136.977,
+        "confidence": 0.742,
+        "verified": true
+      },
+      {
+        "wordIndex": 240,
+        "text": "wear",
+        "startTimeSeconds": 137.017,
+        "endTimeSeconds": 137.197,
+        "confidence": 0.658,
+        "verified": true
+      },
+      {
+        "wordIndex": 241,
+        "text": "him",
+        "startTimeSeconds": 137.237,
+        "endTimeSeconds": 137.337,
+        "confidence": 0.851,
+        "verified": true
+      },
+      {
+        "wordIndex": 242,
+        "text": "down",
+        "startTimeSeconds": 137.357,
+        "endTimeSeconds": 137.577,
+        "confidence": 0.946,
+        "verified": true
+      },
+      {
+        "wordIndex": 243,
+        "text": "a",
+        "startTimeSeconds": 137.637,
+        "endTimeSeconds": 137.677,
+        "confidence": 0.398,
+        "verified": true
+      },
+      {
+        "wordIndex": 244,
+        "text": "bit",
+        "startTimeSeconds": 137.717,
+        "endTimeSeconds": 137.877,
+        "confidence": 0.653,
+        "verified": true
+      },
+      {
+        "wordIndex": 245,
+        "text": "using",
+        "startTimeSeconds": 137.937,
+        "endTimeSeconds": 138.117,
+        "confidence": 0.764,
+        "verified": true
+      },
+      {
+        "wordIndex": 246,
+        "text": "some",
+        "startTimeSeconds": 138.137,
+        "endTimeSeconds": 138.257,
+        "confidence": 0.843,
+        "verified": true
+      },
+      {
+        "wordIndex": 247,
+        "text": "idiots",
+        "startTimeSeconds": 138.377,
+        "endTimeSeconds": 138.658,
+        "confidence": 0.914,
+        "verified": true
+      },
+      {
+        "wordIndex": 248,
+        "text": "first.",
+        "startTimeSeconds": 138.718,
+        "endTimeSeconds": 139.018,
+        "confidence": 0.916,
+        "verified": true
+      }
+    ]
+  },
+  "amvV3Mode": "ACTION_KINETIC",
+  "videoReactionInserts": [
+    {
+      "sceneOrder": 3,
+      "destinationStartTimeSeconds": 618.92,
+      "destinationEndTimeSeconds": 620.31,
+      "visualSourceStartTimeSeconds": 611.02,
+      "framing": "COVER_CROP",
+      "motion": "STATIC",
+      "focusX": 0.5,
+      "transition": {
+        "style": "ZOOM_BRIDGE",
+        "entryFrames": 8,
+        "exitFrames": 8,
+        "zoom": 1.04,
+        "parentPush": 1.015,
+        "edgeBlur": 0.3,
+        "maskSoftnessPx": 55,
+        "maskTilt": 0.18,
+        "editorialEvidence": {
+          "beat": "DIALOGUE_REACTION",
+          "outgoingMotion": "STILL",
+          "incomingMotion": "STILL",
+          "confidence": 0.97,
+          "permitGeometricMask": false,
+          "comment": "Gojo/Toji reaction timing reviewed in owner-uploaded r6 output; r6's supposed verified face coordinates were not human verified, so use untracked conservative ZOOM_BRIDGE."
+        },
+        "minimumHoldSeconds": 0.6,
+        "holdZoomDrift": 0.018
+      }
+    },
+    {
+      "sceneOrder": 3,
+      "destinationStartTimeSeconds": 623.2,
+      "destinationEndTimeSeconds": 624.85,
+      "visualSourceStartTimeSeconds": 614.21,
+      "framing": "COVER_CROP",
+      "motion": "STATIC",
+      "focusX": 0.5,
+      "transition": {
+        "style": "MASK_DIAGONAL_LEFT",
+        "entryFrames": 9,
+        "exitFrames": 9,
+        "zoom": 1.045,
+        "parentPush": 1.015,
+        "edgeBlur": 0.3,
+        "maskSoftnessPx": 55,
+        "maskTilt": 0.18,
+        "editorialEvidence": {
+          "beat": "OBJECT_REVEAL",
+          "outgoingMotion": "STILL",
+          "incomingMotion": "STILL",
+          "confidence": 0.84,
+          "permitGeometricMask": true,
+          "comment": "Owner r6 reveals wide reaction insert at ~25s; geometric diagonal reveal is opt-in on a reviewed visual beat, but old automatic face match coords are unapproved and must not be reused."
+        },
+        "minimumHoldSeconds": 0.7,
+        "holdZoomDrift": 0.012
+      }
+    }
+  ]
+}
