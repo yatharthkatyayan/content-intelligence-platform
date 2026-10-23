@@ -9067,6 +9067,24 @@ def sendai_recap_series_archive():
 # Owner-approved experiment: original H05 r2 ONLY. Mute the entire native
 # audio stream when the verified English-dub dialogue is absent. Not for
 # ROOMLOST edits and not a generic style default.
+# Original H05 AMV V2 r2, fully SILENT video-only immutable owner review.
+# No audio stream, and NEVER alters the earlier H05 or ROOMLOST files.
+@app.post("/api/v1/media/highlight/h05-original-r2-fully-silent-review")
+def render_original_h05_r2_fully_silent_review():
+    from .highlight_h05_full_silence import render_original_h05_r2_video_only
+    try:
+        return render_original_h05_r2_video_only(MEDIA_ROOT)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except (OSError, subprocess.SubprocessError) as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"H05 r2 silent remux failed: {type(error).__name__}",
+        ) from error
+
+
 @app.post("/api/v1/media/highlight/h05-original-r2-dialogue-only-review")
 def render_original_h05_r2_dialogue_only_review():
     from .highlight_h05_dialogue_only_review import render_original_r2_dialogue_only
