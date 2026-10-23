@@ -10930,3 +10930,20 @@ def export_fishing_episode_scene_bank(payload: dict = Body(...)):
             detail="Fishing source clip extraction failed during FFmpeg processing",
         ) from error
 
+
+# Fishing supplemental micro-action material. Only the manifest-whitelisted
+# JJK Season 2 source windows are allowed; existing Fishing pickups are immutable.
+@app.post("/api/v1/media/fishing/action-pickups")
+def export_fishing_action_pickups(payload: dict = Body(...)):
+    from .fishing_action_pickups import export_action_episode
+
+    try:
+        return export_action_episode(MEDIA_ROOT, LOCAL_MEDIA_ROOT, payload, payload.get("episode"))
+    except (ValueError, FileNotFoundError) as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except subprocess.CalledProcessError as error:
+        raise HTTPException(
+            status_code=500,
+            detail="Fishing supplemental source action extraction failed",
+        ) from error
+

@@ -226,6 +226,7 @@ MUTATING_ACTIONS = {
     "media.episode-highlight-archive",
     "media.meme-archive",
     "media.fishing-scene-bank.export",
+    "media.fishing-action-pickups.export",
     "media.stickman-v0.render",
     "media.stickman-zombie-v1.render",
     "media.stickman-zombie-v2.master-audio",
@@ -5818,6 +5819,30 @@ def command_to_call(
             payload,
         )
 
+
+
+    if action == "media.fishing-action-pickups.export":
+        # Owner-approved supplemental action/impact scene bank, not a generic
+        # filesystem command, not a finished Fishing Short or YouTube action.
+        if set(args) - {"repoFile", "ref", "episode"}:
+            raise ValueError("Fishing action bank accepts only repoFile/ref/episode")
+        repo_path = required_text(args, "repoFile")
+        if repo_path != (
+            "docs/short-production-runs/"
+            "2026-10-23-fishing-impact-damage-action-pickup-supplement-v2.json"
+        ):
+            raise ValueError("Fishing action bank requires exact committed manifest")
+        episode = required_int(args, "episode")
+        if episode not in {1, 2, 3, 4}:
+            raise ValueError("Action-focused Fishing supplement supports E01–E04 only")
+        payload = repo_file_json(repo_path, args.get("ref"))
+        if (not isinstance(payload, dict)
+                or payload.get("schema") != "FISHING_ACTION_PICKUP_SUPPLEMENT_V2"):
+            raise ValueError("Fishing action bank schema mismatch")
+        return HttpCall(
+            "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/fishing/action-pickups",
+            {**payload, "episode": episode},
+        )
 
     if action == "media.fishing-scene-bank.export":
         # Exact pinned versioned manifest, not a generic filesystem/FFmpeg endpoint.

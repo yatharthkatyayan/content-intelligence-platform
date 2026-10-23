@@ -1,0 +1,495 @@
+{
+  "schema": "FISHING_ACTION_PICKUP_SUPPLEMENT_V2",
+  "collectionRevision": "jjk-s02e01-e05-impact-pickup-v2-20261023",
+  "collectionName": "after transition hook",
+  "outputRoot": "generated/after transition hook",
+  "sourceBankV1": "docs/short-production-runs/2026-10-23-fishing-jjk-s02e01-e05-after-hook-scene-bank-v1.json",
+  "preservePreviouslyDeliveredClips": 41,
+  "sourceEpisodes": [
+    {
+      "episode": 1,
+      "sourceContentId": 86,
+      "sourceFingerprint": "beff7bc3ad083e6b8d235351d93707010e0be344e8a8d88eeecba11c19bd5962",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E01 [English Dub] [CR WEB-DL 1080p] [102AE8C4].mkv"
+    },
+    {
+      "episode": 2,
+      "sourceContentId": 87,
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E02 [English Dub] [CR WEB-DL 1080p] [3A63997E].mkv"
+    },
+    {
+      "episode": 3,
+      "sourceContentId": 88,
+      "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E03 [English Dub] [CR WEB-DL 1080p] [4F28667B].mkv"
+    },
+    {
+      "episode": 4,
+      "sourceContentId": 89,
+      "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv"
+    },
+    {
+      "episode": 5,
+      "sourceContentId": 90,
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv"
+    }
+  ],
+  "clipCount": 24,
+  "editorialMode": "ACTION_FRAME_ATTACK_DAMAGE_FALL_HIT_AND_REACTION_PICKUP_THEN_MORE_ANIME_STORY",
+  "notes": [
+    "User explicitly identified shot/fall of Riko and Geto slashed by Toji as missing from pickup bank.",
+    "These are separate, short transition-friendly micro-beats, not whole Fishing anime video or complete payoff; resume original source to build story/ending.",
+    "Source88 Riko still standing at 1265.389s and on ground at 1276.338s verified from original-proxy decoded frame samples; within-hit movement must be QA-timed in final video.",
+    "Source89 Geto's bloody chest at 468.176s and fallen wounded body at 501.375s verified from original decoded frame samples.",
+    "Existing 41 bank assets must remain byte-identical; create only new file names and supplemental index.",
+    "Episode 5 contains no newly verified physical blow/fall meeting this bar; do not fabricate 2026 E05 violence clips from dark speculative footage. Review more of E05 before adding.",
+    "Times are exploratory bounded original-source seconds with evidence status per scene. Decode and adjust exact physical cut/impact timing after watching MP4s.",
+    "Retain source 1x audio/video, no added sound/music/caption/grading/transition; music/transition belong to later Fishing assembly and are optional.",
+    "Sourced material rights remain unverified for publishing."
+  ],
+  "clips": [
+    {
+      "id": "e01-q-building-attack",
+      "episode": 1,
+      "sourceContentId": 86,
+      "startSeconds": 1210.5,
+      "endSeconds": 1227.5,
+      "eventKinds": [
+        "ATTACK",
+        "DESTRUCTION"
+      ],
+      "pickupFunction": "Attack erupts beside Riko's residence, damaging the building and shifting the scene into danger",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-18-source86-jjk-s02e01-recap-part4-p05-branded-render-request-v1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e01-gojo-q-counter",
+      "episode": 1,
+      "sourceContentId": 86,
+      "startSeconds": 1251.8,
+      "endSeconds": 1268.8,
+      "eventKinds": [
+        "ATTACK",
+        "COUNTER"
+      ],
+      "pickupFunction": "Gojo counters the Q assailant after Riko's rescue",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-18-source86-jjk-s02e01-recap-part4-p05-branded-render-request-v1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e01-q-enemy-faces-pressure",
+      "episode": 1,
+      "sourceContentId": 86,
+      "startSeconds": 1272.5,
+      "endSeconds": 1288.5,
+      "eventKinds": [
+        "THREAT",
+        "REACTION"
+      ],
+      "pickupFunction": "Q opponent and Gojo pressure/reaction around the tower clash",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-18-source86-jjk-s02e01-recap-part4-p05-branded-render-request-v1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e02-geto-spirit-opening",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 755,
+      "endSeconds": 767.5,
+      "eventKinds": [
+        "SUMMON",
+        "ATTACK"
+      ],
+      "pickupFunction": "Geto's cursed spirits attack the hunter and expose the trap",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-03-geto-proven-v8-cornerbrand-v9.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e02-geto-hunter-counter",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 829,
+      "endSeconds": 840.5,
+      "eventKinds": [
+        "COUNTER",
+        "IMPACT"
+      ],
+      "pickupFunction": "Geto turns the hunter's tactics against him in an action/reaction beat",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-03-geto-proven-v8-cornerbrand-v9.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e02-gojo-clones-attack",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 1155.3,
+      "endSeconds": 1168,
+      "eventKinds": [
+        "ATTACK",
+        "DEFENSE"
+      ],
+      "pickupFunction": "Five-body attacker hits the edge of Gojo's defense, enabling a clone/combat pickup",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-05-gojo-clones-kuroi-visible-p05-amv-corner-review-r2.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e02-gojo-clone-destruction",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 1274.5,
+      "endSeconds": 1286.3,
+      "eventKinds": [
+        "DAMAGE",
+        "COUNTER"
+      ],
+      "pickupFunction": "Gojo overwhelms the clones and the enemy takes visible damage",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-05-gojo-clones-kuroi-visible-p05-amv-corner-review-r2.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e03-toji-stabs-gojo",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 599,
+      "endSeconds": 610.6,
+      "eventKinds": [
+        "AMBUSH",
+        "STAB",
+        "REACTION"
+      ],
+      "pickupFunction": "Toji's surprise weapon impact against Gojo with close facial aftermath; include actual stab rather than abstract lead-in",
+      "evidenceStatus": "SOURCE_FRAMES_REFERENCED",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-amv-highlights-readiness-and-handoff.md",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e03-toji-blue-projectile",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 857.3,
+      "endSeconds": 868,
+      "eventKinds": [
+        "ATTACK",
+        "DODGE"
+      ],
+      "pickupFunction": "Moving Gojo/Toji combat with Blue/attack movement and the opponent's response",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-02-gojo-toji-infinity-break-p05-amv-corner-r1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e03-toji-weapon-infinity",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 939.6,
+      "endSeconds": 952,
+      "eventKinds": [
+        "BLADE",
+        "DEFENSE_BREAK"
+      ],
+      "pickupFunction": "Inverted Spear of Heaven attack overcomes Infinity, with visually readable weapon and impact",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-02-gojo-toji-infinity-break-p05-amv-corner-r1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e03-gojo-wounded-down",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 990.3,
+      "endSeconds": 1003,
+      "eventKinds": [
+        "DAMAGE",
+        "DEFEAT"
+      ],
+      "pickupFunction": "Gojo's visible injury and apparent collapse after Toji's strike",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-02-gojo-toji-infinity-break-p05-amv-corner-r1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e03-riko-bullet-strike",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 1265,
+      "endSeconds": 1272,
+      "eventKinds": [
+        "GUNSHOT",
+        "IMPACT",
+        "SHOCK"
+      ],
+      "pickupFunction": "Riko's hopeful moment is violently interrupted by a gunshot; isolate actual hit before the cut to Toji/Geto",
+      "evidenceStatus": "SOURCE_FRAMES_BRACKET_IMPACT_NEEDS_CUE_QA",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-04-riko-tragedy-geto-p05-amv-corner-r1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e03-riko-shot-and-falls",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 1264.2,
+      "endSeconds": 1277.7,
+      "eventKinds": [
+        "GUNSHOT",
+        "FALL",
+        "TRAGEDY"
+      ],
+      "pickupFunction": "Full source move from hopeful Riko through gunshot and her body lying on the floor, retaining the impact and physical result",
+      "evidenceStatus": "SOURCE_FRAMES_CONFIRMED_BEFORE_AND_AFTER",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-amv-highlights-readiness-and-handoff.md",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e03-riko-ground-aftermath",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 1274.5,
+      "endSeconds": 1281.8,
+      "eventKinds": [
+        "FALL",
+        "BODY",
+        "REACTION"
+      ],
+      "pickupFunction": "Riko collapsed on floor then immediate shocked Geto/Toji proximity, useful for freeze/cut bridge",
+      "evidenceStatus": "SOURCE_FRAMES_CONFIRMED_AFTER",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-amv-highlights-readiness-and-handoff.md",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-geto-dragon-attacks",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 360.9,
+      "endSeconds": 377.1,
+      "eventKinds": [
+        "CREATURE_ATTACK",
+        "ATTACK"
+      ],
+      "pickupFunction": "Geto's Dragon/cursed-spirit assault against Toji, with visible motion and antagonist response",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-01-toji-geto-cursed-spirit-duel-p05-amv-corner-r1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-toji-counters-curse",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 417.4,
+      "endSeconds": 430.8,
+      "eventKinds": [
+        "COUNTER",
+        "HIT"
+      ],
+      "pickupFunction": "Toji answers Geto's curse attack through weapon combat and impact",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-01-toji-geto-cursed-spirit-duel-p05-amv-corner-r1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-toji-slashes-geto",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 463,
+      "endSeconds": 472.3,
+      "eventKinds": [
+        "SLASH",
+        "BLOOD",
+        "DAMAGE"
+      ],
+      "pickupFunction": "Toji delivers the decisive slash across Geto; bloody strike is directly frame-confirmed at source 468.176s",
+      "evidenceStatus": "SOURCE_FRAME_CONFIRMED_AT_468_176",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-geto-bloody-hit",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 465.2,
+      "endSeconds": 470.9,
+      "eventKinds": [
+        "BLADE",
+        "IMPACT",
+        "BLOOD"
+      ],
+      "pickupFunction": "Tight re-usable blade-hit window centering Geto's actual wounded chest at 468.176 seconds",
+      "evidenceStatus": "SOURCE_FRAME_CONFIRMED_AT_468_176",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-geto-defeated-floor",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 491.5,
+      "endSeconds": 503.2,
+      "eventKinds": [
+        "WOUND",
+        "FALL",
+        "AFTERMATH"
+      ],
+      "pickupFunction": "Geto badly hurt on the ground; frame at 501.375s confirms bloodied victim. Do not include source509+ wounded Gojo flashback",
+      "evidenceStatus": "SOURCE_FRAME_CONFIRMED_AT_501_375",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-gojo-red-impact",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 875.3,
+      "endSeconds": 890,
+      "eventKinds": [
+        "BLAST",
+        "IMPACT"
+      ],
+      "pickupFunction": "Gojo's Red blast with actual physical shockwave impact frame around source883s",
+      "evidenceStatus": "SOURCE_FRAME_REFERENCED_AT_883",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-toji-red-hit-reaction",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 889.5,
+      "endSeconds": 910.9,
+      "eventKinds": [
+        "DAMAGE",
+        "REACTION"
+      ],
+      "pickupFunction": "Toji bears the consequence of Red, retains actual reaction and environmental impact",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-02-gojo-returns-red-vs-toji-p05-amv-corner-r1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-purple-launch",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 1060.5,
+      "endSeconds": 1077.5,
+      "eventKinds": [
+        "SPECIAL_ATTACK",
+        "LAUNCH"
+      ],
+      "pickupFunction": "Gojo fires Hollow Purple, chain/weapon and blast lead-in included when necessary",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-03-honored-one-hollow-purple-toji-final-p05-amv-corner-r1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-purple-destruction",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 1072.2,
+      "endSeconds": 1085.2,
+      "eventKinds": [
+        "DESTRUCTION",
+        "IMPACT"
+      ],
+      "pickupFunction": "Actual Hollow Purple environmental destruction and the consequences, frame source~1080",
+      "evidenceStatus": "SOURCE_FRAME_REFERENCED_AT_1080",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    },
+    {
+      "id": "e04-toji-mortal-damage",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 1094.5,
+      "endSeconds": 1114.5,
+      "eventKinds": [
+        "FATAL_HIT",
+        "INJURY",
+        "REGRET"
+      ],
+      "pickupFunction": "Toji's resulting life-ending injury and realization; impact-to-stillness post-hit pickup",
+      "evidenceStatus": "SOURCE_PLAN_ANCHORED",
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-s02e04-highlight-03-honored-one-hollow-purple-toji-final-p05-amv-corner-r1.json",
+      "role": "PICKUP_ACTION_MATERIAL_NOT_FULL_PAYOFF",
+      "style": "RAW_1X_ORIGINAL_AUDIO_VIDEO_NO_EXTRA_EFFECTS",
+      "status": "PROVISIONAL_NEEDS_FRAME_AND_CUT_REVIEW",
+      "musicUsage": "OPTIONAL_LATER_HOOK_SPECIFIC_EDIT"
+    }
+  ]
+}
