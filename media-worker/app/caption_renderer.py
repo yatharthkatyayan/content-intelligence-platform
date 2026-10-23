@@ -828,6 +828,12 @@ def write_source_dialogue_ass(
     """
     is_square = (canvas_width, canvas_height) == SQUARE_CANVAS
     style_preset = (style_preset or "DEFAULT").upper()
+    if style_preset == "AMV_V3_KINETIC_EMPHASIS":
+        from .amv_v3_caption import write_amv_v3_source_dialogue_ass
+        return write_amv_v3_source_dialogue_ass(
+            cues, output_path, preserve_timing=preserve_timing,
+            canvas_width=canvas_width, canvas_height=canvas_height,
+        )
     if style_preset not in {"DEFAULT", "AMV_V2_KINETIC_CENTER", "AMV_V2_FREDOKA_GLOW"}:
         raise ValueError(f"Unsupported source-dialogue caption preset: {style_preset}")
     amv_v2 = style_preset == "AMV_V2_KINETIC_CENTER"
