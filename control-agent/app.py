@@ -4013,7 +4013,9 @@ def command_to_call(
         relative_path = required_text(args, "relativePath")
         if (
             Path(relative_path).is_absolute()
-            or ".." in Path(relative_path.replace("\\\\", "/")).parts
+            or relative_path.startswith(chr(92))
+            or ":" in relative_path
+            or ".." in relative_path.replace(chr(92), "/").split("/")
             or not relative_path.lower().endswith(
                 (".mkv", ".mp4", ".mov", ".webm")
             )
