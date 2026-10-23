@@ -32,7 +32,7 @@ class FishingMobileFinishTests(unittest.TestCase):
 
     def test_fullbleed_hook_hides_original_hard_black_bars(self):
         filtergraph = PICTURE_GRADE_FILTERS["FISHING_HOOK_HD_FULLBLEED"]
-        self.assertIn("crop=iw:trunc(ih*0.80/2)*2", filtergraph)
+        self.assertIn("crop=iw:trunc(ih*0.70/2)*2", filtergraph)
         self.assertIn("hqdn3d=", filtergraph)
         self.assertIn("curves=", filtergraph)
         graph, label = _picture_grade_source_prefix("FISHING_HOOK_HD_FULLBLEED")
