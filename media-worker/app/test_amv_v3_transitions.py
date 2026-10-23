@@ -143,6 +143,7 @@ class GraphTests(unittest.TestCase):
             outputName="v2-regression.mp4",
             amvStyle="AMV_V2",
             renderProfile="NATIVE_SQUARE_1080_CAS018",
+            videoFramingPolicy="SCENE",
             pictureGrade="PREMIUM_SDR_BOLD",
             scenes=[s],
         )
