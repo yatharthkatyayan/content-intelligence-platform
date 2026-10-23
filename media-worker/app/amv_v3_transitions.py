@@ -1,0 +1,206 @@
+"""AMV V3 paired reaction transitions, intentionally independent of V2.
+
+Original English-dub audio is never an input to these video filter graphs.
+All new effects are opt-in; legacy reaction inserts retain HARD behavior.
+The incoming reaction is animated at BOTH boundaries and the uninterrupted
+underlying camera can share a gentle coordinated push. All times are measured
+on the unchanged parent scene presentation clock.
+"""
+from __future__ import annotations
+
+import math
+from fractions import Fraction
+from typing import Sequence
+
+from pydantic import BaseModel, Field, model_validator
+
+PRESETS = frozenset({
+    "HARD", "SOFT_DISSOLVE", "ZOOM_BRIDGE", "SLIDE_LEFT", "SLIDE_RIGHT",
+    "WHIP_LEFT", "WHIP_RIGHT", "MATCH_MOTION", "BLUR_DISSOLVE",
+    "SOFT_WIPE_LEFT", "SOFT_WIPE_RIGHT",
+})
+ANIMATED = PRESETS - {"HARD"}
+FRAME_MIN = 3
+FRAME_MAX = 12
+MAX_REACTION_ZOOM = 1.12
+
+
+class V3ReactionTransition(BaseModel):
+    style: str = Field(default="HARD")
+    entryFrames: int = Field(default=6, ge=FRAME_MIN, le=FRAME_MAX)
+    exitFrames: int = Field(default=6, ge=FRAME_MIN, le=FRAME_MAX)
+    zoom: float = Field(default=1.075, ge=1.0, le=MAX_REACTION_ZOOM)
+    parentPush: float = Field(default=1.025, ge=1.0, le=1.045)
+    # Modest optional blur only at the moving transition edges.
+    edgeBlur: float = Field(default=0.75, ge=0, le=1.5)
+
+    @model_validator(mode="after")
+    def check_style(self):
+        if self.style not in PRESETS:
+            raise ValueError(f"Unsupported AMV V3 reaction transition: {self.style}")
+        return self
+
+
+def as_fps(raw: str | int | float) -> float:
+    rate = float(Fraction(str(raw)))
+    if not math.isfinite(rate) or not 20 <= rate <= 60:
+        raise ValueError("AMV reaction animation needs 20–60fps output")
+    return rate
+
+
+def validate_timing(
+    transition: V3ReactionTransition,
+    duration: float,
+    frame_rate: str | int | float,
+) -> tuple[float, float]:
+    if not math.isfinite(duration) or duration <= 0:
+        raise ValueError("Reaction requires positive finite duration")
+    fps = as_fps(frame_rate)
+    a = transition.entryFrames / fps
+    b = transition.exitFrames / fps
+    if transition.style != "HARD" and duration < a + b + 0.12:
+        raise ValueError(
+            "Animated reaction needs >=120ms of clear facial reaction "
+            "between its entry and exit animations"
+        )
+    return a, b
+
+
+def _ease(value: str) -> str:
+    """Smootherstep: zero first AND second derivative at both endpoints."""
+    x = f"min(1,max(0,({value})))"
+    return f"(({x})*({x})*({x})*(10+({x})*(-15+6*({x}))))"
+
+
+def _edge_pulse(t: str, begin: float, width: float) -> str:
+    # 0 at endpoints, <=1 at halfway, no discontinuity at clip edges.
+    p = _ease(f"({t}-{begin:.6f})/{width:.6f}")
+    return f"(4*({p})*(1-({p})))"
+
+
+def _intro_outro_zoom(t: str, duration: float, enter: float, leave: float, peak: float) -> str:
+    in_curve = _ease(f"{t}/{enter:.6f}")
+    out_curve = _ease(f"({t}-{duration-leave:.6f})/{leave:.6f}")
+    # Incoming shot starts enlarged and settles; exit re-accelerates outward.
+    return f"(1+{peak-1:.6f}*(1-({in_curve})+({out_curve})))"
+
+
+def _fade_filter(
+    duration: float, enter: float, leave: float, *, enabled: bool
+) -> str:
+    if not enabled:
+        return ""
+    return (
+        "format=yuva420p,"
+        + f"fade=t=in:st=0:d={enter:.6f}:alpha=1,"
+        + f"fade=t=out:st={duration-leave:.6f}:d={leave:.6f}:alpha=1,"
+    )
+
+
+def reaction_layer_filter(
+    *,
+    input_label: str,
+    output_label: str,
+    transition: V3ReactionTransition,
+    duration: float,
+    start: float,
+    frame_rate: str,
+    idx: int,
+) -> tuple[str, str]:
+    """Return filtergraph and expression for reaction overlay x position.
+
+    Source must be PRE-NORMALIZED to a 1080-square image at scene FPS.
+    The reaction's local clock stays zero-based until the last setpts.
+    """
+    enter, leave = validate_timing(transition, duration, frame_rate)
+    style = transition.style
+    label = f"[v3fx{idx}-layer]"
+    initial = input_label
+    graph = ""
+    if style in {"ZOOM_BRIDGE", "WHIP_LEFT", "WHIP_RIGHT", "MATCH_MOTION"}:
+        zoom = _intro_outro_zoom("t", duration, enter, leave, transition.zoom)
+        w = f"ceil(iw*({zoom})/2)*2"
+        h = f"ceil(ih*({zoom})/2)*2"
+        graph += (
+            f"{initial}scale=w='{w}':h='{h}':eval=frame,"
+            "crop=1080:1080:'(iw-1080)/2':'(ih-1080)/2'"
+            f"[v3fx{idx}-zoom];"
+        )
+        initial = f"[v3fx{idx}-zoom]"
+    if transition.edgeBlur > 0 and style in {
+        "WHIP_LEFT", "WHIP_RIGHT", "BLUR_DISSOLVE",
+    }:
+        # Light, transition-local spatial softness. This is not fake optical
+        # flow or blanket motion blur. A later shutter renderer can replace it.
+        enable = (
+            f"lt(t,{enter:.6f})+gte(t,{duration-leave:.6f})"
+        )
+        graph += (
+            f"{initial}gblur=sigma={transition.edgeBlur:.6f}:"
+            f"enable='{enable}'[v3fx{idx}-blur];"
+        )
+        initial = f"[v3fx{idx}-blur]"
+    is_faded = style != "HARD"
+    graph += initial + _fade_filter(
+        duration, enter, leave, enabled=is_faded,
+    ) + f"setpts=PTS-STARTPTS+({start:.6f})/TB{label}"
+
+    x_expr = "0"
+    if style in {
+        "SLIDE_LEFT", "SLIDE_RIGHT", "WHIP_LEFT", "WHIP_RIGHT",
+        "SOFT_WIPE_LEFT", "SOFT_WIPE_RIGHT",
+    }:
+        direction = -1 if style.endswith("LEFT") else 1
+        at_start = _ease(f"(t-{start:.6f})/{enter:.6f}")
+        at_end = _ease(f"(t-{start+duration-leave:.6f})/{leave:.6f}")
+        # "LEFT" means the foreground content travels right-to-left.
+        # An animated fully-alpha reaction never exposes black background:
+        # the uninterrupted parent source remains visible underneath.
+        if direction < 0:
+            x_expr = (
+                f"if(lt(t,{start+enter:.6f}),"
+                f"1080*(1-({at_start})),"
+                f"if(gt(t,{start+duration-leave:.6f}),"
+                f"-1080*({at_end}),0))"
+            )
+        else:
+            x_expr = (
+                f"if(lt(t,{start+enter:.6f}),"
+                f"-1080*(1-({at_start})),"
+                f"if(gt(t,{start+duration-leave:.6f}),"
+                f"1080*({at_end}),0))"
+            )
+    return graph, x_expr
+
+
+def parent_camera_finish(
+    source_label: str,
+    output_label: str,
+    *,
+    inserts: Sequence[tuple[float, float, V3ReactionTransition]],
+    width: int = 1080,
+) -> str:
+    """Tiny linked outgoing parent-camera push across reaction boundaries.
+
+    The main/source video never stops, jumps, or changes speed underneath.
+    """
+    if width != 1080:
+        raise ValueError("V3 motion overlay requires approved 1080-square canvas")
+    pulses = []
+    for start, end, config in inserts:
+        if config.style not in {"ZOOM_BRIDGE", "MATCH_MOTION", "WHIP_LEFT", "WHIP_RIGHT"}:
+            continue
+        e, x = validate_timing(config, end-start, "24000/1001")
+        entry = _edge_pulse("t", start, e)
+        exit_ = _edge_pulse("t", end-x, x)
+        pulses.append(f"{config.parentPush-1:.6f}*({entry}+{exit_})")
+    if not pulses:
+        return f"{source_label}null{output_label}"
+    pulse_expr = "+".join(pulses)
+    zoom = f"(1+{pulse_expr})"
+    return (
+        f"{source_label}scale=w='ceil(iw*({zoom})/2)*2':"
+        f"h='ceil(ih*({zoom})/2)*2':eval=frame,"
+        "crop=1080:1080:'(iw-1080)/2':'(ih-1080)/2',"
+        f"setsar=1{output_label}"
+    )
