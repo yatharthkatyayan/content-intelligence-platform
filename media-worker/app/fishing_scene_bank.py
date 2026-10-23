@@ -53,8 +53,8 @@ def _safe_source(root: Path, basename: str, episode: int) -> Path:
 
 def _probe(path: Path) -> dict[str, Any]:
     result = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-show_entries", "stream=codec_type", "-of", "json", str(path)],
+        ["ffprobe", "-v", "error", "-show_entries",
+         "format=duration:stream=codec_type", "-of", "json", str(path)],
         capture_output=True, text=True, timeout=45, check=True,
     )
     body = json.loads(result.stdout)
