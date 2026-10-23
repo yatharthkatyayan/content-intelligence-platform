@@ -86,14 +86,30 @@ def _intro_outro_zoom(t: str, duration: float, enter: float, leave: float, peak:
 
 
 def _fade_filter(
-    duration: float, enter: float, leave: float, *, enabled: bool
+    duration: float,
+    enter: float,
+    leave: float,
+    *,
+    enabled: bool,
+    style: str,
+    frame_rate: str,
 ) -> str:
     if not enabled:
         return ""
+    # The motion can span 5–12 frames, but an equally long opacity dissolve
+    # ghosts unmatched Gojo/Toji faces. Cover the entering image within two
+    # frames for zoom/slide/whip; preserve a longer fade only for intentional
+    # emotional DISSOLVE presets.
+    fps = as_fps(frame_rate)
+    if style in {"SOFT_DISSOLVE", "BLUR_DISSOLVE"}:
+        fade_in, fade_out = enter, leave
+    else:
+        fade_in = min(2.0 / fps, enter * .48)
+        fade_out = min(2.0 / fps, leave * .48)
     return (
         "format=yuva420p,"
-        + f"fade=t=in:st=0:d={enter:.6f}:alpha=1,"
-        + f"fade=t=out:st={duration-leave:.6f}:d={leave:.6f}:alpha=1,"
+        + f"fade=t=in:st=0:d={fade_in:.6f}:alpha=1,"
+        + f"fade=t=out:st={duration-fade_out:.6f}:d={fade_out:.6f}:alpha=1,"
     )
 
 
@@ -142,7 +158,8 @@ def reaction_layer_filter(
         initial = f"[v3fx{idx}-blur]"
     is_faded = style != "HARD"
     graph += initial + _fade_filter(
-        duration, enter, leave, enabled=is_faded,
+        duration, enter, leave,
+        enabled=is_faded, style=style, frame_rate=frame_rate,
     ) + f"setpts=PTS-STARTPTS+({start:.6f})/TB{label}"
 
     x_expr = "0"
