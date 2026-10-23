@@ -5821,6 +5821,29 @@ def command_to_call(
 
 
 
+
+    if action == "media.fishing-hooks.list":
+        if args:
+            raise ValueError("Fishing hook inventory takes no arguments")
+        return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/fishing/hooks")
+
+    if action == "media.fishing-hooks.preview":
+        if set(args) - {"hookId", "timestampsSeconds"}:
+            raise ValueError("Fishing hook preview unknown argument")
+        hook_id = required_text(args, "hookId")
+        if not re.fullmatch(r"[0-9a-f]{20}", hook_id):
+            raise ValueError("Fishing hookId must be the exact inventory token")
+        times = args.get("timestampsSeconds")
+        if not isinstance(times, list) or not (1 <= len(times) <= 6):
+            raise ValueError("Fishing preview expects 1–6 frame timestamps")
+        for t in times:
+            if type(t) not in (float, int) or not math.isfinite(float(t)) or not 0 <= t <= 3600:
+                raise ValueError("Fishing frame times must be bounded numeric seconds")
+        return HttpCall(
+            "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/fishing/hooks/preview",
+            {"hookId": hook_id, "timestampsSeconds": times},
+        )
+
     if action == "media.fishing-action-pickups.export":
         # Owner-approved supplemental action/impact scene bank, not a generic
         # filesystem command, not a finished Fishing Short or YouTube action.
