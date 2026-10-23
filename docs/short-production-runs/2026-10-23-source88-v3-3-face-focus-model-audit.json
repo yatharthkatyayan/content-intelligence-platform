@@ -1,0 +1,40 @@
+{
+  "formatType": "AMV_V3_3_SOURCE_FACE_SUGGESTION_AUDIT",
+  "sourceContentId": 88,
+  "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+  "relativePath": "[Yameii] Jujutsu Kaisen - S02E03 [English Dub] [CR WEB-DL 1080p] [4F28667B].mkv",
+  "liveSource": "Windows media-worker, model YOLOv3 CPU, #6851 HTTP200",
+  "detectedAt": [
+    {
+      "sourceSeconds": 618.92,
+      "raw": [
+        0.60739,
+        0.33323
+      ],
+      "squareCrop": [
+        0.69092,
+        0.33323
+      ],
+      "confidence": 0.93706,
+      "relativeArea": 0.10893,
+      "approved": false
+    },
+    {
+      "sourceSeconds": 623.2,
+      "raw": [
+        0.44072,
+        0.53103
+      ],
+      "squareCrop": [
+        0.39462,
+        0.53103
+      ],
+      "confidence": 0.99914,
+      "relativeArea": 0.51304,
+      "approved": false
+    }
+  ],
+  "sourceUncertainty": "Bounding boxes returned independently on uncropped frames; high score does not establish correct actor identity or that a 0.5 square crop is editorially appropriate.",
+  "reviewWarning": "Previous r6 manifest used approximate focus .48/.49 originally recorded as SOURCE_FRAME_VERIFIED, but the new actual model proposals vary substantially. Treat those original coordinates as provisional and do not promote to verified focus without inspecting original image frames and source shot boundaries.",
+  "nextStep": "Make human/editorial selection of matching outgoing/incoming focus for each insert, and compare clean ZOOM_BRIDGE vs MASK_DIAGONAL on true source details. No user-approved automatic tracking, no final published edit."
+}
