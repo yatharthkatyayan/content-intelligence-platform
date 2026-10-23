@@ -246,6 +246,7 @@ MUTATING_ACTIONS = {
     "media.highlight-phonk-preview",
     "media.highlight-h05-original-r2-native-score-quiet-gap-cleanup",
     "media.highlight-h05-original-r2-dialogue-only-review",
+    "media.highlight-h05-original-r2-fully-silent-review",
     "media.meme-batch-flat-replace",
     "recap.series.register",
     "publication.prepare",
@@ -5596,6 +5597,14 @@ def command_to_call(
         return HttpCall(
             "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/meme/batch-flat-replace",
             payload,
+        )
+
+    if action == "media.highlight-h05-original-r2-fully-silent-review":
+        if args:
+            raise ValueError("Original H05 r2 fully silent review accepts no arguments")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/highlight/h05-original-r2-fully-silent-review",
         )
 
     if action == "media.highlight-h05-original-r2-dialogue-only-review":
