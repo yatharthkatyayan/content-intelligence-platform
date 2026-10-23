@@ -1,0 +1,1078 @@
+{
+  "schema": "FISHING_POST_HOOK_SCENE_BANK_V1",
+  "date": "2026-10-23",
+  "status": "DISCOVERY_CANDIDATES_NOT_FINAL_SPOKEN_CUTS",
+  "collectionName": "after transition hook",
+  "collectionRevision": "jjk-s02-e01-e05-fishing-discovery-v1",
+  "outputRoot": "generated/after transition hook",
+  "workingDurations": "15–20 seconds usually, flexible by actual emotion and source dialogue",
+  "scope": "Jujutsu Kaisen Season 2 episodes 1 to 5; emotion-first anime payoff moment discovery before viral hook search",
+  "sourceMode": "PINNED_LOCAL_EPISODE_FILES",
+  "episodeSources": [
+    {
+      "episode": 1,
+      "sourceContentId": 86,
+      "sourceFingerprint": "beff7bc3ad083e6b8d235351d93707010e0be344e8a8d88eeecba11c19bd5962",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E01 [English Dub] [CR WEB-DL 1080p] [102AE8C4].mkv"
+    },
+    {
+      "episode": 2,
+      "sourceContentId": 87,
+      "sourceFingerprint": "942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E02 [English Dub] [CR WEB-DL 1080p] [3A63997E].mkv"
+    },
+    {
+      "episode": 3,
+      "sourceContentId": 88,
+      "sourceFingerprint": "fa0c5d4d5581ff2b7249b49e6fe8755c974fd0c6167c1e3e2e86a60a948ba7a8",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E03 [English Dub] [CR WEB-DL 1080p] [4F28667B].mkv"
+    },
+    {
+      "episode": 4,
+      "sourceContentId": 89,
+      "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E04 [English Dub] [CR WEB-DL 1080p] [60110507].mkv"
+    },
+    {
+      "episode": 5,
+      "sourceContentId": 90,
+      "sourceFingerprint": "3143d1665a2561b2ba75a13e8862787fad4ee840d077cd9fc05a978af07ee4eb",
+      "sourceFileName": "[Yameii] Jujutsu Kaisen - S02E05 [English Dub] [CR WEB-DL 1080p] [568D98AC].mkv"
+    }
+  ],
+  "clips": [
+    {
+      "id": "e01-geto-curse-absorption",
+      "episode": 1,
+      "sourceContentId": 86,
+      "startSeconds": 7,
+      "endSeconds": 25,
+      "emotionHypotheses": [
+        "Disgust",
+        "loneliness",
+        "dread"
+      ],
+      "payoff": "Geto swallowing curses; physical burden as an early character emotion",
+      "discoveryTier": "B",
+      "potentialBridgeWords": [
+        "taste",
+        "disgust",
+        "alone",
+        "curse"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-18-source86-jjk-s02e01-independent-highlights-discovery-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e01-gojo-utahime-chaos",
+      "episode": 1,
+      "sourceContentId": 86,
+      "startSeconds": 738,
+      "endSeconds": 757,
+      "emotionHypotheses": [
+        "Humor",
+        "surprise",
+        "cockiness"
+      ],
+      "payoff": "Gojo rescues Utahime then receives an irritated reaction",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "late",
+        "rescue",
+        "annoying",
+        "help"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-18-source86-jjk-s02e01-independent-highlights-discovery-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e01-gojo-geto-beliefs",
+      "episode": 1,
+      "sourceContentId": 86,
+      "startSeconds": 904,
+      "endSeconds": 923,
+      "emotionHypotheses": [
+        "Tension",
+        "conviction",
+        "foreshadowing"
+      ],
+      "payoff": "Strength without moral obligation versus duty to the weak",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "strong",
+        "weak",
+        "protect",
+        "duty"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-18-source86-jjk-s02e01-independent-highlights-discovery-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e01-riko-fate",
+      "episode": 1,
+      "sourceContentId": 86,
+      "startSeconds": 1077,
+      "endSeconds": 1095,
+      "emotionHypotheses": [
+        "Unease",
+        "sacrifice",
+        "sympathy"
+      ],
+      "payoff": "Riko is identified as the vessel with an uncertain fate",
+      "discoveryTier": "B",
+      "potentialBridgeWords": [
+        "destiny",
+        "future",
+        "choice",
+        "sacrifice"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-18-source86-jjk-s02e01-recap-part3-p05-branded-render-request-v1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e01-gojo-strongest-q",
+      "episode": 1,
+      "sourceContentId": 86,
+      "startSeconds": 1255,
+      "endSeconds": 1274,
+      "emotionHypotheses": [
+        "Hype",
+        "arrogance",
+        "exhilaration"
+      ],
+      "payoff": "Gojo's overwhelming confidence against the Q attack",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "strongest",
+        "weak",
+        "try",
+        "attack"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-18-source86-jjk-s02e01-recap-part4-p05-branded-render-request-v1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e01-toji-assassin-reveal",
+      "episode": 1,
+      "sourceContentId": 86,
+      "startSeconds": 1309,
+      "endSeconds": 1329,
+      "emotionHypotheses": [
+        "Menace",
+        "intrigue",
+        "thrill"
+      ],
+      "payoff": "Toji assassination offer and revealing the name Fushiguro",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "money",
+        "kill",
+        "name",
+        "job"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-18-source86-jjk-s02e01-independent-highlights-discovery-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e02-toji-bounty-strategy",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 624,
+      "endSeconds": 641,
+      "emotionHypotheses": [
+        "Dread",
+        "strategic awe"
+      ],
+      "payoff": "Toji explains why exhausting Gojo matters",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "plan",
+        "price",
+        "wait",
+        "strongest"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-episode2-all-amv-highlights-and-corner-identity-run.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e02-riko-school-life",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 395.7,
+      "endSeconds": 413.7,
+      "emotionHypotheses": [
+        "Nostalgia",
+        "innocence",
+        "joy"
+      ],
+      "payoff": "Riko choosing to enjoy her remaining school life",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "school",
+        "childhood",
+        "normal",
+        "last"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-02-riko-last-school-day-p05-amv-corner-review-r1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e02-riko-farewell-day",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 453,
+      "endSeconds": 471,
+      "emotionHypotheses": [
+        "Tenderness",
+        "longing",
+        "hope"
+      ],
+      "payoff": "Riko emotional explanation about Kuroi and the end of ordinary life",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "goodbye",
+        "home",
+        "family",
+        "last-day"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-02-riko-last-school-day-p05-amv-corner-review-r1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e02-geto-trap-reversal",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 820,
+      "endSeconds": 840,
+      "emotionHypotheses": [
+        "Hype",
+        "superiority",
+        "cleverness"
+      ],
+      "payoff": "Geto outplays the hunter using his cursed spirits",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "trap",
+        "tricked",
+        "monster",
+        "winner"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-03-geto-proven-v8-cornerbrand-v9.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e02-gojo-classroom-chaos",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 958,
+      "endSeconds": 977,
+      "emotionHypotheses": [
+        "Humor",
+        "surprise",
+        "affection"
+      ],
+      "payoff": "Gojo's chaotic school escort with Riko and classmates",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "school",
+        "teacher",
+        "awkward",
+        "surprise"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-04-school-escort-p05-amv-corner-review-r1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e02-gojo-clone-battle",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 1153,
+      "endSeconds": 1174,
+      "emotionHypotheses": [
+        "Hype",
+        "confidence",
+        "amusement"
+      ],
+      "payoff": "Gojo fighting the multiple-body curse user",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "clone",
+        "copy",
+        "too-easy",
+        "fight"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-s02e02-highlight-05-gojo-clones-kuroi-visible-p05-amv-corner-review-r2.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e02-kuroi-missing",
+      "episode": 2,
+      "sourceContentId": 87,
+      "startSeconds": 1311,
+      "endSeconds": 1330,
+      "emotionHypotheses": [
+        "Shock",
+        "urgency",
+        "dread"
+      ],
+      "payoff": "The group learns Kuroi has been abducted",
+      "discoveryTier": "B",
+      "potentialBridgeWords": [
+        "missing",
+        "kidnapped",
+        "where",
+        "help"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-20-source87-episode2-all-amv-highlights-and-corner-identity-run.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e03-gojo-exhausted-smile",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 598.5,
+      "endSeconds": 617,
+      "emotionHypotheses": [
+        "Relief",
+        "tension",
+        "foreboding"
+      ],
+      "payoff": "The apparent calm just before the Toji ambush",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "tired",
+        "surprise",
+        "finally",
+        "relax"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-01-toji-ambush-p05-amv-corner-r2-face-reaction-storyfix.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e03-toji-surprise-ambush",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 609,
+      "endSeconds": 627,
+      "emotionHypotheses": [
+        "Shock",
+        "fear",
+        "adrenaline"
+      ],
+      "payoff": "Toji's sudden first attack on Gojo",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "behind",
+        "you",
+        "look-out",
+        "stab"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-01-toji-ambush-p05-amv-corner-r2-face-reaction-storyfix.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e03-gojo-stands-ground",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 715,
+      "endSeconds": 737,
+      "emotionHypotheses": [
+        "Defiance",
+        "courage",
+        "anticipation"
+      ],
+      "payoff": "Gojo sends Geto on and confronts Toji",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "stay",
+        "protect",
+        "go",
+        "alone"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-01-toji-ambush-p05-amv-corner-r2-face-reaction-storyfix.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e03-toji-infinity-break",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 940,
+      "endSeconds": 958,
+      "emotionHypotheses": [
+        "Awe",
+        "terror",
+        "reversal"
+      ],
+      "payoff": "Toji reveals a way to bypass Gojo's Infinity",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "impossible",
+        "untouchable",
+        "break",
+        "weapon"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-02-gojo-toji-infinity-break-p05-amv-corner-r1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e03-gojo-first-defeat",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 987,
+      "endSeconds": 1005,
+      "emotionHypotheses": [
+        "Disbelief",
+        "shock",
+        "dread"
+      ],
+      "payoff": "Gojo appears mortally defeated by Toji",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "strongest",
+        "dead",
+        "impossible",
+        "lose"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-02-gojo-toji-infinity-break-p05-amv-corner-r1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e03-riko-chooses-living",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 1236,
+      "endSeconds": 1257,
+      "emotionHypotheses": [
+        "Hope",
+        "longing",
+        "release"
+      ],
+      "payoff": "Riko decides to live instead of accepting her imposed fate",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "live",
+        "choice",
+        "home",
+        "together"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-03-riko-chooses-life-p05-amv-corner-r1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e03-riko-tragic-reversal",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 1258,
+      "endSeconds": 1277,
+      "emotionHypotheses": [
+        "Heartbreak",
+        "horror",
+        "whiplash"
+      ],
+      "payoff": "Riko's hopeful future is suddenly cut short",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "goodbye",
+        "so",
+        "finally",
+        "life"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-04-riko-tragedy-geto-p05-amv-corner-r1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e03-geto-grief-shock",
+      "episode": 3,
+      "sourceContentId": 88,
+      "startSeconds": 1285,
+      "endSeconds": 1306,
+      "emotionHypotheses": [
+        "Grief",
+        "helplessness",
+        "anger"
+      ],
+      "payoff": "Geto's response to Riko's loss and Toji's arrival",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "why",
+        "too-late",
+        "friend",
+        "loss"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source88-s02e03-highlight-04-riko-tragedy-geto-p05-amv-corner-r1.json",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-geto-dragon-vs-toji",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 360,
+      "endSeconds": 379,
+      "emotionHypotheses": [
+        "Awe",
+        "tension",
+        "spectacle"
+      ],
+      "payoff": "Geto opens an overwhelming cursed-spirit assault",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "monster",
+        "summon",
+        "dragon",
+        "attack"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-toji-counters-geto",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 417,
+      "endSeconds": 436,
+      "emotionHypotheses": [
+        "Hype",
+        "fear",
+        "reversal"
+      ],
+      "payoff": "Toji survives Geto's spirit-based fighting tactics",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "counter",
+        "no-chance",
+        "survive",
+        "attack"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-geto-defeat-reaction",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 483,
+      "endSeconds": 502,
+      "emotionHypotheses": [
+        "Shock",
+        "humiliation",
+        "peril"
+      ],
+      "payoff": "Geto's defeat and expressive physical aftermath",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "down",
+        "defeated",
+        "unbelievable",
+        "lose"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-gojo-back-from-dead",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 791,
+      "endSeconds": 809,
+      "emotionHypotheses": [
+        "Euphoria",
+        "shock",
+        "menace"
+      ],
+      "payoff": "Gojo reappears alive to face Toji again",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "back",
+        "alive",
+        "again",
+        "dead"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-gojo-red-reversal",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 855,
+      "endSeconds": 877,
+      "emotionHypotheses": [
+        "Hype",
+        "awe",
+        "explosive triumph"
+      ],
+      "payoff": "Gojo deploys Red against Toji; hold for subsequent impact when editing",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "red",
+        "fire",
+        "blast",
+        "return"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-throughout-honored-one",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 1009.8,
+      "endSeconds": 1029,
+      "emotionHypotheses": [
+        "Awe",
+        "transcendence",
+        "iconic confidence"
+      ],
+      "payoff": "Gojo's throughout-heaven-and-earth declaration plus radiance",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "throughout",
+        "heaven",
+        "earth",
+        "honored"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-gojo-hollow-purple",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 1062,
+      "endSeconds": 1083,
+      "emotionHypotheses": [
+        "Awe",
+        "destruction",
+        "fear",
+        "euphoria"
+      ],
+      "payoff": "Gojo's Hollow Purple attack and environment destruction",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "purple",
+        "erase",
+        "vanish",
+        "boom"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-toji-last-regret",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 1096,
+      "endSeconds": 1116,
+      "emotionHypotheses": [
+        "Regret",
+        "resignation",
+        "melancholy"
+      ],
+      "payoff": "Toji recognizes his final error and impending death",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "regret",
+        "should-have",
+        "father",
+        "death"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-toji-megumi-farewell",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 1138,
+      "endSeconds": 1157,
+      "emotionHypotheses": [
+        "Tenderness",
+        "regret",
+        "tragedy"
+      ],
+      "payoff": "Toji's final reference to his son and Gojo's response",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "son",
+        "kid",
+        "name",
+        "fushiguro"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-gojo-kill-the-cult",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 1356,
+      "endSeconds": 1375,
+      "emotionHypotheses": [
+        "Cold anger",
+        "moral shock",
+        "dread"
+      ],
+      "payoff": "Gojo asks Geto whether they should kill the Star Religious Group",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "kill",
+        "revenge",
+        "point",
+        "justice"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e04-geto-rejects-killing",
+      "episode": 4,
+      "sourceContentId": 89,
+      "startSeconds": 1388,
+      "endSeconds": 1411,
+      "emotionHypotheses": [
+        "Moral tension",
+        "unease",
+        "grief"
+      ],
+      "payoff": "Geto chooses restraint; emotional expressions and juxtaposition",
+      "discoveryTier": "B",
+      "potentialBridgeWords": [
+        "innocent",
+        "don't",
+        "reason",
+        "point"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-21-source89-jjk-s02e04-highlights-p04-provisional-story-evidence.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e05-yuki-geto-hatred",
+      "episode": 5,
+      "sourceContentId": 90,
+      "startSeconds": 592,
+      "endSeconds": 611,
+      "emotionHypotheses": [
+        "Unease",
+        "vulnerability",
+        "doubt"
+      ],
+      "payoff": "Yuki asks Geto about his feelings toward non-sorcerers",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "hate",
+        "why",
+        "people",
+        "unsure"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-22-source90-e05-no-narrator-highlight-source-beat-and-caption-preplan-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e05-geto-losing-faith",
+      "episode": 5,
+      "sourceContentId": 90,
+      "startSeconds": 615,
+      "endSeconds": 635,
+      "emotionHypotheses": [
+        "Melancholy",
+        "alienation",
+        "dread"
+      ],
+      "payoff": "Geto struggles to recognize his beliefs",
+      "discoveryTier": "B",
+      "potentialBridgeWords": [
+        "purpose",
+        "protect",
+        "worth",
+        "why"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-22-source90-e05-no-narrator-highlight-source-beat-and-caption-preplan-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e05-village-girls-trauma",
+      "episode": 5,
+      "sourceContentId": 90,
+      "startSeconds": 813,
+      "endSeconds": 833,
+      "emotionHypotheses": [
+        "Anger",
+        "horror",
+        "helplessness"
+      ],
+      "payoff": "The abused girls and Geto's escalating emotional break; visually dark, must review",
+      "discoveryTier": "HOLD",
+      "potentialBridgeWords": [
+        "hurt",
+        "children",
+        "help",
+        "evil"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-22-source90-e05-no-narrator-highlight-source-beat-and-caption-preplan-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e05-gojo-geto-confront",
+      "episode": 5,
+      "sourceContentId": 90,
+      "startSeconds": 963,
+      "endSeconds": 982,
+      "emotionHypotheses": [
+        "Grief",
+        "disbelief",
+        "rage"
+      ],
+      "payoff": "Gojo confronts Geto over the killings",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "friends",
+        "why",
+        "changed",
+        "kill"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-22-source90-e05-no-narrator-highlight-source-beat-and-caption-preplan-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e05-geto-strongest-question",
+      "episode": 5,
+      "sourceContentId": 90,
+      "startSeconds": 1006,
+      "endSeconds": 1026,
+      "emotionHypotheses": [
+        "Identity",
+        "heartbreak",
+        "existential dread"
+      ],
+      "payoff": "Geto asks whether Gojo is strongest because of his identity or vice versa",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "strongest",
+        "because",
+        "who-are-you",
+        "identity"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-22-source90-e05-no-narrator-highlight-source-beat-and-caption-preplan-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e05-geto-kill-me",
+      "episode": 5,
+      "sourceContentId": 90,
+      "startSeconds": 1035,
+      "endSeconds": 1053,
+      "emotionHypotheses": [
+        "Grief",
+        "rupture",
+        "defiance"
+      ],
+      "payoff": "Geto's final challenge to Gojo and their friendship ending",
+      "discoveryTier": "B",
+      "potentialBridgeWords": [
+        "kill",
+        "point",
+        "goodbye",
+        "friends"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-22-source90-e05-no-narrator-highlight-source-beat-and-caption-preplan-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e05-gojo-meets-megumi",
+      "episode": 5,
+      "sourceContentId": 90,
+      "startSeconds": 1175,
+      "endSeconds": 1195,
+      "emotionHypotheses": [
+        "Humor",
+        "tenderness",
+        "curiosity"
+      ],
+      "payoff": "Young Megumi meets Gojo and learns of Toji's connection",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "father",
+        "name",
+        "child",
+        "meet"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-22-source90-e05-no-narrator-highlight-source-beat-and-caption-preplan-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e05-megumi-tsumiki-happiness",
+      "episode": 5,
+      "sourceContentId": 90,
+      "startSeconds": 1265,
+      "endSeconds": 1284,
+      "emotionHypotheses": [
+        "Tenderness",
+        "fear",
+        "love"
+      ],
+      "payoff": "Young Megumi asks whether his sister will find happiness",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "sister",
+        "happy",
+        "home",
+        "future"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-22-source90-e05-no-narrator-highlight-source-beat-and-caption-preplan-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    },
+    {
+      "id": "e05-gojo-promise-to-megumi",
+      "episode": 5,
+      "sourceContentId": 90,
+      "startSeconds": 1280,
+      "endSeconds": 1298,
+      "emotionHypotheses": [
+        "Comfort",
+        "hope",
+        "unexpected warmth"
+      ],
+      "payoff": "Gojo promises to help Megumi and Tsumiki",
+      "discoveryTier": "A",
+      "potentialBridgeWords": [
+        "promise",
+        "help",
+        "rest",
+        "me"
+      ],
+      "evidencePath": "docs/short-production-runs/2026-10-22-source90-e05-no-narrator-highlight-source-beat-and-caption-preplan-v1.md",
+      "sourceTimeConfidence": "SOURCE_EDITORIAL_ENVELOPE_NOT_FINAL_AUDIO_CUT",
+      "musicCue": "OPTIONAL_DECIDE_AFTER_VIEWING",
+      "clipStatus": "PLANNED_NOT_EXTRACTED",
+      "clipStyle": "RAW_NATIVE_VIDEO_AUDIO_NO_EDITS"
+    }
+  ],
+  "notes": [
+    "Every clip currently has an editorial exploration envelope, not verified word-safe final cut boundaries; do not publish directly.",
+    "A/B are review priorities, not objective virality or actual audience sentiment scores. HOLD requires visual/audio validation.",
+    "Preserve original English dub and source video in scene-bank assets; do not mix music into these reusable masters. Music overlay belongs to a later Fishing edit.",
+    "Maintain alternate emotional interpretations and opposing-emotion hook combinations; no compulsory match of hook mood.",
+    "Episode4 Hollow Purple and Gojo Red ranges may need extension/retiming after inspecting the complete hit/reaction.",
+    "Do not imply video output exists until Windows media worker returns hash-verified local file receipts."
+  ]
+}

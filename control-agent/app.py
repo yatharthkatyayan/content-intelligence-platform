@@ -225,6 +225,7 @@ MUTATING_ACTIONS = {
     "media.episode-recap-archive",
     "media.episode-highlight-archive",
     "media.meme-archive",
+    "media.fishing-scene-bank.export",
     "media.stickman-v0.render",
     "media.stickman-zombie-v1.render",
     "media.stickman-zombie-v2.master-audio",
@@ -5815,6 +5816,29 @@ def command_to_call(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/render-meme-short",
             payload,
+        )
+
+
+    if action == "media.fishing-scene-bank.export":
+        # Exact pinned versioned manifest, not a generic filesystem/FFmpeg endpoint.
+        if set(args) - {"repoFile", "ref", "episode"}:
+            raise ValueError("Fishing export accepts only repoFile, ref, episode")
+        repo_path = required_text(args, "repoFile")
+        if repo_path != (
+            "docs/short-production-runs/"
+            "2026-10-23-fishing-jjk-s02e01-e05-after-hook-scene-bank-v1.json"
+        ):
+            raise ValueError("Fishing export needs exact committed v1 manifest")
+        episode = required_int(args, "episode")
+        if episode not in {1, 2, 3, 4, 5}:
+            raise ValueError("Fishing episode must be in 1..5")
+        payload = repo_file_json(repo_path, args.get("ref"))
+        if not isinstance(payload, dict) or payload.get("schema") != "FISHING_POST_HOOK_SCENE_BANK_V1":
+            raise ValueError("Fishing v1 manifest schema mismatch")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/fishing/scene-bank",
+            {**payload, "episode": episode},
         )
 
     if action == "media.render-repo-file":
