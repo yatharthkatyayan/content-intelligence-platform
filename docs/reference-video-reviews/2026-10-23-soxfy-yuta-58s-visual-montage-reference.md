@@ -1,0 +1,54 @@
+# 2026-10-23 owner-uploaded 58s Yuta / Sendai montage — frame-level visual reference review
+
+**Status:** REFERENCE-ONLY / VISUAL REVIEW COMPLETED; no production change, render, deployment, transcription, source-episode mapping or YouTube write authorized. Owner asked to inspect the entire video for motion, captions, animation, multi-scene/possibly cross-episode continuity and engagement lessons. Treat as an editorial benchmark, not licensed source footage or proof of retention.
+
+## Exact local file and scope
+- Upload filename: `videoplayback (1).mp4` (ChatGPT one-turn upload, **not** a Windows media-worker source cache or owner's approved publication master).
+- Upload SHA256: `0fb728fc17a6605414a8e1c44739e47a2b328489ccd5dcc83e9d2d64e2f9f449`.
+- Video-only H.264; **NO AUDIO STREAM**. Measured 58.366667 seconds; 720×800 (not square and not the approved 1080-square output format), 30/1 fps, 1,751 frames. Audio/music, dialogue source, sound hits, speech-caption synchronization and cross-episode source provenance **cannot be verified from this artifact**.
+- Method: decoded/scanned 1,751 frames; built 0.5-second full-run contact sheets (117 time slots); examined 24 source-resolution detail frames and multiple dense frame strips in ~0.033-second increments around major visual changes; sampled diff/histogram/optical-flow measures every third frame. A heuristic flagged **39 grouped major visual-change candidates** (some are flashes, tilts, zooms, transitions or rapid intrinsic animation, not 39 proven hard cuts). No source episode IDs/character provenance ledger was supplied; **do not assert that footage comes from multiple episodes** on image appearance alone.
+
+## History-first relevance and current defaults
+- Located current owning repository `yatharthkatyayan/content-intelligence-platform`, active branch `feature/engagement-bait-cross-episode-render` (default `main` is stale and branch comparison is thousands of commits ahead). Read active root AGENTS, bootstrap, phase index and global history-first rules.
+- Existing accepted user-approved AMV V2 baseline: `docs/AMV_V2_LOCKED_STYLE_AND_NO_NARRATION_DEFAULT.md`; source87 E02 H05 r2 actual Windows run #6438, host SHA `8c6f68390ca463f38a59c781ca0c6edf6a524d957b5707b62eec4930134209a2`, 1080×1080, original English dub, no filler narration, AMV V1 grade, Montserrat ExtraBold **40px** center at 540/562, approved original AML Neon Brush at 390px/60% alpha with 5–9s Glitch Shift watermark.
+- Existing camera/montage infrastructure: `docs/AMV_CINEMATIC_CAMERA_AND_MONTAGE_RENDERER_V2.md` (SOURCE video focusX/focusEndX, eased pans, bounded push-ins, native original audio 1×, reaction inserts). The current reaction-insert contract only accepts the same source VIDEO backing; separate episodes require a new source-identity/licensing and exact-time contract, **not** unvalidated concatenation.
+- Related pacing guidance: `docs/AMV_SHORTS_EDITORIAL_PACING_AND_VISUAL_FINISHING_CONTRACT.md` disallows arbitrary constant fast cuts, prioritizes motivated real acting/action/impacts and a complete final payoff. Reference cannot overwrite accepted V2 settings or the recent owner-requested watermark changes.
+
+## Time-coded observed visual structure
+| Output range | What is actually visible | Editing lesson |
+| --- | --- | --- |
+| 0.0–7.9s | Yuta in grass and bridge-side views, early curse reveal, distant figure under bridge, large dark spirit and shot-angle shifts. At ~1.7/4.2/5.4s visual changes become stronger. Source Japanese text/credits are visible ~3.5s. | Start with human/character visual orientation, then point-of-view/risk and an opponent cutaway. Preserve context; credits in source footage are a cleanliness issue. |
+| 7.9–14.2s | Action and close-ups alternate with bird's-eye environment, text references player/technique/cursed spirits, moving footage throughout. | Wider shots map geography; character close-ups show ability/reaction; don't stay solely on face/punch footage. |
+| 14.2–20.1s | Water/stadium and building movement, Yuta/Rika contextual frames, very wide falling/travel shot, pink/purple reverse-technique burst ~20s. | Escalate from character intent to spatial risk to technique visual. |
+| 20.1–26.6s | High-contrast white/black/pink flashes, contact/action silhouettes, bright explosive debris and shockwave, followed by dusty/white visual reset. | Concentrate stronger light and transition effects at real ability/impact changes; these are not a uniform effect on every shot. |
+| 26.6–32.0s | Desaturated hall reset and interior/museum-like room, Yuta/Rika dialogue imagery; slower framing/camera holds. | Give visual breathing room after explosions and restore dialogue/context. |
+| 32.0–39.4s | Road/stadium encounter and movement, wide battlefield, blue energy and character/hand detail as threat rises. | Alternate scale: battlefield wide → actor running → readable technique/impact. |
+| 39.4–44.6s | Yuta side-profile, lips, hand/fist, extreme close-up of eye. Visual changes ~39.4/41/42/43.2. | Editorial progression uses meaningful detail inserts and shot-scale contrast, not random cuts. |
+| 44.6–48.8s | Isolated standing silhouette against sky, short word captions advance while underlying framing remains steady for ~4s. | Deliberate quiet hold creates anticipation; visual cuts and word captions are independently paced. |
+| 48.8–58.37s | Near-dark insert, curse/eyes reveal, denser sequences of distinctive faces, Rika, Yuta and final dynamic encounter image; many changes within final ~6s. | Strong final montage/climax; but ending emphasizes a striking image more than a verified complete aftermath/payoff. For AML, keep impact consequence/reaction if available. |
+
+## Caption system (visible, NOT proven original dialogue)
+- Primary text is **centered around mid-frame**, not lower-third, with phrases roughly one to five words; white/off-white is default, amber/yellow highlights techniques, names and power claims; occasional rose-red, pink and cyan accents. Some italic/slanted or brush-like text contrasts with clean uppercase block sans.
+- Text has a **soft, enlarged blurred charcoal/gray shadow halo**, slight luminous white colored glow and fairly thin glyphs. This produces high contrast over changing footage but the halo sometimes obscures character details.
+- Individual successive words/short phrases **fade/overlap** briefly (examples ~8.4, 27.3, 39.3, 42.6, 46.2, 52.4s); old text remains faint while next keyword brightens. Some words visually scale/blur and may drift slightly; do not imply full motion-tracking or exact timing without source/audio.
+- Caption-only tempo is substantially denser than shot-change tempo; e.g. ~45–49s sky silhouette shot stays visually calm while multiple text phrase states advance. Avoid claiming every word needs a new cut.
+- The third-party `SOXFY` small bottom-center credit/watermark appears throughout; **do not reuse/copy** it. Original AML branding policy stays authoritative unless owner explicitly changes it.
+- Weaknesses: center text overlaps eyes/faces at times, layered halo reduces fine details, occasional simultaneous old/new captions reduce legibility, original-source credit/Japanese overlay can appear underneath.
+
+## Motion and transitions
+- Video shows animated character action, movement and shot changes, including character punches/dashes, camera/object orientation shifts, environmental aerials and explosions. It is not evidence of AI-generated intermediary animation, editorially fabricated frames or source-episode count.
+- Dense frame strips confirmed many **direct hard cut / very short blur** changes (around ~1.7, ~39.4, ~42.0, ~43.2, ~44.6, ~48.8, ~52.4–56.4) and bright wash/flash-style masked changes around ~20.1, ~26.6 and ~36.8. Bright white frame may result from source VFX rather than a software-added transition.
+- Rhythm is deliberately elastic: a steady sky-silhouette at ~44.6–48.8 for anticipation; rapid shot exchange ~52–58s for an ending surge. Automated heuristic detected 39 grouped visual-change candidates in 58.37s; report this as a diagnostic, **not** exact edit count, nor a mandatory per-minute target.
+- Visual language: cool blue/teal skies and navy shadows punctuated by warm ochre/orange/amber sunlight/keywords and selective vivid rose-violet cursed-energy highlights; fairly crisp anime line art and selectively intensified bloom/softness.
+
+## Proposed limited lessons for new AML Highlights (not a change to locked V2)
+1. **Editorial AI story planner:** allow sourced character/story arc assembly around a self-contained question, escalating consequence and true payoff, including meaningful action, powers, reaction and destruction aftermath. Never splice across episode/video identities without named source fingerprint, source-local time windows, continuity and rights review. Do not accept one episode by visual inference.
+2. **Source-aware visual beat planner:** pick an honest mix of wide mapping shot, medium acting, close-up reaction, extreme eye/hand detail and impact aftermath; motion mostly from actual original anime animation; optionally use existing bounded PAN/PUSH_IN/camera keyframes only where subject/context supports.
+3. **Caption research preset ONLY:** optionally experiment with short center keyword phrases, a soft dark shadow halo, restrained white→amber emphasis and **80–120ms** crossfade on isolated keywords (timing value is a proposed experiment, not measured from the video). Compare with the approved locked Montserrat 40px original word-timed V2 by actual phone review; keep complete native dialogue and no missing caption words. Do not silently change V2 caption font, size, placement or watermark.
+4. **Pacing contract:** build tension → technique → impact → reaction → consequence rather than an arbitrary cuts-per-second KPI. Reserve masked bright flash/bloom for narratively meaningful attacks. Preserve actor 1× source audio; this particular uploaded file has no audio and cannot instruct music ducking.
+5. **Final QA:** shot timeline/source provenance/camera safety; original English-dub word clock vs rendered caption coverage; phone-scale face/keyword occlusion; actual audio packet/music balance; impact/action aftermath and satisfying independent highlight ending; host-side render from approved source and checksum. No production job started from this reference.
+
+## Outcome and limitations
+**Completed:** offline visual analysis of this uploaded reference and review recommendations.
+**Not established:** actual separate episode origins, audio/music dynamics, exact spoken-word caption alignment, creator editing software, real watch-time performance, native-original or third-party footage licensing, deployable cross-episode edit specification.
+**No change** to accepted AMV V2 production preset, prior rendered videos, archived host paths or YouTube.
