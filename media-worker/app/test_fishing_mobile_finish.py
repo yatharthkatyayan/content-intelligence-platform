@@ -1,0 +1,32 @@
+"""Regression checks for first Fishing viral-hook HD mobile grade."""
+import unittest
+
+from .main import (
+    PICTURE_GRADE_FILTERS,
+    CREATIVE_RENDER_PROFILES,
+    _picture_grade_source_prefix,
+)
+
+
+class FishingMobileFinishTests(unittest.TestCase):
+    def test_hook_cleanup_grade_is_neither_raw_nor_anime_bold(self):
+        grade = PICTURE_GRADE_FILTERS["FISHING_HOOK_HD"]
+        self.assertIn("hqdn3d=", grade)
+        self.assertIn("curves=", grade)
+        self.assertIn("unsharp=", grade)
+        self.assertNotEqual(grade, PICTURE_GRADE_FILTERS["PREMIUM_SDR_BOLD"])
+        graph, source = _picture_grade_source_prefix("FISHING_HOOK_HD")
+        self.assertIn("hqdn3d", graph)
+        self.assertEqual(source, "[graded_source]")
+
+    def test_mobile_hd_is_native_portrait_and_sharpens_after_crop(self):
+        profile = CREATIVE_RENDER_PROFILES["FISHING_VERTICAL_1080_HD"]
+        self.assertEqual((profile["width"], profile["height"]), (1080, 1920))
+        self.assertIn("cas=strength=0.12", profile["finishFilter"])
+        self.assertEqual(
+            CREATIVE_RENDER_PROFILES["STANDARD_1080"]["finishFilter"], None
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
