@@ -5645,9 +5645,12 @@ def command_to_call(
             "phonkFileName", "phonkSha256", "outputFileName",
             "startSeconds", "fightStartSeconds", "fightEndSeconds",
         }
-        if (not isinstance(payload, dict) or set(payload) != required
-                or payload.get("formatType") != "AMV_PHONK_OVERLAY_PREVIEW_V1"):
-            raise ValueError("Phonk overlay requires exact SHA-pinned manifest")
+        if (not isinstance(payload, dict)
+                or set(payload) not in (required, required | {"mixProfile"})
+                or payload.get("formatType") != "AMV_PHONK_OVERLAY_PREVIEW_V1"
+                or payload.get("mixProfile", "BALANCED_R1") not in
+                    ("BALANCED_R1", "DIALOGUE_75_PERCENT")):
+            raise ValueError("Phonk overlay requires exact SHA-pinned manifest and supported mix profile")
         return HttpCall(
             "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/highlight/phonk-overlay-preview",
             payload,
