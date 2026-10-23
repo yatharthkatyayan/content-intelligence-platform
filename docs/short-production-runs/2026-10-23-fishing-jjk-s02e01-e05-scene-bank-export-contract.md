@@ -1,3 +1,5 @@
+> **2026-10-23 HOST DELIVERY VERIFIED — 41/41 CLIPS:** All five Windows episode exports returned terminal HTTP200; five separate new-idempotency integrity runs confirmed that all 41 existing MP4s matched original SHA256 hashes and durations without rerendering or changing source assets. Live deployed stack SHA `cc5da67708a085ce13918f31a2d6058e13f08563`. See [full five-episode, 41-file hashed source-bank delivery ledger](2026-10-23-fishing-jjk-s02e01-e05-windows-41-scene-bank-delivery.md). This supersedes the earlier "once code is tested/deployed" staging status below. Emotional and speech edit acceptance is *not* claimed; these are reusable raw source-preview assets, not approved finished Fishing Shorts.
+
 # Fishing scene bank — S02E01–S02E05 extraction contract (2026-10-23)
 
 **Owner request:** Discover emotionally effective post-hook anime moments from the first five episodes of Jujutsu Kaisen Season 2 and store original source excerpts under **Windows host** `generated/after transition hook/`. These are *assets for future hook matching*, **not finished Shorts**.
