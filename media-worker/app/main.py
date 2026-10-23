@@ -10910,3 +10910,23 @@ def render_stickman_film01_premium_v1():
 def preview_stickman_film01_premium_v1():
     from .stickman_film01_premium_motion import preview
     return preview()
+
+
+# Fishing source-candidate library: extracts immutable RAW post-hook review clips
+# from precisely pinned JJK S02E01–E05 sources into Windows generated bind mount.
+# It does not edit previous Shorts, add music or create public-ready final videos.
+@app.post("/api/v1/media/fishing/scene-bank")
+def export_fishing_episode_scene_bank(payload: dict = Body(...)):
+    from .fishing_scene_bank import export_episode
+
+    episode = payload.get("episode")
+    try:
+        return export_episode(MEDIA_ROOT, LOCAL_MEDIA_ROOT, payload, episode)
+    except (ValueError, FileNotFoundError) as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except subprocess.CalledProcessError as error:
+        raise HTTPException(
+            status_code=500,
+            detail="Fishing source clip extraction failed during FFmpeg processing",
+        ) from error
+
