@@ -3175,6 +3175,25 @@ def resolve_creative_video_source(
     work_dir: Path
 ) -> Path:
 
+    # Fishing: permit ONLY a file already found in the allowlisted, read-only
+    # Windows generated/Hooks inventory as a per-scene source, not arbitrary
+    # generated files. Original hook media is never rewritten.
+    hook_prefix = "generated-hooks:///"
+    if source_reference.startswith(hook_prefix):
+        from .fishing_hooks import _candidate_files
+        relative = unquote(source_reference[len(hook_prefix):])
+        matches = [
+            path for _, root_type, name, path
+            in _candidate_files(MEDIA_ROOT, LOCAL_MEDIA_ROOT)
+            if root_type == "generated" and name == relative
+        ]
+        if len(matches) != 1:
+            raise HTTPException(
+                status_code=404,
+                detail="Fishing hook source must match a real inventoried Windows clip",
+            )
+        return matches[0]
+
     local_prefix = "local-media:///"
 
     if source_reference.startswith(local_prefix):
