@@ -31,6 +31,9 @@ class V3ReactionTransition(BaseModel):
     exitFrames: int = Field(default=6, ge=FRAME_MIN, le=FRAME_MAX)
     zoom: float = Field(default=1.075, ge=1.0, le=MAX_REACTION_ZOOM)
     parentPush: float = Field(default=1.025, ge=1.0, le=1.045)
+    # Camera moves in the *same direction* as the entering or exiting layer.
+    # At 1080 square, a bounded <=24px displacement keeps source faces safe.
+    parentShiftPx: float = Field(default=18.0, ge=0.0, le=24.0)
     # Modest optional blur only at the moving transition edges.
     edgeBlur: float = Field(default=0.75, ge=0, le=1.5)
 
@@ -145,6 +148,8 @@ def reaction_layer_filter(
         initial = f"[v3fx{idx}-zoom]"
     if transition.edgeBlur > 0 and style in {
         "WHIP_LEFT", "WHIP_RIGHT", "BLUR_DISSOLVE",
+        "SLIDE_LEFT", "SLIDE_RIGHT",
+        "SOFT_WIPE_LEFT", "SOFT_WIPE_RIGHT",
     }:
         # Light, transition-local spatial softness. This is not fake optical
         # flow or blanket motion blur. A later shutter renderer can replace it.
@@ -198,27 +203,59 @@ def parent_camera_finish(
     frame_rate: str = "24000/1001",
     width: int = 1080,
 ) -> str:
-    """Tiny linked outgoing parent-camera push across reaction boundaries.
+    """Pair parent-image travel with each incoming/outgoing reaction movement.
 
-    The main/source video never stops, jumps, or changes speed underneath.
+    A slide should NOT look like a cardboard panel moving over a frozen shot.
+    The continuous original video zooms/pans in the corresponding direction,
+    settles while the reaction plays, and returns as the reaction leaves.
+
+    We crop from an overscanned *original* source image. Full-bleed 1080-square
+    stays intact; even at the maximum 24px pan no black edges are introduced.
     """
     if width != 1080:
         raise ValueError("V3 motion overlay requires approved 1080-square canvas")
-    pulses = []
+    zoom_terms: list[str] = []
+    pan_terms: list[str] = []
+    slides = {
+        "SLIDE_LEFT": 1, "SLIDE_RIGHT": -1,
+        "SOFT_WIPE_LEFT": 1, "SOFT_WIPE_RIGHT": -1,
+    }
     for start, end, config in inserts:
-        if config.style not in {"ZOOM_BRIDGE", "MATCH_MOTION", "WHIP_LEFT", "WHIP_RIGHT"}:
+        style = config.style
+        if style not in slides and style not in {
+            "ZOOM_BRIDGE", "MATCH_MOTION", "WHIP_LEFT", "WHIP_RIGHT",
+        }:
             continue
-        e, x = validate_timing(config, end-start, frame_rate)
-        entry = _edge_pulse("t", start, e)
-        exit_ = _edge_pulse("t", end-x, x)
-        pulses.append(f"{config.parentPush-1:.6f}*({entry}+{exit_})")
-    if not pulses:
+        entry_time, exit_time = validate_timing(config, end - start, frame_rate)
+        if style in slides:
+            entering = _ease(f"(t-{start:.6f})/{entry_time:.6f}")
+            departing = _ease(
+                f"(t-{end-exit_time:.6f})/{exit_time:.6f}"
+            )
+            # Translation holds beneath the fully opaque reaction (no visible
+            # pop) and eases back as the reaction reveals original footage.
+            engagement = f"(({entering})*(1-({departing})))"
+            # 1.05x guarantees 27px crop overscan even at maximum 24px shift.
+            zoom_terms.append(f"0.050000*({engagement})")
+            pan_terms.append(
+                f"{slides[style] * config.parentShiftPx:.6f}"
+                f"*({engagement})"
+            )
+        else:
+            entering = _edge_pulse("t", start, entry_time)
+            departing = _edge_pulse("t", end - exit_time, exit_time)
+            zoom_terms.append(
+                f"{config.parentPush-1:.6f}"
+                f"*(({entering})+({departing}))"
+            )
+    if not zoom_terms:
         return f"{source_label}null{output_label}"
-    pulse_expr = "+".join(pulses)
-    zoom = f"(1+{pulse_expr})"
+    zoom = "(1+" + "+".join(zoom_terms) + ")"
+    pan = "+".join(pan_terms) if pan_terms else "0"
+    x = f"max(0,min(iw-1080,(iw-1080)/2+({pan})))"
     return (
         f"{source_label}scale=w='ceil(iw*({zoom})/2)*2':"
         f"h='ceil(ih*({zoom})/2)*2':eval=frame,"
-        "crop=1080:1080:'(iw-1080)/2':'(ih-1080)/2',"
+        f"crop=1080:1080:'{x}':'(ih-1080)/2',"
         f"setsar=1{output_label}"
     )
