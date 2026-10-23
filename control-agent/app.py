@@ -244,6 +244,7 @@ MUTATING_ACTIONS = {
     "media.aml-neon-brush-previews.render",
     "media.meme-sound-preview",
     "media.highlight-phonk-preview",
+    "media.highlight-phonk-overlay-preview",
     "media.highlight-h05-original-r2-native-score-quiet-gap-cleanup",
     "media.highlight-h05-original-r2-dialogue-only-review",
     "media.highlight-h05-original-r2-fully-silent-review",
@@ -5621,6 +5622,35 @@ def command_to_call(
         return HttpCall(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/highlight/h05-original-r2-native-score-quiet-gap-cleanup",
+        )
+
+    if action == "media.highlight-phonk-assets":
+        if args:
+            raise ValueError("Phonk audio/video inventory takes no arguments")
+        return HttpCall(
+            "GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/highlight/phonk-assets"
+        )
+
+    if action == "media.highlight-phonk-overlay-preview":
+        if set(args) - {"repoFile", "ref"}:
+            raise ValueError("Phonk overlay preview accepts only repoFile/ref")
+        repo_path = required_text(args, "repoFile")
+        if (not repo_path.startswith("docs/short-production-runs/")
+                or not repo_path.endswith(".json")
+                or ".." in repo_path or "\\" in repo_path):
+            raise ValueError("Unsafe phonk overlay manifest path")
+        payload = repo_file_json(repo_path, args.get("ref"))
+        required = {
+            "formatType", "sourceFileName", "sourceSha256",
+            "phonkFileName", "phonkSha256", "outputFileName",
+            "startSeconds", "fightStartSeconds", "fightEndSeconds",
+        }
+        if (not isinstance(payload, dict) or set(payload) != required
+                or payload.get("formatType") != "AMV_PHONK_OVERLAY_PREVIEW_V1"):
+            raise ValueError("Phonk overlay requires exact SHA-pinned manifest")
+        return HttpCall(
+            "POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/highlight/phonk-overlay-preview",
+            payload,
         )
 
     if action == "media.highlight-phonk-video-list":
