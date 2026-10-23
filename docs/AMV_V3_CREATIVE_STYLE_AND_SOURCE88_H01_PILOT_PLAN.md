@@ -177,3 +177,33 @@ The owner submitted a **second** reference `videoplayback (2).mp4`: Yuko Ozawa/I
 **Candid subjective/technical limitations:** Existing selected scene/story backbone is still 7 scenes and two reaction inserts from prior r2, with only new 5-scene easing. We did not inspect every output frame for optical-flow jitter nor directly listen to dubbed phoneme accuracy. Frame review proves no text, no black bars and sensible framing at sampled timestamps; native-speed full playback is still the proper judgment of perceptual smoothness, editorial payoff and whether the still-source shots merit more elaborate motivated cutaways. Camera moves are intentionally understated (zoom generally 1.04–1.045 rather than a 20% punch), not artificially busy or blind swipe transitions. The next video iteration should ideally be a **reviewed shot-level camera/action edit manifest** based on original source beat/shot boundaries, not automatically blanket-zoom every extracted segment. No caption processing should resume until owner judges this video-only edit.
 
 **Exact source/commit trail:** V3 camera helper `00f10f0`, V3 main opt-in `6ef7b4e`, camera test `5602287`, r3 manifest `b02c0ff`, real smoke manifest `6db6245`, deployed SHA `b02c0ffa2c72b1cfa7df68f2246c32d1de0b5052`, nine-second smoke SHA `99f8d99781009ede40c176d3a53b95367255cd024c93c323636bf29c783b30d2`. Complete per-second single-episode visual reference timeline retained separately.
+
+## 16. r3 editor animation timeline (planned concatenation-local clock, no captions)
+
+These output intervals are **deterministic sums of source scene durations in the authored request**, not a claim of frame-perfect MP4 timestamps (real final 43.167s vs planned 42.508s due frame/audio/concat rounding). Treat relative positions as approximate when locating actual review frames. Keyframes are C1 smoothstep camera easing. NO animated text, NO background music, original English audio 1×.
+
+| Approx output | Scene | Edit operation |
+|---|---|---|
+| 0.000–1.650 | S0 Gojo/Riko setup | **HOLD** 1×, center X .52 |
+| 1.650–3.650 | S0 | **SMOOTH PUSH-IN** 1→1.045× and tiny pan X .52→.50 |
+| 3.650–5.050 | S0 | **HOLD** peak 1.045× |
+| 5.050–6.850 | S0 | **SMOOTH PULL-BACK** 1.045→1.012×, X .50→.52 |
+| 6.850–8.718 | S0 | HOLD |
+| 8.718–11.468 | S1 E02 Toji strategy | **STATIC**, let source acting supply motion |
+| 11.468–12.918 | S2 E03 confrontation | HOLD native framing |
+| 12.918–15.118 | S2 | SMOOTH PUSH-IN 1→1.04×, deliberate rightward X .50→.56 |
+| 15.118–16.918 | S2 | HOLD 1.04× |
+| 16.918–18.481 | S2 | TINY PULL-BACK / reframe X .56→.55, 1.04→1.035× |
+| 18.481–20.331 | S3 Gojo/Toji dialogue | HOLD |
+| 20.331–22.381 | S3 | **SMOOTH PUSH-IN** 1→1.04× X .50→.53 (source-true Gojo eye reaction insert visibly overrides around 20.90–21.64s; original source dialogue continues) |
+| 22.381–24.781 | S3 | HOLD |
+| 24.781–27.327 | S3 | **SMOOTH PULL-BACK** 1.04→1.01× X .53→.50 (wide reaction insert overrides around 25.18–25.93s; actor speech intact) |
+| 27.327–29.527 | S4 scene | HOLD |
+| 29.527–31.977 | S4 | SMOOTH PUSH-IN 1→1.045×, X .50→.54 |
+| 31.977–33.527 | S4 | HOLD 1.045× |
+| 33.527–36.050 | S4 | SMOOTH PULL-BACK 1.045→1.01×, X .54→.51 |
+| 36.050–39.773 | S5 source moving response | STATIC, natural acting/action |
+| 39.773–40.373 | S6 Toji ending | HOLD 1× |
+| 40.373–42.508 | S6 | final restrained SMOOTH PUSH-IN 1→1.045×, X .50→.52 |
+
+This experiment tests **camera animation alone** and does not independently redesign the underlying story order, source episode provenance, or the complete emotional payoff. The next approval decision is based on playback and r2/r3 same-frame comparison, not caption quality.
