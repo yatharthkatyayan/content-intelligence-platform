@@ -7387,6 +7387,7 @@ class AMVV3SubjectFocusPreviewRequest(BaseModel):
     relativePath: str
     timestampsSeconds: List[float] = Field(min_length=1, max_length=5)
     minimumConfidence: float = Field(default=0.72, ge=0.5, le=0.98)
+    squareCropFocusX: float = Field(default=0.5, ge=0.0, le=1.0)
 
 
 @app.post("/api/v1/media/amv-v3/subject-focus-preview")
@@ -7400,6 +7401,7 @@ def preview_v3_anime_subject_focus(request: AMVV3SubjectFocusPreviewRequest):
         return face_focus_preview(
             source, request.timestampsSeconds,
             min_confidence=request.minimumConfidence,
+            square_crop_focus_x=request.squareCropFocusX,
         )
     except (ValueError, FileNotFoundError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
