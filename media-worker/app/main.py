@@ -9154,6 +9154,39 @@ def render_highlight_phonk_preview(request: HighlightPhonkPreviewRequest):
         ) from error
 
 
+class HighlightCosmeticFinishRequest(BaseModel):
+    formatType: str
+    sourceFileName: str
+    sourceSha256: str
+    outputFileName: str
+    outputFps: int
+    grainOpacity: float
+    audioMode: str
+
+
+@app.post("/api/v1/media/highlight/cosmetic-finish-preview")
+def render_highlight_cosmetic_finish_preview(request: HighlightCosmeticFinishRequest):
+    if request.formatType != "SOURCE89_H01_CORNER_GRAIN_FINISH_V1":
+        raise HTTPException(status_code=400, detail="Unsupported cosmetic visual review format")
+    from .highlight_cosmetic_finish import make_preview
+    try:
+        return make_preview(
+            MEDIA_ROOT,
+            source_file_name=request.sourceFileName,
+            source_sha256=request.sourceSha256,
+            output_file_name=request.outputFileName,
+            output_fps=request.outputFps,
+            grain_opacity=request.grainOpacity,
+            audio_mode=request.audioMode,
+        )
+    except FileNotFoundError as ex:
+        raise HTTPException(status_code=404, detail=str(ex)) from ex
+    except ValueError as ex:
+        raise HTTPException(status_code=409, detail=str(ex)) from ex
+    except (OSError, subprocess.SubprocessError) as ex:
+        raise HTTPException(status_code=500, detail=f"Visual finish failed: {type(ex).__name__}") from ex
+
+
 @app.get("/api/v1/media/highlight/phonk-assets")
 def inspect_highlight_phonk_assets():
     from .highlight_phonk_custom import list_phonk_assets
