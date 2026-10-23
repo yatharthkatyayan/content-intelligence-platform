@@ -116,27 +116,47 @@ def list_phonk_assets(root: Path) -> dict:
     }
 
 
-def make_audio_filter(duration: float, fight_start: float, fight_end: float) -> str:
-    """Phonk audible (~-20 LUFS bed) but original speech and impacts stay first."""
+def make_audio_filter(
+    duration: float, fight_start: float, fight_end: float,
+    mix_profile: str = "BALANCED_R1",
+) -> str:
+    """Keep the old balanced r1 exactly, with an explicit owner r2 loud profile."""
+    if mix_profile not in ("BALANCED_R1", "DIALOGUE_75_PERCENT"):
+        raise ValueError("Unknown phonk mixing profile")
     fade_start = max(0.0, duration - 2.0)
     rise = max(0.0, fight_start - 1.5)
     fall = min(duration - 1.0, fight_end + 1.0)
-    # ~0.50 music under speech, ~0.70 at impact; 0.36 after impact while
-    # Toji speaks the payoff. Original dub/SFX bus is never attenuated.
-    envelope = (
-        f"0.50+0.20*max(0,min(1,(t-{rise:.3f})/1.5))"
-        f"*max(0,min(1,({fall:.3f}-t)/1.5))"
-        f"-0.14*max(0,min(1,(t-{fall:.3f})/1.5))"
-    )
+    if mix_profile == "DIALOGUE_75_PERCENT":
+        # About -2.50 dB music relative to a nominally matched dialogue bus;
+        # this is a linear-level target, NOT isolated speech loudness analysis.
+        # Mild compression avoids r1's excessive masking/inaudible attenuation.
+        envelope = (
+            f"0.75+0.10*max(0,min(1,(t-{rise:.3f})/1.5))"
+            f"*max(0,min(1,({fall:.3f}-t)/1.5))"
+        )
+        compressor = (
+            "[bed][native]sidechaincompress=threshold=0.40:ratio=1.1:"
+            "attack=12:release=260:makeup=1[ducked];"
+        )
+    else:
+        # Historical r1 is immutable and remains the unchanged default.
+        envelope = (
+            f"0.50+0.20*max(0,min(1,(t-{rise:.3f})/1.5))"
+            f"*max(0,min(1,({fall:.3f}-t)/1.5))"
+            f"-0.14*max(0,min(1,(t-{fall:.3f})/1.5))"
+        )
+        compressor = (
+            "[bed][native]sidechaincompress=threshold=0.17:ratio=1.8:"
+            "attack=12:release=260:makeup=1[ducked];"
+        )
     return (
         "[0:a:0]aresample=48000,asetpts=PTS-STARTPTS[native];"
         "[1:a:0]aresample=48000,asetpts=PTS-STARTPTS,"
         "highpass=f=45,lowpass=f=12500,loudnorm=I=-14:TP=-2:LRA=8,"
         f"volume='{envelope}':eval=frame,"
         f"afade=t=in:st=0:d=0.65,afade=t=out:st={fade_start:.3f}:d=2[bed];"
-        "[bed][native]sidechaincompress=threshold=0.17:ratio=1.8:"
-        "attack=12:release=260:makeup=1[ducked];"
-        "[native][ducked]amix=inputs=2:duration=first:normalize=0,"
+        + compressor
+        + "[native][ducked]amix=inputs=2:duration=first:normalize=0,"
         "alimiter=limit=0.82:level=0:attack=5:release=70[mix]"
     )
 
@@ -145,15 +165,20 @@ def render_phonk_overlay(
     root: Path, *, source_file_name: str, source_sha256: str,
     phonk_file_name: str, phonk_sha256: str, output_file_name: str,
     start_seconds: float, fight_start_seconds: float, fight_end_seconds: float,
+    mix_profile: str = "BALANCED_R1",
 ) -> dict:
     if not all(isinstance(h, str) and SHA_RE.fullmatch(h)
                for h in (source_sha256, phonk_sha256)):
         raise ValueError("Exact verified source and music SHA256 are required")
+    profiles = {"BALANCED_R1": "-phonk-r1-review.mp4",
+                "DIALOGUE_75_PERCENT": "-phonk-r2-review.mp4"}
+    if mix_profile not in profiles:
+        raise ValueError("Unsupported phonk mixing profile")
     if (not isinstance(output_file_name, str)
             or not VIDEO_RE.fullmatch(output_file_name)
-            or not output_file_name.endswith("-phonk-r1-review.mp4")
+            or not output_file_name.endswith(profiles[mix_profile])
             or ".." in output_file_name):
-        raise ValueError("Output must be a uniquely named immutable phonk-r1-review.mp4")
+        raise ValueError("Output must be a uniquely named immutable preview for the requested mix profile")
     if any(isinstance(x, bool) or not isinstance(x, (int, float))
            or not math.isfinite(float(x))
            for x in (start_seconds, fight_start_seconds, fight_end_seconds)):
@@ -197,7 +222,7 @@ def render_phonk_overlay(
         cmd = [
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
             "-i", str(source), "-ss", f"{start:.3f}", "-i", str(song),
-            "-filter_complex", make_audio_filter(duration, fight_start_seconds, fight_end_seconds),
+            "-filter_complex", make_audio_filter(duration, fight_start_seconds, fight_end_seconds, mix_profile),
             "-map", "0:v:0", "-map", "[mix]", "-c:v", "copy",
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
             "-t", f"{duration:.3f}", "-movflags", "+faststart", str(temp),
@@ -228,8 +253,12 @@ def render_phonk_overlay(
             "videoCodecCopied": True,
             "originalDubAndSfxRetained": True,
             "musicMix": {
-                "musicSourceLufs": -14, "baseLinear": 0.50, "fightPeakLinear": 0.70,
-                "postImpactLinear": 0.36, "sidechainRatio": 1.8,
+                "profile": mix_profile,
+                "musicSourceLufs": -14,
+                "baseLinear": 0.75 if mix_profile == "DIALOGUE_75_PERCENT" else 0.50,
+                "fightPeakLinear": 0.85 if mix_profile == "DIALOGUE_75_PERCENT" else 0.70,
+                "postImpactLinear": 0.75 if mix_profile == "DIALOGUE_75_PERCENT" else 0.36,
+                "sidechainRatio": 1.1 if mix_profile == "DIALOGUE_75_PERCENT" else 1.8,
                 "impactStartSeconds": fight_start_seconds,
                 "impactEndSeconds": fight_end_seconds,
             },
