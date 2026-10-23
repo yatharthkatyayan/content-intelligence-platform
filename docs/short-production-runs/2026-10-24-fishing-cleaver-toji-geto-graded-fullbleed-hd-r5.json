@@ -1,0 +1,837 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+  "sourceContentId": 89,
+  "sourceFingerprint": "c9977ace09f95aedbf0479710af8cbcf35b2bef208e3ed75571d5da20521e6d1",
+  "outputName": "fishing-jjk-s02e04-cleaver-toji-geto-vertical-graded-fullbleed-hd-pilot-r5.mp4",
+  "renderProfile": "FISHING_VERTICAL_1080_HD",
+  "pictureGrade": "PREMIUM_SDR_BOLD",
+  "videoFramingPolicy": "COVER_CROP",
+  "imageFramingPolicy": "COVER_CROP",
+  "outputFrameRate": "30",
+  "watermarkStyle": "NONE",
+  "channelBrand": false,
+  "sourceDialogueCaptionPreset": "DEFAULT",
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 453,
+      "text": "Dragon",
+      "startTimeSeconds": 362.358,
+      "endTimeSeconds": 362.598,
+      "confidence": 0.485,
+      "verified": true
+    },
+    {
+      "wordIndex": 454,
+      "text": "has",
+      "startTimeSeconds": 362.639,
+      "endTimeSeconds": 362.759,
+      "confidence": 0.643,
+      "verified": true
+    },
+    {
+      "wordIndex": 455,
+      "text": "the",
+      "startTimeSeconds": 362.799,
+      "endTimeSeconds": 362.899,
+      "confidence": 0.811,
+      "verified": true
+    },
+    {
+      "wordIndex": 456,
+      "text": "toughest",
+      "startTimeSeconds": 362.939,
+      "endTimeSeconds": 363.28,
+      "confidence": 0.655,
+      "verified": true
+    },
+    {
+      "wordIndex": 457,
+      "text": "hide",
+      "startTimeSeconds": 363.32,
+      "endTimeSeconds": 363.56,
+      "confidence": 0.657,
+      "verified": true
+    },
+    {
+      "wordIndex": 458,
+      "text": "there",
+      "startTimeSeconds": 363.6,
+      "endTimeSeconds": 363.76,
+      "confidence": 0.85,
+      "verified": true
+    },
+    {
+      "wordIndex": 459,
+      "text": "is.",
+      "startTimeSeconds": 363.881,
+      "endTimeSeconds": 364.021,
+      "confidence": 0.962,
+      "verified": true
+    },
+    {
+      "wordIndex": 460,
+      "text": "Curse",
+      "startTimeSeconds": 372.696,
+      "endTimeSeconds": 372.957,
+      "confidence": 0.787,
+      "verified": true
+    },
+    {
+      "wordIndex": 461,
+      "text": "manipulation.",
+      "startTimeSeconds": 372.977,
+      "endTimeSeconds": 373.778,
+      "confidence": 0.759,
+      "verified": true
+    },
+    {
+      "wordIndex": 462,
+      "text": "Worthless.",
+      "startTimeSeconds": 375.261,
+      "endTimeSeconds": 375.782,
+      "confidence": 0.87,
+      "verified": true
+    },
+    {
+      "wordIndex": 480,
+      "text": "Well,",
+      "startTimeSeconds": 405.805,
+      "endTimeSeconds": 406.065,
+      "confidence": 0.769,
+      "verified": true
+    },
+    {
+      "wordIndex": 481,
+      "text": "I...",
+      "startTimeSeconds": 406.305,
+      "endTimeSeconds": 406.466,
+      "confidence": 0.737,
+      "verified": true
+    },
+    {
+      "wordIndex": 482,
+      "text": "I'll",
+      "startTimeSeconds": 406.906,
+      "endTimeSeconds": 407.126,
+      "confidence": 0.609,
+      "verified": true
+    },
+    {
+      "wordIndex": 483,
+      "text": "just",
+      "startTimeSeconds": 407.186,
+      "endTimeSeconds": 407.346,
+      "confidence": 0.621,
+      "verified": true
+    },
+    {
+      "wordIndex": 484,
+      "text": "come",
+      "startTimeSeconds": 407.386,
+      "endTimeSeconds": 407.547,
+      "confidence": 0.832,
+      "verified": true
+    },
+    {
+      "wordIndex": 485,
+      "text": "out",
+      "startTimeSeconds": 407.607,
+      "endTimeSeconds": 407.727,
+      "confidence": 0.797,
+      "verified": true
+    },
+    {
+      "wordIndex": 486,
+      "text": "and",
+      "startTimeSeconds": 407.767,
+      "endTimeSeconds": 407.827,
+      "confidence": 0.035,
+      "verified": true
+    },
+    {
+      "wordIndex": 487,
+      "text": "say",
+      "startTimeSeconds": 407.867,
+      "endTimeSeconds": 408.107,
+      "confidence": 0.944,
+      "verified": true
+    },
+    {
+      "wordIndex": 488,
+      "text": "it.",
+      "startTimeSeconds": 408.127,
+      "endTimeSeconds": 408.187,
+      "confidence": 0.375,
+      "verified": true
+    },
+    {
+      "wordIndex": 489,
+      "text": "You're",
+      "startTimeSeconds": 408.727,
+      "endTimeSeconds": 408.868,
+      "confidence": 0.431,
+      "verified": true
+    },
+    {
+      "wordIndex": 490,
+      "text": "not",
+      "startTimeSeconds": 408.908,
+      "endTimeSeconds": 409.048,
+      "confidence": 0.762,
+      "verified": true
+    },
+    {
+      "wordIndex": 491,
+      "text": "my",
+      "startTimeSeconds": 409.088,
+      "endTimeSeconds": 409.288,
+      "confidence": 0.68,
+      "verified": true
+    },
+    {
+      "wordIndex": 492,
+      "text": "type.",
+      "startTimeSeconds": 409.308,
+      "endTimeSeconds": 409.608,
+      "confidence": 0.638,
+      "verified": true
+    },
+    {
+      "wordIndex": 499,
+      "text": "Hey.",
+      "startTimeSeconds": 423.22,
+      "endTimeSeconds": 423.48,
+      "confidence": 0.566,
+      "verified": true
+    },
+    {
+      "wordIndex": 500,
+      "text": "It's",
+      "startTimeSeconds": 425.421,
+      "endTimeSeconds": 425.561,
+      "confidence": 0.553,
+      "verified": true
+    },
+    {
+      "wordIndex": 501,
+      "text": "over.",
+      "startTimeSeconds": 425.682,
+      "endTimeSeconds": 425.902,
+      "confidence": 0.767,
+      "verified": true
+    },
+    {
+      "wordIndex": 502,
+      "text": "For",
+      "startTimeSeconds": 427.122,
+      "endTimeSeconds": 427.242,
+      "confidence": 0.774,
+      "verified": true
+    },
+    {
+      "wordIndex": 503,
+      "text": "you.",
+      "startTimeSeconds": 427.322,
+      "endTimeSeconds": 427.663,
+      "confidence": 0.719,
+      "verified": true
+    },
+    {
+      "wordIndex": 556,
+      "text": "I",
+      "startTimeSeconds": 450.429,
+      "endTimeSeconds": 450.449,
+      "confidence": 0.111,
+      "verified": true
+    },
+    {
+      "wordIndex": 557,
+      "text": "can",
+      "startTimeSeconds": 450.529,
+      "endTimeSeconds": 450.729,
+      "confidence": 0.663,
+      "verified": true
+    },
+    {
+      "wordIndex": 558,
+      "text": "absorb",
+      "startTimeSeconds": 450.749,
+      "endTimeSeconds": 451.029,
+      "confidence": 0.576,
+      "verified": true
+    },
+    {
+      "wordIndex": 559,
+      "text": "it.",
+      "startTimeSeconds": 451.089,
+      "endTimeSeconds": 451.169,
+      "confidence": 0.167,
+      "verified": true
+    },
+    {
+      "wordIndex": 560,
+      "text": "That'll",
+      "startTimeSeconds": 452.03,
+      "endTimeSeconds": 452.33,
+      "confidence": 0.8,
+      "verified": true
+    },
+    {
+      "wordIndex": 561,
+      "text": "lock",
+      "startTimeSeconds": 452.35,
+      "endTimeSeconds": 452.57,
+      "confidence": 0.814,
+      "verified": true
+    },
+    {
+      "wordIndex": 562,
+      "text": "down",
+      "startTimeSeconds": 452.59,
+      "endTimeSeconds": 452.77,
+      "confidence": 0.904,
+      "verified": true
+    },
+    {
+      "wordIndex": 563,
+      "text": "his",
+      "startTimeSeconds": 452.81,
+      "endTimeSeconds": 452.911,
+      "confidence": 0.398,
+      "verified": true
+    },
+    {
+      "wordIndex": 564,
+      "text": "armory.",
+      "startTimeSeconds": 452.991,
+      "endTimeSeconds": 453.411,
+      "confidence": 0.557,
+      "verified": true
+    },
+    {
+      "wordIndex": 565,
+      "text": "Then",
+      "startTimeSeconds": 454.171,
+      "endTimeSeconds": 454.331,
+      "confidence": 0.446,
+      "verified": true
+    },
+    {
+      "wordIndex": 566,
+      "text": "I",
+      "startTimeSeconds": 454.391,
+      "endTimeSeconds": 454.451,
+      "confidence": 0.602,
+      "verified": true
+    },
+    {
+      "wordIndex": 567,
+      "text": "can",
+      "startTimeSeconds": 454.491,
+      "endTimeSeconds": 454.632,
+      "confidence": 0.437,
+      "verified": true
+    },
+    {
+      "wordIndex": 568,
+      "text": "just",
+      "startTimeSeconds": 454.652,
+      "endTimeSeconds": 454.792,
+      "confidence": 0.614,
+      "verified": true
+    },
+    {
+      "wordIndex": 569,
+      "text": "brute",
+      "startTimeSeconds": 454.852,
+      "endTimeSeconds": 455.092,
+      "confidence": 0.606,
+      "verified": true
+    },
+    {
+      "wordIndex": 570,
+      "text": "force",
+      "startTimeSeconds": 455.152,
+      "endTimeSeconds": 455.472,
+      "confidence": 0.95,
+      "verified": true
+    },
+    {
+      "wordIndex": 571,
+      "text": "it.",
+      "startTimeSeconds": 455.492,
+      "endTimeSeconds": 455.592,
+      "confidence": 0.653,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source89-original-cpu5387-i-483694",
+      "text": "I",
+      "startTimeSeconds": 483.694,
+      "endTimeSeconds": 483.734,
+      "confidence": 0.702,
+      "verified": true
+    },
+    {
+      "supplementaryTokenId": "source89-original-cpu5387-didnt-483754",
+      "text": "didn't",
+      "startTimeSeconds": 483.754,
+      "endTimeSeconds": 483.994,
+      "confidence": 0.789,
+      "verified": true
+    },
+    {
+      "wordIndex": 572,
+      "text": "Cut",
+      "startTimeSeconds": 484.066,
+      "endTimeSeconds": 484.246,
+      "confidence": 0.96,
+      "verified": true
+    },
+    {
+      "wordIndex": 573,
+      "text": "you",
+      "startTimeSeconds": 484.286,
+      "endTimeSeconds": 484.427,
+      "confidence": 0.841,
+      "verified": true
+    },
+    {
+      "wordIndex": 574,
+      "text": "badly",
+      "startTimeSeconds": 484.487,
+      "endTimeSeconds": 484.907,
+      "confidence": 0.944,
+      "verified": true
+    },
+    {
+      "wordIndex": 575,
+      "text": "enough",
+      "startTimeSeconds": 484.968,
+      "endTimeSeconds": 485.188,
+      "confidence": 0.853,
+      "verified": true
+    },
+    {
+      "wordIndex": 576,
+      "text": "to",
+      "startTimeSeconds": 485.228,
+      "endTimeSeconds": 485.328,
+      "confidence": 0.585,
+      "verified": true
+    },
+    {
+      "wordIndex": 577,
+      "text": "kill",
+      "startTimeSeconds": 485.368,
+      "endTimeSeconds": 485.649,
+      "confidence": 0.851,
+      "verified": true
+    },
+    {
+      "wordIndex": 578,
+      "text": "you.",
+      "startTimeSeconds": 485.669,
+      "endTimeSeconds": 485.829,
+      "confidence": 0.867,
+      "verified": true
+    },
+    {
+      "wordIndex": 579,
+      "text": "Although,",
+      "startTimeSeconds": 486.978,
+      "endTimeSeconds": 487.398,
+      "confidence": 0.8,
+      "verified": true
+    },
+    {
+      "wordIndex": 580,
+      "text": "I",
+      "startTimeSeconds": 487.859,
+      "endTimeSeconds": 487.899,
+      "confidence": 0.969,
+      "verified": true
+    },
+    {
+      "wordIndex": 581,
+      "text": "would",
+      "startTimeSeconds": 487.959,
+      "endTimeSeconds": 488.139,
+      "confidence": 0.787,
+      "verified": true
+    },
+    {
+      "wordIndex": 582,
+      "text": "have",
+      "startTimeSeconds": 488.159,
+      "endTimeSeconds": 488.279,
+      "confidence": 0.766,
+      "verified": true
+    },
+    {
+      "wordIndex": 583,
+      "text": "killed",
+      "startTimeSeconds": 488.319,
+      "endTimeSeconds": 488.559,
+      "confidence": 0.877,
+      "verified": true
+    },
+    {
+      "wordIndex": 584,
+      "text": "you",
+      "startTimeSeconds": 488.614,
+      "endTimeSeconds": 488.694,
+      "confidence": 0.995,
+      "verified": true
+    },
+    {
+      "wordIndex": 585,
+      "text": "if",
+      "startTimeSeconds": 488.74,
+      "endTimeSeconds": 488.78,
+      "confidence": 1,
+      "verified": true
+    },
+    {
+      "wordIndex": 586,
+      "text": "you",
+      "startTimeSeconds": 488.82,
+      "endTimeSeconds": 488.9,
+      "confidence": 0.859,
+      "verified": true
+    },
+    {
+      "wordIndex": 587,
+      "text": "were",
+      "startTimeSeconds": 488.92,
+      "endTimeSeconds": 489.06,
+      "confidence": 0.798,
+      "verified": true
+    },
+    {
+      "wordIndex": 588,
+      "text": "a",
+      "startTimeSeconds": 489.1,
+      "endTimeSeconds": 489.12,
+      "confidence": 0.996,
+      "verified": true
+    },
+    {
+      "wordIndex": 589,
+      "text": "Shikigami",
+      "startTimeSeconds": 489.175,
+      "endTimeSeconds": 489.796,
+      "confidence": 0.855,
+      "verified": true
+    },
+    {
+      "wordIndex": 590,
+      "text": "user,",
+      "startTimeSeconds": 489.876,
+      "endTimeSeconds": 490.157,
+      "confidence": 0.972,
+      "verified": true
+    },
+    {
+      "wordIndex": 591,
+      "text": "but",
+      "startTimeSeconds": 490.457,
+      "endTimeSeconds": 490.557,
+      "confidence": 0.935,
+      "verified": true
+    },
+    {
+      "wordIndex": 592,
+      "text": "with",
+      "startTimeSeconds": 490.577,
+      "endTimeSeconds": 490.698,
+      "confidence": 0.872,
+      "verified": true
+    },
+    {
+      "wordIndex": 593,
+      "text": "curse",
+      "startTimeSeconds": 490.741,
+      "endTimeSeconds": 490.982,
+      "confidence": 0.78,
+      "verified": true
+    },
+    {
+      "wordIndex": 594,
+      "text": "manipulation,",
+      "startTimeSeconds": 491.022,
+      "endTimeSeconds": 491.722,
+      "confidence": 0.93,
+      "verified": true
+    },
+    {
+      "wordIndex": 595,
+      "text": "there's",
+      "startTimeSeconds": 491.78,
+      "endTimeSeconds": 491.96,
+      "confidence": 0.93,
+      "verified": true
+    },
+    {
+      "wordIndex": 596,
+      "text": "no",
+      "startTimeSeconds": 492.003,
+      "endTimeSeconds": 492.123,
+      "confidence": 0.969,
+      "verified": true
+    },
+    {
+      "wordIndex": 597,
+      "text": "telling",
+      "startTimeSeconds": 492.163,
+      "endTimeSeconds": 492.443,
+      "confidence": 0.876,
+      "verified": true
+    },
+    {
+      "wordIndex": 598,
+      "text": "what",
+      "startTimeSeconds": 492.463,
+      "endTimeSeconds": 492.603,
+      "confidence": 0.81,
+      "verified": true
+    },
+    {
+      "wordIndex": 599,
+      "text": "might",
+      "startTimeSeconds": 492.643,
+      "endTimeSeconds": 492.823,
+      "confidence": 0.871,
+      "verified": true
+    },
+    {
+      "wordIndex": 600,
+      "text": "happen",
+      "startTimeSeconds": 492.863,
+      "endTimeSeconds": 493.104,
+      "confidence": 0.942,
+      "verified": true
+    },
+    {
+      "wordIndex": 601,
+      "text": "to",
+      "startTimeSeconds": 493.144,
+      "endTimeSeconds": 493.224,
+      "confidence": 0.694,
+      "verified": true
+    },
+    {
+      "wordIndex": 602,
+      "text": "the",
+      "startTimeSeconds": 493.244,
+      "endTimeSeconds": 493.304,
+      "confidence": 0.98,
+      "verified": true
+    },
+    {
+      "wordIndex": 603,
+      "text": "cursed",
+      "startTimeSeconds": 493.344,
+      "endTimeSeconds": 493.604,
+      "confidence": 0.786,
+      "verified": true
+    },
+    {
+      "wordIndex": 604,
+      "text": "spirits",
+      "startTimeSeconds": 493.624,
+      "endTimeSeconds": 493.944,
+      "confidence": 0.801,
+      "verified": true
+    },
+    {
+      "wordIndex": 605,
+      "text": "you've",
+      "startTimeSeconds": 493.964,
+      "endTimeSeconds": 494.145,
+      "confidence": 0.923,
+      "verified": true
+    },
+    {
+      "wordIndex": 606,
+      "text": "absorbed",
+      "startTimeSeconds": 494.185,
+      "endTimeSeconds": 494.645,
+      "confidence": 0.778,
+      "verified": true
+    },
+    {
+      "wordIndex": 607,
+      "text": "after",
+      "startTimeSeconds": 494.705,
+      "endTimeSeconds": 494.865,
+      "confidence": 0.915,
+      "verified": true
+    },
+    {
+      "wordIndex": 608,
+      "text": "you",
+      "startTimeSeconds": 494.905,
+      "endTimeSeconds": 495.025,
+      "confidence": 0.981,
+      "verified": true
+    },
+    {
+      "wordIndex": 609,
+      "text": "die.",
+      "startTimeSeconds": 495.045,
+      "endTimeSeconds": 495.386,
+      "confidence": 0.92,
+      "verified": true
+    },
+    {
+      "wordIndex": 610,
+      "text": "I'd",
+      "startTimeSeconds": 497.387,
+      "endTimeSeconds": 497.568,
+      "confidence": 0.782,
+      "verified": true
+    },
+    {
+      "wordIndex": 611,
+      "text": "rather",
+      "startTimeSeconds": 497.608,
+      "endTimeSeconds": 497.888,
+      "confidence": 0.849,
+      "verified": true
+    },
+    {
+      "wordIndex": 612,
+      "text": "avoid",
+      "startTimeSeconds": 497.948,
+      "endTimeSeconds": 498.268,
+      "confidence": 0.845,
+      "verified": true
+    },
+    {
+      "wordIndex": 613,
+      "text": "the",
+      "startTimeSeconds": 498.288,
+      "endTimeSeconds": 498.388,
+      "confidence": 0.664,
+      "verified": true
+    },
+    {
+      "wordIndex": 614,
+      "text": "extra",
+      "startTimeSeconds": 498.448,
+      "endTimeSeconds": 498.689,
+      "confidence": 0.824,
+      "verified": true
+    },
+    {
+      "wordIndex": 615,
+      "text": "trouble",
+      "startTimeSeconds": 498.709,
+      "endTimeSeconds": 498.989,
+      "confidence": 0.885,
+      "verified": true
+    },
+    {
+      "wordIndex": 616,
+      "text": "if",
+      "startTimeSeconds": 499.049,
+      "endTimeSeconds": 499.109,
+      "confidence": 0.834,
+      "verified": true
+    },
+    {
+      "wordIndex": 617,
+      "text": "I",
+      "startTimeSeconds": 499.189,
+      "endTimeSeconds": 499.229,
+      "confidence": 0.999,
+      "verified": true
+    },
+    {
+      "wordIndex": 618,
+      "text": "can.",
+      "startTimeSeconds": 499.269,
+      "endTimeSeconds": 499.609,
+      "confidence": 0.792,
+      "verified": true
+    }
+  ],
+  "scenes": [
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 0,
+      "sourceEndTimeSeconds": 5.15,
+      "visual": {
+        "type": "VIDEO",
+        "source": "generated-hooks:///Hooks/Man Swings Cleaver at Fake Hand.mp4",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "pictureGrade": "FISHING_HOOK_HD_FULLBLEED",
+        "focusX": 0.5,
+        "focusY": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 463.088,
+      "sourceEndTimeSeconds": 473.6,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5,
+        "focusY": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 474.7,
+      "sourceEndTimeSeconds": 482,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5,
+        "focusY": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 483.69,
+      "sourceEndTimeSeconds": 485.93,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5,
+        "focusY": 0.5
+      }
+    },
+    {
+      "order": 5,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 497.29,
+      "sourceEndTimeSeconds": 501.75,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+        "framing": "COVER_CROP",
+        "motion": "STATIC",
+        "pictureGrade": "PREMIUM_SDR_BOLD",
+        "focusX": 0.5,
+        "focusY": 0.5
+      }
+    }
+  ]
+}
