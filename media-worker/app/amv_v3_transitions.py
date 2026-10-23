@@ -114,7 +114,7 @@ def reaction_layer_filter(
     """
     enter, leave = validate_timing(transition, duration, frame_rate)
     style = transition.style
-    label = f"[v3fx{idx}-layer]"
+    label = output_label
     initial = input_label
     graph = ""
     if style in {"ZOOM_BRIDGE", "WHIP_LEFT", "WHIP_RIGHT", "MATCH_MOTION"}:
