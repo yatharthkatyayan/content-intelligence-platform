@@ -24,6 +24,8 @@ class CinematicMultiplaneTest(unittest.TestCase):
                 draw.rectangle((810, 0, 940, 1671), fill=color)
             else:
                 image = Image.new("RGB", (941,1672), (17,30,90))
+                draw = ImageDraw.Draw(image)
+                draw.ellipse((330,420,610,700), fill=(180,190,230))
             image.save(base / filename)
 
     def test_pinned_exactly_seven_unique_downloaded_sources(self):
@@ -47,7 +49,7 @@ class CinematicMultiplaneTest(unittest.TestCase):
                 self.assertNotEqual(frames[1].tobytes(), frames[2].tobytes())
                 self.assertNotEqual(frames[2].tobytes(), frames[3].tobytes())
                 self.assertEqual(frames[-1].size, (120,216))
-                self.assertEqual(frames[-1].getpixel((60,100))[2], 90)
+                self.assertEqual(frames[-1].getpixel((8,8))[2], 90)
 
     def test_missing_and_changed_sources_fail_closed(self):
         with tempfile.TemporaryDirectory() as directory:
