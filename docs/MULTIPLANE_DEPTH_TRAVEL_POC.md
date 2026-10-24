@@ -239,3 +239,28 @@ The original PNG alpha in a 13x13 neighborhood around every pin after 1080x1920 
 **New explicit output:** generated/videos/multiplane-words-negative-space-r3.mp4 with matching JSON sidecar, 1080x1920, 24fps, 8.0 seconds, no audio, immutable name. Endpoint: POST /api/v1/media/multiplane-depth-travel/words/r3/render. Control action: media.multiplane-depth-travel.words.r3.render (strictly no args). Test suite: media-worker/tests/test_word_negative_space.py: true alpha holes, camera geometry/center alignment at crossings, rejection of opaque fakes, MP4/manifest and immutable-output FFmpeg smoke test.
 
 **Next gates:** guarded Windows deployment tests, actual local render HTTP200, independent host SHA/ffprobe and frame review showing the next word *through current foreground letter holes* near Z-crossing. Preserve r1/r2, previous Gothic clips, episode pipeline and upload status. The owner will review r3 for creative acceptance. **Current state: GitHub code and docs staged, Windows r3 not yet rendered.**
+
+
+## 2026-10-25 FINAL — r3 true transparent-hole Windows media-worker delivery
+
+**OWNER DIRECTIVE:** Reject the r2 trick of sliding text to the side. The seven original PNG words are fixed at successive Z-depth planes; the camera passes through genuine transparent holes and inter-letter negative space. Behind each opening the next word can be seen before entering its plane. The owner explicitly authorized implementing and rendering r3 and updating docs.
+
+**IMPLEMENTATION AND DEPLOYMENT COMPLETE:** The active feature/engagement-bait-cross-episode-render branch now contains media-worker/app/word_multiplane.py (r3 perspective camera and original alpha-hole validation), media-worker/tests/test_word_negative_space.py, control-agent/app.py (strict no-args safe command media.multiplane-depth-travel.words.r3.render), matching control tests, capability docs, and this ledger. No changes to r1/r2/Gothic/AMV/Fishing output. Windows updater [#7150](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7150) confirmed deployed SHA **be7f7803ebdad52eee3f078d40f1ff523382f94e**, Spring selected suite 185 tests/0 failures and successfully deployed media-worker/control stack.
+
+**REAL WINDOWS WORKER RENDER SUCCEEDED:** [#7151](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7151) terminal HTTP **200**, the actual Windows host file `generated/videos/multiplane-words-negative-space-r3.mp4` and sidecar `generated/videos/multiplane-words-negative-space-r3.json`. MP4 is **1080x1920 9:16, 24fps, 8.0s, 192 video frames, 3,675,131 bytes, silent**, immutable. SHA256 **4d37b46e47948b0bcd22fadb44ead1d5c25f543e0626b4ec2eb592f9fe4e769f**. The real worker's receipt preserves the exact same seven downloaded source SHA256s used in r1/r2 and validates all six alpha openings at actual rendered 1080x1920 resolution (maximum alpha observed per aperture 19/34/8/21/37/6 out of 255, respectively).
+
+**INDEPENDENT HOST METADATA VERIFIED:** [#7152](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7152) returned real-host SHA256 exactly matching the render receipt, 1080x1920, 24/1 fps, 8s, 3,675,131 bytes, no audio. The SHA and metadata are not inferred from filenames.
+
+**ACTUAL DECODED FRAME QA (not simulated):**
+- [#7153](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7153) t0.175: readable ONE as first foreground layer.
+- [#7154](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7154) t0.843: enlarged letter O forms a true tunnel; the next word TWO is literally visible as the letter W *inside the counter of O*. No sideways-exit translation of the ONE plane.
+- [#7155](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7155) t1.025: the camera approaches/crosses through the O, now showing TWO behind the original letter edges. Distinct perspective geometry.
+- [#7156](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7156) t2.045: THREE's R clearly visible through the enlarged O counter of TWO.
+- [#7157](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7157) t3.425: FOUR seen through foreground THREE letter gap.
+- [#7158](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7158) t5.560: next word SIX peeks through FIVE's inter-letter negative space between enlarged glyphs.
+- [#7159](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7159) t6.825: final SEVEN visible through SIX's X-shaped negative space.
+- [#7160](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7160) t7.593: SEVEN fully visible and centered in final hold.
+
+**Verdict:** The requested **true-alpha-gap passage is visually proven by independent decoded frames**, which is different from r2's rejected side-shove. All seven words are represented in the exact intended order and the image stack is fixed, with camera steering and perspective zoom. One creative caveat remains: the current POC uses six short staged depth passages with smooth endpoint easing, not a continuous free-flythrough with physical extrusion/motion blur; minor near-glyph crops while passing are inherent. This is a technically complete and verified first r3 sample. The owner should watch the full 8-second MP4 on Windows before locking subjective pacing.
+
+**Do not discard:** r1, r2, the accepted Gothic cathedral layer demonstration and older content remain immutable. No YouTube upload, source replacements or paid GPU jobs. The user has not yet explicitly accepted r3 creative quality.
