@@ -2207,3 +2207,6 @@ New opt-in endpoint: POST /api/v1/media/multiplane-depth-travel/poc. Bounded con
 
 
 **Seven-word perspective motion test (2026-10-25):** Owner-approved opt-in render via control action `media.multiplane-depth-travel.words.render` (no arguments); POST `/api/v1/media/multiplane-depth-travel/words/render` reads ONLY seven hash-pinned owner-downloaded transparent title PNGs ONE through SEVEN in Windows `generated/images`. Renders immutable `generated/videos/multiplane-words-one-to-seven-r1.mp4` with JSON fingerprint and host metadata verification. Pure diagnostic 2.5D typography camera movement, silent 9:16 1080×1920/24fps; no source video, publication, or preset changes. See `docs/MULTIPLANE_DEPTH_TRAVEL_POC.md`.
+
+
+**2026-10-25 seven-word readability r2:** Fixed action `media.multiplane-depth-travel.words.r2.render` POST `/api/v1/media/multiplane-depth-travel/words/r2/render` creates immutable `generated/videos/multiplane-words-one-to-seven-r2.mp4`. Preserves prior r1 and adds .78x baseline/readable hold before each depth pass. Same seven pinned word images, 1080×1920/24fps/8s; no source/preset/publication changes. Request requires no arguments; review against r1 with host SHA and decoded frames.
