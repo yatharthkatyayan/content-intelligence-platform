@@ -102,3 +102,16 @@ Artwork requirements: transparent/empty areas in near planes for the camera to p
 - POC does not include publication or monetization clearance.
 
 **Exit gate:** independently run unit/FFmpeg test, verify deployed worker SHA and reachable endpoint, perform one real Windows HTTP200 render, read back actual MP4 and matching JSON SHA/ffprobe metadata, inspect start/middle/end and the moments the camera passes each of seven planes. User visually accepts the effect before it becomes a reusable production preset. No render, deploy or playback may be claimed before that evidence exists.
+
+
+## r1 actual Windows evidence and r2 owner-quality refinement (2026-10-25)
+
+**r1 was actually deployed and rendered**, not just staged. The second guarded updater passed all 185 selected Spring tests, the media-worker/control tests, and deployed SHA 9b2b847e8f6eb8a491d459ff729e6c6a6aba6a90 (readback control #7037). Original render control #7038 HTTP200 produced generated/videos/multiplane-seven-portals-vertical-r1.mp4, frameCount 144, 1080×1920, 24 fps, exactly 6.0 seconds, silent; SHA256 e05c4bf34af2f0893c3ab994a719cf98735298b97fa0b05d1d1464c44a66e2e3. Independent host metadata #7039 confirms exact SHA, 6-second H264 video, no audio. Host decoded #7041 at 0.12s shows all seven different-colored nested transparent portals, #7042 at 1.50s shows clear depth travel and relative scaling, #7040 at 2.98s shows yellow portal / final destination.
+
+**Actual creative issue found by independent sampled frames:** #7043 at 4.421s and #7044 at 5.824s show identical static final backplate because all seven portal planes cleared the frame by approximately 3.9 seconds. That wastes about two seconds and does NOT meet the owner's quality goal. Preserve r1 immutable; do NOT call it visually accepted.
+
+**r2 fix staged:** New camera target is defined by the last portal's *visual-clearance* depth, not its physical plane Z, so the seven portal exits are distributed across essentially the entire six-second shot. For the demo depths [1.2,2.4,3.6,4.8,6.0,7.2,8.4], with 3.75x viewport-clearance threshold, estimated respective visible exits move from r1 [1.19,1.74,2.20,2.63,3.03,3.45,3.87] seconds to r2 [1.42,2.11,2.70,3.26,3.85,4.53,5.65] seconds. A regression test ensures late-time frame (~72% duration) still has visible portal content and the final frame is the clear backplate. This is a POC visual approximation, not an assertion the camera physically crosses a 3D Z plane.
+
+The local control action media.multiplane-depth-travel.poc now accepts precisely one optional argument: {"revision": "r2"}. It targets an immutable new name generated/videos/multiplane-seven-portals-vertical-r2.mp4. No-args continues to target the already rendered r1 and will not overwrite it. Control validation blocks any other custom path or parameters.
+
+**r2 remaining exit checks:** guarded deploy of the revised worker + controller; real r2 local HTTP200; independent metadata SHA/frames sampled at initial 0.1s, mid 1.5/3.0s, near-end 4.5/5.7s; no >1s inert tail or jarring disappear, compared against frozen r1. This is a new revision, not a re-render of approved videos.
