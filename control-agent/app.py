@@ -5461,14 +5461,20 @@ def command_to_call(
     if action == "media.multiplane-depth-travel.poc":
         # Fixed seven-plane synthetic demo, no paths, source videos, GPU or
         # user-controlled HTTP destinations. A versioned immutable MP4 on host.
-        if args:
-            raise ValueError("Multiplane depth-travel POC accepts no arguments")
+        # Only the approved immutable next revision may be selected.
+        if args not in ({}, {"revision": "r2"}):
+            raise ValueError("Multiplane POC allows only revision=r2 or no arguments")
+        output_name = (
+            "multiplane-seven-portals-vertical-r2.mp4"
+            if args.get("revision") == "r2"
+            else "multiplane-seven-portals-vertical-r1.mp4"
+        )
         return HttpCall(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/poc",
             {
                 "formatType": "MULTIPLANE_DEPTH_TRAVEL_POC_V1",
-                "outputName": "multiplane-seven-portals-vertical-r1.mp4",
+                "outputName": output_name,
                 "demo": True,
                 "durationSeconds": 6.0,
                 "fps": 24,
