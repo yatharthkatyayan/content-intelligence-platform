@@ -90,6 +90,7 @@ allowlisted action or important operational capability changes.
 - moment.final-plan.get
 - moment.final-plan.submit
 - media.render
+- media.multiplane-depth-travel.words.render (no arguments; pinned ONE through SEVEN original chrome PNGs; immutable Windows MP4)
 - media.multiplane-depth-travel.cinematic-gothic.render (no arguments; seven pinned local Gothic scene PNGs, 8-second portrait original-only immutable MP4)
 - media.multiplane-depth-travel.image-inventory (read-only PNG dimensions/alpha/name inventory scoped to generated/images)
 - media.multiplane-depth-travel.poc (original 7-layer 2D portal demo; no args = immutable r1; only revision=r2 allowed for improved late-layer timing)
