@@ -368,3 +368,64 @@ def render_multiplane_depth_travel_poc(request: MultiplanePOCRequest):
         raise HTTPException(
             status_code=500, detail="Multiplane POC failed: " + type(e).__name__,
         ) from e
+
+
+def inspect_cinematic_image_inventory(media_root: Path) -> dict:
+    """Read-only, bounded inventory of already mounted PNG art in generated/images.
+
+    No new file writes, no arbitrary directory param, no HTTP image fetch.
+    Allows discovery of actual filenames copied from the earlier image generator.
+    """
+    root = (media_root.resolve() / "images").resolve()
+    if not root.is_dir():
+        return {"root": "generated/images", "files": [], "error": "IMAGE_DIRECTORY_NOT_FOUND"}
+    paths = []
+    for base in (root, root / "multiplane-poc"):
+        if not base.is_dir():
+            continue
+        for path in sorted(base.iterdir(), key=lambda p: p.name.casefold()):
+            if not path.is_file() or path.is_symlink() or path.suffix.lower() != ".png":
+                continue
+            if path.stat().st_size > MAX_SOURCE_BYTES:
+                continue
+            paths.append(path)
+    # Identify candidate original scene artwork, but include every PNG by
+    # filename because a user's browser can rename downloads.
+    clues = ("gothic", "cathedral", "lantern", "curtain", "ivy",
+             "moon", "portal", "ruin", "courtyard", "statue",
+             "castle", "imagegen", "image_gen")
+    paths.sort(key=lambda p: (
+        not any(clue in p.name.lower() for clue in clues),
+        p.name.casefold(),
+    ))
+    records = []
+    for path in paths[:120]:
+        try:
+            with Image.open(path) as img:
+                if img.format != "PNG":
+                    continue
+                mode, width, height = img.mode, *img.size
+                rgba = img.convert("RGBA")
+                alpha = rgba.getchannel("A").resize((32, 32), Image.Resampling.NEAREST)
+                bins = alpha.histogram()
+                transparent = sum(bins[:16]) / (32*32)
+                opaque = sum(bins[240:]) / (32*32)
+                center_a = alpha.getpixel((16, 16))
+                records.append({
+                    "filename": str(path.relative_to(root).as_posix()),
+                    "width": width, "height": height, "mode": mode,
+                    "sizeBytes": path.stat().st_size,
+                    "fractionTransparent": round(transparent, 3),
+                    "fractionOpaque": round(opaque, 3),
+                    "centerAlpha": center_a,
+                    "sha256": image_digest(path),
+                })
+        except (OSError, ValueError):
+            continue
+    return {"root": "generated/images", "files": records, "count": len(records),
+            "truncated": len(paths) > 120}
+
+
+@router.get("/api/v1/media/multiplane-depth-travel/poc/image-inventory")
+def multiplane_cinematic_image_inventory():
+    return inspect_cinematic_image_inventory(Path(os.getenv("MEDIA_ROOT", "/app/generated")))
