@@ -239,6 +239,7 @@ MUTATING_ACTIONS = {
     "media.stickman-motion-test-v1.render",
     "media.multiplane-depth-travel.poc",
     "media.multiplane-depth-travel.cinematic-gothic.render",
+    "media.multiplane-depth-travel.words.render",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
@@ -5457,6 +5458,15 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
+        )
+
+    if action == "media.multiplane-depth-travel.words.render":
+        if args:
+            raise ValueError("Fixed seven-word depth fly-through accepts no parameters")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/words/render",
+            {},
         )
 
     if action == "media.multiplane-depth-travel.cinematic-gothic.render":
