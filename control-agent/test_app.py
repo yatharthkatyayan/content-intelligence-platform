@@ -3894,6 +3894,13 @@ class MultiplaneDepthTravelControlTests(unittest.TestCase):
         inventory = app.command_to_call("media.multiplane-depth-travel.image-inventory", {})
         self.assertEqual(inventory.method, "GET")
         self.assertTrue(inventory.url.endswith("/api/v1/media/multiplane-depth-travel/poc/image-inventory"))
+        cinematic = app.command_to_call("media.multiplane-depth-travel.cinematic-gothic.render", {})
+        self.assertIn("media.multiplane-depth-travel.cinematic-gothic.render", app.MUTATING_ACTIONS)
+        self.assertEqual(cinematic.method, "POST")
+        self.assertTrue(cinematic.url.endswith("/api/v1/media/multiplane-depth-travel/cinematic-gothic/render"))
+        for forbidden in ({"sourceUrl":"http://example.com/"},{"overwrite":True},{"outputName":"evil.mp4"}):
+            with self.assertRaises(ValueError):
+                app.command_to_call("media.multiplane-depth-travel.cinematic-gothic.render", forbidden)
         with self.assertRaises(ValueError):
             app.command_to_call("media.multiplane-depth-travel.image-inventory", {"path": "/app/generated"})
         self.assertTrue(call.body["demo"])
