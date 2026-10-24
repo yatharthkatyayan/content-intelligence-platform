@@ -22,6 +22,7 @@ FORMAT = "WORD_DEPTH_TRAVEL_V1"
 OUTPUT_NAME = "multiplane-words-one-to-seven-r1.mp4"
 OUTPUT_NAME_R2 = "multiplane-words-one-to-seven-r2.mp4"
 OUTPUT_NAME_R3 = "multiplane-words-negative-space-r3.mp4"
+OUTPUT_NAME_R4 = "multiplane-words-continuous-drone-r4.mp4"
 SIZE = (1080, 1920)
 FPS = 24
 SECONDS = 8.0
@@ -263,11 +264,99 @@ def frame_at_negative_space(seconds: float, layers: list[Image.Image],
     return frame.convert("RGB")
 
 
+
+# r4: The 7 word planes are physically fixed at the SAME XY origin.
+# ONLY the camera moves; unlike r3, no next-word plane is placed underneath
+# the camera to recenter it after passing each gap.
+R4_FOCAL = .57
+R4_Z_END = 6.20
+R4_GLOBAL_EASE_EXPONENT = 1.6
+
+
+def _r4_waypoints(holes: list[dict]) -> tuple[tuple[float, float], ...]:
+    """Six physical gap coordinates relative to fixed world-plane centers."""
+    if len(holes) != 6:
+        raise ValueError("Exactly six original transparent passage holes required")
+    cx, cy = SIZE[0]/2, SIZE[1]/2
+    return ((0.0, 0.0), *tuple(
+        (float(h["renderPixel"][0])-cx, float(h["renderPixel"][1])-cy)
+        for h in holes
+    ))
+
+
+def _r4_hermite_camera_xy(z: float, points: tuple[tuple[float,float], ...]):
+    """C1-continuous camera flight through points at consecutive Z=0..6.
+
+    Uses shared tangent at EACH inter-plane knot, preserving lateral momentum
+    at the exact hole crossing. No per-plane easing or recenter/reset.
+    """
+    if len(points) != 7:
+        raise ValueError("r4 requires camera origin plus exactly six waypoints")
+    if z >= 6.0:
+        tangent = (points[6][0]-points[5][0],
+                   points[6][1]-points[5][1])
+        return (points[6][0] + (z-6.0)*tangent[0],
+                points[6][1] + (z-6.0)*tangent[1])
+    z = max(0.0,z)
+    i = min(5,int(z))
+    u = z-i
+    prev = points[max(0,i-1)]
+    nxt = points[min(6,i+2)]
+    p = points[i]
+    q = points[i+1]
+    m0 = ((q[0]-prev[0]) / (1 if i == 0 else 2),
+          (q[1]-prev[1]) / (1 if i == 0 else 2))
+    m1 = ((nxt[0]-p[0]) / (1 if i+1 == 6 else 2),
+          (nxt[1]-p[1]) / (1 if i+1 == 6 else 2))
+    a = 2*u**3-3*u**2+1
+    b = u**3-2*u**2+u
+    d = -2*u**3+3*u**2
+    e = u**3-u**2
+    return (a*p[0]+b*m0[0]+d*q[0]+e*m1[0],
+            a*p[1]+b*m0[1]+d*q[1]+e*m1[1])
+
+
+def _r4_path(seconds: float, holes: list[dict]):
+    """One continuous drone timeline, with nonzero forward speed at planes.
+
+    Global ease-out is applied only over the whole 8-second shot, not
+    separately at every word. Forward speed never falls to zero at a crossing.
+    The last approach to SEVEN slows gracefully near the film's endpoint.
+    """
+    u = min(1.0,max(0.0,seconds/SECONDS))
+    z = R4_Z_END * (1.0 - (1.0-u)**R4_GLOBAL_EASE_EXPONENT)
+    camera_xy = _r4_hermite_camera_xy(z, _r4_waypoints(holes))
+    return z, camera_xy
+
+
+def frame_at_continuous_drone(seconds: float, layers: list[Image.Image],
+                              background: Image.Image, holes: list[dict]) -> Image.Image:
+    """Perspective composite of 7 fixed planes from one moving virtual camera."""
+    if len(layers) != 7:
+        raise ValueError("All seven word planes required for the drone path")
+    z, camera_xy = _r4_path(seconds, holes)
+    canvas = background.copy()
+    for plane_index in range(6,-1,-1):
+        distance = plane_index+1.0-z
+        if distance <= 0:
+            continue
+        scale = R4_FOCAL/distance
+        if scale < .08:
+            continue
+        # Every single plane's origin is fixed in world XY space: (0,0).
+        # The renderer does not re-center or translate any word after crossing.
+        projected = _r3_warp(layers[plane_index], (0.0,0.0),
+                             camera_xy, scale)
+        canvas.alpha_composite(projected)
+    return canvas.convert("RGB")
+
+
 def render_words(root: Path, *, verify_hash: bool = True,
                  revision: str = "r1") -> dict:
-    if revision not in ("r1", "r2", "r3"):
+    if revision not in ("r1", "r2", "r3", "r4"):
         raise ValueError("Unsupported word depth revision")
-    name = (OUTPUT_NAME_R3 if revision == "r3" else
+    name = (OUTPUT_NAME_R4 if revision == "r4" else
+            OUTPUT_NAME_R3 if revision == "r3" else
             OUTPUT_NAME_R2 if revision == "r2" else OUTPUT_NAME)
     root = root.resolve()
     folder = root / "videos"
@@ -284,7 +373,7 @@ def render_words(root: Path, *, verify_hash: bool = True,
             raise FileExistsError("Immutable seven-word r1 already exists")
         layers, records = _load_words(root, verify_hash=verify_hash)
         bg = _background()
-        holes = _verify_negative_space_targets(layers) if revision == "r3" else []
+        holes = _verify_negative_space_targets(layers) if revision in ("r3","r4") else []
         frames = round(FPS*SECONDS)
         with tempfile.TemporaryDirectory(prefix=".words-depth-", dir=folder) as temp:
             tmp = Path(temp)
@@ -300,9 +389,11 @@ def render_words(root: Path, *, verify_hash: bool = True,
             try:
                 assert process.stdin is not None
                 for i in range(frames):
-                    frame = (frame_at_negative_space(i/FPS, layers, bg, holes)
+                    frame = (frame_at_continuous_drone(i/FPS,layers,bg,holes)
+                             if revision == "r4" else
+                             frame_at_negative_space(i/FPS,layers,bg,holes)
                              if revision == "r3" else
-                             frame_at(i/FPS, layers, bg, refined=(revision == "r2")))
+                             frame_at(i/FPS,layers,bg,refined=(revision == "r2")))
                     process.stdin.write(frame.tobytes())
                 process.stdin.close()
                 process.stdin = None
@@ -336,17 +427,24 @@ def render_words(root: Path, *, verify_hash: bool = True,
                 "frameCount": frames, "layers": records,
                 "realAlphaHoles": holes,
                 "layerOrder": [w[0] for w in WORDS],
-                "camera": {"mode": ("TRUE_NEGATIVE_SPACE_PERSPECTIVE" if revision == "r3"
+                "camera": {"mode": ("CONTINUOUS_DRONE_FIXED_WORLD_PLANES" if revision == "r4"
+                                     else "TRUE_NEGATIVE_SPACE_PERSPECTIVE" if revision == "r3"
                                      else "CONTINUOUS_SEQUENTIAL_DEPTH_TRAVEL"),
-                           "transitions": 6, "movementSeconds": TRAVEL_SECONDS,
-                           "finalHoldSeconds": round(SECONDS-TRAVEL_SECONDS,3),
-                           "exitMotion": ("NONE_FIXED_PLANES" if revision == "r3"
+                           "transitions": 6, "movementSeconds": SECONDS if revision == "r4" else TRAVEL_SECONDS,
+                           "finalHoldSeconds": 0.0 if revision == "r4" else round(SECONDS-TRAVEL_SECONDS,3),
+                           "exitMotion": ("NONE_FIXED_PLANES" if revision in ("r3","r4")
                                           else "ALTERNATING_LATERAL_PASS"),
                            "background": "DARK_GRADIENT",
                            "readableInitialHold": revision == "r2",
                            "baselineScale": .78 if revision in ("r2","r3") else 1.0,
-                           "alphaTunnelCrossing": revision == "r3",
-                           "allPlanesDepthStacked": revision == "r3",
+                           "alphaTunnelCrossing": revision in ("r3","r4"),
+                           "allPlanesDepthStacked": revision in ("r3","r4"),
+                           "cameraPath": ("GLOBAL_C1_HERMITE_FIXED_XY_PLANES" if revision == "r4" else None),
+                           "perLayerStops": False if revision == "r4" else None,
+                           "perLayerRecentering": False if revision == "r4" else None,
+                           "physicalPlaneWorldXY": [0,0] if revision == "r4" else None,
+                           "globalZEnd": R4_Z_END if revision == "r4" else None,
+                           "globalEaseExponent": R4_GLOBAL_EASE_EXPONENT if revision == "r4" else None,
                            "cameraZEnd": 6.0 if revision == "r3" else None},
                 "audio": False, "youtubePublished": False, "immutable": True,
             }
@@ -397,3 +495,16 @@ def word_multiplane_render_r3():
         raise HTTPException(status_code=400, detail=str(e)) from e
     except (subprocess.SubprocessError, RuntimeError) as e:
         raise HTTPException(status_code=500, detail="Word r3 negative-space render failed") from e
+
+
+@router.post("/api/v1/media/multiplane-depth-travel/words/r4/render")
+def word_multiplane_render_r4():
+    try:
+        return render_words(Path(os.getenv("MEDIA_ROOT", "/app/generated")),
+                            revision="r4")
+    except FileExistsError as e:
+        raise HTTPException(status_code=409, detail=str(e)) from e
+    except (ValueError, OSError) as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    except (subprocess.SubprocessError, RuntimeError) as e:
+        raise HTTPException(status_code=500, detail="Continuous word drone r4 rendering failed") from e
