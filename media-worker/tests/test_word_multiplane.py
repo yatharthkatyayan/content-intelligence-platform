@@ -43,6 +43,11 @@ class WordMultiplanePOCTest(unittest.TestCase):
                 for a, b in zip(frames[:-2], frames[1:-1]):
                     self.assertNotEqual(a.tobytes(), b.tobytes())
                 self.assertEqual(frames[-1].tobytes(), frames[-2].tobytes())
+                r2_open = m.frame_at(.15, images, bg, refined=True)
+                r1_open = m.frame_at(.15, images, bg, refined=False)
+                self.assertNotEqual(r2_open.tobytes(),r1_open.tobytes())
+                self.assertEqual(m.frame_at(7.6,images,bg,refined=True).tobytes(),
+                                 m.frame_at(7.95,images,bg,refined=True).tobytes())
 
     def test_missing_tampered_sources_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
