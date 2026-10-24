@@ -58,6 +58,11 @@ class MultiplaneDepthTravelTest(unittest.TestCase):
         end = frame_at(1.0, planes, depths, back, .012, -.006)
         self.assertNotEqual(beginning.tobytes(), middle.tobytes())
         self.assertNotEqual(middle.tobytes(), end.tobytes())
+        # Regression: r1 cleared every portal too early, leaving a long static
+        # end hold. At 72% of runtime a late/deep portal must still be present.
+        late = frame_at(.72, planes, depths, back, .012, -.006)
+        self.assertNotEqual(late.tobytes(), back.convert("RGB").tobytes())
+        self.assertEqual(end.tobytes(), back.convert("RGB").tobytes())
         # Once the camera passes a plane it must stop occluding deeper planes.
         self.assertIsNone(layer_transform(planes[0], size, depths[0], depths[0], 0, 0))
         self.assertIsNone(layer_transform(planes[0], size, depths[0], 0.9, 0, 0))
