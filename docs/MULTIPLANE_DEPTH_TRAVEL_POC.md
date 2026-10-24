@@ -4,7 +4,7 @@
 
 Owner requested actual implementation of a media-worker POC: a camera starts with a single composite 2D image made from roughly seven layered images, then travels into the image, past the first layer, through successive layers, ending beyond the seventh layer. Owner explicitly said ordinary 2D artwork suffices and asked for the best quality feasible. This request **authorizes an isolated new prototype**, not changes to existing approved anime/AMV/Fishing presets, previous videos or YouTube publishing.
 
-Status: **GitHub code staged; Windows host render and runtime QA not yet verified.** This document preserves the conversation and runtime handoff. Do not conflate a git commit with a locally rendered MP4.
+Status (latest): **cinematic Gothic r1 host-rendered and independently verified on Windows 2026-10-25**. Historical pending labels in previous subsections document earlier checkpoints; latest final evidence below is authoritative.
 
 ## Historical precedent and project preflight
 
@@ -161,3 +161,30 @@ Windows inventory **#7071 HTTP200**, seven PNGs in `generated/images`, all **941
 New **isolated** worker module `media-worker/app/cinematic_multiplane.py`, route `POST /api/v1/media/multiplane-depth-travel/cinematic-gothic/render` registered in `media-worker/app/application.py`, fixed no-args action `media.multiplane-depth-travel.cinematic-gothic.render` in `control-agent/app.py` and unit/FFmpeg tests `media-worker/tests/test_cinematic_multiplane.py`. 8.0 seconds, 24 fps, 1080×1920. Camera moves through six painted transparent near-to-far planes with evolving perspective, bounded soft exits (avoid geometry pop), very mild XY motion, and continuous slower movement of the seventh *opaque* image rather than treating the far landscape as a disappearing transparent plane. No source modifications; output unique `generated/videos/multiplane-cinematic-gothic-cathedral-r1.mp4` and matching immutable JSON receipt. Differences from the user-liked r2 synthetic-portal demo: real rich art, nonportal cutouts, last plate remains opaque, opacity smoothing, art SHA lock. Risk: six separately generated images are not pixel-perfect aligned; inspection of time-sampled actual frames after real render is necessary, and r1 may need artistic tune for continuity/scale and cull timing.
 
 **Cinematic render not yet reported complete** until updated code passes guarded deployment and real Windows worker control returns HTTP200 plus independent metadata/SHA and visual frames.
+
+
+## 2026-10-25 FINAL — verified cinematic Gothic seven-layer Windows POC
+
+STATUS: TECHNICALLY COMPLETED. Original cinematic r1 Windows host MP4 independently verified. Owner must still view full moving output for creative acceptance.
+
+User explicitly accepted geometric portal r2 and requested cinematic original-art depth travel; all 7 user-downloaded 941x1672 generated PNGs were enumerated on Windows by inventory [#7071](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7071). Six are RGBA real-transparent cutouts and seventh is an opaque moonlit lake/castle RGB background. Their exact original full SHA256 checks are pinned in media-worker/app/cinematic_multiplane.py. Sources were not renamed/altered. Byte-identical verification against original AI generated local artifacts agreed with host hashes.
+
+Guarded deployment: Windows worker SHA 120d6a02c4a73862074d2f2f3a5a2977da3f8e1d, read back via [#7082](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7082); selected Spring tests 185 PASS, 0 FAIL, worker/control-agent and stack validation finished. The opt-in action media.multiplane-depth-travel.cinematic-gothic.render invokes an isolated no-args worker endpoint and preserves all other render settings, existing assets/videos, and YouTube publication state.
+
+Actual worker render [#7083](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7083) terminal HTTP200:
+- Windows host path: generated/videos/multiplane-cinematic-gothic-cathedral-r1.mp4
+- Companion JSON: generated/videos/multiplane-cinematic-gothic-cathedral-r1.json
+- 1080x1920 portrait 9:16, H264, 24fps, 8.0 seconds, 192 video frames; silent
+- File size 10,812,082 bytes; SHA256 75ad2ac33eb63633eb4a9b423da0aaa3edb366d3721cd8bb2711795db5ee9fe0
+- Seven original downloaded artwork layers, near-to-far drapery/ivy -> arch/lanterns -> banners -> stone statues -> courtyard/stairs -> ruin arch -> moonlit lake/castle landscape; six transparent foreground planes plus always-present opaque landscape
+
+Independent readback [#7084](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7084) confirmed exact SHA256, bytes, 1080x1920, 24/1 fps, 8s duration, no audio. Independent real frame samples:
+- [#7085](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7085) at 0.12s: full richly layered cathedral with torn curtain/ivy near-frame.
+- [#7086](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7086) at 1.808s: lanterns/banners/statuary and arch enlarged, perspective travel evident.
+- [#7087](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7087) at 3.829s: inner arched stairway and castle/water beyond.
+- [#7088](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7088) at 5.829s: final gothic arch and emerging moonlit landscape.
+- [#7089](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7089) at 7.783s: full-screen moon, castle, lake and mountain background. No sampled black/occlusion gap.
+
+Editorial verdict: this is a strong visual upgrade over geometric r2, a coherent move through one world ending on the moonlit castle. Individual AI-generated layers can have minor perspective registration differences; sampled frames alone do not prove all frame-level motion is perfect. Do not claim owner has watched/accepted cinematic result until they do. Optional later refinement: camera easing/clearance, environmental fog, audio, high-quality layer alignment. No publication or source modifications.
+
+PHASE COMPLETE: original seven-layer cinematic POC implementation, guarded deployment, real Windows render, independent SHA/metadata and sampled-frame QA. Immovable verified output r1; previous portal r1/r2 preserved.
