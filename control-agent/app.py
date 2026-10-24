@@ -237,6 +237,7 @@ MUTATING_ACTIONS = {
     "media.stickman-film01.premium-reference-still-v2.render",
     "media.stickman-svg-motion-v1.render",
     "media.stickman-motion-test-v1.render",
+    "media.multiplane-depth-travel.poc",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
@@ -5455,6 +5456,26 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
+        )
+
+    if action == "media.multiplane-depth-travel.poc":
+        # Fixed seven-plane synthetic demo, no paths, source videos, GPU or
+        # user-controlled HTTP destinations. A versioned immutable MP4 on host.
+        if args:
+            raise ValueError("Multiplane depth-travel POC accepts no arguments")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/poc",
+            {
+                "formatType": "MULTIPLANE_DEPTH_TRAVEL_POC_V1",
+                "outputName": "multiplane-seven-portals-vertical-r1.mp4",
+                "demo": True,
+                "durationSeconds": 6.0,
+                "fps": 24,
+                "renderSize": "PORTRAIT_1080",
+                "driftX": 0.012,
+                "driftY": -0.006,
+            },
         )
 
     if action == "media.stickman-motion-test-v1.render":
