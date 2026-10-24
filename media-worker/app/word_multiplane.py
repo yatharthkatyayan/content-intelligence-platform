@@ -21,6 +21,7 @@ router = APIRouter()
 FORMAT = "WORD_DEPTH_TRAVEL_V1"
 OUTPUT_NAME = "multiplane-words-one-to-seven-r1.mp4"
 OUTPUT_NAME_R2 = "multiplane-words-one-to-seven-r2.mp4"
+OUTPUT_NAME_R3 = "multiplane-words-negative-space-r3.mp4"
 SIZE = (1080, 1920)
 FPS = 24
 SECONDS = 8.0
@@ -160,11 +161,114 @@ def frame_at(seconds: float, layers: list[Image.Image],
     return frame.convert("RGB")
 
 
+
+# The camera passes through original transparent pixels, not a synthetic window.
+# Coordinates are measured on the exact hash-pinned 941x1672 original PNGs.
+# O counters: ONE / TWO / FOUR; R counter: THREE; inter-letter gap: FIVE;
+# X negative space: SIX. SEVEN is the final destination.
+NEGATIVE_SPACE_TARGETS = (
+    (205, 837), (755, 795), (717, 768),
+    (186, 779), (645, 900), (570, 818),
+)
+NEGATIVE_SPACE_DURATION = 8.0
+NEGATIVE_SPACE_TRAVEL = 7.2
+NEGATIVE_SPACE_DEPTH_STEP = 1.0
+NEGATIVE_SPACE_FOCAL = .78
+
+
+def _verify_negative_space_targets(layers: list[Image.Image]) -> list[dict]:
+    """Fail closed unless every chosen tunnel is genuinely transparent.
+
+    Verify the unaltered output-size alpha near each aperture center. This also
+    prevents a changed typeface/word from silently replacing a hole with glyph.
+    """
+    if len(layers) != 7:
+        raise ValueError("All seven original word planes are required")
+    found = []
+    ow, oh = 941, 1672
+    w, h = SIZE
+    for i, (px, py) in enumerate(NEGATIVE_SPACE_TARGETS):
+        x = round(px * w / ow)
+        y = round(py * h / oh)
+        alpha = layers[i].getchannel("A")
+        check = alpha.crop((x-6, y-6, x+7, y+7))
+        if check.getextrema()[1] > 80:
+            raise ValueError("Selected gap in " + WORDS[i][0] +
+                             " is not transparent enough for camera passage")
+        found.append({"word": WORDS[i][0], "originalPixel": [px, py],
+                      "renderPixel": [x, y], "maximumAlpha": check.getextrema()[1],
+                      "type": "COUNTER" if i in (0, 1, 2, 3) else "LETTER_GAP"})
+    return found
+
+
+def _r3_path(progress: float, holes: list[dict]):
+    """Single camera orbit in 3D space; word textures are never side-shifted.
+
+    Each gap is where the camera physically intersects the current plane.
+    The next plane's center is directly behind that hole, so the next word
+    becomes visible THROUGH transparency as the foreground enlarges.
+    """
+    progress = min(6.0, max(0.0, progress))
+    i = min(5, int(progress))
+    phase = progress - i if progress < 6 else 1.0
+    plane_centers = [(0.0, 0.0)]
+    for target in holes:
+        hx, hy = target["renderPixel"]
+        prior_x, prior_y = plane_centers[-1]
+        plane_centers.append((prior_x + hx - SIZE[0]/2,
+                              prior_y + hy - SIZE[1]/2))
+    # Ease Z to near-zero velocity precisely at each hole crossing: last
+    # pre-crossing frame sees only transparent pixels and no cut/pop.
+    camera_z = i + ease(phase)
+    start_x, start_y = plane_centers[i]
+    end_x, end_y = plane_centers[i+1]
+    steer = ease(max(0.0, min(1.0, (phase-.10)/.58)))
+    camera_x = start_x + (end_x-start_x)*steer
+    camera_y = start_y + (end_y-start_y)*steer
+    return camera_z, (camera_x, camera_y), plane_centers
+
+
+def _r3_warp(image: Image.Image, plane_center, camera_xy, perspective_scale):
+    """Project fixed RGBA image plane through a virtual pinhole camera."""
+    w, h = SIZE
+    inv = 1.0 / perspective_scale
+    cx, cy = w/2, h/2
+    return image.transform(
+        SIZE, Image.Transform.AFFINE,
+        (inv, 0, cx*(1-inv) + camera_xy[0]-plane_center[0],
+         0, inv, cy*(1-inv) + camera_xy[1]-plane_center[1]),
+        resample=Image.Resampling.BICUBIC,
+        fillcolor=(0, 0, 0, 0),
+    )
+
+
+def frame_at_negative_space(seconds: float, layers: list[Image.Image],
+                            background: Image.Image, holes: list[dict]) -> Image.Image:
+    """Composite ALL fixed-depth word planes; pass only through real PNG gaps."""
+    progress = max(0.0, min(6.0, seconds/NEGATIVE_SPACE_TRAVEL*6.0))
+    z, cam, centers = _r3_path(progress, holes)
+    frame = background.copy()
+    # Draw far-to-near; behind a counter, smaller deeper letters are already
+    # visible before the camera crosses the current surface.
+    for i in range(6, -1, -1):
+        distance = i + 1.0 - z
+        if distance <= 0:
+            continue
+        scale = NEGATIVE_SPACE_FOCAL / distance
+        if scale < .105:
+            # sub-10%-width far planes contribute imperceptible detail.
+            continue
+        plane = _r3_warp(layers[i], centers[i], cam, scale)
+        frame.alpha_composite(plane)
+    return frame.convert("RGB")
+
+
 def render_words(root: Path, *, verify_hash: bool = True,
                  revision: str = "r1") -> dict:
-    if revision not in ("r1", "r2"):
+    if revision not in ("r1", "r2", "r3"):
         raise ValueError("Unsupported word depth revision")
-    name = OUTPUT_NAME_R2 if revision == "r2" else OUTPUT_NAME
+    name = (OUTPUT_NAME_R3 if revision == "r3" else
+            OUTPUT_NAME_R2 if revision == "r2" else OUTPUT_NAME)
     root = root.resolve()
     folder = root / "videos"
     folder.mkdir(parents=True, exist_ok=True)
@@ -180,6 +284,7 @@ def render_words(root: Path, *, verify_hash: bool = True,
             raise FileExistsError("Immutable seven-word r1 already exists")
         layers, records = _load_words(root, verify_hash=verify_hash)
         bg = _background()
+        holes = _verify_negative_space_targets(layers) if revision == "r3" else []
         frames = round(FPS*SECONDS)
         with tempfile.TemporaryDirectory(prefix=".words-depth-", dir=folder) as temp:
             tmp = Path(temp)
@@ -195,7 +300,9 @@ def render_words(root: Path, *, verify_hash: bool = True,
             try:
                 assert process.stdin is not None
                 for i in range(frames):
-                    frame = frame_at(i/FPS, layers, bg, refined=(revision == "r2"))
+                    frame = (frame_at_negative_space(i/FPS, layers, bg, holes)
+                             if revision == "r3" else
+                             frame_at(i/FPS, layers, bg, refined=(revision == "r2")))
                     process.stdin.write(frame.tobytes())
                 process.stdin.close()
                 process.stdin = None
@@ -227,14 +334,20 @@ def render_words(root: Path, *, verify_hash: bool = True,
                 "width": SIZE[0], "height": SIZE[1],
                 "fps": FPS, "durationSeconds": float(result_probe["format"]["duration"]),
                 "frameCount": frames, "layers": records,
+                "realAlphaHoles": holes,
                 "layerOrder": [w[0] for w in WORDS],
-                "camera": {"mode": "CONTINUOUS_SEQUENTIAL_DEPTH_TRAVEL",
+                "camera": {"mode": ("TRUE_NEGATIVE_SPACE_PERSPECTIVE" if revision == "r3"
+                                     else "CONTINUOUS_SEQUENTIAL_DEPTH_TRAVEL"),
                            "transitions": 6, "movementSeconds": TRAVEL_SECONDS,
                            "finalHoldSeconds": round(SECONDS-TRAVEL_SECONDS,3),
-                           "exitMotion": "ALTERNATING_LATERAL_PASS",
+                           "exitMotion": ("NONE_FIXED_PLANES" if revision == "r3"
+                                          else "ALTERNATING_LATERAL_PASS"),
                            "background": "DARK_GRADIENT",
                            "readableInitialHold": revision == "r2",
-                           "baselineScale": .78 if revision == "r2" else 1.0},
+                           "baselineScale": .78 if revision in ("r2","r3") else 1.0,
+                           "alphaTunnelCrossing": revision == "r3",
+                           "allPlanesDepthStacked": revision == "r3",
+                           "cameraZEnd": 6.0 if revision == "r3" else None},
                 "audio": False, "youtubePublished": False, "immutable": True,
             }
             receipt = tmp / (output.stem+".json")
@@ -271,3 +384,16 @@ def word_multiplane_render_r2():
         raise HTTPException(status_code=400, detail=str(e)) from e
     except (subprocess.SubprocessError, RuntimeError) as e:
         raise HTTPException(status_code=500, detail="Word r2 depth-travel render failed") from e
+
+
+@router.post("/api/v1/media/multiplane-depth-travel/words/r3/render")
+def word_multiplane_render_r3():
+    try:
+        return render_words(Path(os.getenv("MEDIA_ROOT", "/app/generated")),
+                            revision="r3")
+    except FileExistsError as e:
+        raise HTTPException(status_code=409, detail=str(e)) from e
+    except (ValueError, OSError) as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    except (subprocess.SubprocessError, RuntimeError) as e:
+        raise HTTPException(status_code=500, detail="Word r3 negative-space render failed") from e
