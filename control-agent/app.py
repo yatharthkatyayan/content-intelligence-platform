@@ -241,6 +241,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-depth-travel.cinematic-gothic.render",
     "media.multiplane-depth-travel.words.render",
     "media.multiplane-depth-travel.words.r2.render",
+    "media.multiplane-depth-travel.words.r3.render",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
@@ -5459,6 +5460,15 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
+        )
+
+    if action == "media.multiplane-depth-travel.words.r3.render":
+        if args:
+            raise ValueError("Fixed r3 real-negative-space camera render accepts no parameters")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/words/r3/render",
+            {},
         )
 
     if action == "media.multiplane-depth-travel.words.r2.render":
