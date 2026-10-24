@@ -3880,3 +3880,22 @@ class AMLNeonBrushWindowsPreviewControlTests(unittest.TestCase):
         for unsafe in ({"path": "../"}, {"overwrite": True}, {"image": "http://example.test"}, {"duration": 9}):
             with self.assertRaises(ValueError):
                 app.command_to_call("media.aml-neon-brush-previews.render", unsafe)
+
+
+class MultiplaneDepthTravelControlTests(unittest.TestCase):
+    def test_fixed_seven_plane_demo_is_safely_allowlisted(self):
+        name = "media.multiplane-depth-travel.poc"
+        self.assertIn(name, app.MUTATING_ACTIONS)
+        self.assertNotIn(name, app.NEXT_SHORT_START_GUARDED_ACTIONS)
+        call = app.command_to_call(name, {})
+        self.assertEqual(call.method, "POST")
+        self.assertTrue(call.url.endswith("/api/v1/media/multiplane-depth-travel/poc"))
+        self.assertEqual(call.body["formatType"], "MULTIPLANE_DEPTH_TRAVEL_POC_V1")
+        self.assertTrue(call.body["demo"])
+        self.assertEqual(call.body["renderSize"], "PORTRAIT_1080")
+        for unsafe in (
+            {"path": "../../etc/passwd"}, {"outputName": "another.mp4"},
+            {"sourceUrl": "https://attacker.example/video.mp4"}, {"overwrite": True}
+        ):
+            with self.assertRaises(ValueError):
+                app.command_to_call(name, unsafe)
