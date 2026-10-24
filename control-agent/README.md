@@ -90,6 +90,7 @@ allowlisted action or important operational capability changes.
 - moment.final-plan.get
 - moment.final-plan.submit
 - media.render
+- media.multiplane-depth-travel.image-inventory (read-only PNG dimensions/alpha/name inventory scoped to generated/images)
 - media.multiplane-depth-travel.poc (original 7-layer 2D portal demo; no args = immutable r1; only revision=r2 allowed for improved late-layer timing)
 - media.render-repo-file
 - media.stickman-motion-test-v1.render (no args, 6-second original motion only; immutable host MP4)
