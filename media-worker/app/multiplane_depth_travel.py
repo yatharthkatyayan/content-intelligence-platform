@@ -229,13 +229,20 @@ def layer_transform(image: Image.Image, size: tuple[int, int],
     )
 
 
+def travel_depth_for_visual_clearance(depths: list[float]) -> float:
+    return depths[-1] * (1.0 - 1.0 / 3.75) + .06
+
+
 def frame_at(progress: float, layers: list[Image.Image], depths: list[float],
              backplate: Image.Image, drift_x: float, drift_y: float) -> Image.Image:
     if len(layers) != 7 or len(depths) != 7:
         raise ValueError("Exactly seven depth planes required")
-    # End just past deepest plane; backdrop remains as final destination.
+    # Keep all seven layer exits spread across the clip rather than clearing
+    # the distant planes early and holding a static background for 2 seconds.
+    # Once a portal exceeds 3.75x it already fills the field of view: reaching
+    # that visual exit, not singular planar Z, is the POC pass-through moment.
     t = ease(progress)
-    camera_z = t * (depths[-1] + .25)
+    camera_z = t * travel_depth_for_visual_clearance(depths)
     size = backplate.size
     frame = backplate.copy()
     # Back -> front: transparent holes correctly reveal the next plane.
@@ -330,7 +337,7 @@ def render_multiplane_poc(request: MultiplanePOCRequest, media_root: Path) -> di
                 "width": size[0], "height": size[1],
                 "fps": request.fps, "durationSeconds": float(info["format"]["duration"]),
                 "demo": request.demo, "layers": image_records,
-                "camera": {"travelDepth": depths[-1] + .25, "driftX": request.driftX,
+                "camera": {"travelDepth": travel_depth_for_visual_clearance(depths), "driftX": request.driftX,
                            "driftY": request.driftY, "easing": "SMOOTHSTEP"},
                 "audio": False, "youtubePublished": False,
             }
