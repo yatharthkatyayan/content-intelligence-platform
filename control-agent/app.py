@@ -238,6 +238,7 @@ MUTATING_ACTIONS = {
     "media.stickman-svg-motion-v1.render",
     "media.stickman-motion-test-v1.render",
     "media.multiplane-depth-travel.poc",
+    "media.multiplane-depth-travel.cinematic-gothic.render",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
@@ -5456,6 +5457,15 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
+        )
+
+    if action == "media.multiplane-depth-travel.cinematic-gothic.render":
+        if args:
+            raise ValueError("Owner-approved cinematic seven-layer render accepts no arguments")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/cinematic-gothic/render",
+            {},
         )
 
     if action == "media.multiplane-depth-travel.image-inventory":
