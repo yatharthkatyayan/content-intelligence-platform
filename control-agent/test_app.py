@@ -3893,6 +3893,8 @@ class MultiplaneDepthTravelControlTests(unittest.TestCase):
         self.assertEqual(call.body["formatType"], "MULTIPLANE_DEPTH_TRAVEL_POC_V1")
         self.assertTrue(call.body["demo"])
         self.assertEqual(call.body["renderSize"], "PORTRAIT_1080")
+        r2 = app.command_to_call(name, {"revision": "r2"})
+        self.assertEqual(r2.body["outputName"], "multiplane-seven-portals-vertical-r2.mp4")
         for unsafe in (
             {"path": "../../etc/passwd"}, {"outputName": "another.mp4"},
             {"sourceUrl": "https://attacker.example/video.mp4"}, {"overwrite": True}
