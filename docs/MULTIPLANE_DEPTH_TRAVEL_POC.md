@@ -144,3 +144,20 @@ Execution contract: check latest active branch and guarded-update history, add a
 ### Cinematic asset inventory checkpoint
 
 A read-only, no-arguments control action `media.multiplane-depth-travel.image-inventory` is newly staged to enumerate the actual mounted `generated/images` PNG filenames and report image dimensions, alpha transparency samples and hashes. It is necessary because the owner downloaded the seven earlier generated cutout assets to Windows; do **not** assume that their filenames are identical to the generated tool labels. Worker endpoint: GET `/api/v1/media/multiplane-depth-travel/poc/image-inventory`. Once readback arrives, identify seven unique originals, distinguish opaque final backplate from six PNG cutouts, and implement/render the custom cinematic scene. Current status: **ASSET INVENTORY PENDING WINDOWS DEPLOY/READBACK**, no cinematic MP4 claimed.
+
+
+## Cinematic gothic r1 — exact owner-mounted asset discovery and implementation
+
+Windows inventory **#7071 HTTP200**, seven PNGs in `generated/images`, all **941×1672**. Six RGBA layers with measured approximate transparent fractions [0.621,0.449,0.836,0.517,0.356,0.624], plus last fully opaque RGB moonlit castle/lake background. Browser filenames are sequential timestamps rather than generator suggested names; the new render uses filenames + actual full SHA256 from inventory to pin this exact owner-download set, with no external URL/no image uploads. Mapped near-to-far:
+
+1. `ChatGPT Image Oct 25, 2026, 01_18_30 AM.png`: crimson curtains/ivy
+2. `ChatGPT Image Oct 25, 2026, 01_19_13 AM.png`: nearest arch, candles, threshold
+3. `ChatGPT Image Oct 25, 2026, 01_19_20 AM.png`: chains, lanterns, banners
+4. `ChatGPT Image Oct 25, 2026, 01_19_26 AM.png`: hooded statues and columns
+5. `ChatGPT Image Oct 25, 2026, 01_19_31 AM.png`: mid-distance arched courtyard/stairs
+6. `ChatGPT Image Oct 25, 2026, 01_19_38 AM.png`: distant gothic ruin arch
+7. `ChatGPT Image Oct 25, 2026, 01_19_44 AM.png`: opaque moonlit mountain/castle/lake backplate
+
+New **isolated** worker module `media-worker/app/cinematic_multiplane.py`, route `POST /api/v1/media/multiplane-depth-travel/cinematic-gothic/render` registered in `media-worker/app/application.py`, fixed no-args action `media.multiplane-depth-travel.cinematic-gothic.render` in `control-agent/app.py` and unit/FFmpeg tests `media-worker/tests/test_cinematic_multiplane.py`. 8.0 seconds, 24 fps, 1080×1920. Camera moves through six painted transparent near-to-far planes with evolving perspective, bounded soft exits (avoid geometry pop), very mild XY motion, and continuous slower movement of the seventh *opaque* image rather than treating the far landscape as a disappearing transparent plane. No source modifications; output unique `generated/videos/multiplane-cinematic-gothic-cathedral-r1.mp4` and matching immutable JSON receipt. Differences from the user-liked r2 synthetic-portal demo: real rich art, nonportal cutouts, last plate remains opaque, opacity smoothing, art SHA lock. Risk: six separately generated images are not pixel-perfect aligned; inspection of time-sampled actual frames after real render is necessary, and r1 may need artistic tune for continuity/scale and cull timing.
+
+**Cinematic render not yet reported complete** until updated code passes guarded deployment and real Windows worker control returns HTTP200 plus independent metadata/SHA and visual frames.
