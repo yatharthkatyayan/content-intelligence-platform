@@ -5458,6 +5458,14 @@ def command_to_call(
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
         )
 
+    if action == "media.multiplane-depth-travel.image-inventory":
+        if args:
+            raise ValueError("Cinematic image inventory does not accept paths or arguments")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/poc/image-inventory",
+        )
+
     if action == "media.multiplane-depth-travel.poc":
         # Fixed seven-plane synthetic demo, no paths, source videos, GPU or
         # user-controlled HTTP destinations. A versioned immutable MP4 on host.
