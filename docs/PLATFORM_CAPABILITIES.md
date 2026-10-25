@@ -1,3 +1,9 @@
+## 2026-10-25 Windows premium RGBA arrow-as-prop layered volley (user-authorized)
+
+- New fixed control action `media.multiplane-depth-travel.lanka-premium-arrow-volley-r1.render`, no request parameters, POST `/api/v1/media/multiplane-depth-travel/lanka-premium-arrow-volley-r1/render`; source `media-worker/app/lanka_premium_arrow_volley.py`, `media-worker/assets/lanka/arrow-single-07-dark-iron-crimson-feathers-high-detail.png` shipped in Docker image via `COPY assets ./assets`.
+- SHA-pinned unchanged RGBA PNG (2172×724), SHA256 `2d6f2dd60ef7381f7e220a1d1729893bf48c5932fa4136d1e7342eb1f08f97b6`; registered non-destructively to Windows `generated/images/props/ramayana/lanka-foreground-chaos/premium/arrow-singles/` with a separate searchable catalog `generated/images/_library/lanka-foreground-arrow-instances-v1.json`.
+- Fixed immutable Windows MP4 `generated/videos/lanka-arrow-single-instanced-multidepth-16x9-windows-r1.mp4` 1280×720, 24fps, 9s; 100 distinct sprite instance records, six overlapping depth bands, one source PNG, global XY+Z camera, per-instance scale/rotation/direction/opacity/world position. Scene JSON `generated/scene-plans/lanka-arrow-single-instanced-multidepth-16x9-windows-r1.json`. No precomposed arrow cards and no Layer 2; previous experimental videos remain untouched. Verify actual Windows host output/frames before calling it complete.
+
 ## 2026-10-25 Lanka dense r2 horizontal foreground visual-QA correction
 
 - Fixed control action `media.multiplane-depth-travel.lanka-foreground-r2.render` (POST, strictly no args, must have new idempotency key).
