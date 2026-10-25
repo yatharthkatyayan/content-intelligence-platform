@@ -1,3 +1,9 @@
+## 2026-10-25 Lanka dense r2 horizontal foreground visual-QA correction
+
+- Fixed control action `media.multiplane-depth-travel.lanka-foreground-r2.render` (POST, strictly no args, must have new idempotency key).
+- Media-worker route `POST /api/v1/media/multiplane-depth-travel/lanka-foreground-r2/render`, module `media-worker/app/battle_foreground_multiplane.py`. No change to `app.application` router inclusion; same router now serves r1 and r2.
+- Expected immutable `generated/videos/lanka-foreground-chaos-layer01-landscape-dense-r2.mp4`, native **1920×1080 at 24fps for 10s**, no audio. Approximately **95** total reuse-compatible original RGBA props under `generated/images/props/ramayana/lanka-foreground-chaos-v1/` at independent randomized depths and sizes, better hazy distant backplate and continuous camera. This is visual QA for first major layer only and does **not** render Layer 2, replace r1, or imply photorealistic AI artwork. [L1 run](short-production-runs/2026-10-25-lanka-foreground-chaos-landscape-l1.md).
+
 ## 2026-10-25 Owner-approved Battle of Lanka long-form Layer 1 foreground renderer
 
 - Fixed allowlisted control action: `media.multiplane-depth-travel.lanka-foreground-r1.render` (POST with **no caller arguments**, new idempotency key per attempt).
