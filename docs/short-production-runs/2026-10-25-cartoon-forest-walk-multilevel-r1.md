@@ -1,3 +1,5 @@
+> **2026-10-25 OWNER OVERRIDE OF CAMERA DIRECTION:** This documented Windows forest `r1` (sideways/parallax walk) remains a real verified historical deliverable, but is no longer the intended creative *format* for **multilayer depth videos**. Owner locked **forward Z flight into the scene and through its distant mountain gap to a new world already staged behind it**; see [canonical creative direction](../MULTILAYER_DEPTH_VIDEO_DIRECTION.md). The separate local-only `r2` prototype was 6s/12fps and **did not actually cross** the mountain gate before ending; see [honest r2 run audit](2026-10-25-cartoon-forest-depth-multilevel-z-r2-local.md). Do not claim either r1 or r2 demonstrates a complete accepted scene-to-scene reveal.
+
 # Multilevel Cartoon Forest Walk — 2026-10-25 first real Windows render
 
 ## Scope and owner intent
