@@ -1,3 +1,5 @@
+> **2026-10-25 ADDITIONAL PROVEN CATEGORY EXAMPLE — PASTEL FOREST WALK:** The separate horizontal 16:9 cartoon woodland test now has a **verified actual Windows media-worker output**, `generated/videos/cartoon-forest-walk-multilevel-landscape-r1.mp4`, generated from 8 authentic alpha-cutout art sources/23 independent scene instances (walking boy, near/middle/far trees, bushes, rocks and hills) with global smooth XY/Z tracking. [Full source/Windows SHA/frame verification](short-production-runs/2026-10-25-cartoon-forest-walk-multilevel-r1.md). This is a *quieter scenic version of the same Multilevel/Multilayer category* and does not alter the separate Ramayana long-form film's goal or completed tests. Walk pose is an animated moving/bobbing cutout, not a bone-rigged gait.
+
 # Multilevel / Multilayer Video — Category and Camera/Scene Contract
 
 **Category ID:** `MULTILEVEL_MULTILAYER_VIDEO`  
