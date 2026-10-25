@@ -1,3 +1,5 @@
+> **2026-10-25 OWNER FORMAT / FIRST RENDER LOCK:** This scene-reveal production will be a **horizontal 16:9 long-form film**. First create and review only **Major Layer 1: foreground chaos** with multiple independently transparent *small and large* props scattered at different XY/Z depths; do not start Layer 2 armies or later main-character reveals yet. Current first production ledger: [Lanka L1 landscape run](short-production-runs/2026-10-25-lanka-foreground-chaos-landscape-l1.md). This supersedes the earlier tentative 9:16 mobile preference for this distinct format.
+
 # Transparent-prop multilayer cinematic scene reveals — owner concept (2026-10-25)
 
 ## Creative goal
