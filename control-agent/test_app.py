@@ -3894,6 +3894,12 @@ class MultiplaneDepthTravelControlTests(unittest.TestCase):
         inventory = app.command_to_call("media.multiplane-depth-travel.image-inventory", {})
         self.assertEqual(inventory.method, "GET")
         self.assertTrue(inventory.url.endswith("/api/v1/media/multiplane-depth-travel/poc/image-inventory"))
+        word_r5 = app.command_to_call("media.multiplane-depth-travel.words.r5.render", {})
+        self.assertEqual(word_r5.method,"POST")
+        self.assertTrue(word_r5.url.endswith("/api/v1/media/multiplane-depth-travel/words/r5/render"))
+        self.assertIn("media.multiplane-depth-travel.words.r5.render",app.MUTATING_ACTIONS)
+        with self.assertRaises(ValueError):
+            app.command_to_call("media.multiplane-depth-travel.words.r5.render",{"source":"/invalid"})
         word_r4 = app.command_to_call("media.multiplane-depth-travel.words.r4.render", {})
         self.assertEqual(word_r4.method, "POST")
         self.assertTrue(word_r4.url.endswith("/api/v1/media/multiplane-depth-travel/words/r4/render"))
