@@ -322,8 +322,8 @@ def render(media_root:Path) -> dict:
         lock.unlink(missing_ok=True)
 
 
-@router.post("/api/v1/media/multiplane-depth-travel/lanka-premium-arrow-volley-r2/render")
-def render_r2()->dict:
+@router.post("/api/v1/media/multiplane-depth-travel/lanka-premium-arrow-volley-r3/render")
+def render_r3()->dict:
     try:
         return render(Path(os.getenv("MEDIA_ROOT","/app/generated")))
     except FileExistsError as exc:
