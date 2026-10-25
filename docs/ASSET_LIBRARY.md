@@ -1,0 +1,30 @@
+# Reusable image asset library — owner request 2026-10-25
+
+## Goal and binding decisions
+
+Owner wants **every existing image under Windows `generated/images` to be organized and named meaningfully** for later reuse instead of generating similar art repeatedly. Illustrative future category: `props/foliage/falling-leaves/`. Never claim falling leaves already exist when they do not. The library is intended for image-backed story shorts, parallax cinematics, props, atmosphere, object assets, title overlays and future creative directors, with original digital assets and provenance preserved.
+
+**Inventory baseline:** actual Windows worker read-only [#7207](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7207) reports 14 current top-level PNGs, all 941×1672; seven original AI Gothic cathedral scene plates/cutouts, seven original AI chrome-text word layers. No other root PNGs in this inventory. Existing scene and word renderers pin file content using immutable SHA256 values and originally pointed at raw `ChatGPT Image Oct 25 ...` filenames. Never break historic rendered videos or live presets.
+
+**Canonical category structure (under `generated/images`):**
+
+```text
+scene-layers/gothic-cathedral/01-foreground-red-drapery-ivy.png
+scene-layers/gothic-cathedral/02-near-stone-arch-candle-lanterns.png
+scene-layers/gothic-cathedral/03-hanging-lanterns-chains-banners.png
+scene-layers/gothic-cathedral/04-hooded-stone-statues-columns.png
+scene-layers/gothic-cathedral/05-mid-courtyard-stairs-trees-candles.png
+scene-layers/gothic-cathedral/06-distant-ruined-gothic-arch.png
+scene-layers/gothic-cathedral/07-background-moonlit-castle-lake.png
+typography/number-words/chrome/one.png ... seven.png
+props/foliage/falling-leaves/ (future; create when a real suitable asset exists)
+_library/catalog.json
+```
+
+Each asset gets a stable ID, descriptive path, source-original basename, SHA256, dimensions, alpha/opaque status, subject/tags, relative scene/depth index, and origin/license review note. Search the manifest *before* creating new images; reuse existing semantically suitable art and avoid duplicates by hash. Keep physically useful scene groups together, while asset tags permit reuse across other scenes.
+
+**Safe migration contract:** do not rename or delete unverified originals during the first move. Copy exact bytes to canonical category paths; verify target digest identical to original; retain the legacy root filenames as compatibility aliases for any older tools/jobs. Runtime readers prefer categorized paths if present, verify SHA, and fall back to the legacy original root files if an older environment has not yet been migrated. Unknown/extra/unclassified assets are reported rather than silently moved, deleted or guessed. Atomic writes and collision checks. These compatibility copies are intentional until all consumers can be proven to use canonical paths. Any later root cleanup is a separate reviewed migration; no broken render links.
+
+**Operational gates:** add allowlisted fixed control action (no arbitrary path input) to create/check library on the Windows media-worker, verify live result/catalog and byte-identical hashes, then update this document with actual host output. Changes are separate from approved r4 drone, experimental r5, Gothic MP4, anime and publishing. This request does not authorize new AI image generation, cloud upload, web acquisition or destructive delete.
+
+**Status:** source classification plan recorded, host copy/catalog creation pending guarded implementation/deploy.
