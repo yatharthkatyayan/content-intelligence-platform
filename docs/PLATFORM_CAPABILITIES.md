@@ -1,3 +1,9 @@
+## 2026-10-25 LANKA R3 IMMUTABLE ARROW EXTENDED SCENE COVERAGE
+
+- Fixed allowlisted control action `media.multiplane-depth-travel.lanka-premium-arrow-volley-r3.render`, no caller arguments, POST `/api/v1/media/multiplane-depth-travel/lanka-premium-arrow-volley-r3/render` registered in `media-worker/app/application.py`; module `media-worker/app/lanka_premium_arrow_volley_r3.py`. Does not override arrow r1/r2.
+- Exact SHA-pinned detailed arrow image as r2, solid interiors FULLY opaque, edge AA preserved, staged world XY/Z, global C1 Hermite camera. r2 was independently rendered but suffered an EMPTY final ~3 seconds; r3 extends farther trailing arrow prop staging and adds a deliberately thinner but nonempty far visual bridge. Output immutable `generated/videos/lanka-arrow-single-instanced-multidepth-16x9-windows-r3.mp4`, scene manifest, 106 independent instances, horizontal 1280×720/24fps/9secs H264 silent. This is still an arrow sublayer preview, not full eight-zone Layer 1 or Layer 2.
+- See [r2 actual QA](short-production-runs/2026-10-25-lanka-arrow-premium-opaque-flight-r2.md); independent r3 on-host rendered-file and frame QA remains required before claiming success.
+
 ## 2026-10-25 IMMUTABLE ARROW R2 — word-r5 camera and solid-opaque PNGs
 
 - Fixed allowlisted `media.multiplane-depth-travel.lanka-premium-arrow-volley-r2.render` action; POST `/api/v1/media/multiplane-depth-travel/lanka-premium-arrow-volley-r2/render`, strictly **no user-supplied arguments**; implemented `media-worker/app/lanka_premium_arrow_volley_r2.py` and registered in `media-worker/app/application.py`. Original r1 module and action remain intact.
