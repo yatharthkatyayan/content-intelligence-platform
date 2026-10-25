@@ -1,3 +1,5 @@
+> **2026-10-25 WINDOWS SOURCE/RENDER MILESTONE COMPLETE:** Contrary to earlier local-only asset handoff, one real original 2172×724 arrow source is now installed, catalogued and hash-verified on the Windows media-worker; owner-requested 100-instance multi-depth arrow prototype was actually rendered and independently FFprobe/SHA/frame-verified. **Output:** `generated/videos/lanka-arrow-single-instanced-multidepth-16x9-windows-r1.mp4` (1280×720 H264, 24fps, 9s, SHA256 `074986e6c88cb12bf4ae4e62607290e9f9e34c8903a2643eeda9dbff3e873ab3`). [Full deploy, Windows render, independent QA, exact paths](2026-10-25-lanka-premium-single-arrow-windows-r1-terminal.md). **Only this one of the 16 local premium art files is verified installed on Windows**; preserve local-only markers for all others.
+
 # Battle of Lanka L1 — premium transparent prop production plan (2026-10-25)
 
 ## Owner's exact direction
