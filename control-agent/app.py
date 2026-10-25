@@ -250,6 +250,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-depth-travel.lanka-premium-arrow-volley-r2.render",
     "media.multiplane-depth-travel.lanka-premium-arrow-volley-r3.render",
     "media.multiplane-depth-travel.cartoon-forest-walk-r1.render",
+    "media.multiplane-depth-travel.cartoon-forest-forward-z-r4.render",
     "media.asset-library.organize",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
@@ -5480,6 +5481,15 @@ def command_to_call(
         if args:
             raise ValueError("Asset library catalog accepts no caller paths/arguments")
         return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/asset-library/catalog")
+
+    if action == "media.multiplane-depth-travel.cartoon-forest-forward-z-r4.render":
+        if args:
+            raise ValueError("Fixed Windows forward-Z forest r4 render accepts no custom arguments")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/cartoon-forest-forward-z-r4/render",
+            {},
+        )
 
     if action == "media.multiplane-depth-travel.cartoon-forest-walk-r1.render":
         if args:
