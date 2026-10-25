@@ -9,6 +9,7 @@ from .battle_foreground_multiplane import router as lanka_foreground_router
 from .lanka_premium_arrow_volley import router as lanka_premium_arrow_router
 from .lanka_premium_arrow_volley_r2 import router as lanka_premium_arrow_r2_router
 from .lanka_premium_arrow_volley_r3 import router as lanka_premium_arrow_r3_router
+from .cartoon_forest_multilevel import router as cartoon_forest_multilevel_router
 
 
 app.include_router(analysis_proxy_router)
@@ -21,4 +22,5 @@ app.include_router(lanka_foreground_router)
 app.include_router(lanka_premium_arrow_router)
 app.include_router(lanka_premium_arrow_r2_router)
 app.include_router(lanka_premium_arrow_r3_router)
+app.include_router(cartoon_forest_multilevel_router)
 
