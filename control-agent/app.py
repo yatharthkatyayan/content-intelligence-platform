@@ -245,6 +245,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-depth-travel.words.r4.render",
     "media.multiplane-depth-travel.words.r5.render",
     "media.multiplane-depth-travel.lanka-foreground-r1.render",
+    "media.multiplane-depth-travel.lanka-foreground-r2.render",
     "media.asset-library.organize",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
@@ -5475,6 +5476,15 @@ def command_to_call(
         if args:
             raise ValueError("Asset library catalog accepts no caller paths/arguments")
         return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/asset-library/catalog")
+
+    if action == "media.multiplane-depth-travel.lanka-foreground-r2.render":
+        if args:
+            raise ValueError("Lanka dense r2 has a fixed no-arguments render")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/lanka-foreground-r2/render",
+            {},
+        )
 
     if action == "media.multiplane-depth-travel.lanka-foreground-r1.render":
         if args:
