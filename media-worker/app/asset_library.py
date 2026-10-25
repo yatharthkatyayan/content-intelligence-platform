@@ -75,18 +75,21 @@ ASSETS = (
     ImageAsset("gothic-cathedral-courtyard-stairs-trees",
         "ChatGPT Image Oct 25, 2026, 01_19_31 AM.png",
         "scene-layers/gothic-cathedral/05-mid-courtyard-stairs-trees-candles.png",
+        "ee5f7ce44c69a41606d3377cc3f5c3841aaeb193962efb190448d261f368eb59",
         "Inner courtyard, Gothic stairs, dark trees and small candles",
         ("fantasy", "stairs", "courtyard", "stone", "trees", "candle", "environment", "transparent"),
         "gothic-cathedral", 5, "interior environment"),
     ImageAsset("gothic-cathedral-distant-ruined-arch",
         "ChatGPT Image Oct 25, 2026, 01_19_38 AM.png",
         "scene-layers/gothic-cathedral/06-distant-ruined-gothic-arch.png",
+        "b963f631715b780c1027d6c113e9a4b23b328b1f264bccce6e4bd79015767333",
         "Distant Gothic ruined stone arch framing moonlit landscape",
         ("fantasy", "stone", "gothic", "arch", "ruin", "landscape", "framing", "transparent"),
         "gothic-cathedral", 6, "far architectural framing"),
     ImageAsset("gothic-cathedral-moonlit-castle-lake-background",
         "ChatGPT Image Oct 25, 2026, 01_19_44 AM.png",
         "scene-layers/gothic-cathedral/07-background-moonlit-castle-lake.png",
+        "e82ba7d88a6f185c492774bc00a580f787e5d736c46ac0bf43c01795bf97f405",
         "Opaque far plate: moonlit castle, lake, mountain and sky",
         ("fantasy", "moon", "night", "castle", "lake", "sky", "background", "landscape", "opaque"),
         "gothic-cathedral", 7, "full-screen background"),
@@ -142,6 +145,33 @@ ASSETS = (
 )
 
 LEGACY_BY_NAME = {a.legacy_filename: a for a in ASSETS}
+
+
+def validate_registry():
+    """Fail closed on malformed positional asset definitions or duplicates."""
+    if len(ASSETS) != 14 or len(LEGACY_BY_NAME) != len(ASSETS):
+        raise ValueError("Asset library must have fourteen unique pinned originals")
+    paths, ids = set(), set()
+    for entry in ASSETS:
+        if not isinstance(entry.sha256, str) or len(entry.sha256) != 64 or any(
+                ch not in "0123456789abcdef" for ch in entry.sha256):
+            raise ValueError("Bad SHA256 definition for asset: " + str(entry.asset_id))
+        if not isinstance(entry.tags, tuple) or not all(
+                isinstance(tag, str) and tag for tag in entry.tags):
+            raise ValueError("Invalid searchable asset tags")
+        if not isinstance(entry.group, str) or not entry.group:
+            raise ValueError("Missing asset collection")
+        if not isinstance(entry.description, str) or not entry.description:
+            raise ValueError("Missing asset description")
+        if not isinstance(entry.relative_path,str) or not entry.relative_path.endswith(".png"):
+            raise ValueError("Invalid canonical PNG asset name")
+        if Path(entry.relative_path).is_absolute() or ".." in Path(entry.relative_path).parts:
+            raise ValueError("Unsafe canonical relative asset path")
+        if entry.relative_path in paths or entry.asset_id in ids:
+            raise ValueError("Duplicate semantic asset path/id")
+        paths.add(entry.relative_path)
+        ids.add(entry.asset_id)
+
 
 
 def _sha256(path: Path) -> str:
@@ -231,6 +261,7 @@ def organize_image_library(media_root: Path) -> dict:
     All 14 known originals must pass fingerprint and geometry checks before
     any categorized copy is published.
     """
+    validate_registry()
     root = _owned_images_root(media_root)
     if not root.is_dir():
         raise ValueError("generated/images directory missing")
