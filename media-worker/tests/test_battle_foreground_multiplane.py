@@ -21,6 +21,12 @@ class ForegroundChaosTests(unittest.TestCase):
         self.assertLess(min(x.scale for x in props),.6)
         self.assertGreater(max(x.z for x in props)-min(x.z for x in props),6)
         self.assertTrue(scene.safe_clearance(props))
+        dense=scene.build_props(revision="r2")
+        self.assertEqual(len(dense),95)
+        self.assertTrue(scene.safe_clearance(dense))
+        self.assertEqual([x.name for x in dense[:25]],[x.name for x in props])
+        self.assertEqual([x.image.tobytes() for x in dense[:25]],
+                         [x.image.tobytes() for x in props])
         for p in props:
             self.assertEqual(p.image.mode,"RGBA")
             lo,hi=p.image.getchannel("A").getextrema()
@@ -52,11 +58,24 @@ class ForegroundChaosTests(unittest.TestCase):
             second=scene._save_reusable_props(root,props)
             self.assertEqual(first,second)
             self.assertTrue(all((root/p["path"]).exists() for p in first))
+            dense=scene.build_props(revision="r2")
+            expanded=scene._save_reusable_props(root,dense)
+            self.assertEqual(len(expanded),95)
+            self.assertEqual(first,expanded[:25])
             # Never overwrite an older reused filename when its artwork differs.
             dest=root/first[0]["path"]
             Image.new("RGBA",(600,360),(244,9,10,255)).save(dest)
             with self.assertRaises(FileExistsError):
                 scene._save_reusable_props(root,props)
+
+    def test_dense_r2_maintains_visible_scene_and_is_a_new_immutable_name(self):
+        self.assertNotEqual(scene.OUTPUT_NAME,scene.OUTPUT_NAME_R2)
+        self.assertIn("dense-r2",scene.OUTPUT_NAME_R2)
+        bg=scene._background_r2((320,180))
+        self.assertEqual(bg.size,(320,180))
+        props=scene.build_props(revision="r2")
+        self.assertNotEqual(scene.frame_at(1.5,props,bg,(320,180)).tobytes(),
+                            scene.frame_at(8.3,props,bg,(320,180)).tobytes())
 
     def test_actual_ffmpeg_short_landscape_h264_and_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
