@@ -15,6 +15,12 @@ class LankaControlRouteTests(unittest.TestCase):
             app.command_to_call(action,{"outputName":"different.mp4"})
         with self.assertRaises(ValueError):
             app.command_to_call(action,{"sourcePath":"../data"})
+        r2="media.multiplane-depth-travel.lanka-foreground-r2.render"
+        self.assertIn(r2,app.MUTATING_ACTIONS)
+        self.assertTrue(app.command_to_call(r2,{}).url.endswith(
+            "/api/v1/media/multiplane-depth-travel/lanka-foreground-r2/render"))
+        with self.assertRaises(ValueError):
+            app.command_to_call(r2,{"revision":"r1"})
 
 
 if __name__=="__main__":
