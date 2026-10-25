@@ -14,5 +14,7 @@ Create an isolated worker module `media-worker/app/cartoon_forest_depth_r5.py` w
 
 **Only accepted output target**: Windows local media worker `generated/videos/cartoon-forest-forward-z-coherent-world-windows-r5.mp4`, scene manifest in `generated/scene-plans`. Encode only via GitHub issue-backed control agent after guarded update and status verification. Demand real HTTP200 render receipt, Windows metadata+SHA, and decoded-frame early/mid/gate/late visual QA. Code/issue staging alone is NOT a video deliverable.
 
-## Execution record
-**Pending implementation and Windows validation.** Do not mark complete before receipts.
+## Execution record — source implemented; guarded deployment in progress
+- Implemented isolated worker `media-worker/app/cartoon_forest_depth_r5.py`, router registration, allowlisted no-args Windows control action, required capabilities documentation and unit regressions. Code commit `3891a42eb72d3446d73470b0548e40c992b4485a` prior to ledger update.
+- [#7321](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7321) control-agent.update HTTP202 accepted; [#7322](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7322), [#7323](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7323), [#7324](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7324) show new candidate under test/build with 185 Spring tests passed but old deployed worker SHA still active during staging.
+- **No new MP4 yet.** Await SHA/health verification before invoking fixed render and Windows metadata/decoded-frame QA.
