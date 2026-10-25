@@ -1,3 +1,5 @@
+> **2026-10-25 owner visual feedback (supersedes any implied artistic acceptance):** owner compared native uploaded `multiplane-words-full-xy-drone-r5.mp4` and `lanka-arrow-single-instanced-multidepth-16x9-windows-r1.mp4`. Word r5's cinematic near-pass rhythm and scene reveal is the accepted movement *reference* for a flight THROUGH each major scene's own volume, then into the next major scene. Current Windows arrow r1 remains a technical instancing success but is **creatively NOT ACCEPTED** for diffuse constant-field composition, overly flat pacing and visibly translucent solid arrows. Source code sets per-arrow 75–100% opacity and further depth alpha attenuation to as low as 46.5%; next version must keep solid prop interior opaque, use RGB/fog for aerial perspective and author scene envelope/meaningful passages. FULL FRAME-BY-FRAME AND SOURCE ROOT CAUSE: [word r5 vs arrow r1 comparative review](2026-10-25-lanka-word-r5-vs-arrow-r1-comparative-review.md). No rerender/code changes requested or made in this turn.
+
 # TERMINAL WINDOWS RENDER — Lanka single-arrow instance volley, 2026-10-25
 
 ## Owner request and correction
