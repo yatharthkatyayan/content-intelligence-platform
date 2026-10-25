@@ -13,3 +13,14 @@ Owner has authorized **production of the first major layer only**, with **horizo
 
 ## Run status
 **Started; rendering and host verification not yet recorded.** Update this section only with real Windows receipts and QA evidence. If an environmental blocker prevents a real on-host MP4, explicitly label it as pending and never claim delivery.
+
+## r1 actually rendered on Windows — technical pass, visual quality FAIL
+
+- Guarded deployment #7241 initially failed before replacing worker: `PlatformCapabilitiesDocumentationTests` required the new action/endpoint in `docs/PLATFORM_CAPABILITIES.md`; fixed in commit `ce21a6b7740f38a51872607494f419aefe5a042c`.
+- Retried guarded deploy [#7244](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7244), deployed SHA `ce21a6b7740f38a51872607494f419aefe5a042c`; 185 Spring tests, zero failures, Windows media-worker healthy.
+- Windows real render [#7252](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7252) HTTP200: `generated/videos/lanka-foreground-chaos-layer01-landscape-r1.mp4`, 1920×1080 landscape, 24fps, 10.0s, 240 frames, **25** original alpha PNG assets under `generated/images/props/ramayana/lanka-foreground-chaos-v1/`, silent H264. Full SHA256 `4cfac02927865320ee7d2bc3553886b029d4e0178de28a3e7e7983babfcb7ff6`, 799,318 bytes. Deterministic camera clearance true.
+- Independent `review.metadata` [#7253](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7253) confirmed *same full SHA*, dimensions, 24fps, duration and no audio. Real decoded samples [#7254](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7254) (2.592s) and [#7255](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7255) (7.5s) show **too sparse and small** foreground: mostly solid-orange sky, sparse single arrows/shield/banner; by late middle there are hardly any visible props. This is NOT yet immersive chaos or realistic art.
+- **Owner requirements not yet artistically achieved:** significant small/large visual layering and densely populated foreground. Preserve r1 immutable as a technical proof, **not an approved quality baseline**. Current first props are programmatic original illustrations, not photorealistic cutouts.
+
+## r2 correction (same major Layer 1, no next layer)
+Target an immutable r2 that adds ~70 independently transparent varied-size and varied-depth reusable props (total ~95) and a more textured atmospheric far matte, with visible meaningful objects throughout the entire 10-second camera pass. Never overwrite r1 assets and preserve exact original 25 sprite bytes. Retain honest artist-quality distinction: image-model-created detailed props, cinematic SFX and battle actor animation remain future iterations. Verify on-host actual r2 MP4/metadata and multi-time frame coverage before accepting any quality claim.
