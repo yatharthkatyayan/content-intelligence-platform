@@ -18,3 +18,9 @@ Render the **latest cartoon forest forward-Z multilayer video** (historical Chat
 
 ## Execution receipt
 **Not yet rendered at this stage.** Update this document with the verified Windows action issue and MP4 bytes/SHA once complete; never mark success from code/deployment alone.
+
+## First guarded update failure and targeted recovery
+
+- [Issue #7304](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7304) accepted the original `control-agent.update`, but [status #7308](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7308) showed the old Windows worker SHA `16b417111bd86dfc07753421be8c7d2c6e27aa68` still deployed: Maven **185 tests, 1 failure**.
+- Root cause was the repository's mandatory `PlatformCapabilitiesDocumentationTests.capabilityIndexDocumentsAllControlActionsAndMediaWorkerRoutes`: adding a new `control-agent/app.py` action without a matching backtick-quoted entry in `docs/PLATFORM_CAPABILITIES.md`. No new video was rendered, and no old worker was interrupted or falsely marked complete.
+- Fixed `docs/PLATFORM_CAPABILITIES.md` to describe the action, the full endpoint, source art, fixed no-args restriction, output path and known local-r3b limitations. Re-run guarded update and verify new SHA before attempting media worker render.
