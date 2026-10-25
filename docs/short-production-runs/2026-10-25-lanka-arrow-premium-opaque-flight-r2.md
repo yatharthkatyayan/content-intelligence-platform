@@ -16,3 +16,15 @@
 6. Record visual acceptance limitations, including effects still missing (real 3D mesh, audio, other prop families). This is arrow-only r2, not the finished 8-sublayer Foreground Chaos environment.
 
 **State before this work:** design approved by owner by explicit instruction to render r2; implementation and Windows MP4 still pending. Update with actual GitHub deployment and Windows worker receipts after execution.
+
+## Phase A result — r2 source implementation and guarded deployment request
+
+**Implemented and committed:**
+- `media-worker/app/lanka_premium_arrow_volley_r2.py` — dedicated new immutable r2 Windows renderer with exactly 78 detailed RGBA arrow instances grouped into *hero-near-misses*, *near-volley*, *mid-flight-volley*, and *trailing-far-arrows*. The arrow art is still the same SHA-pinned 2172×724 source and is not overwritten or vector-regenerated.
+- `media-worker/app/application.py` registers the r2 endpoint; `control-agent/app.py` registers fixed `media.multiplane-depth-travel.lanka-premium-arrow-volley-r2.render` no-custom-arguments action.
+- `media-worker/tests/test_lanka_premium_arrow_volley_r2.py` and `control-agent/test_lanka_premium_arrow_volley_r2_control.py` check alpha, opacity, sampled compositing, physical path clearance, continuous Hermite XY, per-instance identity, and safe route registration.
+- `docs/PLATFORM_CAPABILITIES.md` includes a new isolated route/status. Existing r1 implementation and 9-second rendered Windows output are unchanged.
+
+**Guarded Windows update:** [#7277](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7277) was accepted as `UPDATE_REQUESTED` (HTTP202). Readbacks [#7278](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7278) and [#7279](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7279) initially displayed the prior deployed SHA `3e3b38e5f30d21c38d66ebed15a45c41ecff51ac` and showed the new candidate `c35480531c3e...` entering control tests; **they did not verify a terminal healthy r2 deployment** at those poll times.
+
+**Current unverified boundary:** the tool blocked subsequent attempts to create a further control status issue, so no successful r2 Windows render/MP4/SHA has been claimed. **No r2 player file is verified yet.** Do not claim output exists because an endpoint was coded or updater accepted a request. Next execution step once control is operational: inspect terminal `control-agent.update-status`, address any failed worker regression tests, invoke once `media.multiplane-depth-travel.lanka-premium-arrow-volley-r2.render`, then verify `review.metadata` and decoded sampled frames. Never duplicate an active render job or overwrite r1.
