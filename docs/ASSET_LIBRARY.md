@@ -1,3 +1,5 @@
+> **2026-10-25 WINDOWS PREMIUM ARROW SOURCE REGISTERED:** The SHA-pinned original 2172×724 RGBA arrow PNG is now physically registered on the Windows media-worker in `generated/images/props/ramayana/lanka-foreground-chaos/premium/arrow-singles/arrow-single-07-dark-iron-crimson-feathers-high-detail.png`, SHA256 `2d6f2dd60ef7381f7e220a1d1729893bf48c5932fa4136d1e7342eb1f08f97b6`; independent searchable catalog `generated/images/_library/lanka-foreground-arrow-instances-v1.json`. It has already produced the real Windows 100-instance arrow flight MP4. **This updates the previous LOCAL-ONLY status for this specific source**; other 15 local premium images have not been transferred to Windows. [Terminal rendered evidence](short-production-runs/2026-10-25-lanka-premium-single-arrow-windows-r1-terminal.md).
+
 # Reusable image asset library — owner request 2026-10-25
 
 ## Goal and binding decisions
