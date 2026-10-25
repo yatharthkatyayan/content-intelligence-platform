@@ -90,6 +90,8 @@ allowlisted action or important operational capability changes.
 - moment.final-plan.get
 - moment.final-plan.submit
 - media.render
+- media.asset-library.organize (fixed scoped 14-asset semantic naming and byte-preserving copies; source originals remain)
+- media.asset-library.catalog (read-only image library index and tags)
 - media.multiplane-depth-travel.words.r5.render (fixed no args; full XY vertical and diagonal valid alpha gap traversal, immutable r5)
 - media.multiplane-depth-travel.words.r4.render (strict no-args, fixed word planes, continuous physical drone flight, immutable r4)
 - media.multiplane-depth-travel.words.r3.render (no arguments; actual transparent-hole camera flythrough, fixed layers, immutable r3)
