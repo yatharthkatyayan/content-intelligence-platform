@@ -1,0 +1,154 @@
+{
+  "schema": "CARTOON_FOREST_WALK_ALPHA_ATLAS_V1",
+  "atlasFile": "forest-walk-cartoon-source-props-v1.png",
+  "atlasWidth": 2560,
+  "atlasHeight": 1034,
+  "sourceCount": 8,
+  "sprites": [
+    {
+      "id": "pine_tree",
+      "fileName": "minimalist_evergreen_tree_cartoon.png",
+      "sourceSHA256": "83b926b3e07c4c476c0ad40276a4d15656db312318bd890bd6578e7f61551395",
+      "rect": [
+        18,
+        18,
+        388,
+        750
+      ],
+      "sourceCrop": [
+        201,
+        62,
+        881,
+        1375
+      ],
+      "description": "Sage-green outlined triangular evergreen"
+    },
+    {
+      "id": "olive_tree",
+      "fileName": "minimal_olive_canopy_cartoon_tree.png",
+      "sourceSHA256": "4d998763f32e4c9e058ad72dcb6074e82d3f327c6daf0a4642c61ed885feb553",
+      "rect": [
+        424,
+        18,
+        299,
+        730
+      ],
+      "sourceCrop": [
+        264,
+        44,
+        822,
+        1405
+      ],
+      "description": "Stylized ochre rounded olive tree"
+    },
+    {
+      "id": "bare_tree",
+      "fileName": "minimalist_leafless_tree_asset.png",
+      "sourceSHA256": "5772714676b509f626216b092c0e22efeadae24b5ea3b073b45ed3855e26dc35",
+      "rect": [
+        741,
+        18,
+        321,
+        720
+      ],
+      "sourceCrop": [
+        236,
+        35,
+        855,
+        1422
+      ],
+      "description": "Outlined brown leafless tree trunk"
+    },
+    {
+      "id": "walk_boy",
+      "fileName": "pensive_boy_walking_in_charcoal_hoodie.png",
+      "sourceSHA256": "c918ec646335b0c12158a1cc7f74a6fd249faa259b8b2042f297d3ae5ebc2c9e",
+      "rect": [
+        1080,
+        18,
+        341,
+        660
+      ],
+      "sourceCrop": [
+        194,
+        55,
+        892,
+        1404
+      ],
+      "description": "White-haired young adult in black hoodie, walking pose, blue jeans"
+    },
+    {
+      "id": "idle_boy",
+      "fileName": "minimalist_white_haired_hoodie_character.png",
+      "sourceSHA256": "f63b5d5dcc7a5da59b40a2f8531090c86523de132f44c15b6e68076776c23b10",
+      "rect": [
+        1439,
+        18,
+        253,
+        660
+      ],
+      "sourceCrop": [
+        311,
+        71,
+        825,
+        1412
+      ],
+      "description": "White-haired young adult neutral standing pose"
+    },
+    {
+      "id": "hills",
+      "fileName": "layered_pastel_mountain_landscape.png",
+      "sourceSHA256": "3a611e8a2083141b0d6bc5185479db501ac3fa1258fe2e7fc902239b870c7bec",
+      "rect": [
+        1710,
+        18,
+        700,
+        397
+      ],
+      "sourceCrop": [
+        61,
+        157,
+        1390,
+        911
+      ],
+      "description": "Layered pastel green and grey mountains and rolling hills"
+    },
+    {
+      "id": "bush",
+      "fileName": "olive_cloud_shaped_cartoon_bush.png",
+      "sourceSHA256": "faf5b6d97ca008e46696a14d50f2b5627d3ff31bb1a086e664d0467435faf509",
+      "rect": [
+        18,
+        786,
+        390,
+        230
+      ],
+      "sourceCrop": [
+        70,
+        175,
+        1379,
+        947
+      ],
+      "description": "Olive cluster bush with black outlines"
+    },
+    {
+      "id": "rocks",
+      "fileName": "minimalist_cartoon_rock_cluster.png",
+      "sourceSHA256": "4abec52714db93d4e2de72d86b5f5de0e68d3ba75a2443d67a758d7120ec737d",
+      "rect": [
+        426,
+        786,
+        380,
+        227
+      ],
+      "sourceCrop": [
+        161,
+        227,
+        1289,
+        900
+      ],
+      "description": "Outlined group of soft grey boulders"
+    }
+  ],
+  "atlasSHA256": "5d9664954bee26421f11c69ac5346c84fa6672176a1bb9517665c759f51f9951"
+}
