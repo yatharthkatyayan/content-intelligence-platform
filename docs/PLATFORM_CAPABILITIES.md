@@ -1,3 +1,10 @@
+## 2026-10-25 IMMUTABLE ARROW R2 — word-r5 camera and solid-opaque PNGs
+
+- Fixed allowlisted `media.multiplane-depth-travel.lanka-premium-arrow-volley-r2.render` action; POST `/api/v1/media/multiplane-depth-travel/lanka-premium-arrow-volley-r2/render`, strictly **no user-supplied arguments**; implemented `media-worker/app/lanka_premium_arrow_volley_r2.py` and registered in `media-worker/app/application.py`. Original r1 module and action remain intact.
+- R2 restores opaque solid iron/wood/feather interiors (`alpha>=225→255` after source-preserving image preparation; real transparent exterior/AA edges retained), **never** reduces solid opacity for distance; RGB-only atmospheric color changes. Source original SHA remains `2d6f2dd60ef7381f7e220a1d1729893bf48c5932fa4136d1e7342eb1f08f97b6`.
+- Render targets immutable `generated/videos/lanka-arrow-single-instanced-multidepth-16x9-windows-r2.mp4` with sidecar and separate `generated/scene-plans/lanka-arrow-single-instanced-multidepth-16x9-windows-r2.json` (1280×720/24fps/9s H.264), 78 independent detailed-arrow instances in authored hero/near/mid/trailing groupings, one global Z ease-out and C1 Hermite XY with real safe clearances, no recenter/pause. Wider Lanka Major Layer 1 and all further major scenes are still future phases; no video publication.
+- Current execution status until verified: **implementation staged for guarded deployment**. [Production and actual render validation ledger](short-production-runs/2026-10-25-lanka-arrow-premium-opaque-flight-r2.md).
+
 ## 2026-10-25 REGISTERED CREATIVE VIDEO CATEGORY — Multilevel / Multilayer Video
 
 - Canonical creative category ID `MULTILEVEL_MULTILAYER_VIDEO`, slug `multilevel-multilayer-video`. Taxonomy declaration at `src/main/java/com/yatharth/contentplatform/content/video/category/VideoCreativeCategory.java`; versioned registry `docs/video-categories/multilevel-multilayer-video.v1.json`; full historical owner decision and engine-spec contract `docs/MULTILEVEL_MULTILAYER_VIDEO_CATEGORY.md`. This is a **creative format** independent of `ContentType.SHORT/LONG_FORM` and `MediaProcessingJobType`.
