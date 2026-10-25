@@ -18,4 +18,10 @@ The owner watched the actual Windows forest r5 and **rejected** its perceptual m
 6. Output MUST be a new immutable Windows-worker MP4 under `generated/videos/` through GitHub issue control. The old r5, word r5 and source props must be preserved. Verify actual control HTTP200, host FFprobe/hash and decoded early/gate/late frames before describing render as completed.
 
 ## Progress
-Design/architecture scoped. **No r6 render yet** at this checkpoint.
+Implemented on `feature/engagement-bait-cross-episode-render`:
+- `media-worker/app/cartoon_forest_depth_r6.py`: compile 26 original registered prop instances and 4 mountain shapes into eight **frozen overscan RGBA planes** in one world; project them with generalized approved word `_r3_warp` inverse-affine math and **import the exact** accepted `word_multiplane._r4_hermite_camera_xy` algorithm. Global forward Z uses word r4/r5 exponent 1.6, fixed Y camera height (no sinusoidal bounce), no per-frame object resizing or sprite projection. All original source assets remain SHA-pinned and immutable; source atlas used unchanged.
+- `media-worker/app/application.py`: add isolated router while preserving r5 and old render endpoints.
+- `control-agent/app.py`: fixed no-args action `media.multiplane-depth-travel.cartoon-forest-word-camera-r6.render`, destination `/api/v1/media/multiplane-depth-travel/cartoon-forest-word-camera-r6/render`.
+- `docs/PLATFORM_CAPABILITIES.md`: register new action/route to prevent known mandatory capability-index-test failure from old r4 deployment.
+- `media-worker/tests/test_cartoon_forest_depth_r6.py`, `control-agent/test_cartoon_forest_depth_r6_control.py`: verify no internal motion, plane source hashes unchanged after several frames, affine landmark projection, XY/positive-Z continuity and aperture alpha, no unrestricted control action.
+- This is SOURCE/STAGING ONLY until actual guarded Windows update + HTTP200 render and independent QA. Target: `generated/videos/cartoon-forest-word-camera-static-props-windows-r6.mp4` (1280x720/24fps/10s) and immutable sidecars. Preserve r5.
