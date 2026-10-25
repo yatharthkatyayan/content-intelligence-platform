@@ -244,6 +244,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-depth-travel.words.r3.render",
     "media.multiplane-depth-travel.words.r4.render",
     "media.multiplane-depth-travel.words.r5.render",
+    "media.asset-library.organize",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
@@ -5463,6 +5464,16 @@ def command_to_call(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
         )
+
+    if action == "media.asset-library.organize":
+        if args:
+            raise ValueError("Asset library organization accepts no caller paths/arguments")
+        return HttpCall("POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/asset-library/organize", {})
+
+    if action == "media.asset-library.catalog":
+        if args:
+            raise ValueError("Asset library catalog accepts no caller paths/arguments")
+        return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/asset-library/catalog")
 
     if action == "media.multiplane-depth-travel.words.r5.render":
         if args:
