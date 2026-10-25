@@ -1,3 +1,5 @@
+> **2026-10-25 CATEGORY CONTINUITY:** The word experiment's full r1→r5 design/owner-acceptance history has been consolidated into a standalone creative format **[Multilevel / Multilayer Video](MULTILEVEL_MULTILAYER_VIDEO_CATEGORY.md)**. The words are a camera diagnostic, not literal new films. Word r4's uninterrupted fixed-world spline is accepted, r5 permits alpha-validated ANY-XY travel; use those principles at **major-scene scale** in the horizontal 16:9 Ramayana Layer 1, with multiple sublayers inside a scene. Do not regress to r2 sideways shove, r3 stop/recenter or arrow-r1 translucent props. No rerender in this documentation pass.
+
 # Multiplane Depth Travel POC — 2026-10-25
 
 ## Owner instruction and scope
