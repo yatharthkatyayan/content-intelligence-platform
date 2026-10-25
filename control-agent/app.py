@@ -254,6 +254,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-depth-travel.cartoon-forest-coherent-world-r5.render",
     "media.multiplane-depth-travel.cartoon-forest-word-camera-r6.render",
     "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r7.render",
+    "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r8.render",
     "media.asset-library.organize",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
@@ -5484,6 +5485,15 @@ def command_to_call(
         if args:
             raise ValueError("Asset library catalog accepts no caller paths/arguments")
         return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/asset-library/catalog")
+
+    if action == "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r8.render":
+        if args:
+            raise ValueError("Corrected reference forest r8 is immutable and accepts no args")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/cartoon-forest-reference-leg-gap-r8/render",
+            {},
+        )
 
     if action == "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r7.render":
         if args:
