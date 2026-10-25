@@ -16,6 +16,7 @@ from fastapi import APIRouter, HTTPException
 from PIL import Image, ImageDraw, ImageFilter
 
 from .multiplane_depth_travel import ease, image_digest
+from .asset_library import resolve_library_asset
 
 router = APIRouter()
 FORMAT = "WORD_DEPTH_TRAVEL_V1"
@@ -51,7 +52,8 @@ def _load_words(root: Path, verify_hash: bool = True):
     images = []
     records = []
     for index, (word, filename, digest) in enumerate(WORDS):
-        path = (base / filename).resolve()
+        path = (resolve_library_asset(root, filename, digest)
+                if verify_hash else (base / filename).resolve())
         if not path.is_relative_to(base) or path.is_symlink() or not path.is_file():
             raise ValueError("Missing word layer: " + word)
         if path.stat().st_size > 20_000_000:
