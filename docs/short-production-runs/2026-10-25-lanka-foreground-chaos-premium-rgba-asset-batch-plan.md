@@ -59,3 +59,160 @@ Each source can spawn distinct parallax instances at independent XY/Z, rotation,
 **Look:** rich iron/bronze and wood texture, battered brick-red and saffron cloth, golden dust, charcoal smoke, distant amber light; strong size variety, depth-related focus and uneven distribution, not a wallpaper of tiny arrows or a field of huge obstacles. Avoid 2D flat-card giveaways and near-opaque all-screen overlays. Keep scene objects independent with transparent alpha; only the ultimate distant landscape matte may be opaque. Do not accept the earlier low-fidelity SVG/procedural visuals as artistic reference.
 
 **QA:** no extended empty skies; near/mid/far props simultaneously visible in some frames; meaningful XY deviation; continuous camera Z; no plane recenter; no physical collisions; at least one readable sightline toward the later battlefield. This is a proposed visual director storyboard, not completed or approved footage.
+
+---
+
+# FULL PRODUCTION STORYBOARD — MAJOR LAYER 1 / FOREGROUND CHAOS
+**Added 2026-10-25, in response to owner's request to preserve the complete sublayer-by-sublayer artistic vision.** This is a *proposed detailed creative treatment*, not evidence that this quality has already rendered, and is separate from the earlier rejected primitive r1/r2 artwork.
+
+## A. Film identity, geography and camera logic
+
+**Format:** intended final work is a horizontal **16:9 long-form cinematic Battle of Lanka sequence**, not a 9:16 Short. Plan native 1920×1080 first, consider 4K source assets for hero close-ups. The foreground is the opening major layer of a larger continuous scene; its initial traversal target is **18–22 seconds** (flexible editorial target, not an exact stop-time invariant). The second major layer—actual Vanara/Rakshasa fighting—must not be generated or faked into first-layer deliverables before separate approval.
+
+**Core visual illusion:** we're a small agile camera moving through a single coherent battle *volume*. Eight “sublayers” are SEMANTIC/DEPTH ZONES, **not eight stationary full-screen paintings and not eight consecutive cuts**. Every major prop is independently cut out on true RGBA and placed at an absolute world `x,y,z` anchor. Many distinct props within one zone occupy slightly different Z depths, overlap other zones' Z spans and have distinct scales and angle. Camera alone drives most parallax; selected arrows, wind-driven fabric, and fragments may have their own deliberate animations. Do not move all objects onto the camera or re-center a plane after crossing it.
+
+**Visual objective:** rich believable aged wood, battered steel/iron/bronze, detailed crimson/ochre feathers and flags, burnt ochre dust, soot-black smoke, flecks of ember. The user-supplied “Hail of Arrows in Flight” reference sets the DETAIL standard. **Never replace this with low-fidelity SVG/programmatic flat arrow art or a repetitive arrow wallpaper.**
+
+**Battle geography:** projectile flow should imply arrows crossing the battlefield rather than arbitrary 360° rain. Suggested screen-space axis: arrows generally streak from distant upper-left toward near lower-right, with some crossing from a competing direction. Keep arrowhead orientation synchronized to velocity; not all arrows have the same rotation. Disturbed debris spreads outward from a not-yet-visible shock/impact zone. Cloth trails in a coherent crosswind. Scale/blur/contrast vary with depth: not all assets crisp and not all similarly sized.
+
+**Lighting/cinematography:** warm dust-filtered evening light from high-right; partial gold rim highlights on metal and feather edges; shadowed near-camera iron/wood with high texture; darker soot at left/bottom and bronze/amber break in the far atmosphere. Single world-consistent light direction, no glowy neon, no flat orange gradient, no empty monotonous sky. The opaque far environment plate is allowed ONLY as the final background, never baked into a reusable foreground prop.
+
+**Camera continuity:** forward positive Z advances without per-band stops or hard cuts; cinematic smooth X/Y steering can go up, down, sideways, diagonal through actual open gaps anywhere in the plane. Favor a slow opening push, a purposeful mid-shot weaving acceleration, then a small deceleration toward the smoke reveal. Retain movement through bands: a nearby object can exit frame by parallax while distant objects were already visible. Plan path against alpha/geometry to avoid apparent physical collisions, teleporting occlusions, and abrupt Z-based sprite disappearance. Avoid huge side views of billboard-flat cutouts. Do not rotate objects solely to face the camera at every instant.
+
+### A1. Spatial organization (designer-relative depth percentage, NOT hardcoded renderer Z)
+| Zone | Physical Z band | Primary perception | Planned crossover |
+|---|---:|---|---|
+| 1 micro atmosphere | 0–15% plus sparse throughout | particles nearest lens | continues across all zones |
+| 2 hero arrow flybys | 8–28% | extreme textured near misses | distant volley behind |
+| 3 near volley | 20–42% | several independent arrow swarms | splinters glimpsed ahead |
+| 4 broken weapon debris | 34–56% | impact fragments moving in air | torn banner visible behind |
+| 5 crimson banners / cloth | 46–67% | large soft fabric framing | deeper arrows glimpsed between tears |
+| 6 second deep volley | 57–78% | perspective streams into haze | massive fragments silhouetted |
+| 7 heavy wreckage | 71–90% | shield/wheel/armor material weight | dust opening beyond |
+| 8 smoke/dust threshold | 83–100% | translucent atmospheric passage | environment beyond, Layer 2 *not rendered* |
+
+The bands overlap intentionally. An 18–22 second flight can emphasize each for different periods without making others vanish. Exact real XYZ and safety apertures are determined by scene composition, not these approximate percentages.
+
+## B. Sublayer 01: micro atmosphere / near-lens debris
+**On-screen impression:** the viewer opens inside dirty, smoky air. Tiny pale-grey ash specks, charred splinters and rust-orange embers drift past at different rates, with 1–2 occasional floating near-lens flecks becoming softly unfocused. A large arrow silhouette is already discoverable *behind* this dust—never a black/empty start. A few grains pass below the camera as if flying close to the ground.
+
+**Sources and instance plan:** 2 unique alpha particle-overlay sources from the approved 26-asset bank, potentially expanded into about 80–140 tiny sprite instances or procedural emitters that reference those textures. This is instance count, NOT asset count. 75%+ of the frame should remain legible; avoid a persistent confetti field.
+
+**Scale & depth:** micro particles 1–10 screen pixels in medium depth, a handful reaching larger softly blurred near-camera patches. Layered uneven clusters, not regular screen-space grid. Opacity is low except very few light-catching flecks.
+
+**Motion & reveal:** dry wind moving laterally and upward, stronger near-camera relative sweep from parallax, occasional tiny velocity flutter. When the camera pushes through, the first great arrowhead in Zone 2 becomes prominent. A soft wind texture builds under the first arrow's eventual whoosh.
+
+**Failure modes:** fake cosmic stars, uniform colored particles, opaque dust, equally sharp specks, unnecessary bright glows.
+
+## C. Sublayer 02: giant detailed hero arrows / near misses
+**On-screen impression:** a giant worn iron arrowhead approaches on the upper-right, its nicked blade and leather bindings crisp enough to read; its dark wood shaft recedes diagonally to large tattered crimson feather flights. It cuts *past*, partially outside the picture. Another arrow passes much lower, while smaller shafts remain far beyond. The camera banks up and left into a real opening rather than centering the next prop.
+
+**Sources/placements:** all **6 unique detailed singles**, each one standalone PNG, 3–5 prominent placements in the opening flyby plus later reuses. Distinct heads: bodkin iron/red feather; broad bronze/saffron; slim dark iron/black; hooked/barbed iron/rust-red; copper broadhead/tawny; long battle-used shaft/gold-ochre. Arrowhead shape must be recognizably different at medium scale.
+
+**Size:** a hero single may span roughly 35–70% of frame width during its close pass (and can be cropped at edge intentionally), other mid singles only 8–25%; never pack four 70%-width arrows into the middle at once. Preserve sharpest detail on a momentarily readable hero tip and tasteful direction-specific motion blur during high-speed passes.
+
+**Movement:** the camera's XY+Z drift contributes parallax, but animated arrow trajectory contributes actual physical flight. Feather tails lag direction correctly; the front arrow is not a static sticker sliding across screen. Audio concept: 1–2 distinct rushing air/whistle passes, appropriately directional.
+
+**Handoff:** as nearest arrow sweeps behind camera, a multi-depth swarm becomes clear at the back of the screen. No transition wipe and no abrupt change of lighting or background.
+
+## D. Sublayer 03: near arrow hail / irregular volley
+**On-screen impression:** a broad incoming rain of arrows like the owner's reference, with perhaps one loose outer stream at upper-left, an intense middle-right bunch and tiny scattered distant paths. Arrowheads point consistently toward the threat direction but possess slight natural spreads, different sizes, shadow tones and feather patterns. Negative-space lanes remain between swarm groups.
+
+**Sources/placements:** 4 *different* RGBA arrow-cluster PNGs (loose/dense/divergent/crossing), approximately 6–10 separate overlapping group placements. Add occasional isolated singles to prevent repeated cluster silhouettes. A cluster may contain dozens of arrows; 8 cluster placements is not “8 arrows”.
+
+**Perceptual depth:** near groups 25–45% frame scale, medium group 10–30%, far groups 3–12%; atmospheric haze reduces small remote arrow contrast. Avoid repeating a cluster at exactly the same opacity, rotation, or scale. Some arrows are barely visible through smoke.
+
+**Camera/action:** camera flies forward while steering along an oblique actual gap between two groups, with arrow shafts rushing past both sides. A few distant metal/wood fragments become visible through the hole—leading visual anticipation into Zone 4.
+
+**Failure modes:** single flat full-screen cluster; identical cloned arrow positions; projectiles pointed opposite velocity; arrowheads pop out as they cross Z.
+
+## E. Sublayer 04: broken weapons / impact debris
+**On-screen impression:** airflow becomes rougher. A splintered wooden spear shaft tumbles at left; a partially bent iron arrow tip spins behind it; tiny chipped bronze flecks and feathers scatter off to the right. One long wooden fragment sweeps close to lens while smaller pieces suggest a shockwave outside the field of view. There is no requirement to show people or gore in Layer 1.
+
+**Sources/placements:** 3 distinct broken arrow/spear source cutouts and 3 distinct general debris groups; place 12–20 major fragments at varied XY/Z, plus a restrained sprinkling of tiny chips. Avoid mirroring full debris groups mechanically.
+
+**Scale/motion:** main shard can briefly occupy 15–30% of frame width; smaller chips occupy 1–8%, staggered in depth. Angular velocity different per size; medium fragments rotate visibly but must not look like spinning playing cards. Heavy shafts accelerate slower than splinters.
+
+**Sound:** wood crack/splinter plus subdued metallic rattles could support the moment, without making every chip its own exaggerated crash.
+
+**Handoff:** beyond these fragments, the torn crimson upper-left banner begins to emerge. Camera moves below an upper debris swirl, not cuts to the banner.
+
+## F. Sublayer 05: flags, torn cloth and pennants
+**On-screen impression:** large ragged crimson cloth occupies the upper-left; backlight catches individual threads and dirt. One orange/saffron pennant crosses lower-right. A snapped standard edge and drooping rope appear in nearby depth. The wind shapes fabric organically: broad slow waves, little fast jitter at frayed tips.
+
+**Sources/placements:** 3 independently alpha-masked fabric/banner sources, ~3–6 instances. One hero pennant 30–55% frame width, remaining flags 10–30% and placed at different Z. Each contains substantial genuine holes between pole, fabric, and frays. Don't create one unbroken red overlay.
+
+**Pacing:** after hard straight projectile passes and violent debris, cloth takes a deliberate visual breath. The camera tracks beside the cloth and then steers around its back edge; secondary distant arrow volleys remain visible through tears and open gaps.
+
+**Cultural design:** use grounded epic Indian battle symbolism carefully; don't assign speculative named deity/character iconography as canonical facts. Materials are war-worn, not clean festival flags.
+
+**Failure modes:** transparent fabric with opaque rectangular background, frozen unchanging cloth, fake cloth sliding over screen at fixed size.
+
+## G. Sublayer 06: distant recurring volleys / depth bridge
+**On-screen impression:** beyond flags is a massive spatial field of repeated arrows but at very different distances. Fine arrow silhouettes stream toward the yet-unseen conflict. Warm haze softens far edges and gives clear distance. One larger isolated arrow skims the edge as a continuity anchor from Zone 2.
+
+**Sources/placements:** reuse existing 4 clusters + 6 singles; approximately 8–12 *smaller* cluster placements across independent Z, with scattered singles. No extra source art necessarily required.
+
+**Perspective:** make far cluster strokes less contrasted and sometimes softly blurred, not simply shrink 4K images uniformly. A broad arrow volley remains coherent in direction, progressively vanishing into gold-grey dust. Layers closer to lens occlude far clusters appropriately.
+
+**Camera:** continue forward while rising and swerving sideways to the thinnest real route; new shield/chariot fragments grow slowly from far-side shapes. Never reset XY to center between volleys.
+
+## H. Sublayer 07: substantial wreckage / material gravity
+**On-screen impression:** a cracked ornamented shield rim fills part of lower-left, while the curved edge of a shattered chariot wheel crosses upper-right. Splintered spokes, a fallen standard fragment and occasional bent blade show the violence and age of the battlefield. These are distinct, weighty materials unlike fragile sparks.
+
+**Sources/placements:** 2 original premium heavy-object PNGs (damaged Indian-style shield and fractured wheel/chariot element), supported by earlier broken weapon/debris cutouts. Roughly 4–7 prominent large placements. A hero object may occupy 25–60% of one EDGE but avoid blocking the central reveal throughout.
+
+**Motion and physics:** slow controlled tumble, some inertia and gravity, minor motion blur. One piece flies through in foreground as camera makes a subtle opposite-direction pass; don't use a parade of identical hovering wheels that seems physically impossible.
+
+**Camera/reveal:** steer around a near shield, potentially through genuine open space between splintered spokes (only when alpha clearance allows), and show a brighter smoke break beyond.
+
+## I. Sublayer 08: translucent smoke/dust threshold
+**On-screen impression:** chaos thins as the camera reaches brown rolling dust clouds with charcoal smoke curls and softly scattered warm light. A few embers still drift at the edges. This smoke frames a panoramic opening suggesting miles of activity but no literal character render yet. The feeling is an inhalation before the major battlefield reveal.
+
+**Sources/placements:** 3 unique smoke/dust RGBA cutouts expanded to 6–10 distinct partially overlapping positioned/animated instances, plus previously used particle textures. Soft feather edges, true fractional alpha, spatially separated depth; NOT a single opaque smokey rectangle.
+
+**Movement:** slower turbulence, layers cross one another in differential parallax, mild light scattering as camera advances. Open sightline moves from an angled gap to a widening exit aperture; avoid a midair black fade or cut.
+
+**Exit contract:** finish with a naturally opening corridor that can be joined to a future separately authored Major Layer 2 without an obvious jump. Until that layer exists, depict only atmosphere/distant environment, not invented warriors or the Rama/Ravana showdown.
+
+## J. Continuous time/choreography proposal
+
+| Film time (illustrative) | Camera + primary emphasis | Already visible / following zone |
+|---|---|---|
+| 00–02s | slow push with floating ash; giant hero arrow begins near miss | back silhouette of first volley |
+| 02–05s | accelerating forward weave and lateral/vertical steering through arrow streams | debris glints behind arrow groups |
+| 05–08s | travel under tumbling broken shaft, through fragmented spear/metal field | first torn flag shape behind |
+| 08–11s | slow graceful bank around flag and cloth strips; fabric breathes | more arrows through banner opening |
+| 11–15s | regain speed through smaller far volley, rise/diagonal sweep | shield/wheel silhouettes become clearer |
+| 15–18s | controlled close pass between heavy parts while retaining a safe aperture | soft smoky light opening |
+| 18–22s | ease slightly as translucent smoke parts, continuous forward movement retained | future Layer 2 geographic threshold |
+
+These time windows **overlap**; no full-screen hard cuts, per-zone stops, resets or forced sequential disappearance. Exact timing should be tuned after premium-asset compositing and real decoded frames. Camera may accelerate/decelerate globally without coming to rest at each band.
+
+## K. Art assets, scene count and library rules
+
+The owner-selected first asset tranche is **26 unique premium RGBA source images**: 6 single arrows, 4 arrow-cluster variants, 3 broken weapons, 3 flags/cloth, 3 debris, 2 heavy objects, 3 smoke/dust and 2 ember/particle overlays. These can produce **many more independent stage placements** (~40–65 conspicuous medium/large props PLUS distributed small/particle instances) in the authored world. Do not confuse source file count with object-count or infer that 26 assets mean 26 flat slides.
+
+Each asset must be independent and semantically named, have alpha verified through edge sampling, unique readable silhouette, suitable bounding box and ample margins, provenance/origin, resolution, SHA-256, dimension and classification. Keep canonical files under `generated/images/props/ramayana/lanka-foreground-chaos/premium/<family>/`. Preserve all r1/r2 procedural files and original user input without destructive rename. Chat image output isn't automatically present on the Windows media worker: host copy/catalog and independent hash validation must precede host-render claims.
+
+## L. Sound and finishing conception (not yet produced)
+
+- Distant low battlefield rumble as a continuous environmental bed; NOT an orchestral over-score covering texture.
+- Short localized arrow passes near Zone 2 and 3, low wood-splinter snaps/metal clinks for Zone 4, cloth flap for Zone 5, deeper distant rush for Zone 6, restrained heavy creak/crash for Zone 7, softened wind through exit smoke.
+- Sound space changes with camera depth/distance; far sound should not be as loud/dry as near misses. Music can develop after sound-design test; no track is currently selected or licensed.
+- The finished long-form scene should include credible motion on the illustrated sprites (not just moving cutouts), depth-related blur, warm coherent grade, mild dust/light diffusion; avoid neon, excessive flash cuts, camera clipping and randomly dropped sprites.
+
+## M. Non-negotiable review checklist / acceptance gates
+
+1. Native landscape frame with perceptually full composition: no multi-second mostly empty sky; at some frames near, middle AND far assets are visible simultaneously.
+2. High-fidelity detailed painted/photorealistic-looking prop artwork resembling owner's quality reference; **rejected r1/r2 procedural arrows are not a visual baseline**.
+3. True transparent alpha on all independent foreground objects, sensible feather/cloth edges and no unwanted opaque matting, halos or residue.
+4. Large, medium, small distribution with asymmetric space and 3D-like occlusion; never uniform screen density, identical rotated clones or pile of flat billboard textures.
+5. Continuous camera forward Z and smooth significant X/Y path, no momentary per-layer stop, no recenter. Valid apertures checked on candidate camera path; don't fly through a solid spear/shield.
+6. Animations physically motivated: projectiles point along movement, cloth waves in one wind, splinters tumble naturally, dust remains lower-energy.
+7. Subtle coherent atmosphere and one lighting direction across all eight depth zones; no flat orange gradient or fake “stars in space”.
+8. Strong succession of reveal ideas: intimate danger → quantity of volley → aftermath → organic flags → depth/scale → material wreckage → smoke doorway.
+9. Designed future join to Major Layer 2 without actually drawing the armies or character payoff in this asset/build phase.
+10. Immutable versioned outputs; production claims require a *real* Windows worker return, FFprobe duration/resolution/FPS, SHA verification and decoded early/mid/late frames before owner approval.
+
+**Immediate next work authorized by owner in this chat:** generate the six individual premium single-arrow assets only. Remaining 20 art assets, actual film render, deployment, sound and Major Layer 2 are future steps.
