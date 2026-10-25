@@ -281,3 +281,20 @@ Aliases: older filenames `arrow-single-02-wide-blade-bronze-saffron-feathers.png
 **CRITICAL Windows separation:** these are **locally staged and locally rendered inside this conversation**, not on the owner's Windows media-worker. The Windows `generated/images` asset catalog and production worker have not received the new binaries and the 9s proof is not an on-host Windows MP4. Integrating this source-based sprite instancing logic into `media-worker/app/battle_foreground_multiplane.py`, transferring premium PNGs to the host with hash verification and rendering a new immutable Windows output remain future explicit follow-up tasks. No Layer 2, story character, final master or publication was created.
 
 **Next high-value iteration:** after user reviews the r2 MP4, optionally add real arrow trajectory animation, richer spatial camera path, occasional close near-misses, independently animated shaft/feather treatment, genuine fog and war acoustics. Replace preview's procedural backplate only as part of dedicated image/scene planning; do not repeat the earlier tiny-primitive r1 visual mistake.
+
+## Owner explicitly invoked Windows control-agent execution — 2026-10-25
+
+The owner's correction is binding: the Windows/GitHub-backed control-agent **is accessible** and must be used; do not claim otherwise or ask for it again. Control [#7263](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7263) returned `LISTENING` from Windows. Action is to render the 100 independently XY/Z-instanced high-resolution arrow props on the **Windows host**, so the user can open the output in Windows Player. The prior local `/mnt/data` sample is not a substitute.
+
+### Current integration implementation
+- Byte-accurate source arrow `arrow-single-07-dark-iron-crimson-feathers-high-detail.png` originally from the 16-item local asset audit, 2172×724 true RGBA, SHA256 `2d6f2dd60ef7381f7e220a1d1729893bf48c5932fa4136d1e7342eb1f08f97b6` embedded in active GitHub feature branch under `media-worker/assets/lanka/` via Git blob SHA `602382324219e29a2cb87fca7d2b4a7a3d68278e`.
+- New isolated Python module `media-worker/app/lanka_premium_arrow_volley.py`; fixed POST `/api/v1/media/multiplane-depth-travel/lanka-premium-arrow-volley-r1/render`, application router and allowlisted `media.multiplane-depth-travel.lanka-premium-arrow-volley-r1.render` Windows control action. `media-worker/Dockerfile` now ships original `assets/` in the container.
+- First render operation copies/SHAs source non-destructively to Windows `generated/images/props/ramayana/lanka-foreground-chaos/premium/arrow-singles/` and creates `generated/images/_library/lanka-foreground-arrow-instances-v1.json` (separate from existing original-image catalog). Never overwrite conflicting files.
+- Standalone output `generated/videos/lanka-arrow-single-instanced-multidepth-16x9-windows-r1.mp4`, scene JSON `generated/scene-plans/lanka-arrow-single-instanced-multidepth-16x9-windows-r1.json`; 1280×720 16:9, 24fps, 9s silent, 100 independent instances, six overlapping depth bands, true original arrow source alpha, forward-Z and XY steering. Keep older Windows Lanka r1/r2 experimental MP4s untouched.
+- Tests `media-worker/tests/test_lanka_premium_arrow_volley.py` and `control-agent/test_lanka_premium_arrow_volley_control.py` require real source hash/transparency, deterministic world transforms, non-destructive registration and allowlisted no-args action; deployment must run validated local gate.
+
+### Strict completion checklist (not yet a result)
+1. Obtain Windows guarded deployment terminal success for latest SHA and new action and healthy worker.
+2. Submit the new fixed control render action once (avoid duplicate concurrent heavy jobs).
+3. Record HTTP200 actual Windows MP4, exact bytes/sha/duration, source catalog fingerprint and 100-instance scene.
+4. Independently read real on-host FFprobe metadata and sample frames to show near/mid/end composition; report failures honestly. No user-facing `sandbox:` link to a Windows-host MP4 unless separately copied.
