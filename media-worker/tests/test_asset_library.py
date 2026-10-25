@@ -34,12 +34,22 @@ class AssetLibraryTests(unittest.TestCase):
                 "sample",i+1,"test"))
         return entries
 
+    def test_actual_fourteen_registry_entries_have_real_full_hashes(self):
+        a.validate_registry()
+        self.assertEqual(len(a.ASSETS),14)
+        self.assertEqual(len({v.sha256 for v in a.ASSETS}),14)
+        self.assertTrue(all(len(v.sha256)==64 for v in a.ASSETS))
+        self.assertTrue(all(isinstance(v.tags,tuple) for v in a.ASSETS))
+        self.assertEqual(len([v for v in a.ASSETS if v.group=="gothic-cathedral"]),7)
+        self.assertEqual(len([v for v in a.ASSETS if v.group=="chrome-number-words"]),7)
+
     def test_organize_copies_byte_identical_images_into_meaningful_folders(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             entries=self._sample(root)
             with patch.object(a,"ASSETS",tuple(entries)), \
-                 patch.object(a,"LEGACY_BY_NAME",{x.legacy_filename:x for x in entries}):
+                 patch.object(a,"LEGACY_BY_NAME",{x.legacy_filename:x for x in entries}), \
+                 patch.object(a,"validate_registry",return_value=None):
                 result=a.organize_image_library(root)
                 self.assertEqual(result["status"],"ORGANIZED")
                 self.assertEqual(len(result["installed"]),3)
@@ -72,12 +82,14 @@ class AssetLibraryTests(unittest.TestCase):
                              "Invalid","", "sample")
             with patch.object(a,"ASSETS",(entries[0],bad)),\
                  patch.object(a,"LEGACY_BY_NAME",{
-                    x.legacy_filename:x for x in (entries[0],bad)}):
+                    x.legacy_filename:x for x in (entries[0],bad)}), \
+                 patch.object(a,"validate_registry",return_value=None):
                 with self.assertRaisesRegex(ValueError,"hash mismatch"):
                     a.organize_image_library(root)
                 self.assertFalse((root/"images"/entries[0].relative_path).exists())
             with patch.object(a,"ASSETS",tuple(entries)), \
-                 patch.object(a,"LEGACY_BY_NAME",{x.legacy_filename:x for x in entries}):
+                 patch.object(a,"LEGACY_BY_NAME",{x.legacy_filename:x for x in entries}), \
+                 patch.object(a,"validate_registry",return_value=None):
                 result=a.organize_image_library(root)
                 self.assertEqual(result["unclassifiedRootImages"],["new-falling-leaves.png"])
 
@@ -89,7 +101,8 @@ class AssetLibraryTests(unittest.TestCase):
             canonical.parent.mkdir(parents=True,exist_ok=True)
             canonical.write_bytes(b"unrelated")
             with patch.object(a,"ASSETS",(entry,)), \
-                 patch.object(a,"LEGACY_BY_NAME",{entry.legacy_filename:entry}):
+                 patch.object(a,"LEGACY_BY_NAME",{entry.legacy_filename:entry}), \
+                 patch.object(a,"validate_registry",return_value=None):
                 with self.assertRaises(ValueError):
                     a.organize_image_library(root)
                 self.assertEqual(canonical.read_bytes(),b"unrelated")
@@ -100,7 +113,8 @@ class AssetLibraryTests(unittest.TestCase):
             self.assertEqual(a.read_image_library(root)["status"],"UNINITIALIZED")
             entries=self._sample(root)
             with patch.object(a,"ASSETS",tuple(entries)), \
-                 patch.object(a,"LEGACY_BY_NAME",{x.legacy_filename:x for x in entries}):
+                 patch.object(a,"LEGACY_BY_NAME",{x.legacy_filename:x for x in entries}), \
+                 patch.object(a,"validate_registry",return_value=None):
                 a.organize_image_library(root)
                 with self.assertRaises(ValueError):
                     a.read_image_library(root,"../escape")
