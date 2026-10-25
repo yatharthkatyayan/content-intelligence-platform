@@ -1,0 +1,133 @@
+# Multilayer Depth Videos — Canonical Owner-Approved Direction
+
+**Status:** **AUTHORITATIVE creative direction, 2026-10-25**. When the owner says **"multilayer depth videos"**, **"multilayer videos"** in this specific creative context, or **"multilevel/multilayer edit"**, apply this specification by default. This is the *updated and more specific* definition of the existing `MULTILEVEL_MULTILAYER_VIDEO` category, not a new unrelated format. It supersedes the primarily horizontal tracking established in the first cartoon forest r1 test and supersedes any guidance treating a major scene's backdrop as a dead end.
+
+> **Multilayer depth videos = flying through stacked illustrated worlds, where each completed layer naturally opens into the next scene behind it.**
+
+This statement is the owner's explicit approved shorthand, not merely an assistant's interpretation. **Do not make the owner explain it again.**
+
+## 1 — Non-negotiable film grammar
+
+1. The dominant camera movement is **forward through world depth along the Z axis**. Smaller, purposeful X/Y changes are permitted **only** to thread naturally available gaps, frame the subject and steer through the world. Side-scrolling horizontal parallax is **not** this format's primary movement.
+2. The audience experiences **travelling INSIDE** an illustrated world, not watching a camera pan across a wallpaper of cutouts. Large foreground elements pass close to the lens and leave frame; smaller midground and far objects become progressively larger as they approach.
+3. Every **major layer is a complete, recognizable illustrated scene volume**. It contains many smaller, independent *sublayers* and reusable alpha-cutout objects: a location, subject/action, environment and a designed way forward. A major layer is **not** one flat card, one opaque PNG, or one arrow cloud.
+4. The back of the current major layer is a **designed reveal gate**. Hills, mountains, ruins, structures, smoke, banners, branches, walls or their negative-space openings should visually guide the camera into the next environment. Far-back elements are not a permanent opaque dead end.
+5. The **next major scene is already staged farther along Z** behind the previous scene. It becomes visible **before** the previous scene has entirely left the screen, through a true opening, parallax gap, occlusion change or other intentional physically legible aperture.
+6. Transition is a **single uninterrupted camera journey**—no hard slide swap, opaque foreground dissolve, mandatory fade, teleport, per-sublayer stop or recenter. The rear objects of Scene N may temporarily continue framing the near objects of Scene N+1.
+7. Maintain clearly different **story/compositional beats** inside each scene; do not throw hundreds of identical objects randomly in an undifferentiated cloud. Give the viewer something specific to notice before each depth reveal.
+8. Preserve sharp, readable artwork. Independent props are **real RGBA cutouts with transparent exterior and solid opaque interiors**: tree trunks, skin, metal, wood and solid cloth never turn ghostlike to make a reveal happen. Smoke and other genuinely translucent atmospherics may use partial alpha. Depth atmosphere affects RGB/contrast/focus and real smoke layering—not the opacity of solid props.
+
+### Exact owner intent, restated
+
+- "The camera **moves into / through** [Scene 1] and reveals the next scene **behind those mountains in the back**."
+- "Flying through stacked illustrated worlds, where each completed layer naturally opens into the next scene behind it" is **exactly** how the owner imagines the finished video.
+- The owner explicitly said to stop treating the first forest test like a camera travelling **horizontally** across a walking scene.
+
+## 2 — Standard five-zone blueprint for EVERY major scene
+
+Think of these five zones as a reusable **design grammar**, not five obligatory full-frame slides or five stops. They overlap in Z and in time.
+
+| Zone | Contents | Camera/visual role | Exit condition |
+|---|---|---|---|
+| **A. Foreground frame** | Large clipped near trees, leaves, poles, stones, arrows, architecture, etc. | Establish close depth, texture and scale; camera slips around/past them | They expand, move past the image edges and expose the action |
+| **B. Mid-scene content** | Main character/action or consequential event; mid-scale independent props | Give this world its own story rather than a decorative fly-through | Story beat is understandable; camera continues approaching |
+| **C. Background reveal gate** | Mountain valley, holes between hills/branches, pass in walls/ruins, smoke opening | A back-layer silhouette marks a natural passage; *not a permanent backdrop* | An actual opening/clearance exists at the chosen world XY |
+| **D. Transition depth zone** | Parting framing shapes and disappearing near edges, with late props still visible | Camera crosses the gate without snap/stop/recenter or clipping solid shapes | Scene N begins to fall behind the moving camera |
+| **E. Next-scene preload/reveal** | Clearly distinct scene already placed deeper on the same Z world axis | Let the next world appear **while Scene N is still framing it** | Viewer can recognize Scene N+1 before fully entering it |
+
+Avoid treating a random empty patch of sky as a completed cinematic reveal: the next *specific* world must become legible, with its own distinctive environment, not just a blank background.
+
+## 3 — How layers, props, perspective and scene transitions work
+
+The underlying authoring hierarchy is:
+
+```
+Film / continuous shared world and camera
+  Major Scene 1 (e.g., illustrated woodland)
+    Foreground framing zone  -> many nearby separate PNG prop instances
+    Mid-scene story zone     -> character, actions, supporting trees/rocks
+    Rear reveal-gate zone   -> mountains / cliffs / valley opening
+    Transitional overlap    -> some old-world props + early new-world props
+  Major Scene 2 (e.g., a new valley or clearing), farther along Z
+    Its own foreground -> action -> reveal gate -> transition
+  Major Scene 3 (and onward), still deeper
+```
+
+- **Source asset** = one semantically named, content-hashed reusable transparent original image, e.g. a pine tree or character. It is never flattened into the entire frame.
+- **Prop instance** = an independent placement of that asset with own world X/Y/Z, scale, facing/orientation appropriate to 2.5D, depth/focus, optional local animation. Reuse originals safely without recognizable copy-paste patterns. One single-arrow PNG can produce many aligned projectiles when volley choreography calls for it.
+- **Sublayer** = a visually coherent group of multiple props inside a major scene, often at interleaved Z coordinates. It is **not** a separate paused camera clip.
+- **Major scene** = a complete event or environment, containing a meaningful approach and reveal. The original word test's `ONE -> TWO -> THREE` destination/passage rhythm applies at the **major-scene** level, with many internal sublayers, not mechanically at every tree or dust speck.
+- **Background plate** = allowed for very distant lighting/sky, but it cannot permanently occlude the next scene. If a full background image contains characters and props already, use it only as a reference; otherwise it will cause duplicates.
+
+### Camera and image rules inherited from accepted word r4/r5
+
+**Permanent motion invariants:** one world, one globally coordinated forward timeline, strictly forward Z at scene crossings, smoothly varying X/Y (C1 or better continuous spline), world-fixed props, camera steering through actual transparent spaces anywhere in XY, meaningful near-pass scale expansion and early next-scene visibility. **No per-layer recenter**, no sliding word/prop offscreen to cheat the reveal, no start-stop easing for each band. Only overall film/sequence pacing may change speed.
+
+Word r5 allowed safe holes in any area of XY rather than a mandatory center corridor. In real illustrated environments, select spatial waypoints and validate clearance against **all solid/moving object silhouettes**, not only one 2D mask pixel. Camera may bank/ascend/descend to a side valley opening, but **net journey remains into Z**, not horizontal tracking.
+
+Do **not** mechanically copy the original word test's 8-second, seven-plane, portrait-specific numeric `Z` coordinates or camera focal length into new stories. Use its **behavioral contract**, adapting speed and lens to long-form horizontal 16:9 or the separately chosen deliverable aspect ratio.
+
+### What "the mountains open into the next scene" means
+
+A mountain backdrop must be built or separated into usable near/far geometry (such as two real RGBA hillside silhouettes with a navigable middle valley opening, staged at different Z positions). Approaching this gap should produce true enlargement and edge parallax; the valley behind should already contain Scene 2 trees/sky/objects at deeper Z. The camera passes **between/outside the real mountains**, not through an opaque painted mountain face or a flat cross-dissolve. Keep the mountain pieces coherent and anchored: do not make the mountains slide aside merely to clear the camera.
+
+The next world must be reasonably clear when revealed. Do not allow foreground props to suddenly disappear because a sprite hit a Z threshold; use actual out-of-frustum passing/physical occlusion.
+
+## 4 — Canonical example: pastel cartoon forest walk, Scene 1 -> Scene 2
+
+**Visual language:** the owner's uploaded pastoral-walk screenshot: clean dark outlines, muted teal sky, saffron/beige/olive fields, sage and ochre trees, distant pastel hills, gray stones, white-haired hoodie character. This reference was a **complete opaque composition**; the video must instead use the eight separately registered transparent source cutouts.
+
+**Scene 1 — first illustrated woodland.**
+- Foreground: tall partial olive-canopy tree left, tall evergreen right, foreground rocks and grass clumps, independently placed at nearer Z.
+- Midground: white-haired hoodie character moving along the path; smaller trees, bushes and stones at medium Z. This story content remains readable as the camera approaches; do not exaggerate a sliding static sprite into a fully rigged walk cycle.
+- Back: layered hills/mountains, *not a solid wallpaper*, arranged to offer a discernible center/side valley entrance with true clearance.
+- Camera: primarily increases Z; close props broaden and pass screen edges, midground content becomes salient, mountains approach and frame the opening.
+
+**Reveal between worlds.**
+- Scene 2 (a visibly different grove/valley) is already placed behind the hill gap, deeper on the SAME coordinate system.
+- Viewer glimpses Scene 2's mountain/tree/subject arrangement before all Scene 1 elements disappear.
+- Camera crosses the valley threshold without cutting, fading solids, moving the hills aside or resetting the camera axis.
+
+**Scene 2 — second illustrated valley/grove.**
+- Its own foreground frame, mid-scene activity, back reveal gate, and eventual Scene 3 preload when designed.
+- All scene props remain individually movable/reusable for later compositions; avoid reusing the **same visible arrangement** as Scene 1 or the reveal will not feel meaningful.
+
+This is a **sample scene grammar**, not a mandate to copy the character/forest into Ramayana. Different story worlds use appropriate original props, but the Z-forward approach/reveal logic remains identical.
+
+## 5 — Application to the long-form Ramayana / Battle of Lanka
+
+The initial **Major Layer 1: Foreground Chaos** remains the eight overlapping semantic depth bands previously planned (micro-atmosphere, giant hero arrows, near volleys, debris, banners, distant volleys, heavy wreckage, dust/smoke exit). They make ONE major environment the camera actually flies through. Its distant smoky opening functions as the reveal gate into a separately authored Major Layer 2 (fighting armies) farther along Z. Individual projectiles can have directional animation, but they must be **structured volleys**, not randomly scattered arrows. Solid arrow opacity and edge quality are binding.
+
+The user's Ramayana film remains **horizontal 16:9 long-form**. The 18–22 second initial Layer 1 target is only a creative starting point, not a hard global camera time. Do not start/claim Major Layer 2 production without explicit user direction.
+
+## 6 — Formal acceptance gates for future video versions
+
+- **Z motion:** camera actually advances through substantial world depth; XY is secondary and purposeful.
+- **Major-scene sequence:** recognizable Scene N beginning, internal content and Scene N+1 reveal—not a single side-scrolling panorama.
+- **Gate:** natural geometric opening/passage, large foreground edge passes, actual depth and safe collision corridor.
+- **Preload:** new scene is visible through/beyond old scene **before** the transition ends; new scene is not introduced by a hard cut.
+- **Momentum:** uninterrupted forward motion and smooth XY, no pause or re-center after any sublayer/major layer.
+- **World persistence:** props do not teleport or disappear on crossing an invisible Z band; original first-layer elements move out of view by correct parallax/occlusion.
+- **Visual fidelity:** crisp outlined/cartoon edges for cartoon films; detailed real-alpha images for cinematic war scenes; solid interior opaque, real smoke partially transparent.
+- **Composition:** new world must be distinctly richer than a bare sky or a few tiny icons; avoid disproportionate blank top-half frames, tiny unreadable characters, pasted-up mountains or abrupt flat crop edges.
+- **Verification:** validate source file integrity/rights, authored XY/Z instance manifest, an early/transition/late sampled-frame montage, output FPS/ratio/duration/sha, and actual playback in the **Windows** media-worker output location whenever a video is being delivered to the owner. Never claim a ChatGPT sandbox file is a Windows-rendered deliverable.
+
+## 7 — What has *actually* happened vs the artistic direction
+
+- **Word r4/r5:** accepted **movement reference** for natural continuous depth passes and real XY clearance.
+- **Pastel woodland r1 on Windows:** verified 10.0s, 1280×720, 24fps Windows render, but predominantly sideways tracking/landscape; **technically completed, no longer representative of the owner's newly locked primary direction**.
+- **Pastel woodland r2 in ChatGPT local runtime:** separate **6.0s, 1280×720, 12fps**, silent prototype from the existing cutouts. It tests an authored Z-forward camera and *two* scene plans separated by split left/right hill/mountain assets; **NOT** rendered or installed on the Windows media worker, **NOT** user-accepted as a polished result. It still looks sparse and the intended second scene is not yet strongly visible in sampled frames. [Honest local r2 record](short-production-runs/2026-10-25-cartoon-forest-depth-multilevel-z-r2-local.md).
+- **Current task:** documentation sync to actual GitHub source of truth. This does **not** constitute a new Windows video render, deployment, publishing event or implemented production-wide camera director.
+
+## 8 — Cross-references and permanence
+
+- [Creative category and complete word r1-r5 decisions](MULTILEVEL_MULTILAYER_VIDEO_CATEGORY.md)
+- [Video creative category index](VIDEO_CATEGORIES.md)
+- [Current versioned category direction v2](video-categories/multilevel-multilayer-video.v2.json)
+- [Word camera/alpha experiment historical decisions](MULTIPLANE_DEPTH_TRAVEL_POC.md)
+- [Real Windows cartoon forest r1](short-production-runs/2026-10-25-cartoon-forest-walk-multilevel-r1.md)
+- [Honest **local-only** forest r2 experiment](short-production-runs/2026-10-25-cartoon-forest-depth-multilevel-z-r2-local.md)
+- [Multiplane original-alpha prop scene framework](MULTIPLANE_TRANSPARENT_PROP_SCENE_REVEAL_2026-10-25.md)
+- [Ramayana foreground high-detail prop blueprint](short-production-runs/2026-10-25-lanka-foreground-chaos-premium-rgba-asset-batch-plan.md)
+
+**For future agents:** This document is the default definition of “multilayer depth videos”; older notes treating horizontal tracking or a static mountain background as the creative destination are now **historical prototypes**, not the approved format.
