@@ -11,6 +11,7 @@ from .lanka_premium_arrow_volley_r2 import router as lanka_premium_arrow_r2_rout
 from .lanka_premium_arrow_volley_r3 import router as lanka_premium_arrow_r3_router
 from .cartoon_forest_multilevel import router as cartoon_forest_multilevel_router
 from .cartoon_forest_depth_r4 import router as cartoon_forest_depth_r4_router
+from .cartoon_forest_depth_r5 import router as cartoon_forest_depth_r5_router
 
 
 app.include_router(analysis_proxy_router)
@@ -25,4 +26,5 @@ app.include_router(lanka_premium_arrow_r2_router)
 app.include_router(lanka_premium_arrow_r3_router)
 app.include_router(cartoon_forest_multilevel_router)
 app.include_router(cartoon_forest_depth_r4_router)
+app.include_router(cartoon_forest_depth_r5_router)
 
