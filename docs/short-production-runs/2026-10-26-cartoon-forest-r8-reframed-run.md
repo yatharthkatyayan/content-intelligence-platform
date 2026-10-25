@@ -1,0 +1,22 @@
+# 2026-10-26 — r8 forest drone corrective run
+
+## Why r8 is required
+Owner requested the next Windows local-worker forest video using the attached pastoral-walk reference image and approved numbered word r5 drone behavior: all original props fixed at distinct depths, initial composed illustration, camera through actual gap between walking boy legs, another tight gap, then above mountain and stop. We built isolated r7 preserving earlier outputs; [r7 render #7365](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7365) returned HTTP200, 1280x720 24fps 11s, SHA256 `585d2d29f6afc1e0b08ebab5e578bf7b2baf56028926a87fabb8f5a693e3b707`, verified separately [metadata #7366](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7366). However actual Windows frames [#7367](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7367), [#7368](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7368), [#7369](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7369), [#7370](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7370), [#7371](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7371), [#7372](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7372) show forest props block the view around 3–6s and the final mountain flight at 8.5s/10.525s is essentially completely empty matte. Thus **r7 failed the creative completion gate** even though source-alpha leg, second and summit point checks passed. Do not approve r7. Never re-encode an older path or fake acceptance from control receipts.
+
+## Root cause and corrective design
+r7 checked only 3 planes with alpha while the other moving-through planes could pass directly into opaque pine/bush/mountain. The final camera climbed in physical Y but lacked a global camera optical look-down, pushing the only far mountain down and off the frame. Other framing errors stemmed from transparent margins in the source crop and near-left hero tree x position.
+
+r8 implementation `media-worker/app/cartoon_forest_depth_r8.py`:
+- Preserves r7's original eight source-backed asset types, the 10 frozen image planes, word-r5 camera-only 2.5D projection, actual intact lower-leg transparent gate, mountain ascent and original first-layer-only composition.
+- Backprojects each native **alpha-bounding-box-trimmed** illustration to its desired opening-frame dimensions rather than treating transparent PNG margins as part of the visual silhouette. Adjusts left-frame hero to remain visible during forward approach.
+- Adds independently checked camera passage at **EVERY** crossed static world depth (not merely leg/tight/summit) using alpha masks. Generalizes the exact Catmull-Rom/Hermite C1 camera approach from word r5 to irregular physical Z waypoints; props remain immutable.
+- Applies **one global camera lens look-down** starting near mountain overflight so the finale actually shows a real sourced mountain; this is camera orientation/re-aim only, no individual object movement. Moves the far static source-backed mountain layer to Z75 and expands fixed overscan to 2560x2048 to avoid artificial rectangular source clipping.
+- Plain solid encoding matte only; **no** added sky, clouds, sun, new character, landscape content or independently animated assets. Earlier r1-r7 and reference word r5 immutable.
+
+## R8 host execution contract
+- New output target `generated/videos/cartoon-forest-reference-leg-gap-overflight-reframed-windows-r8.mp4`, separate scene manifest and SHA receipt. 1280x720 / 24fps / 11s.
+- New isolated fixed no-args action `media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r8.render`, registered in `control-agent/app.py` and `docs/PLATFORM_CAPABILITIES.md`; POST `/api/v1/media/multiplane-depth-travel/cartoon-forest-reference-leg-gap-r8/render` via `media-worker/app/application.py`.
+- Tests `media-worker/tests/test_cartoon_forest_depth_r8.py` and `control-agent/test_cartoon_forest_depth_r8_control.py` explicitly require nonempty final frame and real clear depth gates. Update/deploy using GitHub issue-backed control agent, then require terminal Windows worker HTTP200 render and read-only metadata/SHA and decoded opening/mid/leg/mountain/ending frames before claiming output. Do not use ChatGPT sandbox rendering.
+
+## Progress
+**Source changes submitted; independent Windows r8 deployment/render and QA pending.**
