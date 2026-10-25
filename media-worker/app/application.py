@@ -12,5 +12,5 @@ app.include_router(review_artifact_router)
 app.include_router(multiplane_depth_travel_router)
 app.include_router(cinematic_multiplane_router)
 app.include_router(word_multiplane_router)
-app.include_router(asset_library_router
+app.include_router(asset_library_router)
 
