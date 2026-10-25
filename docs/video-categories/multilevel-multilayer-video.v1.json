@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "categoryId": "MULTILEVEL_MULTILAYER_VIDEO",
+  "slug": "multilevel-multilayer-video",
+  "displayName": "Multilevel / Multilayer Video",
+  "aliases": [
+    "Multilevel Video",
+    "Multilayer Video",
+    "Multi-plane Cinematic Travel",
+    "2.5D Scene Flythrough",
+    "Depth-Travel Storytelling"
+  ],
+  "classification": "creative-format",
+  "productionStatus": "CATEGORY_REGISTERED_PROTOTYPE_ONLY",
+  "description": "One continuous camera flies through fixed-world major scene volumes made of many independently placed transparent reusable props, nested in logical sublayer depth bands, and reveals successive story environments by real geometric clearance and occlusion.",
+  "orthogonalTo": [
+    "SHORT",
+    "LONG_FORM",
+    "STANDARD_ASSEMBLY",
+    "CREATIVE_RENDER"
+  ],
+  "filmExamples": [
+    {
+      "id": "RAMAYANA_BATTLE_OF_LANKA",
+      "outputIntent": "LONG_FORM",
+      "frameAspect": "16:9",
+      "firstMajorLayer": "FOREGROUND_CHAOS",
+      "editorialTargetSecondsForL1": [
+        18,
+        22
+      ],
+      "status": "L1_PREMIUM_ARROW_POC_NEEDS_CORRECTIONS"
+    }
+  ],
+  "hierarchy": [
+    "Film",
+    "MajorLayer",
+    "Sublayer",
+    "PropInstance -> SourceAsset"
+  ],
+  "camera": {
+    "type": "ONE_CONTINUOUS_GLOBAL_WORLD_SPACE_CAMERA",
+    "progressAxis": "+Z",
+    "xy": "C1_CONTINUOUS_SPLINE_ANY_VALID_XY",
+    "globalZSpeed": "MONOTONIC_NO_PER_LAYER_STOP",
+    "recenterAtBoundary": false,
+    "majorLayerHardCuts": false,
+    "routing": "VALIDATE_VISIBLE_GEOMETRIC_CLEARANCE_AND_ALPHA_OPENINGS",
+    "progression": "ESTABLISH_MAJOR_SCENE -> APPROACH -> EXPLORE_SUBLAYERS -> REAL_APERTURE_PASS -> NEXT_MAJOR_SCENE_REVEAL"
+  },
+  "compositing": {
+    "sourceAsset": "TRUE_ALPHA_RGBA_NO_BAKED_BACKGROUND",
+    "solidPropInteriorOpacity": 1,
+    "solidMaterialNeverDepthFaded": true,
+    "allowPartialAlphaMaterials": [
+      "smoke",
+      "dust",
+      "haze",
+      "embers",
+      "actual translucent fabric"
+    ],
+    "layerOrdering": "FAR_TO_NEAR_PERSPECTIVE_AND_TRUE_OCCLUSION",
+    "aerialPerspective": "CHANGE_RGB_CONTRAST_FOCUS_AND_REAL_SMOKE_NOT_SOLID_ALPHA",
+    "opaqueFinalBackdropAllowed": true
+  },
+  "ramayanaL1": {
+    "id": "FOREGROUND_CHAOS",
+    "majorLayerOrdinal": 1,
+    "sublayers": [
+      {
+        "id": "MICRO_ATMOSPHERE",
+        "order": 1
+      },
+      {
+        "id": "HERO_NEAR_MISS_ARROWS",
+        "order": 2
+      },
+      {
+        "id": "NEAR_ARROW_VOLLEY",
+        "order": 3
+      },
+      {
+        "id": "BROKEN_WEAPON_DEBRIS",
+        "order": 4
+      },
+      {
+        "id": "TORN_BANNERS_AND_CLOTH",
+        "order": 5
+      },
+      {
+        "id": "DISTANT_ARROW_VOLLEY",
+        "order": 6
+      },
+      {
+        "id": "HEAVY_BATTLE_WRECKAGE",
+        "order": 7
+      },
+      {
+        "id": "EXIT_SMOKE_DUST_VEIL",
+        "order": 8
+      }
+    ],
+    "prototypeSourceAssetCount": 1,
+    "plannedPremiumSourceAssetCount": 26,
+    "knownTechnicalPrototypes": [
+      "multiplane-words-continuous-drone-r4.mp4",
+      "multiplane-words-full-xy-drone-r5.mp4",
+      "lanka-arrow-single-instanced-multidepth-16x9-windows-r1.mp4"
+    ],
+    "neededBeforeCreativeAcceptance": [
+      "opaque_solid_props",
+      "scene_aware_xy_spline",
+      "major_layer_entry_exit_staging",
+      "camera_forward_motion_no_stops_or_recentering",
+      "premade_premium_asset_catalog",
+      "next_major_layer_reveal_requires_layer_2_artwork"
+    ]
+  },
+  "productionSafety": {
+    "doNotChangeExistingPresets": true,
+    "doNotPublishAutomatically": true,
+    "proofOfWindowsRenderRequired": true,
+    "immutableOutputs": true
+  },
+  "references": [
+    "docs/VIDEO_CATEGORIES.md",
+    "docs/MULTILEVEL_MULTILAYER_VIDEO_CATEGORY.md",
+    "docs/MULTIPLANE_DEPTH_TRAVEL_POC.md",
+    "docs/short-production-runs/2026-10-25-lanka-word-r5-vs-arrow-r1-comparative-review.md"
+  ]
+}
