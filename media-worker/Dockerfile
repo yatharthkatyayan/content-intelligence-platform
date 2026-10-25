@@ -96,6 +96,9 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     && rm /tmp/Fredoka-variable.ttf
 
 COPY app ./app
+# Validate all shipped Python modules before replacing a running Windows worker.
+# Prevent import-time syntax errors from passing subset-only unit checks.
+RUN python -m compileall -q app
 COPY gpu-esrgan-anime6b-full-video.py /app/gpu-esrgan-anime6b-full-video.py
 
 RUN mkdir -p \
