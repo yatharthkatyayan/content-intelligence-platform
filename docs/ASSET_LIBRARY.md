@@ -28,3 +28,12 @@ Each asset gets a stable ID, descriptive path, source-original basename, SHA256,
 **Operational gates:** add allowlisted fixed control action (no arbitrary path input) to create/check library on the Windows media-worker, verify live result/catalog and byte-identical hashes, then update this document with actual host output. Changes are separate from approved r4 drone, experimental r5, Gothic MP4, anime and publishing. This request does not authorize new AI image generation, cloud upload, web acquisition or destructive delete.
 
 **Status:** source classification plan recorded, host copy/catalog creation pending guarded implementation/deploy.
+
+
+## Implemented code and verification gates
+
+- `media-worker/app/asset_library.py`: fixed 14-source SHA256/folder/name mapping, `organize_image_library()` idempotent atomic copies (not move or overwrite), read-only `read_image_library()`, `resolve_library_asset()` canonical-first/original-fallback, catalog manifest with lookup keywords. No arbitrary caller path accepted.
+- `media-worker/app/application.py`: isolated `GET /api/v1/media/asset-library/catalog`, `POST /api/v1/media/asset-library/organize`.
+- `control-agent/app.py`: guarded allowlisted `media.asset-library.catalog` GET and `media.asset-library.organize` POST, both strict no-args; controls tested in `control-agent/test_app.py`.
+- `media-worker/app/word_multiplane.py` and `media-worker/app/cinematic_multiplane.py`: SHA pinned consumers prefer semantic category path after migration, fallback to legacy. Existing synthetic test fixtures using `verify_hash=False` / `strict_hashes=False` preserve their earlier behavior.
+- `media-worker/tests/test_asset_library.py`: image-copy identity/idempotence, catalogue semantic keyword search, hash mismatch rejection, collision protection, unknown-file reporting. Live worker copy and catalog result remain pending until guarded deployment.
