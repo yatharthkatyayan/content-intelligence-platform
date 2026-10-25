@@ -21,6 +21,7 @@ from fastapi import APIRouter, HTTPException
 from PIL import Image
 
 from .multiplane_depth_travel import ease, image_digest
+from .asset_library import resolve_library_asset
 
 
 router = APIRouter()
@@ -62,7 +63,8 @@ def _load_scene(root: Path, strict_hashes: bool = True):
     base = (root.resolve() / "images").resolve()
     art, records = [], []
     for index, (name, expected_sha, description, depth, focus) in enumerate(ASSETS):
-        path = (base / name).resolve()
+        path = (resolve_library_asset(root, name, expected_sha)
+                if strict_hashes else (base / name).resolve())
         if not path.is_relative_to(base) or not path.is_file() or path.is_symlink():
             raise ValueError("Missing pinned cinematic layer " + str(index+1) +
                              " in generated/images: " + name)
