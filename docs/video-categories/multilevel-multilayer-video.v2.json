@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 2,
+  "categoryId": "MULTILEVEL_MULTILAYER_VIDEO",
+  "slug": "multilevel-multilayer-video",
+  "displayName": "Multilevel / Multilayer Video",
+  "aliases": [
+    "Multilevel Video",
+    "Multilayer Video",
+    "Multi-plane Cinematic Travel",
+    "2.5D Scene Flythrough",
+    "Depth-Travel Storytelling",
+    "Multilayer Depth Videos",
+    "Multilevel Depth Video",
+    "Forward-Z Illustrated-World Reveal"
+  ],
+  "classification": "creative-format",
+  "productionStatus": "CATEGORY_REGISTERED_PROTOTYPE_ONLY",
+  "description": "Camera flies primarily forward along world Z through successive COMPLETE illustrated major scenes; every scene is formed of independent depth-arranged transparent props and has a natural background reveal gate that opens to a DISTINCT already staged next illustrated world.",
+  "orthogonalTo": [
+    "SHORT",
+    "LONG_FORM",
+    "STANDARD_ASSEMBLY",
+    "CREATIVE_RENDER"
+  ],
+  "filmExamples": [
+    {
+      "id": "RAMAYANA_BATTLE_OF_LANKA",
+      "outputIntent": "LONG_FORM",
+      "frameAspect": "16:9",
+      "firstMajorLayer": "FOREGROUND_CHAOS",
+      "editorialTargetSecondsForL1": [
+        18,
+        22
+      ],
+      "status": "L1_PREMIUM_ARROW_POC_NEEDS_CORRECTIONS"
+    },
+    {
+      "id": "PASTEL_CARTOON_FOREST_WALK",
+      "outputIntent": "LONG_FORM_STYLED_16_9_PROTOTYPE",
+      "frameAspect": "16:9",
+      "scene1": "FOREST_WALK",
+      "backgroundGate": "SPLIT_MOUNTAIN_VALLEY",
+      "scene2": "DISTINCT_SECOND_GROVE_FARTHER_Z",
+      "sourceAssetCount": 8,
+      "windowsR1": {
+        "status": "VERIFIED",
+        "camera": "PREDOMINANTLY_HORIZONTAL_OLDER_TEST",
+        "durationSeconds": 10,
+        "fps": 24,
+        "output": "generated/videos/cartoon-forest-walk-multilevel-landscape-r1.mp4"
+      },
+      "localR2": {
+        "status": "LOCAL_ONLY_INCOMPLETE_REVEAL",
+        "durationSeconds": 6,
+        "fps": 12,
+        "resolution": "1280x720",
+        "sourceCountLoaded": 8,
+        "sceneObjectInstances": 16,
+        "format": "MULTILEVEL_DEPTH_VIDEO_FORWARD_REVEAL_R2_LOCAL",
+        "filename": "cartoon-forest-depth-multilevel-z-r2.mp4",
+        "sha256": "9309e42918e565cda8471058d20bc7ce7df4887542e134c86d5b1fa31d29fdae",
+        "flaw": "cameraZ at t6=10.6845, short of mountain gateZ=11.8/12.1: NO gate crossing",
+        "windowsMediaWorkerRenderVerified": false
+      },
+      "target": "Camera must pass through a true hill opening into unmistakably distinct Scene 2, still on continuous positive Z."
+    }
+  ],
+  "hierarchy": [
+    "Film / shared world",
+    "MajorScene / full story environment",
+    "ForegroundFrame + MidSceneContent + BackgroundRevealGate + TransitionDepthZone + NextScenePreload",
+    "OverlappingDepthSublayer",
+    "IndependentPropInstance -> RegisteredTrueAlphaSourceAsset"
+  ],
+  "camera": {
+    "type": "ONE_CONTINUOUS_GLOBAL_WORLD_SPACE_CAMERA",
+    "progressAxis": "+Z",
+    "xy": "C1_OR_BETTER_CONTROLLED_STEERING_ONLY_FOR_CLEARANCES_FRAMING",
+    "globalZSpeed": "MONOTONIC_NO_PER_LAYER_STOP",
+    "recenterAtBoundary": false,
+    "majorLayerHardCuts": false,
+    "routing": "PHYSICALLY_VALIDATED_CLEAR_PATH_THROUGH_REAL_BACKGROUND_APERTURE",
+    "progression": "FOREGROUND_FRAME -> MID_SCENE_ACTION -> BACKGROUND_REVEAL_GATE -> TRANSITION_DEPTH_ZONE -> NEXT_SCENE_PRELOAD_REVEAL -> CONTINUE_Z",
+    "primaryMotion": "FORWARD_PLUS_Z_SCENE_TRAVERSAL",
+    "notPrimaryHorizontalScroll": true,
+    "wordR4R5": "PRESERVE_GLOBAL_Z_MOMENTUM_REAL_XY_GAPS_NO_PER_LAYER_RECENTER",
+    "cameraPathMustCrossActualGateWithinRenderedDuration": true,
+    "nextSceneVisibleBeforeOldSceneFullyClears": true,
+    "clipThroughSolidObjects": false,
+    "perSublayerEaseToStop": false,
+    "perMajorSceneCameraReset": false
+  },
+  "compositing": {
+    "sourceAsset": "TRUE_ALPHA_RGBA_NO_BAKED_BACKGROUND",
+    "solidPropInteriorOpacity": 1,
+    "solidMaterialNeverDepthFaded": true,
+    "allowPartialAlphaMaterials": [
+      "smoke",
+      "dust",
+      "haze",
+      "embers",
+      "actual translucent fabric"
+    ],
+    "layerOrdering": "FAR_TO_NEAR_PERSPECTIVE_AND_TRUE_OCCLUSION",
+    "aerialPerspective": "CHANGE_RGB_CONTRAST_FOCUS_AND_REAL_SMOKE_NOT_SOLID_ALPHA",
+    "opaqueFinalBackdropAllowed": true,
+    "cartoonStyle": "CRISP_CLEAN_BLACK_OUTLINES_PASTEL_RGB",
+    "preserveSharpEdgeAlphaWithoutSolidGhosting": true,
+    "sceneTransition": "REAL_WORLD_SPACE_NEGATIVE_GAP_AND_FAR_TO_NEAR_OCCLUSION",
+    "permitOpaqueDistantSkyAsScenePlateOnlyIfNotBlockingNextWorld": true
+  },
+  "ramayanaL1": {
+    "id": "FOREGROUND_CHAOS",
+    "majorLayerOrdinal": 1,
+    "sublayers": [
+      {
+        "id": "MICRO_ATMOSPHERE",
+        "order": 1
+      },
+      {
+        "id": "HERO_NEAR_MISS_ARROWS",
+        "order": 2
+      },
+      {
+        "id": "NEAR_ARROW_VOLLEY",
+        "order": 3
+      },
+      {
+        "id": "BROKEN_WEAPON_DEBRIS",
+        "order": 4
+      },
+      {
+        "id": "TORN_BANNERS_AND_CLOTH",
+        "order": 5
+      },
+      {
+        "id": "DISTANT_ARROW_VOLLEY",
+        "order": 6
+      },
+      {
+        "id": "HEAVY_BATTLE_WRECKAGE",
+        "order": 7
+      },
+      {
+        "id": "EXIT_SMOKE_DUST_VEIL",
+        "order": 8
+      }
+    ],
+    "prototypeSourceAssetCount": 1,
+    "plannedPremiumSourceAssetCount": 26,
+    "knownTechnicalPrototypes": [
+      "multiplane-words-continuous-drone-r4.mp4",
+      "multiplane-words-full-xy-drone-r5.mp4",
+      "lanka-arrow-single-instanced-multidepth-16x9-windows-r1.mp4"
+    ],
+    "neededBeforeCreativeAcceptance": [
+      "opaque_solid_props",
+      "scene_aware_xy_spline",
+      "major_layer_entry_exit_staging",
+      "camera_forward_motion_no_stops_or_recentering",
+      "premade_premium_asset_catalog",
+      "next_major_layer_reveal_requires_layer_2_artwork"
+    ]
+  },
+  "productionSafety": {
+    "doNotChangeExistingPresets": true,
+    "doNotPublishAutomatically": true,
+    "proofOfWindowsRenderRequired": true,
+    "immutableOutputs": true,
+    "localSandboxNotWindowsVideo": true,
+    "needFrameProofAtGateCrossing": true,
+    "doNotClaimLocalR2SceneTransitionSucceeded": true
+  },
+  "references": [
+    "docs/VIDEO_CATEGORIES.md",
+    "docs/MULTILEVEL_MULTILAYER_VIDEO_CATEGORY.md",
+    "docs/MULTIPLANE_DEPTH_TRAVEL_POC.md",
+    "docs/short-production-runs/2026-10-25-lanka-word-r5-vs-arrow-r1-comparative-review.md",
+    "docs/MULTILAYER_DEPTH_VIDEO_DIRECTION.md",
+    "docs/short-production-runs/2026-10-25-cartoon-forest-walk-multilevel-r1.md",
+    "docs/short-production-runs/2026-10-25-cartoon-forest-depth-multilevel-z-r2-local.md"
+  ],
+  "version": 2,
+  "supersedes": "docs/video-categories/multilevel-multilayer-video.v1.json",
+  "canonicalCreativeDirection": "docs/MULTILAYER_DEPTH_VIDEO_DIRECTION.md",
+  "ownerApprovedDefinition": "Multilayer depth videos = flying through stacked illustrated worlds, where each completed layer naturally opens into the next scene behind it.",
+  "scenes": {
+    "fiveZoneGrammar": [
+      {
+        "order": 1,
+        "id": "FOREGROUND_FRAME",
+        "function": "near cutout props frame world, sweep past as camera enters"
+      },
+      {
+        "order": 2,
+        "id": "MID_SCENE_CONTENT",
+        "function": "readable subject/action and different detail at staggered depths"
+      },
+      {
+        "order": 3,
+        "id": "BACKGROUND_REVEAL_GATE",
+        "function": "mountain gap, broken arch, corridor, smoke opening, etc. with actual clearance"
+      },
+      {
+        "order": 4,
+        "id": "TRANSITION_DEPTH_ZONE",
+        "function": "continuous forward travel through back-layer opening; near old props briefly frame new world"
+      },
+      {
+        "order": 5,
+        "id": "NEXT_SCENE_PRELOAD_REVEAL",
+        "function": "distinct Scene N+1 exists farther along same Z and is visible before Scene N clears"
+      }
+    ],
+    "requirements": [
+      "MAJOR_SCENE_IS_COMPLETE_VOLUME_NOT_ONE_FLAT_CARD",
+      "Z_FORWARD_IS_PRIMARY_CAMERA_AXIS",
+      "HORIZONTAL_TRACKING_IS_NOT_DEFAULT_FORMAT",
+      "SCENE_N_REAR_GATE_IS_TRANSITABLE_NOT_DEAD_END",
+      "SCENE_N_PLUS_1_ALREADY_STAGED_BEHIND_REAL_GATE",
+      "SHOW_SCENE_N_PLUS_1_BEFORE_SCENE_N_FULLY_CLEARS",
+      "SCENE_CHANGE_WITHOUT_FADES_OR_HARD_CUTS",
+      "NO_PER_SUBLAYER_CAMERA_STOP_RECENTER_TELEPORT",
+      "EVERY_MAJOR_SCENE_HAS_RECOGNIZABLE_CONTENT",
+      "PROPS_REMAIN_WORLD_FIXED_UNLESS_INTENTIONALLY_ANIMATED"
+    ],
+    "noDeadEndBackplates": true,
+    "noFlatBackgroundReplacementForTransitions": true
+  }
+}
