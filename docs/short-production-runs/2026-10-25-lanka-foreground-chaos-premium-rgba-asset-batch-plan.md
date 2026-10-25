@@ -216,3 +216,33 @@ Each asset must be independent and semantically named, have alpha verified throu
 10. Immutable versioned outputs; production claims require a *real* Windows worker return, FFprobe duration/resolution/FPS, SHA verification and decoded early/mid/late frames before owner approval.
 
 **Immediate next work authorized by owner in this chat:** generate the six individual premium single-arrow assets only. Remaining 20 art assets, actual film render, deployment, sound and Major Layer 2 are future steps.
+
+## 2026-10-25 single-arrow art tranche completed — six separate real-alpha PNGs
+
+**User authorization:** complete all 6 single arrows now, in one batch. This explicitly supersedes the earlier one-at-a-time approval gate **for this arrow-single tranche only**, not for the other 20 props, full film render, or Layer 2.
+
+**Production truth:** The image generator returned a polished six-row **high-detail contact sheet** despite requesting independent images. To obtain reusable individual props, six arrow silhouettes were cropped **one per row** from the generated art and the black matte was extracted into transparent RGBA with connected-component foreground isolation, feather-edge softening and safe transparent margins. A checkerboard review confirmed six distinct full arrows and no labels/insets/rectangular backgrounds within the isolated props. This is source-accurate extraction of freshly generated artwork, **not six independent native generator outputs**; fine hairline/feather-edge matte should be rechecked over the final graded battlefield.
+
+**Canonical local deliverable:**
+- Zip archive of six arrow files + JSON SHA manifest: `/mnt/data/lanka-foreground-six-transparent-arrows.zip` (1,003,266 bytes).
+- Independent files under `/mnt/data/lanka_foreground_arrow_singles/`.
+- Checkerboard visual-QA montage: `/mnt/data/lanka-arrow-singles-six-checker-review.jpg`.
+- Intended future Windows worker library location (PENDING actual transfer and host hash registration): `generated/images/props/ramayana/lanka-foreground-chaos/premium/arrow-singles/`.
+- Pre-existing earlier **owner-reference-derived** Arrow 01 is additionally preserved at `/mnt/data/arrow-single-01-iron-bodkin-crimson-fletching.png`, 1209×555, SHA `8ab56952f52ae1d11f6f8b215508957423140a72f9006ccff4fa7761a7b7cdb1`. This is separate from the new catalog-derived Arrow 01 and its filename in the isolated six-pack.
+
+### Exact six new art sources (all alpha-cutouts)
+
+| ID | Actual PNG filename | Resolution | Bytes | SHA256 |
+|---|---|---|---:|---|
+| 01 | `arrow-single-01-iron-bodkin-crimson-fletching.png` | 1105×165 | 144234 | `ebbff05f36198829a32b7ba911370c5c4ee58b54d3e6a45bf23618897f5a18c2` |
+| 02 | `arrow-single-02-barbed-steel-saffron-fletching.png` | 1105×169 | 180064 | `004d5cc8784f48165157fcfffeee1bd365fe7b3ea978c9d63da017c5326acfb1` |
+| 03 | `arrow-single-03-heavy-bodkin-black-cream-feathers.png` | 1105×164 | 178679 | `66265f26f19cf824eb034a9ca1922aa7a50a59e0335355f7bb36284c24b12ab4` |
+| 04 | `arrow-single-04-razor-barbed-red-white-feathers.png` | 1105×165 | 159685 | `027ad723e515917da83bee1e9a1ea16eb50ed3717887bf55942a7e28a9deb0a4` |
+| 05 | `arrow-single-05-ember-tipped-crimson-fletching.png` | 1105×167 | 167419 | `18940675c8a388a2faf86917cbedb5bedcd6047a485af34c5a6abc81ba190747` |
+| 06 | `arrow-single-06-engraved-bronze-ivory-feathers.png` | 1105×178 | 175188 | `3cc8054bb2f676d936479e0d7ba128b5de02b033d68fdcd2c90a8c5bd79890df` |
+
+**Observed alpha QA:** all six files are in RGBA mode; both alpha extrema 0 and 255 are present; four corners are transparent; ~72–77% of each transparent padded sprite canvas has alpha zero; visible arrow shafts/heads/fletching remain in the middle. Exact per-file metadata/hashes are recorded in the `manifest.json` included in the zip. These strips are ~1105px wide: adequate for many mid-depth placements, but for very close-up 1920px hero arrows consider the higher-vertical-resolution owner-reference-derived Arrow 01 or additional source-specific high-res generation; simple upscaling will not create genuine detail.
+
+**Artwork editorial caveats:** Generated 05 visibly has ember/fire energy and is therefore not simply an aged-copper realistic arrow as originally envisioned. Generated 06 has ivory/cream feathers instead of the planned ochre. Names above are updated to reflect **actual pixels**, not aspirational original names. Owner may choose whether to allow the fantasy ember arrow or substitute a grounded copper-tawny alternative. No new lore claims about specific canonical Ramayana weapons.
+
+**Completion boundary:** six PNG **source assets are locally created and QA-reviewed**, NOT copied to the owner's Windows worker, not independently registered in its reusable image catalog, not confirmed accessible to the existing media-worker renderer, and not incorporated into an on-host MP4. Do not mark those later integration steps done. Keep existing proof videos and 25/95 procedural props immutable. Next proposed tranche when asked: 4 alpha arrow-cluster sources; final integrated Layer 1 remains unrendered with premium art.
