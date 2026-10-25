@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from .multiplane_depth_travel import ease, image_digest
 
@@ -23,6 +23,7 @@ OUTPUT_NAME = "multiplane-words-one-to-seven-r1.mp4"
 OUTPUT_NAME_R2 = "multiplane-words-one-to-seven-r2.mp4"
 OUTPUT_NAME_R3 = "multiplane-words-negative-space-r3.mp4"
 OUTPUT_NAME_R4 = "multiplane-words-continuous-drone-r4.mp4"
+OUTPUT_NAME_R5 = "multiplane-words-full-xy-drone-r5.mp4"
 SIZE = (1080, 1920)
 FPS = 24
 SECONDS = 8.0
@@ -265,6 +266,87 @@ def frame_at_negative_space(seconds: float, layers: list[Image.Image],
 
 
 
+
+# Deliberately exercise the full vertical span for the r5 sample. These are
+# desired gap points, NOT world object translations. The planner can use ANY
+# normalized X/Y coordinates, including outside this demonstration's values.
+# The first uses ONE's existing O-counter, others intentionally alternate
+# between upper/lower real transparent background regions and letter gaps.
+R5_DESIRED_XY = (
+    (205/941, 837/1672),
+    (.80, .27),
+    (.76, .71),
+    (.20, .29),
+    (.69, .73),
+    (.61, .28),
+)
+
+
+def resolve_xy_gap_targets(layers: list[Image.Image],
+                           requested_xy: tuple[tuple[float, float], ...],
+                           *, max_nudge_px: int = 0,
+                           clearance_radius_px: int = 6) -> list[dict]:
+    """Accept arbitrary normalized XY for actual alpha-open passage points.
+
+    Each waypoint is validated on its OWN source layer. With max_nudge_px=0
+    an explicitly selected opaque point is rejected, never secretly routed
+    through a different hole. For automatic preview framing a bounded
+    nearest-clear search can locate a nearby opening. Both axes are treated
+    equally; no horizontal-band/center-X/Y restriction or object translation.
+    """
+    if len(layers) != 7 or len(requested_xy) != 6:
+        raise ValueError("Seven fixed word planes and six 2D waypoints required")
+    if not isinstance(max_nudge_px, int) or max_nudge_px < 0 or max_nudge_px > 240:
+        raise ValueError("Invalid camera waypoint search radius")
+    if not isinstance(clearance_radius_px, int) or not 1 <= clearance_radius_px <= 40:
+        raise ValueError("Invalid alpha aperture clearance radius")
+    w, h = SIZE
+    out = []
+    for i, pair in enumerate(requested_xy):
+        if len(pair) != 2:
+            raise ValueError("Each waypoint must contain X and Y")
+        nx, ny = (float(pair[0]), float(pair[1]))
+        if not (math.isfinite(nx) and math.isfinite(ny)
+                and 0 <= nx <= 1 and 0 <= ny <= 1):
+            raise ValueError("Waypoint X and Y must be finite 0..1 coordinates")
+        px, py = round(nx*(w-1)), round(ny*(h-1))
+        radius = clearance_radius_px
+        safe = layers[i].getchannel("A").filter(ImageFilter.MaxFilter(radius*2+1))
+        def is_valid(x: int, y: int) -> bool:
+            return (radius <= x < w-radius and radius <= y < h-radius
+                    and safe.getpixel((x,y)) <= 80)
+        found = (px,py) if is_valid(px,py) else None
+        if found is None and max_nudge_px:
+            # Radial nearest search, balanced on X and Y. Coarse grid then
+            # exact neighboring pixels ensures stable output and bounded work.
+            candidates = []
+            stride = 4
+            for yy in range(max(radius,py-max_nudge_px),
+                            min(h-radius,py+max_nudge_px+1), stride):
+                for xx in range(max(radius,px-max_nudge_px),
+                                min(w-radius,px+max_nudge_px+1), stride):
+                    dist = (xx-px)**2+(yy-py)**2
+                    if dist <= max_nudge_px**2 and is_valid(xx,yy):
+                        candidates.append((dist,xx,yy))
+            if candidates:
+                _, xx, yy = min(candidates)
+                found = (xx,yy)
+        if found is None:
+            raise ValueError("No sufficiently transparent opening near " +
+                             WORDS[i][0] + " requested XY")
+        x,y = found
+        out.append({
+            "word": WORDS[i][0], "renderPixel": [x,y],
+            "normalizedXY": [round(x/(w-1),5),round(y/(h-1),5)],
+            "requestedNormalizedXY": [nx,ny],
+            "maximumAlpha": int(safe.getpixel((x,y))),
+            "clearanceRadiusPx": radius,
+            "type": "ARBITRARY_XY_ALPHA_GAP",
+            "nudgedPx": round(math.hypot(x-px,y-py),2),
+        })
+    return out
+
+
 # r4: The 7 word planes are physically fixed at the SAME XY origin.
 # ONLY the camera moves; unlike r3, no next-word plane is placed underneath
 # the camera to recenter it after passing each gap.
@@ -353,9 +435,10 @@ def frame_at_continuous_drone(seconds: float, layers: list[Image.Image],
 
 def render_words(root: Path, *, verify_hash: bool = True,
                  revision: str = "r1") -> dict:
-    if revision not in ("r1", "r2", "r3", "r4"):
+    if revision not in ("r1", "r2", "r3", "r4", "r5"):
         raise ValueError("Unsupported word depth revision")
-    name = (OUTPUT_NAME_R4 if revision == "r4" else
+    name = (OUTPUT_NAME_R5 if revision == "r5" else
+            OUTPUT_NAME_R4 if revision == "r4" else
             OUTPUT_NAME_R3 if revision == "r3" else
             OUTPUT_NAME_R2 if revision == "r2" else OUTPUT_NAME)
     root = root.resolve()
@@ -373,7 +456,9 @@ def render_words(root: Path, *, verify_hash: bool = True,
             raise FileExistsError("Immutable seven-word r1 already exists")
         layers, records = _load_words(root, verify_hash=verify_hash)
         bg = _background()
-        holes = _verify_negative_space_targets(layers) if revision in ("r3","r4") else []
+        holes = (resolve_xy_gap_targets(layers, R5_DESIRED_XY, max_nudge_px=80)
+                 if revision == "r5" else
+                 _verify_negative_space_targets(layers) if revision in ("r3","r4") else [])
         frames = round(FPS*SECONDS)
         with tempfile.TemporaryDirectory(prefix=".words-depth-", dir=folder) as temp:
             tmp = Path(temp)
@@ -390,7 +475,7 @@ def render_words(root: Path, *, verify_hash: bool = True,
                 assert process.stdin is not None
                 for i in range(frames):
                     frame = (frame_at_continuous_drone(i/FPS,layers,bg,holes)
-                             if revision == "r4" else
+                             if revision in ("r4","r5") else
                              frame_at_negative_space(i/FPS,layers,bg,holes)
                              if revision == "r3" else
                              frame_at(i/FPS,layers,bg,refined=(revision == "r2")))
@@ -427,24 +512,26 @@ def render_words(root: Path, *, verify_hash: bool = True,
                 "frameCount": frames, "layers": records,
                 "realAlphaHoles": holes,
                 "layerOrder": [w[0] for w in WORDS],
-                "camera": {"mode": ("CONTINUOUS_DRONE_FIXED_WORLD_PLANES" if revision == "r4"
+                "camera": {"mode": ("CONTINUOUS_DRONE_FIXED_WORLD_PLANES_ANY_XY" if revision == "r5" else
+                                     "CONTINUOUS_DRONE_FIXED_WORLD_PLANES" if revision == "r4"
                                      else "TRUE_NEGATIVE_SPACE_PERSPECTIVE" if revision == "r3"
                                      else "CONTINUOUS_SEQUENTIAL_DEPTH_TRAVEL"),
-                           "transitions": 6, "movementSeconds": SECONDS if revision == "r4" else TRAVEL_SECONDS,
-                           "finalHoldSeconds": 0.0 if revision == "r4" else round(SECONDS-TRAVEL_SECONDS,3),
-                           "exitMotion": ("NONE_FIXED_PLANES" if revision in ("r3","r4")
+                           "transitions": 6, "movementSeconds": SECONDS if revision in ("r4","r5") else TRAVEL_SECONDS,
+                           "finalHoldSeconds": 0.0 if revision in ("r4","r5") else round(SECONDS-TRAVEL_SECONDS,3),
+                           "exitMotion": ("NONE_FIXED_PLANES" if revision in ("r3","r4","r5")
                                           else "ALTERNATING_LATERAL_PASS"),
                            "background": "DARK_GRADIENT",
                            "readableInitialHold": revision == "r2",
                            "baselineScale": .78 if revision in ("r2","r3") else 1.0,
-                           "alphaTunnelCrossing": revision in ("r3","r4"),
-                           "allPlanesDepthStacked": revision in ("r3","r4"),
-                           "cameraPath": ("GLOBAL_C1_HERMITE_FIXED_XY_PLANES" if revision == "r4" else None),
-                           "perLayerStops": False if revision == "r4" else None,
-                           "perLayerRecentering": False if revision == "r4" else None,
-                           "physicalPlaneWorldXY": [0,0] if revision == "r4" else None,
-                           "globalZEnd": R4_Z_END if revision == "r4" else None,
-                           "globalEaseExponent": R4_GLOBAL_EASE_EXPONENT if revision == "r4" else None,
+                           "alphaTunnelCrossing": revision in ("r3","r4","r5"),
+                           "allPlanesDepthStacked": revision in ("r3","r4","r5"),
+                           "cameraPath": ("GLOBAL_C1_HERMITE_FIXED_XY_PLANES" if revision in ("r4","r5") else None),
+                           "gapPlanning": "ANY_XY_TRUE_ALPHA" if revision == "r5" else None,
+                           "perLayerStops": False if revision in ("r4","r5") else None,
+                           "perLayerRecentering": False if revision in ("r4","r5") else None,
+                           "physicalPlaneWorldXY": [0,0] if revision in ("r4","r5") else None,
+                           "globalZEnd": R4_Z_END if revision in ("r4","r5") else None,
+                           "globalEaseExponent": R4_GLOBAL_EASE_EXPONENT if revision in ("r4","r5") else None,
                            "cameraZEnd": 6.0 if revision == "r3" else None},
                 "audio": False, "youtubePublished": False, "immutable": True,
             }
@@ -508,3 +595,16 @@ def word_multiplane_render_r4():
         raise HTTPException(status_code=400, detail=str(e)) from e
     except (subprocess.SubprocessError, RuntimeError) as e:
         raise HTTPException(status_code=500, detail="Continuous word drone r4 rendering failed") from e
+
+
+@router.post("/api/v1/media/multiplane-depth-travel/words/r5/render")
+def word_multiplane_render_r5():
+    try:
+        return render_words(Path(os.getenv("MEDIA_ROOT", "/app/generated")),
+                            revision="r5")
+    except FileExistsError as e:
+        raise HTTPException(status_code=409, detail=str(e)) from e
+    except (ValueError, OSError) as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+    except (subprocess.SubprocessError, RuntimeError) as e:
+        raise HTTPException(status_code=500, detail="Word r5 full-XY drone render failed") from e
