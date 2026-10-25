@@ -251,8 +251,13 @@ def build_props(seed: int = SEED) -> list[Prop]:
         px,py=camera_xy(z)
         x=px+radius*math.cos(theta)*1.25
         y=py+radius*math.sin(theta)*.85
-        if abs(x-px)<410 and abs(y-py)<240:
-            x+=540 if x>=px else -540
+        # Constrain authored centers to actual camera clearance. This is
+        # pre-render scene placement, never an on-frame object recenter.
+        rx=300*size+110
+        ry=180*size+110
+        if abs(x-px)<rx and abs(y-py)<ry:
+            # Always route collision candidates farther outward in world X.
+            x=px+(rx+35)*(1 if x>=px else -1)
         angle=rng.uniform(-24,24) if kind in ("arrow","broken-arrow","spear","blade") else rng.uniform(-9,9)
         props.append(Prop(f"{index+1:02d}-{kind}",kind,z,x,y,size,angle,
                           draw_prop(kind,seed+index*71)))
@@ -306,10 +311,11 @@ def _project_sprite(canvas: Image.Image,p:Prop,z:float,camx:float,camy:float,t:f
     distance=p.z-z
     if distance<=.045:
         return
-    scale=FOCAL/distance * p.scale
+    scale=FOCAL/distance * p.scale * (canvas.width/SIZE[0])
     if scale < .095: return
-    x=canvas.width/2+(p.x-camx)*FOCAL/distance
-    y=canvas.height/2+(p.y-camy)*FOCAL/distance
+    pixel_scale=canvas.width/SIZE[0]
+    x=canvas.width/2+(p.x-camx)*FOCAL/distance*pixel_scale
+    y=canvas.height/2+(p.y-camy)*FOCAL/distance*pixel_scale
     iw=max(1,int(p.image.width*scale))
     ih=max(1,int(p.image.height*scale))
     # Offscreen rejection avoids huge temporary images at a near-plane pass.
@@ -394,11 +400,8 @@ def render_foreground(root: Path, *, size: tuple[int,int]=SIZE,
         asset_manifest=_save_reusable_props(root,props)
         bg=_background(size)
         total=round(fps*seconds)
-        # Native geometry uses 1920 world-pixel coordinates. Scale to preview if requested.
-        if size!=SIZE:
-            factor=size[0]/SIZE[0]
-            props=[Prop(p.name,p.kind,p.z,p.x*factor,p.y*factor,p.scale*factor,
-                        p.angle,p.image) for p in props]
+        # Render projection itself scales to preview dimensions; world props
+        # and global camera coordinates never get rewritten or recentered.
         with tempfile.TemporaryDirectory(prefix=".lanka-l1-",dir=folder) as td:
             temp=Path(td)/name
             cmd=["ffmpeg","-hide_banner","-nostdin","-loglevel","error","-y",
