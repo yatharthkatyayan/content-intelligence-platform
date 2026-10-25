@@ -13,6 +13,7 @@ from .cartoon_forest_multilevel import router as cartoon_forest_multilevel_route
 from .cartoon_forest_depth_r4 import router as cartoon_forest_depth_r4_router
 from .cartoon_forest_depth_r5 import router as cartoon_forest_depth_r5_router
 from .cartoon_forest_depth_r6 import router as cartoon_forest_depth_r6_router
+from .cartoon_forest_depth_r7 import router as cartoon_forest_depth_r7_router
 
 
 app.include_router(analysis_proxy_router)
@@ -29,4 +30,5 @@ app.include_router(cartoon_forest_multilevel_router)
 app.include_router(cartoon_forest_depth_r4_router)
 app.include_router(cartoon_forest_depth_r5_router)
 app.include_router(cartoon_forest_depth_r6_router)
+app.include_router(cartoon_forest_depth_r7_router)
 
