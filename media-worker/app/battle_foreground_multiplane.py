@@ -24,6 +24,7 @@ from .multiplane_depth_travel import image_digest
 router = APIRouter()
 FORMAT = "LANKA_FOREGROUND_CHAOS_MULTIPLANE_L1_V1"
 OUTPUT_NAME = "lanka-foreground-chaos-layer01-landscape-r1.mp4"
+OUTPUT_NAME_R2 = "lanka-foreground-chaos-layer01-landscape-dense-r2.mp4"
 SIZE = (1920, 1080)
 FPS = 24
 SECONDS = 10.0
@@ -61,6 +62,17 @@ PLANS = (
     ("arrow", 8.34, .78),
 )
 # Predefined narrative exposure sections, not locked timeline for future layers.
+# R2 appends (never modifies) the original twenty-five immutable sprite identities.
+# Higher density includes genuinely small nearby embers and large off-axis
+# weapons/flags; far objects remain visible after the original Z=8.05 cluster.
+EXTRA_R2_PLANS = tuple((
+    ("banner","arrow","splinters","smoke","broken-arrow","shield",
+     "embers","spear","cloth","blade")[((j*13)+j//7)%10],
+    round(1.11 + 8.72*(j+.27)/70,3),
+    round(.33 + 1.82*((j*37+19)%71)/71,3),
+) for j in range(70))
+PLANS_R2 = PLANS + EXTRA_R2_PLANS
+
 CAMERA_WAYPOINTS = (
     (0.0, -75.0, 15.0),
     (2.3, 135.0, -105.0),
@@ -240,14 +252,18 @@ def draw_prop(kind: str, seed: int) -> Image.Image:
     return im
 
 
-def build_props(seed: int = SEED) -> list[Prop]:
+def build_props(seed: int = SEED, revision: str = "r1") -> list[Prop]:
+    if revision not in ("r1","r2"):
+        raise ValueError("Unknown foreground scene revision")
+    plans = PLANS if revision == "r1" else PLANS_R2
     rng = random.Random(seed)
     props=[]
-    for index,(kind,z,size) in enumerate(PLANS):
+    for index,(kind,z,size) in enumerate(plans):
         theta=(2*math.pi*((index*.61803398875)%1)+rng.uniform(-.25,.25))
         # Vary apparent near/far sizes. Keep the *actual world-flight path* in
         # transparent clearance, rather than pretending passage by alpha fading.
-        radius=rng.uniform(620,1330)+max(0.0,size-1.0)*195
+        radius=(rng.uniform(620,1330)+max(0.0,size-1.0)*195
+                if index<25 else rng.uniform(300,810)+max(0.0,size-1.0)*155)
         px,py=camera_xy(z)
         x=px+radius*math.cos(theta)*1.25
         y=py+radius*math.sin(theta)*.85
@@ -305,6 +321,40 @@ def _background(size: tuple[int,int]) -> Image.Image:
         y=int(h*(.82+j*.015))
         pixels.line((0,y,w,y),fill=(55+j*2,43+j,40+j),width=1)
     return bg
+
+
+def _background_r2(size: tuple[int,int]) -> Image.Image:
+    """Atmospheric war-cloud matte; only a distant plate, not Layer 2 combat."""
+    rng=random.Random(SEED + 200)
+    base=_background(size).convert("RGBA")
+    w,h=size
+    haze=Image.new("RGBA",size,(0,0,0,0))
+    d=ImageDraw.Draw(haze,"RGBA")
+    # Widely overlapping warm and charcoal drifting smoke is deliberately
+    # irregular rather than a stack of hard-edged geometric mountains.
+    for i in range(72):
+        x=rng.randint(-150,w+150)
+        y=rng.randint(int(h*.16),int(h*.93))
+        radius=rng.randint(70,250)
+        color=((33,32,38,33) if i%3 else (169,108,71,33))
+        d.ellipse((x-radius,y-radius//3,x+radius,y+radius//2),fill=color)
+    haze=haze.filter(ImageFilter.GaussianBlur(max(5,w//65)))
+    base=Image.alpha_composite(base,haze)
+    fine=ImageDraw.Draw(base,"RGBA")
+    # Nearly indecipherable distant standards evoke battle scale without
+    # prematurely rendering armies from Major Layer 2.
+    for i in range(37):
+        x=int((i+.32)*w/37)+rng.randint(-15,15)
+        y=int(h*(.76+rng.random()*.035))
+        height=rng.randint(12,42)
+        fine.line((x,y,x+3,y-height),fill=(24,23,27,115),width=2)
+        fine.polygon(((x+3,y-height),(x+19,y-height+6),(x+2,y-height+14)),
+                     fill=(39,26,31,95))
+    for i in range(240):
+        x=rng.randrange(w);y=rng.randint(int(h*.48),h-1)
+        rr=rng.choice((1,1,1,2))
+        fine.ellipse((x-rr,y-rr,x+rr,y+rr),fill=(244,176,100,rng.randint(20,55)))
+    return base.convert("RGB")
 
 
 def _project_sprite(canvas: Image.Image,p:Prop,z:float,camx:float,camy:float,t:float):
@@ -381,24 +431,27 @@ def _save_reusable_props(root: Path, props: list[Prop]) -> list[dict]:
 
 def render_foreground(root: Path, *, size: tuple[int,int]=SIZE,
                       fps: int=FPS, seconds: float=SECONDS,
-                      name: str=OUTPUT_NAME) -> dict:
+                      name: str=OUTPUT_NAME, revision: str="r1") -> dict:
     root=root.resolve()
     if size[0]*9!=size[1]*16 or size[0]<320 or size[0]>1920:
         raise ValueError("Only bounded 16:9 horizontal previews supported")
     if not 1<=seconds<=12 or fps not in (12,24):
         raise ValueError("Unbounded rendering disabled")
-    if name!=OUTPUT_NAME and not name.startswith("test-lanka-"):
+    if revision not in ("r1","r2"):
+        raise ValueError("Unsupported foreground revision")
+    expected=OUTPUT_NAME_R2 if revision=="r2" else OUTPUT_NAME
+    if name!=expected and not name.startswith("test-lanka-"):
         raise ValueError("Output path not allowlisted")
     folder=root/"videos";folder.mkdir(parents=True,exist_ok=True)
     output=folder/name; sidecar=output.with_suffix(".json"); lock=output.with_suffix(".lock")
     if output.exists() or sidecar.exists():raise FileExistsError("Immutable foreground output exists")
     fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
     try:
-        props=build_props()
+        props=build_props(revision=revision)
         if not safe_clearance(props):
             raise RuntimeError("An authored prop intrudes into the camera flight path")
         asset_manifest=_save_reusable_props(root,props)
-        bg=_background(size)
+        bg=_background_r2(size) if revision=="r2" else _background(size)
         total=round(fps*seconds)
         # Render projection itself scales to preview dimensions; world props
         # and global camera coordinates never get rewritten or recentered.
@@ -433,13 +486,14 @@ def render_foreground(root: Path, *, size: tuple[int,int]=SIZE,
             if not stream or stream.get("height")!=size[1] or abs(float(probe["format"]["duration"])-seconds)>.05:
                 raise RuntimeError("Incorrect 16:9 render metadata")
             data={
-                "formatType":FORMAT,"relativePath":str(output.relative_to(root)),
+                "formatType":FORMAT,"revision":revision,
+                "relativePath":str(output.relative_to(root)),
                 "width":size[0],"height":size[1],"fps":fps,
                 "durationSeconds":float(probe["format"]["duration"]),
                 "frames":total,"props":asset_manifest,
                 "camera":{"mode":"CONTINUOUS_WORLD_FIXED_XY_Z",
                           "waypoints":CAMERA_WAYPOINTS,"forwardZ":Z_END,
-                          "passesPhysicalXYClearance":safe_clearance(build_props())},
+                          "passesPhysicalXYClearance":safe_clearance(build_props(revision=revision))},
                 "majorLayer":"foreground-chaos","futureLayersExcluded":True,
                 "artStyle":"procedural original cinematic illustration prototype",
                 "audio":"none","seed":SEED,"sha256":image_digest(temp),
@@ -458,6 +512,17 @@ def render_foreground(root: Path, *, size: tuple[int,int]=SIZE,
 def render_lanka_foreground_r1() -> dict:
     try:
         return render_foreground(Path(os.getenv("MEDIA_ROOT","/app/generated")))
+    except FileExistsError as exc:
+        raise HTTPException(status_code=409,detail=str(exc)) from exc
+    except (ValueError,RuntimeError,OSError,subprocess.CalledProcessError) as exc:
+        raise HTTPException(status_code=400,detail=str(exc)) from exc
+
+
+@router.post("/api/v1/media/multiplane-depth-travel/lanka-foreground-r2/render")
+def render_lanka_foreground_r2() -> dict:
+    try:
+        return render_foreground(Path(os.getenv("MEDIA_ROOT","/app/generated")),
+                                 name=OUTPUT_NAME_R2,revision="r2")
     except FileExistsError as exc:
         raise HTTPException(status_code=409,detail=str(exc)) from exc
     except (ValueError,RuntimeError,OSError,subprocess.CalledProcessError) as exc:
