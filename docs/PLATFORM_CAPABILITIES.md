@@ -1,3 +1,9 @@
+## 2026-10-25 REGISTERED CREATIVE VIDEO CATEGORY — Multilevel / Multilayer Video
+
+- Canonical creative category ID `MULTILEVEL_MULTILAYER_VIDEO`, slug `multilevel-multilayer-video`. Taxonomy declaration at `src/main/java/com/yatharth/contentplatform/content/video/category/VideoCreativeCategory.java`; versioned registry `docs/video-categories/multilevel-multilayer-video.v1.json`; full historical owner decision and engine-spec contract `docs/MULTILEVEL_MULTILAYER_VIDEO_CATEGORY.md`. This is a **creative format** independent of `ContentType.SHORT/LONG_FORM` and `MediaProcessingJobType`.
+- Core: continuous scene-to-scene camera through **major volumetric layers**, each with multiple independent transparent RGBA prop instances across interleaved sublayers, actual XY-clear path, constant world coordinates, no per-layer stop/recentering. Owner-approved Word r4 global C1 Hermite/no-stop camera and r5 unrestricted clear XY; inherit literal rules, **not** hardcoded portrait demo timings/coordinates.
+- Initial title: horizontal 16:9 LONG_FORM Ramayana Battle of Lanka, Major Layer 1 FOREGROUND_CHAOS with eight overlapping sublayers. Current premium-arrow Windows r1 is a TECHNICAL POC ONLY and rejected for artistic opacity/pacing (no new render). The category is **registered as a code taxonomy and editorial contract**; no UI selection, DB migration, generic authoring route, scheduler or automatic producer integration has been implemented or deployed.
+
 ## 2026-10-25 Windows premium RGBA arrow-as-prop layered volley (user-authorized)
 
 - New fixed control action `media.multiplane-depth-travel.lanka-premium-arrow-volley-r1.render`, no request parameters, POST `/api/v1/media/multiplane-depth-travel/lanka-premium-arrow-volley-r1/render`; source `media-worker/app/lanka_premium_arrow_volley.py`, `media-worker/assets/lanka/arrow-single-07-dark-iron-crimson-feathers-high-detail.png` shipped in Docker image via `COPY assets ./assets`.
