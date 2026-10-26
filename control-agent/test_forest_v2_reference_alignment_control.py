@@ -29,6 +29,16 @@ class ForestReferenceControlTests(unittest.TestCase):
             self.assertEqual(view.method,"GET")
             self.assertTrue(view.url.endswith("/reference-fit-inspect/"+label))
 
+    def test_reference_object_crops_require_authorized_instance_id(self):
+        action="media.forest-v2-reference.inspect-object"
+        call=app.command_to_call(action,{"objectId":"walking_boy"})
+        self.assertEqual(call.method,"GET")
+        self.assertTrue(call.url.endswith("/reference-object-inspect/walking_boy"))
+        for invalid in ({},{"objectId":"../../etc/passwd"},{"objectId":"walking_boy","path":"x"},
+                        {"objectId":"does_not_exist"},{"objectId":2}):
+            with self.assertRaises(ValueError):
+                app.command_to_call(action,invalid)
+
     def test_discover_status_replay_are_read_only(self):
         for suffix in ("discover","status","replay-verify"):
             r=app.command_to_call("media.forest-v2-reference."+suffix,{})
