@@ -31,6 +31,13 @@ class GoldSourceTreesTests(unittest.TestCase):
         self.assertAlmostEqual(projected[2][1],crop[3],places=4)
         self.assertEqual(p.z,11)
 
+    def test_candidate_replay_must_have_verified_persisted_manifest(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with TemporaryDirectory() as d:
+            with self.assertRaises((OSError,ValueError)):
+                gold.replay_saved_world(Path(d))
+
     def test_pasting_segmentation_does_not_bleed_outside_source_roi(self):
         src=np.ones((4,5),dtype=np.uint8)
         result=gold._paste_component((12,16),[3,4,8,8],src)
