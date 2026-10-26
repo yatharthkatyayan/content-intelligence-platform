@@ -262,6 +262,7 @@ MUTATING_ACTIONS = {
     "media.forest-png-source.install",
     "media.forest-v2-source.install",
     "media.forest-v2-scene.preview",
+    "media.forest-v2-reference.calibrate",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
     "media.stickman-comic-v4.render",
