@@ -5515,6 +5515,33 @@ def command_to_call(
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
 
+    if action in ("media.forest-v2-reference.discover",
+                  "media.forest-v2-reference.calibrate",
+                  "media.forest-v2-reference.status",
+                  "media.forest-v2-reference.replay-verify"):
+        if args:
+            raise ValueError("V2 reference alignment accepts no caller-supplied paths, scene coordinates or options")
+        suffix = {
+            "media.forest-v2-reference.discover": "/reference-discover",
+            "media.forest-v2-reference.calibrate": "/reference-calibrate",
+            "media.forest-v2-reference.status": "/reference-status",
+            "media.forest-v2-reference.replay-verify": "/reference-replay-verify",
+        }[action]
+        method = "POST" if action == "media.forest-v2-reference.calibrate" else "GET"
+        return HttpCall(method,
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2{suffix}",
+            {} if method == "POST" else None)
+    if action in ("media.forest-v2-reference.inspect-reference",
+                  "media.forest-v2-reference.inspect-projected",
+                  "media.forest-v2-reference.inspect-reference-vs-projected",
+                  "media.forest-v2-reference.inspect-half-blend",
+                  "media.forest-v2-reference.inspect-difference-3x"):
+        if args:
+            raise ValueError("V2 reference preview accepts no caller options")
+        name = action.removeprefix("media.forest-v2-reference.inspect-")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/reference-inspect/{name}")
+
     if action == "media.forest-v2-scene.preview":
         if args:
             raise ValueError("V2 forest static scene preview accepts no caller options")
