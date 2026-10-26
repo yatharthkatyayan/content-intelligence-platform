@@ -267,6 +267,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-reference.gold-candidate",
     "media.forest-v2-reference.visual-fit-propose",
     "media.forest-v2-reference.visual-fit-camera-qa",
+    "media.forest-v2-reference.frame-zero-next",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
     "media.stickman-comic-v4.render",
@@ -5518,6 +5519,24 @@ def command_to_call(
         suffix = "png" if action.endswith("-png") else "svg"
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
+
+    if action == "media.forest-v2-reference.frame-zero-next":
+        if args:
+            raise ValueError("Frame-zero step accepts no user coordinates, camera changes or paths")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-next-layer", {})
+
+    if action == "media.forest-v2-reference.frame-zero-replay-verify":
+        if args:
+            raise ValueError("Frame-zero replay accepts no parameters")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-replay-verify")
+
+    if action == "media.forest-v2-reference.frame-zero-inspect":
+        if set(args) != {"step", "mode"} or type(args["step"]) is not int or not (0 <= args["step"] <= 12) or args["mode"] not in ("full","crop"):
+            raise ValueError("Exactly one fixed index 0..12 and mode full/crop are permitted")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-inspect/{args['step']}/{args['mode']}")
 
     if action == "media.forest-v2-reference.visual-fit-camera-qa":
         if args:
