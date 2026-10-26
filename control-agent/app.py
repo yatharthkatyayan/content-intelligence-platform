@@ -268,6 +268,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-reference.visual-fit-propose",
     "media.forest-v2-reference.visual-fit-camera-qa",
     "media.forest-v2-reference.frame-zero-next",
+    "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
     "media.stickman-comic-v4.render",
@@ -5519,6 +5520,18 @@ def command_to_call(
         suffix = "png" if action.endswith("-png") else "svg"
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
+
+    if action == "media.forest-v2-reference.frame-zero-extract-left-tree":
+        if args:
+            raise ValueError("Reference-pixel original left tree has no free source options")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-extract-original-left-tree", {})
+
+    if action == "media.forest-v2-reference.frame-zero-inspect-left-tree":
+        if args:
+            raise ValueError("Fixed original source tree readback takes no parameters")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
 
     if action == "media.forest-v2-reference.frame-zero-next":
         if args:
