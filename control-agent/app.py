@@ -5514,6 +5514,21 @@ def command_to_call(
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
 
+    if action == "media.forest-v2-scene.preview":
+        if args:
+            raise ValueError("V2 forest static scene preview accepts no caller options")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/scenic-preview-render", {})
+    if action in ("media.forest-v2-scene.inspect-opening",
+                  "media.forest-v2-scene.inspect-near",
+                  "media.forest-v2-scene.inspect-middle",
+                  "media.forest-v2-scene.inspect-late"):
+        if args:
+            raise ValueError("V2 forest static image QA accepts no caller paths")
+        label = action.rsplit("-",1)[-1]
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/scenic-preview-inspect/{label}")
+
     if action in ("media.forest-v2-source.discover",
                   "media.forest-v2-source.status",
                   "media.forest-v2-source.install"):
