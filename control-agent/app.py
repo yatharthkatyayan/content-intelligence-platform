@@ -258,6 +258,7 @@ MUTATING_ACTIONS = {
     "media.asset-library.organize",
     "media.forest-svg-kit.install",
     "media.forest-static-scene.render",
+    "media.forest-png-source.install",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
@@ -5477,6 +5478,21 @@ def command_to_call(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
         )
+
+    if action in ("media.forest-png-source.discover",
+                  "media.forest-png-source.install",
+                  "media.forest-png-source.status"):
+        if args:
+            raise ValueError("Forest PNG source actions take no user-supplied paths or arguments")
+        suffix = {
+            "media.forest-png-source.discover": "/discover",
+            "media.forest-png-source.install": "/install",
+            "media.forest-png-source.status": "/status",
+        }[action]
+        method = "POST" if action == "media.forest-png-source.install" else "GET"
+        return HttpCall(method,
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-png-v1{suffix}",
+            {} if method=="POST" else None)
 
     if action == "media.forest-static-scene.render":
         if args:
