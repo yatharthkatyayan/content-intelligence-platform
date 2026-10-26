@@ -266,6 +266,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-reference.fit-candidate",
     "media.forest-v2-reference.gold-candidate",
     "media.forest-v2-reference.visual-fit-propose",
+    "media.forest-v2-reference.visual-fit-camera-qa",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
     "media.stickman-comic-v4.render",
@@ -5517,6 +5518,24 @@ def command_to_call(
         suffix = "png" if action.endswith("-png") else "svg"
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
+
+    if action == "media.forest-v2-reference.visual-fit-camera-qa":
+        if args:
+            raise ValueError("Fixed-world scenic camera previews do not accept user paths or pose overrides")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/visual-fit-camera-qa", {})
+
+    if action == "media.forest-v2-reference.visual-fit-camera-replay-verify":
+        if args:
+            raise ValueError("Camera preflight replay accepts no caller data")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/visual-fit-camera-replay-verify")
+
+    if action == "media.forest-v2-reference.inspect-visual-fit-camera":
+        if set(args) != {"label"} or args.get("label") not in {"opening", "near", "middle", "late"}:
+            raise ValueError("Only four fixed camera pose labels are permitted")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/visual-fit-camera-inspect/{args['label']}")
 
     if action == "media.forest-v2-reference.visual-fit-propose":
         if args:
