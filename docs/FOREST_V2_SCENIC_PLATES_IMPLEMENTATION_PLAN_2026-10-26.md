@@ -1,0 +1,114 @@
+# Forest V2 — Coverage-complete scenic plates + transparent object cutouts
+
+**Owner decision:** 2026-10-26  
+**Status:** approved design/next-render implementation plan; NOT implemented, deployed, or rendered yet.  
+**Current baseline:** actual owner-Windows V1 camera-only PNG MP4, `forest-approach-b-png-camera-only-multiplane-windows-v1.mp4`, 1280×720/20 fps/6s, SHA-256 `5e334996a527b21c74b0bda3cda5c382a548f10d57f96a11798e5c6a9b69cd75`, verified [render #7492](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7492), [metadata #7493](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7493), [actual decoded frame QA #7494–#7496](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7494).
+
+## 0. Binding owner's newest design rule
+
+> **Every scenic plate must be complete for the supported camera volume, not merely the starting frame.**  
+> **Use complete scenic coverage plates for environment layers and separate transparent cutouts for discrete objects.**
+
+The original full-frame forest with the white-haired boy is the **frame-0 composite target**. Backing scenery is painted *as whole environment bands*, not extracted as only the visible ridge, treeline, grass island or colored silhouette. In the owner-supplied reference comparison, `sky_sun_clouds.png` already fills the frame; `mountains_hills_far.png` and `forest_treeline_midground.png` retain transparent regions beneath their scene shapes; `ground_meadow.png` has transparent edge holes. For the next **coverage-plate version**, independently reconstruct the far and mid landscape's artwork *downward to a valid continuous base* where they need to cover newly exposed space, with enough horizontal/vertical overscan for the bounded camera volume. Keep natural transparent skyline/treetop contours **above**, but avoid unintended transparent holes **below** environment formations. In addition, make a separately authored **world-horizontal opaque ground underlay**: simply filling a camera-facing mountain/midground plate down to bottom pixels **is not sufficient** to create a 3D traversable terrain surface for downward/oblique drone views.
+
+The owner explicitly approves a **free virtual drone** able to translate in world X/Y/Z and use yaw/pitch/roll as supported by the authored world; natural close-pass perspective enlargement or cropped boy is *not itself a fault*. The V2 milestone is **coverage and spatial integrity**, not endpoint choice or choreography. All world art remains fixed; only the camera moves. No per-layer faux motion, billboard-following, character walk, wind, moving clouds, fade to mask missing artwork or auto-recentering.
+
+This is a reusable engine contract for future illustrated scenes; avoid special-case patchwork solely for the current forest.
+
+## 1. Preserve existing approved work
+
+- Keep all **nine original exact-source PNGs** and the seven true SVG path masters, installed and verified in owner-Windows `generated/images/scene-packs/pastoral-forest/approach-b-png-v1/source-png/`. Do **not** re-download/re-vectorize/regenerate the boy, olive/pine trees, rocks, mid forest, mountains or sky by default.
+- Keep ten original authored world object instances from `media-worker/assets/scene-packs/pastoral-forest/approach-b-v1/metadata/opening-hybrid-layout.json` as the composition baseline. Do not overwrite that V1 source layout.
+- Keep the V2 **static** PNG-versus-SVG alpha registration fix, `stickman-renderer/forest-png-svg-compare-v1.mjs`; do not reopen the resolved source-canvas/alpha-pivot mismatch.
+- Preserve V1 media worker `media-worker/app/forest_approach_b_camera_v1.py`, deployed control action, all original source assets, source SHA, stills and old MP4s. Use **additive versioned** files and a different immutable V2 video name.
+- The existing foreground cutout silhouettes are **good enough for the forward camera** (documented in [the cutout audit](short-production-runs/2026-10-26-forest-existing-cutouts-visual-sufficiency-audit.md)); that does not prove arbitrary side/back views.
+- Historical frame analysis [120-frame audit](short-production-runs/2026-10-26-forest-camera-only-v1-120-frame-visual-qa.md) remains evidence; previous subjective instructions to cap boy size/end at mountain are superseded by the owner's newer free-drone rule.
+
+## 2. Scene-role taxonomy and source-specific changes
+
+| Approved source | V2 role | New authored/validated work |
+| --- | --- | --- |
+| `sky_sun_clouds.png` RGB | `SCENIC_SKY_ENVIRONMENT` | Already complete in opening view. Validate angular coverage for supported yaw/pitch and add style-matched static overscan or cylindrical/sky-dome environment mapping only if a test pose uncovers gaps. |
+| `mountains_hills_far.png` RGBA | `SCENIC_FAR_PLATE` | Keep original mountain ridge top; **extend/paint missing far landscape below the ridge down to coverage base** and left/right margins for tested view volume. Original mountain image remains immutable; derivative plate has own SHA/metadata. Distant terrain may be static upright scenic art, not falsely claimed world-floor geometry. |
+| `forest_treeline_midground.png` RGBA | `SCENIC_MID_PLATE` | Keep top treeline silhouettes and artist-approved colors; **restore illustrated continuation below the bushes/trees** with adequate depth band underpaint and margins. Preserve the separate near trees. Check whether mid-band lower section should be visible or occluded by real terrain from oblique camera poses. |
+| `ground_meadow.png` RGBA | `TERRAIN_DETAIL_OVERLAY` | Preserve original painted grass/path as fixed source decal, **not** the only solid ground. Do not force its transparent decorative silhouette to be opaque. |
+| **New, style-matched, source-derived/reviewed asset** | `OPAQUE_TERRAIN_UNDERLAY` | Complete, opaque, physically world-horizontal terrain texture/mesh under the meadow overlay, with sufficient XYZ extent/UV coverage for supported drone poses; no arbitrary flat-green paint, screen-space stretching or sky showing below the ground. Include provenance and reconstructed-region flags. |
+| `character_white_hair_walking.png` RGBA | `OBJECT_CUTOUT` | Reuse frozen 2D character; author shoe/foot source-pixel grounding anchors and test across views; closeups permitted. |
+| `tree_olive_hero.png`, `tree_pine_hero.png` RGBA | `OBJECT_CUTOUT` | Reuse in all authored instances; add root/ground-contact anchors, ensure genuine transparent gaps and no card halo. New static side/back illustrations only when coverage QA proves necessary. |
+| `rocks_leaves_left.png`, `rocks_shrubs_right.png` RGBA | `OBJECT_CUTOUT` | Reuse and add rock-floor contact anchors; preserve natural silhouette alpha and correct depth occlusion. |
+
+**Important nuance:** A `SCENIC_FAR_PLATE` or `SCENIC_MID_PLATE` should have deliberate see-through space **above** its skyline/treetop and complete paint coverage for its required lower region. Filling every plane with one opaque rectangular frame would occlude legitimate geometry and parallax. The stack must create depth **and** cover every reachable ray, with true terrain where the camera can look down.
+
+## 3. Scene-pack and asset-authoring deliverables (additive)
+
+Planned paths, with *source binaries generated only as new verified assets and saved by the owner's Windows worker / curated image source folder*:
+
+1. **New:** `media-worker/assets/scene-packs/pastoral-forest/approach-b-v2/metadata/scenic-coverage-world.json`
+   - immutable reference composition and lens,
+   - asset `id/role/sourceId/sourceSha256/derivedSha256/provenance/alphaPolicy`,
+   - extended scenic-plate masks and UVs, physical XYZ/world transform/normal/mesh,
+   - visible skyline, **required lower coverage and overscan**, near/mid/far occlusion order,
+   - discrete object source-pixel contact pivots and stationary instance positions,
+   - bounded `supportedCameraVolume` (not a mandate to use a particular flight trajectory),
+   - `validation/approved` flags and explicit gaps or unpainted views.
+2. **New:** `media-worker/assets/scene-packs/pastoral-forest/approach-b-v2/metadata/derived-assets-manifest.json` — records original SHA and **each new completed far/mid plate + terrain underlay** SHA, original vs extended pixel regions, creator/source and review state. No silent inpainting of originals.
+3. **Derived visual assets:** versioned files under owner Windows `generated/images/scene-packs/pastoral-forest/approach-b-v2/derived/`, for example `mountains_far_complete_v2.png`, `forest_mid_complete_v2.png`, `terrain_underlay_complete_v2.png`. The **approved original** nine PNGs remain intact. New binary assets are not claimed to exist until rendered/inspected; this document only defines them.
+4. Build **from current original 1672×941 image**, using layer-aligned artwork rather than naive "replace transparent with green": lock composite start pose and preserve illustrated contour, overlap and perspective. Produce visible side-by-side reference and composite-difference diagnostics before V2 MP4.
+5. Each scenic plate should contain intentional underpaint behind visible foreground shapes and deliberately extend to bottom and sides of its **required supported-view footprint**. Non-covered regions outside tested range must be identified in metadata and not silently passed as full free-flight support.
+
+## 4. Renderer/validation implementation sequence (versioned)
+
+### Phase A — finished scenic source art and reference composite
+
+- Implement general scene roles/loaders; load approved sprites unchanged and new versioned scenic plates.
+- Build completed far plate, mid plate, continuous textured ground underlay, preserve original meadow as detail overlay.
+- Calibrate contacts and top/bottom overlap to match opening art; no unintended double-art, ghost trees or horizon mismatch.
+- **Acceptance:** reference-like opening still with no terrain-sky holes; temporarily hide foreground objects and see independent complete far/mid landscape, without alpha gaps in required lower image regions; full source SHA/derived provenance inspection.
+- **Files:** new V2 scene pack and assets above, plus new `media-worker/app/forest_scenic_coverage_v2.py` for reusable load/geometry operations and tests `media-worker/tests/test_forest_scenic_coverage_v2.py`.
+
+### Phase B — correct fixed-world renderer
+
+- Keep one perspective camera transform for all world elements, with translation XYZ and yaw/pitch/roll supported. No re-centering of objects, plane auto-facing or per-depth manual speed.
+- Render true horizontal terrain + original meadow decal and upright/mesh scenic planes at their own real depths using correct **per-pixel visibility/depth**, so trees/roots/ground are occluded correctly from novel views.
+- Fix V1 `_composite_quad()`: if a quad intersects the camera near plane, clip/project visible polygon **rather than dropping its whole artwork**. Address antialiased/transparent edges, texture filtering and black fringes with premultiplied-safe source handling.
+- Treat the camera's full frustum and scene extents as actual supported-view geometry; a blue sky pixel where ground should appear is a failure, while legitimate sky above the horizon and large near-camera object size are valid.
+- **Files:** new `media-worker/app/forest_approach_b_camera_v2.py`, new `media-worker/tests/test_forest_approach_b_camera_v2.py`; extract reusable geometry helpers if appropriate instead of copying the entire V1 module. Leave V1 unchanged.
+
+### Phase C — camera-volume QA before MP4
+
+- Define a **bounded** but useful first V2 `supportedCameraVolume` in the new scene manifest. The owner does **not** need to choose a film destination now. Sample forward/back +X/-X +Y/-Y, slight roll, look-down/up and sideward orbits inside the authored coverage set.
+- For every reference/sample pose: measure unintended zero-alpha/sky-under-ground pixels, scene/terrain seams, new unpainted edge exposure, side-card visibility limits, depth mis-ordering, grounded contact shifts, source resolution/aliasing, near-plane invalid geometry; record exactly **where and which plate** needs additional artwork.
+- Require reference still and sampled poses to be rendered/inspected on the owner's Windows media worker before video, with a persisted JSON coverage report and immutable diagnostic PNGs. Avoid false claims of full 360° camera freedom from a single flat source; enlarge supported volume by additional static artwork when tests identify a gap.
+- **Files:** new `media-worker/app/forest_approach_b_camera_v2_validation.py`, `media-worker/tests/test_forest_approach_b_camera_v2_validation.py`; versioned read-only/controlled diagnostics routes only when implemented; update `media-worker/app/application.py`, `control-agent/app.py`, `docs/PLATFORM_CAPABILITIES.md` only with real routes.
+
+### Phase D — first V2 video and acceptance
+
+- Reuse the **proven** GitHub issue-backed Windows control-agent guarded deployment + exact deployed SHA check, then an immutable `generated/videos/forest-approach-b-png-drone-scenic-plates-windows-v2.mp4`; **never use assistant-local video files as final delivery**.
+- Use one chosen **diagnostic traversal** through already validated coverage for first V2, without imposing a cinematic destination or cap on close-up boy/trees. Determine duration/codec/FPS after geometry preflight; 24/30fps is optional polish and should not obscure acceptance.
+- Independent host `review.metadata`/FFprobe/full SHA, dense decoded view checks for first frame, far/mid separation, near passes, low/high/side looks and terminal frame. All ten original object world transforms and new scenic geometry remain constant across time.
+- Preserve user-generated sources and previous output; `artisticApproved=false` until the user has seen and accepted the result.
+- **Files:** new V2 renderer and tests, new bounded no-path-override media route/control action (register only when real), new `docs/short-production-runs/2026-10-26-forest-approach-b-v2-scenic-plates-run.md` for exact results.
+
+## 5. V2 stop/go checks — no false completion
+
+- [ ] Opening full illustration matches approved reference in intentional silhouettes/positions.
+- [ ] Sky complete for supported camera angles; far/mid scenic plates **painted down to needed coverage base** plus safe overscan.
+- [ ] Opaque world-ground underlay prevents blue sky under meadow from all tested poses, with original grass/path detail preserved.
+- [ ] Far/mid backing imagery exists when trees/hero/rock foreground is hidden or moves offscreen, with no blank lower portions.
+- [ ] Correctly grounded feet/roots/rocks and perspective-accurate per-pixel visibility; all props unchanged.
+- [ ] Near-plane intersections are safely clipped; no whole-quad pop, rectangular boundary, alpha halo or disocclusion blank.
+- [ ] Bounded free-drone multi-view QA and coverage report pass, including side/vertical changes; unsupported views are disclosed.
+- [ ] No requirement to shrink close-up hero, move props, choose final story destination or regenerate good sprites.
+- [ ] Actual immutable Windows-only V2 film after implementation, exact deployed SHA, host metadata/SHA and frame readbacks; V1 remains available for comparison.
+
+## 6. Project references
+
+- [Canonical owner-approved multilayer direction](MULTILAYER_DEPTH_VIDEO_DIRECTION.md)
+- [How Disney's independent painted layers map to free-drone scene building](DRONE_MULTIPLANE_CUTOUT_CONSTRUCTION_FROM_OPENING_FRAME_2026-10-26.md)
+- [Current forest cutouts confirmed reusable](short-production-runs/2026-10-26-forest-existing-cutouts-visual-sufficiency-audit.md)
+- [V1 full 120-frame audit](short-production-runs/2026-10-26-forest-camera-only-v1-120-frame-visual-qa.md)
+- [Existing Windows original sources, stills and first camera-video receipt](short-production-runs/2026-10-26-forest-approach-b-png-vs-svg-cutouts.md)
+- [Reference camera/ground contact design](REFERENCE_CAMERA_AND_DEPTH_CALIBRATION.md)
+- [Existing V1 worker source](../media-worker/app/forest_approach_b_camera_v1.py)
+
+**This is an implementation plan and approved scenic plate requirement, NOT evidence that V2 artwork or MP4 now exists.**
