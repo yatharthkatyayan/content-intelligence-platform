@@ -255,6 +255,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-depth-travel.cartoon-forest-word-camera-r6.render",
     "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r7.render",
     "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r8.render",
+    "media.multiplane-depth-travel.forest-approach-b-camera-v1.render",
     "media.asset-library.organize",
     "media.forest-svg-kit.install",
     "media.forest-static-scene.render",
@@ -5571,6 +5572,15 @@ def command_to_call(
         if args:
             raise ValueError("Asset library catalog accepts no caller paths/arguments")
         return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/asset-library/catalog")
+
+    if action == "media.multiplane-depth-travel.forest-approach-b-camera-v1.render":
+        if args:
+            raise ValueError("Forest Approach B camera-only v1 accepts no paths or animation overrides")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-depth-travel/forest-approach-b-camera-v1/render",
+            {},
+        )
 
     if action == "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r8.render":
         if args:
