@@ -1,5 +1,6 @@
 """Forest PNG catalog source-hash ingestion must be safe and deterministic."""
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,13 +20,37 @@ class ForestPngSourcesTests(unittest.TestCase):
 
     def test_discover_missing_sources_fails_without_writing_anything(self):
         with tempfile.TemporaryDirectory() as d:
-            with patch.object(kit,"DOWNLOADS",Path(d)/"downloads"):
-                data=kit.scan_downloads()
-                self.assertEqual(data["status"],"INCOMPLETE")
-                self.assertEqual(data["matchedCount"],0)
-                with self.assertRaises(ValueError):
-                    kit.install(Path(d))
-                self.assertFalse((Path(d)/"images").exists())
+            with patch.dict(os.environ, {"MEDIA_ROOT":d}):
+                with patch.object(kit,"DOWNLOADS",Path(d)/"downloads"):
+                    data=kit.scan_downloads()
+                    self.assertEqual(data["status"],"INCOMPLETE")
+                    self.assertEqual(data["matchedCount"],0)
+                    with self.assertRaises(ValueError):
+                        kit.install(Path(d))
+                    self.assertFalse((Path(d)/"images").exists())
+
+    def test_source_searches_existing_mounted_generated_images_first(self):
+        with tempfile.TemporaryDirectory() as d:
+            generated=Path(d)/"images"
+            generated.mkdir()
+            image=Image.new("RGBA",(11,9),(15,22,150,255))
+            src=generated/"ChatGPT Image renamed.png"
+            image.save(src,compress_level=3)
+            expected={
+                "name":"source_test.png","bytes":src.stat().st_size,
+                "sha256":kit.digest_file(src),
+                "width":11,"height":9,"mode":"RGBA",
+                "pixelSha256":kit.pixel_sha(src,"RGBA",(11,9))
+            }
+            with patch.dict(os.environ,{"MEDIA_ROOT":d}):
+                with patch.object(kit,"DOWNLOADS",Path(d)/"not-downloads"):
+                    with patch.object(kit,"manifest_items",return_value=[expected]):
+                        result=kit.scan_downloads()
+                        self.assertEqual(result["status"],"READY")
+                        self.assertTrue(result["generatedImagesMountPresent"])
+                        self.assertEqual(result["matchedCount"],1)
+                        self.assertEqual(result["matchedAssets"][0]["sourceLocation"],"generated/images")
+                        self.assertEqual(result["matchedAssets"][0]["detectedBy"],"EXACT_BYTES")
 
     def test_lossless_png_reencoding_uses_pixel_identity(self):
         with tempfile.TemporaryDirectory() as d:
