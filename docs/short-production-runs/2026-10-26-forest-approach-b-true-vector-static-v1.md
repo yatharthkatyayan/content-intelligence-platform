@@ -1,0 +1,35 @@
+# 2026-10-26 — Forest Approach B: first genuine SVG asset kit and static reference-view composition
+
+## Owner decision / scope
+Owner downloaded seven transparent illustrated PNG cutouts and requested continuation to the **next milestone** of the universal 2.5D scene-building system. This stage is **NOT a video render**. Current priority is scene composition and reusable native-resolution-independent props *before* camera choreography. Keep user-approved Approach B hybrid grouping. Use existing downloaded/generated artwork without inventing independent motion; future environments, camera paths, and scene transition points will be authored per shot. Approved `docs/SCENE_COMPOSITION_AND_ASSET_LOD.md` and `docs/REFERENCE_CAMERA_AND_DEPTH_CALIBRATION.md` remain the canonical design.
+
+## Completed source artifacts (delivered through chat, not yet present in GitHub repo or Windows worker)
+- Package named **`forest-approach-b-true-svg-scene-kit-v1.zip`** generated in the current chat. Archive SHA256 **`7d7ee4a1b67bfe2e2096e5db82d6188631271f1a069cb85f405b282a76cb82a6`**, size **11,278,323 bytes**, **31 entries**, full ZIP integrity test passed.
+- Seven true, editable, stand-alone **SVG vector** cutouts, with paths, geometric contours, fills, viewBox and transparent external areas. **No `<image>` raster elements, no embedded/base64 PNGs**. They are algorithmically vectorized redraws of user-downloaded transparent AI PNG art (not the original authoring vectors, and details are intentionally simplified, not pixel-identical).
+  - `svg/tree_olive_hero.svg`
+  - `svg/tree_pine_hero.svg`
+  - `svg/character_white_hair_walking.svg`
+  - `svg/rocks_leaves_left.svg`
+  - `svg/rocks_shrubs_right.svg`
+  - `svg/forest_treeline_midground.svg` (one coherent grouped vegetation region)
+  - `svg/mountains_hills_far.svg` (one far grouped landscape)
+- Original seven transparent PNGs preserved in `source-png/`, source/reference PNG preserved in `reference/`. `metadata/asset-manifest.json` maps stable IDs, original hashes, native SVG dimensions, path counts and SVG hashes. `tools/vectorize.py` creates genuine SVG path layers by color-region segmentation (OpenCV) without containing bitmap data; `tools/compose_scene.py` and `tools/preview.py` reproduce first-frame and two small perspective static checks. `tools/validate_kit.py` validates pure SVG XML geometry, transparency, native boy leg-gap, asset provenance and exact inverse projection.
+- `preview/opening-reference-view.svg` is one fully **self-contained** editable SVG composed from real cutout paths, not linked or embedded bitmaps. `preview/opening-reference-view.png` is its inspection-only raster preview. `preview/reference-vs-opening-comparison.png` puts original source alongside the first composition. `preview/parallax-slight-strafe.svg` and `preview/parallax-deeper-shift.svg` (plus PNG inspections) show different **static camera sample positions** using exactly the same locked world props; these are **not** a locally rendered video. `preview/vector-cutout-contact-sheet.png` displays all seven transparent vector cutouts.
+- 10 independent placements (reuse of seven master SVG assets) with a consistent starting camera: **1672 × 941** reference-view composition, **55° horizontal FOV**, yaw/pitch/roll zero, camera (0,0,0), perspective focal `fx=(1672/2)/tan(55°/2)`. Planned semantic Z placements: 2.6/2.7 foreground rocks; 3.4 left olive and 3.75 right pine; 5.1 walking boy; 8.8 mid pine; 10.5/11 olive mid trees; 17 grouped forest; 38 grouped hills. Pixel-space target boxes inverse-project to immutable world XYZ and dimensions, with numerical reprojection error below `1e-9` px. **These are chosen stylized depths, not claimed measurable truth from a single PNG**.
+- Boy vector mask retains a physically transparent area between separated opaque lower-leg runs (see `metadata/validation.json`). **This does not prove the camera can pass at speed or that the entire viewport remains legible**; later camera-route and sprite close-up tests required.
+- Visual QA: draft first frame approximates (not pixel-matches) the pastel scene; the supplied PNG artworks were themselves redraws, and grouped landscapes combine several mountains/trees. The foreground floor in static previews is a provisional, illustration-style **background surface** and will need real world-horizontal terrain geometry before a flight can appear physically coherent. Background sky is a single reference-style static environmental plate; sun/cloud shapes are **not** independent fly-past props. Owner still needs to review and approve the scene.
+
+## Windows media-worker state and required following handoff
+Read-only `media.asset-library.catalog` via live Windows [control issue #7389](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7389) returned HTTP200 with **14 currently registered assets** (seven Gothic cathedral scene layers and seven chrome word assets). **None of the new forest SVG assets is currently registered.** The user downloading images in a browser does not automatically make them visible to the worker's existing asset catalog. No importer, deployment or Windows output was claimed or triggered.
+
+When owner approves this static composition, bring the provided chat ZIP (or its extracted `svg/` and manifests) onto the Windows machine under a durable scene pack folder such as `generated/images/scene-packs/pastoral-forest/approach-b-v1/`; preserve the seven downloaded PNGs for provenance and original resolution. This path is a **suggested target, NOT verified as currently existing**. Build an allowlisted, path-safe opt-in scene-pack loader/catalog registration and SVG rasterization at desired projection resolution (or vector-capable renderer) before modifying the media-worker. Render MP4 only on the Windows local worker once explicitly requested. **Never substitute ChatGPT-local video.**
+
+## Acceptance gates before camera flight
+1. Owner visually approves opening composite against the exact screenshot and requested focal subject layout.
+2. Each asset's source/viewBox/alpha/pivots and shadow/terrain contacts are validated.
+3. Exact initial camera projection of staggered quads is reproduced by one shared transform.
+4. Camera may choose passage/gate/next-scene boundary intentionally; when planned, test the real entire viewport across the approach and maximum source detail / near pass and vertical terrain geometry. Don't rely on a single alpha center pixel.
+5. Once composition accepted, implement scene-pack import then Windows-worker static scene inspection; only after that author the moving camera and produce immutable Windows MP4.
+
+## Source history
+Previous worker visual-output r8 is technically valid but not creative-approved, as recorded in `docs/short-production-runs/2026-10-26-cartoon-forest-r8-reframed-run.md`. This kit does not overwrite it. The approved numbered-word camera remains the renderer movement reference but no camera video is part of this first-composition stage.
