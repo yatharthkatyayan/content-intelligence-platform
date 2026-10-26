@@ -50,4 +50,5 @@ app.include_router(forest_approach_b_camera_v1_router)
 app.include_router(forest_v2_scenic_assets_router)
 app.include_router(forest_v2_scene_preview_router)
 app.include_router(forest_v2_reference_alignment_router)
+app.include_router(forest_v2_source_faithful_gold_router)
 
