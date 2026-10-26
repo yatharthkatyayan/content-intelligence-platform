@@ -30,11 +30,14 @@ from .forest_v2_scenic_assets import RELATIVE as GENERATED_ASSETS
 from .forest_v2_scene_builder import GROUND_NAME
 from .forest_v2_scene_preview import Scene
 
+from . import forest_v2_reference_hero_tree as hero_tree
+from .forest_v2_source_faithful_gold import _world_from_source_box
+
 router = APIRouter()
-REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/frame-zero-layer-lock-v2")
+REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/frame-zero-layer-lock-v3")
 CAMERA = v1.Camera(0.0, 0.0, 0.0)
 GROUND_Z = 14.0
-SCHEMA = "FOREST_V2_FIXED_INITIAL_XY_LAYER_PROGRESS_V2"
+SCHEMA = "FOREST_V2_FIXED_INITIAL_XY_LAYER_PROGRESS_V3"
 # Painter-style assembly at the reference camera only, without pretending to
 # have verified any other viewpoint. Stage numbers are locked, never reordered.
 STEPS = (
@@ -124,7 +127,7 @@ def _shift_at_camera_zero(p: v1.Prop, dx_px: float, dy_px: float) -> v1.Prop:
                    p.width,p.height,p.rgba)
 
 
-def _stage_image(scene: Scene, index: int):
+def _stage_image(scene: Scene, index: int, root: Path | None = None):
     label, id = STEPS[index]
     if id == "sky":
         # Original approved sky source, as a camera-facing XY plane.
@@ -137,6 +140,20 @@ def _stage_image(scene: Scene, index: int):
         if p.id == id:
             if id == "mountain_group":
                 return _shift_at_camera_zero(p, -85.0, 15.0)
+            if id == "olive_left_frame":
+                if root is None:
+                    raise ValueError("Owner original reference cutout root is mandatory")
+                folder = root / hero_tree.DEST
+                meta = json.loads((folder / hero_tree.META_NAME).read_text("utf8"))
+                cut = folder / hero_tree.ART_NAME
+                if (meta["sourceReferencePixelSHA256"] != REF_PIXEL_SHA
+                        or meta["cutoutId"] != id
+                        or meta["z"] != p.z
+                        or file_sha(cut) != meta["imageSHA256"]):
+                    raise ValueError("Exact original front tree art not installed or fingerprint changed")
+                with Image.open(cut) as image:
+                    art = image.convert("RGBA")
+                return _world_from_source_box(id, p.z, meta["sourceRegionPx"], art)
             return p
     raise ValueError("Missing required original illustrated cutout " + id)
 
@@ -146,6 +163,8 @@ def _layer_sha(root: Path, prop: v1.Prop) -> str:
         return file_sha(root / "images/scene-packs/pastoral-forest/approach-b-png-v1/source-png/sky_sun_clouds.png")
     if prop.id == "ground_underlay_xy":
         return file_sha(root / GENERATED_ASSETS / GROUND_NAME)
+    if prop.id == "olive_left_frame":
+        return file_sha(root / hero_tree.DEST / hero_tree.ART_NAME)
     if prop.id == "meadow_path_xy":
         return file_sha(root / "images/scene-packs/pastoral-forest/approach-b-png-v1/source-png/ground_meadow.png")
     if prop.id.startswith("olive_") and prop.id.endswith("_mid"):
@@ -167,12 +186,12 @@ def _projected_box(p: v1.Prop):
             round(max(xs), 3), round(max(ys), 3)]
 
 
-def _compose(scene: Scene, through: int):
+def _compose(scene: Scene, through: int, root: Path):
     canvas = Image.new("RGBA", REF_SIZE, (0, 0, 0, 0))
     layers = []
     for i in range(through + 1):
         name, _ = STEPS[i]
-        p = _stage_image(scene, i)
+        p = _stage_image(scene, i, root)
         if p.z <= 0:
             raise ValueError("XY card must be in front of camera")
         v1._composite_quad(canvas, p.rgba, v1._vertical(p), CAMERA, REF_SIZE)
@@ -219,12 +238,12 @@ def next_layer(root: Path) -> dict:
                 "relativeFolder": str(REL).replace("\\", "/"),
                 "approved": False, "videoRendered": False}
     previous = _load_verified_previous(folder, pending)
-    image, layers = _compose(scene, pending)
+    image, layers = _compose(scene, pending, root)
     index = pending
     png_name, meta_name = _names(index)
     raw = _png(image)
     _immutable(folder/png_name, raw)
-    last = _stage_image(scene,index)
+    last = _stage_image(scene,index, root)
     details = {
         "schema": SCHEMA, "step": index, "stepLabel": STEPS[index][0],
         "sourceCutout": last.id, "sourceSHA256": _layer_sha(root,last),
@@ -307,7 +326,7 @@ def verify(root:Path)->dict:
         info=json.loads((folder/meta_name).read_text("utf8"))
         if info["previousFrameSHA256"] != (m["frameSHA256"] if m else None):
             raise ValueError("Incremental record linked to wrong previous image")
-        raw=_png(_compose(scene,i)[0])
+        raw=_png(_compose(scene,i,root)[0])
         if hashlib.sha256(raw).hexdigest()!=info["frameSHA256"]:
             raise ValueError("Incremental composition differs on reproducible replay")
         count+=1
