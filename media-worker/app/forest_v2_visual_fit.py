@@ -67,7 +67,7 @@ def _gold_scene(root: Path) -> v2.Scene:
                 raise ValueError("Golden tree source cutout checksum changed")
             with Image.open(asset) as src:
                 rgba = src.convert("RGBA")
-        objects.append(v1.Prop(old.id, old.asset, float(p["z"]), float(p["x"]), float(p["y"]),
+        objects.append(v1.Prop(old.id, p["sourceAsset"], float(p["z"]), float(p["x"]), float(p["y"]),
                                float(p["width"]), float(p["height"]), rgba))
     return replace(scene, objects=tuple(objects))
 
@@ -162,7 +162,7 @@ def propose(root: Path) -> dict:
         "referencePixelSHA256": REF_PIXEL_SHA,
         "goldParentManifestSHA256": GOLD_MANIFEST_SHA,
         "goldParentOpeningSHA256": hashlib.sha256(baseline_png).hexdigest(),
-        "camera": {"hfov": 55, "pose": [0, 0, 0], "yawPitchRoll": [0, 0, 0]},
+        "camera": json.loads((root / gold.ASSET_FOLDER / "gold-reference-candidate-depth-world-v1.json").read_text("utf8"))["camera"],
         "objective": "Similar overall composition; no RGB MAE or pixel-perfect approval gate",
         "candidateCount": len(candidates),
         "candidates": candidates,
@@ -218,9 +218,9 @@ def inspect(root: Path, name: str) -> dict:
         raise ValueError("Candidate side-by-side art changed")
     with Image.open(path) as im:
         sample = im.convert("RGB")
-        sample.thumbnail((960, 320), Image.Resampling.LANCZOS)
+        sample.thumbnail((720, 220), Image.Resampling.LANCZOS)
         out = io.BytesIO()
-        sample.save(out, format="JPEG", quality=52, optimize=True)
+        sample.save(out, format="JPEG", quality=47, optimize=True)
     return {"status": "READY", "variant": name,
             "sourceComparisonSHA256": data["sideBySideSHA256"],
             "originalOpeningSHA256": record["goldParentOpeningSHA256"],
