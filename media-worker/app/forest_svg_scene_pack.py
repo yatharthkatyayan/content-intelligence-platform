@@ -59,8 +59,20 @@ def _verify_svg(data: bytes, label: str) -> None:
         raise ValueError("Missing vector paths: " + label)
 
 
+def _canonical_text_bytes(path: Path) -> bytes:
+    """Restore GitHub LF bytes after a Windows git core.autocrlf checkout.
+
+    Hashes are checked against the ORIGINAL exact LF-authored SVGs. We do not
+    accept arbitrary content edits; normalizing CRLF is the only concession.
+    """
+    raw = path.read_bytes()
+    if b"\r" in raw.replace(b"\r\n", b""):
+        raise ValueError("Unexpected standalone CR byte in source " + path.name)
+    return raw.replace(b"\r\n", b"\n")
+
+
 def _loaded_pack() -> tuple[list[tuple[str, bytes, str]], dict, dict]:
-    manifest_data = (BUNDLED / "metadata/asset-manifest.json").read_bytes()
+    manifest_data = _canonical_text_bytes(BUNDLED / "metadata/asset-manifest.json")
     metadata = json.loads(manifest_data)
     if metadata.get("schema") != "forest-svg-kit-v1":
         raise ValueError("Wrong forest vector manifest")
@@ -77,7 +89,7 @@ def _loaded_pack() -> tuple[list[tuple[str, bytes, str]], dict, dict]:
         if name not in SVG_FILES or name in found:
             raise ValueError("Unknown/duplicate forest SVG: " + str(rel))
         found.add(name)
-        b = (BUNDLED / "svg" / name).read_bytes()
+        b = _canonical_text_bytes(BUNDLED / "svg" / name)
         _verify_svg(b, name)
         sha = e.get("svgSha256")
         if digest(b) != sha or len(b) != e.get("svgBytes"):
@@ -87,11 +99,11 @@ def _loaded_pack() -> tuple[list[tuple[str, bytes, str]], dict, dict]:
         raise ValueError("Incomplete forest SVG atlas")
     files.append(("metadata/asset-manifest.json", manifest_data, digest(manifest_data)))
     for name in ("opening-hybrid-layout.json", "validation.json"):
-        data = (BUNDLED / "metadata" / name).read_bytes()
+        data = _canonical_text_bytes(BUNDLED / "metadata" / name)
         json.loads(data)
         files.append(("metadata/" + name, data, digest(data)))
     # A copy of the authored source notes; do not copy PNGs or invent pixels.
-    readme = (BUNDLED / "README.md").read_bytes()
+    readme = _canonical_text_bytes(BUNDLED / "README.md")
     files.append(("README.md", readme, digest(readme)))
     layout = json.loads((BUNDLED / "metadata/opening-hybrid-layout.json").read_text("utf-8"))
     if not layout.get("propsImmutable") or layout.get("worldPropCount") != 10:
