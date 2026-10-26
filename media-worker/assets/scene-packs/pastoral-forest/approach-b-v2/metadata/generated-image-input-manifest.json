@@ -1,0 +1,49 @@
+{
+  "schema": "FOREST_APPROACH_B_V2_GENERATED_IMAGE_INPUTS_V1",
+  "ownerApproval": "DOWNLOADED_IMAGES_2026_10_26",
+  "sceneId": "pastoral-forest-approach-b-v2",
+  "sourcePolicy": "ADDITIVE_PIXEL_EXACT_DO_NOT_OVERWRITE_V1",
+  "sourceRoots": [
+    "MEDIA_ROOT/images",
+    "FOREST_SOURCE_DOWNLOADS"
+  ],
+  "referenceSize": [
+    1672,
+    941
+  ],
+  "items": [
+    {
+      "name": "mountains_far_complete_v2.png",
+      "label": "far-scenic-plate",
+      "expectedBytes": 1179020,
+      "mode": "RGBA",
+      "width": 1672,
+      "height": 941,
+      "fileSHA256": "34596dffb4282b9905025b61a706b91da59e3bac3f5be3922cd0cdf4d147eb94",
+      "pixelSHA256": "6d7ebe61a0ba1d5645f5f1d376f1ff5cb2f008b4c1c36d76f8a1fb8c98776e73",
+      "generationSource": "wide_landscape_cartoon_vector_illustration_backg_1_batch_1.png"
+    },
+    {
+      "name": "forest_mid_complete_v2.png",
+      "label": "mid-scenic-plate",
+      "expectedBytes": 1247814,
+      "mode": "RGBA",
+      "width": 1672,
+      "height": 941,
+      "fileSHA256": "5c6ae7ee4229e588829b4f2a6d10966e0c6ade5a73139419930c61ee806445bc",
+      "pixelSHA256": "d2aa2036a2418b63c29216beb69c2f89f4fbbf00472a04eb6f48949ca8d244da",
+      "generationSource": "wide_horizontal_cartoon_vector_illustration_backg_2_batch_2.png"
+    },
+    {
+      "name": "terrain_underlay_complete_v2.png",
+      "label": "opaque-terrain-texture",
+      "expectedBytes": 1651266,
+      "mode": "RGB",
+      "width": 1672,
+      "height": 941,
+      "fileSHA256": "a77d041284c553ebfba0f62b9b99a8499ed9521798ec6975d7c3521022635354",
+      "pixelSHA256": "175d64c8bceb91aee98c45091b48fc050a02146c1ad50cfe196c5c67cb924f3db3",
+      "generationSource": "wide_horizontal_cinematic_flat_cartoon_vector_st_3_batch_3.png"
+    }
+  ]
+}
