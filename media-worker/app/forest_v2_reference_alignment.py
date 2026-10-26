@@ -1,0 +1,322 @@
+"""Owner-Windows first-frame reference/silhouette QA and immutable depth snapshot.
+
+No synthetic reference, remote download or silent approval. Pins the user's original
+full-frame forest image to exact bytes/pixels. Placement suggestions are diagnostics,
+NOT silent mutations to the approved V1 ten-cutout layout or previous videos.
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+
+import numpy as np
+from fastapi import APIRouter, HTTPException
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+from . import forest_approach_b_camera_v1 as v1
+from . import forest_v2_scene_preview as v2
+from .forest_v2_scene_builder import OUTPUT_REL
+from .forest_png_scene_assets import DOWNLOADS
+
+router = APIRouter()
+REF_SIZE = (1672, 941)
+REF_PIXEL_SHA = "63289a75e07b232627ebb2f85ca2185caa70228365c32cb9751c7f6df7cda908"
+REF_FILE_SHA = "daff5382251dbcc9cba264ab36b1ffbcc42fc2044d6879b5a887f37a0b4f14da"
+REF_LABEL = "Pastoral Walk Through Rolling Hills(4).png"
+OUTPUT_RELATIVE = Path("images/scene-packs/pastoral-forest/approach-b-v2/reference-calibration")
+SCHEMA = "FOREST_REFERENCE_SILHOUETTE_CALIBRATION_V1"
+MAX_FILES = 6000
+MAX_REFERENCE_BYTES = 12000000
+
+
+def file_sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1048576), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def pixel_sha(image: Image.Image) -> str:
+    return hashlib.sha256(image.convert("RGBA").tobytes()).hexdigest()
+
+
+def locate_reference(root: Path) -> tuple[dict, Path | None]:
+    """Allowlisted owner mounts; only exact 1672x941 original content qualifies."""
+    root = root.resolve()
+    locations = ((root / "images", "generated/images", False),
+                 (DOWNLOADS, "Downloads", True))
+    checked = 0
+    candidates = []
+    for base, label, deep in locations:
+        if not base.is_dir():
+            continue
+        files = base.rglob("*") if deep else base.iterdir()
+        for p in files:
+            checked += 1
+            if checked > MAX_FILES:
+                return ({"status": "SCAN_LIMIT", "scanned": MAX_FILES,
+                         "referenceLocated": False}, None)
+            if (not p.is_file() or p.is_symlink()
+                    or p.suffix.lower() not in (".png", ".webp")
+                    or (deep and len(p.relative_to(base).parts) > 4)):
+                continue
+            try:
+                size = p.stat().st_size
+                if not 15000 <= size <= MAX_REFERENCE_BYTES:
+                    continue
+                with Image.open(p) as im:
+                    if im.size != REF_SIZE:
+                        continue
+                    original = pixel_sha(im) == REF_PIXEL_SHA
+                    if original:
+                        return ({"status": "READY", "referenceLocated": True,
+                                 "referenceIdentity": "EXACT_ORIGINAL_PIXELS",
+                                 "referencePixelSHA256": REF_PIXEL_SHA,
+                                 "referenceFileSHA256": file_sha(p),
+                                 "sourceLocation": label, "scanned": checked,
+                                 "filename": p.name}, p)
+                    if "pastoral" in p.stem.lower() or "rolling" in p.stem.lower():
+                        candidates.append({"filename": p.name, "location": label,
+                                           "sha256": file_sha(p), "pixelSha256": pixel_sha(im)})
+            except (OSError, ValueError):
+                continue
+    return ({"status": "MISSING_EXACT_REFERENCE", "referenceLocated": False,
+             "expectedFileSHA256": REF_FILE_SHA, "expectedPixelSHA256": REF_PIXEL_SHA,
+             "expectedDimensions": list(REF_SIZE),
+             "scanned": min(checked, MAX_FILES),
+             "similarNamesUnverified": candidates[:8],
+             "requiredAction": "Place the exact approved original complete illustration in the already mounted Windows generated/images root; do not substitute a scenic cutout."}, None)
+
+
+def _alpha_mask(image: Image.Image) -> np.ndarray:
+    return np.asarray(image.getchannel("A")) >= 96
+
+
+def _boundary(mask: np.ndarray) -> np.ndarray:
+    """One-pixel interior alpha silhouette; never the bounding rectangle."""
+    inner = mask.copy()
+    inner[1:, :] &= mask[:-1, :]
+    inner[:-1, :] &= mask[1:, :]
+    inner[:, 1:] &= mask[:, :-1]
+    inner[:, :-1] &= mask[:, 1:]
+    return mask & ~inner
+
+
+def _reference_ink_edges(image: Image.Image) -> np.ndarray:
+    """High-contrast reference-color edges, not a fabricated per-object mask."""
+    rgb = np.asarray(image.convert("RGB"), dtype=np.int16)
+    edge = np.zeros(rgb.shape[:2], dtype=bool)
+    edge[:, 1:-1] |= np.max(np.abs(rgb[:, 2:] - rgb[:, :-2]), axis=2) >= 62
+    edge[1:-1, :] |= np.max(np.abs(rgb[2:, :] - rgb[:-2, :]), axis=2) >= 62
+    return np.asarray(Image.fromarray((edge * 255).astype("uint8")).filter(
+        ImageFilter.MaxFilter(5))) > 0
+
+
+def _bbox(mask: np.ndarray) -> list[int] | None:
+    y, x = np.where(mask)
+    if not len(x):
+        return None
+    return [int(x.min()), int(y.min()), int(x.max() + 1), int(y.max() + 1)]
+
+
+def _score_shift(edge: np.ndarray, ref_edges: np.ndarray, dx: int, dy: int) -> float:
+    y, x = np.nonzero(edge)
+    if not len(x):
+        return 0.0
+    xx, yy = x + dx, y + dy
+    ok = (xx >= 0) & (xx < edge.shape[1]) & (yy >= 0) & (yy < edge.shape[0])
+    if not np.any(ok):
+        return 0.0
+    return float(np.count_nonzero(ref_edges[yy[ok], xx[ok]])) / len(x)
+
+
+def _best_offset(edges: np.ndarray, reference_edges: np.ndarray) -> dict:
+    baseline = _score_shift(edges, reference_edges, 0, 0)
+    best = (baseline, 0, 0)
+    # Coarse bounded search then local refinement, diagnostic only.
+    for dy in range(-16, 17, 4):
+        for dx in range(-16, 17, 4):
+            score = _score_shift(edges, reference_edges, dx, dy)
+            if score > best[0]:
+                best = (score, dx, dy)
+    for dy in range(max(-20,best[2]-3), min(20,best[2]+3)+1):
+        for dx in range(max(-20,best[1]-3), min(20,best[1]+3)+1):
+            score = _score_shift(edges, reference_edges, dx, dy)
+            if score > best[0]:
+                best = (score, dx, dy)
+    return {"baselineOutlineAgreement": round(baseline, 4),
+            "candidateOutlineAgreement": round(best[0], 4),
+            "suggestedShiftPx": [best[1], best[2]],
+            "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+            "automaticallyApplied": False}
+
+
+def _immutable(path: Path, data: bytes) -> str:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() or path.is_symlink():
+        if path.is_symlink() or file_sha(path) != hashlib.sha256(data).hexdigest():
+            raise FileExistsError("Cannot overwrite forest reference calibration: " + path.name)
+        return "REUSED_IDENTICAL"
+    with path.open("xb") as f:
+        f.write(data)
+    return "CREATED"
+
+
+def build_calibration(root: Path, reference: Image.Image,
+                      reference_file_hash: str, actual_ref_name: str) -> tuple[dict, dict[str, Image.Image]]:
+    root = root.resolve()
+    if reference.size != REF_SIZE or pixel_sha(reference) != REF_PIXEL_SHA:
+        raise ValueError("Not the exact approved reference image")
+    scene = v2.load_scene(root)
+    snapshot = json.loads(v1.VEC_LAYOUT.read_text("utf8"))
+    opening = v2.frame(scene, 0.0, REF_SIZE)
+    original = reference.convert("RGB")
+    rgba = original.convert("RGBA")
+    edge_reference = _reference_ink_edges(original)
+
+    # Reproject EACH fixed source cutout separately through the actual 55° renderer.
+    projected = {}
+    alpha_by_id = {}
+    for p in scene.world.props:
+        source_prop = next(x for x in (scene.far, scene.mid) if x.id == p.id) if p.id in ("mountain_group", "mid_forest_group") else p
+        target = Image.new("RGBA", REF_SIZE, (0, 0, 0, 0))
+        v1._composite_quad(target, source_prop.rgba, v1._vertical(source_prop),
+                           v1.Camera(0,0,0), REF_SIZE)
+        alpha_by_id[p.id] = _alpha_mask(target)
+        projected[p.id] = source_prop
+
+    objects = []
+    # Mask projected silhouette sections obscured by *nearer* cutouts.
+    for p in scene.world.props:
+        mask = alpha_by_id[p.id]
+        visible = mask.copy()
+        for near in scene.world.props:
+            if near.z < p.z:
+                visible &= ~alpha_by_id[near.id]
+        outline = _boundary(mask) & visible
+        score = _best_offset(outline, edge_reference)
+        layout = next(i for i in snapshot["worldProps"] if i["id"] == p.id)
+        pose = projected[p.id]
+        objects.append({
+            "id": p.id, "sourceAsset": p.asset,
+            "depth": p.z,
+            "world": {"x": pose.x,"y":pose.y,"z":pose.z,
+                      "width":pose.width,"height":pose.height},
+            "targetReferenceBoxPx": layout["visualBoxPx"],
+            "actualProjectedSilhouetteBoxPx": _bbox(mask),
+            "visibleReferenceTestPixels": int(outline.sum()),
+            "referenceOutlineScore": score,
+            "referenceInstanceMaskAvailable": False,
+            "sourceAssetSHA256": scene.world.source_sha256[p.asset + ".png"],
+            "placementApproved": False
+        })
+
+    composite_a = np.asarray(original, dtype=np.int16)
+    composite_b = np.asarray(opening, dtype=np.int16)
+    mae = float(np.abs(composite_a-composite_b).mean())
+    blend = Image.blend(original, opening, 0.5)
+    diff = ImageChops.difference(original, opening)
+    # Magnified absolute diff for review; not an automatic match verdict.
+    diff = diff.point(lambda x: min(255, x*3))
+    highlighted = opening.copy()
+    d = ImageDraw.Draw(highlighted)
+    for object_data in objects:
+        b = object_data["actualProjectedSilhouetteBoxPx"]
+        if b:
+            d.rectangle(b, outline="#ee623e", width=2)
+            d.text((max(0,b[0]),max(0,b[1]-14)),object_data["id"],fill="#151515",stroke_fill="#ffffff",stroke_width=2)
+    compare = Image.new("RGB", (REF_SIZE[0]*2, REF_SIZE[1]), "#ffffff")
+    compare.paste(original, (0,0))
+    compare.paste(highlighted, (REF_SIZE[0],0))
+
+    result = {
+        "schema": SCHEMA, "status": "CANDIDATE_AWAITING_VISUAL_APPROVAL",
+        "reference": {"filename":actual_ref_name, "sha256": reference_file_hash,
+                      "pixelSHA256": REF_PIXEL_SHA,"size":list(REF_SIZE)},
+        "sourceLayout": {"path": "media-worker/assets/scene-packs/pastoral-forest/approach-b-v1/metadata/opening-hybrid-layout.json",
+                         "sha256": hashlib.sha256(v1.VEC_LAYOUT.read_bytes()).hexdigest()},
+        "sceneWorldFingerprint": scene.world.world_fingerprint,
+        "camera": snapshot["openingCamera"], "propsImmutable": True,
+        "coordinateFrame": "Y_UP_Z_FORWARD_55_DEGREE_CAMERA",
+        "allDepthsAndWorldCoordinatesPersisted": True,
+        "objects": objects,
+        "composition": {"MAE_RGB_0_TO_255":round(mae,3),
+                        "pixelIdentical":bool(np.array_equal(composite_a,composite_b)),
+                        "comparison":"FULL_IMAGE_DIFFERENCE_INCLUDES_INTENDED_SCENIC_EXTENSIONS"},
+        "silhouettePolicy": "REVIEW_EACH_VISIBLE_OUTLINE_VS_REFERENCE_NOT_BBOX_ONLY",
+        "fitMethod": "BOUNDED_TRANSLATION_SUGGESTION_NO_AUTOMATIC_WORLD_MUTATION",
+        "referenceHasPerInstanceSegmentation": False,
+        "geometryVerified": False, "silhouettesApproved": False,
+        "artisticApproved": False, "videoRendered": False,
+    }
+    pictures = {"reference.png":original, "projected.png":opening,
+                "reference-vs-projected.png":compare,
+                "half-blend.png":blend, "difference-3x.png":diff}
+    return result, pictures
+
+
+def calibrate(root: Path) -> dict:
+    root = root.resolve()
+    status, path = locate_reference(root)
+    if path is None:
+        raise ValueError("Exact approved full-scene reference missing on Windows: "
+                         + json.dumps(status))
+    with Image.open(path) as image:
+        report, pictures = build_calibration(root,image,file_sha(path),path.name)
+    folder = root / OUTPUT_RELATIVE / ("ref-"+REF_PIXEL_SHA[:16])
+    artifacts = {}
+    for name, image in pictures.items():
+        stream = io.BytesIO()
+        image.save(stream,format="PNG",optimize=True)
+        data = stream.getvalue()
+        _immutable(folder/name,data)
+        artifacts[name] = {"sha256":hashlib.sha256(data).hexdigest(),
+                           "size":list(image.size)}
+    report["artifacts"] = artifacts
+    manifest = (json.dumps(report, indent=2, sort_keys=True)+"\n").encode("utf8")
+    _immutable(folder/"replayable-world-depth-snapshot.json",manifest)
+    return {"status": report["status"],
+            "reference": report["reference"],
+            "sourceWorldFingerprint": report["sceneWorldFingerprint"],
+            "objectsRecorded":len(report["objects"]),
+            "perObjectDepths": [{"id":x["id"],"z":x["depth"],"world":x["world"],
+                                 "outlineScore":x["referenceOutlineScore"]}
+                                for x in report["objects"]],
+            "compositeMAE":report["composition"]["MAE_RGB_0_TO_255"],
+            "relativeFolder":str((OUTPUT_RELATIVE/("ref-"+REF_PIXEL_SHA[:16]))).replace("\\","/"),
+            "artifactHashes":artifacts,
+            "silhouetteApproved":False,"videoRendered":False}
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/reference-discover")
+def discover_route():
+    return locate_reference(Path(os.getenv("MEDIA_ROOT","/app/generated")))[0]
+
+
+@router.post("/api/v1/media/forest-approach-b-v2/reference-calibrate")
+def calibrate_route():
+    try:
+        return calibrate(Path(os.getenv("MEDIA_ROOT","/app/generated")))
+    except FileExistsError as error:
+        raise HTTPException(status_code=409,detail=str(error)) from error
+    except (ValueError,OSError) as error:
+        raise HTTPException(status_code=400,detail=str(error)) from error
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/reference-status")
+def status_route():
+    root = Path(os.getenv("MEDIA_ROOT","/app/generated"))
+    folder = root / OUTPUT_RELATIVE / ("ref-"+REF_PIXEL_SHA[:16])
+    manifest = folder / "replayable-world-depth-snapshot.json"
+    if not manifest.is_file() or manifest.is_symlink():
+        return {"status":"NOT_CALIBRATED","referencePixelSHA256":REF_PIXEL_SHA}
+    report = json.loads(manifest.read_text("utf8"))
+    return {"status":report["status"],"reference":report["reference"],
+            "objects":[{"id":p["id"],"depth":p["depth"],"world":p["world"],
+                        "approved":p["placementApproved"]} for p in report["objects"]],
+            "replayable":True,"silhouetteApproved":report["silhouettesApproved"],
+            "manifestSHA256":file_sha(manifest)}
