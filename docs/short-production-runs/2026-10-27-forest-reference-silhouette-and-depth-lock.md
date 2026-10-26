@@ -1,3 +1,25 @@
+## 2026-10-27 FRAME-ZERO source comparison status and current worker blocker
+
+**Only objective:** from `Camera(0,0,0)` reconstruct the original full reference, one real PNG cutout at a time; ground/meadow each upright XY, no animation or later camera quality. The real Windows process has completed and inspected stages 0 through 10 at versioned `frame-zero-layer-lock-v2`. Detailed actual inspection results:
+
+| Stage | Real Windows comparison | Frame-zero result |
+|---|---|---|
+| 0 sky | #7645/#7646 and reproducible v2 #7660 | sun/background roughly aligned; future background cutouts cover much sky |
+| 1 mountains | v1 #7647/#7648 visibly wrong; v2 #7661/#7662 | main peak improved by -85px X/+15px Y at Z38; left blue-gray backing still too sparse behind gold/pine/boy |
+| 2 distant forest | #7663/#7664 | treeline present; scenic plate contains some embedded trees, must detect any visible overlap with independent sprites |
+| 3 upright ground underlay | #7665/#7666 | confirmed XY image plane; source grass/path not visually source faithful; NOT ART APPROVED |
+| 4 upright meadow/path | #7667/#7668 | XY, but source path/ground contour still visually differs from original; REWORK |
+| 5 left slim gold | #7669/#7670 | source-derived visible tree aligned close at native target [423,405,539,659]; surrounding mountain backing wrong |
+| 6 right slim gold | #7671/#7672 | source-derived visible tree aligned close at native target [1285,281,1484,672]; surrounding skyline/sun/cloud backing wrong |
+| 7 mid pine | #7673/#7674 | scale/placement close, modest trunk/branch shape differences; surrounding hill backing differs |
+| 8 boy | #7675/#7676 | pose/scale/placement close; distracting empty cyan sky and missing distant forest behind |
+| 9 right foreground pine | #7677/#7678 | overall silhouette/placement close; right rock occlusion not placed yet |
+| 10 large left olive | #7679/#7680 | **FAIL**: old sprite is wrong trunk/branch shape and widening it is insufficient; requires a new original-source transparent sprite |
+| 11 right rocks | [control issue #7681](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7681) | QUEUED; no Windows processing receipt at this record |
+| 12 left rocks | Not requested until right rock completes | NOT STARTED |
+
+**New correction committed, but NOT YET DEPLOYED or visually validated:** `media-worker/app/forest_v2_reference_hero_tree.py` uses exact original pixel-SHA to isolate the visible left foreground hero tree canopy and trunk; `forest_v2_frame_zero_lock.py` versioned v3 will use that RGBA cutout at Z3.4 instead of old incorrect olive sprite. New guarded Windows extract/inspect actions and tests are in GitHub, recorded in `docs/PLATFORM_CAPABILITIES.md`; guarded updater issue [#7683](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7683). **Blocked by missing Windows control-agent processing acknowledgements:** #7681 (right rocks), #7682 (agent listener status), #7683 (deploy) all still OPEN without even a PROCESSING comment. Do not invent a successful deploy, new source mask, final frame comparison, or completed video. Before further edits, re-establish that owner-Windows control-agent GitHub issue polling is functioning; then test the source tree extractor and inspect its actual output before including it. If current control-agent remains unreachable, owner may need to check/restart `content-platform-control-agent` Windows Docker container. Do not perform camera motion work.
+
 ## 2026-10-27 actual sequential native image review — initial view only
 
 Actual original-vs-rebuilt stills were inspected on the real Windows worker one cutout at a time, with ground upright in XY. SHA receipts: stage0 sky #7645/#7646, first rejected far mountains #7647/#7648; mountain -85px X/+15px Y versioned corrective source at same Z38 deployed #7659 and re-rendered #7660/#7661, visually improved #7662. Then distant forest #7663/#7664, **upright image-aligned ground underlay** #7665/#7666, **upright meadow/path** #7667/#7668, source-derived left and right golden trees #7669/#7670 and #7671/#7672, middle pine #7673/#7674, boy #7675/#7676, right foreground pine #7677/#7678, and huge left olive #7679/#7680. Every output has source SHAs, cumulative 1672x941 image, original-versus-step comparison and world XY/Z/quad size in immutable Windows `frame-zero-layer-lock-v2`. Technical outputs so far passed, **NOT visual approval**.
