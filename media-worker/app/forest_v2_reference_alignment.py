@@ -369,6 +369,107 @@ def inspect_route(name: str):
         raise HTTPException(status_code=400,detail=str(e)) from e
 
 
+def suggest_reference_fitted_scene(root: Path) -> dict:
+    """Versioned NON-APPROVED source-edge translation candidate.
+
+    Only project onto reliable, clearly matching object contours. The
+    mountain/far forest and mismatching sprites require source-faithful art,
+    never arbitrary translation to a nearby unrelated line.
+    """
+    root=root.resolve()
+    base=root/OUTPUT_RELATIVE/("ref-"+REF_PIXEL_SHA[:16])
+    saved=json.loads((base/"replayable-world-depth-snapshot.json").read_text("utf8"))
+    if saved["schema"]!=SCHEMA or saved["reference"]["pixelSHA256"]!=REF_PIXEL_SHA:
+        raise ValueError("Verified parent reference alignment absent")
+    _,refpath=locate_reference(root)
+    if refpath is None:
+        raise ValueError("Actual complete forest reference no longer mounted")
+    scene=v2.load_scene(root)
+    if scene.world.world_fingerprint!=saved["sceneWorldFingerprint"]:
+        raise ValueError("Original fixed-scene fingerprint changed")
+    props_by_id={p["id"]:p for p in saved["objects"]}
+    fitted=[]
+    adjustments=[]
+    for p in scene.objects:
+        item=props_by_id[p.id]
+        scores=item["referenceOutlineScore"]
+        shift=scores["suggestedShiftPx"]
+        allowed=(scores["candidateOutlineAgreement"]>=0.65
+                 and scores["candidateOutlineAgreement"]-scores["baselineOutlineAgreement"]>=0.15
+                 and item["visibleReferenceTestPixels"]>=100
+                 and max(map(abs,shift))<=18)
+        if allowed:
+            dx,dy=shift
+            change=v1.Prop(p.id,p.asset,p.z,
+                           p.x+dx*p.z/v1.FOCAL_REF,
+                           p.y-dy*p.z/v1.FOCAL_REF,
+                           p.width,p.height,p.rgba)
+            fitted.append(change)
+            adjustments.append({"id":p.id,"pixelShift":[dx,dy],
+                "relativeWorldShift":[dx*p.z/v1.FOCAL_REF,-dy*p.z/v1.FOCAL_REF],
+                "edgeScoreBefore":scores["baselineOutlineAgreement"],
+                "edgeScoreAtCandidate":scores["candidateOutlineAgreement"]})
+        else:
+            fitted.append(p)
+    if not adjustments:
+        raise ValueError("No reliably matching outline is safe for geometric fitting")
+    from dataclasses import replace
+    candidate=replace(scene,objects=tuple(fitted))
+    actual=v2.frame(candidate,0.0,REF_SIZE)
+    with Image.open(refpath) as source:
+        original=source.convert("RGB")
+    before=v2.frame(scene,0.0,REF_SIZE)
+    ref_arr=np.asarray(original,dtype=np.int16)
+    old_mae=float(np.abs(ref_arr-np.asarray(before,dtype=np.int16)).mean())
+    new_mae=float(np.abs(ref_arr-np.asarray(actual,dtype=np.int16)).mean())
+    overlay=Image.blend(original,actual,0.5)
+    pictures={"fit-candidate.png":actual,"fit-half-blend.png":overlay}
+    hashes={}
+    for name,image in pictures.items():
+        stream=io.BytesIO()
+        image.save(stream,format="PNG",optimize=True)
+        raw=stream.getvalue()
+        _immutable(base/name,raw)
+        hashes[name]=hashlib.sha256(raw).hexdigest()
+    all_objects=(candidate.far,candidate.mid,*candidate.objects)
+    world={p.id:{"id":p.id,"asset":p.asset,"x":p.x,"y":p.y,"z":p.z,
+                 "width":p.width,"height":p.height} for p in all_objects}
+    report={"schema":"FOREST_V2_GEOMETRIC_FIT_CANDIDATE_V1",
+            "status":"PARTIAL_SHAPE_FIT_NOT_APPROVED",
+            "referencePixelSHA256":REF_PIXEL_SHA,
+            "referenceFileSHA256":file_sha(refpath),
+            "parentManifestSHA256":file_sha(base/"replayable-world-depth-snapshot.json"),
+            "camera":saved["camera"],"objects":world,
+            "automaticAdjustmentsAppliedToCANDIDATEOnly":adjustments,
+            "unresolvedCutoutIds":[p.id for p in scene.world.props
+                                   if p.id not in {a["id"] for a in adjustments}],
+            "originalRenderMAE":round(old_mae,3),"candidateRenderMAE":round(new_mae,3),
+            "openingHashes":hashes,"originalAssetsIntact":True,
+            "silhouetteApproved":False,"usableForFinalVideo":False}
+    raw=(json.dumps(report,sort_keys=True,indent=2)+"\n").encode("utf8")
+    _immutable(base/"reference-geometric-fit-candidate-v1.json",raw)
+    return {"status":report["status"],"adjustedCount":len(adjustments),
+            "adjustments":adjustments,
+            "unresolvedCount":len(report["unresolvedCutoutIds"]),
+            "unresolvedIDs":report["unresolvedCutoutIds"],
+            "originalMAE":report["originalRenderMAE"],
+            "candidateMAE":report["candidateRenderMAE"],
+            "worldCoordinatesSaved":len(world),
+            "manifestSHA256":hashlib.sha256(raw).hexdigest(),
+            "relativeFolder":str(OUTPUT_RELATIVE/("ref-"+REF_PIXEL_SHA[:16])).replace("\\","/"),
+            "silhouetteApproved":False, "videoRendered":False}
+
+
+@router.post("/api/v1/media/forest-approach-b-v2/reference-fit-candidate")
+def fit_route():
+    try:
+        return suggest_reference_fitted_scene(Path(os.getenv("MEDIA_ROOT","/app/generated")))
+    except FileExistsError as e:
+        raise HTTPException(status_code=409,detail=str(e)) from e
+    except (ValueError,OSError,KeyError) as e:
+        raise HTTPException(status_code=400,detail=str(e)) from e
+
+
 @router.get("/api/v1/media/forest-approach-b-v2/reference-discover")
 def discover_route():
     return locate_reference(Path(os.getenv("MEDIA_ROOT","/app/generated")))[0]
