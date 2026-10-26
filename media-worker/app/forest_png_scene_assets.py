@@ -36,79 +36,121 @@ def manifest_items() -> list[dict]:
         raise ValueError("Unexpected forest source manifest")
     return root["items"]
 
+def pixel_sha(path: Path, mode: str, dimensions: tuple[int,int]) -> str | None:
+    """Content identity independent of PNG metadata/compression/EXIF."""
+    try:
+        with Image.open(path) as image:
+            if image.format != "PNG" or image.size != dimensions:
+                return None
+            normalized=image.convert(mode) if image.mode != mode else image
+            return hashlib.sha256(normalized.tobytes()).hexdigest()
+    except (OSError,ValueError):
+        return None
+
 def scan_downloads() -> dict:
     items = manifest_items()
-    by_size = {}
+    by_size: dict[int,list] = {}
+    by_dimensions: dict[tuple[int,int],list] = {}
     for item in items:
         by_size.setdefault(item["bytes"], []).append(item)
-    found: dict[str, Path] = {}
-    matches = []
-    eligible = 0
-    entries = 0
+        by_dimensions.setdefault((item["width"],item["height"]), []).append(item)
+    found: dict[str,Path] = {}
+    matches=[]
+    sizeCandidates=0
+    pixelCandidates=0
+    entries=0
+    dimensionMatches=0
     if DOWNLOADS.is_dir():
         for path in DOWNLOADS.rglob("*"):
-            entries += 1
-            if entries > MAX_SCAN_ENTRIES:
+            entries+=1
+            if entries>MAX_SCAN_ENTRIES:
                 break
-            if not path.is_file() or path.is_symlink() or path.suffix.lower() != ".png":
+            if path.is_symlink() or not path.is_file() or path.suffix.lower()!=".png":
                 continue
             try:
-                if len(path.relative_to(DOWNLOADS).parts) > MAX_DEPTH:
+                if len(path.relative_to(DOWNLOADS).parts)>MAX_DEPTH:
                     continue
-                size = path.stat().st_size
-            except OSError:
+                size=path.stat().st_size
+                if size<10000 or size>MAX_FILE_BYTES:
+                    continue
+                # Inspect PNG header/dimensions before decoding expensive pixels.
+                with Image.open(path) as image:
+                    if image.format!="PNG":
+                        continue
+                    dimensions=image.size
+            except (OSError,ValueError):
                 continue
-            candidates = by_size.get(size, [])
-            if not candidates or size > MAX_FILE_BYTES:
+            candidates=by_dimensions.get(dimensions,[])
+            if not candidates:
                 continue
-            eligible += 1
-            actual = digest_file(path)
+            dimensionMatches+=1
+            binarySha=None
+            if size in by_size:
+                sizeCandidates+=1
+                binarySha=digest_file(path)
             for item in candidates:
-                if item["sha256"] == actual:
-                    # Never expose owner-private full Windows path in receipt.
-                    found.setdefault(item["name"], path)
+                if item["name"] in found:
+                    continue
+                method=None
+                if size==item["bytes"] and binarySha==item["sha256"]:
+                    method="EXACT_BYTES"
+                else:
+                    pixelCandidates+=1
+                    actualPixel=pixel_sha(path,item["mode"],dimensions)
+                    if actualPixel==item["pixelSha256"]:
+                        method="PIXEL_IDENTICAL_REENCODE"
+                if method:
+                    found[item["name"]]=path
                     matches.append({"asset":item["name"],"downloadFilename":path.name,
-                                    "sha256":actual,"sizeBytes":size})
-    missing = [item["name"] for item in items if item["name"] not in found]
+                                    "detectedBy":method,"sizeBytes":size})
+    missing=[item["name"] for item in items if item["name"] not in found]
     return {"status":"READY" if not missing else "INCOMPLETE",
-            "downloadMountPresent": DOWNLOADS.is_dir(),
-            "scannedEntries":min(entries, MAX_SCAN_ENTRIES),
-            "scanLimitReached":entries > MAX_SCAN_ENTRIES,
-            "candidateFilesHashed":eligible,"matchedAssets":matches,
+            "downloadMountPresent":DOWNLOADS.is_dir(),
+            "scannedEntries":min(entries,MAX_SCAN_ENTRIES),
+            "scanLimitReached":entries>MAX_SCAN_ENTRIES,
+            "dimensionMatchedPngs":dimensionMatches,
+            "candidateFilesHashed":sizeCandidates,
+            "candidateDecodedImagesChecked":pixelCandidates,
+            "matchedAssets":matches,
             "matchedCount":len(items)-len(missing),"expectedCount":len(items),
             "missingAssets":missing,"_paths":found}
+
 
 def _target(media_root: Path) -> Path:
     return media_root.resolve() / SCENE_RELATIVE
 
-def _verify_source(path: Path, item: dict) -> None:
-    if path.stat().st_size != item["bytes"] or digest_file(path) != item["sha256"]:
-        raise ValueError("Original PNG hash changed before copy: "+item["name"])
-    with Image.open(path) as im:
-        if im.format != "PNG" or im.size != (item["width"], item["height"]) or im.mode != item["mode"]:
-            raise ValueError("Original image pixels/format mismatch: "+item["name"])
-        im.verify()
+def _verify_source(path: Path, item: dict) -> str:
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Missing or unsafe PNG source: "+item["name"])
+    if path.stat().st_size>MAX_FILE_BYTES:
+        raise ValueError("PNG source too large: "+item["name"])
+    fileSha=digest_file(path)
+    if fileSha != item["sha256"]:
+        pixels=pixel_sha(path,item["mode"],(item["width"],item["height"]))
+        if pixels!=item["pixelSha256"]:
+            raise ValueError("PNG content not original: "+item["name"])
+    return fileSha
 
-def _write_immutable(path: Path, data_path: Path, item: dict) -> str:
-    path.parent.mkdir(parents=True, exist_ok=True)
+def _write_immutable(path: Path, data_path: Path, expected_file_sha: str) -> str:
+    path.parent.mkdir(parents=True,exist_ok=True)
     if path.exists() or path.is_symlink():
-        if path.is_symlink() or not path.is_file() or digest_file(path) != item["sha256"]:
-            raise FileExistsError("Refusing to replace existing user image: "+path.name)
+        if path.is_symlink() or not path.is_file() or digest_file(path)!=expected_file_sha:
+            raise FileExistsError("Refusing to replace existing user PNG: "+path.name)
         return "REUSED_IDENTICAL"
-    # The source is read-only, the new output is permanent under mounted generated.
-    with tempfile.NamedTemporaryFile(prefix=".forest-source-", dir=path.parent, delete=False) as f:
+    with tempfile.NamedTemporaryFile(prefix=".forest-source-",dir=path.parent,delete=False) as f:
         tmp=Path(f.name)
-        with data_path.open("rb") as source:
-            shutil.copyfileobj(source,f,1024*1024)
+        with data_path.open("rb") as src:
+            shutil.copyfileobj(src,f,1024*1024)
         f.flush()
         os.fsync(f.fileno())
     try:
-        if digest_file(tmp)!=item["sha256"]:
-            raise ValueError("Source changed while copying: "+item["name"])
+        if digest_file(tmp)!=expected_file_sha:
+            raise ValueError("PNG changed during copy: "+path.name)
         os.replace(tmp,path)
     finally:
         tmp.unlink(missing_ok=True)
     return "INSTALLED"
+
 
 def _safe_json_write(path: Path, content: bytes) -> str:
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -128,40 +170,53 @@ def _safe_json_write(path: Path, content: bytes) -> str:
     return "INSTALLED"
 
 def install(media_root: Path) -> dict:
-    scan = scan_downloads()
+    scan=scan_downloads()
     if scan["status"]!="READY":
-        raise ValueError("Missing exact Windows PNG sources: "+", ".join(scan["missingAssets"]))
-    items = manifest_items()
-    # Validate all before any writes.
+        raise ValueError("Missing original Windows PNG source pixels: "+", ".join(scan["missingAssets"]))
+    items=manifest_items()
+    actual_sha={}
     for item in items:
-        _verify_source(scan["_paths"][item["name"]],item)
+        actual_sha[item["name"]]=_verify_source(scan["_paths"][item["name"]],item)
     base=_target(media_root)
     results=[]
     for item in items:
         dest=base/"source-png"/item["name"]
-        outcome=_write_immutable(dest,scan["_paths"][item["name"]],item)
-        results.append({"name":item["name"],"sha256":item["sha256"],
-                        "status":outcome,"bytes":item["bytes"]})
-    manifest_bytes=MANIFEST.read_bytes().replace(b"\r\n",b"\n")
-    manifest_state=_safe_json_write(base/"metadata"/"source-manifest.json",manifest_bytes)
+        state=_write_immutable(dest,scan["_paths"][item["name"]],actual_sha[item["name"]])
+        results.append({"name":item["name"],"sha256":actual_sha[item["name"]],
+                        "originalFileSHA256":item["sha256"],"pixelSha256":item["pixelSha256"],
+                        "status":state,"bytes":dest.stat().st_size})
+    original_manifest=MANIFEST.read_bytes().replace(b"\r\n",b"\n")
+    manifest_state=_safe_json_write(base/"metadata"/"source-manifest.json",original_manifest)
+    verified={"schema":"FOREST_PNG_IMPORT_PIXEL_VERIFIED_V2",
+              "originalSourceManifestSHA256":hashlib.sha256(original_manifest).hexdigest(),
+              "images":results}
+    verified_bytes=(json.dumps(verified,indent=2)+"\n").encode("utf8")
+    verified_state=_safe_json_write(base/"metadata"/"import-verified.json",verified_bytes)
     return {"status":"READY","sceneId":"pastoral-forest-approach-b-png-v1",
             "windowsRelativeFolder":SCENE_RELATIVE.as_posix(),
             "pngSourceCount":len(results),"files":results,
-            "manifestStatus":manifest_state,"allSourceHashesVerified":True,
-            "allElementsFromSources":True,"videoRendered":False}
+            "manifestStatus":manifest_state,"verifiedManifestStatus":verified_state,
+            "allSourcePixelHashesVerified":True,"videoRendered":False}
 
 def verify_installed(media_root: Path) -> dict:
     base=_target(media_root)
+    verify_path=base/"metadata"/"import-verified.json"
+    verified=None
+    if verify_path.is_file() and not verify_path.is_symlink():
+        verified=json.loads(verify_path.read_text("utf8"))
+    pinned={r["name"]:r for r in (verified or {}).get("images",[])}
     results=[]
     for item in manifest_items():
-        f=base/"source-png"/item["name"]
-        ok=(f.is_file() and not f.is_symlink() and f.stat().st_size==item["bytes"]
-            and digest_file(f)==item["sha256"])
-        results.append({"name":item["name"],"present":f.is_file(),"sha256Matches":ok})
-    return {"status":"READY" if all(x["sha256Matches"] for x in results)
-             else "INCOMPLETE","pngSourceCount":len(results),
-            "checks":results,
+        path=base/"source-png"/item["name"]
+        record=pinned.get(item["name"])
+        ok=(record is not None and path.is_file() and not path.is_symlink()
+            and digest_file(path)==record["sha256"]
+            and pixel_sha(path,item["mode"],(item["width"],item["height"]))==item["pixelSha256"])
+        results.append({"name":item["name"],"present":path.is_file(),"sha256Matches":ok})
+    return {"status":"READY" if all(x["sha256Matches"] for x in results) else "INCOMPLETE",
+            "pngSourceCount":len(results),"checks":results,
             "windowsRelativeFolder":SCENE_RELATIVE.as_posix()}
+
 
 @router.get("/api/v1/media/forest-approach-b-png-v1/discover")
 def discover_route():
