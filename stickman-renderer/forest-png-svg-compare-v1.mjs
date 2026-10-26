@@ -37,7 +37,13 @@ async function load(){
   const layout=JSON.parse((await readFile(join(vectorPack,'metadata','opening-hybrid-layout.json'))).toString());
   const valid=verifySceneLayout(layout);
   if(valid.immutableProps!==10||valid.masterCount!==7)throw Error('Invalid reference world');
-  const pManifest=JSON.parse((await readFile(join(pngPack,'metadata','source-manifest.json'))).toString());
+  const pManifestBytes=await readFile(join(pngPack,'metadata','source-manifest.json'));
+  const pManifest=JSON.parse(pManifestBytes.toString());
+  const imported=JSON.parse((await readFile(join(pngPack,'metadata','import-verified.json'))).toString());
+  if(imported.schema!=='FOREST_PNG_IMPORT_PIXEL_VERIFIED_V2' ||
+     imported.originalSourceManifestSHA256!==sha(pManifestBytes) || imported.images?.length!==9)
+    throw Error('PNG source manifest and immutable verified import do not match');
+  const importedByName=new Map(imported.images.map(i=>[i.name,i]));
   const sManifest=JSON.parse((await readFile(join(vectorPack,'metadata','asset-manifest.json'))).toString());
   if(pManifest.schema!=='FOREST_PNG_MASTER_SOURCES_V1'||pManifest.items?.length!==9||
      sManifest.assets?.length!==7)throw Error('Missing source assets');
@@ -45,9 +51,13 @@ async function load(){
   for(const item of pManifest.items){
     if(!/^[a-z][a-z0-9_]*\.png$/.test(item.name))throw Error('Unsafe asset filename');
     const b=await readFile(join(pngPack,'source-png',item.name));
-    if(b.length!==item.bytes||sha(b)!==item.sha256)throw Error('PNG source checksum mismatch: '+item.name);
+    const installed=importedByName.get(item.name);
+    if(!installed || sha(b)!==installed.sha256 ||
+       installed.pixelSha256!==item.pixelSha256 ||
+       installed.originalFileSHA256!==item.sha256 || b.length!==installed.bytes)
+      throw Error('PNG source or independent Windows pixel verification mismatch: '+item.name);
     pngs.set(item.name.replace('.png',''),b);
-    hashes[item.name]=item.sha256;
+    hashes[item.name]=installed.sha256;
   }
   for(const item of sManifest.assets){
     const name=item.assetId.replace('forest.svg.v1.','');
