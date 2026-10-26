@@ -263,6 +263,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-source.install",
     "media.forest-v2-scene.preview",
     "media.forest-v2-reference.calibrate",
+    "media.forest-v2-reference.fit-candidate",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
     "media.stickman-comic-v4.render",
@@ -5514,6 +5515,19 @@ def command_to_call(
         suffix = "png" if action.endswith("-png") else "svg"
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
+
+    if action == "media.forest-v2-reference.fit-candidate":
+        if args:
+            raise ValueError("Reference alignment candidate accepts no caller paths, shifts or approval flag")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/reference-fit-candidate", {})
+    if action in ("media.forest-v2-reference.inspect-fit-candidate",
+                  "media.forest-v2-reference.inspect-fit-half-blend"):
+        if args:
+            raise ValueError("Reference alignment preview accepts no caller paths")
+        name=action.removeprefix("media.forest-v2-reference.inspect-")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/reference-fit-inspect/{name}")
 
     if action in ("media.forest-v2-reference.discover",
                   "media.forest-v2-reference.calibrate",
