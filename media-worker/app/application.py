@@ -44,4 +44,5 @@ app.include_router(forest_static_scene_router)
 app.include_router(forest_png_scene_assets_router)
 app.include_router(forest_png_scene_preview_router)
 app.include_router(forest_approach_b_camera_v1_router)
+app.include_router(forest_v2_scenic_assets_router)
 
