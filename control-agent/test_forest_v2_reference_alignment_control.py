@@ -15,6 +15,20 @@ class ForestReferenceControlTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.command_to_call(a,unsafe)
 
+    def test_geometric_fit_only_creates_unapproved_candidate(self):
+        a="media.forest-v2-reference.fit-candidate"
+        self.assertIn(a, app.MUTATING_ACTIONS)
+        r=app.command_to_call(a,{})
+        self.assertEqual(r.method,"POST")
+        self.assertTrue(r.url.endswith("/reference-fit-candidate"))
+        for bad in ({"dx":22},{"approved":True},{"path":"../source.png"}):
+            with self.assertRaises(ValueError):
+                app.command_to_call(a,bad)
+        for label in ("fit-candidate","fit-half-blend"):
+            view=app.command_to_call("media.forest-v2-reference.inspect-"+label,{})
+            self.assertEqual(view.method,"GET")
+            self.assertTrue(view.url.endswith("/reference-fit-inspect/"+label))
+
     def test_discover_status_replay_are_read_only(self):
         for suffix in ("discover","status","replay-verify"):
             r=app.command_to_call("media.forest-v2-reference."+suffix,{})
