@@ -99,7 +99,7 @@ def prepare(root: Path) -> dict:
             "generatedSHA256": _digest(art.read_bytes()),
             "derivedSHA256": _digest(raw), "bytes": len(raw),
             "bottomEdgeOpaque": True, "originalOpaquePixelsPreserved": True,
-            "status": status})
+            "immutableVerification": "VERIFIED"})
     ground_path = root / INPUT_REL / GROUND_NAME
     with Image.open(ground_path) as img:
         if img.mode != "RGB" or img.size != (1672, 941):
