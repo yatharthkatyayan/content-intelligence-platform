@@ -48,6 +48,14 @@ def scenic_underpaint(original: Image.Image, generated: Image.Image) -> Image.Im
         occupied = np.flatnonzero(a[:, x, 3] >= 64)
         if occupied.size:
             top[x] = int(occupied[0])
+        else:
+            # The original far/mid scenic plate can be EMPTY at the outer
+            # columns. Use the new approved generated scenery to establish
+            # the silhouette there rather than leaving a bottom sky hole.
+            generated_coverage = np.flatnonzero(b[:, x, 3] >= 64)
+            if not generated_coverage.size:
+                raise ValueError("No painted scenic material in source or V2 backing column")
+            top[x] = int(generated_coverage[0])
     # Use original nontransparent artwork verbatim. Synthetic pixels are only
     # complete painted regions underneath each source silhouette; do not
     # promote new generated peaks above original visible crest.
