@@ -264,6 +264,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-scene.preview",
     "media.forest-v2-reference.calibrate",
     "media.forest-v2-reference.fit-candidate",
+    "media.forest-v2-reference.gold-candidate",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
     "media.stickman-comic-v4.render",
