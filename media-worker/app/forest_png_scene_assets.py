@@ -18,6 +18,12 @@ router = APIRouter()
 MANIFEST = (Path(__file__).resolve().parent.parent /
     "assets/scene-packs/pastoral-forest/approach-b-png-v1/source-manifest.json")
 DOWNLOADS = Path(os.getenv("FOREST_SOURCE_DOWNLOADS", "/app/forest-source-downloads"))
+# Canonical Windows location C:\\contentplatform\\contentplatform\\generated\\images
+# is already host-mounted via CONTENT_PLATFORM_GENERATED_HOST_PATH => MEDIA_ROOT/images.
+# Search it FIRST. Downloads is only a backward-compatible secondary location.
+def source_roots() -> tuple[Path, ...]:
+    media_root = Path(os.getenv("MEDIA_ROOT", "/app/generated"))
+    return (media_root / "images", DOWNLOADS)
 MAX_SCAN_ENTRIES = 6000
 MAX_DEPTH = 4
 SCENE_RELATIVE = Path("images/scene-packs/pastoral-forest/approach-b-png-v1")
@@ -48,72 +54,93 @@ def pixel_sha(path: Path, mode: str, dimensions: tuple[int,int]) -> str | None:
         return None
 
 def scan_downloads() -> dict:
-    items = manifest_items()
+    """Find exact originals in Windows generated/images before Downloads.
+
+    The worker already has the owner's generated root mounted at /app/generated.
+    Avoid broad recursive searching over unrelated generated output (videos).
+    Only root files in generated/images are searched (legacy ChatGPT downloads),
+    plus a bounded Downloads fallback; no arbitrary caller paths.
+    """
+    items=manifest_items()
     by_size: dict[int,list] = {}
-    by_dimensions: dict[tuple[int,int],list] = {}
-    for item in items:
-        by_size.setdefault(item["bytes"], []).append(item)
-        by_dimensions.setdefault((item["width"],item["height"]), []).append(item)
+    by_dims: dict[tuple[int,int],list] = {}
+    for entry in items:
+        by_size.setdefault(entry["bytes"],[]).append(entry)
+        by_dims.setdefault((entry["width"],entry["height"]),[]).append(entry)
     found: dict[str,Path] = {}
     matches=[]
-    sizeCandidates=0
-    pixelCandidates=0
-    entries=0
-    dimensionMatches=0
-    if DOWNLOADS.is_dir():
-        for path in DOWNLOADS.rglob("*"):
-            entries+=1
-            if entries>MAX_SCAN_ENTRIES:
-                break
-            if path.is_symlink() or not path.is_file() or path.suffix.lower()!=".png":
+    scanned=0
+    dims_matched=0
+    size_hashed=0
+    pixels_checked=0
+    searched=[]
+    for root in source_roots():
+        if not root.is_dir():
+            searched.append({"location":"generated/images" if root==source_roots()[0]
+                             else "Downloads","present":False})
+            continue
+        label="generated/images" if root==source_roots()[0] else "Downloads"
+        searched.append({"location":label,"present":True})
+        if label=="generated/images":
+            # Everything relevant already resides in this owner-designated folder;
+            # do not recurse into preview/scene-packs output trees.
+            candidate_paths=root.iterdir()
+        else:
+            candidate_paths=root.rglob("*")
+        for path in candidate_paths:
+            scanned+=1
+            if scanned>MAX_SCAN_ENTRIES:break
+            if not path.is_file() or path.is_symlink() or path.suffix.lower()!=".png":
                 continue
             try:
-                if len(path.relative_to(DOWNLOADS).parts)>MAX_DEPTH:
+                if label=="Downloads" and len(path.relative_to(root).parts)>MAX_DEPTH:
                     continue
                 size=path.stat().st_size
                 if size<10000 or size>MAX_FILE_BYTES:
                     continue
-                # Inspect PNG header/dimensions before decoding expensive pixels.
-                with Image.open(path) as image:
-                    if image.format!="PNG":
+                with Image.open(path) as im:
+                    if im.format!="PNG":
                         continue
-                    dimensions=image.size
+                    dims=im.size
             except (OSError,ValueError):
                 continue
-            candidates=by_dimensions.get(dimensions,[])
+            candidates=by_dims.get(dims,[])
             if not candidates:
                 continue
-            dimensionMatches+=1
-            binarySha=None
+            dims_matched+=1
+            byte_hash=None
             if size in by_size:
-                sizeCandidates+=1
-                binarySha=digest_file(path)
+                size_hashed+=1
+                byte_hash=digest_file(path)
             for item in candidates:
                 if item["name"] in found:
                     continue
                 method=None
-                if size==item["bytes"] and binarySha==item["sha256"]:
+                if size==item["bytes"] and byte_hash==item["sha256"]:
                     method="EXACT_BYTES"
                 else:
-                    pixelCandidates+=1
-                    actualPixel=pixel_sha(path,item["mode"],dimensions)
-                    if actualPixel==item["pixelSha256"]:
+                    pixels_checked+=1
+                    if pixel_sha(path,item["mode"],dims)==item["pixelSha256"]:
                         method="PIXEL_IDENTICAL_REENCODE"
                 if method:
                     found[item["name"]]=path
                     matches.append({"asset":item["name"],"downloadFilename":path.name,
+                                    "sourceLocation":label,
                                     "detectedBy":method,"sizeBytes":size})
+        if scanned>MAX_SCAN_ENTRIES or len(found)==len(items):
+            break
     missing=[item["name"] for item in items if item["name"] not in found]
     return {"status":"READY" if not missing else "INCOMPLETE",
+            "generatedImagesMountPresent":source_roots()[0].is_dir(),
             "downloadMountPresent":DOWNLOADS.is_dir(),
-            "scannedEntries":min(entries,MAX_SCAN_ENTRIES),
-            "scanLimitReached":entries>MAX_SCAN_ENTRIES,
-            "dimensionMatchedPngs":dimensionMatches,
-            "candidateFilesHashed":sizeCandidates,
-            "candidateDecodedImagesChecked":pixelCandidates,
-            "matchedAssets":matches,
-            "matchedCount":len(items)-len(missing),"expectedCount":len(items),
-            "missingAssets":missing,"_paths":found}
+            "sourceRootsSearched":searched,
+            "scannedEntries":min(scanned,MAX_SCAN_ENTRIES),
+            "scanLimitReached":scanned>MAX_SCAN_ENTRIES,
+            "dimensionMatchedPngs":dims_matched,
+            "candidateFilesHashed":size_hashed,
+            "candidateDecodedImagesChecked":pixels_checked,
+            "matchedAssets":matches,"matchedCount":len(found),
+            "expectedCount":len(items),"missingAssets":missing,"_paths":found}
 
 
 def _target(media_root: Path) -> Path:
