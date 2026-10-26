@@ -5517,6 +5517,12 @@ def command_to_call(
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
 
+    if action == "media.forest-v2-reference.gold-replay-verify":
+        if args:
+            raise ValueError("Frozen scene replay takes no paths, edits or overwrite options")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/gold-reference-replay-verify")
+
     if action == "media.forest-v2-reference.gold-candidate":
         if args:
             raise ValueError("Source-faithful golden tree candidate takes no user paths or mutable poses")
