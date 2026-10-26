@@ -25,6 +25,7 @@ from .forest_v2_scene_preview import router as forest_v2_scene_preview_router
 from .forest_v2_reference_alignment import router as forest_v2_reference_alignment_router
 from .forest_v2_source_faithful_gold import router as forest_v2_source_faithful_gold_router
 from .forest_v2_visual_fit import router as forest_v2_visual_fit_router
+from .forest_v2_visual_flight_preflight import router as forest_v2_visual_flight_preflight_router
 
 
 app.include_router(analysis_proxy_router)
@@ -53,4 +54,5 @@ app.include_router(forest_v2_scene_preview_router)
 app.include_router(forest_v2_reference_alignment_router)
 app.include_router(forest_v2_source_faithful_gold_router)
 app.include_router(forest_v2_visual_fit_router)
+app.include_router(forest_v2_visual_flight_preflight_router)
 
