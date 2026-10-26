@@ -5,6 +5,7 @@ import {renderPoseSet,inspectAllPoses,previewPose} from './render-hero-art.mjs';
 import {renderFrameSet,inspectFrames,frameSVG} from './svg-motion-v1.mjs';
 import {renderVectorArt} from './art-fonts.mjs';
 import {renderStaticForest,inspectStaticForest} from './forest-static-scene-v1.mjs';
+import {renderComparison} from './forest-png-svg-compare-v1.mjs';
 import {premiumPreview,premiumRender,premiumInspect} from './films/mirror-took-my-life/premium-puppet-v1.mjs';
 import {renderPremiumReferenceStill,inspectPremiumReferenceStill,previewPremiumReferenceStill} from './films/mirror-took-my-life/premium-reference-still-v1.mjs';
 import {renderV2Base,inspectV2Base} from './films/mirror-took-my-life/premium-reference-still-v2.mjs';
@@ -28,6 +29,12 @@ const server=createServer(async(req,res)=>{
   try{
     if(req.method==='GET'&&req.url==='/health'){
       return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false,assetLibraryId:assetLibrary.libraryId,libraryVersion:assetLibrary.libraryVersion,approvedRigCount:assetLibrary.assets.filter(a=>a.kind==='character'&&a.status==='approved'&&a.poseRigComplete===true).length});
+    }
+    if(req.method==='POST'&&req.url==='/api/v1/stickman/scene-packs/forest-png-svg-compare-v1/render'){
+      let body='';
+      for await(const chunk of req){body+=chunk.toString('utf8');if(body.length>MAX_BODY)return send(res,413,{error:'Too large'});}
+      if(body.trim()&&body.trim()!=='{}')return send(res,400,{error:'Fixed empty JSON only'});
+      return send(res,200,await renderComparison());
     }
     // Fixed seven-source true-vector forest still. The Windows media worker
     // mediates the single allowlisted request; never accepts arbitrary SVG.
