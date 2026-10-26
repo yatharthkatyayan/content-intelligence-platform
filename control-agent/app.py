@@ -5513,6 +5513,21 @@ def command_to_call(
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
 
+    if action in ("media.forest-v2-source.discover",
+                  "media.forest-v2-source.status",
+                  "media.forest-v2-source.install"):
+        if args:
+            raise ValueError("V2 owner-generated art actions accept no paths or options")
+        suffix = {
+            "media.forest-v2-source.discover": "/source-discover",
+            "media.forest-v2-source.status": "/source-status",
+            "media.forest-v2-source.install": "/source-install",
+        }[action]
+        method = "POST" if action == "media.forest-v2-source.install" else "GET"
+        return HttpCall(method,
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2{suffix}",
+            {} if method == "POST" else None)
+
     if action in ("media.forest-png-source.inventory",
                   "media.forest-png-source.discover",
                   "media.forest-png-source.install",
