@@ -1,5 +1,13 @@
 # Reference-view inverse projection and authored depth calibration — reusable multilayer 2.5D scenes
 
+## NEW 2026-10-26 free-drone + painted scene-construction correction
+
+The owner clarified that this is **not a fixed-XY physical Disney apparatus**, but an unconstrained virtual **6-DOF drone camera** moving through fixed illustrated cutouts. All scene objects remain immutable; approaching a boy/rock/tree close enough to fill or crop the camera view is **desired true perspective and is not a failure**. We are building generalized **scene construction** for multiple later stories; destination, route and end framing are intentionally not chosen yet. The nonnegotiable technical gate is **no breaks as the drone moves**: complete background underpaint behind foreground alpha, sufficient authored/extended scenery coverage, continuous world-space illustrated floor with ground-contact anchors, true near-plane clipping, depth-compliant terrain occlusion and artwork for any new viewpoints. 2D source images alone do not determine unique 3D depth or reveal unseen reverse sides; mark those as art gaps to fill, never fake a single-view card into 360° fidelity.
+
+Read [Disney glass-paint production and first-frame cutout reconstruction specification](DRONE_MULTIPLANE_CUTOUT_CONSTRUCTION_FROM_OPENING_FRAME_2026-10-26.md); older suggestions for "gentle forward test" and "small XY steering" below are merely historical example trajectories, **not constraints on future camera freedom**. The original PNG cutouts and V1 Windows footage are preserved unchanged.
+
+
+
 **Status:** engineering / creative design proposal, 2026-10-26. Current owner goal is **scene composition first, before further Windows render or camera choreography**. Owner-approved default layering is **Approach B (hybrid)** from `docs/SCENE_COMPOSITION_AND_ASSET_LOD.md`. This note describes how to find a coherent camera and fixed world-space XYZ/scale/orientation for *any uploaded scene*, so the initial camera projects the staggered cutouts into one apparently flat, accurate reference image. This is a general engine design, **not** a claim that a single image contains physically recoverable metric depth, a promise to render, or an authorization to edit video.
 
 ## 2026-10-26 implementation status and Disney multiplane camera-only lock
