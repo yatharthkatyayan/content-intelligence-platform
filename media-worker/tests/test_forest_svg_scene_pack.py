@@ -47,6 +47,21 @@ class ForestSvgSceneKitTests(unittest.TestCase):
                 kit.install(root)
             self.assertEqual(target.read_text(),"<svg/>")
 
+    def test_windows_crlf_checkout_preserves_original_svg_hash(self):
+        with tempfile.TemporaryDirectory() as d:
+            b=kit.BUNDLED.joinpath("svg/character_white_hair_walking.svg")
+            original=kit._canonical_text_bytes(b)
+            simulated=Path(d)/"windows-checkout.svg"
+            simulated.write_bytes(original.replace(b"\n", b"\r\n"))
+            recovered=kit._canonical_text_bytes(simulated)
+            self.assertEqual(recovered, original)
+            import json
+            manifest=json.loads(kit._canonical_text_bytes(
+                kit.BUNDLED/"metadata/asset-manifest.json"))
+            sha=next(x["svgSha256"] for x in manifest["assets"]
+                     if x["svg"]=="svg/character_white_hair_walking.svg")
+            self.assertEqual(hashlib.sha256(recovered).hexdigest(), sha)
+
     def test_svg_security_checks_reject_raster_and_scripts(self):
         for bad in (
             b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 3"><image href="data:image/png;base64,a"/></svg>',
