@@ -1,0 +1,227 @@
+{
+  "schema": "FOREST_V2_REFERENCE_VISUAL_FIT_TREE_WIDE_CANDIDATE_V1",
+  "status": "PROVISIONAL_CLOSE_ENOUGH_VISUAL_FIT_NOT_OWNER_APPROVED",
+  "reference": {
+    "filename": "Pastoral Walk Through Rolling Hills.png",
+    "sha256": "e5d12c49169bb6a16532613cf9f002e9c82e406a4273803ba45e795ff82c20d7",
+    "pixelSHA256": "63289a75e07b232627ebb2f85ca2185caa70228365c32cb9751c7f6df7cda908",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "sceneId": "pastoral-forest-approach-b-v2",
+  "sourceFingerprint": "195395c0553b59e558157846402d5c14b43bba07239ce91e904569350b908122",
+  "camera": {
+    "hfov": 55,
+    "fxPixels": 1605.9410581478949,
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "orientationDegrees": {
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0
+    }
+  },
+  "ground": {
+    "y": -1.3,
+    "physicalHorizontal": true,
+    "source": "ground_meadow.png",
+    "underlay": "terrain_underlay_complete_v2.png"
+  },
+  "sourceManifestSha256": "4e10690233510a047ab48f3c6d6a32b573c2e69d3549bbd23dc0252e9a8f16d0",
+  "parentMeasuredManifestFile": "media-worker/assets/scene-packs/pastoral-forest/approach-b-v2/metadata/measured-windows-reference-depth-snapshot-v1.json",
+  "generatedWindowsCandidateReceipt": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7590",
+  "generatedWindowsManifestRelative": "images/scene-packs/pastoral-forest/approach-b-v2/reference-faithful-candidates/gold-reference-candidate-depth-world-v1.json",
+  "generatedWindowsManifestSHA256": "60749e2d3c475c661ad2f9157982cb98dbd43061e28048ea0cc3bf82ef5ec573",
+  "referenceProjectedOpeningSHA256": "f7080fcb115b032a52f0d41e63e34127212c382f90f01c2c8524d382fc91bcb2",
+  "dataPolicy": "Derived world values use exact deployed back-projection formula and verified source pixel crops, source old world values and 2 validated source-edge shifts; full canonical snapshot remains the Windows manifest above.",
+  "worldProps": [
+    {
+      "id": "mountain_group",
+      "world": {
+        "x": 0,
+        "y": -3.825742965200316,
+        "z": 38,
+        "width": 40.0420679465566,
+        "height": 15.48365382733827
+      },
+      "depth": 38,
+      "action": "UNCHANGED_FROM_BASELINE",
+      "sourceOverride": null
+    },
+    {
+      "id": "mid_forest_group",
+      "world": {
+        "x": 0,
+        "y": -1.6327197756323009,
+        "z": 17,
+        "width": 17.381708910408427,
+        "height": 4.461622929386497
+      },
+      "depth": 17,
+      "action": "UNCHANGED_FROM_BASELINE",
+      "sourceOverride": null
+    },
+    {
+      "id": "olive_left_mid",
+      "world": {
+        "x": -2.431596091393025,
+        "y": -0.42124833695963676,
+        "z": 11,
+        "width": 0.7945497087368758,
+        "height": 1.7397898794755728
+      },
+      "depth": 11,
+      "action": "REFERENCE_PIXEL_DERIVED_NARROW_GOLD_TREE_CANDIDATE",
+      "sourceOverride": {
+        "sourceRegionPx": [
+          423,
+          405,
+          539,
+          659
+        ],
+        "asset": "gold_tree_left_ref_cutout_v1.png",
+        "sha256": "ddf32903935201d8ac49b493b6263ddf72977b69f1b85ffd9137d03d2a949b4d",
+        "relativeFolder": "images/scene-packs/pastoral-forest/approach-b-v2/reference-faithful-candidates"
+      }
+    },
+    {
+      "id": "olive_right_mid",
+      "world": {
+        "x": 3.5862150548925174,
+        "y": -0.03922933514923446,
+        "z": 10.5,
+        "width": 1.3011062824496098,
+        "height": 2.5564450072251126
+      },
+      "depth": 10.5,
+      "action": "REFERENCE_PIXEL_DERIVED_NARROW_GOLD_TREE_CANDIDATE",
+      "sourceOverride": {
+        "sourceRegionPx": [
+          1285,
+          281,
+          1484,
+          672
+        ],
+        "asset": "gold_tree_right_ref_cutout_v1.png",
+        "sha256": "7b4415acf19eef7fa53b85bcd53cd7888efa6f11f744f2e2db1444568ee61a86",
+        "relativeFolder": "images/scene-packs/pastoral-forest/approach-b-v2/reference-faithful-candidates"
+      }
+    },
+    {
+      "id": "pine_left_mid",
+      "world": {
+        "x": -2.739826581851296,
+        "y": 0.221925953129955,
+        "z": 8.8,
+        "width": 1.1507271643775445,
+        "height": 2.2356984907906576
+      },
+      "depth": 8.8,
+      "action": "UNCHANGED_FROM_BASELINE",
+      "sourceOverride": null
+    },
+    {
+      "id": "walking_boy",
+      "world": {
+        "x": -0.5732153090734569,
+        "y": -0.2540566466807565,
+        "z": 5.1,
+        "width": 0.981293797804422,
+        "height": 1.705355240844578
+      },
+      "depth": 5.1,
+      "action": "REFERENCE_EDGE_TRANSLATION_CANDIDATE",
+      "sourceOverride": null
+    },
+    {
+      "id": "pine_right_frame",
+      "world": {
+        "x": 1.772325320135057,
+        "y": 0.22066501021444385,
+        "z": 3.75,
+        "width": 0.803267338770039,
+        "height": 1.424398478632918
+      },
+      "depth": 3.75,
+      "action": "REFERENCE_EDGE_TRANSLATION_CANDIDATE",
+      "sourceOverride": null
+    },
+    {
+      "id": "olive_left_frame",
+      "world": {
+        "x": -1.291454620627179,
+        "y": 0.31757080835094564,
+        "z": 3.4,
+        "width": 1.8080364688780506,
+        "height": 1.6711846218660165
+      },
+      "depth": 3.4,
+      "action": "VISUAL_CLOSE_ENOUGH_TREE_WIDE_CANDIDATE_PRESERVE_Z",
+      "sourceOverride": null
+    },
+    {
+      "id": "rock_cluster_right",
+      "world": {
+        "x": 0.9650416446711679,
+        "y": -0.3808047604843546,
+        "z": 2.7,
+        "width": 0.7901908937202942,
+        "height": 0.3530640163431102
+      },
+      "depth": 2.7,
+      "action": "UNCHANGED_FROM_BASELINE",
+      "sourceOverride": null
+    },
+    {
+      "id": "rock_cluster_left",
+      "world": {
+        "x": -0.9616791302298049,
+        "y": -0.6006447092849455,
+        "z": 2.6,
+        "width": 0.9066335234489743,
+        "height": 0.5164573106789693
+      },
+      "depth": 2.6,
+      "action": "UNCHANGED_FROM_BASELINE",
+      "sourceOverride": null
+    }
+  ],
+  "beforeRGBMAE": 34.678,
+  "artisticApproved": false,
+  "silhouettesApproved": false,
+  "finalVideoRenderable": false,
+  "completeHiddenCutoutArt": false,
+  "sourcePNGOriginalCountPreserved": 9,
+  "parentGoldSceneMetadata": "media-worker/assets/scene-packs/pastoral-forest/approach-b-v2/metadata/reference-gold-candidate-world-v1.json",
+  "windowsVisualFitManifestSHA256": "2c5666880b8fd3d3e6aeaad23566cce55b54e4be0e3a5f371ca0ccdad4d2c4a6",
+  "windowsVisualFitPreviewSHA256": "e2f22df9eebe494ed348b2892badbf498fbe548862561ae7b20989da2bce1307",
+  "windowsIssueReceipts": {
+    "render": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7613",
+    "replay": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7614",
+    "visualReview": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7616"
+  },
+  "visualFitCriteria": "Recognizable reference composition at normal size, not pixel or RGB exactness",
+  "visualFitSelection": "tree-wide selected provisionally after side-by-side examination of three Windows-rendered candidates; right rock and mid pine unchanged; source mountains and treeline remaining visually approximate",
+  "preservedParentProps": 9,
+  "editedProp": "olive_left_frame",
+  "oldTreeWorld": {
+    "x": -1.1961833781218953,
+    "y": 0.3048679760169078,
+    "z": 3.4,
+    "width": 1.4819971056377463,
+    "height": 1.606908290255785
+  },
+  "treeEdit": {
+    "dxPx": -45,
+    "dyPx": -6,
+    "widthRatio": 1.22,
+    "heightRatio": 1.04
+  },
+  "videoRendered": false,
+  "approvalMeaning": "Technically replay-verified Windows candidate; requires explicit user visual go-ahead or further scenic iteration for final promotion."
+}
