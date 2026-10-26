@@ -1,5 +1,8 @@
 # Reference-view inverse projection and authored depth calibration — reusable multilayer 2.5D scenes
 
+**2026-10-26 actual implementation explainer with annotated front-view/side-view diagrams:** [How forest opening pixels become fixed depth cards](FOREST_OPENING_IMAGE_AND_DEPTH_CALIBRATION_EXPLAINER_2026-10-26.md) documents every actual JSON-assigned Z, the 55° camera, worked 537-pixel boy reverse-projection example and true/unknown depth distinction. In current V1/V2, no AI uniquely infers metric Z or optimizes these ten distances; all are authored reference-aligned perspective values. Full composition reference is separate from the renderer-generated t=0 scene. The current 4 V2 output frames are static, not an animated V2 MP4.
+
+
 ## 2026-10-26 newest scenic-coverage calibration (owner-locked)
 
 Reconstruct frame 0 from **scenic coverage plates + transparent discrete object cutouts**. The user requires that *each scenic plate remain covered for its entire supported drone camera volume*, not just at the initial view. For current forest far/mid artwork, reconstruct illustrated underpainting **down to each plate's required bottom** and enough margin on every side; keep genuine transparent sky regions above ridge/trees. The sky is already a full opening frame, but out-of-frame angular overscan must be tested. Ground meadow alpha is a decorative overlay on **a new opaque horizontal/terrain surface**, not the sole terrain or a screen-facing replacement. Each additional derived artwork region must have source/provenance + approved/reconstructed labels. Actual supported viewpoint tests determine how much new backing art is necessary; do not claim a flat filled rectangle or a single-view silhouette guarantees arbitrary 6-DOF views.
