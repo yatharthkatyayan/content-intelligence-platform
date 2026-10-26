@@ -5516,6 +5516,18 @@ def command_to_call(
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
 
+    if action == "media.forest-v2-reference.inspect-object":
+        allowed = {
+            "walking_boy", "mountain_group", "mid_forest_group",
+            "olive_left_mid", "olive_right_mid", "pine_left_mid",
+            "pine_right_frame", "olive_left_frame",
+            "rock_cluster_left", "rock_cluster_right",
+        }
+        if set(args) != {"objectId"} or not isinstance(args.get("objectId"), str) or args["objectId"] not in allowed:
+            raise ValueError("Reference object image inspection requires one valid fixed objectId")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/reference-object-inspect/{args['objectId']}")
+
     if action == "media.forest-v2-reference.fit-candidate":
         if args:
             raise ValueError("Reference alignment candidate accepts no caller paths, shifts or approval flag")
