@@ -15,6 +15,13 @@ The owner explicitly approves a **free virtual drone** able to translate in worl
 
 This is a reusable engine contract for future illustrated scenes; avoid special-case patchwork solely for the current forest.
 
+
+## Asset-regeneration inventory resolved 2026-10-26
+
+**Confirmed actionable art list:** regenerate/extend **exactly 2** existing environment sources as additive, source-aligned V2 **complete scenic plates**: `mountains_hills_far.png` → `mountains_far_complete_v2.png` and `forest_treeline_midground.png` → `forest_mid_complete_v2.png`. **Create 1 new illustrated opaque horizontal-world ground underlay**: `terrain_underlay_complete_v2.png`. Keep `ground_meadow.png` as independent alpha detail over it (do not regenerate the old original). Keep five discrete props and opaque sky unchanged. **All 9 originals remain immutable**; **7 of those 9 are still used unchanged** while two scenic plates use derived versions. Original mountain/mid layered art exists behind moving foreground, so author only missing lower coverage/overscan, not replacement backgrounds that destroy the approved scene. See [complete nine-asset audit, exact filenames and regeneration conditions](short-production-runs/2026-10-26-forest-v2-cutout-regeneration-inventory.md).
+
+**Required source visual QA before committing a derivative:** the original owner-provided mountain and meadow images clearly show transparent lower/outer margins; the mid-forest file's separate PNG pixels were **not** re-fetched from Windows during this audit (the manifest/SVG structure and previous docs support the need for completion). Inspect that exact source's alpha/visible areas before art reconstruction, then verify the final derived plate against it. Do not pretend the original full-size PNG masters are inside GitHub—they live under the Windows media worker's verified generated images folder. Future additional assets only after bounded camera-volume QA reveals actual missing coverage.
+
 ## 1. Preserve existing approved work
 
 - Keep all **nine original exact-source PNGs** and the seven true SVG path masters, installed and verified in owner-Windows `generated/images/scene-packs/pastoral-forest/approach-b-png-v1/source-png/`. Do **not** re-download/re-vectorize/regenerate the boy, olive/pine trees, rocks, mid forest, mountains or sky by default.
