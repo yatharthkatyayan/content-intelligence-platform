@@ -5495,12 +5495,14 @@ def command_to_call(
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
 
-    if action in ("media.forest-png-source.discover",
+    if action in ("media.forest-png-source.inventory",
+                  "media.forest-png-source.discover",
                   "media.forest-png-source.install",
                   "media.forest-png-source.status"):
         if args:
             raise ValueError("Forest PNG source actions take no user-supplied paths or arguments")
         suffix = {
+            "media.forest-png-source.inventory": "/inventory",
             "media.forest-png-source.discover": "/discover",
             "media.forest-png-source.install": "/install",
             "media.forest-png-source.status": "/status",
