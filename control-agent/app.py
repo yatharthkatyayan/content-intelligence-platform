@@ -259,6 +259,7 @@ MUTATING_ACTIONS = {
     "media.forest-svg-kit.install",
     "media.forest-static-scene.render",
     "media.forest-png-source.install",
+    "media.forest-png-compare.render",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
@@ -5478,6 +5479,21 @@ def command_to_call(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
         )
+
+    if action == "media.forest-png-compare.render":
+        if args:
+            raise ValueError("Forest fair static compare accepts no caller-supplied paths or data")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/render",
+            {})
+
+    if action in ("media.forest-png-compare.inspect-png",
+                  "media.forest-png-compare.inspect-svg"):
+        if args:
+            raise ValueError("Forest compare inspection takes no arguments")
+        suffix = "png" if action.endswith("-png") else "svg"
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
 
     if action in ("media.forest-png-source.discover",
                   "media.forest-png-source.install",
