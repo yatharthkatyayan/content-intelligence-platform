@@ -470,6 +470,32 @@ def fit_route():
         raise HTTPException(status_code=400,detail=str(e)) from e
 
 
+@router.get("/api/v1/media/forest-approach-b-v2/reference-fit-inspect/{name}")
+def fit_inspect_route(name: str):
+    try:
+        if name not in ("fit-candidate","fit-half-blend"):
+            raise ValueError("Unknown fixed candidate preview")
+        root=Path(os.getenv("MEDIA_ROOT","/app/generated")).resolve()
+        folder=root/OUTPUT_RELATIVE/("ref-"+REF_PIXEL_SHA[:16])
+        report=json.loads((folder/"reference-geometric-fit-candidate-v1.json").read_text("utf8"))
+        png=folder/(name+".png")
+        raw=png.read_bytes()
+        image_sha=hashlib.sha256(raw).hexdigest()
+        if image_sha!=report["openingHashes"][png.name]:
+            raise ValueError("Reference-fit candidate PNG hash changed")
+        with Image.open(io.BytesIO(raw)) as im:
+            im=im.convert("RGB")
+            im.thumbnail((560,260),Image.Resampling.LANCZOS)
+            output=io.BytesIO()
+            im.save(output,format="JPEG",quality=58,optimize=True)
+        import base64
+        return {"status":"READY","name":name,"imageSHA256":image_sha,
+                "sampleBase64":base64.b64encode(output.getvalue()).decode("ascii"),
+                "sampleMimeType":"image/jpeg","approved":False}
+    except (ValueError,OSError,KeyError) as e:
+        raise HTTPException(status_code=400,detail=str(e)) from e
+
+
 @router.get("/api/v1/media/forest-approach-b-v2/reference-discover")
 def discover_route():
     return locate_reference(Path(os.getenv("MEDIA_ROOT","/app/generated")))[0]
