@@ -19,3 +19,8 @@ Pending deployment, exact-source discovery, immutable install, both static rende
 
 ## Following iteration
 Once actual Windows previews can be compared, inspect sharpness, visual scene coherence, edge halos, right/left foreground framing, original boy leg aperture. Then owner reviews and approves; only after that does terrain mapping and camera choreography begin. No new video is authorized in this milestone.
+
+## First Windows deployment diagnostic (failed safely)
+- First deployment [#7429](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7429) accepted update request; live status [#7434](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7434) confirmed Windows updater **FAILED at Maven Spring tests: 185 run, 1 failure**, specifically `com.yatharth.contentplatform.docs.PlatformCapabilitiesDocumentationTests.capabilityIndexDocumentsAllControlActionsAndMediaWorkerRoutes`. The preceding deployed SHA stayed `358263d4509cca781471972388809c64b64054d1`; **no PNG importer has run and no Windows preview files were written**.
+- Root cause verified against actual `src/test/java/com/yatharth/contentplatform/docs/PlatformCapabilitiesDocumentationTests.java`: its regex collects explicit `if action == "..."` names and requires each name surrounded by backticks exactly in `docs/PLATFORM_CAPABILITIES.md`. Initial capability line combined action names via abbreviating `render/inspect` and omitted an exact standalone token. Fixed the capability index with explicit source/discovery/install/status/render/inspect action identifiers and full fixed media-worker paths, without weakening tests or touching image sources.
+- Repeat the guarded updater and verify all tests/real Downloads inventory before claiming Windows output.
