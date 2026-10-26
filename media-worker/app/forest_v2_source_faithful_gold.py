@@ -32,7 +32,7 @@ CONFIGS=(
  {"id":"olive_right_mid","filename":"gold_tree_right_ref_cutout_v1.png","z":10.5,
   "canopySeed":[1356,345],"canopyROI":[1200,245,1485,720],
   "trunkSeed":[1387,570],"trunkROI":[1310,397,1454,700],
-  "expectedBBox":[1278,274,1477,678]}
+  "expectedBBox":[1278,274,1495,678]}
 )
 
 
