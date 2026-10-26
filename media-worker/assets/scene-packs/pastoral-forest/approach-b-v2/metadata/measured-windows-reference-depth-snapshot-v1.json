@@ -1,0 +1,255 @@
+{
+  "schema": "FOREST_V2_ACTUAL_WINDOWS_MEASURED_DEPTH_WORLD_SNAPSHOT_V1",
+  "status": "CANDIDATE_AWAITING_SILHOUETTE_CORRECTION_AND_USER_APPROVAL",
+  "sceneId": "pastoral-forest-approach-b-v2",
+  "deployedWindowsRevision": "2c7c9fc4941ca4a12841cd9b4480c2a44c5ca7a7",
+  "sourceReceipt": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7545",
+  "verifiedReplay": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7549",
+  "reference": {
+    "filename": "Pastoral Walk Through Rolling Hills.png",
+    "sha256": "e5d12c49169bb6a16532613cf9f002e9c82e406a4273803ba45e795ff82c20d7",
+    "pixelSHA256": "63289a75e07b232627ebb2f85ca2185caa70228365c32cb9751c7f6df7cda908",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "worldFingerprint": "195395c0553b59e558157846402d5c14b43bba07239ce91e904569350b908122",
+  "camera": {
+    "hfov": 55,
+    "fxPixels": 1605.9410581478949,
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "orientationDegrees": {
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0
+    }
+  },
+  "ground": {
+    "y": -1.3,
+    "physicalHorizontal": true,
+    "source": "ground_meadow.png",
+    "underlay": "terrain_underlay_complete_v2.png"
+  },
+  "diagnosticCompositeMAE": 34.678,
+  "recordedObjects": [
+    {
+      "id": "mountain_group",
+      "z": 38,
+      "world": {
+        "x": 0,
+        "y": -3.825742965200316,
+        "z": 38,
+        "width": 40.0420679465566,
+        "height": 15.48365382733827
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.0733,
+        "candidateOutlineAgreement": 0.2364,
+        "suggestedShiftPx": [
+          19,
+          -19
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    },
+    {
+      "id": "mid_forest_group",
+      "z": 17,
+      "world": {
+        "x": 0,
+        "y": -1.6327197756323009,
+        "z": 17,
+        "width": 17.381708910408427,
+        "height": 4.461622929386497
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.1515,
+        "candidateOutlineAgreement": 0.1941,
+        "suggestedShiftPx": [
+          -10,
+          -16
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    },
+    {
+      "id": "olive_left_mid",
+      "z": 11,
+      "world": {
+        "x": -2.366525210074057,
+        "y": -0.37330137177723904,
+        "z": 11,
+        "width": 0.9383906042840688,
+        "height": 1.7123916136570598
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.3261,
+        "candidateOutlineAgreement": 0.4797,
+        "suggestedShiftPx": [
+          12,
+          -7
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    },
+    {
+      "id": "olive_right_mid",
+      "z": 10.5,
+      "world": {
+        "x": 3.344300821472238,
+        "y": 0.04249844641167067,
+        "z": 10.5,
+        "width": 1.3795649527480787,
+        "height": 2.5499067847002403
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.1438,
+        "candidateOutlineAgreement": 0.2539,
+        "suggestedShiftPx": [
+          15,
+          4
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    },
+    {
+      "id": "pine_left_mid",
+      "z": 8.8,
+      "world": {
+        "x": -2.739826581851296,
+        "y": 0.221925953129955,
+        "z": 8.8,
+        "width": 1.1507271643775445,
+        "height": 2.2356984907906576
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.405,
+        "candidateOutlineAgreement": 0.5401,
+        "suggestedShiftPx": [
+          5,
+          14
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    },
+    {
+      "id": "walking_boy",
+      "z": 5.1,
+      "world": {
+        "x": -0.595445265658023,
+        "y": -0.22865098201268086,
+        "z": 5.1,
+        "width": 0.981293797804422,
+        "height": 1.705355240844578
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.4855,
+        "candidateOutlineAgreement": 0.8455,
+        "suggestedShiftPx": [
+          7,
+          8
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    },
+    {
+      "id": "pine_right_frame",
+      "z": 3.75,
+      "world": {
+        "x": 1.7443043664570324,
+        "y": 0.2510210433656372,
+        "z": 3.75,
+        "width": 0.803267338770039,
+        "height": 1.424398478632918
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.3869,
+        "candidateOutlineAgreement": 0.6861,
+        "suggestedShiftPx": [
+          12,
+          13
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    },
+    {
+      "id": "olive_left_frame",
+      "z": 3.4,
+      "world": {
+        "x": -1.1961833781218953,
+        "y": 0.3048679760169078,
+        "z": 3.4,
+        "width": 1.4819971056377463,
+        "height": 1.606908290255785
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.1362,
+        "candidateOutlineAgreement": 0.216,
+        "suggestedShiftPx": [
+          19,
+          13
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    },
+    {
+      "id": "rock_cluster_right",
+      "z": 2.7,
+      "world": {
+        "x": 0.9650416446711679,
+        "y": -0.3808047604843546,
+        "z": 2.7,
+        "width": 0.7901908937202942,
+        "height": 0.3530640163431102
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.4347,
+        "candidateOutlineAgreement": 0.5333,
+        "suggestedShiftPx": [
+          17,
+          -1
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    },
+    {
+      "id": "rock_cluster_left",
+      "z": 2.6,
+      "world": {
+        "x": -0.9616791302298049,
+        "y": -0.6006447092849455,
+        "z": 2.6,
+        "width": 0.9066335234489743,
+        "height": 0.5164573106789693
+      },
+      "referenceOutlineProxy": {
+        "baselineOutlineAgreement": 0.1244,
+        "candidateOutlineAgreement": 0.2511,
+        "suggestedShiftPx": [
+          -4,
+          -19
+        ],
+        "referenceComparison": "CONTRAST_EDGE_PROXIMITY_PROXY_NOT_GROUND_TRUTH_INSTANCE_MASK",
+        "automaticallyApplied": false
+      }
+    }
+  ],
+  "windowsDepthManifestRelative": "images/scene-packs/pastoral-forest/approach-b-v2/reference-calibration/ref-63289a75e07b2326/replayable-world-depth-snapshot.json",
+  "windowsDepthManifestSHA256": "4e10690233510a047ab48f3c6d6a32b573c2e69d3549bbd23dc0252e9a8f16d0",
+  "renderedOpeningSHA256": "c77e3b2e15a53ae512cbe229e7bbafccc36c921e861eeacdce407a56f8a26ab6",
+  "statusNote": "Reproducible measured geometry, NOT shape accurate yet. Do not auto-approve or adopt suggested shifts until original silhouettes are visually compared and fixed. V2 scenic quads differ from original V1 authored quads in world height and Y due new lower underpaint."
+}
