@@ -30,6 +30,25 @@ The same 7 SVG/PNG master names can be *reused* as multiple fixed world instance
 
 **Critical limit:** the assigned Z figures are an **illustrated-unit scale for relative depth, not surveyed meters or a true AI depth map**. The boy was approximately anchored by assuming its projected height (~537 px) corresponds to a stylized world height of about 1.7 units; using `Z≈f*1.7/537≈5.08` suggests 5.1. Then other scenes were assigned nearer or farther to reproduce visible overlap and desired moving-camera parallax. Mountain Z=38 and sky Z=1000 are creative choices, not distances learned from the pixels. The existing renderer does not optimize every Z value automatically, and the current floor Y=-1.30 still has known imperfect physical foot/tree contacts. A single painting cannot determine physically correct 3D depth uniquely.
 
+## 2026-10-27 clarification — far assets are physically scaled larger
+
+**Owner asked:** "don't we need to create different size cutouts? for example if the mountain is far away, we should make it larger and then put it far away". **Answer: YES. The current engine ALREADY makes each *world-space quad* larger as its chosen Z increases.** We do **not** need to regenerate a different raster file for each distance, since there is a difference between the texture's native PNG/SVG resolution and the physical world size of the card showing the texture. Use the same original artwork and choose world `width = screenVisibleWidthPx * Z / fx`, `height = screenVisibleHeightPx * Z / fy` to preserve its designed opening-frame projection.
+
+**Actual audited source values** from `media-worker/assets/scene-packs/pastoral-forest/approach-b-v1/metadata/opening-hybrid-layout.json` with 55° HFOV and `fx≈1605.941`:
+
+| Element | Z distance | Target box in 1672x941 opening | World-space quad dimensions |
+| --- | ---: | --- | --- |
+| Boy `walking_boy` | **5.1** | **309×537 px** | **0.9813 × 1.7054 world units** |
+| Mid forest `mid_forest_group` | **17** | **1642×287 px** | **17.3817 × 3.0381 world units** |
+| Mountains `mountain_group` | **38** | **1672×410 px** | **39.5631 × 9.7015 world units** |
+| Close olive `olive_left_frame` | **3.4** | **700×759 px** | **1.4820 × 1.6069 world units** |
+
+These are not realistic metric sizes — the original is stylized and authored depths are relative. Mountain is ~40.3× wider **in world space** than the boy, and further away; the current starting camera therefore still sees it as a visually appropriate full-width background. If the same **309 px** projected object were moved from Z=5.1 to Z=38, its world width would need to change from ~0.981 to **7.31 world units**, a 38/5.1≈**7.45×** increase, or else it would appear smaller in the opening frame. When the camera moves later, natural depth-specific scaling and parallax follows.
+
+**Image resolution policy:** A 1672×941 PNG is a texture file, not a declaration that its world quad is 1672 world units wide. It can be rendered on a 39.56-unit-wide mountain card without re-generating that file. Regenerate higher-resolution artwork or retain vector SVG only **if** magnification makes the texture blurry/pixelated at target viewing distance. The authored world dimensions must be separated from native asset resolution in manifest and validation; do not accidentally rescale PNG bytes or warp the opening silhouettes to "fix perspective". V2 scenic extension changes the *coverage art* and adjusts geometry to keep the original skyline fixed — it does not invalidate inverse-projected world sizes.
+
+**Follow-up engineering note:** Any future auto-depth solver must always recompute world X/Y/quad dimensions as a coupled transform when Z is edited (and ensure ground contact / silhouette alignment), not change only `world.z`. Camera movement stays single shared world projection, all objects fixed. This clarification is docs-only: no Windows render, no sprite generation, no runtime code change.
+
 ## How source placement becomes a world object
 
 A source RGBA silhouette is alpha-cropped/registered to a target `visualBoxPx` in the reference illustration. The authored `depth` Z for that object is chosen first. Its center/size are then **back-projected** using the same opening camera for every object:
