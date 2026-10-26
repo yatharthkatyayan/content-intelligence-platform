@@ -26,6 +26,16 @@ class FrameZeroLayerTests(unittest.TestCase):
         self.assertAlmostEqual(projected[2][0],lock.REF_SIZE[0])
         self.assertAlmostEqual(projected[2][1],lock.REF_SIZE[1])
 
+    def test_mountain_shift_maintains_world_depth(self):
+        p=v1.Prop("mountain_group","mountains",38.0,0.0,-1.0,30.0,10.0,
+                  Image.new("RGBA",(12,12)))
+        shifted=lock._shift_at_camera_zero(p,-85.0,15.0)
+        self.assertEqual(shifted.z,p.z)
+        self.assertEqual(shifted.rgba,p.rgba)
+        self.assertAlmostEqual(shifted.x,-85.0*p.z/v1.FOCAL_REF)
+        self.assertAlmostEqual(shifted.y,p.y-15.0*p.z/v1.FOCAL_REF)
+        self.assertEqual(shifted.width,p.width)
+
     def test_underlay_is_transparent_above_field(self):
         field=lock._ground_underlay(Image.new("RGB",lock.REF_SIZE,(80,210,74)))
         self.assertEqual(field.getpixel((50,400))[3],0)
