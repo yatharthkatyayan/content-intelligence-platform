@@ -1,0 +1,88 @@
+{
+  "schema": "FOREST_PNG_MASTER_SOURCES_V1",
+  "scenePack": "pastoral-forest/approach-b-png-v1",
+  "description": "Nine exact user-approved original PNGs: 7 source cutouts + authored sky and ground. Hashes are from originals, no generated substitute.",
+  "items": [
+    {
+      "name": "character_white_hair_walking.png",
+      "bytes": 656978,
+      "sha256": "9377345afd8f5e30d671653446ee44ee36b1411b90818fd9297cdf428740182f",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGBA",
+      "role": "hero"
+    },
+    {
+      "name": "forest_treeline_midground.png",
+      "bytes": 651869,
+      "sha256": "5b94102b3dfc2d6332d5839c51119f3600ff8f2f953a58640d9853ea19e5905e",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "grouped-midground"
+    },
+    {
+      "name": "mountains_hills_far.png",
+      "bytes": 578896,
+      "sha256": "ecf81351ff03f6bb9e70e551bd75831ea512d004a3dd9ae1b45fbcbd9b71e446",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "far-landscape"
+    },
+    {
+      "name": "rocks_leaves_left.png",
+      "bytes": 772254,
+      "sha256": "bfe7f42697b68cbee7a887dc41f898b0183c346ebce99ef11c809358a2971877",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "role": "foreground"
+    },
+    {
+      "name": "rocks_shrubs_right.png",
+      "bytes": 653018,
+      "sha256": "bdc3cf93523ba479826d3c7a0648b5970cca78c8836d2736ed0da5afcb8b626c",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGBA",
+      "role": "foreground"
+    },
+    {
+      "name": "tree_olive_hero.png",
+      "bytes": 885731,
+      "sha256": "15f544adfb670bd71c378aff35821b84f9d152c13baf078a05d4529dea0a6dd7",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGBA",
+      "role": "tree"
+    },
+    {
+      "name": "tree_pine_hero.png",
+      "bytes": 586586,
+      "sha256": "80c468493e3a9e71d5f1e29466a9db451eec5dbb0ab7932663da24c4697c0502",
+      "width": 1086,
+      "height": 1448,
+      "mode": "RGBA",
+      "role": "tree"
+    },
+    {
+      "name": "sky_sun_clouds.png",
+      "bytes": 1228233,
+      "sha256": "240bc9d9653663705a46efe464788bb295df9fbb5e3a88775450fbae32644b1d",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "role": "sky-environment"
+    },
+    {
+      "name": "ground_meadow.png",
+      "bytes": 666432,
+      "sha256": "6c851bb21c00b5420b58b11ec66eaa37a373f51a13a471b79454689101ec06f2",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "ground-source"
+    }
+  ]
+}
