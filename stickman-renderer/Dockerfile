@@ -17,7 +17,9 @@ COPY test ./test
 # Copy versioned narrative story plans and their validator for real image/build tests.
 COPY films ./films
 COPY library ./library
-COPY server.mjs render-lib.mjs render-hero-art.mjs art-fonts.mjs svg-motion-v1.mjs ./
+COPY server.mjs render-lib.mjs render-hero-art.mjs art-fonts.mjs svg-motion-v1.mjs forest-static-scene-v1.mjs ./
+# Prevent missing explicitly imported production modules from reaching deployment.
+RUN node --check forest-static-scene-v1.mjs && node --test test/forest-static-scene-v1.test.mjs
 RUN node scripts/materialize-art.mjs
 
 # Only internal Docker network. The user-facing action is strictly allowlisted
