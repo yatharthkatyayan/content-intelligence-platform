@@ -27,6 +27,17 @@ class ForestPngSourcesTests(unittest.TestCase):
                     kit.install(Path(d))
                 self.assertFalse((Path(d)/"images").exists())
 
+    def test_lossless_png_reencoding_uses_pixel_identity(self):
+        with tempfile.TemporaryDirectory() as d:
+            a=Path(d)/"a.png"
+            b=Path(d)/"b.png"
+            image=Image.new("RGBA",(8,7),(14,40,90,200))
+            image.save(a,compress_level=1)
+            image.save(b,compress_level=9)
+            self.assertNotEqual(kit.digest_file(a),kit.digest_file(b))
+            self.assertEqual(kit.pixel_sha(a,"RGBA",(8,7)),
+                             kit.pixel_sha(b,"RGBA",(8,7)))
+
     def test_collision_never_overwrites_existing_png(self):
         with tempfile.TemporaryDirectory() as d:
             original=Path(d)/"original.png"
@@ -34,10 +45,11 @@ class ForestPngSourcesTests(unittest.TestCase):
             out=Path(d)/"target.png"
             out.write_bytes(b"ORIGINAL_FILE_PRESERVED")
             item={"name":"original.png","sha256":kit.digest_file(original),
+                  "pixelSha256":kit.pixel_sha(original,"RGBA",(10,10)),
                   "bytes":original.stat().st_size,"width":10,"height":10,"mode":"RGBA"}
             with self.assertRaises(FileExistsError):
-                kit._write_immutable(out,original,item)
+                kit._write_immutable(out,original,item['sha256'])
             self.assertEqual(out.read_bytes(),b"ORIGINAL_FILE_PRESERVED")
-            kit._verify_source(original,item)
+            self.assertEqual(kit._verify_source(original,item),item["sha256"])
 
 if __name__=="__main__":unittest.main()
