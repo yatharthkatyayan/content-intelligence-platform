@@ -1,5 +1,15 @@
 # First Approach B PNG camera-only forest — full 120-frame Disney multiplane quality audit
 
+## 2026-10-26 OWNER CORRECTION — supersedes subjective camera/end-frame blockers in the old audit below
+
+Owner confirms that **large natural apparent-scale growth when the virtual drone approaches/passes the boy is correct and explicitly ACCEPTED**. `CAMERA-01`, `CAMERA-02` and `END-01`, as originally framed ("avoid oversized boy" / "choose destination" / "must end on a scenic vista"), are **no longer hard or creative blockers**. Preserve numeric findings (3.25× boy scale, 1.10× mountains, starting left crop around frame85) only as factual measurements. The camera is **a free-flight drone** with XYZ movement and yaw/pitch/roll, not constrained to fixed XY or primarily monotonic Z, though all scene art stays fixed for the first test. Choosing destination, editing path, final angle and end-frame effect is **DEFERRED**; do not fix route to satisfy this audit.
+
+The new **top priority** is the absence of scene BREAKS as the camera changes viewpoint: visible blue sky below the current cutout-only meadow (ground alpha island), insufficient ground extension and root/shoe contacts, occluded background missing after foreground reveals, physically impossible rectangle/card exposure, near-plane whole-plane dropout, compositing and actual depth conflicts, revealed blank sky at artwork boundaries. A realistic close-up with no gaps is a successful technical result even if it crops the boy. Fix broken fixed-painted-world representation, not camera proximity.
+
+Disney's actual art was separate painted transparent **glass levels** with full background behind (not computer segmentation from one source image). For our initial 1672×941 artwork, creating **reusable source-backed painted cutouts and reconstructed hidden regions** is the missing scene-construction stage. Follow [the new source-to-scene construction contract](../DRONE_MULTIPLANE_CUTOUT_CONSTRUCTION_FROM_OPENING_FRAME_2026-10-26.md). Historical table, frame numbers, and source math below are retained as evidence, but the old PRIORITY P0 label for intentional zoom/crop has been superseded by this owner preference.
+
+
+
 **Reviewed:** 2026-10-26. **Review-only:** no new MP4 render, worker deployment, scene-asset change, or creative approval.  
 **Source:** owner-uploaded **original Windows MP4**, independently SHA-verified against the worker render receipt.
 
