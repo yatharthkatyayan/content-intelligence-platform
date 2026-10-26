@@ -265,6 +265,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-reference.calibrate",
     "media.forest-v2-reference.fit-candidate",
     "media.forest-v2-reference.gold-candidate",
+    "media.forest-v2-reference.visual-fit-propose",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
     "media.stickman-comic-v4.render",
@@ -5516,6 +5517,24 @@ def command_to_call(
         suffix = "png" if action.endswith("-png") else "svg"
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
+
+    if action == "media.forest-v2-reference.visual-fit-propose":
+        if args:
+            raise ValueError("Pinned visual-fit experiments accept no caller coordinates or paths")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/visual-fit-propose", {})
+
+    if action == "media.forest-v2-reference.visual-fit-replay-verify":
+        if args:
+            raise ValueError("Visual-fit replay does not accept caller data")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/visual-fit-replay-verify")
+
+    if action == "media.forest-v2-reference.inspect-visual-fit":
+        if set(args) != {"variant"} or args.get("variant") not in {"tree-gentle", "tree-wide", "tree-rock"}:
+            raise ValueError("Expected one fixed visual-fit variant")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/visual-fit-inspect/{args['variant']}")
 
     if action == "media.forest-v2-reference.gold-replay-verify":
         if args:
