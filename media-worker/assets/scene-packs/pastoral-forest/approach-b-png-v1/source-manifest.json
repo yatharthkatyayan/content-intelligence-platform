@@ -10,7 +10,8 @@
       "width": 1086,
       "height": 1448,
       "mode": "RGBA",
-      "role": "hero"
+      "role": "hero",
+      "pixelSha256": "9fccf3bb799d00b99d5d2161260ffb8b9d662d882dbc7058cd96b95e0ddf6875"
     },
     {
       "name": "forest_treeline_midground.png",
@@ -19,7 +20,8 @@
       "width": 1672,
       "height": 941,
       "mode": "RGBA",
-      "role": "grouped-midground"
+      "role": "grouped-midground",
+      "pixelSha256": "83881b687476ad7b1a6ba4d88038138a736bfeb54566cbf36e7b250dff00be4f"
     },
     {
       "name": "mountains_hills_far.png",
@@ -28,7 +30,8 @@
       "width": 1672,
       "height": 941,
       "mode": "RGBA",
-      "role": "far-landscape"
+      "role": "far-landscape",
+      "pixelSha256": "aa0e91d422a6524f4109965eac9cfc3d9765102574d2504c9f486634b4a727d1"
     },
     {
       "name": "rocks_leaves_left.png",
@@ -37,7 +40,8 @@
       "width": 1448,
       "height": 1086,
       "mode": "RGBA",
-      "role": "foreground"
+      "role": "foreground",
+      "pixelSha256": "6b13e3f3be1c1ec84ffdea2361d0927c83f18d3f63c5ed22e4891b20324f5c30"
     },
     {
       "name": "rocks_shrubs_right.png",
@@ -46,7 +50,8 @@
       "width": 1448,
       "height": 1086,
       "mode": "RGBA",
-      "role": "foreground"
+      "role": "foreground",
+      "pixelSha256": "488ae0b278d85f2a39764095cbe15a16c00a194b24bd679e00a69f4123e119bd"
     },
     {
       "name": "tree_olive_hero.png",
@@ -55,7 +60,8 @@
       "width": 1086,
       "height": 1448,
       "mode": "RGBA",
-      "role": "tree"
+      "role": "tree",
+      "pixelSha256": "00d8364f2f716f4b6e1485b089a33cf4c9539b4a7d323ad6366e8c35c3632eec"
     },
     {
       "name": "tree_pine_hero.png",
@@ -64,7 +70,8 @@
       "width": 1086,
       "height": 1448,
       "mode": "RGBA",
-      "role": "tree"
+      "role": "tree",
+      "pixelSha256": "c0bc98da3e77f706f9a9006d8055acfe31ed4bd6b3438ce5fd41bfab380d1fd7"
     },
     {
       "name": "sky_sun_clouds.png",
@@ -73,7 +80,8 @@
       "width": 1672,
       "height": 941,
       "mode": "RGB",
-      "role": "sky-environment"
+      "role": "sky-environment",
+      "pixelSha256": "e8bbeafc192b6608a0ae829d70363cd3ff6d2562bb30a3f1ea495cd95d3be1a8"
     },
     {
       "name": "ground_meadow.png",
@@ -82,7 +90,8 @@
       "width": 1672,
       "height": 941,
       "mode": "RGBA",
-      "role": "ground-source"
+      "role": "ground-source",
+      "pixelSha256": "c88d6e3b19b929ec5adfcb6c10a780a5f96f2a5e316e4ccc2bb2797a8bc3f93a"
     }
   ]
 }
