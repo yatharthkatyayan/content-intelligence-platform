@@ -31,10 +31,10 @@ from .forest_v2_scene_builder import GROUND_NAME
 from .forest_v2_scene_preview import Scene
 
 router = APIRouter()
-REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/frame-zero-layer-lock-v1")
+REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/frame-zero-layer-lock-v2")
 CAMERA = v1.Camera(0.0, 0.0, 0.0)
 GROUND_Z = 14.0
-SCHEMA = "FOREST_V2_FIXED_INITIAL_XY_LAYER_PROGRESS_V1"
+SCHEMA = "FOREST_V2_FIXED_INITIAL_XY_LAYER_PROGRESS_V2"
 # Painter-style assembly at the reference camera only, without pretending to
 # have verified any other viewpoint. Stage numbers are locked, never reordered.
 STEPS = (
@@ -114,6 +114,16 @@ def _ground_underlay(image: Image.Image) -> Image.Image:
     return Image.fromarray(rgba, "RGBA")
 
 
+def _shift_at_camera_zero(p: v1.Prop, dx_px: float, dy_px: float) -> v1.Prop:
+    """Bounded image-space pose correction; keep original depth and art."""
+    if abs(dx_px)>120 or abs(dy_px)>80:
+        raise ValueError("Unbounded source composition correction")
+    return v1.Prop(p.id,p.asset,p.z,
+                   p.x+dx_px*p.z/v1.FOCAL_REF,
+                   p.y-dy_px*p.z/v1.FOCAL_REF,
+                   p.width,p.height,p.rgba)
+
+
 def _stage_image(scene: Scene, index: int):
     label, id = STEPS[index]
     if id == "sky":
@@ -125,6 +135,8 @@ def _stage_image(scene: Scene, index: int):
         return _plane(id, scene.meadow, GROUND_Z - 0.01)
     for p in (scene.far, scene.mid, *scene.objects):
         if p.id == id:
+            if id == "mountain_group":
+                return _shift_at_camera_zero(p, -85.0, 15.0)
             return p
     raise ValueError("Missing required original illustrated cutout " + id)
 
