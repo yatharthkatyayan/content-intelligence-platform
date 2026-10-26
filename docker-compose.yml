@@ -112,6 +112,7 @@ services:
       - "${CONTENT_PLATFORM_GENERATED_HOST_PATH:-./generated}:/app/generated"
       - ml_model_cache:/app/model-cache
       - "${ANIME_MEDIA_HOST_PATH:-./local-media}:/app/local-media:ro"
+      - "${USERPROFILE}/Downloads:/app/forest-source-downloads:ro"
       - "${ANIME_ANALYSIS_PROXY_HOST_PATH:-./analysis-proxy}:/app/analysis-proxy"
 
 
