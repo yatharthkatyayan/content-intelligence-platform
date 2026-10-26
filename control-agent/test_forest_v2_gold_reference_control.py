@@ -16,6 +16,16 @@ class SourceFaithfulGoldActionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.command_to_call(action,bad)
 
+    def test_replay_requires_frozen_scene_no_mutation(self):
+        action="media.forest-v2-reference.gold-replay-verify"
+        r=app.command_to_call(action,{})
+        self.assertEqual(r.method,"GET")
+        self.assertTrue(r.url.endswith("/gold-reference-replay-verify"))
+        for bad in ({"path":"other"},{"adjust":[2,3]},{"approved":True},
+                    {"replaceOld":True}):
+            with self.assertRaises(ValueError):
+                app.command_to_call(action,bad)
+
     def test_inspection_only_accepts_fixed_preview_labels(self):
         for name in ("candidate","half-blend"):
             action="media.forest-v2-reference.inspect-gold-"+name
