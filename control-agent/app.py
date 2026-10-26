@@ -256,6 +256,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r7.render",
     "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r8.render",
     "media.asset-library.organize",
+    "media.forest-svg-kit.install",
     "media.stickman-comic-v4.render",
     "media.stickman-run-reference.render",
     "media.stickman-hero-art.render",
@@ -5474,6 +5475,23 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-svg-motion-v1/preview",
+        )
+
+    if action == "media.forest-svg-kit.install":
+        if args:
+            raise ValueError("Fixed forest SVG kit installation accepts no caller arguments")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/scene-packs/pastoral-forest-approach-b-v1/install",
+            {},
+        )
+
+    if action == "media.forest-svg-kit.status":
+        if args:
+            raise ValueError("Forest SVG kit status accepts no caller arguments")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/scene-packs/pastoral-forest-approach-b-v1/status",
         )
 
     if action == "media.asset-library.organize":
