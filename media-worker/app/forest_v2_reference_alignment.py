@@ -292,6 +292,83 @@ def calibrate(root: Path) -> dict:
             "silhouetteApproved":False,"videoRendered":False}
 
 
+def replay_verify(root: Path) -> dict:
+    """Prove frozen snapshot recreates the same opening with original assets."""
+    root = root.resolve()
+    folder = root / OUTPUT_RELATIVE / ("ref-"+REF_PIXEL_SHA[:16])
+    path = folder/"replayable-world-depth-snapshot.json"
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("No reference-calibrated scene snapshot exists")
+    report = json.loads(path.read_text("utf8"))
+    if report["schema"] != SCHEMA or report["reference"]["pixelSHA256"] != REF_PIXEL_SHA:
+        raise ValueError("Reference scene snapshot has wrong source identity")
+    if hashlib.sha256(v1.VEC_LAYOUT.read_bytes()).hexdigest() != report["sourceLayout"]["sha256"]:
+        raise ValueError("Opening layout changed since depth snapshot")
+    scene = v2.load_scene(root)
+    if scene.world.world_fingerprint != report["sceneWorldFingerprint"]:
+        raise ValueError("Scene/source fingerprint changed since depth snapshot")
+    expected = {a["id"]: a for a in report["objects"]}
+    actual = {p.id: p for p in (scene.far, scene.mid, *scene.objects)}
+    if len(expected) != 10 or set(expected) != set(actual):
+        raise ValueError("Snapshot/world object count or instance IDs changed")
+    for ident, old in expected.items():
+        p = actual[ident]
+        fields = {"x":p.x,"y":p.y,"z":p.z,"width":p.width,"height":p.height}
+        if old["world"] != fields or old["depth"] != p.z:
+            raise ValueError("World XYZ/size mismatch: " + ident)
+    im=v2.frame(scene,0.0,REF_SIZE)
+    b=io.BytesIO()
+    im.save(b,format="PNG",optimize=True)
+    if hashlib.sha256(b.getvalue()).hexdigest() != report["artifacts"]["projected.png"]["sha256"]:
+        raise ValueError("Reference opening projection changed on replay")
+    return {"status":"REPLAY_VERIFIED","originalObjects":10,
+            "camera":report["camera"],
+            "worldFingerprint":report["sceneWorldFingerprint"],
+            "referencePixelSHA256":REF_PIXEL_SHA,
+            "openingImageSHA256":report["artifacts"]["projected.png"]["sha256"],
+            "silhouetteApproved":report["silhouettesApproved"]}
+
+
+def inspect_diagnostic(root: Path, name: str) -> dict:
+    allowed={"reference", "projected", "reference-vs-projected",
+             "half-blend", "difference-3x"}
+    if name not in allowed:
+        raise ValueError("Unknown calibration preview")
+    folder=root.resolve()/OUTPUT_RELATIVE/("ref-"+REF_PIXEL_SHA[:16])
+    manifest=json.loads((folder/"replayable-world-depth-snapshot.json").read_text("utf8"))
+    png_name=name+".png"
+    imagepath=folder/png_name
+    raw=imagepath.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=manifest["artifacts"][png_name]["sha256"]:
+        raise ValueError("Calibration preview checksum changed")
+    with Image.open(io.BytesIO(raw)) as im:
+        thumb=im.convert("RGB")
+        thumb.thumbnail((560,260),Image.Resampling.LANCZOS)
+        out=io.BytesIO()
+        thumb.save(out,format="JPEG",quality=59,optimize=True)
+    import base64
+    return {"status":"READY","preview":name,"sourceSHA256":manifest["reference"]["sha256"],
+            "imageSHA256":manifest["artifacts"][png_name]["sha256"],
+            "sampleBase64":base64.b64encode(out.getvalue()).decode("ascii"),
+            "sampleMimeType":"image/jpeg", "silhouetteApproved":False}
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/reference-replay-verify")
+def replay_route():
+    try:
+        return replay_verify(Path(os.getenv("MEDIA_ROOT","/app/generated")))
+    except (ValueError,OSError,KeyError) as e:
+        raise HTTPException(status_code=400,detail=str(e)) from e
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/reference-inspect/{name}")
+def inspect_route(name: str):
+    try:
+        return inspect_diagnostic(Path(os.getenv("MEDIA_ROOT","/app/generated")),name)
+    except (ValueError,OSError,KeyError) as e:
+        raise HTTPException(status_code=400,detail=str(e)) from e
+
+
 @router.get("/api/v1/media/forest-approach-b-v2/reference-discover")
 def discover_route():
     return locate_reference(Path(os.getenv("MEDIA_ROOT","/app/generated")))[0]
