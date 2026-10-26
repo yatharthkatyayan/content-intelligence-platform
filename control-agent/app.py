@@ -5517,6 +5517,19 @@ def command_to_call(
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-png-svg-compare-v1/inspect/{suffix}")
 
+    if action == "media.forest-v2-reference.gold-candidate":
+        if args:
+            raise ValueError("Source-faithful golden tree candidate takes no user paths or mutable poses")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/gold-reference-candidate", {})
+    if action in ("media.forest-v2-reference.inspect-gold-candidate",
+                  "media.forest-v2-reference.inspect-gold-half-blend"):
+        if args:
+            raise ValueError("Golden source comparison accepts no arbitrary options")
+        label = action.removeprefix("media.forest-v2-reference.inspect-gold-")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/gold-reference-inspect/{label}")
+
     if action == "media.forest-v2-reference.inspect-object":
         allowed = {
             "walking_boy", "mountain_group", "mid_forest_group",
