@@ -8,6 +8,12 @@ The real live Windows image inventory [control #7455](https://github.com/yathart
 
 **Status:** proposed V1 composition defaults requested for discussion on 2026-10-26; **not a hard creative cap or authorization to render**. Linked from canonical `docs/MULTILAYER_DEPTH_VIDEO_DIRECTION.md`. Applies to fixed-world 2.5D drone scenes with the accepted numbered-word r5 global camera grammar.
 
+## 2026-10-26 latest forest status — verified sources and CAMERA-ONLY Disney multiplane test
+
+The owner chose a **Disney-style multiplane camera-only first comparison**: all scenery, character pose, rock/tree cutouts, sky and ground must be **static in fixed world XYZ**; only the single shared camera advances through Z and optionally steers in XY. No animated leaves/trees/clouds/grass, fake independent scroll or recenter. The original **nine** approved PNGs (including source sky and meadow) have been located/installed/verified on the existing Windows `generated/images` mount; seven true SVGs are verified; V1 and **alpha-corrected V2** PNG/SVG static stills were rendered and independently inspected on Windows (#7466–#7481). The formerly oversized raster-PNG-versus-SVG alpha pivot mismatch **was fixed in V2**. Art approval still pending. The meadow is still screen-space artwork, not a world-horizontal terrain plane, and there is **no new Approach B animated MP4**. Before new camera work, approve the opening composition, construct fixed physically projected terrain and one real 3D camera, then validate dense whole-frame clearance/LOD across a continuous camera-only route.
+
+See [full Disney multiplane reference, exact status and next tests](DISNEY_MULTIPLANE_CAMERA_ONLY_FOREST_REFERENCE_2026-10-26.md); the rest of this composition/LOD guide remains applicable as proposed scene-quality guidance.
+
 ## Core correction: not everything should be a movable-in-perspective individual prop
 
 Use a hierarchy of drawable assets and world-space placements rather than one isolated PNG for every bush/rock/cloud/tree:
