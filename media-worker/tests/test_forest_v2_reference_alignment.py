@@ -53,6 +53,17 @@ class ForestReferenceAlignmentTests(unittest.TestCase):
         self.assertGreater(best["candidateOutlineAgreement"],0.97)
         self.assertFalse(best["automaticallyApplied"])
 
+    def test_object_crop_rejects_unregistered_instance(self):
+        with tempfile.TemporaryDirectory() as d:
+            from unittest.mock import patch
+            fake={"objects":[{"id":"walking_boy","targetReferenceBoxPx":[10,10,20,30],
+                              "actualProjectedSilhouetteBoxPx":[10,10,30,40]}]}
+            # Never read arbitrary names or paths from a caller.
+            with patch.object(alignment.json,"loads",return_value=fake):
+                with patch.object(Path,"read_text",return_value="{}"):
+                    with self.assertRaises(ValueError):
+                        alignment.object_reference_review(Path(d),"../fake")
+
     def test_raw_reference_image_not_synthetic_substitute(self):
         wrong=Image.new("RGBA",alignment.REF_SIZE,(24,55,110,255))
         self.assertNotEqual(alignment.pixel_sha(wrong),alignment.REF_PIXEL_SHA)
