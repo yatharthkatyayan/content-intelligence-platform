@@ -218,6 +218,59 @@ def verify_installed(media_root: Path) -> dict:
             "windowsRelativeFolder":SCENE_RELATIVE.as_posix()}
 
 
+def inventory_downloads() -> dict:
+    """Bounded metadata-only inventory; do not return unrelated private filenames."""
+    import collections
+    extensions = collections.Counter()
+    dimensions = collections.Counter()
+    pngs = []
+    traversed = 0
+    if DOWNLOADS.is_dir():
+        for path in DOWNLOADS.rglob("*"):
+            traversed += 1
+            if traversed > MAX_SCAN_ENTRIES:
+                break
+            if path.is_symlink() or not path.is_file():
+                continue
+            ext=path.suffix.lower()
+            if ext not in (".png",".webp",".jpg",".jpeg"):
+                continue
+            extensions[ext] += 1
+            try:
+                stat=path.stat()
+                if stat.st_size<10000 or stat.st_size>MAX_FILE_BYTES:
+                    continue
+                with Image.open(path) as im:
+                    dims=im.size
+                    mode=im.mode
+                    formatname=im.format
+                dimensions[str(dims[0])+"x"+str(dims[1])] += 1
+                lower=path.stem.lower()
+                relevant=any(token in lower for token in (
+                    "chatgpt","image","forest","tree","boy","sky","ground",
+                    "meadow","rock","mountain","layer","olive","pine",
+                    "background","pastel"))
+                pngs.append({"filename":path.name if relevant else None,
+                             "dimension":list(dims),
+                             "mode":mode,"format":formatname,
+                             "sizeBytes":stat.st_size,"modifiedEpoch":int(stat.st_mtime),
+                             "relevantFilename":relevant})
+            except (OSError,ValueError):
+                continue
+    recent=sorted(pngs,key=lambda x:x["modifiedEpoch"],reverse=True)[:50]
+    return {"status":"READY","downloadMountPresent":DOWNLOADS.is_dir(),
+            "scannedEntries":min(traversed,MAX_SCAN_ENTRIES),
+            "imageExtensions":dict(extensions),
+            "commonDimensions":dimensions.most_common(16),
+            "recentRasterMetadata":recent}
+
+@router.get("/api/v1/media/forest-approach-b-png-v1/inventory")
+def inventory_route():
+    try:
+        return inventory_downloads()
+    except OSError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
 @router.get("/api/v1/media/forest-approach-b-png-v1/discover")
 def discover_route():
     try:
