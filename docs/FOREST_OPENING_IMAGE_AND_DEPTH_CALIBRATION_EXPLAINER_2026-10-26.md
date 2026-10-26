@@ -101,3 +101,10 @@ Example first-shot camera `camera_at(t)` in V1 is a 6s eased +Z push `cameraZ=3.
 - [V2 source underpaint](../media-worker/app/forest_v2_scene_builder.py)
 - [Actual first 120-frame video audit](short-production-runs/2026-10-26-forest-camera-only-v1-120-frame-visual-qa.md)
 - [Actual four Windows V2 stills](short-production-runs/2026-10-26-forest-approach-b-v2-scenic-plates-run.md)
+
+## 2026-10-27 follow-up clarification — world-space sizing is not new work
+
+Owner asked whether sizing distant cutouts larger in world space had already been implemented. **YES, it was already present before this conversation.** Historical source commit [`cc18d02a8383b51f0c715a4ff0ec85f6f529986b`](https://github.com/yatharthkatyayan/content-intelligence-platform/commit/cc18d02a8383b51f0c715a4ff0ec85f6f529986b) added the existing `opening-hybrid-layout.json` on **2026-10-26** with `world.width/height` and `depth` assigned per instance. Current `media-worker/app/forest_approach_b_camera_v1.py` loads those values and `_vertical(p)` uses physical world width/height to form each plane. This **is not a proposed future feature**: e.g., boy `Z=5.1,width≈0.981`, mid forest `Z=17,width≈17.382`, mountain `Z=38,width≈39.563`. This deliberate large distant mountain card is already a core behavior of both V1 and V2 previews.
+
+**Do not conflate** "we already have correctly sized world quads" with "we automatically infer true depth or optimize scaling when editing any arbitrary Z value." The first is complete in the existing fixed scene manifest/render; the latter is not yet an automated general-purpose depth authoring solver. The user's question arose because prior explanations about cutout completeness and multi-plane scenery did not explicitly show this existing sizing; avoid listing world-size scaling as new code work in V2 planning or asking the user to regenerate every PNG at a different native pixel size. PNG resolution / art sharpness at extreme proximity is separate from world quad dimensions.
+
