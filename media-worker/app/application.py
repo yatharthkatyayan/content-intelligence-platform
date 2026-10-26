@@ -19,6 +19,7 @@ from .forest_svg_scene_pack import router as forest_svg_scene_pack_router
 from .forest_static_scene import router as forest_static_scene_router
 from .forest_png_scene_assets import router as forest_png_scene_assets_router
 from .forest_png_scene_preview import router as forest_png_scene_preview_router
+from .forest_approach_b_camera_v1 import router as forest_approach_b_camera_v1_router
 
 
 app.include_router(analysis_proxy_router)
@@ -41,4 +42,5 @@ app.include_router(forest_svg_scene_pack_router)
 app.include_router(forest_static_scene_router)
 app.include_router(forest_png_scene_assets_router)
 app.include_router(forest_png_scene_preview_router)
+app.include_router(forest_approach_b_camera_v1_router)
 
