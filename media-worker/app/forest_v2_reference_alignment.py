@@ -496,6 +496,74 @@ def fit_inspect_route(name: str):
         raise HTTPException(status_code=400,detail=str(e)) from e
 
 
+def object_reference_review(root: Path, object_id: str) -> dict:
+    """Native-coordinate, small JPEG per-object original vs two 2.5D states.
+
+    This is visual QA only. Mask/contour match is NOT claimed by a crop alone.
+    """
+    folder=root.resolve()/OUTPUT_RELATIVE/("ref-"+REF_PIXEL_SHA[:16])
+    initial=json.loads((folder/"replayable-world-depth-snapshot.json").read_text("utf8"))
+    objects={o["id"]:o for o in initial["objects"]}
+    if object_id not in objects:
+        raise ValueError("Unknown fixed original cutout instance")
+    item=objects[object_id]
+    box=item["actualProjectedSilhouetteBoxPx"]
+    t=item["targetReferenceBoxPx"]
+    if not box or not t:
+        raise ValueError("Object silhouette missing or authored reference box missing")
+    left=max(0,min(box[0],t[0])-38)
+    top=max(0,min(box[1],t[1])-38)
+    right=min(REF_SIZE[0],max(box[2],t[0]+t[2])+38)
+    bottom=min(REF_SIZE[1],max(box[3],t[1]+t[3])+38)
+    if right<=left or bottom<=top:
+        raise ValueError("Expected object ROI outside reference")
+    original_path=folder/"reference.png"
+    current_path=folder/"projected.png"
+    candidate_path=folder/"fit-candidate.png"
+    # All three panels use EXACTLY the same crop rectangle. The fitting
+    # candidate is a separate immutable diagnostic, not our source scene.
+    with Image.open(original_path) as im: source=im.convert("RGB").crop((left,top,right,bottom))
+    with Image.open(current_path) as im: before=im.convert("RGB").crop((left,top,right,bottom))
+    if candidate_path.is_file():
+        candidate_report=json.loads((folder/"reference-geometric-fit-candidate-v1.json").read_text("utf8"))
+        if file_sha(candidate_path)!=candidate_report["openingHashes"]["fit-candidate.png"]:
+            raise ValueError("Geometric fit candidate image hash changed")
+        with Image.open(candidate_path) as im:
+            after=im.convert("RGB").crop((left,top,right,bottom))
+        adjusted=object_id in {a["id"] for a in candidate_report["automaticAdjustmentsAppliedToCANDIDATEOnly"]}
+    else:
+        after=before.copy()
+        adjusted=False
+    import base64
+    from PIL import ImageOps
+    result=Image.new("RGB",(720,310),"#eaf0ef")
+    draw=ImageDraw.Draw(result)
+    panels=(("REFERENCE",source),("CURRENT",before),("FIT CANDIDATE",after))
+    for index,(title,picture) in enumerate(panels):
+        thumb=ImageOps.contain(picture,(232,274),Image.Resampling.LANCZOS)
+        x=index*240+(240-thumb.width)//2
+        y=30+(274-thumb.height)//2
+        result.paste(thumb,(x,y))
+        draw.text((index*240+12,8),title,fill="#253c4d")
+    out=io.BytesIO()
+    result.save(out,format="JPEG",quality=46,optimize=True)
+    return {"status":"READY","objectId":object_id,"referenceCropPx":[left,top,right,bottom],
+            "referencePixelSHA256":REF_PIXEL_SHA,
+            "authoredBoxPx":t,"projectedSilhouetteBoxPx":box,
+            "referenceOutlineScore":item["referenceOutlineScore"],
+            "candidateShiftApplied":adjusted,"imageWidth":720,"imageHeight":310,
+            "sampleBase64":base64.b64encode(out.getvalue()).decode("ascii"),
+            "sampleMimeType":"image/jpeg","silhouetteApproved":False}
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/reference-object-inspect/{object_id}")
+def reference_object_inspect_route(object_id: str):
+    try:
+        return object_reference_review(Path(os.getenv("MEDIA_ROOT","/app/generated")),object_id)
+    except (ValueError,OSError,KeyError) as e:
+        raise HTTPException(status_code=400,detail=str(e)) from e
+
+
 @router.get("/api/v1/media/forest-approach-b-v2/reference-discover")
 def discover_route():
     return locate_reference(Path(os.getenv("MEDIA_ROOT","/app/generated")))[0]
