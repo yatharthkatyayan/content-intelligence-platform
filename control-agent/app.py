@@ -260,6 +260,7 @@ MUTATING_ACTIONS = {
     "media.forest-svg-kit.install",
     "media.forest-static-scene.render",
     "media.forest-png-source.install",
+    "media.forest-v2-source.install",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
     "media.stickman-comic-v4.render",
