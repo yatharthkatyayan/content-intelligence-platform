@@ -198,6 +198,75 @@ def run(root: Path) -> dict:
             "silhouetteApproved":False,"videoRendered":False}
 
 
+def replay_saved_world(root: Path) -> dict:
+    """Rebuild exact gold-candidate view from frozen source hashes and XYZ sizes."""
+    root=root.resolve()
+    folder=root/ASSET_FOLDER
+    manifest_path=folder/"gold-reference-candidate-depth-world-v1.json"
+    manifest=json.loads(manifest_path.read_text("utf8"))
+    if (manifest["schema"]!="FOREST_V2_SOURCE_FAITHFUL_GOLD_TREES_CANDIDATE_V1"
+            or manifest["referencePixelSHA256"]!=REF_PIXEL_SHA
+            or manifest["silhouetteApproved"] or manifest["usableForFinalVideo"]):
+        raise ValueError("Unrecognized or incorrectly promoted gold world snapshot")
+    parent=root/OUTPUT_RELATIVE/("ref-"+REF_PIXEL_SHA[:16])
+    if file_sha(parent/"replayable-world-depth-snapshot.json")!=manifest["parentDepthManifestSHA256"]:
+        raise ValueError("Original world snapshot changed")
+    if file_sha(parent/"reference-geometric-fit-candidate-v1.json")!=manifest["parentFitManifestSHA256"]:
+        raise ValueError("Parent geometric fit changed")
+    scene=v2.load_scene(root)
+    frozen=json.loads((parent/"replayable-world-depth-snapshot.json").read_text("utf8"))
+    if scene.world.world_fingerprint!=frozen["sceneWorldFingerprint"]:
+        raise ValueError("Source world fingerprint changed")
+    golds={x["id"]:x for x in manifest["referenceDerivedCutouts"]}
+    if set(golds)!={"olive_left_mid","olive_right_mid"}:
+        raise ValueError("Missing source-exact golden tree candidate")
+    records=manifest["objects"]
+    if len(records)!=10:
+        raise ValueError("Wrong number of world instances in saved scene")
+    props=[]
+    for source_prop in scene.objects:
+        saved=records[source_prop.id]
+        if source_prop.id in golds:
+            asset=folder/Path(golds[source_prop.id]["relativePath"]).name
+            if not asset.is_file() or file_sha(asset)!=golds[source_prop.id]["fileSHA256"]:
+                raise ValueError("Source-exact original tree asset changed")
+            with Image.open(asset) as im:
+                rgba=im.convert("RGBA")
+        else:
+            rgba=source_prop.rgba
+            if saved["sourceAsset"]!=source_prop.asset:
+                raise ValueError("Non-gold object asset changed")
+        props.append(v1.Prop(source_prop.id,saved["sourceAsset"],float(saved["z"]),
+                             float(saved["x"]),float(saved["y"]),
+                             float(saved["width"]),float(saved["height"]),rgba))
+    for special in (scene.far,scene.mid):
+        saved=records[special.id]
+        if any(saved[k]!=getattr(special,k) for k in ("x","y","z","width","height")):
+            raise ValueError("Complete scenic plate world position changed")
+    candidate=replace(scene,objects=tuple(props))
+    rendered=v2.frame(candidate,0,REF_SIZE)
+    png=io.BytesIO()
+    rendered.save(png,format="PNG",optimize=True)
+    expected=manifest["candidateOpeningPNGHashes"]["gold-reference-candidate.png"]
+    actual=hashlib.sha256(png.getvalue()).hexdigest()
+    if actual!=expected:
+        raise ValueError("Candidate cannot be reproduced bit-for-bit from persisted world poses")
+    return {"status":"REPLAY_VERIFIED_CANDIDATE","sourceReferencePixelSHA256":REF_PIXEL_SHA,
+            "objectsVerified":len(records),"originalAssetCountUnaffected":9,
+            "candidateManifestSHA256":file_sha(manifest_path),
+            "openingPNG_SHA256":actual,
+            "sourceCutoutsVerified":len(golds),
+            "silhouetteApproved":False,"videoRendered":False}
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/gold-reference-replay-verify")
+def replay_route():
+    try:
+        return replay_saved_world(Path(os.getenv("MEDIA_ROOT","/app/generated")))
+    except (OSError,ValueError,KeyError,FileNotFoundError) as e:
+        raise HTTPException(status_code=400,detail=str(e)) from e
+
+
 @router.post("/api/v1/media/forest-approach-b-v2/gold-reference-candidate")
 def run_route():
     try:
