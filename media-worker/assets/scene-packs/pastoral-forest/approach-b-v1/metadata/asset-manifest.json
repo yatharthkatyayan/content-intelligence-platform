@@ -1,0 +1,136 @@
+{
+  "schema": "forest-svg-kit-v1",
+  "sourceStatus": "AI_GENERATED_TRANSPARENT_PNGS_VECTORIZED",
+  "format": "TRUE_EDITABLE_VECTOR_PATHS_NO_EMBEDDED_RASTER",
+  "assets": [
+    {
+      "assetId": "forest.svg.v1.character_white_hair_walking",
+      "svg": "svg/character_white_hair_walking.svg",
+      "source": "source-png/character_white_hair_walking.png",
+      "sourceSha256": "9377345afd8f5e30d671653446ee44ee36b1411b90818fd9297cdf428740182f",
+      "svgSha256": "26694db569d8d3fdfc4a0f9b97fb7da7bb2cde649e37adc038ab331793f52687",
+      "svgBytes": 73135,
+      "viewBox": [
+        0.0,
+        0.0,
+        1086.0,
+        1448.0
+      ],
+      "pathElements": 9,
+      "xmlImageElements": 0,
+      "alphaBackgroundTransparent": true,
+      "vectorPathsOnly": true
+    },
+    {
+      "assetId": "forest.svg.v1.forest_treeline_midground",
+      "svg": "svg/forest_treeline_midground.svg",
+      "source": "source-png/forest_treeline_midground.png",
+      "sourceSha256": "5b94102b3dfc2d6332d5839c51119f3600ff8f2f953a58640d9853ea19e5905e",
+      "svgSha256": "be8aa9b3085457d633b39ea3374d14cbe4dac8c87e51f1f7fc6078f564483ad4",
+      "svgBytes": 76758,
+      "viewBox": [
+        0.0,
+        0.0,
+        1350.0,
+        760.0
+      ],
+      "pathElements": 16,
+      "xmlImageElements": 0,
+      "alphaBackgroundTransparent": true,
+      "vectorPathsOnly": true
+    },
+    {
+      "assetId": "forest.svg.v1.mountains_hills_far",
+      "svg": "svg/mountains_hills_far.svg",
+      "source": "source-png/mountains_hills_far.png",
+      "sourceSha256": "ecf81351ff03f6bb9e70e551bd75831ea512d004a3dd9ae1b45fbcbd9b71e446",
+      "svgSha256": "b87c2cb56d40fe6a024c7d125f533ac20c29cc2ac5814c60f04e751b7b7fac7f",
+      "svgBytes": 36694,
+      "viewBox": [
+        0.0,
+        0.0,
+        1350.0,
+        760.0
+      ],
+      "pathElements": 11,
+      "xmlImageElements": 0,
+      "alphaBackgroundTransparent": true,
+      "vectorPathsOnly": true
+    },
+    {
+      "assetId": "forest.svg.v1.rocks_leaves_left",
+      "svg": "svg/rocks_leaves_left.svg",
+      "source": "source-png/rocks_leaves_left.png",
+      "sourceSha256": "bfe7f42697b68cbee7a887dc41f898b0183c346ebce99ef11c809358a2971877",
+      "svgSha256": "32b71fffbcf5c4eeabfb027e64e1c8e3faa0321942608bb355f7cf74bf26f67f",
+      "svgBytes": 51779,
+      "viewBox": [
+        0.0,
+        0.0,
+        1050.0,
+        788.0
+      ],
+      "pathElements": 13,
+      "xmlImageElements": 0,
+      "alphaBackgroundTransparent": true,
+      "vectorPathsOnly": true
+    },
+    {
+      "assetId": "forest.svg.v1.rocks_shrubs_right",
+      "svg": "svg/rocks_shrubs_right.svg",
+      "source": "source-png/rocks_shrubs_right.png",
+      "sourceSha256": "bdc3cf93523ba479826d3c7a0648b5970cca78c8836d2736ed0da5afcb8b626c",
+      "svgSha256": "25d668d3534f9ead7ef079d9ede97edd437307f8e170cbf3ab896d2847f77fff",
+      "svgBytes": 38903,
+      "viewBox": [
+        0.0,
+        0.0,
+        1050.0,
+        788.0
+      ],
+      "pathElements": 14,
+      "xmlImageElements": 0,
+      "alphaBackgroundTransparent": true,
+      "vectorPathsOnly": true
+    },
+    {
+      "assetId": "forest.svg.v1.tree_olive_hero",
+      "svg": "svg/tree_olive_hero.svg",
+      "source": "source-png/tree_olive_hero.png",
+      "sourceSha256": "15f544adfb670bd71c378aff35821b84f9d152c13baf078a05d4529dea0a6dd7",
+      "svgSha256": "49fd2ed239c84c4157140d33afb0578bcc23ad8af261ff272a7173124fde0c1a",
+      "svgBytes": 60740,
+      "viewBox": [
+        0.0,
+        0.0,
+        788.0,
+        1050.0
+      ],
+      "pathElements": 11,
+      "xmlImageElements": 0,
+      "alphaBackgroundTransparent": true,
+      "vectorPathsOnly": true
+    },
+    {
+      "assetId": "forest.svg.v1.tree_pine_hero",
+      "svg": "svg/tree_pine_hero.svg",
+      "source": "source-png/tree_pine_hero.png",
+      "sourceSha256": "80c468493e3a9e71d5f1e29466a9db451eec5dbb0ab7932663da24c4697c0502",
+      "svgSha256": "2d48174d470a8c86562824db896c00e2a6e4a57bae1c4b92641f0832b3446e13",
+      "svgBytes": 55005,
+      "viewBox": [
+        0.0,
+        0.0,
+        788.0,
+        1050.0
+      ],
+      "pathElements": 9,
+      "xmlImageElements": 0,
+      "alphaBackgroundTransparent": true,
+      "vectorPathsOnly": true
+    }
+  ],
+  "visibleCutoutInstances": 10,
+  "svgMasterCount": 7,
+  "layoutFile": "metadata/opening-hybrid-layout.json"
+}
