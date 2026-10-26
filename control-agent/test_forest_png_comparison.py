@@ -4,7 +4,7 @@ import app
 
 class ForestPngControlTests(unittest.TestCase):
     def test_readonly_discovery_and_status(self):
-        for suffix in ("discover","status"):
+        for suffix in ("inventory","discover","status"):
             c=app.command_to_call("media.forest-png-source."+suffix,{})
             self.assertEqual(c.method,"GET")
             self.assertTrue(c.url.endswith("/forest-approach-b-png-v1/"+suffix))
