@@ -1,0 +1,30 @@
+{
+  "sourceAssetCount": 7,
+  "svgCount": 7,
+  "allTrueVectorPaths": true,
+  "anyEmbeddedRaster": false,
+  "boyLegTransparentInterval": {
+    "rowY": 1299,
+    "leftOpaqueRun": [
+      197,
+      326
+    ],
+    "rightOpaqueRun": [
+      650,
+      914
+    ],
+    "transparentGapPixels": 324,
+    "note": "SVG silhouette contains a gap at this pixel row; physical camera fit/viewport clearance NOT tested."
+  },
+  "initialCameraProjectionMaxErrorPx": 5.684341886080802e-14,
+  "staticPreviewFiles": [
+    "parallax-slight-strafe.png",
+    "parallax-deeper-shift.png",
+    "opening-reference-view.png",
+    "vector-cutout-contact-sheet.png",
+    "boy-alt.png"
+  ],
+  "sceneApproval": "AWAITING_USER_VISUAL_APPROVAL",
+  "videoRendered": false,
+  "windowsWorkerImportPerformed": false
+}
