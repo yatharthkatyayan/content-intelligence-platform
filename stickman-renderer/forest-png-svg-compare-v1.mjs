@@ -70,7 +70,7 @@ async function load(){
   if(pngs.size!==9||svgs.size!==7)throw Error('Incomplete sources');
   return {layout,pngs,svgs,hashes};
 }
-function compose({layout,pngs,svgs,hashes},variant){
+function compose({layout,pngs,svgs,hashes},variant,registration=null){
   if(variant!=='png'&&variant!=='svg')throw Error('Bad variant');
   const out=[
     '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">',
@@ -83,7 +83,9 @@ function compose({layout,pngs,svgs,hashes},variant){
   for(const p of world){
     if(p.depth < 26 && !out.some(x=>x.includes('data-role="source-ground"')))
       out.push(imageElement(pngs.get('ground_meadow'),'',W,H,'data-role="source-ground"'));
-    const [sx,sy,tx,ty]=p.imageAffineAtView;
+    const [sx,sy,tx,ty]=registration && variant==='png'
+      ? registeredAffineForBox(p.visualBoxPx,registration.get(p.asset))
+      : p.imageAffineAtView;
     const tr='matrix('+[sx,0,0,sy,tx,ty].map(x=>Number(x.toFixed(9))).join(' ')+')';
     let inner;
     if(variant==='svg')inner=svgs.get(p.asset);
@@ -151,4 +153,113 @@ export async function renderComparison(){
           variants:versions,sourcePngCount:9,sourceSvgCount:7,
           staticWorldProps:10,noProceduralSkyOrGround:true,
           videoRendered:false,artisticApproval:false};
+}
+
+// V2 is deliberately a NEW immutable comparison, not a rerender/overwrite of V1.
+// All card Z depths, normals, draw order and world-space anchors remain unchanged.
+// Only the one-time source-PNG-to-authored-silhouette registration is corrected.
+export function alphaBoundsFromPixels(pixels,width,height,threshold=64){
+  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||
+     !Number.isInteger(threshold)||threshold<1||threshold>254||
+     !pixels||pixels.length!==width*height*4)
+    throw Error('Invalid PNG alpha raster/geometry');
+  let minX=width,minY=height,maxX=-1,maxY=-1,count=0;
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    if(pixels[(y*width+x)*4+3]>=threshold){
+      if(x<minX)minX=x;if(x>maxX)maxX=x;
+      if(y<minY)minY=y;if(y>maxY)maxY=y;count++;
+    }
+  }
+  if(maxX<minX||maxY<minY||count<8)throw Error('PNG has no usable opaque subject');
+  return {bounds:[minX,minY,maxX+1,maxY+1],opaquePixels:count,
+          coverage:count/(width*height)};
+}
+export function registeredAffineForBox(box,alpha){
+  if(!Array.isArray(box)||box.length!==4||!box.every(Number.isFinite)||
+     box[2]<=0||box[3]<=0||!alpha||!Array.isArray(alpha.bounds)||
+     alpha.bounds.length!==4||!alpha.bounds.every(Number.isFinite))
+    throw Error('Invalid registered source geometry');
+  const [x0,y0,x1,y1]=alpha.bounds,[u,v,w,h]=box;
+  if(x1<=x0||y1<=y0)throw Error('Invalid positive alpha bounds');
+  const sx=w/(x1-x0),sy=h/(y1-y0),tx=u-sx*x0,ty=v-sy*y0;
+  if(![sx,sy,tx,ty].every(Number.isFinite))throw Error('Unprojectable PNG geometry');
+  return [sx,sy,tx,ty];
+}
+function originalDimensions(name){
+  const dims={
+    character_white_hair_walking:[1086,1448],
+    forest_treeline_midground:[1672,941],
+    mountains_hills_far:[1672,941],
+    rocks_leaves_left:[1448,1086],
+    rocks_shrubs_right:[1448,1086],
+    tree_olive_hero:[1086,1448],
+    tree_pine_hero:[1086,1448]
+  }[name];
+  if(!dims)throw Error('Unregistered forest prop '+name);
+  return dims;
+}
+function registerOriginalPngs(data){
+  const registered=new Map();
+  const used=new Set(data.layout.worldProps.map(p=>p.asset));
+  if(used.size!==7)throw Error('Unexpected forest asset count');
+  for(const name of used){
+    const [width,height]=originalDimensions(name);
+    const bytes=data.pngs.get(name);
+    if(!bytes)throw Error('Missing verified original PNG '+name);
+    // Uses the SAME resvg renderer as the real still; inspect the native
+    // alpha pixels, not the surrounding 1086x1448/1672x941 PNG canvas.
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+
+       '" height="'+height+'" viewBox="0 0 '+width+' '+height+'">'+
+       imageElement(bytes,'',width,height)+'</svg>';
+    const raster=renderVectorArt(svg,width);
+    const result=alphaBoundsFromPixels(raster.pixels,width,height,64);
+    registered.set(name,result);
+  }
+  return registered;
+}
+export async function renderComparisonRegistered(){
+  const data=await load(); // exact nine SHA-pin checks and seven source SVG checks
+  const registration=registerOriginalPngs(data);
+  const v2prefix='forest-approach-b-alpha-registered-windows-v2';
+  const variants=[];
+  const generated=[];
+  for(const variant of ['png','svg']){
+    const scene=compose(data,variant,registration);
+    const pixels=Buffer.from(renderVectorArt(scene,W).asPng());
+    if(pixels.length<15000||pixels.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')
+      throw Error('Invalid V2 '+variant+' PNG output');
+    generated.push({variant,bytes:pixels,filename:v2prefix+'-'+variant+'.png'});
+  }
+  await mkdir(outputDir,{recursive:true});
+  for(const item of generated){
+    const status=await immutableFile(join(outputDir,item.filename),item.bytes);
+    variants.push({variant:item.variant,filename:item.filename,
+      sha256:sha(item.bytes),bytes:item.bytes.length,status});
+  }
+  const transforms=data.layout.worldProps.map(p=>({
+    id:p.id,asset:p.asset,worldDepth:p.depth,world:p.world,
+    authoredVisualBoxPx:p.visualBoxPx,
+    originalPngAlphaBounds:registration.get(p.asset).bounds,
+    pngAffineAtOpening:registeredAffineForBox(p.visualBoxPx,registration.get(p.asset)),
+    svgAffineAtOpening:p.imageAffineAtView
+  }));
+  const receipt={schema:'FOREST_CUTOUT_ONLY_PNG_VS_SVG_V2',
+    status:'READY_FOR_OWNER_VISUAL_REVIEW',canvas:{width:W,height:H},
+    camera:data.layout.openingCamera,staticWorldProps:10,
+    pngSourceCount:9,svgSourceCount:7,
+    noProceduralSkyOrGround:true,
+    registrationMethod:'NATIVE_RES_VECTORIZED_PNG_ALPHA_THRESHOLD_64_OF_255',
+    registrationByAsset:Object.fromEntries(registration),
+    openingTransforms:transforms,
+    immutableWorld:true,originalSourceSHA256:data.hashes,
+    groundIsStaticPlateNotYetWorldTerrain:true,
+    variants,artisticApproval:false,videoRendered:false,
+    note:'Alpha-pivot registration occurs exactly once. Neither cutouts nor camera move in this static composition.'};
+  await immutableFile(join(outputDir,v2prefix+'.json'),
+    Buffer.from(JSON.stringify(receipt,null,2)+'\n'));
+  return {status:'READY',windowsRelativeFolder:
+    'images/scene-packs/pastoral-forest/approach-b-png-v1/preview',
+    variants,sourcePngCount:9,sourceSvgCount:7,
+    staticWorldProps:10,alphaRegistrationCount:registration.size,
+    noProceduralSkyOrGround:true,videoRendered:false,artisticApproval:false};
 }
