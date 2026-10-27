@@ -8,6 +8,9 @@ class RockPoseTests(unittest.TestCase):
     def test_pinned_background_and_two_existing_sources(self):
         self.assertEqual(len(v8.ROCKS),2)
         self.assertEqual(set(v8.ROCKS),{"rocks_left","rocks_right"})
+        for source in v8.ROCKS.values():
+            self.assertEqual(len(source["sha"]), 64)
+            self.assertEqual(set(source["sha"]) - set("0123456789abcdef"), set())
         self.assertEqual(len(v8.APPROVED_R3_SHA),64)
         self.assertEqual(v8.CAMERA, v8.v1.Camera(0,0,0))
         self.assertEqual(v8.ROCK_SCHEMA,"V8_APPROVED_R3_PLUS_2_COMPLETE_ROCK_XY_PROPS_V1")
