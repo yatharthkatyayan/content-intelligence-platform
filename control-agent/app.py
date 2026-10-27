@@ -268,6 +268,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-reference.visual-fit-propose",
     "media.forest-v2-reference.visual-fit-camera-qa",
     "media.forest-v2-reference.frame-zero-next",
+    "media.forest-v2-reference.scenery-only-render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
@@ -5532,6 +5533,24 @@ def command_to_call(
             raise ValueError("Fixed original source tree readback takes no parameters")
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
+
+    if action == "media.forest-v2-reference.scenery-only-render":
+        if args:
+            raise ValueError("Fixed five-source scenery render accepts no arbitrary paths or poses")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/scenery-only-frame-zero-render", {})
+
+    if action == "media.forest-v2-reference.scenery-only-inspect":
+        if set(args) != {"view"} or args.get("view") not in {"opening","comparison","source-mask"}:
+            raise ValueError("Only a fixed scenery-only opening, comparison or mask image may be read")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/scenery-only-frame-zero-inspect/{args['view']}")
+
+    if action == "media.forest-v2-reference.scenery-only-verify":
+        if args:
+            raise ValueError("Scenery-only replay does not accept user parameters")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/scenery-only-frame-zero-verify")
 
     if action == "media.forest-v2-reference.frame-zero-next":
         if args:
