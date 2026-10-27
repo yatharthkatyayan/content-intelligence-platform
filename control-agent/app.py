@@ -5544,7 +5544,6 @@ def command_to_call(
     if action in ("media.forest-v8.rock-poses.inspect", "media.forest-v8.rock-poses.verify"):
         if set(args) != {"revision"} or not isinstance(args["revision"], str):
             raise ValueError("V8 rock inspect/replay requires a revision slug only")
-        import re
         if not re.fullmatch(r"r4-[a-z0-9-]{1,38}", args["revision"]):
             raise ValueError("Invalid V8 rock pose revision")
         endpoint = "inspect" if action.endswith(".inspect") else "verify"
