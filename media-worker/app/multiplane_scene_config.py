@@ -84,7 +84,7 @@ def _source(root: Path, item: dict) -> tuple[bytes, str, Path]:
 def _svg_safe(raw: bytes):
     """Allow self-contained vectors and embedded base64 raster images only."""
     low = raw.lower()
-    if any(t in low for t in (b"<!doctype", b"<!entity", b"<![cdata[", b"<script", b"<foreignobject", b"@import", b"javascript:", b"file:", b"http:", b"https:")):
+    if any(t in low for t in (b"<!doctype", b"<!entity", b"<![cdata[", b"<script", b"<foreignobject", b"@import", b"javascript:", b"file:")):
         raise ValueError("SVG references/scripting/doc types not permitted")
     try:
         doc = ET.fromstring(raw)
