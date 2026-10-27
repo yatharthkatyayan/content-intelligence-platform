@@ -51,3 +51,7 @@ The owner requests a new single 20-panel art-style sheet. All panels should depi
 
 ## Owner clarification on reused styles
 The 20 visual directions are intended to be reusable for entirely different subjects and scenes, not limited to wizards. A supplied style number, character/action description, and optional reference art can guide a new still. Exact frame-to-frame style consistency is not guaranteed. Animation is a distinct production step.
+
+
+## Five-way wizard vs dragon battle depth comparison (2026-10-28)
+The owner chose five entries from the most recent 20-panel meme wizard chart: #03 Derpy Meme, #10 Funny Minimalist, #12 Unpopular Style, #18 Web Comic / Meme and #20 Cursed / Surreal. New still-image request: show the same frighteningly angry giant dragon and comically frightened, much smaller old wizard battling in front of a destroyed castle in each selected style; messy 2D, simple shapes and thick outlines (in differing style-specific treatments). Each composition should have visual depth through overlap and strong perspective: large rubble and tilted swords in foreground, wizard and dragon at differing mid-ground distances, castle in the far distance and pale sky farther behind. Deliver five clearly labeled style panels on ONE sheet for comparison. Depth in the still is pictorial, NOT a verified real XYZ multilayer scene. No Windows-rendered video and no animation is requested.
