@@ -270,7 +270,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-reference.frame-zero-next",
     "media.forest-v2-reference.scenery-only-render",
     "media.forest-v8.rock-poses.render",
-    "media.forest-v8.boy-pose.render",
+    "media.multiplane-scene.render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
@@ -5536,20 +5536,25 @@ def command_to_call(
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
 
-    if action == "media.forest-v8.boy-pose.render":
-        if set(args) != {"revision", "boy"} or not isinstance(args.get("boy"), dict):
-            raise ValueError("V8 boy render expects only revision + boy pose data")
+    if action == "media.multiplane-scene.render":
+        if (set(args) not in ({"revision", "canvas", "layers"},
+                              {"revision", "canvas", "layers", "background"})
+                or not isinstance(args.get("layers"), list)
+                or not isinstance(args.get("canvas"), list)):
+            raise ValueError("Generic scene requires revision, canvas, layers, optional background")
+        if len(args["layers"]) < 1 or len(args["layers"]) > 48:
+            raise ValueError("Generic scene expects 1..48 cutout layers")
         return HttpCall("POST",
-            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/v8-boy-pose/render", args)
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-scene/render", args)
 
-    if action in ("media.forest-v8.boy-pose.inspect", "media.forest-v8.boy-pose.verify"):
+    if action in ("media.multiplane-scene.inspect", "media.multiplane-scene.verify"):
         if set(args) != {"revision"} or not isinstance(args["revision"], str):
-            raise ValueError("V8 boy preview/verify expects revision only")
-        if not re.fullmatch(r"r5-[a-z0-9-]{1,36}", args["revision"]):
-            raise ValueError("Invalid V8 R5 scene revision")
-        action_suffix = "inspect" if action.endswith(".inspect") else "verify"
+            raise ValueError("Generic scene readback requires revision only")
+        if not re.fullmatch(r"scene-[a-z0-9][a-z0-9-]{1,54}", args["revision"]):
+            raise ValueError("Invalid scene revision slug")
+        end = "inspect" if action.endswith(".inspect") else "verify"
         return HttpCall("GET",
-            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/v8-boy-pose/{action_suffix}/{args['revision']}")
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-scene/{end}/{args['revision']}")
 
     if action == "media.forest-v8.rock-poses.render":
         if set(args) != {"revision", "rocks"} or not isinstance(args.get("rocks"), list):
