@@ -154,8 +154,10 @@ def _layer_world(item: dict, size: tuple[int,int], canvas: tuple[int,int]):
         sy=_number(pose["scaleY"],"scaleY",0.01,15)
         px=_number(pose["screenX"],"screenX",-10000,10000)
         py=_number(pose["screenY"],"screenY",-10000,10000)
-        w,h=size[0]*sx,size[1]*sy
-        x,y=(px+w/2-canvas[0]/2)*z/_focal(canvas),(canvas[1]/2-py-h/2)*z/_focal(canvas)
+        pixel_w,pixel_h=size[0]*sx,size[1]*sy
+        factor=z/_focal(canvas)
+        x,y=(px+pixel_w/2-canvas[0]/2)*factor,(canvas[1]/2-py-pixel_h/2)*factor
+        w,h=pixel_w*factor,pixel_h*factor
         origin = {"screenX":px, "screenY":py,"scaleX":sx,"scaleY":sy}
     elif set(pose)=={"x","y","width","height"}:
         x=_number(pose["x"],"x",-10000,10000)
