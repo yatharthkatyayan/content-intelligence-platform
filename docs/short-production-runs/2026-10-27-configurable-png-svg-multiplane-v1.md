@@ -1,0 +1,65 @@
+# Configurable PNG/SVG Multiplane Scene V1
+
+One reusable JSON-scene endpoint for scenery, characters, rocks, trees and other transparent or opaque PNG/SVG cutouts. It REUSES the established forest_approach_b_camera_v1 camera projection, `_vertical` and `_composite_quad`; no new mathematical renderer. No code changes or worker deployment to add, resize, reorder or reposition cutouts after this generic capability is deployed.
+
+## Scene interface
+
+POST /api/v1/media/multiplane-scene/render with the following JSON payload (example):
+```json
+{
+  "revision": "scene-example-a1",
+  "canvas": [
+    1672,
+    941
+  ],
+  "background": {
+    "asset": "scene-packs/pastoral-forest/approach-b-v2/v8-complete-three-plane-r3/02-sky-mountains-meadow-opening.png",
+    "sha256": "e99ede3c396d54cc2e2b19101ec1b31431658e8e3f142ebb002e66089613afa7"
+  },
+  "layers": [
+    {
+      "id": "walking_boy",
+      "asset": "ChatGPT Image Oct 26, 2026, 02_48_25 PM.png",
+      "sha256": "9377345afd8f5e30d671653446ee44ee36b1411b90818fd9297cdf428740182f",
+      "z": 5,
+      "pose": {
+        "screenX": 475,
+        "screenY": 260,
+        "scaleX": 0.3,
+        "scaleY": 0.385
+      }
+    }
+  ]
+}
+```
+
+Every source uses a relative path beneath the owner's Windows generated/images asset library and a mandatory exact SHA256. Absolute paths, traversal, symlinks, and remote SVG resources are forbidden. PNG keeps intrinsic original image pixels. SVG is rasterized from its original vector source, with a mandatory layer rasterSize:[width,height] specifying the intermediate transparent canvas. Self-contained vectors and embedded base64 PNG/JPEG sources are allowed; scripts, remote URLs, external CSS and entity declarations are prohibited.
+
+Background is optional; if present it must be an opaque SHA-verified PNG at exactly canvas dimensions. With no background, sky, mountains, meadow and props can each be listed as independent world-XY layers. Every layer requires id, asset, sha256, z, pose; SVG additionally requires rasterSize. There are at most 48 layers, canvas width/height 64..4096. Inputs and original assets are never mutated.
+
+Pose options: (1) screenX, screenY, scaleX, scaleY translate native asset image placement into world XYZ and physical width/height using the existing camera FOCAL_REF; or (2) absolute world pose x,y,width,height (world z remains at layer.z). Exactly one pose variant must be chosen. The scene is camera (0,0,0), facing down its fixed axis. Higher Z is farther; lower Z overlays higher Z by original alpha. Equal Z follows original JSON layer order. All geometry and source fingerprints are persisted.
+
+## Render, inspect and verify via GitHub control agent
+
+- media.multiplane-scene.render: args is the complete scene JSON above.
+- media.multiplane-scene.inspect: args contains only revision, e.g. {"revision":"scene-example-a1"}. Returns SHA-verified Windows preview.
+- media.multiplane-scene.verify: args contains only revision. Reprojects original sources and verifies output PNG SHA256.
+
+Windows outputs: C:\contentplatform\contentplatform\generated\images\scene-renders\configurable-multiplane-v1\<revision>\opening.png and world-scene.json. Change poses or add cutouts by issuing a new JSON revision. No further Python code changes or Docker redeployment. Old approved R3/R4 outputs remain immutable.
+
+## Exact original forest six-cutout example
+
+Source JSON: media-worker/assets/scene-packs/pastoral-forest/approach-b-v2/metadata/generic-six-plane-opening-v1.json.
+
+| Complete asset | Z |
+|---|---:|
+| Sky incl. existing sun/clouds | 1000 |
+| Mountains/hills | 38 |
+| Meadow/path | 14 |
+| Walking white-haired boy | 5 |
+| Right-side gray rock/bushes | 2.6 |
+| Left-side dark-green boulder | 2.2 |
+
+An installed vector SVG test candidate is scene-packs/pastoral-forest/approach-b-v1/svg/tree_pine_hero.svg, source hash 2d48174d470a8c86562824db896d2847f77fff, rasterSize [788,1050]. SVG is another ordinary cutout, not a separate rendering workflow.
+
+Reproducibility verification and HTTP200 are technical gates; artistic approval remains with the owner. No camera-flight/video work in this milestone.
