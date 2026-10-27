@@ -251,7 +251,7 @@ APPROVED_R3_SHA = "e99ede3c396d54cc2e2b19101ec1b31431658e8e3f142ebb002e66089613a
 ROCKS = {
     "rocks_left": {
         "name": "ChatGPT Image Oct 26, 2026, 02_48_42 PM.png",
-        "sha": "bdc3cf93523ba479826d3c7a0648b5970cca78c8836d2736ed885feb553",
+        "sha": "bdc3cf93523ba479826d3c7a0648b5970cca78c8836d2736ed0da5afcb8b626c",
     },
     "rocks_right": {
         "name": "ChatGPT Image Oct 26, 2026, 02_48_34 PM.png",
