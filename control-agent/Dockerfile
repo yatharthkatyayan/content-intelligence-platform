@@ -1,10 +1,19 @@
-FROM python:3.12-slim
+# Use a stable Debian release rather than the moving python:3.12-slim
+# (Trixie) apt indexes. The October 27 Windows updater hit repeated CDN
+# timeouts/404 for trixie/main amd64 Packages before any project code ran.
+FROM python:3.12-slim-bookworm
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
+# Do not wait indefinitely on a flaky Debian mirror. HTTPS avoids some
+# transparent HTTP-proxy stale cache responses; bounded retries/timeouts make
+# network failures actionable without changing the required SSH tooling.
+RUN set -eux; \
+    sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources; \
+    rm -rf /var/lib/apt/lists/*; \
+    apt-get -o Acquire::Retries=3 -o Acquire::https::Timeout=35 update; \
+    apt-get -o Acquire::Retries=3 -o Acquire::https::Timeout=35 install -y --no-install-recommends \
         openssh-client \
-        ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+        ca-certificates; \
+    rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
