@@ -271,6 +271,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-reference.scenery-only-render",
     "media.forest-v8.rock-poses.render",
     "media.multiplane-scene.render",
+    "media.multiplane-scene.camera-flight.render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
@@ -5535,6 +5536,26 @@ def command_to_call(
             raise ValueError("Fixed original source tree readback takes no parameters")
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
+
+    if action == "media.multiplane-scene.camera-flight.render":
+        if set(args) != {"flightId", "scene", "flight"} or not isinstance(args.get("scene"), dict) or not isinstance(args.get("flight"), dict):
+            raise ValueError("Expected flightId, generic source-pinned scene and camera settings")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-scene/camera-flight/render", args)
+
+    if action == "media.multiplane-scene.camera-flight.inspect":
+        if set(args) != {"flightId", "which"} or type(args["which"]) is not int or not 0<=args["which"]<=5:
+            raise ValueError("Expected flightId and preview image index 0..5")
+        if not isinstance(args["flightId"], str) or not re.fullmatch(r"flight-[a-z0-9][a-z0-9-]{1,54}",args["flightId"]):
+            raise ValueError("Unsafe flight id")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-scene/camera-flight/inspect/{args['flightId']}/{args['which']}")
+
+    if action == "media.multiplane-scene.camera-flight.verify":
+        if set(args) != {"flightId"} or not isinstance(args["flightId"],str) or not re.fullmatch(r"flight-[a-z0-9][a-z0-9-]{1,54}",args["flightId"]):
+            raise ValueError("Expected safe flightId only")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-scene/camera-flight/verify/{args['flightId']}")
 
     if action == "media.multiplane-scene.render":
         if (set(args) not in ({"revision", "canvas", "layers"},
