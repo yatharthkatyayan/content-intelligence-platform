@@ -61,7 +61,7 @@ class ForestV8SkyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v8.inspect(Path(temp), "../some-image")
             with self.assertRaises(ValueError):
-                v8.inspect(Path(temp), "mountains")
+                v8.inspect(Path(temp), "boy")
 
 
 if __name__ == "__main__":
