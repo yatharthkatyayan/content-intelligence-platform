@@ -51,3 +51,14 @@ Z is a **first-pass recommendation**, not owner-approved camera-motion timing. I
 - [ ] Request owner artistic approval; only then discuss camera motion.
 
 **Do not report a completed scene/opening preview until a real worker render and image inspection have receipts.**
+
+## Windows source preflight verified
+Source on owner Windows: generated/images/Terrified Wizard Versus Derpy Dragon.png, SHA 666556f3bcc23f95f268164fd7bebce017e32c1da440e2fc5244af42fa688bdf.
+- Readback [#7982](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7982): HTTP200, source-only diagnostic revision scene-derpy-reference-readback-a1. Output SHA 2d6ac96da196d7012f66f039841a9db722f3b738145751b85e06984f3c15fc88.
+- Owner Windows inspection [#7983](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7983), response split in two comments due base64 JPEG size.
+- Independent replay [#7984](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7984): HTTP200 GENERIC_MULTIPLANE_REPLAY_VERIFIED, same output SHA.
+- This one-plane reference diagnostic is NOT a completed multiplane image. It must not be presented as artistic scene QA or as a completed cutout stack.
+
+## Preliminary mask extraction quality gate: FAILED
+Local experimental GrabCut / simple RGB segmentation on the attached still lost portions of the dragon's googly eyes, white teeth and interior mouth, horn outlines and wing connections; floor pixels stuck to some foot segments. Not a valid reusable whole-object cutout. Do not deploy these incomplete assets. Same risk exists for the wizard face, beard and delicate staff/energy lines. Need supervised whole-alpha-art reconstruction and reference silhouette QA for each character, plus scenery underpainting behind them; never masquerade source fragments as full-depth art.
+Phase 1 Windows source discovery, readback and 13-layer depth/overlap plan are complete. Phase 2 whole cutout creation and genuine Windows 13-layer render is NOT YET COMPLETE. The opening still has not passed owner visual comparison.
