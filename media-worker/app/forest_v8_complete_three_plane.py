@@ -28,8 +28,8 @@ from .forest_v2_reference_alignment import (
     REF_SIZE, REF_PIXEL_SHA, file_sha, locate_reference, pixel_sha, _immutable,
 )
 
-ROOT_REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/v8-complete-three-plane-r2")
-VERSION = "FOREST_V8_THREE_COMPLETE_ORIGINAL_OWNER_ASSETS_MULTIPLANE_R2"
+ROOT_REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/v8-complete-three-plane-r3")
+VERSION = "FOREST_V8_THREE_COMPLETE_ORIGINAL_OWNER_ASSETS_MULTIPLANE_R3"
 CAMERA = v1.Camera(0.0, 0.0, 0.0)
 # Only these three source asset identities are permitted. The root original
 # images are tried first; the previously SHA-verified installed copies are
@@ -45,7 +45,7 @@ LAYERS = (
     },
     {
         "id": "mountains_complete", "name": "mountains", "z": 38.0,
-        "offsetPx": [-70.0, 35.0], "scaleXY": [0.90, 1.0],
+        "offsetPx": [-70.0, 35.0], "scaleXY": [1.12, 1.0],
         "asset": "ChatGPT Image Oct 26, 2026, 11_01_50 PM.png",
         "sha256": "34596dffb4282b9905025b61a706b91da59e3bac3f5be3922cd0cdf4d147eb94",
         "installed": "images/scene-packs/pastoral-forest/approach-b-v2/source-generated/mountains_far_complete_v2.png",
