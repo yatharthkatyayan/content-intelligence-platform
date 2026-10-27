@@ -28,8 +28,8 @@ from .forest_v2_scene_preview import load_scene
 from .forest_v2_frame_zero_lock import _plane, _ground_underlay, _shift_at_camera_zero
 
 router = APIRouter()
-REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v2")
-VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V2"
+REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v3")
+VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V3"
 STAGES = (
     ("sky", 1000.0, 0, 350),
     ("mountains", 38.0, 350, 535),
@@ -66,7 +66,7 @@ def _foreground_mask() -> np.ndarray:
     mask=np.zeros((REF_SIZE[1],REF_SIZE[0]),dtype=np.uint8)
     for vertices in FRONT_EXCLUSION_POLYGONS:
         cv2.fillPoly(mask,[np.array(vertices,dtype=np.int32)],255)
-    return cv2.dilate(mask,np.ones((21,21),np.uint8),iterations=1)
+    return cv2.dilate(mask,np.ones((71,71),np.uint8),iterations=1)
 
 
 def _reference_overlay(reference: Image.Image, lo: int, hi: int, excluded: np.ndarray):
@@ -128,6 +128,36 @@ def _source_registered_backplate(reference: Image.Image,
         marks = cv2.dilate(ink.astype(np.uint8), np.ones((7,7), np.uint8), iterations=1)
         underpaint = cv2.inpaint(underpaint.astype(np.uint8),
                                 marks, 7, cv2.INPAINT_TELEA).astype(np.float32)
+
+    # Existing generated scenic art sometimes still carries black subject
+    # strokes in its *hidden sky*. Do not expose those as ghost silhouettes.
+    # Where the owner original shows sky, reconstruct a clean gradient using
+    # the actual blue-sky pixels from the source. Clouds/sun outside the
+    # subject exclusions remain 100% untouched original art.
+    sky_owned = _semantic_layer_masks()[0] > 0
+    red = source[:, :, 0]
+    green = source[:, :, 1]
+    blue = source[:, :, 2]
+    source_sky = ((mask == 0) & (blue > red + 9)
+                  & (green > red + 6) & (red >= 105)
+                  & (red <= 215) & (blue >= green - 12))
+    rows = []
+    for yi in range(REF_SIZE[1]):
+        candidates = source[yi][source_sky[yi]]
+        if candidates.shape[0] >= 25:
+            rows.append((yi, np.median(candidates, axis=0)))
+    if len(rows) < 30:
+        raise ValueError("Original source sky colour evidence unavailable")
+    ys = np.asarray([y for y, _ in rows], dtype=np.float32)
+    rgb = np.asarray([p for _, p in rows], dtype=np.float32)
+    sample_rows = np.arange(REF_SIZE[1], dtype=np.float32)
+    gradient = np.stack([np.interp(sample_rows, ys, rgb[:, channel])
+                         for channel in range(3)], axis=-1)
+    # Smooth real neighbouring sky hues without changing original pixels.
+    gradient = cv2.GaussianBlur(gradient[:, None, :], (1, 41), 0)[:, 0, :]
+    hidden_sky = (mask > 0) & sky_owned
+    underpaint[hidden_sky] = np.broadcast_to(
+        gradient[:, None, :], underpaint.shape)[hidden_sky]
 
     # A smooth, non-geometric foreground matte. Outside the conservative
     # subject mask, the original pixels are *unchanged*, including foliage,
