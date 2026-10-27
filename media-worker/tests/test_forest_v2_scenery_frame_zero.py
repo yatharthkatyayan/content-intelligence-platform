@@ -54,18 +54,33 @@ class SceneryFrameZeroTests(unittest.TestCase):
             np.asarray(painting.convert("RGB")),small_source))
 
     def test_unmasked_original_scenery_is_never_repainted(self):
-        source=Image.new("RGB",scene.REF_SIZE,(70,155,190))
+        source=Image.new("RGB",scene.REF_SIZE,(150,188,210))
         backs=tuple(Image.new("RGBA",scene.REF_SIZE,(195,160,90,255))
                    for _ in range(5))
         exclusion=np.zeros((941,1672),dtype=np.uint8)
-        exclusion[180:360,320:540]=255
+        exclusion[660:830,320:540]=255
         out=scene._source_registered_backplate(source,backs,exclusion)
-        self.assertEqual(out.getpixel((100,100)),(70,155,190))
-        self.assertEqual(out.getpixel((650,250)),(70,155,190))
-        self.assertEqual(out.getpixel((420,260)),(195,160,90))
+        self.assertEqual(out.getpixel((100,100)),(150,188,210))
+        self.assertEqual(out.getpixel((650,250)),(150,188,210))
+        self.assertEqual(out.getpixel((420,760)),(195,160,90))
         # Smooth concealed-subject transition, no hard rectangular colour jump.
-        blended=out.getpixel((327,260))
-        self.assertTrue(70 < blended[0] < 195)
+        blended=out.getpixel((327,760))
+        self.assertTrue(150 < blended[0] < 195)
+
+    def test_occluded_upper_sky_removes_foreground_ink(self):
+        original=Image.new("RGB",scene.REF_SIZE,(150,188,210))
+        old_sky=Image.new("RGBA",scene.REF_SIZE,(150,188,210,255))
+        # Reproduce old generated source art's unwanted dark line, then
+        # verify no stray branch survives in the occluded sky of the V3 plate.
+        arr=np.asarray(old_sky).copy()
+        arr[80:160,210:235,:3]=(25,36,28)
+        backing=Image.fromarray(arr,"RGBA")
+        excluded=np.zeros((941,1672),dtype=np.uint8)
+        excluded[0:320,120:400]=255
+        out=scene._source_registered_backplate(
+            original,(backing,)*5,excluded)
+        self.assertEqual(out.getpixel((220,105)),(150,188,210))
+        self.assertEqual(out.getpixel((800,105)),(150,188,210))
 
     def test_unavailable_original_fails_before_any_visual_approval(self):
         with TemporaryDirectory() as d:
