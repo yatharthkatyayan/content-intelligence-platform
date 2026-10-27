@@ -28,8 +28,8 @@ from .forest_v2_reference_alignment import (
     REF_SIZE, REF_PIXEL_SHA, file_sha, locate_reference, pixel_sha, _immutable,
 )
 
-ROOT_REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/v8-complete-three-plane-r1")
-VERSION = "FOREST_V8_THREE_COMPLETE_ORIGINAL_OWNER_ASSETS_MULTIPLANE_R1"
+ROOT_REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/v8-complete-three-plane-r2")
+VERSION = "FOREST_V8_THREE_COMPLETE_ORIGINAL_OWNER_ASSETS_MULTIPLANE_R2"
 CAMERA = v1.Camera(0.0, 0.0, 0.0)
 # Only these three source asset identities are permitted. The root original
 # images are tried first; the previously SHA-verified installed copies are
@@ -37,6 +37,7 @@ CAMERA = v1.Camera(0.0, 0.0, 0.0)
 LAYERS = (
     {
         "id": "sky_complete", "name": "sky", "z": 1000.0,
+        "offsetPx": [-16.0, -40.0], "scaleXY": [1.10, 1.20],
         "asset": "ChatGPT Image Oct 26, 2026, 04_53_27 PM.png",
         "sha256": "240bc9d9653663705a46efe464788bb295df9fbb5e3a88775450fbae32644b1d",
         "installed": "images/scene-packs/pastoral-forest/approach-b-png-v1/source-png/sky_sun_clouds.png",
@@ -44,6 +45,7 @@ LAYERS = (
     },
     {
         "id": "mountains_complete", "name": "mountains", "z": 38.0,
+        "offsetPx": [-70.0, 35.0], "scaleXY": [0.90, 1.0],
         "asset": "ChatGPT Image Oct 26, 2026, 11_01_50 PM.png",
         "sha256": "34596dffb4282b9905025b61a706b91da59e3bac3f5be3922cd0cdf4d147eb94",
         "installed": "images/scene-packs/pastoral-forest/approach-b-v2/source-generated/mountains_far_complete_v2.png",
@@ -51,6 +53,7 @@ LAYERS = (
     },
     {
         "id": "meadow_complete", "name": "meadow", "z": 14.0,
+        "offsetPx": [0.0, 235.0], "scaleXY": [1.0, 1.0],
         "asset": "ChatGPT Image Oct 26, 2026, 11_01_45 PM.png",
         "sha256": "5c6ae7ee4229e588829b4f2a6d10966e0c6ade5a73139419930c61ee806445bc",
         "installed": "images/scene-packs/pastoral-forest/approach-b-v2/source-generated/forest_mid_complete_v2.png",
@@ -87,6 +90,10 @@ def _load(root: Path, spec: dict) -> tuple[Image.Image, Path]:
     raise ValueError("Exact source cutout absent from Windows images: " + spec["asset"])
 
 
+def prop_z_factor(z: float) -> float:
+    return z / v1.FOCAL_REF
+
+
 def _build(root: Path):
     root = root.resolve()
     layers = []
@@ -94,8 +101,16 @@ def _build(root: Path):
     stages = []
     for spec in LAYERS:
         image, path = _load(root, spec)
-        prop = _plane(spec["id"], image, spec["z"])
-        if abs(prop.z - spec["z"]) > 1e-9 or (prop.x, prop.y) != (0, 0):
+        original_prop = _plane(spec["id"], image, spec["z"])
+        dx, dy = spec["offsetPx"]
+        sx, sy = spec["scaleXY"]
+        prop = v1.Prop(
+            original_prop.id, original_prop.asset, original_prop.z,
+            dx * prop_z_factor(spec["z"]),
+            -dy * prop_z_factor(spec["z"]),
+            original_prop.width * sx, original_prop.height * sy, image,
+        )
+        if abs(prop.z - spec["z"]) > 1e-9 or sx <= 0 or sy <= 0:
             raise ValueError("Sky/mountain/meadow XY depth projection mismatch")
         # This is the actual same 2.5-D quad projector used in the V2 scene
         # renderer; world dimensions compensate Z to preserve initial view.
@@ -107,6 +122,8 @@ def _build(root: Path):
             "assetName": spec["asset"], "sourceFileSHA256": file_sha(path),
             "sourceRelativePath": str(path.relative_to(root)).replace("\\", "/"),
             "originalPNGUnmodified": True, "referenceSourceSize": list(REF_SIZE),
+            "initialReferenceOffsetPx": list(spec["offsetPx"]),
+            "initialReferenceScaleXY": list(spec["scaleXY"]),
             "x": prop.x, "y": prop.y, "z": prop.z,
             "physicalWidth": prop.width, "physicalHeight": prop.height,
             "orientation": "WORLD_XY_CAMERA_FACING", "pixelCanvas": list(REF_SIZE),
