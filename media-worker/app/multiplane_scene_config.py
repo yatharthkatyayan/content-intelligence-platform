@@ -59,8 +59,6 @@ def _revision(value) -> str:
 def _source(root: Path, item: dict) -> tuple[bytes, str, Path]:
     if not isinstance(item, dict) or not {"asset", "sha256"} <= set(item):
         raise ValueError("Each asset must have a relative asset and SHA256")
-    if set(item) - {"asset", "sha256", "rasterSize"}:
-        raise ValueError("Unexpected source asset fields")
     name, expected = item["asset"], item["sha256"]
     if not isinstance(name, str) or not name or not isinstance(expected, str) or not SHA_RE.fullmatch(expected):
         raise ValueError("Asset name or pinned 64-digit SHA invalid")
