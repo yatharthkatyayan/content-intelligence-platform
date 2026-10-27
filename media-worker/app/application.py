@@ -28,6 +28,7 @@ from .forest_v2_visual_fit import router as forest_v2_visual_fit_router
 from .forest_v2_visual_flight_preflight import router as forest_v2_visual_flight_preflight_router
 from .forest_v2_frame_zero_lock import router as forest_v2_frame_zero_lock_router
 from .forest_v2_reference_hero_tree import router as forest_v2_reference_hero_tree_router
+from .forest_v2_scenery_frame_zero import router as forest_v2_scenery_frame_zero_router
 
 
 app.include_router(analysis_proxy_router)
@@ -59,4 +60,5 @@ app.include_router(forest_v2_visual_fit_router)
 app.include_router(forest_v2_visual_flight_preflight_router)
 app.include_router(forest_v2_frame_zero_lock_router)
 app.include_router(forest_v2_reference_hero_tree_router)
+app.include_router(forest_v2_scenery_frame_zero_router)
 
