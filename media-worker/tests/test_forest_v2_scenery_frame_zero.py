@@ -125,6 +125,25 @@ class SceneryFrameZeroTests(unittest.TestCase):
         self.assertEqual(out.getpixel((300,300)),(150,188,210))
         self.assertEqual(out.getpixel((300,650)),(70,88,95))
 
+    def test_upper_sky_sampler_does_not_use_teal_mountain_as_sky(self):
+        pixels=np.empty((941,1672,3),dtype=np.uint8)
+        pixels[:]=[150,188,210]  # exact-style upper sky
+        # Original lower mountain is also blue, so an unconstrained sky
+        # classifier falsely reuses these dark mountain rows as sky.
+        pixels[320:]=[120,160,180]
+        reference=Image.fromarray(pixels,"RGB")
+        clean=Image.new("RGBA",scene.REF_SIZE,(0,0,0,0))
+        mask=np.zeros((941,1672),dtype=np.uint8)
+        mask[40:650,390:910]=255
+        out=scene._source_registered_backplate(
+            reference,(clean,clean,clean,clean,clean),mask)
+        # Deep inside a masked upper-sky hole, the blue sky must retain
+        # its genuine upper-source colour even when adjacent mountain hues
+        # would otherwise contaminate an unconstrained row sample.
+        self.assertEqual(out.getpixel((600,450)),(150,188,210))
+        # All source pixels outside foreground exclusion stay exact.
+        self.assertEqual(out.getpixel((1000,450)),(120,160,180))
+
     def test_unavailable_original_fails_before_any_visual_approval(self):
         with TemporaryDirectory() as d:
             with self.assertRaises((ValueError,OSError,KeyError)):
