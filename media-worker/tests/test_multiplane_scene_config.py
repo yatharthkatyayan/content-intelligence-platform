@@ -132,6 +132,7 @@ class GenericSceneTest(unittest.TestCase):
                      "startCameraXYZ":[0,0,0],"endCameraXYZ":[0,0,40.5]},
         }
         flight["scene"]["canvas"]=[200,112]
+        flight["scene"].pop("background")  # synthetic sky is separate from mountain
         # Input rejected if wrong output canvas aspect or too short settings.
         scene._flight_request(flight)
         prepared=scene._spec(self.root,scene_data)
