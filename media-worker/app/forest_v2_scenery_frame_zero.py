@@ -28,8 +28,8 @@ from .forest_v2_scene_preview import load_scene
 from .forest_v2_frame_zero_lock import _plane, _ground_underlay, _shift_at_camera_zero
 
 router = APIRouter()
-REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v3")
-VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V3"
+REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v4")
+VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V4"
 STAGES = (
     ("sky", 1000.0, 0, 350),
     ("mountains", 38.0, 350, 535),
@@ -66,7 +66,7 @@ def _foreground_mask() -> np.ndarray:
     mask=np.zeros((REF_SIZE[1],REF_SIZE[0]),dtype=np.uint8)
     for vertices in FRONT_EXCLUSION_POLYGONS:
         cv2.fillPoly(mask,[np.array(vertices,dtype=np.int32)],255)
-    return cv2.dilate(mask,np.ones((71,71),np.uint8),iterations=1)
+    return cv2.dilate(mask,np.ones((111,111),np.uint8),iterations=1)
 
 
 def _reference_overlay(reference: Image.Image, lo: int, hi: int, excluded: np.ndarray):
@@ -134,7 +134,6 @@ def _source_registered_backplate(reference: Image.Image,
     # Where the owner original shows sky, reconstruct a clean gradient using
     # the actual blue-sky pixels from the source. Clouds/sun outside the
     # subject exclusions remain 100% untouched original art.
-    sky_owned = _semantic_layer_masks()[0] > 0
     red = source[:, :, 0]
     green = source[:, :, 1]
     blue = source[:, :, 2]
@@ -155,9 +154,21 @@ def _source_registered_backplate(reference: Image.Image,
                          for channel in range(3)], axis=-1)
     # Smooth real neighbouring sky hues without changing original pixels.
     gradient = cv2.GaussianBlur(gradient[:, None, :], (1, 41), 0)[:, 0, :]
-    hidden_sky = (mask > 0) & sky_owned
-    underpaint[hidden_sky] = np.broadcast_to(
-        gradient[:, None, :], underpaint.shape)[hidden_sky]
+    # A binary sky/mountain switch produced a dark horizontal stripe in V3.
+    # Fade over a WIDE image-space skyline interval inside hidden areas.
+    # This is only background reconstruction beneath absent foreground props;
+    # the owner-visible silhouette and all non-excluded original pixels stay.
+    x = np.arange(REF_SIZE[0], dtype=np.float32)
+    skyline_y = np.interp(x,
+        [0, 170, 360, 575, 750, 1000, 1220, 1430, REF_SIZE[0]-1],
+        [455, 433, 430, 455, 375, 335, 460, 414, 475])
+    yy = np.arange(REF_SIZE[1], dtype=np.float32)[:, None]
+    sky_mix = np.clip((skyline_y[None, :] + 130.0 - yy) / 260.0, 0.0, 1.0)
+    sky_mix *= (mask > 0).astype(np.float32)
+    sky_mix = sky_mix[..., None]
+    sky_image = np.broadcast_to(gradient[:, None, :], underpaint.shape)
+    underpaint = (underpaint * (1.0 - sky_mix) +
+                  sky_image * sky_mix)
 
     # A smooth, non-geometric foreground matte. Outside the conservative
     # subject mask, the original pixels are *unchanged*, including foliage,
