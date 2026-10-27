@@ -288,3 +288,227 @@ def verify(root: Path, revision: str):
             "revision":revision,"layers":len(world),
             "outputSHA256":info["outputSHA256"],"worldLayers":world,
             "noDeploymentNeededForNextPose":True,"artisticApproved":False}
+
+
+# One reusable forward-camera movie path for ANY existing generic PNG/SVG scene.
+# This shares exact source loader/quad math with the still endpoint and borrows
+# the proven Windows-only FFmpeg workflow from forest_approach_b_camera_v1.
+import os as _os
+import subprocess as _subprocess
+import tempfile as _tempfile
+
+FLIGHTS = Path("videos/configurable-multiplane-v1")
+FLIGHT_FRAMES = Path("images/scene-renders/configurable-multiplane-v1/camera-previews")
+FLIGHT_SCHEMA = "CONFIGURABLE_MULTIPLANE_CAMERA_ONLY_MP4_V1"
+FLIGHT_RE = re.compile(r"flight-[a-z0-9][a-z0-9-]{1,54}$")
+
+
+def _flight_request(request):
+    if not isinstance(request, dict) or set(request) != {"flightId", "scene", "flight"}:
+        raise ValueError("Expected flightId, original scene JSON, and flight settings")
+    flight_id = request["flightId"]
+    if not isinstance(flight_id, str) or not FLIGHT_RE.fullmatch(flight_id):
+        raise ValueError("Invalid immutable flight ID")
+    flight=request["flight"]
+    if not isinstance(flight,dict) or set(flight)!={"durationSeconds","fps","outputSize","startCameraXYZ","endCameraXYZ"}:
+        raise ValueError("Flight expects durationSeconds, fps, outputSize and camera XYZ endpoints")
+    duration = _number(flight["durationSeconds"],"durationSeconds",2,18)
+    fps = flight["fps"]
+    if type(fps) is not int or not 8<=fps<=24:
+        raise ValueError("Expected 8..24 FPS")
+    size = flight["outputSize"]
+    if not isinstance(size,list) or len(size)!=2 or any(type(x) is not int or x<320 or x>1280 for x in size):
+        raise ValueError("Flight outputSize is two integer dimensions [320..1280]")
+    if size[0]*size[1]>1280*720 or any(x%2 for x in size):
+        raise ValueError("Only H264-safe even-sized <=720p previews allowed")
+    if round(duration*fps)>288:
+        raise ValueError("Max 288 video frames per preview")
+    endpoints=[]
+    for key in ("startCameraXYZ","endCameraXYZ"):
+        xyz=flight[key]
+        if not isinstance(xyz,list) or len(xyz)!=3:
+            raise ValueError("Camera endpoint must be XYZ triples")
+        endpoints.append([_number(v,key,-1000,1000) for v in xyz])
+    start,end=endpoints
+    if start != [0.,0.,0.] or not (38.1 <= end[2] <= 70 and end[2]>start[2]):
+        raise ValueError("Start at camera zero; end beyond forest mountain plane Z38")
+    if abs(end[0])>10 or abs(end[1])>10:
+        raise ValueError("Camera X/Y steering outside bounded corridor")
+    return flight_id,flight,duration,fps,tuple(size),start,end
+
+
+def _camera_flight_at(i, frames, start, end):
+    # Smooth monotonic physical camera motion, no per-layer animation.
+    u=i/(frames-1)
+    smooth=u*u*(3-2*u)
+    xyz=[start[k]+(end[k]-start[k])*smooth for k in range(3)]
+    return projector.Camera(xyz[0],xyz[1],xyz[2])
+
+
+def _flight_frame(prepared, cam, output_size):
+    props=prepared[4]
+    out=Image.new("RGBA",output_size,(0,0,0,0))
+    # Optional approved full-coverage opaque background is a panorama at
+    # infinity, not a camera-fixed overlay. Preserve original PNG source.
+    bg=prepared[2]
+    if bg.getchannel("A").getextrema() == (255,255):
+        sky=bg.resize(output_size,Image.Resampling.BILINEAR)
+        out.alpha_composite(sky)
+    for prop,_,index in sorted(props,key=lambda e:(-e[0].z,e[2])):
+        projector._composite_quad(out,prop.rgba,projector._vertical(prop),cam,output_size)
+    return out.convert("RGB")
+
+
+def _flight_root(root,flight_id):
+    if not isinstance(flight_id,str) or not FLIGHT_RE.fullmatch(flight_id):
+        raise ValueError("Invalid flight id")
+    return root.resolve()/FLIGHTS/flight_id
+
+
+def render_camera_flight(root: Path, request: dict):
+    flight_id, settings,duration,fps,out_size,start,end=_flight_request(request)
+    root=root.resolve()
+    prepared=_spec(root,request["scene"])
+    scene_revision=prepared[0]
+    canvas=prepared[1]
+    if abs(canvas[0]/canvas[1]-out_size[0]/out_size[1])>0.007:
+        raise ValueError("Output aspect ratio must match existing scene canvas")
+    ids={x[0].id:x[0].z for x in prepared[4]}
+    if ids.get("mountains") != 38:
+        raise ValueError("Mountain target Z38 must be present; never substitute backdrop")
+    out=_flight_root(root,flight_id)
+    video=out/"camera-flight.mp4"
+    receipt=out/"flight-manifest.json"
+    if out.exists() or video.is_symlink() or receipt.is_symlink():
+        raise FileExistsError("Immutable flight ID exists; choose another flightId")
+    out.parent.mkdir(parents=True,exist_ok=True)
+    frames=round(duration*fps)
+    indices=sorted(set([0,frames//5,2*frames//5,3*frames//5,4*frames//5,frames-1]))
+    saved=[]
+    with _tempfile.TemporaryDirectory(prefix=".camera-flight-",dir=out.parent) as td:
+        staged=Path(td)/"camera-flight.mp4"
+        cmd=["ffmpeg","-hide_banner","-nostdin","-loglevel","error","-y",
+             "-f","rawvideo","-pixel_format","rgb24","-video_size",
+             f"{out_size[0]}x{out_size[1]}","-framerate",str(fps),
+             "-i","pipe:0","-an","-c:v","libx264","-preset","ultrafast",
+             "-crf","22","-pix_fmt","yuv420p","-movflags","+faststart",str(staged)]
+        proc=_subprocess.Popen(cmd,stdin=_subprocess.PIPE,stderr=_subprocess.PIPE)
+        try:
+            for i in range(frames):
+                cam=_camera_flight_at(i,frames,start,end)
+                image=_flight_frame(prepared,cam,out_size)
+                if i in indices:
+                    raw=io.BytesIO()
+                    image.save(raw,format="JPEG",quality=76,optimize=True)
+                    saved.append((i,cam,raw.getvalue()))
+                assert proc.stdin is not None
+                proc.stdin.write(image.tobytes())
+            proc.stdin.close();proc.stdin=None
+            _,err=proc.communicate(timeout=240)
+            if proc.returncode:
+                raise RuntimeError("FFmpeg failed: "+err.decode(errors="replace")[-900:])
+        except Exception:
+            if proc.poll() is None:proc.kill()
+            proc.communicate()
+            raise
+        probe=_subprocess.run(["ffprobe","-v","error","-show_entries",
+                "stream=codec_name,width,height,r_frame_rate,nb_frames:format=duration",
+                "-of","json",str(staged)],capture_output=True,text=True,timeout=40,check=True)
+        evidence=json.loads(probe.stdout)
+        streams=evidence.get("streams",[])
+        if len(streams)!=1 or streams[0].get("codec_name")!="h264":
+            raise ValueError("Expected exactly one H264 video stream")
+        if (streams[0]["width"],streams[0]["height"])!=out_size:
+            raise ValueError("Wrong Windows encoded image dimensions")
+        if abs(float(evidence["format"]["duration"])-frames/fps)>0.09:
+            raise ValueError("Video duration does not equal encoded frames / fps")
+        # Original source files are rechecked after encoding; no art mutations.
+        checked=_spec(root,request["scene"])
+        if [(a.id,a.x,a.y,a.z,a.width,a.height) for a,_,_ in prepared[4]] != [(a.id,a.x,a.y,a.z,a.width,a.height) for a,_,_ in checked[4]]:
+            raise ValueError("Source world changed during encode")
+        preview_root=root/FLIGHT_FRAMES/flight_id
+        preview_info=[]
+        for i,cam,jpg in saved:
+            name=f"preview-{i:03d}.jpg"
+            _immutable(preview_root/name,jpg)
+            preview_info.append({"index":i,"timeSeconds":round(i/fps,4),
+                "cameraXYZ":[cam.x,cam.y,cam.z],
+                "file":name,"sha256":_sha(jpg)})
+        digest=_sha(staged.read_bytes())
+        record={"schema":FLIGHT_SCHEMA,"flightId":flight_id,
+            "sceneRevision":scene_revision,"scene":request["scene"],
+            "sceneOriginalLayerHashes":[{"id":p.id,"sha256":m["sha256"],"z":p.z} for p,m,_ in prepared[4]],
+            "cameraOnly":True,"allWorldPlanesFixed":True,
+            "cameraPath":{"start":start,"end":end,"easing":"smoothstep"},
+            "durationSeconds":frames/fps,"fps":fps,"frames":frames,
+            "outputSize":list(out_size),"videoSHA256":digest,
+            "relativePath":str((FLIGHTS/flight_id/"camera-flight.mp4")).replace("\\","/"),
+            "previewRelativeFolder":str(FLIGHT_FRAMES/flight_id).replace("\\","/"),
+            "sampledFrames":preview_info,
+            "mountainPlaneZ":38,"endBehindMountain":end[2]>38,
+            "originalCutoutsUnmodified":True,"ownerApproval":False}
+        _immutable(out/"flight-manifest.json",_json(record))
+        _os.replace(staged,video)
+    return {"status":"WINDOWS_CAMERA_FLIGHT_READY_FOR_REVIEW",
+            "relativePath":record["relativePath"],"videoSHA256":digest,
+            "durationSeconds":frames/fps,"fps":fps,"frames":frames,
+            "width":out_size[0],"height":out_size[1],
+            "cameraStartXYZ":start,"cameraEndXYZ":end,
+            "mountainZ":38,"endBehindMountain":True,
+            "sampledFrames":preview_info,
+            "noNewArt":True,"cameraOnly":True,"ownerApproval":False}
+
+
+def inspect_camera_flight(root: Path, flight_id: str, which: int):
+    out=_flight_root(root,flight_id)
+    record=json.loads((out/"flight-manifest.json").read_text("utf8"))
+    if record.get("schema")!=FLIGHT_SCHEMA or record.get("flightId")!=flight_id:
+        raise ValueError("Wrong flight manifest")
+    if type(which) is not int or which<0 or which>=len(record["sampledFrames"]):
+        raise ValueError("Invalid saved flight preview index")
+    item=record["sampledFrames"][which]
+    file=root.resolve()/FLIGHT_FRAMES/flight_id/item["file"]
+    content=file.read_bytes()
+    if file.is_symlink() or _sha(content)!=item["sha256"]:
+        raise ValueError("Window flight preview image changed")
+    return {"status":"READY","flightId":flight_id,"sample":item,
+            "videoSHA256":record["videoSHA256"],
+            "sampleBase64":base64.b64encode(content).decode("ascii"),
+            "sampleMimeType":"image/jpeg"}
+
+
+def verify_camera_flight(root: Path, flight_id: str):
+    root=root.resolve()
+    out=_flight_root(root,flight_id)
+    record=json.loads((out/"flight-manifest.json").read_text("utf8"))
+    if record.get("schema")!=FLIGHT_SCHEMA or record.get("flightId")!=flight_id:
+        raise ValueError("Wrong version or flight")
+    path=out/"camera-flight.mp4"
+    if path.is_symlink() or _sha(path.read_bytes())!=record["videoSHA256"]:
+        raise ValueError("Encoded MP4 checksum mismatch")
+    probe=_subprocess.run(["ffprobe","-v","error",
+        "-show_entries","stream=codec_name,width,height,r_frame_rate,nb_frames:format=duration",
+        "-of","json",str(path)],capture_output=True,text=True,timeout=40,check=True)
+    details=json.loads(probe.stdout)
+    stream=details["streams"][0]
+    if (stream["codec_name"],stream["width"],stream["height"]) != ("h264",*record["outputSize"]):
+        raise ValueError("FFprobe codec and dimensions differ")
+    if abs(float(details["format"]["duration"])-record["durationSeconds"])>0.09:
+        raise ValueError("FFprobe duration mismatch")
+    current=_spec(root,record["scene"])
+    by_id={p.id:(meta["sha256"],p.z) for p,meta,_ in current[4]}
+    if by_id!={m["id"]:(m["sha256"],m["z"]) for m in record["sceneOriginalLayerHashes"]}:
+        raise ValueError("Original static world source hashes/depths differ")
+    for item in record["sampledFrames"]:
+        image=root/FLIGHT_FRAMES/flight_id/item["file"]
+        if image.is_symlink() or _sha(image.read_bytes())!=item["sha256"]:
+            raise ValueError("Preview frame altered")
+    return {"status":"WINDOWS_CAMERA_FLIGHT_VERIFIED",
+            "videoSHA256":record["videoSHA256"],
+            "relativePath":record["relativePath"],
+            "durationSeconds":record["durationSeconds"],
+            "fps":record["fps"],"frames":record["frames"],
+            "cameraPath":record["cameraPath"],
+            "endBehindMountain":record["endBehindMountain"],
+            "sampledFramesVerified":len(record["sampledFrames"]),
+            "worldImmutable":True}
