@@ -455,3 +455,33 @@ def configurable_multiplane_verify(revision: str):
         return scenes.verify(Path(os.getenv("MEDIA_ROOT", "/app/generated")), revision)
     except (ValueError, OSError, KeyError, TypeError) as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+# Generic scene camera movie (same source-hash-verified JSON cutouts as stills).
+@router.post("/api/v1/media/multiplane-scene/camera-flight/render")
+def configurable_multiplane_camera_flight_render(payload: dict):
+    from . import multiplane_scene_config as scenes
+    try:
+        return scenes.render_camera_flight(Path(os.getenv("MEDIA_ROOT", "/app/generated")), payload)
+    except FileExistsError as e:
+        raise HTTPException(status_code=409, detail=str(e)) from e
+    except (ValueError, OSError, KeyError, TypeError, RuntimeError) as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+@router.get("/api/v1/media/multiplane-scene/camera-flight/inspect/{flight_id}/{which}")
+def configurable_multiplane_camera_flight_inspect(flight_id: str, which: int):
+    from . import multiplane_scene_config as scenes
+    try:
+        return scenes.inspect_camera_flight(Path(os.getenv("MEDIA_ROOT", "/app/generated")), flight_id, which)
+    except (ValueError, OSError, KeyError, TypeError) as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+@router.get("/api/v1/media/multiplane-scene/camera-flight/verify/{flight_id}")
+def configurable_multiplane_camera_flight_verify(flight_id: str):
+    from . import multiplane_scene_config as scenes
+    try:
+        return scenes.verify_camera_flight(Path(os.getenv("MEDIA_ROOT", "/app/generated")), flight_id)
+    except (ValueError, OSError, KeyError, TypeError, RuntimeError) as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
