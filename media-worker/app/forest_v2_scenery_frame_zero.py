@@ -425,3 +425,32 @@ def v8_rock_pose_verify(revision: str):
         return v8.verify_rock_poses(Path(os.getenv("MEDIA_ROOT", "/app/generated")), revision)
     except (ValueError, OSError, KeyError, TypeError) as err:
         raise HTTPException(status_code=400, detail=str(err)) from err
+
+
+@router.post("/api/v1/media/forest-approach-b-v2/v8-boy-pose/render")
+def v8_boy_pose_render(payload: dict):
+    from . import forest_v8_complete_three_plane as v8
+    try:
+        return v8.render_boy_pose(Path(os.getenv("MEDIA_ROOT", "/app/generated")), payload)
+    except FileExistsError as err:
+        raise HTTPException(status_code=409, detail=str(err)) from err
+    except (ValueError, OSError, KeyError, TypeError) as err:
+        raise HTTPException(status_code=400, detail=str(err)) from err
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/v8-boy-pose/inspect/{revision}")
+def v8_boy_pose_inspect(revision: str):
+    from . import forest_v8_complete_three_plane as v8
+    try:
+        return v8.inspect_boy_pose(Path(os.getenv("MEDIA_ROOT", "/app/generated")), revision)
+    except (ValueError, OSError, KeyError, TypeError) as err:
+        raise HTTPException(status_code=400, detail=str(err)) from err
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/v8-boy-pose/verify/{revision}")
+def v8_boy_pose_verify(revision: str):
+    from . import forest_v8_complete_three_plane as v8
+    try:
+        return v8.verify_boy_pose(Path(os.getenv("MEDIA_ROOT", "/app/generated")), revision)
+    except (ValueError, OSError, KeyError, TypeError) as err:
+        raise HTTPException(status_code=400, detail=str(err)) from err
