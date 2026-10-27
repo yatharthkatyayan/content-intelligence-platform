@@ -270,6 +270,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-reference.frame-zero-next",
     "media.forest-v2-reference.scenery-only-render",
     "media.forest-v8.rock-poses.render",
+    "media.multiplane-scene.prepare-from-reference",
     "media.multiplane-scene.render",
     "media.multiplane-scene.camera-flight.render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
