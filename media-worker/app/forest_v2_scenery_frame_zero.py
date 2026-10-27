@@ -28,8 +28,8 @@ from .forest_v2_scene_preview import load_scene
 from .forest_v2_frame_zero_lock import _plane, _ground_underlay, _shift_at_camera_zero
 
 router = APIRouter()
-REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v6")
-VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V6"
+REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v7")
+VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V7"
 STAGES = (
     ("sky", 1000.0, 0, 350),
     ("mountains", 38.0, 350, 535),
@@ -119,7 +119,12 @@ def _source_registered_backplate(reference: Image.Image,
         raise ValueError("Scenery and exclusion must share reference coordinates")
 
     red, green, blue = source[:, :, 0], source[:, :, 1], source[:, :, 2]
-    source_sky = ((mask == 0) & (blue > red + 9)
+    # Upper 270 original rows are verified blue sky in the actual owner
+    # artwork. BELOW that, blue/teal distant mountains satisfy the old colour
+    # classifier and contaminate the "sky" estimate with green horizon bands.
+    # Sample ONLY the upper source sky, then extend it behind hidden figures.
+    true_upper_sky = np.arange(REF_SIZE[1])[:, None] < 270
+    source_sky = ((mask == 0) & true_upper_sky & (blue > red + 9)
                   & (green > red + 6) & (red >= 105)
                   & (red <= 215) & (blue >= green - 12))
     rows = []
