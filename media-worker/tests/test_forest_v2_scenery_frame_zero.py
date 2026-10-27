@@ -77,10 +77,31 @@ class SceneryFrameZeroTests(unittest.TestCase):
         backing=Image.fromarray(arr,"RGBA")
         excluded=np.zeros((941,1672),dtype=np.uint8)
         excluded[0:320,120:400]=255
+        transparent=Image.new("RGBA",scene.REF_SIZE,(0,0,0,0))
         out=scene._source_registered_backplate(
-            original,(backing,)*5,excluded)
+            original,(backing,transparent,transparent,transparent,transparent),excluded)
         self.assertEqual(out.getpixel((220,105)),(150,188,210))
         self.assertEqual(out.getpixel((800,105)),(150,188,210))
+
+    def test_hidden_mountain_has_real_alpha_ridge_not_blurred_horizon(self):
+        original=Image.new("RGB",scene.REF_SIZE,(150,188,210))
+        sky=Image.new("RGBA",scene.REF_SIZE,(35,45,30,255))
+        slope=np.zeros((941,1672,4),dtype=np.uint8)
+        slope[420:,:,:3]=[65,120,105]
+        slope[420:,:,3]=255
+        mountain=Image.fromarray(slope,"RGBA")
+        transparent=Image.new("RGBA",scene.REF_SIZE,(0,0,0,0))
+        mask=np.zeros((941,1672),dtype=np.uint8)
+        mask[40:680,400:900]=255
+        image=scene._source_registered_backplate(
+            original,(sky,mountain,transparent,transparent,transparent),mask)
+        # Original-derived blue in concealed sky, mountain green where the
+        # transparent mountain artwork begins. No dark fog/haze gradient.
+        self.assertEqual(image.getpixel((600,340)),(150,188,210))
+        self.assertEqual(image.getpixel((600,450)),(65,120,105))
+        self.assertEqual(image.getpixel((600,419)),(150,188,210))
+        self.assertEqual(image.getpixel((600,420)),(65,120,105))
+        self.assertEqual(image.getpixel((300,450)),(150,188,210))
 
     def test_masked_sky_to_mountain_blend_has_no_hard_horizontal_stripe(self):
         original=Image.new("RGB",scene.REF_SIZE,(150,188,210))
