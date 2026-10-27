@@ -427,6 +427,18 @@ def v8_rock_pose_verify(revision: str):
         raise HTTPException(status_code=400, detail=str(err)) from err
 
 
+# Reusable, data-configured illustration decomposition, independent of subject.
+@router.post("/api/v1/media/multiplane-scene/prepare-from-reference")
+def configurable_multiplane_prepare_source(payload: dict):
+    from . import multiplane_source_decompose as art
+    try:
+        return art.prepare(Path(os.getenv("MEDIA_ROOT", "/app/generated")), payload)
+    except FileExistsError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 # The only future-facing static scene route: all PNG/SVG objects are JSON data.
 @router.post("/api/v1/media/multiplane-scene/render")
 def configurable_multiplane_render(payload: dict):
