@@ -1,0 +1,271 @@
+{
+  "schema": "MULTIPLANE_REFERENCE_LAYOUT_DRAFT_V1",
+  "status": "PLAN_ONLY_REQUIRES_COMPLETE_ALPHA_ASSETS",
+  "source": {
+    "windowsRelativePath": "Terrified Wizard Versus Derpy Dragon.png",
+    "sha256": "666556f3bcc23f95f268164fd7bebce017e32c1da440e2fc5244af42fa688bdf",
+    "width": 1672,
+    "height": 941
+  },
+  "canvas": [
+    1672,
+    941
+  ],
+  "cameraXYZ": [
+    0,
+    0,
+    0
+  ],
+  "ordering": "back-to-front; higher z farther",
+  "layers": [
+    {
+      "id": "sky",
+      "z": 90,
+      "visibleReferenceBounds": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "far_blue_hills",
+      "z": 64,
+      "visibleReferenceBounds": [
+        0,
+        313,
+        1672,
+        786
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "castle_silhouette",
+      "z": 48,
+      "visibleReferenceBounds": [
+        45,
+        145,
+        700,
+        650
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "far_rock_spires",
+      "z": 39,
+      "visibleReferenceBounds": [
+        560,
+        470,
+        1330,
+        820
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "sandy_hills",
+      "z": 30,
+      "visibleReferenceBounds": [
+        0,
+        568,
+        1672,
+        941
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "battle_ground",
+      "z": 23,
+      "visibleReferenceBounds": [
+        0,
+        630,
+        1672,
+        941
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "dragon",
+      "z": 16,
+      "visibleReferenceBounds": [
+        650,
+        0,
+        1672,
+        780
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "dragon_fire",
+      "z": 14.5,
+      "visibleReferenceBounds": [
+        670,
+        335,
+        1140,
+        645
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "wizard",
+      "z": 13,
+      "visibleReferenceBounds": [
+        285,
+        530,
+        585,
+        848
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "left_mid_rock",
+      "z": 10,
+      "visibleReferenceBounds": [
+        0,
+        450,
+        230,
+        860
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "bottom_center_rock",
+      "z": 8,
+      "visibleReferenceBounds": [
+        630,
+        790,
+        1060,
+        941
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "right_near_rock",
+      "z": 6,
+      "visibleReferenceBounds": [
+        1270,
+        645,
+        1672,
+        941
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    },
+    {
+      "id": "left_near_rock",
+      "z": 5,
+      "visibleReferenceBounds": [
+        0,
+        690,
+        450,
+        941
+      ],
+      "initialPose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "assetPath": null,
+      "assetSha256": null,
+      "artStatus": "NEEDS_COMPLETE_TRANSPARENT_CUTOUT"
+    }
+  ],
+  "renderable": false,
+  "warning": "This is a measured draft and must not be sent to media.multiplane-scene.render until cutout assets are completed and sha-pinned; original scenery must be reconstructed under occlusions."
+}
