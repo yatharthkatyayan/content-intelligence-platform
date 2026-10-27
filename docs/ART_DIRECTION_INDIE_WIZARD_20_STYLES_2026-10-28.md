@@ -1,0 +1,42 @@
+# Indie wizard animation — twenty style exploration candidates (2026-10-28)
+
+## Owner brief and current status
+The owner compared wizard art in eight animation styles, specifically liked **cute/chibi** and **minimalist / deliberately unpopular doodle** (simple old man, long white beard, pointy hat, staff), and requested **twenty significantly different choices** sourced from up-to-date online indie animation/art trends, **not corporate animation**. Current work is a visual exploration, not a video render or approval of a production style. Earlier giant-dragon battlefield art experiments used intentionally simple 2D line drawings; there is no instruction to replace production assets with the wizard references.
+
+## External references and trustworthy trend interpretation
+- YouTube's 2026 indie animation report: https://blog.youtube/culture-and-trends/independent-animation-trends-report/ (published 2026-04-09; high interest in online independent animation).
+- Cartoon Brew discussion of the 2026 YouTube report: https://www.cartoonbrew.com/distribution/youtube-animation-report-259897.html (66% young animation fans watch animation memes weekly and 57% watch animatics weekly in cited survey).
+- YouTube on animation memes: https://blog.youtube/culture-and-trends/trending-now-march-2025/ (original characters and short repeatable loops).
+- Indie/online 2026 examples: https://knowyourmeme.com/memes/paparazzi-trend-paparazzi-animation-trend and https://trending.knowyourmeme.com/editorials/guides/what-is-the-twins-at-the-carousel-trend-the-massive-animation-meme-set-to-kikuos-song-explained
+- Rising hand-made look and intentional imperfections: https://www.designity.com/blog/2d-animation-trends-2026 and https://www.animationalerts.com/animation-trends/
+- Art/craft references: https://www.adobe.com/uk/creativecloud/animation/discover/cut-out-animation.html
+These sources validate indie animation, handmade 2D and animatics as active culture, NOT a verified ranking or evidence that every numbered style below independently trends this week.
+
+## Twenty directions (all of the same old male wizard for apples-to-apples visual testing)
+1. Soft pastel **chibi anime** — small round body / large head / sleepy eyes.
+2. **Mochi blob** mascot — spherical squishy body / dot eyes / beard.
+3. **Derpy meme reaction** — absurd uneven eyes / deliberately silly expression.
+4. **Four-panel 4-koma gag manga** — sparse monochrome panels, punchline expression.
+5. **Rough pencil animatic** — construction lines, loose uncleaned stroke work.
+6. **Crude MS Paint** — jagged mouse-traced linework and flat primitive fills.
+7. **Lined-notebook margin doodle** — casual loose pen on ruled paper.
+8. **Ballpoint-pen scratch drawing** — dense blue hatching and imperfect sketch contour.
+9. **Gacha/OC paper doll** — segmentable miniature character, expressive eyes, stiff puppet limbs.
+10. **Flipnote/DSi low-colour sketch** — 2- or 3-tone pixel-line doodle aesthetic.
+11. **Indie OC animation meme** — bold flat graphic silhouette, dynamic expression.
+12. **Bearded stick-figure wizard** — iconic minimal lines, expression first.
+13. **Construction-paper puppet cutout** — visibly assembled paper layers, joints, ragged edges.
+14. **Children's crayon scribble** — wax grain, imperfect hand-colored strokes.
+15. **Risograph zine print** — 2 spot inks, misregistration, halftone paper texture.
+16. **Scratchboard white-on-black** — stark engraved line art.
+17. **Rubber-hose retro** — elastic noodle arms, pie-cut eyes, vintage ink cartoon.
+18. **UPA-era angular modernist** — sharp geometric asymmetrical shapes, limited muted palette.
+19. **16-bit/8-bit pixel sprite** — blocky pixel silhouette, very small readable character.
+20. **2000s independent Flash-webtoon** — chunky simple outlines and deliberately stiff vector character.
+
+## Production considerations and rules
+- Favor visually distinct **character construction** over mere palette/lighting changes; avoid realistic cinematic, polished modern anime and generic corporate vectors.
+- Keep the same elderly wizard's identifiable beard, pointed hat, robe and staff in every test image, preferably same pose/scale, with readable style labels.
+- Compare static stills first. A still is NOT proof of motion quality, repeatable animation consistency or current social popularity.
+- Favor styles that can be separated into reusable cutouts/scene layers later; do not build separate code per prop/character. Current generic multiplane renderer and Windows-only video policy remain unaffected.
+- Owner must pick a style before further asset canonicalization or video rendering; never assert approval by extrapolation.
