@@ -424,3 +424,172 @@ def verify_rock_poses(root: Path, rev: str):
             "revision": rev, "backgroundApprovedR3Unchanged": True,
             "rocks": len(world), "outputSHA256": record["outputSHA256"],
             "ownerArtisticApproval": False}
+
+
+# R5: one complete owner-supplied character, independently placed as a world
+# XY quad. SHA-lock and replay the exact R4 five-layer parent: no new renderer.
+BOY_ASSET = {
+    "name": "ChatGPT Image Oct 26, 2026, 02_48_25 PM.png",
+    "sha": "9377345afd8f5e30d671653446ee44ee36b1411b90818fd9297cdf428740182f",
+    "size": (1086, 1448),
+}
+ROCKS_APPROVED_POSE = [
+    {"id": "rocks_right", "screenX": -160, "screenY": 500, "scale": 0.55, "z": 2.2},
+    {"id": "rocks_left", "screenX": 1120, "screenY": 477, "scale": 0.39, "z": 2.6},
+]
+R4_PARENT_REVISION = "r4-rocks-reference-fit-a3"
+R4_PARENT_SHA = "0814b6d0932470fcbd30b14f999e0e59a053b00faa90601275e5fbe5dcec00e6"
+BOY_ROOT_REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/v8-boy-poses")
+BOY_SCHEMA = "FOREST_V8_R5_SOURCE_PINNED_SIX_INDEPENDENT_XY_PLANES"
+
+
+def _boy_revision(revision: str) -> str:
+    if not isinstance(revision, str) or not _re.fullmatch(r"r5-[a-z0-9-]{1,36}", revision):
+        raise ValueError("Expected bounded r5-... scene revision")
+    return revision
+
+
+def _boy_world_quad(root: Path, placement: dict):
+    if not isinstance(placement, dict) or set(placement) != {"screenX", "screenY", "scaleX", "scaleY", "z"}:
+        raise ValueError("Boy requires only screenX, screenY, scaleX, scaleY, z")
+    from math import isfinite
+    if any(type(x) not in (int, float) or not isfinite(x) for x in placement.values()):
+        raise ValueError("Boy pose must be finite numbers")
+    x0, y0 = float(placement["screenX"]), float(placement["screenY"])
+    sx, sy, z = float(placement["scaleX"]), float(placement["scaleY"]), float(placement["z"])
+    if not (100 <= x0 <= 1100 and 0 <= y0 <= 600 and .18 <= sx <= .8 and .18 <= sy <= .8 and 3.0 <= z < 14.0):
+        raise ValueError("Boy initial-view coordinates outside authorized ranges")
+    src = (root / "images" / BOY_ASSET["name"])
+    if src.is_symlink() or not src.is_file() or file_sha(src) != BOY_ASSET["sha"]:
+        raise ValueError("Source-pinned complete original boy PNG not present")
+    with Image.open(src) as image:
+        if image.format != "PNG" or image.mode != "RGBA" or image.size != BOY_ASSET["size"]:
+            raise ValueError("Boy source is not exact RGBA 1086x1448")
+        boy = image.copy()
+    if boy.getchannel("A").getextrema() != (0, 255):
+        raise ValueError("Boy transparent source alpha invalid")
+    wpix, hpix = boy.width * sx, boy.height * sy
+    f = v1.FOCAL_REF
+    center_x, center_y = x0 + wpix/2, y0 + hpix/2
+    prop = v1.Prop(
+        "walking_boy_complete", BOY_ASSET["name"], z,
+        (center_x - REF_SIZE[0]/2)*z/f,
+        (REF_SIZE[1]/2 - center_y)*z/f,
+        wpix*z/f, hpix*z/f, boy,
+    )
+    info = {
+        "id": prop.id, "name": BOY_ASSET["name"], "sha256": BOY_ASSET["sha"],
+        "screenX": x0, "screenY": y0, "scaleX": sx, "scaleY": sy,
+        "worldXYZ": [prop.x, prop.y, prop.z],
+        "worldWidthHeight": [prop.width, prop.height],
+        "assetUnmodified": True,
+    }
+    return prop, info
+
+
+def _boy_scene(root: Path, pose: dict):
+    root = root.resolve()
+    parent = root / ROCK_DIR / R4_PARENT_REVISION / "04-approved-r3-plus-rocks.png"
+    if parent.is_symlink() or not parent.is_file() or file_sha(parent) != R4_PARENT_SHA:
+        raise ValueError("Verified V8 R4 a3 parent file missing or modified")
+    # Verify the parent is genuinely reproducible from original five planes,
+    # not just a five-layer image with the expected name.
+    parent_replay, original_rocks = _rock_stage(root, ROCKS_APPROVED_POSE)
+    if hashlib.sha256(_png(parent_replay)).hexdigest() != R4_PARENT_SHA:
+        raise ValueError("Approved sky/mountain/meadow/rock replay mismatch")
+    boy, boy_info = _boy_world_quad(root, pose)
+    out = _r3_canvas(root)
+    layers = [(boy, boy_info)] + original_rocks
+    # True painter order: deeper Z first; foreground rock overlays character
+    # only when their cutout pixels overlap.
+    for prop, _ in sorted(layers, key=lambda item: item[0].z, reverse=True):
+        v1._composite_quad(out, prop.rgba, v1._vertical(prop), CAMERA, REF_SIZE)
+    return out.convert("RGB"), boy_info, [info for _, info in original_rocks]
+
+
+def render_boy_pose(root: Path, request: dict):
+    if not isinstance(request, dict) or set(request) != {"revision", "boy"}:
+        raise ValueError("Expected revision and boy placement only")
+    revision = _boy_revision(request["revision"])
+    root = root.resolve()
+    image, boy_info, rocks = _boy_scene(root, request["boy"])
+    data = _png(image)
+    digest = hashlib.sha256(data).hexdigest()
+    directory = root / BOY_ROOT_REL / revision
+    name = "06-approved-r3-rocks-plus-boy.png"
+    _immutable(directory / name, data)
+    record = {
+        "schema": BOY_SCHEMA, "revision": revision,
+        "cameraXYZ": [0, 0, 0], "cameraYawPitchRoll": [0, 0, 0],
+        "backgroundLayerZ": {"sky": 1000.0, "mountains": 38.0, "meadow": 14.0},
+        "parentBackgroundSHA256": APPROVED_R3_SHA,
+        "parentRocksRevision": R4_PARENT_REVISION,
+        "parentRocksSHA256": R4_PARENT_SHA,
+        "originalRockWorldPoses": rocks,
+        "boy": boy_info, "boyPoseData": request["boy"],
+        "layerOrderByDepth": [
+            {"id": "sky", "z": 1000.0},
+            {"id": "mountains", "z": 38.0},
+            {"id": "meadow", "z": 14.0},
+            {"id": "walking_boy_complete", "z": boy_info["worldXYZ"][2]},
+            *[{"id": x["id"], "z": x["worldXYZ"][2]} for x in rocks],
+        ],
+        "output": name, "outputSHA256": digest,
+        "sourceCutoutsUnmodified": True,
+        "approvedR3BackgroundUnmodified": True,
+        "rockPosesUnmodified": True, "ownerArtisticApproval": False,
+    }
+    data_manifest = (json.dumps(record, indent=2, sort_keys=True) + "\n").encode("utf8")
+    _immutable(directory / "world-six-plane-poses.json", data_manifest)
+    return {
+        "status": "V8_R5_SIX_PLANES_RENDERED_PENDING_ART_REVIEW",
+        "revision": revision, "layers": 6, "outputSHA256": digest,
+        "relativeFolder": (BOY_ROOT_REL / revision).as_posix(),
+        "originalFivePlanesUnmodified": True,
+        "boyWorldPose": boy_info,
+        "worldZByLayer": record["layerOrderByDepth"],
+        "ownerArtisticApproval": False,
+    }
+
+
+def inspect_boy_pose(root: Path, revision: str):
+    revision = _boy_revision(revision)
+    directory = root.resolve() / BOY_ROOT_REL / revision
+    report = json.loads((directory/"world-six-plane-poses.json").read_text("utf8"))
+    if report.get("schema") != BOY_SCHEMA or report.get("revision") != revision:
+        raise ValueError("Incorrect V8 R5 pose manifest")
+    filename = directory / report["output"]
+    if filename.is_symlink() or file_sha(filename) != report["outputSHA256"]:
+        raise ValueError("R5 still changed on disk")
+    with Image.open(filename) as original:
+        output = original.convert("RGB")
+        output.thumbnail((1040, 585), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        output.save(buf, "JPEG", quality=70, optimize=True)
+    return {"status": "READY", "revision": revision, "layers": 6,
+            "outputSHA256": report["outputSHA256"],
+            "relativeFolder": (BOY_ROOT_REL/revision).as_posix(),
+            "worldZByLayer": report["layerOrderByDepth"],
+            "sampleBase64": base64.b64encode(buf.getvalue()).decode("ascii"),
+            "sampleMimeType": "image/jpeg"}
+
+
+def verify_boy_pose(root: Path, revision: str):
+    revision = _boy_revision(revision)
+    root = root.resolve()
+    directory = root / BOY_ROOT_REL / revision
+    report = json.loads((directory/"world-six-plane-poses.json").read_text("utf8"))
+    if (report.get("schema") != BOY_SCHEMA or report.get("revision") != revision
+            or report.get("parentRocksSHA256") != R4_PARENT_SHA
+            or report.get("parentBackgroundSHA256") != APPROVED_R3_SHA):
+        raise ValueError("R5 manifest parent/source mismatch")
+    img, info, rocks = _boy_scene(root, report["boyPoseData"])
+    if (info != report["boy"] or rocks != report["originalRockWorldPoses"]
+            or hashlib.sha256(_png(img)).hexdigest() != report["outputSHA256"]
+            or file_sha(directory / report["output"]) != report["outputSHA256"]):
+        raise ValueError("Six-plane independent reproduction mismatch")
+    return {"status": "V8_R5_SIX_PLANE_REPLAY_VERIFIED",
+            "originalFivePlanesUnmodified": True,
+            "layers": 6, "outputSHA256": report["outputSHA256"],
+            "worldZByLayer": report["layerOrderByDepth"],
+            "ownerArtisticApproval": False}
