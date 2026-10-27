@@ -5558,6 +5558,17 @@ def command_to_call(
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-scene/camera-flight/verify/{args['flightId']}")
 
+    if action == "media.multiplane-scene.prepare-from-reference":
+        if (set(args) != {"packId", "source", "layers"}
+                or not isinstance(args.get("layers"), list)
+                or not 2 <= len(args["layers"]) <= 32
+                or not isinstance(args.get("source"), dict)):
+            raise ValueError("Expected safe art pack ID, source and 2..32 mask layers")
+        if not re.fullmatch(r"pack-[a-z0-9][a-z0-9-]{2,54}", str(args["packId"])):
+            raise ValueError("Invalid immutable art-pack ID")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-scene/prepare-from-reference", args)
+
     if action == "media.multiplane-scene.render":
         if (set(args) not in ({"revision", "canvas", "layers"},
                               {"revision", "canvas", "layers", "background"})
