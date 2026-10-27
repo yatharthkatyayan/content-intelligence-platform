@@ -82,6 +82,20 @@ class SceneryFrameZeroTests(unittest.TestCase):
         self.assertEqual(out.getpixel((220,105)),(150,188,210))
         self.assertEqual(out.getpixel((800,105)),(150,188,210))
 
+    def test_masked_sky_to_mountain_blend_has_no_hard_horizontal_stripe(self):
+        original=Image.new("RGB",scene.REF_SIZE,(150,188,210))
+        scenic=Image.new("RGBA",scene.REF_SIZE,(70,88,95,255))
+        mask=np.zeros((941,1672),dtype=np.uint8)
+        mask[20:720,625:1100]=255
+        out=scene._source_registered_backplate(
+            original,(scenic,)*5,mask)
+        pixels=np.asarray(out,dtype=np.int16)
+        # Sample deep inside the masked subject hole at the former ridge:
+        # colour may change gradually, but not jump at a horizontal split.
+        jump=np.abs(np.diff(pixels[250:600,850],axis=0)).max()
+        self.assertLess(jump,8)
+        self.assertEqual(out.getpixel((1200,300)),(150,188,210))
+
     def test_unavailable_original_fails_before_any_visual_approval(self):
         with TemporaryDirectory() as d:
             with self.assertRaises((ValueError,OSError,KeyError)):
