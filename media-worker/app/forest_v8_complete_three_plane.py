@@ -238,3 +238,189 @@ def verify(root: Path) -> dict:
         raise ValueError("Camera-zero multiplane replay mismatch")
     return {"status": "V8_COMPLETE_3_PLANE_REPLAY_VERIFIED", "layers": 3,
             "cameraXYZ": [0, 0, 0], "ownerVisuallyApproved": False, "videoRendered": False}
+
+
+# V8 R4 foreground pose data. Reuses the APPROVED, unmodified R3 PNG and
+# the existing pinhole world-XY quad renderer. Only these two SHA-pinned
+# locally installed illustrated rocks are admissible. Later coordinate
+# changes are caller data; the worker need not be rebuilt or redeployed.
+import re as _re
+
+APPROVED_R3_PNG = "02-sky-mountains-meadow-opening.png"
+APPROVED_R3_SHA = "e99ede3c396d54cc2e2b19101ec1b31431658e8e3f142ebb002e66089613afa7"
+ROCKS = {
+    "rocks_left": {
+        "name": "ChatGPT Image Oct 26, 2026, 02_48_42 PM.png",
+        "sha": "bdc3cf93523ba479826d3c7a0648b5970cca78c8836d2736ed885feb553",
+    },
+    "rocks_right": {
+        "name": "ChatGPT Image Oct 26, 2026, 02_48_34 PM.png",
+        "sha": "bfe7f42697b68cbee7a887dc41f898b0183c346ebce99ef11c809358a2971877",
+    },
+}
+ROCK_DIR = Path("images/scene-packs/pastoral-forest/approach-b-v2/v8-foreground-poses")
+ROCK_SCHEMA = "V8_APPROVED_R3_PLUS_2_COMPLETE_ROCK_XY_PROPS_V1"
+
+
+def _rock_revision(value):
+    if not isinstance(value, str) or not _re.fullmatch(r"r4-[a-z0-9-]{1,38}", value):
+        raise ValueError("Rock revision must be a short r4-... slug")
+    return value
+
+
+def _rock_source(root: Path, spec: dict):
+    p = root / "images" / spec["name"]
+    if p.is_symlink() or not p.is_file() or p.stat().st_size > 12000000 or file_sha(p) != spec["sha"]:
+        raise ValueError("Missing or altered original rock PNG: " + spec["name"])
+    with Image.open(p) as source:
+        if source.format != "PNG" or source.mode != "RGBA" or source.size != (1448, 1086):
+            raise ValueError("Original rock dimensions/mode differ from verified Windows image")
+        image = source.copy()
+    if image.getchannel("A").getextrema() != (0, 255):
+        raise ValueError("Rock source must retain original transparency")
+    return image
+
+
+def _poses_to_world(root: Path, placements: list):
+    if not isinstance(placements, list) or len(placements) != 2:
+        raise ValueError("Require exactly two original rock pose records")
+    seen = set()
+    world = []
+    for p in placements:
+        if not isinstance(p, dict) or set(p) != {"id", "screenX", "screenY", "scale", "z"}:
+            raise ValueError("Each rock must contain id, screenX, screenY, scale, z")
+        id = p["id"]
+        if not isinstance(id, str) or id not in ROCKS or id in seen:
+            raise ValueError("Rocks must be exactly the left and right original assets")
+        seen.add(id)
+        for k in ("screenX", "screenY", "scale", "z"):
+            if type(p[k]) not in (int, float) or not __import__("math").isfinite(p[k]):
+                raise ValueError("Rock numeric pose parameters must be finite")
+        left, top, scale, z = (float(p[k]) for k in ("screenX", "screenY", "scale", "z"))
+        if not (-400 <= left <= 1600 and 100 <= top <= 1100 and 0.10 <= scale <= 0.95 and 0.5 <= z < 14.0):
+            raise ValueError("Rock XY, scale or foreground Z outside bounded scene")
+        im = _rock_source(root, ROCKS[id])
+        wpx, hpx = im.width * scale, im.height * scale
+        xpx, ypx = left + wpx / 2, top + hpx / 2
+        f = v1.FOCAL_REF
+        prop = v1.Prop(id, ROCKS[id]["name"], z,
+                       (xpx - REF_SIZE[0] / 2) * z / f,
+                       (REF_SIZE[1] / 2 - ypx) * z / f,
+                       wpx * z / f, hpx * z / f, im)
+        info = {
+            "id": id, "sourceName": ROCKS[id]["name"],
+            "sourceSHA256": ROCKS[id]["sha"],
+            "screenLeftPx": left, "screenTopPx": top, "screenScale": scale,
+            "worldXYZ": [prop.x, prop.y, prop.z],
+            "worldWidthHeight": [prop.width, prop.height],
+            "originalSourcePixelsUnchanged": True,
+        }
+        world.append((prop, info))
+    if seen != set(ROCKS):
+        raise ValueError("Both exact rocks required")
+    # Foreground painter order: farther first, nearer last.
+    return sorted(world, key=lambda item: item[0].z, reverse=True)
+
+
+def _r3_canvas(root: Path):
+    path = root / ROOT_REL / APPROVED_R3_PNG
+    if path.is_symlink() or file_sha(path) != APPROVED_R3_SHA:
+        raise ValueError("Approved V8 R3 background has changed or is unavailable")
+    with Image.open(path) as image:
+        if image.size != REF_SIZE:
+            raise ValueError("Incorrect accepted background size")
+        return image.convert("RGBA")
+
+
+def _rock_stage(root: Path, placements: list):
+    base = _r3_canvas(root)
+    infos = []
+    for p, record in _poses_to_world(root, placements):
+        v1._composite_quad(base, p.rgba, v1._vertical(p), CAMERA, REF_SIZE)
+        infos.append(record)
+    return base.convert("RGB"), infos
+
+
+def render_rock_poses(root: Path, payload: dict):
+    if not isinstance(payload, dict) or set(payload) != {"revision", "rocks"}:
+        raise ValueError("Expected revision plus rocks pose records only")
+    rev = _rock_revision(payload["revision"])
+    root = root.resolve()
+    result, info = _rock_stage(root, payload["rocks"])
+    name = "04-approved-r3-plus-rocks.png"
+    data = _png(result)
+    output = root / ROCK_DIR / rev
+    _immutable(output / name, data)
+    base = _r3_canvas(root).convert("RGB")
+    compare = Image.new("RGB", (REF_SIZE[0] * 2, REF_SIZE[1]), "white")
+    compare.paste(base, (0, 0))
+    compare.paste(result, (REF_SIZE[0], 0))
+    comparison_name = "05-before-after-rocks.png"
+    compared = _png(compare)
+    _immutable(output / comparison_name, compared)
+    record = {
+        "schema": ROCK_SCHEMA, "revision": rev,
+        "originalApprovedR3SHA256": APPROVED_R3_SHA,
+        "backgroundLayersRemainIdentical": True,
+        "backgroundDepthZ": [1000, 38, 14],
+        "cameraXYZ": [0, 0, 0],
+        "outputPNG": name,
+        "outputSHA256": hashlib.sha256(data).hexdigest(),
+        "comparisonPNG": comparison_name,
+        "comparisonSHA256": hashlib.sha256(compared).hexdigest(),
+        "newForegroundLayers": info, "poseRequest": payload["rocks"],
+        "originalAssetsUnmodified": True, "ownerArtisticApproval": False,
+    }
+    manifest = (json.dumps(record, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    _immutable(output / "world-rock-poses.json", manifest)
+    return {
+        "status": "ROCK_POSES_RENDERED_WINDOWS_REVIEW_REQUIRED",
+        "revision": rev, "layers": 5,
+        "backgroundApprovedR3Unchanged": True,
+        "outputSHA256": record["outputSHA256"],
+        "relativeFolder": (ROCK_DIR / rev).as_posix(),
+        "worldRocks": info, "ownerArtisticApproval": False,
+    }
+
+
+def inspect_rock_poses(root: Path, rev: str):
+    rev = _rock_revision(rev)
+    folder = root.resolve() / ROCK_DIR / rev
+    record = json.loads((folder / "world-rock-poses.json").read_text("utf8"))
+    if record.get("schema") != ROCK_SCHEMA or record.get("revision") != rev:
+        raise ValueError("Wrong rock manifest")
+    png = folder / record["outputPNG"]
+    if png.is_symlink() or file_sha(png) != record["outputSHA256"]:
+        raise ValueError("Rendered rock image does not match manifest")
+    with Image.open(png) as original:
+        preview = original.convert("RGB")
+        preview.thumbnail((1040, 585), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        preview.save(buf, "JPEG", quality=66, optimize=True)
+    return {
+        "status": "READY", "revision": rev, "sourcePNGVerified": True,
+        "outputSHA256": record["outputSHA256"],
+        "relativeFolder": (ROCK_DIR / rev).as_posix(),
+        "sampleBase64": base64.b64encode(buf.getvalue()).decode("ascii"),
+        "sampleMimeType": "image/jpeg", "ownerArtisticApproval": False,
+    }
+
+
+def verify_rock_poses(root: Path, rev: str):
+    rev = _rock_revision(rev)
+    root = root.resolve()
+    folder = root / ROCK_DIR / rev
+    record = json.loads((folder / "world-rock-poses.json").read_text("utf8"))
+    if record.get("schema") != ROCK_SCHEMA or record.get("originalApprovedR3SHA256") != APPROVED_R3_SHA:
+        raise ValueError("Wrong R4 stage or background identity")
+    actual, world = _rock_stage(root, record["poseRequest"])
+    if world != record["newForegroundLayers"] or hashlib.sha256(_png(actual)).hexdigest() != record["outputSHA256"]:
+        raise ValueError("R4 scene does not replay from immutable approved sources")
+    for key, digest in [(record["outputPNG"],record["outputSHA256"]),
+                        (record["comparisonPNG"],record["comparisonSHA256"])]:
+        if file_sha(folder / key) != digest:
+            raise ValueError("Rock output changed after render: " + key)
+    return {"status": "V8_R4_TWO_ROCK_REPLAY_VERIFIED",
+            "revision": rev, "backgroundApprovedR3Unchanged": True,
+            "rocks": len(world), "outputSHA256": record["outputSHA256"],
+            "ownerArtisticApproval": False}
