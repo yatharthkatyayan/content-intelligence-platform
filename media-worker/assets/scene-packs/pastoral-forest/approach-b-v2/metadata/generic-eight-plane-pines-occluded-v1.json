@@ -1,0 +1,105 @@
+{
+  "revision": "scene-pastoral-eight-pines-occluded-a1",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "asset": "ChatGPT Image Oct 26, 2026, 04_53_27 PM.png",
+      "sha256": "240bc9d9653663705a46efe464788bb295df9fbb5e3a88775450fbae32644b1d",
+      "z": 1000,
+      "pose": {
+        "screenX": -99.6,
+        "screenY": -134.1,
+        "scaleX": 1.1,
+        "scaleY": 1.2
+      }
+    },
+    {
+      "id": "mountains",
+      "asset": "ChatGPT Image Oct 26, 2026, 11_01_50 PM.png",
+      "sha256": "34596dffb4282b9905025b61a706b91da59e3bac3f5be3922cd0cdf4d147eb94",
+      "z": 38,
+      "pose": {
+        "screenX": -170.32,
+        "screenY": 35,
+        "scaleX": 1.12,
+        "scaleY": 1
+      }
+    },
+    {
+      "id": "meadow",
+      "asset": "ChatGPT Image Oct 26, 2026, 11_01_45 PM.png",
+      "sha256": "5c6ae7ee4229e588829b4f2a6d10966e0c6ade5a73139419930c61ee806445bc",
+      "z": 14,
+      "pose": {
+        "screenX": 0,
+        "screenY": 235,
+        "scaleX": 1,
+        "scaleY": 1
+      }
+    },
+    {
+      "id": "walking_boy",
+      "asset": "ChatGPT Image Oct 26, 2026, 02_48_25 PM.png",
+      "sha256": "9377345afd8f5e30d671653446ee44ee36b1411b90818fd9297cdf428740182f",
+      "z": 5,
+      "pose": {
+        "screenX": 475,
+        "screenY": 260,
+        "scaleX": 0.3,
+        "scaleY": 0.385
+      }
+    },
+    {
+      "id": "rock_right_foreground",
+      "asset": "ChatGPT Image Oct 26, 2026, 02_48_42 PM.png",
+      "sha256": "bdc3cf93523ba479826d3c7a0648b5970cca78c8836d2736ed0da5afcb8b626c",
+      "z": 4,
+      "pose": {
+        "screenX": 1120,
+        "screenY": 477,
+        "scaleX": 0.39,
+        "scaleY": 0.39
+      }
+    },
+    {
+      "id": "rock_left_foreground",
+      "asset": "ChatGPT Image Oct 26, 2026, 02_48_34 PM.png",
+      "sha256": "bfe7f42697b68cbee7a887dc41f898b0183c346ebce99ef11c809358a2971877",
+      "z": 1.4,
+      "pose": {
+        "screenX": -160,
+        "screenY": 500,
+        "scaleX": 0.55,
+        "scaleY": 0.55
+      }
+    },
+    {
+      "id": "pine_left_midground",
+      "asset": "ChatGPT Image Oct 26, 2026, 02_48_17 PM.png",
+      "sha256": "80c468493e3a9e71d5f1e29466a9db451eec5dbb0ab7932663da24c4697c0502",
+      "z": 20,
+      "pose": {
+        "screenX": 184,
+        "screenY": 222,
+        "scaleX": 0.3,
+        "scaleY": 0.3
+      }
+    },
+    {
+      "id": "pine_right_edge",
+      "asset": "ChatGPT Image Oct 26, 2026, 02_48_17 PM.png",
+      "sha256": "80c468493e3a9e71d5f1e29466a9db451eec5dbb0ab7932663da24c4697c0502",
+      "z": 17,
+      "pose": {
+        "screenX": 1353,
+        "screenY": 44,
+        "scaleX": 0.429,
+        "scaleY": 0.429
+      }
+    }
+  ]
+}
