@@ -132,9 +132,10 @@ def _source_registered_backplate(reference: Image.Image,
     # A smooth, non-geometric foreground matte. Outside the conservative
     # subject mask, the original pixels are *unchanged*, including foliage,
     # ridge edges, grass detail and the original path.
-    softened = cv2.GaussianBlur(mask.astype(np.float32) / 255.0,
-                                (0, 0), sigmaX=23.0, sigmaY=23.0)
-    weight = np.clip(softened, 0.0, 1.0)[..., None]
+    # Start feathering INSIDE the conservative masked region; every pixel
+    # outside it stays bit-for-bit identical to the user's actual reference.
+    inner_distance = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
+    weight = np.clip(inner_distance / 52.0, 0.0, 1.0)[..., None]
     pixels = np.clip(np.rint(source * (1.0 - weight) +
                              underpaint * weight), 0, 255).astype(np.uint8)
     return Image.fromarray(pixels, "RGB")
