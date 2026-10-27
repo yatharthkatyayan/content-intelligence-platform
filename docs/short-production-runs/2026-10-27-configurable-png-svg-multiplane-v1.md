@@ -60,7 +60,7 @@ Source JSON: media-worker/assets/scene-packs/pastoral-forest/approach-b-v2/metad
 | Right-side gray rock/bushes | 2.6 |
 | Left-side dark-green boulder | 2.2 |
 
-An installed vector SVG test candidate is scene-packs/pastoral-forest/approach-b-v1/svg/tree_pine_hero.svg, source hash 2d48174d470a8c86562824db896d2847f77fff, rasterSize [788,1050]. SVG is another ordinary cutout, not a separate rendering workflow.
+An installed vector SVG test candidate is scene-packs/pastoral-forest/approach-b-v1/svg/tree_pine_hero.svg, source hash 2d48174d470a8c86562824db896c00e2a6e4a57bae1c4b92641f0832b3446e13, rasterSize [788,1050]. SVG is another ordinary cutout, not a separate rendering workflow.
 
 Reproducibility verification and HTTP200 are technical gates; artistic approval remains with the owner. No camera-flight/video work in this milestone.
 ## Phase 1 checkpoint — implementation committed, Windows SVG dependency build still unverified
