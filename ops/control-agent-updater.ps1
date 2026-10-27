@@ -724,64 +724,65 @@ catch {
     }
 }
 
+# Avoid a multi-gigabyte dependency/model image rebuild when only the media
+# worker's Python app and its standalone unit tests changed. Compare against
+# the last HEALTHY deployed commit and require unchanged dependency manifests,
+# Dockerfile, assets and no deleted app modules. A safe overlay is both faster
+# and independent of transient Debian/Docker Hub availability.
+$workerSourceChanges = @(
+    & git -C $deployRepo diff --name-status $currentSha HEAD -- media-worker
+)
+$workerDiffHealthy = ($LASTEXITCODE -eq 0)
+$workerOverlaySafe = (
+    $workerDiffHealthy -and
+    $workerSourceChanges.Count -gt 0 -and
+    (Test-CanReuseDeployedComponentImage "media-worker/Dockerfile" $mediaStable) -and
+    (Test-CanReuseDeployedComponentImage "media-worker/requirements.txt" $mediaStable)
+)
+if ($workerOverlaySafe) {
+    foreach ($change in $workerSourceChanges) {
+        $columns = $change -split "`t"
+        if ($columns.Count -ne 2 -or $columns[0] -notin @("A", "M") -or
+            (-not $columns[1].StartsWith("media-worker/app/") -and
+             -not $columns[1].StartsWith("media-worker/tests/"))) {
+            $workerOverlaySafe = $false
+            break
+        }
+    }
+}
+
 if (Test-CanReuseDeployedComponentImage "media-worker" $mediaStable) {
     Write-UpdaterLog "media-worker source unchanged; reusing last tested deployed image without a Docker Hub lookup"
     Invoke-Checked "docker" @("tag", $mediaStable, $mediaCandidate)
 }
-else {
-    Write-UpdaterLog "building media-worker candidate $shortSha"
+elseif ($workerOverlaySafe) {
+    # Tests under media-worker/tests are not shipped in the full image;
+    # app/ remains the only runtime overlay. No unrelated source is copied.
+    $mediaStage = "content-platform-worker-python-overlay-$shortSha"
     try {
+        Write-UpdaterLog "media-worker dependency-preserving Python overlay: unchanged Dockerfile/requirements/assets, source additions/modifications only"
+        Invoke-Checked "docker" @("create", "--name", $mediaStage, $mediaStable)
         Invoke-Checked "docker" @(
-            "build",
-            "-t", $mediaCandidate,
-            (Join-Path $deployRepo "media-worker")
+            "cp", ((Join-Path $deployRepo "media-worker/app") + "/."),
+            "${mediaStage}:/app/app/"
         )
+        Invoke-Checked "docker" @("commit", $mediaStage, $mediaCandidate)
     }
-    catch {
-        # Docker Hub DNS can fail even though the last deployed CPU
-        # media-worker image and its complete model/dependency tree
-        # are already present. Only app/ Python changes may be safely
-        # overlaid; changed Dockerfile/requirements or deletions fail.
-        if (-not (Test-CanReuseDeployedComponentImage "media-worker/Dockerfile" $mediaStable) -or
-            -not (Test-CanReuseDeployedComponentImage "media-worker/requirements.txt" $mediaStable)) {
-            throw
-        }
-        $changedWorkerFiles = @(
-            & git -C $deployRepo diff --name-only $currentSha HEAD -- media-worker
-        )
-        if ($LASTEXITCODE -ne 0 -or $changedWorkerFiles.Count -eq 0) {
-            throw
-        }
-        foreach ($changedFile in $changedWorkerFiles) {
-            if (-not $changedFile.StartsWith("media-worker/app/")) {
-                throw "Offline media worker reuse rejected non-app source change: $changedFile"
-            }
-        }
-        $deletedWorkerFiles = @(
-            & git -C $deployRepo diff --name-only --diff-filter=D $currentSha HEAD -- media-worker/app
-        )
-        if ($LASTEXITCODE -ne 0 -or $deletedWorkerFiles.Count -gt 0) {
-            throw "Offline media worker reuse rejects deleted app files"
-        }
-        $mediaStage = "content-platform-worker-python-overlay-$shortSha"
-        try {
-            Write-UpdaterLog "building offline media-worker candidate using unchanged stable Python dependencies and fresh tested app sources"
-            Invoke-Checked "docker" @(
-                "create", "--name", $mediaStage, $mediaStable
-            )
-            Invoke-Checked "docker" @(
-                "cp",
-                ((Join-Path $deployRepo "media-worker/app") + "/."),
-                "${mediaStage}:/app/app/"
-            )
-            Invoke-Checked "docker" @(
-                "commit", $mediaStage, $mediaCandidate
-            )
-        }
-        finally {
-            & docker rm -f $mediaStage 2>$null | Out-Null
-        }
+    finally {
+        & docker rm -f $mediaStage 2>$null | Out-Null
     }
+    # A safe fallback candidate must still be syntactically valid before
+    # later functional tests and before any stable image tags are replaced.
+    Invoke-Checked "docker" @(
+        "run", "--rm", "--entrypoint", "python", $mediaCandidate,
+        "-m", "compileall", "-q", "/app/app"
+    )
+}
+else {
+    Write-UpdaterLog "building media-worker candidate $shortSha (dependency/assets/base image changed or no verified stable image)"
+    Invoke-Checked "docker" @(
+        "build", "-t", $mediaCandidate, (Join-Path $deployRepo "media-worker")
+    )
 }
 
 Write-UpdaterLog "running media-worker notification/review unit tests"
