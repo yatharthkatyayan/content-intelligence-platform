@@ -1,0 +1,53 @@
+# Derpy wizard vs giant dragon — first-frame multiplane construction (2026-10-28)
+
+## Status / source proved
+Owner supplied flattened 1672×941 RGBA screenshot, visually the same as the original standalone derpy-meme wizard/dragon battle. Local uploaded screenshot SHA256: `23614f700b037a29293be77beee0f73584d96bab9045ea6b17e211fae73262b7`, pixel SHA `b0def8f3fceef7a39d65bc823d7c9244984c1b32ed708002135a1a08eb5c118d`. The owner Windows media worker independently identified its existing original PNG via [read-only inventory #7981](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/7981) HTTP200:
+
+- `C:\contentplatform\contentplatform\generated\images\Terrified Wizard Versus Derpy Dragon.png`
+- **Windows original** SHA256 `666556f3bcc23f95f268164fd7bebce017e32c1da440e2fc5244af42fa688bdf`
+- 1672×941, 1,908,822 bytes, no transparency.
+
+These are **two different file hashes**: do not assert pixel equivalence without a Windows original pixel-digest readback; same filename family/dimensions indicate a likely match. Existing library catalog #7980 and root inventory #7981 found no separately usable transparent wizard/dragon parts. Do NOT substitute unrelated forest props or run a flattened JPG/PNG as one fake foreground 'multiplane'.
+
+The reference-to-scene contract is `docs/MULTIPLANE_REFERENCE_TO_SCENE_WORKFLOW.md`. Reuse the already deployed generic PNG/SVG scene renderer: `media.multiplane-scene.render/inspect/verify` and do NOT develop any per-object renderer. Target **camera (0,0,0) silhouette and color match before motion**; user has not requested an MP4.
+
+## Read the reference as a layered illustration
+Listed back-to-front, all Z measured in existing generic scene units; higher Z farther. Initial projected pose of each unscaled full-canvas registration card can be `{screenX:0,screenY:0,scaleX:1,scaleY:1}` regardless of Z. Real-world X/Y/physical size are computed by the existing pinhole adapter so original screen registration stays fixed. If extracted to cropped complete assets instead, adjust pose by the crop's original image-space top-left and alpha bbox.
+
+| id | Z | reference-space footprint, approximate | artist/asset requirements |
+|---|---:|---|---|
+| sky | 90 | whole canvas; blue sky/clouds | COMPLETE opaque sky behind everything, consistent cloud silhouettes, reconstruct concealed colors |
+| far_blue_hills | 64 | horizon blue ridges about y320–740 | complete full-width low-contrast blue bands with alpha top edge and base to bottom |
+| castle_silhouette | 48 | left castle towers x0–660, y135–640 | complete dark blue-gray castle, pointed turrets, red flag, black outlines, flat silhouette; finish occluded lower foundations |
+| far_rock_spires | 39 | distant grey small ruins x560–1330, y560–805 | scenery card, no arbitrary narrow strip with hard-edge masks |
+| sandy_hills | 30 | rolling ochre and slate foothills y600–941 | complete near-terrain underpainting and silhouettes |
+| battle_ground | 23 | tan plane occupies lower quarter | complete ground under wizard/dragon, no baked-in foreground rocks or characters |
+| dragon | 16 | x650–1672, y0–820; wing clips frame | whole character card, red body, beige horns/neck, claws, wings, teeth/eyes, original derpy expression, finish occluded shape where needed |
+| dragon_fire | 14.5 | jagged orange-yellow plume roughly x730–1180, y330–650 | isolated energy overlay, detached flicks with proper alpha edges |
+| wizard | 13 | x285–575, y525–855 | WHOLE wizard, hat, beard, scared face, arms/legs, staff, magic ball and blue energy lines; preserve disconnected emotion marks |
+| left_mid_rock | 10 | silhouette x0–190, y460–840 | matte grey near rocks partly overlapping castle/ground; complete concealed bases |
+| bottom_center_rock | 8 | dark boulder x650–1090, y800–941 | full large dark triangular boulder, independent z |
+| right_near_rock | 6 | near soft-focus dark rock mass x1330–1672, y690–941 | complete foreground rock and partial offscreen mass with nearest Z |
+| left_near_rock | 5 | black rocks x0–410, y705–941 | complete independently masked foreground rocks, alpha occludes wizard legs where geometry overlaps |
+
+Z is a **first-pass recommendation**, not owner-approved camera-motion timing. It intentionally resembles the approved compact forest (multiple actors and landscape in Z5–90 rather than huge 1–1000 gaps). Dragon is huge due to **world-size solved from source silhouette** and not artificially placed farther solely because it is physically large. The castle is well behind both actors. Near-rock groups have meaningfully different depths for later parallax.
+
+## Reference alignment and overlap invariants
+1. At zero camera each visible source pixel must remain unchanged, especially wizard eyes/open mouth/staff and dragon face/fire, castle contour and layered mountains. Character alpha should respect original hand-drawn black contours.
+2. Actual Z must determine occlusion when silhouettes overlap. Rocks over terrain, foreground across near objects where reference shows it, wizard in front of the castle, flame ahead of background but not incorrectly covering wizard face. A world renderer cannot fix alpha that does not spatially overlap.
+3. **No tight rectangular source crops or pasted source fragments as final art.** Complete the concealed castle, rolling hills, ground and dragon parts behind one another. Hidden pixels have to be plausibly reconstructed because a flattened source cannot reveal them.
+4. Do not create a new scene API for wizard, dragon or castle. Prepare original-derived, complete alpha PNG/SVG assets under categorized `generated/images/` paths and submit a SHA-pinned generic scene payload, save a new immutable revision, inspect worker PNG versus reference, revise JSON poses/data only as necessary.
+5. The image's sky is NOT a camera environment/3D dome; it is a far flat world card.
+6. Preserve simple intentionally drawn foreground, castle silhouette and all visible linework; no new extra props/detail. This is 2.5D art depth, not real volumetric 3D dragon.
+7. No camera test or video until the owner approves exact first frame and source art.
+
+## Phase checkpoints
+- [x] Read active branch agents/workflow and validated generic scene history (V8 forest and its failure modes).
+- [x] Identify **exact Windows source filename, byte SHA256, image dimensions** using real owner media worker (#7981), without inventing a source path.
+- [x] Establish source image-space footprints and a realistic 13-plane depth/overlap blueprint.
+- [ ] Check original Windows image pixel digest and visually compare it with the uploaded reference if possible.
+- [ ] Prepare/verify **13 independent reusable complete transparent layers** on owner Windows, SHA-pin sources.
+- [ ] Render `scene-derpy-wizard-dragon-opening-a1` via deployed generic JSON render, inspect original worker preview and independently replay verify. Iterate art/poses until frame-zero acceptable.
+- [ ] Request owner artistic approval; only then discuss camera motion.
+
+**Do not report a completed scene/opening preview until a real worker render and image inspection have receipts.**
