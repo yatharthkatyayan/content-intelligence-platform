@@ -28,8 +28,8 @@ from .forest_v2_scene_preview import load_scene
 from .forest_v2_frame_zero_lock import _plane, _ground_underlay, _shift_at_camera_zero
 
 router = APIRouter()
-REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v4")
-VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V4"
+REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v5")
+VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V5"
 STAGES = (
     ("sky", 1000.0, 0, 350),
     ("mountains", 38.0, 350, 535),
@@ -102,84 +102,64 @@ def _scenic_bases(root:Path):
 def _source_registered_backplate(reference: Image.Image,
                                  bases: tuple[Image.Image, ...],
                                  excluded: np.ndarray) -> Image.Image:
-    """Create one coherent frame-zero landscape before dividing it by depth.
+    """Restore the scene underneath removed figures without skyline fog.
 
-    The source reference is authoritative everywhere a foreground object is
-    absent. The existing five scenic sources fill only the masked figures.
-    An actual distance feather around the foreground *silhouettes*, rather
-    than rectangular y-band feathering, avoids the previous hard seams.
+    The owner reference supplies every exposed pixel. For the unseen regions
+    behind foreground subjects, first paint a CLEAN source-sampled sky; then
+    lay the real transparent mountain, forest and meadow art on top in its
+    natural painter order. Never use rectangular pixel bands, global RGB error
+    gates or a guessed linear sky-vs-mountain blur: those created the V3/V4
+    horizontal dark stripe. The existing artwork alpha edges own each shape.
     """
-    canvas = Image.new("RGBA", REF_SIZE, (0, 0, 0, 0))
-    for base in bases:
-        canvas.alpha_composite(base.convert("RGBA"))
-    if canvas.getextrema()[3][0] < 255:
-        raise ValueError("Scenic background must cover the full reference")
-    underpaint = np.asarray(canvas.convert("RGB"), dtype=np.float32)
+    if len(bases) != 5:
+        raise ValueError("Exactly five source scenic cards are required")
     source = np.asarray(reference.convert("RGB"), dtype=np.float32)
-
-    # Clean small, stray dark underpaint strokes in the excluded *upper sky*
-    # (old scenic art had a near-frame black twig, not sky) before blending.
-    # Never manipulate an unmasked original reference pixel.
     mask = np.asarray(excluded, dtype=np.uint8)
-    sky_area = np.zeros(mask.shape, dtype=bool)
-    sky_area[:250] = True
-    ink = ((underpaint.max(axis=2) < 75) & (mask > 0) & sky_area)
-    if np.any(ink):
-        marks = cv2.dilate(ink.astype(np.uint8), np.ones((7,7), np.uint8), iterations=1)
-        underpaint = cv2.inpaint(underpaint.astype(np.uint8),
-                                marks, 7, cv2.INPAINT_TELEA).astype(np.float32)
+    if source.shape != (REF_SIZE[1], REF_SIZE[0], 3) or mask.shape != source.shape[:2]:
+        raise ValueError("Scenery and exclusion must share reference coordinates")
 
-    # Existing generated scenic art sometimes still carries black subject
-    # strokes in its *hidden sky*. Do not expose those as ghost silhouettes.
-    # Where the owner original shows sky, reconstruct a clean gradient using
-    # the actual blue-sky pixels from the source. Clouds/sun outside the
-    # subject exclusions remain 100% untouched original art.
-    red = source[:, :, 0]
-    green = source[:, :, 1]
-    blue = source[:, :, 2]
+    red, green, blue = source[:, :, 0], source[:, :, 1], source[:, :, 2]
     source_sky = ((mask == 0) & (blue > red + 9)
                   & (green > red + 6) & (red >= 105)
                   & (red <= 215) & (blue >= green - 12))
     rows = []
     for yi in range(REF_SIZE[1]):
-        candidates = source[yi][source_sky[yi]]
-        if candidates.shape[0] >= 25:
-            rows.append((yi, np.median(candidates, axis=0)))
+        samples = source[yi][source_sky[yi]]
+        if samples.shape[0] >= 25:
+            rows.append((yi, np.median(samples, axis=0)))
     if len(rows) < 30:
-        raise ValueError("Original source sky colour evidence unavailable")
+        raise ValueError("Pinned original has insufficient clean sky evidence")
     ys = np.asarray([y for y, _ in rows], dtype=np.float32)
     rgb = np.asarray([p for _, p in rows], dtype=np.float32)
-    sample_rows = np.arange(REF_SIZE[1], dtype=np.float32)
-    gradient = np.stack([np.interp(sample_rows, ys, rgb[:, channel])
-                         for channel in range(3)], axis=-1)
-    # Smooth real neighbouring sky hues without changing original pixels.
-    gradient = cv2.GaussianBlur(gradient[:, None, :], (1, 41), 0)[:, 0, :]
-    # A binary sky/mountain switch produced a dark horizontal stripe in V3.
-    # Fade over a WIDE image-space skyline interval inside hidden areas.
-    # This is only background reconstruction beneath absent foreground props;
-    # the owner-visible silhouette and all non-excluded original pixels stay.
-    x = np.arange(REF_SIZE[0], dtype=np.float32)
-    skyline_y = np.interp(x,
-        [0, 170, 360, 575, 750, 1000, 1220, 1430, REF_SIZE[0]-1],
-        [455, 433, 430, 455, 375, 335, 460, 414, 475])
-    yy = np.arange(REF_SIZE[1], dtype=np.float32)[:, None]
-    sky_mix = np.clip((skyline_y[None, :] + 130.0 - yy) / 260.0, 0.0, 1.0)
-    sky_mix *= (mask > 0).astype(np.float32)
-    sky_mix = sky_mix[..., None]
-    sky_image = np.broadcast_to(gradient[:, None, :], underpaint.shape)
-    underpaint = (underpaint * (1.0 - sky_mix) +
-                  sky_image * sky_mix)
+    row_values = np.arange(REF_SIZE[1], dtype=np.float32)
+    sky_rows = np.stack(
+        [np.interp(row_values, ys, rgb[:, channel]) for channel in range(3)],
+        axis=-1)
+    sky_rows = cv2.GaussianBlur(sky_rows[:, None, :],
+                                (1, 41), 0)[:, 0, :]
+    sky_image = np.broadcast_to(sky_rows[:, None, :], source.shape)
+    clean_sky = Image.fromarray(
+        np.clip(np.rint(sky_image), 0, 255).astype(np.uint8), "RGB").convert("RGBA")
 
-    # A smooth, non-geometric foreground matte. Outside the conservative
-    # subject mask, the original pixels are *unchanged*, including foliage,
-    # ridge edges, grass detail and the original path.
-    # Start feathering INSIDE the conservative masked region; every pixel
-    # outside it stays bit-for-bit identical to the user's actual reference.
+    # Importantly, DO NOT composite the provisional full-image sky asset:
+    # its hidden subject-coloured ink was the source of ghost shapes. Mount,
+    # treeline and terrain have real alpha masks with genuine ridge contours.
+    for card in bases[1:]:
+        if card.size != REF_SIZE:
+            raise ValueError("Scenery art not aligned to pinned reference")
+        clean_sky.alpha_composite(card.convert("RGBA"))
+
+    if clean_sky.getextrema()[3] != (255, 255):
+        raise ValueError("Source-derived sky failed to cover full initial frame")
+    underpaint = np.asarray(clean_sky.convert("RGB"), dtype=np.float32)
+
+    # Feather only INSIDE the broad foreground exclusion, retaining exact
+    # source pixels outside and the natural alpha silhouettes beneath it.
     inner_distance = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
     weight = np.clip(inner_distance / 52.0, 0.0, 1.0)[..., None]
-    pixels = np.clip(np.rint(source * (1.0 - weight) +
-                             underpaint * weight), 0, 255).astype(np.uint8)
-    return Image.fromarray(pixels, "RGB")
+    result = np.rint(source * (1.0 - weight) +
+                     underpaint * weight).clip(0, 255).astype(np.uint8)
+    return Image.fromarray(result, "RGB")
 
 
 def _semantic_layer_masks() -> tuple[np.ndarray, ...]:
