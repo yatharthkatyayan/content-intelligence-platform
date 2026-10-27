@@ -236,3 +236,13 @@ def verify(root: Path) -> dict:
     return {"status": "V8_SKY_ONLY_REPLAY_VERIFIED", "scope": "SKY_ONLY",
             "layers": 1, "skyZ": Z, "artisticApproved": False,
             "videoRendered": False}
+
+
+# New owner instruction: source-verified three COMPLETE existing scenery assets.
+# Maintain the rejected V8 R2 methods above as historical code, while the
+# already-deployed route entrypoints serve the owner-authorized V8 composite.
+from . import forest_v8_complete_three_plane as _complete_three_plane
+
+render = _complete_three_plane.render
+inspect = _complete_three_plane.inspect
+verify = _complete_three_plane.verify
