@@ -12,6 +12,7 @@ RUN apt-get update \
         fonts-montserrat \
         libsndfile1 \
         libgomp1 \
+        libcairo2 \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Deno for yt-dlp YouTube JavaScript challenges.
