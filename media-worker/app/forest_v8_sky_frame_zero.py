@@ -25,8 +25,8 @@ from .forest_v2_reference_alignment import (
 from .forest_v2_frame_zero_lock import _plane
 from .forest_v2_scenery_frame_zero import _foreground_mask
 
-REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/sky-only-reference-v8")
-VERSION = "FOREST_V8_SOURCE_FAITHFUL_SKY_ONLY_XY_CARD"
+REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/sky-only-reference-v8-r2")
+VERSION = "FOREST_V8_SOURCE_FAITHFUL_SKY_ONLY_XY_CARD_R2"
 Z = 1000.0
 
 
@@ -80,15 +80,31 @@ def sky_from_source(original: Image.Image, exclusion: np.ndarray) -> Image.Image
                                (1, 31), 0)[:, 0, :]
     filled = np.broadcast_to(per_row[:, None, :], rgb.shape).copy()
 
-    # Preserve original visible sky artwork EXACTLY, including the pale sun
-    # and cream-coloured cloud contours rather than AI redraws or flat circles.
-    # Exclusion is deliberately generous to avoid retaining branches, pines,
-    # character outlines, rocks or their antialias fringes.
-    exposed_blue = ((b >= r + 8) & (g >= r + 3) & (r >= 145)
-                    & (g >= 179) & (b >= 188))
-    exposed_cream = ((r >= 210) & (g >= 192) & (b >= 168))
-    preserve = ((exposed_blue | exposed_cream)
-                & (exclusion == 0) & (yy < 505))
+    # V8 first Windows preview exposed a pale leaf fragment and mountain-
+    # shaped ghost: a broad colour classifier admitted foreground ochre and
+    # lower blue-teal mountain pixels. Do not take ANY source pixels below
+    # 270 just because their colour resembles sky. Instead preserve blue sky
+    # only in confirmed upper rows and preserve exact original cream pixels
+    # solely within the sun/cloud footprints identified from the reference.
+    # This also recovers the top-left cloud from V8 R1's overly wide exclusion.
+    cloud_footprints = (
+        (570, 45, 930, 155),    # upper-left cloud behind large left tree
+        (338, 237, 592, 315),   # left small horizon cloud
+        (875, 205, 1235, 273), # middle-right cloud
+        (1310, 125, 1672, 227),# upper-right cloud behind right pine
+        (772, 332, 910, 376),  # thin low central cloud
+        (1438, 326, 1590, 375),# tiny right cloud, mostly hidden by pine
+        (1188, 50, 1340, 199), # sun disc (exact original circle + rim)
+    )
+    cream_region = np.zeros(source.shape[:2], dtype=bool)
+    for x0, y0, x1, y1 in cloud_footprints:
+        cream_region[y0:y1, x0:x1] = True
+    exposed_cream = ((r >= 205) & (g >= 190) & (b >= 165)
+                     & (r >= g - 2))
+    # Cloud/sun source pixels can be preserved inside the broad subject
+    # exclusion because colour+region disambiguates actual cream from trees.
+    exact_upper_blue = (yy < 270) & (exclusion == 0) & blue_sky
+    preserve = exact_upper_blue | (cream_region & exposed_cream)
     filled[preserve] = rgb[preserve]
 
     # No opaque green scenic slabs or original foreground source pixels.
