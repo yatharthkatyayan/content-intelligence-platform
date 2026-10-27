@@ -121,5 +121,36 @@ class GenericSceneTest(unittest.TestCase):
             scene.verify(self.root,"scene-test-one")
 
 
+    def test_camera_flight_projection_passes_mountain_and_preserves_originals(self):
+        scene_data=self._scene("scene-test-flight")
+        scene_data["layers"][0]["id"]="mountains"
+        scene_data["layers"][0]["z"]=38
+        flight={
+            "flightId":"flight-unit-passmountain-a1",
+            "scene":scene_data,
+            "flight":{"durationSeconds":2,"fps":8,"outputSize":[320,180],
+                     "startCameraXYZ":[0,0,0],"endCameraXYZ":[0,0,40.5]},
+        }
+        flight["scene"]["canvas"]=[200,112]
+        # Input rejected if wrong output canvas aspect or too short settings.
+        scene._flight_request(flight)
+        prepared=scene._spec(self.root,scene_data)
+        first=scene._flight_frame(prepared,scene._camera_flight_at(0,16,[0,0,0],[0,0,40.5]),(320,180))
+        last=scene._flight_frame(prepared,scene._camera_flight_at(15,16,[0,0,0],[0,0,40.5]),(320,180))
+        self.assertEqual(first.size,(320,180))
+        self.assertNotEqual(first.tobytes(),last.tobytes())
+        self.assertEqual(scene._camera_flight_at(0,16,[0,0,0],[0,0,40.5]).z,0.)
+        self.assertEqual(scene._camera_flight_at(15,16,[0,0,0],[0,0,40.5]).z,40.5)
+        self.assertTrue(all(scene._camera_flight_at(i,16,[0,0,0],[0,0,40.5]).z <
+                            scene._camera_flight_at(i+1,16,[0,0,0],[0,0,40.5]).z for i in range(15)))
+        with self.assertRaises(ValueError):
+            scene._flight_request({**flight,"flight":{"durationSeconds":2,"fps":8,
+                "outputSize":[320,180],"startCameraXYZ":[0,0,0],
+                "endCameraXYZ":[0,0,37.5]}})
+        with self.assertRaises(ValueError):
+            scene._flight_request({**flight,"flightId":"../../escape"})
+
+
+
 if __name__ == "__main__":
     unittest.main()
