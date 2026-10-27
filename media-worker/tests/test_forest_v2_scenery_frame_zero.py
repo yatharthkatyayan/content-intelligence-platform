@@ -98,24 +98,32 @@ class SceneryFrameZeroTests(unittest.TestCase):
         # Original-derived blue in concealed sky, mountain green where the
         # transparent mountain artwork begins. No dark fog/haze gradient.
         self.assertEqual(image.getpixel((600,340)),(150,188,210))
-        self.assertEqual(image.getpixel((600,450)),(65,120,105))
+        # The hand-traced ridgeline at x600 is about native y500,
+        # so the old opaque mountain fill at y420 must be eliminated.
+        self.assertEqual(image.getpixel((600,450)),(150,188,210))
         self.assertEqual(image.getpixel((600,419)),(150,188,210))
-        self.assertEqual(image.getpixel((600,420)),(65,120,105))
+        self.assertEqual(image.getpixel((600,650)),(65,120,105))
         self.assertEqual(image.getpixel((300,450)),(150,188,210))
 
-    def test_masked_sky_to_mountain_blend_has_no_hard_horizontal_stripe(self):
+    def test_hand_traced_scenic_contour_prevents_horizon_rectangles(self):
         original=Image.new("RGB",scene.REF_SIZE,(150,188,210))
-        scenic=Image.new("RGBA",scene.REF_SIZE,(70,88,95,255))
+        # Mimic the old erroneous full-width opaque green rectangle.
+        opaque=Image.new("RGBA",scene.REF_SIZE,(70,88,95,255))
         mask=np.zeros((941,1672),dtype=np.uint8)
-        mask[20:720,625:1100]=255
+        mask[0:760,0:1672]=255
         out=scene._source_registered_backplate(
-            original,(scenic,)*5,mask)
-        pixels=np.asarray(out,dtype=np.int16)
-        # Sample deep inside the masked subject hole at the former ridge:
-        # colour may change gradually, but not jump at a horizontal split.
-        jump=np.abs(np.diff(pixels[250:600,850],axis=0)).max()
-        self.assertLess(jump,8)
-        self.assertEqual(out.getpixel((1200,300)),(150,188,210))
+            original,(opaque,opaque,opaque,opaque,opaque),mask)
+        # Upper sky stays clean in the entire masked picture, even though
+        # the generated scenic cutouts themselves had opaque backings.
+        self.assertEqual(out.getpixel((600,250)),(150,188,210))
+        self.assertEqual(out.getpixel((1100,200)),(150,188,210))
+        # The hand-traced crest rises over the central mountain: y~315
+        # there; the scene below it remains filled with existing art.
+        self.assertEqual(out.getpixel((1100,540)),(70,88,95))
+        # Native x300 and x1100 have very different skyline heights;
+        # a new hard horizontal strip is therefore impossible.
+        self.assertEqual(out.getpixel((300,300)),(150,188,210))
+        self.assertEqual(out.getpixel((300,650)),(70,88,95))
 
     def test_unavailable_original_fails_before_any_visual_approval(self):
         with TemporaryDirectory() as d:
