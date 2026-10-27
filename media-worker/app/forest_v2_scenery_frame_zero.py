@@ -28,8 +28,8 @@ from .forest_v2_scene_preview import load_scene
 from .forest_v2_frame_zero_lock import _plane, _ground_underlay, _shift_at_camera_zero
 
 router = APIRouter()
-REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v1")
-VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V1"
+REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v2")
+VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V2"
 STAGES = (
     ("sky", 1000.0, 0, 350),
     ("mountains", 38.0, 350, 535),
@@ -99,37 +99,117 @@ def _scenic_bases(root:Path):
     )
 
 
+def _source_registered_backplate(reference: Image.Image,
+                                 bases: tuple[Image.Image, ...],
+                                 excluded: np.ndarray) -> Image.Image:
+    """Create one coherent frame-zero landscape before dividing it by depth.
+
+    The source reference is authoritative everywhere a foreground object is
+    absent. The existing five scenic sources fill only the masked figures.
+    An actual distance feather around the foreground *silhouettes*, rather
+    than rectangular y-band feathering, avoids the previous hard seams.
+    """
+    canvas = Image.new("RGBA", REF_SIZE, (0, 0, 0, 0))
+    for base in bases:
+        canvas.alpha_composite(base.convert("RGBA"))
+    if canvas.getextrema()[3][0] < 255:
+        raise ValueError("Scenic background must cover the full reference")
+    underpaint = np.asarray(canvas.convert("RGB"), dtype=np.float32)
+    source = np.asarray(reference.convert("RGB"), dtype=np.float32)
+
+    # Clean small, stray dark underpaint strokes in the excluded *upper sky*
+    # (old scenic art had a near-frame black twig, not sky) before blending.
+    # Never manipulate an unmasked original reference pixel.
+    mask = np.asarray(excluded, dtype=np.uint8)
+    sky_area = np.zeros(mask.shape, dtype=bool)
+    sky_area[:250] = True
+    ink = ((underpaint.max(axis=2) < 75) & (mask > 0) & sky_area)
+    if np.any(ink):
+        marks = cv2.dilate(ink.astype(np.uint8), np.ones((7,7), np.uint8), iterations=1)
+        underpaint = cv2.inpaint(underpaint.astype(np.uint8),
+                                marks, 7, cv2.INPAINT_TELEA).astype(np.float32)
+
+    # A smooth, non-geometric foreground matte. Outside the conservative
+    # subject mask, the original pixels are *unchanged*, including foliage,
+    # ridge edges, grass detail and the original path.
+    softened = cv2.GaussianBlur(mask.astype(np.float32) / 255.0,
+                                (0, 0), sigmaX=23.0, sigmaY=23.0)
+    weight = np.clip(softened, 0.0, 1.0)[..., None]
+    pixels = np.clip(np.rint(source * (1.0 - weight) +
+                             underpaint * weight), 0, 255).astype(np.uint8)
+    return Image.fromarray(pixels, "RGB")
+
+
+def _semantic_layer_masks() -> tuple[np.ndarray, ...]:
+    """Exclusive native-pixel scenic plates; together exactly cover frame 0.
+
+    Boundaries are source-art-guided scenery *assignment*, not edges between
+    differently coloured/rendered plates. Every card gets original-sized
+    pixels and is positioned on its fixed world XY plane. Since all cards
+    sample the SAME repaired backplate, even a boundary crossing a ridgeline
+    cannot introduce a hard colour rectangle in the opening view.
+    """
+    w, h = REF_SIZE
+    x = np.arange(w, dtype=np.float32)
+    y = np.arange(h, dtype=np.float32)[:, None]
+    # Assign the mountain ridge a nonrectangular ownership boundary; not a
+    # new inferred 3D structure. All depths stay as in original scene.
+    skyline = np.interp(x,
+        [0, 170, 360, 575, 750, 1000, 1220, 1430, w - 1],
+        [455, 433, 430, 455, 375, 335, 460, 414, 475])
+    treeline = np.interp(x,
+        [0, 310, 610, 1000, 1350, w - 1],
+        [608, 625, 645, 652, 625, 640])
+    grass_top = np.interp(x,
+        [0, 550, 1100, w - 1], [740, 747, 743, 759])
+    meadow_top = np.interp(x,
+        [0, 550, 1100, w - 1], [788, 798, 795, 800])
+    labels = np.zeros((h, w), dtype=np.uint8)
+    labels[y >= skyline[None, :]] = 1
+    labels[y >= treeline[None, :]] = 2
+    labels[y >= grass_top[None, :]] = 3
+    labels[y >= meadow_top[None, :]] = 4
+    return tuple(np.where(labels == i, 255, 0).astype(np.uint8)
+                 for i in range(5))
+
+
 def _build_images(root: Path):
-    root=root.resolve()
-    _,reference_path=locate_reference(root)
+    root = root.resolve()
+    _, reference_path = locate_reference(root)
     if reference_path is None or reference_path.is_symlink():
         raise ValueError("Pinned original reference unavailable on Windows media root")
     with Image.open(reference_path) as im:
         if im.size != REF_SIZE or pixel_sha(im) != REF_PIXEL_SHA:
             raise ValueError("Wrong source illustration; refuse scenery construction")
-        reference=im.convert("RGB")
-    bases=_scenic_bases(root)
-    foreground=_foreground_mask()
-    layers=[]
-    painting=Image.new("RGBA",REF_SIZE,(0,0,0,0))
-    for (name,z,lo,hi),base in zip(STAGES,bases):
-        if base.size!=REF_SIZE:
-            raise ValueError("Scenic source has unexpected canvas")
-        # Sky and all other bases are the actual source art, not synthetic
-        # substitute colors. This does not modify their source files.
-        original_visible,count=_reference_overlay(reference,lo,hi,foreground)
-        card=Image.alpha_composite(base,original_visible)
-        plane=_plane(name,card,z)
-        if plane.z!=z or plane.x!=0 or plane.y!=0:
+        reference = im.convert("RGB")
+
+    bases = _scenic_bases(root)
+    foreground = _foreground_mask()
+    scenic = _source_registered_backplate(reference, bases, foreground)
+    pixels = np.asarray(scenic)
+    masks = _semantic_layer_masks()
+    if len(masks) != len(STAGES):
+        raise ValueError("Five scenery masks required")
+    coverage = np.sum(np.stack(masks, axis=0) > 0, axis=0)
+    if not np.all(coverage == 1):
+        raise ValueError("Missing or overlapping scenery plane ownership")
+
+    layers = []
+    painting = Image.new("RGBA", REF_SIZE, (0, 0, 0, 0))
+    for (name, z, _, _), alpha in zip(STAGES, masks):
+        card = Image.fromarray(np.dstack([pixels, alpha]), "RGBA")
+        plane = _plane(name, card, z)
+        if plane.z != z or plane.x != 0 or plane.y != 0:
             raise ValueError("Every scenery cutout must be an upright XY plane")
         painting.alpha_composite(card)
-        layers.append((name,plane,card,count))
-    if painting.getextrema()[3][0] < 255:
-        # Preserve identical owner source sky as fallback, never opaque black.
-        sky=bases[0].copy()
-        sky.alpha_composite(painting)
-        painting=sky
-    return reference,painting.convert("RGB"),layers,foreground,reference_path
+        count = int(np.count_nonzero((foreground == 0) & (alpha > 0)))
+        layers.append((name, plane, card, count))
+    if painting.getextrema()[3] != (255, 255):
+        raise ValueError("Scenery cutouts must compose to a fully opaque view")
+    rebuilt = painting.convert("RGB")
+    if not np.array_equal(np.asarray(rebuilt), pixels):
+        raise ValueError("Initial scenery composition must replay the unified backdrop")
+    return reference, rebuilt, layers, foreground, reference_path
 
 
 def _comparison(reference:Image.Image, candidate:Image.Image)->Image.Image:
@@ -182,7 +262,7 @@ def render(root:Path)->dict:
         "groundOnXYPlane":True,
         "noForegroundProps":True,"noCameraMotion":True,"videoRendered":False,
         "artisticApproved":False,
-        "sourcePolicy":"COPY_EXPOSED_REFERENCE_SCENERY_PIXELS_OVER_EXISTING_SCENIC_ART; EXCLUDE_FOREGROUND_POLYGONS",
+        "sourcePolicy":"ONE_ORIGINAL_REGISTERED_BACKPLATE; FOREGROUND_SOFT_MATTE; FIVE_EXCLUSIVE_NATIVE_PIXEL_XY_SCENIC_PLATES",
         "originalOccludedPixelsNotInvented":True,
         "layers":records,
         "outputs":{k:hashlib.sha256(v).hexdigest() for k,v in staged.items()},
