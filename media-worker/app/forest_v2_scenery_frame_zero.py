@@ -374,18 +374,23 @@ def verify(root:Path)->dict:
 
 @router.post("/api/v1/media/forest-approach-b-v2/scenery-only-frame-zero-render")
 def render_route():
-    try:return render(Path(os.getenv("MEDIA_ROOT","/app/generated")))
+    # Owner's strict V8 milestone: return ONLY the new source-faithful sky.
+    # Preserve V7's five-card render() and all V1-V7 snapshots unchanged.
+    from . import forest_v8_sky_frame_zero as sky_v8
+    try:return sky_v8.render(Path(os.getenv("MEDIA_ROOT","/app/generated")))
     except FileExistsError as e:raise HTTPException(status_code=409,detail=str(e)) from e
     except (ValueError,OSError,KeyError) as e:raise HTTPException(status_code=400,detail=str(e)) from e
 
 
 @router.get("/api/v1/media/forest-approach-b-v2/scenery-only-frame-zero-inspect/{view}")
 def inspect_route(view:str):
-    try:return inspect(Path(os.getenv("MEDIA_ROOT","/app/generated")),view)
+    from . import forest_v8_sky_frame_zero as sky_v8
+    try:return sky_v8.inspect(Path(os.getenv("MEDIA_ROOT","/app/generated")),view)
     except (ValueError,OSError,KeyError) as e:raise HTTPException(status_code=400,detail=str(e)) from e
 
 
 @router.get("/api/v1/media/forest-approach-b-v2/scenery-only-frame-zero-verify")
 def verify_route():
-    try:return verify(Path(os.getenv("MEDIA_ROOT","/app/generated")))
+    from . import forest_v8_sky_frame_zero as sky_v8
+    try:return sky_v8.verify(Path(os.getenv("MEDIA_ROOT","/app/generated")))
     except (ValueError,OSError,KeyError) as e:raise HTTPException(status_code=400,detail=str(e)) from e
