@@ -28,8 +28,8 @@ from .forest_v2_scene_preview import load_scene
 from .forest_v2_frame_zero_lock import _plane, _ground_underlay, _shift_at_camera_zero
 
 router = APIRouter()
-REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v5")
-VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V5"
+REL = Path("images/scene-packs/pastoral-forest/approach-b-v2/scenery-only-reference-v6")
+VERSION = "FOREST_V2_REFERENCE_VISIBLE_SCENERY_FIVE_XY_CARDS_V6"
 STAGES = (
     ("sky", 1000.0, 0, 350),
     ("mountains", 38.0, 350, 535),
@@ -152,6 +152,29 @@ def _source_registered_backplate(reference: Image.Image,
     if clean_sky.getextrema()[3] != (255, 255):
         raise ValueError("Source-derived sky failed to cover full initial frame")
     underpaint = np.asarray(clean_sky.convert("RGB"), dtype=np.float32)
+
+    # Manual art-direction correction measured from the ACTUAL 950x535 owner
+    # Windows V5 still (issue #7783), not inferred from RGB/MAE optimisation:
+    # derived mountain/forest cards contain a flat opaque green sky band.
+    # Trace the visible top envelope of the mountains and pine from that
+    # image, and reject ONLY the invalid backing ABOVE those silhouettes.
+    # Drawing this silhouette back in native 1672x941 screen coordinates
+    # produces crisp illustrated hills, not a horizontal fog/hard rectangle.
+    ridge_samples = (
+        (0,285),(80,252),(160,217),(250,251),(330,278),
+        (420,311),(480,276),(620,178),(710,252),
+        (790,285),(875,235),(925,295),(950,323),
+    )
+    sx = np.asarray([x * REF_SIZE[0] / 950.0 for x, _ in ridge_samples],
+                    dtype=np.float32)
+    sy = np.asarray([y * REF_SIZE[1] / 535.0 for _, y in ridge_samples],
+                    dtype=np.float32)
+    ridge = np.interp(np.arange(REF_SIZE[0], dtype=np.float32), sx, sy)
+    yy = np.arange(REF_SIZE[1], dtype=np.float32)[:, None]
+    # A 2-pixel outline-edge antialias, NOT a broad atmosphere blur.
+    hills_visible = np.clip((yy - ridge[None, :] + 1.0) / 2.0, 0.0, 1.0)
+    underpaint = (sky_image * (1.0 - hills_visible[..., None]) +
+                  underpaint * hills_visible[..., None])
 
     # Feather only INSIDE the broad foreground exclusion, retaining exact
     # source pixels outside and the natural alpha silhouettes beneath it.
