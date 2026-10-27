@@ -15,10 +15,11 @@ class ForestV8SkyTests(unittest.TestCase):
         pix = np.zeros((941, 1672, 3), np.uint8)
         pix[:, :] = [150, 188, 210]
         # The pale cloud and sun stay absolutely pixel-identical.
-        pix[68:108, 900:1040] = [249, 234, 207]
+        pix[68:108, 680:870] = [249, 234, 207]
         pix[92:150, 1220:1300] = [251, 225, 181]
         # These dark figure/mountain pixels must never appear on sky card.
         pix[40:200, 130:400] = [35, 42, 29]
+        pix[145:180, 440:480] = [225, 202, 164]  # stray leaf-colored fragment
         pix[320:850, :] = [92, 129, 119]
         exclusion = np.zeros((941, 1672), np.uint8)
         exclusion[0:290, 0:450] = 255
@@ -36,7 +37,7 @@ class ForestV8SkyTests(unittest.TestCase):
     def test_original_exposed_sun_cloud_and_blue_sky_are_unchanged(self):
         image, exclusion = self.fixture()
         sky = v8.sky_from_source(image, exclusion)
-        for xy in ((970, 90), (1260, 120), (1100, 80)):
+        for xy in ((760, 90), (1260, 120), (1100, 80)):
             self.assertEqual(sky.getpixel(xy)[:3], image.getpixel(xy))
 
     def test_no_old_ghost_branch_or_mountain_backplate(self):
@@ -44,6 +45,7 @@ class ForestV8SkyTests(unittest.TestCase):
         sky = v8.sky_from_source(image, exclusion)
         # Old black tree ink hidden by source exclusion must not survive.
         self.assertEqual(sky.getpixel((250, 120)), (150, 188, 210, 255))
+        self.assertEqual(sky.getpixel((460, 155)), (150, 188, 210, 255))
         # Old teal mountain in lower rows must never contaminate sky.
         self.assertEqual(sky.getpixel((650, 650)), (150, 188, 210, 255))
 
