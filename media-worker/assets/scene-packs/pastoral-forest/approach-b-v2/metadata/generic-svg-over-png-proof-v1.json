@@ -1,0 +1,29 @@
+{
+  "revision": "scene-svg-png-proof-a1",
+  "canvas": [
+    1672,
+    941
+  ],
+  "background": {
+    "asset": "scene-packs/pastoral-forest/approach-b-v2/v8-complete-three-plane-r3/02-sky-mountains-meadow-opening.png",
+    "sha256": "e99ede3c396d54cc2e2b19101ec1b31431658e8e3f142ebb002e66089613afa7"
+  },
+  "layers": [
+    {
+      "id": "pine_vector",
+      "asset": "scene-packs/pastoral-forest/approach-b-v1/svg/tree_pine_hero.svg",
+      "sha256": "2d48174d470a8c86562824db896d2847f77fff",
+      "rasterSize": [
+        788,
+        1050
+      ],
+      "z": 3.5,
+      "pose": {
+        "screenX": 1200,
+        "screenY": 180,
+        "scaleX": 0.35,
+        "scaleY": 0.45
+      }
+    }
+  ]
+}
