@@ -47,3 +47,7 @@ Owner reported that some of the individual internet-fetched reference images fai
 
 ## One-sheet meme-animation study (2026-10-28)
 The owner requests a new single 20-panel art-style sheet. All panels should depict the same recognizable old wizard and feature numbered style labels. The 20 distinct styles are: reaction comic, rage comic, chibi emote, derpy doodle, stick figure, crude paint drawing, handheld flipbook, pixel sprite, paper doll emote, round mascot, mochi blob, object-show cartoon, rubber hose, paper-cutout puppet, ASCII sketch, clay stop-motion character, rough animatic, early web cartoon, low-poly videogame aesthetic, motion-smear impact frame. These are still-image examples of potential animation looks, not finished animations. No video render or final style selection is authorized.
+
+
+## Owner clarification on reused styles
+The 20 visual directions are intended to be reusable for entirely different subjects and scenes, not limited to wizards. A supplied style number, character/action description, and optional reference art can guide a new still. Exact frame-to-frame style consistency is not guaranteed. Animation is a distinct production step.
