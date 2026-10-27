@@ -62,7 +62,7 @@ def _mask(spec, pixels):
     if not isinstance(spec, dict):
         raise ValueError("Layer mask must be a JSON object")
     allowed = {"full", "polygons", "paletteRules", "forcePolygons",
-               "removePolygons", "closePx", "dilatePx", "holeFillMax"}
+               "removePolygons", "repaintPolygons", "closePx", "dilatePx", "holeFillMax"}
     if set(spec) - allowed:
         raise ValueError("Unknown generic mask keys")
     m = np.full((h, w), 255 if spec.get("full") is True else 0, np.uint8)
@@ -190,6 +190,13 @@ def prepare(root: Path, payload: dict):
             if other_z < z:
                 above |= other_mask
         hole = cv2.bitwise_and(mask, above)
+        # Operator-declared hidden-art restoration: repaint clipped original
+        # foreground fragments even when rough alpha misses some fringe pixels.
+        # This is universal scene data, never subject-specific renderer code.
+        extra = np.zeros((h, w), np.uint8)
+        spec = next(item["mask"] for item in inputs if item["id"] == name)
+        _polygons(spec, "repaintPolygons", extra, 255, w, h)
+        hole = cv2.bitwise_or(hole, cv2.bitwise_and(extra, mask))
         painted = cv2.inpaint(original, hole, 5, cv2.INPAINT_TELEA) if np.any(hole) else original
         rgba = np.dstack((painted, mask))
         png = _image_bytes(rgba)
