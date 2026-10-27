@@ -270,6 +270,7 @@ MUTATING_ACTIONS = {
     "media.forest-v2-reference.frame-zero-next",
     "media.forest-v2-reference.scenery-only-render",
     "media.forest-v8.rock-poses.render",
+    "media.forest-v8.boy-pose.render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
@@ -5534,6 +5535,21 @@ def command_to_call(
             raise ValueError("Fixed original source tree readback takes no parameters")
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
+
+    if action == "media.forest-v8.boy-pose.render":
+        if set(args) != {"revision", "boy"} or not isinstance(args.get("boy"), dict):
+            raise ValueError("V8 boy render expects only revision + boy pose data")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/v8-boy-pose/render", args)
+
+    if action in ("media.forest-v8.boy-pose.inspect", "media.forest-v8.boy-pose.verify"):
+        if set(args) != {"revision"} or not isinstance(args["revision"], str):
+            raise ValueError("V8 boy preview/verify expects revision only")
+        if not re.fullmatch(r"r5-[a-z0-9-]{1,36}", args["revision"]):
+            raise ValueError("Invalid V8 R5 scene revision")
+        action_suffix = "inspect" if action.endswith(".inspect") else "verify"
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/v8-boy-pose/{action_suffix}/{args['revision']}")
 
     if action == "media.forest-v8.rock-poses.render":
         if set(args) != {"revision", "rocks"} or not isinstance(args.get("rocks"), list):
