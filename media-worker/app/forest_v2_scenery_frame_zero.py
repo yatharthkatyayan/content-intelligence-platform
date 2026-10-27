@@ -394,3 +394,34 @@ def verify_route():
     from . import forest_v8_sky_frame_zero as sky_v8
     try:return sky_v8.verify(Path(os.getenv("MEDIA_ROOT","/app/generated")))
     except (ValueError,OSError,KeyError) as e:raise HTTPException(status_code=400,detail=str(e)) from e
+
+
+# Approved V8 R3 background + configurable two-rock world XY foreground.
+# One route deployment unlocks all subsequent pose-only iteration.
+@router.post("/api/v1/media/forest-approach-b-v2/v8-rock-poses/render")
+def v8_rock_pose_render(payload: dict):
+    from . import forest_v8_complete_three_plane as v8
+    try:
+        return v8.render_rock_poses(Path(os.getenv("MEDIA_ROOT", "/app/generated")), payload)
+    except FileExistsError as err:
+        raise HTTPException(status_code=409, detail=str(err)) from err
+    except (ValueError, OSError, KeyError, TypeError) as err:
+        raise HTTPException(status_code=400, detail=str(err)) from err
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/v8-rock-poses/inspect/{revision}")
+def v8_rock_pose_inspect(revision: str):
+    from . import forest_v8_complete_three_plane as v8
+    try:
+        return v8.inspect_rock_poses(Path(os.getenv("MEDIA_ROOT", "/app/generated")), revision)
+    except (ValueError, OSError, KeyError, TypeError) as err:
+        raise HTTPException(status_code=400, detail=str(err)) from err
+
+
+@router.get("/api/v1/media/forest-approach-b-v2/v8-rock-poses/verify/{revision}")
+def v8_rock_pose_verify(revision: str):
+    from . import forest_v8_complete_three_plane as v8
+    try:
+        return v8.verify_rock_poses(Path(os.getenv("MEDIA_ROOT", "/app/generated")), revision)
+    except (ValueError, OSError, KeyError, TypeError) as err:
+        raise HTTPException(status_code=400, detail=str(err)) from err
