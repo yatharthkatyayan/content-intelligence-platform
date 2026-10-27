@@ -43,3 +43,7 @@ These sources validate indie animation, handmade 2D and animatics as active cult
 
 ## Presentation update — unified comparison sheet (2026-10-28)
 Owner reported that some of the individual internet-fetched reference images failed to load in the 20-item image list, and requested **all twenty styles combined into one consistently visible image sheet**. Generate a fresh self-contained 5-column × 4-row contact sheet using the same recognizable elderly wizard in every cell and clear 01–20 style labels, preserving the order above. This is a recreation of the *styles* and not a claim to have combined the exact third-party source images. No separate network-dependent images should be required to view the sheet. No selection or production approval is implied.
+
+
+## One-sheet meme-animation study (2026-10-28)
+The owner requests a new single 20-panel art-style sheet. All panels should depict the same recognizable old wizard and feature numbered style labels. The 20 distinct styles are: reaction comic, rage comic, chibi emote, derpy doodle, stick figure, crude paint drawing, handheld flipbook, pixel sprite, paper doll emote, round mascot, mochi blob, object-show cartoon, rubber hose, paper-cutout puppet, ASCII sketch, clay stop-motion character, rough animatic, early web cartoon, low-poly videogame aesthetic, motion-smear impact frame. These are still-image examples of potential animation looks, not finished animations. No video render or final style selection is authorized.
