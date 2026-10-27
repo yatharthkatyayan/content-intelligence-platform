@@ -17,3 +17,9 @@ Outputs: 00-sky-only.png, 01-sky-plus-mountains.png, 02-sky-mountains-meadow-ope
 Actual Windows preview sample: docs/short-production-runs/previews/forest-v8-r3-complete-three-scenery-windows.svg, not an assistant-side reconstruction.
 
 Owner gate: show R3 opening and STOP for visual feedback. Don't proceed to trees, boy, rocks, camera flight or video unless asked. ArtisticApproved=false.
+
+## Process correction after owner follow-up
+
+Owner questioned why trivial placement of three existing PNGs led to repeated code changes and full Windows deployments. This criticism is correct: the original multiplane renderer and fixed-camera projection were already present, and V8 R1/R2/R3 should have been handled as scene data/pose updates followed by a worker still render. Repeatedly editing Python source, rerunning application tests, and redeploying for XY/width adjustments was unnecessary overhead. Future placement iterations MUST keep stable renderer code, read independently versioned scene manifests (per layer: asset id/path/hash, XYZ/depth, physical size, ordering) and rerender only the static frame with the Windows worker—NO rebuild/redeployment for mere pose changes. Preserve immutable source assets and owner approval gate.
+
+Status reviewed again: R3 was already Windows rendered (#7851), its actual screenshot was inspected (#7852), and replay verified (#7854). Three-layer scenery composition is physically complete and ready for owner visual review, but artistic approval is not claimed. Do not start another deployment or regenerate images merely in response to a status question.
