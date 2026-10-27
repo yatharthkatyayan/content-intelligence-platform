@@ -39,5 +39,35 @@ class GenericMultiplaneControlTest(unittest.TestCase):
                 app.command_to_call("media.multiplane-scene.inspect",{"revision":rev})
 
 
+    def test_generic_flight_video_actions_reuse_scene_json(self):
+        payload={"flightId":"flight-past-mountain-a1",
+            "scene":{"revision":"scene-forest-current-a2","canvas":[1672,941],"layers":[
+                {"id":"mountains","asset":"mountains.png","sha256":"0"*64,"z":38,
+                 "pose":{"screenX":0,"screenY":0,"scaleX":1,"scaleY":1}}
+            ]},
+            "flight":{"durationSeconds":8,"fps":15,"outputSize":[960,540],
+                      "startCameraXYZ":[0,0,0],"endCameraXYZ":[0,0,40.5]}}
+        c=app.command_to_call("media.multiplane-scene.camera-flight.render",payload)
+        self.assertIn("media.multiplane-scene.camera-flight.render",app.MUTATING_ACTIONS)
+        self.assertEqual(c.method,"POST")
+        self.assertEqual(c.body,payload)
+        self.assertTrue(c.url.endswith("/api/v1/media/multiplane-scene/camera-flight/render"))
+        for name in ("inspect","verify"):
+            action="media.multiplane-scene.camera-flight."+name
+            self.assertNotIn(action,app.MUTATING_ACTIONS)
+            args={"flightId":"flight-past-mountain-a1"}
+            if name=="inspect": args["which"]=2
+            check=app.command_to_call(action,args)
+            self.assertEqual(check.method,"GET")
+            self.assertIn("/camera-flight/"+name+"/flight-past-mountain-a1",check.url)
+        with self.assertRaises(ValueError):
+            app.command_to_call("media.multiplane-scene.camera-flight.inspect",
+                                {"flightId":"flight-../escape","which":0})
+        with self.assertRaises(ValueError):
+            app.command_to_call("media.multiplane-scene.camera-flight.render",
+                                {"path":"C:\\sneaky","flightId":"flight-a"})
+
+
+
 if __name__=="__main__":
     unittest.main()
