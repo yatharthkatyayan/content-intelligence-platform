@@ -40,3 +40,6 @@ These sources validate indie animation, handmade 2D and animatics as active cult
 - Compare static stills first. A still is NOT proof of motion quality, repeatable animation consistency or current social popularity.
 - Favor styles that can be separated into reusable cutouts/scene layers later; do not build separate code per prop/character. Current generic multiplane renderer and Windows-only video policy remain unaffected.
 - Owner must pick a style before further asset canonicalization or video rendering; never assert approval by extrapolation.
+
+## Presentation update — unified comparison sheet (2026-10-28)
+Owner reported that some of the individual internet-fetched reference images failed to load in the 20-item image list, and requested **all twenty styles combined into one consistently visible image sheet**. Generate a fresh self-contained 5-column × 4-row contact sheet using the same recognizable elderly wizard in every cell and clear 01–20 style labels, preserving the order above. This is a recreation of the *styles* and not a claim to have combined the exact third-party source images. No separate network-dependent images should be required to view the sheet. No selection or production approval is implied.
