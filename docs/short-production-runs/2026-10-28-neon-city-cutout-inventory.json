@@ -1,0 +1,269 @@
+{
+  "schema": "SOURCE_ART_INVENTORY_NOT_RENDERABLE_SCENE_V1",
+  "source": {
+    "file": "Neon Rain Alley with a Cat(1).png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "97a9385f8349f7c8e1ee389aa6af3fd92264029e558ee0db232a5c788435584b",
+    "alphaExtrema": [
+      255,
+      255
+    ],
+    "transparentPixelCount": 0,
+    "portalHasRealAlpha": false
+  },
+  "majorDepthFamilies": [
+    {
+      "id": "G1",
+      "name": "near occluders",
+      "zRange": [
+        5,
+        8
+      ]
+    },
+    {
+      "id": "G2",
+      "name": "host/cat",
+      "zRange": [
+        9,
+        12
+      ]
+    },
+    {
+      "id": "G3",
+      "name": "shops/props/moving objects",
+      "zRange": [
+        16,
+        26
+      ]
+    },
+    {
+      "id": "G4",
+      "name": "bridge+gate",
+      "zRange": [
+        31,
+        40
+      ]
+    },
+    {
+      "id": "G5",
+      "name": "sky+city+road",
+      "zRange": [
+        55,
+        90
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "city_sky_backplate",
+      "group": "G5",
+      "targetZ": 90,
+      "kind": "full plate",
+      "roughBboxXYXY": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "street_reflection_scenery",
+      "group": "G5",
+      "targetZ": 55,
+      "kind": "lower plate",
+      "roughBboxXYXY": [
+        0,
+        760,
+        1672,
+        941
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "flying_car_far",
+      "group": "G5",
+      "targetZ": 53,
+      "kind": "sprite",
+      "roughBboxXYXY": [
+        842,
+        20,
+        1310,
+        220
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "transit_bridge",
+      "group": "G4",
+      "targetZ": 37,
+      "kind": "alpha prop",
+      "roughBboxXYXY": [
+        630,
+        305,
+        1320,
+        590
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "underpass_gate",
+      "group": "G4",
+      "targetZ": 34,
+      "kind": "true-alpha portal",
+      "roughBboxXYXY": [
+        763,
+        505,
+        1160,
+        845
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "far_pedestrian_umbrellas",
+      "group": "G4",
+      "targetZ": 32,
+      "kind": "sprite collection",
+      "roughBboxXYXY": [
+        745,
+        650,
+        1230,
+        830
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "right_neon_shop",
+      "group": "G3",
+      "targetZ": 24,
+      "kind": "alpha scenic card",
+      "roughBboxXYXY": [
+        1170,
+        60,
+        1672,
+        865
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "left_ramen_stall",
+      "group": "G3",
+      "targetZ": 22,
+      "kind": "alpha scenic card",
+      "roughBboxXYXY": [
+        0,
+        75,
+        730,
+        845
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "steam_sprites",
+      "group": "G3",
+      "targetZ": 19,
+      "kind": "animated alpha FX",
+      "roughBboxXYXY": [
+        610,
+        423,
+        1330,
+        825
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "hanging_flags_lanterns",
+      "group": "G3",
+      "targetZ": 17,
+      "kind": "alpha rig",
+      "roughBboxXYXY": [
+        342,
+        135,
+        1350,
+        420
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "delivery_drone",
+      "group": "G3",
+      "targetZ": 17,
+      "kind": "animated alpha prop",
+      "roughBboxXYXY": [
+        1100,
+        391,
+        1280,
+        520
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "host_4d_cyberpunk",
+      "group": "G2",
+      "targetZ": 11,
+      "kind": "host character",
+      "roughBboxXYXY": [
+        789,
+        475,
+        966,
+        864
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "cat_cyberpunk",
+      "group": "G2",
+      "targetZ": 10,
+      "kind": "cat character",
+      "roughBboxXYXY": [
+        915,
+        737,
+        1000,
+        868
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "fore_right_utility",
+      "group": "G1",
+      "targetZ": 7,
+      "kind": "front prop",
+      "roughBboxXYXY": [
+        1280,
+        390,
+        1672,
+        941
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    },
+    {
+      "id": "fore_left_bicycle",
+      "group": "G1",
+      "targetZ": 6,
+      "kind": "front prop",
+      "roughBboxXYXY": [
+        0,
+        385,
+        450,
+        941
+      ],
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+    }
+  ],
+  "knownGeometryLimitations": [
+    "2.5D projector uses upright cards; wet floor needs intentional visual solution",
+    "Need actual complete background underpaint behind removed props",
+    "Gate checker is baked opaque; true alpha reconstruction required",
+    "Z are initial estimated illustration depths; no QA",
+    "Some source objects touch image boundaries and require generative completion"
+  ],
+  "imageGenerationAttempts": {
+    "count": 3,
+    "result": "Composite labeled cutout concept boards only; NOT true stand-alone alpha PNGs; do not pretend valid asset pack",
+    "productionReadyAssets": 0
+  },
+  "nextGate": "Generate each standalone complete alpha asset by image edit/inpainting with owner reference, verify pixel transparency and camera-zero silhouettes, then install under Windows generated/images and render original-matching registered opening on Windows worker"
+}
