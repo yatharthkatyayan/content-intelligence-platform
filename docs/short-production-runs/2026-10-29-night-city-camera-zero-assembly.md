@@ -18,7 +18,7 @@
 |---|---|---|---|
 | V1 | `scene-night-city-camera-zero-v1/opening.png` | `79a54b92a257e73bd0bc2e50ac390a97392df8e1ffbab1055f2aa765d955d130` | 23-layer initial, #8116 render, #8117 visual inspection, #8119 replay verified. Pole too small and bicycle too far left. |
 | V2 | `scene-night-city-camera-zero-v2/opening.png` | `a5149d2c7b972f678cab9402ce280856423a3a8a2633ab42412214a0f93029ee` | 23-layer refined, #8118 render, #8120 visual inspection; wider near-left pole, repositioned bike, gateway, cat, neon facade and steam. Improved initial-frame foreground depth. |
-| **V3** | `scene-night-city-camera-zero-v3/opening.png` | `07e91b745e33bae57f920c3c4e7286552c70d2f5e296ac8b64e47edfd4d5190b` | 24-layer current candidate; #8121 render and #8123 visual inspection; restores blue hologram and improves flying cars. Replay #8124 pending at initial write; update only after confirmed. |
+| **V3** | `scene-night-city-camera-zero-v3/opening.png` | `07e91b745e33bae57f920c3c4e7286552c70d2f5e296ac8b64e47edfd4d5190b` | 24-layer current candidate; #8121 render and #8123 visual inspection; restores blue hologram and improves flying cars. Replay independently VERIFIED #8124 (same SHA256 and 24 layer identities). |
 
 ## Visual check vs canonical reference
 
