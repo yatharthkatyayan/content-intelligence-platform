@@ -131,8 +131,9 @@
         1160,
         845
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
-      "referenceFidelity": "STRICT_GATE_FRAME_CLEARANCE_AND_PORTAL_GEOMETRY"
+      "status": "GENERATION_ATTEMPTED_NO_APPROVED_STANDALONE_ASSET",
+      "referenceFidelity": "STRICT_GATE_FRAME_CLEARANCE_AND_PORTAL_GEOMETRY",
+      "lastAttemptReason": "Repeated labeled sheets and opaque gateway center; no verified true standalone gate"
     },
     {
       "id": "far_pedestrian_umbrellas",
@@ -287,7 +288,7 @@
     "result": "Composite labeled cutout concept boards only; NOT true stand-alone alpha PNGs; do not pretend valid asset pack",
     "productionReadyAssets": 0
   },
-  "nextGate": "NEXT GENERATION AFTER THIS PLAN: underpass_gate G4 as ONE standalone image-created transparent-source complete framed arch, real empty center, then review by user. G5 remains provisional; no other images or videos created by planning.",
+  "nextGate": "G4 underpass gate: one independently transparent image-generated PNG with exact approved source silhouette and complete supports, true alpha inside arch; image tool repeatedly returned contact sheets so no valid G4 yet. Preserve G5 provisional candidates and existing scene plan, do not generate videos nor pretend cutouts complete.",
   "portalTransparencyContract": {
     "status": "PLANNED_NOT_IMPLEMENTED",
     "method": "PROJECTED_WORLD_SPACE_APERTURE_MASK_PER_CAMERA_FRAME",
@@ -593,5 +594,64 @@
       "status": "PENDING_GENERIC_RENDERER_IMPLEMENTATION"
     }
   ],
-  "qualityReviewPolicy": "Every newly generated asset gets individual real pixel alpha/visual QA. Far art only needs provisional status until scene composite. Never infer approval from attractive artwork or treat hidden G5 artifacts as defects. Near host, cat, buildings, and gate must be visually faithful, complete and source-aligned."
+  "qualityReviewPolicy": "Every newly generated asset gets individual real pixel alpha/visual QA. Far art only needs provisional status until scene composite. Never infer approval from attractive artwork or treat hidden G5 artifacts as defects. Near host, cat, buildings, and gate must be visually faithful, complete and source-aligned.",
+  "latestProductionAttempt": {
+    "date": "2026-10-28",
+    "userRequest": "continue all the sublayers",
+    "sourceReference": "Neon Rain Alley with a Cat(4).png",
+    "targetFirst": "underpass_gate",
+    "generatedCount": 6,
+    "productionReadyIndividualAssets": 0,
+    "generatedFormat": "COMPOSITED_CONTACT_SHEETS_OR_GATE_WITH_OPAQUE_SCENERY_IN_THROAT",
+    "independentAlphaVerified": true,
+    "alphaAloneIsNotValidCutout": true,
+    "status": "BLOCKED_IMAGEGEN_OUTPUT_NOT_INDEPENDENT_SOURCE_COMPLETE_ASSETS",
+    "reason": "One-asset gateway attempts repeatedly generated one labeled image containing many nominal layer tiles; one gate-focused image also painted the world into the opening. Cannot use code cropping/segmentation to deliver cutouts under owner rules.",
+    "generatedOutputs": [
+      {
+        "genId": "20d74173-b9ef-470d-9c72-2c47e0aed007",
+        "filename": "a_wide_flat_clean_composition_image_showing_a_la.png",
+        "sha256": "54f963bd0263e1ecbd2cf585ee25c74b41ba69ba64dd9bffdc3f1fb0800d4db6",
+        "alphaZeroPixels": 573601,
+        "status": "REJECTED_CONTACT_SHEET"
+      },
+      {
+        "genId": "454200b1-d630-4e93-8e6e-b23481921976",
+        "filename": "a_digital_illustration_in_cyberpunk_style_features.png",
+        "sha256": "a968c9c7f50d06e523cface8e7649d022dd4b9adc11ffa75d5bfa1ebd38e24a0",
+        "alphaZeroPixels": 526354,
+        "status": "REJECTED_GATE_HAS_OPAQUE_BACKGROUND_IN_APERTURE"
+      },
+      {
+        "genId": "9586a01e-cbf6-4a1e-b4e2-70d61fc4caa2",
+        "filename": "a_clean_compositing_asset_sheet_on_a_transparent_c.png",
+        "sha256": "028aa31b9d4737c9a0f16526183d9b0aeea8899c1c0ac2044ac7a7b75674c4d1",
+        "alphaZeroPixels": 570340,
+        "status": "REJECTED_CONTACT_SHEET"
+      },
+      {
+        "genId": "fd4a0da7-1167-4115-95ec-0544fb4fcad9",
+        "filename": "a_wide_compositional_multi_layer_asset_sheet_on_a.png",
+        "sha256": "e5405800cb27178921c9514132b27d49b5cee33cad10887c63da4604ad7fe733",
+        "alphaZeroPixels": 518396,
+        "status": "REJECTED_CONTACT_SHEET"
+      },
+      {
+        "genId": "ee50765d-da7a-4a59-a4d8-55095cfa0950",
+        "filename": "a_clean_compositing_asset_sheet_style_image_on_a_b.png",
+        "sha256": "d7cd714abb3df56902bc4f580b3258ece672376a137c6191c536acb5a6d843fe",
+        "alphaZeroPixels": 306209,
+        "status": "REJECTED_CONTACT_SHEET"
+      },
+      {
+        "genId": "4e0ed4b5-295a-4727-9f1d-bfa5e963faae",
+        "filename": "a_clean_compositing_layout_image_on_a_black_backgr.png",
+        "sha256": "c2d3168ec4bfeb0d3e5902bd8704f7f0d74a2d1c0f8b1541eb6bcae4c0a7f3b4",
+        "alphaZeroPixels": 396681,
+        "status": "REJECTED_CONTACT_SHEET"
+      }
+    ],
+    "environment": "ASSISTANT_RUNTIME_ONLY_NOT_WINDOWS",
+    "recommendation": "Retry ONE isolated gateway in distinct dedicated image-edit generation task, reject any labeled grid; then continue remaining layer sequence with actual standalone assets; never split sheets using code."
+  }
 }
