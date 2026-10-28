@@ -1,0 +1,25 @@
+# Night City — owner-rejected V3; mandatory back-to-front single-asset visual calibration
+
+**Owner correction 2026-10-29:** V3's initial composition is **NOT** reference-faithful and is **REJECTED AS ART PLACEMENT BASELINE** despite its technical replay pass. Do not reuse V3 pose guesses or add all 24 assets simultaneously. Keep all immutable V1–V3 files solely as history; they are not owner-approved visual matches.
+
+## New process (must obey every incremental step)
+
+1. Use the canonical 1672×941 reference image at `night-city/prompts/NEON_RAIN_ALLEY_NUMBERED_PROMPTS_V1/REFERENCE/Neon Rain Alley with a Cat(8).png`, SHA `97a9385f8349f7c8e1ee389aa6af3fd92264029e558ee0db232a5c788435584b`.
+2. Start with the FAR backplate alone; write a source-hash-pinned single-item scene JSON. Render the actual PNG **on the Windows worker**, inspect its decoded JPEG visually and compare the visible part to the original before accepting or proceeding. Record the actual Windows output path, source SHA, depth, screen pose, frame SHA and observed discrepancies.
+3. Add **exactly one** new source image with a clearly deeper-to-closer Z. Render a new immutable scene revision; inspect the full frame **before** placing another. If incorrect, change only the current item's pose in a new revision and inspect again. Previously accepted items must keep exact positions.
+4. Ground is an exception to finite-Z layering: the wet road really belongs on a horizontal ground plane spanning depth; if temporarily used as an upright alpha card for visual staging, mark the result **STILL_ONLY / NOT VALID FOR CAMERA FLIGHT** and do not allow the stage to be called physically calibrated.
+5. Keep built-in duplicate scenery from existing images under review. Do not add a separate hologram/lantern/people/vehicles merely because a role exists if already visible in accepted background/shop. Original hidden details can be approximate where nearer layers cover them.
+6. After each inspection update this ledger and record `VISUALLY_ACCEPTABLE`, `PROVISIONAL_HIDDEN_BY_NEARER_LAYER` or `REPOSITION_REQUIRED`. No all-in-one new 24-element render or arbitrary guesswork. Use actual alpha bounding box + source screenshot to choose the next screen position.
+7. No code-generated artistic cutouts; image generation/inpainting only for genuinely missing artwork. Generic renderer remains unchanged. Do not begin camera-flight/render-to-MP4 until camera-zero initial view is aesthetically accepted and road is physically correctly projected.
+
+**Proposed far-to-near order**, with owner-controlled visibility tests at each intermediate screen: far opaque skyline → distant skyline aerial detail if independently needed (otherwise omit) → wet road/terrain (special world-ground projection) → distant pedestrians → underpass gate and bridge (their actual depth/overlap order to be derived from source) → distant side buildings → main ramen and neon shop facades → flags and power cables → warm lanterns only if independent → pink steam and walking umbrellas → cyan drone → boy/cat → near bicycle, bins and industrial pole. Exact Z will be assigned by actual visible occlusions, not only prompt-number order.
+
+**Historical renderer:** `media.multiplane-scene.render` accepts a 1..48 layer array and optional opaque background; each source requires actual Windows-library path and SHA256; each render writes immutable `opening.png` and world JSON. `media.multiplane-scene.inspect` returns decoded JPEG and poses. `media.multiplane-scene.verify` replays pixel hash. Existing V3 is rejected based on appearance even though #8124 replay verified.
+
+## Single-layer QA ledger
+
+| Step | Single item added | Z | Screen alignment | Windows PNG SHA | Visual QA / remaining mismatch |
+|---|---|---:|---|---|---|
+| Pending | — | — | — | — | Generate first sky-only actual Windows image, inspect before adding anything else |
+
+**Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
