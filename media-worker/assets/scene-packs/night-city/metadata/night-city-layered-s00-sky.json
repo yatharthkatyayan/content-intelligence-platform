@@ -1,0 +1,21 @@
+{
+  "revision": "scene-night-city-layered-s00-sky",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "id": "distant-city-skyline",
+      "asset": "night-city/images/Rainy Neon Cyberpunk Skyline.png",
+      "sha256": "4cd71b1f602096b00e9cbddd188749daffe66f5755282d36ef82119506623c4e",
+      "z": 100,
+      "pose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      }
+    }
+  ]
+}
