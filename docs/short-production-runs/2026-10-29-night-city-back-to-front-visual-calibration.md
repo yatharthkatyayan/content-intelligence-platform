@@ -35,4 +35,6 @@
 
 | S05 | Left inner building only | 46 | screen (375,-20), scale (0.305,0.69) | `aa22983d93361eed6093dc05d2899bf3deb1dd05dac0fb034c3226bd1c5b9ce2` | **PROVISIONAL_HIDDEN_BY_NEARER_LAYER** — visual #8140, tall industrial building in approximate left midplane; isolated lower edge to be covered by left ramen facade and bridge |
 
+| S06 | Right inner building only | 42 | (1080,-32), scale (0.255,0.63) | `2856d2e728d7da332ba0eb8771443e66a7c7125c1fe1b67ab72d507853268f13` | **PROVISIONAL_HIDDEN_BY_NEARER_LAYER** — inspected #8142; right industrial facade appears independently, lower edge to be covered by nearer facades/bridge |
+
 **Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
