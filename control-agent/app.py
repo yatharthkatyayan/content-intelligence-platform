@@ -6000,6 +6000,14 @@ def command_to_call(
             {},
         )
 
+    if action == "media.night-city.assets.page":
+        if set(args) != {"page"} or type(args["page"]) is not int or not 0 <= args["page"] < 20:
+            raise ValueError("Night City read-only inspection accepts only page integer 0..19")
+        return HttpCall(
+            "GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/night-city/assets/page/{args['page']}",
+        )
+
     if action == "media.multiplane-depth-travel.image-inventory":
         if args:
             raise ValueError("Cinematic image inventory does not accept paths or arguments")
