@@ -29,4 +29,8 @@
 | S02 | ONE upper-right large hovercar | 76 | screen (1090,62), scale (0.085,0.069) | `fa32fcae5c43168ee2ed78bf810a1412dabc4d175e56fce6cdd5834abd7d8e92` | **VISUALLY_ACCEPTABLE_PROVISIONAL** — #8130 JPEG: second skycar high-right, first unchanged |
 | S03 | ONE mid-right third skycar | 73 | screen (1057,154), scale (0.066,0.049) | `d052a5de8178cd4ea5d64e0b6d5cc7fed3688c08aee40745b393c0d691275fce` | **PROVISIONAL_HIDDEN_BY_NEARER_LAYER** — #8132 actual JPEG inspected; car floats over upper-right edge of hologram, close but not exact; likely partly obscured by cables/signs in final composite |
 
+| S04 | Wet street only, first | 70 | screen (-50,405), scale (1.06,0.76) | `e55e5aebee55022b82ef5a414c80741201e1ee02d2fa59140c7e4de5f54a3bfb` | **REPOSITION_REQUIRED** — #8134 road mound begins too high in skyline |
+| S04b | Wet street reposition only | 70 | screen (-50,605) | `21a0c409bf182f6317b05e37d7be077020a25ee612de07d2cb8d2ea9de722db4` | **REPOSITION_REQUIRED** — #8136 almost all roadway disappears below frame |
+| S04c | Wet street reposition only | 70 | screen (-50,453), scale (1.06,0.76) | `9432d60b06bb35a241e3eed3740e4a523b97bd9de221a712a31aed728fe26ee0` | **PROVISIONAL_STILL_ONLY** — #8138 road starts near source bottom, road UV not actual horizontal ground, far road border expected hidden by G4/G3 |
+
 **Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
