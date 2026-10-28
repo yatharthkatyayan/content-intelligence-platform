@@ -49,6 +49,7 @@ class Camera:
     z: float
     yaw: float = 0.0
     pitch_down: float = 0.0
+    roll: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -158,7 +159,14 @@ def _project(v: tuple[float, float, float], cam: Camera,
     if zz <= 0.06:
         return None
     f = _focal(size)
-    return size[0]/2 + f*ax/zz, size[1]/2 - f*ay/zz
+    sx, sy = f*ax/zz, -f*ay/zz
+    # Roll rotates the VIEW as one camera pose, never the underlying art cards.
+    # At roll=0 this is pixel-identical to previous approved forest previews.
+    if cam.roll:
+        theta = math.radians(cam.roll)
+        co, si = math.cos(theta), math.sin(theta)
+        sx, sy = co*sx - si*sy, si*sx + co*sy
+    return size[0]/2 + sx, size[1]/2 + sy
 
 
 def _reference_floor(x: float, y: float) -> tuple[float, float, float]:
