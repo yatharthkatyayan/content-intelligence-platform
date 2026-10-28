@@ -1,3 +1,29 @@
+## 2026-10-28 owner correction — background overlap is a FEATURE; do not endlessly regenerate G5
+
+The owner said the scene should be planned with intended sublayer overlaps FIRST and existing image-generated G5 skyline candidates should not be repeatedly discarded for having flying cars, side buildings, or bridge structures **if more-near-foreground layers will hide them**. The target is a **repeatable, efficient source-art workflow**; invisible details during the planned camera flight are not quality defects. This correction OVERRIDES the stricter earlier G5 rejection/clean-only checklist in this same ledger.
+
+### Current city layer overlay and acceptance process
+
+| Family | Primary coverage / behavior | Acceptance priority |
+| --- | --- | --- |
+| **G5 far** | Other cities/towers/flying traffic and some sky; many parts will be hidden behind complete near city cards or portal frame | **Conditional compositeable** if true alpha where needed and palette/perspective fit. Retain superfluous far details hidden in the reviewed camera path; additional buildings/cars/bridges can remain if not distracting. No more demanding background "purity". |
+| **G4 gateway + bridge** | Real structural frame, tight exit and natural cover over the far city/G5 duplicated bridge | Exact physical gate aperture + overlap. Genuine alpha in frame throat; portal masking controls World-B reveal. |
+| **G3 major alley facades** | Left ramen shop, right neon facade, mid hanging flags/lanterns, steam, flying local courier | Source-accurate visual anchors; hide distant unwanted G5 clutter by normal Z/alpha overlap. |
+| **G2 OC and cat** | Near-central sleepy host/cat screen-overlap the gate | Exact approved silhouettes, separately complete inpainted figures. |
+| **G1 near** | Bicycle, left pole and right utility box | Exact visible foreground/alpha; near-field occlusion drives drone parallax. |
+
+Generate **one asset at a time**, but do NOT require completing/retrying G5 before we know its actual appearance after the G4–G1 overlays. Use an **occlusion coverage plan** at camera zero, lateral first reveal, mid flypast and close gate pose. For each G5 attempt make a basic standalone/alpha audit, then mark **PROVISIONAL_COMPOSITABLE** when visually plausible; proceed to the next asset. Only when enough layers are ready to assemble do we test actual compositing on Windows / sampled camera exposures and decide whether G5 needs targeted correction. Never silently mark current generated candidates as Windows-installed, scene-composited or owner-approved. Do not code-cut the artwork; hidden art in near assets must still be image generated.
+
+### Existing far-city G5 candidate rescue (read-only actual file metadata)
+
+Two already generated standalone 1672x941 PNGs exist in the **assistant runtime only** (NOT confirmed on owner Windows): 
+- G5 visual candidate A, ImageGen `gen_id=6d289312-4fe1-48b0-8cef-0c731a1f10a4`: `/mnt/data/a_wide_cinematic_neon_drenched_cyberpunk_city_ba.png`, SHA256 `4b07972de86f8b1302f1402a5498f2050bda6fe3fd9a949ac7840a4904a97bf6`. Measured 754,760 actual zero-alpha pixels (47.97%); lower-center pixel (x~836,y~753) alpha 0. Has bridge/flying cars/side structures, **no longer automatic grounds for rejecting G5**. Proposed status: **PROVISIONAL_COMPOSITABLE / awaiting composite view QA**, not approved production asset.
+- G5 visual candidate B, ImageGen `gen_id=5bf215be-cbe1-4796-91ef-40c1bce36c3e`: `/mnt/data/a_clean_high_resolution_stylized_illustration_as.png`, SHA256 `166293bf9b22676b0af2bf74894f0dd57e8198d91df5f12f913b19bd5fb76689`. Measured 753,407 zero-alpha pixels (47.89%); lower-center sample at same pixel alpha 252, which could block the exit **if not correctly projected/stencilled at runtime**. Still possibly compositable; status **PROVISIONAL_COMPOSITABLE / explicit portal-aware mask required**, not approved. No need to recreate just because its unmasked center is opaque: World A's far scene MUST be masked at the registered gate rays when composing World B.
+
+**Important:** The assistant-side files above are not deliverables on the owner's Windows machine; no G5 card has been registered on the Windows worker, and no 2.5D combined initial screenshot or cross-world moving video is yet verified. The intent is to **reuse candidates and test their composite**, not claim success prematurely.
+
+**Final acceptance gates that still matter:** the approved nearby host/cat/structural silhouettes at camera-zero; true object alpha and source-complete hidden regions in near cutouts; no visible duplicate/inconsistent parallax across the planned drone route; working physically passable gate; and next-world B only visible through portal, implemented by reusable view-dependent depth mask/scene handoff. No further images or videos created by this documentation entry.
+
 ## 2026-10-28 21:36 IST — owner mandated inspection after EVERY single image generation
 
 The owner re-uploaded the identical 1672×941 RGBA neon alley master as `Neon Rain Alley with a Cat(3).png` (read-only SHA256 `97a9385f8349f7c8e1ee389aa6af3fd92264029e558ee0db232a5c788435584b`, alpha 255 everywhere), directed us to restart the sequential scene build, and **explicitly prohibited assuming that generated images are fit for 2.5D**.
