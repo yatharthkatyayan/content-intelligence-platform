@@ -1,0 +1,81 @@
+{
+  "revision": "scene-ancient-runes-full-s05-ground",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "id": "distant-ruin-backdrop",
+      "asset": "ancient runes/Crescent Ruins at Twilight.png",
+      "sha256": "ced6f58a123f5a4f9b2455c29cb906a9ac4880a46a1c4232fb7cf67a1f2ff891",
+      "z": 100,
+      "pose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      }
+    },
+    {
+      "id": "left-mid-ruins",
+      "asset": "ancient runes/Isolated Sunset Ruined Archway.png",
+      "sha256": "44457e13bd56625eeacd094400b199c95d1ff7a27c17a89085286cd468079a84",
+      "z": 31,
+      "pose": {
+        "screenX": 260,
+        "screenY": 345,
+        "scaleX": 0.45,
+        "scaleY": 0.48
+      }
+    },
+    {
+      "id": "right-mid-ruins",
+      "asset": "ancient runes/Isolated Sunset Ruins Archway.png",
+      "sha256": "36cf5fb19ec2e3803f77ad89bdd2b13162856d9386392d91ff7a20ee527660d5",
+      "z": 29,
+      "pose": {
+        "screenX": 760,
+        "screenY": 350,
+        "scaleX": 0.42,
+        "scaleY": 0.4
+      }
+    },
+    {
+      "id": "central-stone-gateway",
+      "asset": "ancient runes/Ruined Cyanlight Stone Gateway.png",
+      "sha256": "3e67d45417e21ef9a80ee51e9ce213c90c27beb1452938cdae666299a80cc1ef",
+      "z": 27,
+      "pose": {
+        "screenX": 660,
+        "screenY": 520,
+        "scaleX": 0.32,
+        "scaleY": 0.31
+      }
+    },
+    {
+      "id": "floating-rune-stones",
+      "asset": "ancient runes/Floating Rune Stones.png",
+      "sha256": "c6dd8a542d39145b1cbdfa99f2c86e29637c01471fe0fd5b51f975fa38fa7e75",
+      "z": 25,
+      "pose": {
+        "screenX": 315,
+        "screenY": 90,
+        "scaleX": 0.42,
+        "scaleY": 0.39
+      }
+    },
+    {
+      "id": "stone-approach-ground",
+      "asset": "ancient runes/Stylized Sunset Ruins Ground Platform.png",
+      "sha256": "a4b1194db5021064e752fd95e9627b39e6e377dbf8a622178a5aaf63212ccec5",
+      "z": 20,
+      "pose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      }
+    }
+  ]
+}
