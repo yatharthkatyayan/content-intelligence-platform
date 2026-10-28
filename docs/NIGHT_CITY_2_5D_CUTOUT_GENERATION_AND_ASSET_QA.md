@@ -1,6 +1,6 @@
 # Night City: verified one-cutout-at-a-time 2.5D generation and asset acceptance workflow
 
-**Status:** Active owner-approved workflow, implemented QA tooling. Folder inventory remains PENDING until read-only Windows inspection completes. Do not confuse image existence with owner approval.
+**Status:** Active owner-approved workflow; Windows READ-ONLY folder inspection COMPLETE on 2026-10-29 (33 images: 31 generated art, 2 original/reference copies). All 28 prompt roles have a visual candidate, but art is provisional until camera-zero composite and key openings/geometry are verified. See [actual file-by-file visual/alpha audit](short-production-runs/2026-10-29-night-city-existing-assets-visual-audit.md). Do not confuse a successful asset inventory with owner approval.
 
 ## Source of truth and storage
 
