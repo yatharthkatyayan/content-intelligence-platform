@@ -1,5 +1,5 @@
 {
-  "revision": "scene-ancient-runes-full-s09-right-arch",
+  "revision": "scene-ancient-runes-full-s10-left-rocks",
   "canvas": [
     1672,
     941
@@ -118,6 +118,18 @@
       "asset": "ancient runes/Ruined Arch with Tattered Red Banner.png",
       "sha256": "498313c4339d2c2807b96ad946d24cbebe61fbaa24b14b2188c2e9841d0ddd08",
       "z": 6,
+      "pose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      }
+    },
+    {
+      "id": "left-near-boulders-foliage",
+      "asset": "ancient runes/Rocky Foliage Foreground Cutout.png",
+      "sha256": "c6fabb9f680c8c13806be95a41cda0a75b99d241591d1e80afeac44b54c8f345",
+      "z": 3,
       "pose": {
         "screenX": 0,
         "screenY": 0,
