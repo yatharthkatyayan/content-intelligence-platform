@@ -1,0 +1,27 @@
+# Forest: drone through boy's leg opening, then behind mountain (C1, 2026-10-28)
+
+## Owner's command and recovery
+Owner explicitly requested **render** the existing forest from initial camera zero, steer through the actual visible opening between the walking boy's legs, then fly **behind the mountain**. The previous assistant falsely said GitHub/control-agent tools were unavailable; owner requested inspection of `AGENTS.md` and other docs for actual control agent steps. This run uses live connected GitHub tools discovered via `functions.exec` / `ALL_TOOLS` rather than `web.open` or a local checkout. `AGENTS.md` lines 43-68 explicitly document this exact historical false-negative and recovery procedure, including owner instruction for a through-boy-legs then mountain flight.
+
+### Proven control-agent route
+1. `functions.exec`: discover via `ALL_TOOLS.filter(x=>x.name.startsWith("mcp__GitHub__"))`; use `tools.mcp__GitHub__fetch_file`, `create_file`, `update_file`, `create_issue`, `fetch_issue_comments`.
+2. Read current active feature branch `feature/engagement-bait-cross-episode-render`, not stale `main`; read `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, `docs/PHASE_RULES/INDEX.md`, `docs/PHASE_RULES/00_GLOBAL_EXECUTION_CONTRACT.md`, `control-agent/README.md`, `control-agent/app.py` and closest completed run.
+3. Windows control agent lives in `control-agent/app.py`; it is a **GitHub issue listener**, NOT a direct `mcp__ControlAgent__` tool or ChatGPT-local web port. Create issue titled `[CONTROL] ...` with exactly one JSON command body `{"version":1,"action":"control-agent.update-status","args":{}}` for a safe health probe.
+4. **Live health proved now:** [#8092](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8092) terminal `CONTENT CONTROL RESULT` HTTP200, `status=IDLE`, requested feature branch, deployed SHA **`b56ad4c2fe33f37945125753869cae8adc45cb89`**, `pendingRequest=null`. Prior successful direct route user Windows render [#8084](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8084) with independent verify #8085. No redeploy needed for data-only new route.
+5. For this render use **existing allowlisted** `media.multiplane-scene.camera-flight.render`, control source `control-agent/app.py` ~5541: `args` exactly `{flightId,scene,flight}` and unique `idempotencyKey`. This maps to POST `/api/v1/media/multiplane-scene/camera-flight/render` on the **owner Windows media worker**. Read-only `media.multiplane-scene.camera-flight.verify` accepts only `{flightId}`; `media.multiplane-scene.camera-flight.inspect` accepts `{flightId,which}` with 0..5.
+6. Submit once, poll `fetch_issue_comments` for terminal HTTP200 receipt, verify actual Windows H264/FFprobe and source/MP4 SHA, inspect six sampled Windows preview frames, preserve immutable MP4 under `C:\\contentplatform\\contentplatform\\generated\\videos\\configurable-multiplane-v1\\<flightId>\\camera-flight.mp4`. Rendering in `/mnt/data` or ChatGPT environment is prohibited.
+
+## C1 data-only authored flight candidate
+New immutable GitHub file:
+`media-worker/assets/scene-packs/pastoral-forest/approach-b-v2/metadata/forest-boy-leg-gap-behind-mountain-c1.json`
+committed `0b0c561bc9f540049f01e223a83937065646ee3d`.
+
+- Exact existing 8 approved PNG source SHA/pixel poses and compact-depth world retained, using generic accepted `far_hills` ID for mountain at **Z38**, boy `walking_boy` at **Z14**, meadow Z18, tree planes Z21/24, rocks Z8/11, sky Z80. No animated elements or source modifications, `flight.keyframes` only.
+- Based on actual Windows opening preview #8086 (boy appears on left of center): boy's foot/leg region around **960x540 screen (x350–360,y415–425)** maps to physical point around **world X=-1.9, Y=-2.3 at boy's Z14** using the renderer's 55° pinhole and 1672x941 canvas. Earlier guessed x~0, y~-0.16 would point into the wrong area; this version steers toward the actual gap. This is a **visual estimate** from prior images, not a pixel-level alpha transparency proof; sample-frame inspection is mandatory and correction may be necessary if gap is missed.
+- C1 camera starts identity (0,0,0) with original first frame; 10 seconds, 15fps, 960x540, **8 custom C1 Hermite XYZ waypoints**; yaw/pitch/roll all zero to isolate path; reaches near boy opening X=-1.93,Y=-2.30 at Z11.1, crosses boy Z14 around t5.4, then re-centers gradually and crosses mountain Z38 finishing at Z40.5.
+- 2.5D caveats: a single planar boy cutout can disappear as its plane crosses the camera; this should happen only once its **transparent leg opening** gives clean center visibility. The mountain is likewise a flat card with NO backside or next world authored behind it; the end can show only existing sky. Large/black card exposure from lateral steering is a possible quality failure and must be recorded, not concealed through fake art. The exact leg gap needs genuine alpha verification to claim clean passage, not just position manifest.
+
+## Runtime evidence / status
+- Existing generic six-axis camera **physically verified** Windows A1/A2/A3 in `docs/short-production-runs/2026-10-28-generic-free-flight-camera-phase1.md`.
+- Independent source-layer animation also separately verified on Windows B1; not used in C1.
+- Status before render: prepared/committed data and live control-agent access confirmed, actual C1 render **NOT YET VERIFIED**. This section must be advanced after real issue result/QA.
