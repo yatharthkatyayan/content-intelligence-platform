@@ -273,6 +273,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-scene.prepare-from-reference",
     "media.multiplane-scene.render",
     "media.multiplane-scene.camera-flight.render",
+    "media.multiplane.world-transition.render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
@@ -5537,6 +5538,43 @@ def command_to_call(
             raise ValueError("Fixed original source tree readback takes no parameters")
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
+
+    if action == "media.multiplane.world-transition.render":
+        if set(args) != {"filmId", "clips", "fadeFrames"}:
+            raise ValueError("Expected filmId, clips and fadeFrames")
+        if not isinstance(args["filmId"], str) or not re.fullmatch(r"film-[a-z0-9][a-z0-9-]{1,54}", args["filmId"]):
+            raise ValueError("Invalid film ID")
+        if type(args["fadeFrames"]) is not int or not 3 <= args["fadeFrames"] <= 15:
+            raise ValueError("Fade frames must be an integer 3..15")
+        clips=args["clips"]
+        if not isinstance(clips,list) or not 2<=len(clips)<=6:
+            raise ValueError("Two to six source clips required")
+        for clip in clips:
+            if not isinstance(clip,dict) or set(clip) != {"flightId","startFrame","frameCount"}:
+                raise ValueError("Invalid source flight clip shape")
+            if (not isinstance(clip["flightId"],str)
+                    or not re.fullmatch(r"flight-[a-z0-9][a-z0-9-]{1,54}",clip["flightId"])
+                    or type(clip["startFrame"]) is not int or clip["startFrame"]<0
+                    or type(clip["frameCount"]) is not int or clip["frameCount"]<12):
+                raise ValueError("Invalid bounded source clip")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-world-transition/render", args)
+
+    if action == "media.multiplane.world-transition.inspect":
+        if (set(args) != {"filmId","which"} or type(args["which"]) is not int
+                or not 0<=args["which"]<=5
+                or not isinstance(args["filmId"],str)
+                or not re.fullmatch(r"film-[a-z0-9][a-z0-9-]{1,54}",args["filmId"])):
+            raise ValueError("Expected safe filmId and preview index 0..5")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-world-transition/inspect/{args['filmId']}/{args['which']}")
+
+    if action == "media.multiplane.world-transition.verify":
+        if (set(args) != {"filmId"} or not isinstance(args["filmId"],str)
+                or not re.fullmatch(r"film-[a-z0-9][a-z0-9-]{1,54}",args["filmId"])):
+            raise ValueError("Expected a safe filmId")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-world-transition/verify/{args['filmId']}")
 
     if action == "media.multiplane-scene.camera-flight.render":
         if set(args) != {"flightId", "scene", "flight"} or not isinstance(args.get("scene"), dict) or not isinstance(args.get("flight"), dict):
