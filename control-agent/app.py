@@ -274,6 +274,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-scene.render",
     "media.multiplane-scene.camera-flight.render",
     "media.multiplane.world-transition.render",
+    "media.multiplane.portal-scene.render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
@@ -5538,6 +5539,38 @@ def command_to_call(
             raise ValueError("Fixed original source tree readback takes no parameters")
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
+
+    if action == "media.multiplane.portal-scene.render":
+        if set(args) != {"revision","scene","destination","portal"}:
+            raise ValueError("Portal scene requires revision, scene, destination and portal")
+        if not isinstance(args.get("revision"),str) or not re.fullmatch(r"scene-[a-z0-9][a-z0-9-]{1,54}",args["revision"]):
+            raise ValueError("Unsafe portal revision")
+        for scene_key in ("scene","destination"):
+            scene = args[scene_key]
+            if (not isinstance(scene,dict)
+                    or set(scene) not in ({"revision","canvas","layers"},{"revision","canvas","layers","background"})
+                    or not isinstance(scene.get("layers"),list)
+                    or not 1<=len(scene["layers"])<=48):
+                raise ValueError("Expected a bounded SHA-pinned scene")
+        portal=args["portal"]
+        if (not isinstance(portal,dict) or set(portal)!={"hostLayerId","sourceEllipse"}
+                or not isinstance(portal.get("hostLayerId"),str)
+                or not isinstance(portal.get("sourceEllipse"),dict)
+                or set(portal["sourceEllipse"])!={"centerX","centerY","radiusX","radiusY"}):
+            raise ValueError("Unsafe portal host/aperture shape")
+        for value in portal["sourceEllipse"].values():
+            if type(value) not in (int,float) or not math.isfinite(value):
+                raise ValueError("Finite portal ellipse geometry required")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-portal-scene/render",args)
+
+    if action in ("media.multiplane.portal-scene.inspect","media.multiplane.portal-scene.verify"):
+        if (set(args)!={"revision"} or not isinstance(args["revision"],str)
+                or not re.fullmatch(r"scene-[a-z0-9][a-z0-9-]{1,54}",args["revision"])):
+            raise ValueError("Safe portal revision required")
+        suffix = "inspect" if action.endswith(".inspect") else "verify"
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-portal-scene/{suffix}/{args['revision']}")
 
     if action == "media.multiplane.world-transition.render":
         if set(args) != {"filmId", "clips", "fadeFrames"}:
