@@ -1,0 +1,16 @@
+{
+  "filmId": "film-ancient-runes-pastoral-covered-a1",
+  "clips": [
+    {
+      "flightId": "flight-ancient-runes-gate-approach-a1",
+      "startFrame": 0,
+      "frameCount": 119
+    },
+    {
+      "flightId": "flight-forest-through-boy-legs-to-mountain-c1",
+      "startFrame": 0,
+      "frameCount": 90
+    }
+  ],
+  "fadeFrames": 6
+}
