@@ -265,5 +265,26 @@
     "result": "Composite labeled cutout concept boards only; NOT true stand-alone alpha PNGs; do not pretend valid asset pack",
     "productionReadyAssets": 0
   },
-  "nextGate": "Generate each standalone complete alpha asset by image edit/inpainting with owner reference, verify pixel transparency and camera-zero silhouettes, then install under Windows generated/images and render original-matching registered opening on Windows worker"
+  "nextGate": "Approve 5-group source-complete layer plan and design projected portal-aware two-world compositing; generate each standalone layer via image editing only one at a time, with alpha verification (background G5 painted complete but output masked through true exit), then check original opening alignment and Windows test",
+  "portalTransparencyContract": {
+    "status": "PLANNED_NOT_IMPLEMENTED",
+    "method": "PROJECTED_WORLD_SPACE_APERTURE_MASK_PER_CAMERA_FRAME",
+    "worldADepthFamilies": 5,
+    "targetIndividualCompleteAssets": "approximately 12-15",
+    "worldB": "SEPARATE_REGISTERED_COMPLETE_SCENE_BEHIND_EXIT",
+    "completeUnderpaintRequired": true,
+    "apertureGeometry": "G4 underpass gate frame with real transparent throat",
+    "noFixedScreenSpaceHolesAcrossZ": true,
+    "skyAndRoad": "G5 rebuilt complete scenery composited OUTSIDE view-dependent aperture, never an opaque blocker across gateway",
+    "cameraZero": "G2 host and cat occlude opening on screen; parallax reveals a clear view into World B",
+    "sourceAssetRule": "each independent foreground/intermediate object includes generated occluded details and alpha outside actual silhouette",
+    "rendererGap": "current generic single-scene renderer composites an opaque background and returns RGB, with no World-B-through-World-A aperture stencil",
+    "verification": [
+      "camera-zero source alignment",
+      "side-shift reveals B only through aperture",
+      "close-up gate full coverage",
+      "no A sky/road occlusion or B leak",
+      "near-plane stability"
+    ]
+  }
 }
