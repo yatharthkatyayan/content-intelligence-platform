@@ -57,6 +57,16 @@ Spring tests **185 pass, zero errors**. Treat this as deployment pass, **NOT yet
 - This A1 test proves drone movement in generic scene; BUT the scene happened to contain an id=`mountains` plane. To separately prove removal of hidden legacy `mountains` naming dependency and a path inside well-painted camera volume, committed A2 scene flight `media-worker/assets/scene-packs/pastoral-forest/approach-b-v2/metadata/forest-generic-free-drone-test-neutral-layer-a2.json` renames same SHA-pinned mountain layer to id=`far_hills`, keeps exact 8 art files/positions, with a tighter 8s XYZ+rotation trajectory. [Windows render #8057](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8057) is submitted; outcome pending this entry.
 - Scope remains **generic camera first only**. No falling-leaf or actor animation; no automatic YouTube publish. Camera exact 6-DOF with limited bounded angles, camera freedom still limited by existing 2.5D painted-source coverage and current far-near-plane behavior.
 
+## Windows A2 generic-scene / layer-ID independence — VERIFIED
+
+- Actual Windows A2 #8057: http 200; 8s, 15fps, 120 frames, 960x540 H264, SHA256 5418132a1fb3340b52da4ba925824035b5e51a27945b115c718cb298aa3280f9.
+- Owner Windows location: C:\contentplatform\contentplatform\generated\videos\configurable-multiplane-v1\flight-generic-free-xyz-neutral-layer-a2\camera-flight.mp4
+- Independent verify #8058: WINDOWS_CAMERA_FLIGHT_VERIFIED, identical encoded MP4 SHA, FFprobe codec/duration/dimensions, source SHA and previews.
+- All six original Windows saved previews #8059-#8064 were visually inspected (0, 1.6, 3.2, 4.8, 6.4, 7.933 seconds): C1 XYZ movement and camera facing changes are visible with fixed art layers; reversing Z moves camera backwards as commanded.
+- Existing mountains layer was renamed to far_hills without changing a pixel, transform or SHA, so the deployed generic keyframe path is proven independent of legacy mountains layer ID/Z38 special case.
+- A2 has a very thin unpainted seam at left edge at t3.2 under its yaw/pitch change; A1 has much more obvious black wedge at t8 with larger yaw. These are real finite 2.5D sky/background image coverage failures, not camera spline failures. Do not label either visually unrestricted or publish-ready.
+- Actual camera-plane crossing stress A3 request #8065 rendered HTTP200, 8s, 15fps, 120 frames H264 960x540, SHA256 ed56fdbbdc77c713df6b7b258369f26ba9e135245f1faee201e827f344726b04; keyframes cross existing left foreground rock plane Z8 and proceed to camera Z10.2.
+- Independent A3 verify #8066 returned WINDOWS_CAMERA_FLIGHT_VERIFIED with exact SHA. Saved Windows preview inspection #8067-#8072 initiated; qualitative near-plane crossing verdict still pending at this ledger entry.
 ## Status log
 - Phase 1 initial engineering plan saved **before implementation**.
 - Await code, focused tests, guarded Windows deployment, actual Windows MP4 render/decoded frame QA and owner review; do not misreport planned work as finished.
