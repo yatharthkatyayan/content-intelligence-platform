@@ -1,5 +1,5 @@
 {
-  "revision": "scene-ancient-runes-full-s10-left-rocks",
+  "revision": "scene-ancient-runes-full-s10b-left-rocks",
   "canvas": [
     1672,
     941
@@ -132,9 +132,9 @@
       "z": 3,
       "pose": {
         "screenX": 0,
-        "screenY": 0,
-        "scaleX": 1,
-        "scaleY": 1
+        "screenY": 470,
+        "scaleX": 0.55,
+        "scaleY": 0.5
       }
     }
   ]
