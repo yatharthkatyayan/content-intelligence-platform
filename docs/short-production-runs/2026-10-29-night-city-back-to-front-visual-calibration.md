@@ -37,4 +37,6 @@
 
 | S06 | Right inner building only | 42 | (1080,-32), scale (0.255,0.63) | `2856d2e728d7da332ba0eb8771443e66a7c7125c1fe1b67ab72d507853268f13` | **PROVISIONAL_HIDDEN_BY_NEARER_LAYER** — inspected #8142; right industrial facade appears independently, lower edge to be covered by nearer facades/bridge |
 
+| S07 | Illuminated empty gateway only | 36 | screen (734,488), scale (0.249,0.408) | `1b2fed82b2e19ac444dd376826ed40559e775be86e0d8092d10c1455076ab63e` | **VISUALLY_ACCEPTABLE_PROVISIONAL** — #8144 actual visual; gateway at correct center passage x~785–1090, top~495 bottom~860, open see-through interior |
+
 **Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
