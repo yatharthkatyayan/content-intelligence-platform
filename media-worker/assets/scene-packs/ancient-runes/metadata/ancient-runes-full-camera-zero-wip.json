@@ -1,5 +1,5 @@
 {
-  "revision": "scene-ancient-runes-full-s06-boy",
+  "revision": "scene-ancient-runes-full-s06b-boy",
   "canvas": [
     1672,
     941
@@ -83,10 +83,10 @@
       "sha256": "22fcf84b79399b5d6486348d96ca62fc684dff8c99e0f26b896559e130260b8e",
       "z": 12,
       "pose": {
-        "screenX": 215,
-        "screenY": 380,
-        "scaleX": 0.52,
-        "scaleY": 0.52
+        "screenX": 325,
+        "screenY": 445,
+        "scaleX": 0.47,
+        "scaleY": 0.47
       }
     }
   ]
