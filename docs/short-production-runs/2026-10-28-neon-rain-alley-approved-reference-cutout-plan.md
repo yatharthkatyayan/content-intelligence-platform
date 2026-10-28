@@ -1,3 +1,15 @@
+## 2026-10-28 21:36 IST — owner mandated inspection after EVERY single image generation
+
+The owner re-uploaded the identical 1672×941 RGBA neon alley master as `Neon Rain Alley with a Cat(3).png` (read-only SHA256 `97a9385f8349f7c8e1ee389aa6af3fd92264029e558ee0db232a5c788435584b`, alpha 255 everywhere), directed us to restart the sequential scene build, and **explicitly prohibited assuming that generated images are fit for 2.5D**.
+
+### Mandatory per-generation QA and explicit PASS/FAIL status
+
+For **each and every generated image** (including after edit/retry), inspect the actual returned PNG before calling it a completed sublayer. Check: (1) one standalone real asset, not poster/diagram/contact sheet; (2) spatial/palette/depth-family fit to approved master; (3) near-layer silhouette/linework fidelity versus flexible G5 distant art; (4) hidden art and complete silhouettes, no unnatural truncation; (5) true alpha channel and actual transparent pixels in all intended empty areas, verified by pixel-alpha sample/count rather than visible checker pattern; (6) the portal path is not covered by imagery that belongs to a different depth or opaque backplate, and World B will appear through a world-space portal mask in motion; (7) no duplicate bridge, aerial traffic or characters prepainted into G5 if those are separately animated layers; (8) consistent visual perspective and enough coverage for camera movement. **Record PASS/FAIL and reasons.** An attractive but invalid output is a failed concept attempt, not a registered asset. Do not write its SHA/path as `APPROVED`; regenerate/refine ONE asset only. Only move forward to sublayer 02 after the first asset passes QA and owner approves.
+
+**Current only sublayer: G5 far city, skyline/sky**. Owner permits changing far city details (not close cutouts) but requires **real empty/transparent portal region**: do not paint a checkerboard in the gate, and do not cover the genuine next-world aperture with an unmasked far sky plate. For isolated far skyline cards use true alpha around skyline. If producing a complete opaque sky source instead, explicitly mark that the existing code does not yet perform the per-frame aperture mask; opaque art alone cannot meet directly-visible-World-B requirement. Avoid combining near bridge, gate, flying car and other separately staged elements in G5 art.
+
+**No new render or asset is approved in this plan entry.** This entry authorizes a single image-generation attempt and post-generation inspected result only, not auto-approval.
+
 ## 2026-10-28 Latest owner depth-precision decision: flexible G5, exact near layers
 
 **Owner explicitly approves creative differences in distant backdrop layers.** We do NOT need to copy the original master scene pixel-for-pixel in the far skyline and distant architectural background. A new deep nighttime skyline may contain different tall towers, distant holograms, rooftops, haze, lights and unseen continuations if it still belongs to this neon city and gives us more usable 2.5D coverage. **This supersedes earlier G5 prompts demanding exact original skyline/hologram/hidden-building replication.**
