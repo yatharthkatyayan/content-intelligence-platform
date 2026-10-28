@@ -1,5 +1,5 @@
 {
-  "revision": "scene-ancient-runes-full-s05b-ground",
+  "revision": "scene-ancient-runes-full-s05c-ground",
   "canvas": [
     1672,
     941
@@ -72,7 +72,7 @@
       "z": 20,
       "pose": {
         "screenX": 0,
-        "screenY": 315,
+        "screenY": 185,
         "scaleX": 1,
         "scaleY": 1
       }
