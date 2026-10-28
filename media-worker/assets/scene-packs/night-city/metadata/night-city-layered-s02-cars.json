@@ -1,0 +1,45 @@
+{
+  "revision": "scene-night-city-layered-s02-cars",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "id": "distant-city-skyline",
+      "asset": "night-city/images/Rainy Neon Cyberpunk Skyline.png",
+      "sha256": "4cd71b1f602096b00e9cbddd188749daffe66f5755282d36ef82119506623c4e",
+      "z": 100,
+      "pose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      }
+    },
+    {
+      "id": "hovercar-top-left",
+      "asset": "night-city/images/Neon Cyberpunk Hovercar Cutout.png",
+      "sha256": "78741452304347c5984e57b4bd2c52b3d08f9e2c38ca48ae8703afb661c436cb",
+      "z": 82,
+      "pose": {
+        "screenX": 842,
+        "screenY": 80,
+        "scaleX": 0.05,
+        "scaleY": 0.042
+      }
+    },
+    {
+      "id": "hovercraft-top-right",
+      "asset": "night-city/images/Neon Cyberpunk Hovercraft Cutout.png",
+      "sha256": "bdb88ad4658afc386b6d13801a3f9a57758caa07a088ac323129e1cf7e34a943",
+      "z": 76,
+      "pose": {
+        "screenX": 1090,
+        "screenY": 62,
+        "scaleX": 0.085,
+        "scaleY": 0.069
+      }
+    }
+  ]
+}
