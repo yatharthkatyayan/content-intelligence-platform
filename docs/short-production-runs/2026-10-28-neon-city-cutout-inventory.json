@@ -68,7 +68,9 @@
         1672,
         941
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "FLEXIBLE_BACKGROUND_CREATIVE_REDESIGN_ALLOWED",
+      "qualityGate": "Distant world continuity/perspective/lighting, correct depth, no nearby duplicated elements and portal visibility; not exact original pixels."
     },
     {
       "id": "street_reflection_scenery",
@@ -81,7 +83,9 @@
         1672,
         941
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "FLEXIBLE_BACKGROUND_CREATIVE_REDESIGN_ALLOWED",
+      "qualityGate": "Distant world continuity/perspective/lighting, correct depth, no nearby duplicated elements and portal visibility; not exact original pixels."
     },
     {
       "id": "flying_car_far",
@@ -94,7 +98,9 @@
         1310,
         220
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "FLEXIBLE_BACKGROUND_CREATIVE_REDESIGN_ALLOWED",
+      "qualityGate": "Distant world continuity/perspective/lighting, correct depth, no nearby duplicated elements and portal visibility; not exact original pixels."
     },
     {
       "id": "transit_bridge",
@@ -107,7 +113,8 @@
         1320,
         590
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "STRICT_GATE_FRAME_CLEARANCE_AND_PORTAL_GEOMETRY"
     },
     {
       "id": "underpass_gate",
@@ -120,7 +127,8 @@
         1160,
         845
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "STRICT_GATE_FRAME_CLEARANCE_AND_PORTAL_GEOMETRY"
     },
     {
       "id": "far_pedestrian_umbrellas",
@@ -133,7 +141,8 @@
         1230,
         830
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "STRICT_GATE_FRAME_CLEARANCE_AND_PORTAL_GEOMETRY"
     },
     {
       "id": "right_neon_shop",
@@ -146,7 +155,8 @@
         1672,
         865
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "SOURCE_ALIGNED_MAJOR_NEAR_MID_STRUCTURES"
     },
     {
       "id": "left_ramen_stall",
@@ -159,7 +169,8 @@
         730,
         845
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "SOURCE_ALIGNED_MAJOR_NEAR_MID_STRUCTURES"
     },
     {
       "id": "steam_sprites",
@@ -172,7 +183,8 @@
         1330,
         825
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "SOURCE_ALIGNED_MAJOR_NEAR_MID_STRUCTURES"
     },
     {
       "id": "hanging_flags_lanterns",
@@ -185,7 +197,8 @@
         1350,
         420
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "SOURCE_ALIGNED_MAJOR_NEAR_MID_STRUCTURES"
     },
     {
       "id": "delivery_drone",
@@ -198,7 +211,8 @@
         1280,
         520
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "SOURCE_ALIGNED_MAJOR_NEAR_MID_STRUCTURES"
     },
     {
       "id": "host_4d_cyberpunk",
@@ -211,7 +225,8 @@
         966,
         864
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "STRICT_VISIBLE_SOURCE_SILHOUETTE_AND_CAMERA_ZERO_POSE"
     },
     {
       "id": "cat_cyberpunk",
@@ -224,7 +239,8 @@
         1000,
         868
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "STRICT_VISIBLE_SOURCE_SILHOUETTE_AND_CAMERA_ZERO_POSE"
     },
     {
       "id": "fore_right_utility",
@@ -237,7 +253,8 @@
         1672,
         941
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "STRICT_VISIBLE_SOURCE_SILHOUETTE_AND_CAMERA_ZERO_POSE"
     },
     {
       "id": "fore_left_bicycle",
@@ -250,7 +267,8 @@
         450,
         941
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED"
+      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "referenceFidelity": "STRICT_VISIBLE_SOURCE_SILHOUETTE_AND_CAMERA_ZERO_POSE"
     }
   ],
   "knownGeometryLimitations": [
@@ -286,5 +304,50 @@
       "no A sky/road occlusion or B leak",
       "near-plane stability"
     ]
+  },
+  "depthFidelityContract": {
+    "status": "OWNER_APPROVED_2026_10_28",
+    "policy": "EXACT_VISIBLE_NEAR_ASSETS_FLEXIBLE_FAR_SCENERY",
+    "reference": "approved Neon Rain Alley with a Cat(2).png same exact master SHA",
+    "byGroup": {
+      "G1": {
+        "visibleSilhouette": "STRICT_SOURCE_MATCH",
+        "position": "STRICT",
+        "hiddenDetails": "IMAGEGEN_RECONSTRUCT",
+        "creativity": "ONLY_UNSEEN_CONTINUATION"
+      },
+      "G2": {
+        "visibleSilhouette": "STRICT_SOURCE_MATCH",
+        "position": "STRICT_SCREEN_OVERLAP_GATE",
+        "hiddenDetails": "IMAGEGEN_RECONSTRUCT",
+        "creativity": "PRESERVE_OC_4D_AND_CAT_IDENTITIES"
+      },
+      "G3": {
+        "visibleSilhouette": "MATCH_MAJOR_FRAMES_SHOPS_SIGNS_NEAR_PROPS",
+        "position": "STRUCTURALLY_CONSISTENT",
+        "hiddenDetails": "IMAGEGEN_RECONSTRUCT",
+        "creativity": "UNSEEN_ARCHITECTURAL_CONTINUATION_AND_SPARSE_FX"
+      },
+      "G4": {
+        "visibleSilhouette": "STRICT_GATE_FRAME_AND_APERTURE_GEOMETRY",
+        "position": "STRICT_PORTAL_AND_CAMERA_CLEARANCE",
+        "hiddenDetails": "IMAGEGEN_RECONSTRUCT",
+        "creativity": "UNSEEN_SUPPORTS_AND_INTERIOR_DETAILS_ONLY"
+      },
+      "G5": {
+        "visibleSilhouette": "FLEXIBLE_NEW_FAR_SKYLINE_ALLOWED",
+        "position": "PERSPECTIVE_AND_HORIZON_COHERENT",
+        "hiddenDetails": "IMAGEGEN_DRAW_COMPLETE_WORLD",
+        "creativity": "DISTANT_TOWERS_SIGNAGE_LIGHTS_ROOFTOPS_HAZE_CAN_CHANGE"
+      }
+    },
+    "farLayerHardConstraints": [
+      "Do not duplicate near/intermediate bridge, vehicles, characters, props or foreground architecture in the far backdrop.",
+      "Keep distance scale, blue-violet cyan-magenta with amber accent palette, approximate vanishing perspective, style, atmospheric coherency and adequate far canvas coverage.",
+      "All far-source opaque pixels must be excluded from projected gate rays in the final portal-aware compositor; do not block World B.",
+      "Judge camera-zero composite by strict near/character/gate matching and visually coherent far art, not exact all-pixel reference equality."
+    ],
+    "artMethod": "IMAGE_GENERATION_OR_INPAINTING_ONLY_NO_CODE_CUTOUTS",
+    "generateOneSublayerAtATime": true
   }
 }
