@@ -1,5 +1,5 @@
 {
-  "revision": "scene-ancient-runes-full-s06b-boy",
+  "revision": "scene-ancient-runes-full-s07-cat",
   "canvas": [
     1672,
     941
@@ -87,6 +87,18 @@
         "screenY": 445,
         "scaleX": 0.47,
         "scaleY": 0.47
+      }
+    },
+    {
+      "id": "world-black-cat",
+      "asset": "ancient runes/Chibi Black Cat with Teal Charm.png",
+      "sha256": "63c1c417a9dc549228a721c7a03c3d5b9a76a767afe4b7d9263476e2742b8fb0",
+      "z": 11,
+      "pose": {
+        "screenX": 615,
+        "screenY": 650,
+        "scaleX": 0.26,
+        "scaleY": 0.26
       }
     }
   ]
