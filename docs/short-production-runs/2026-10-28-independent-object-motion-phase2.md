@@ -21,3 +21,12 @@ The Windows curated catalog `media.asset-library.catalog`, control #8073, listed
 
 ## Phase boundaries
 Phase 1 is complete technically and documented in `docs/short-production-runs/2026-10-28-generic-free-flight-camera-phase1.md`. Its final caveat: 2.5D art has bounded paint coverage; extreme oblique or look-behind motion may expose unpainted cards and near-plane clipping issues. Phase 2 must not silently hide those limitations. Phase 2 has not yet been deployed or validated when this plan was first written.
+
+## Engineering and deployment checkpoint
+
+- Source code committed: media-worker/app/multiplane_layer_motion.py (generic identity-locked layer tracks, 2..24Hz stepped pose clock, C1 offsets/rotation/scale, grounded BOTTOM_CENTER pivot, per-layer independent world-space quad transformation).
+- Integration in media-worker/app/multiplane_scene_config.py accepts optional flight.layerAnimations ONLY with generic camera keyframes, sorts dynamic original world quads by actual animated Z while retaining source alpha, returns explicit animated status and V2 manifest; old V1 camera-only output and APIs retain exact original behavior when no tracks are supplied.
+- Focused tests: media-worker/tests/test_multiplane_layer_motion.py; static opening pixel identity, motion actually changes frame independently of camera movement, pivot stays grounded, invalid data fails closed, optional FFmpeg H264 immutable receipt test.
+- Real Windows fixture prepared: media-worker/assets/scene-packs/pastoral-forest/approach-b-v2/metadata/forest-generic-independent-pine-sway-b1.json. Replays verified A2 eight-layer forest (far_hills generic id), original six camera keyframes and adds six-pose-per-second original pine sway for 8s (one registered tree, source and SHA unchanged).
+- Capability docs updated docs/PLATFORM_CAPABILITIES.md with exact data contract and staged status.
+- Guarded updater request [#8074](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8074) accepted HTTP202 UPDATE_REQUESTED. This is NOT evidence of deployed source, passed actual Python tests or animated Windows MP4. Wait for deployed SHA and worker health, then submit one immutable Windows B1 render, inspect/verify. No maple leaf art has been generated/installed yet.
