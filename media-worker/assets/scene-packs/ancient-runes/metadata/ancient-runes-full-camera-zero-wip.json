@@ -1,5 +1,5 @@
 {
-  "revision": "scene-ancient-runes-full-s07-cat",
+  "revision": "scene-ancient-runes-full-s08-left-stele",
   "canvas": [
     1672,
     941
@@ -95,10 +95,22 @@
       "sha256": "63c1c417a9dc549228a721c7a03c3d5b9a76a767afe4b7d9263476e2742b8fb0",
       "z": 11,
       "pose": {
-        "screenX": 615,
+        "screenX": 675,
         "screenY": 650,
         "scaleX": 0.26,
         "scaleY": 0.26
+      }
+    },
+    {
+      "id": "giant-left-rune-stele",
+      "asset": "ancient runes/Glowing Runes on a Stone Monolith.png",
+      "sha256": "6b3e72440f9c6a6cea89a95e5f41e20b9388e59905247dcb0fa52b34631e76d6",
+      "z": 7,
+      "pose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
       }
     }
   ]
