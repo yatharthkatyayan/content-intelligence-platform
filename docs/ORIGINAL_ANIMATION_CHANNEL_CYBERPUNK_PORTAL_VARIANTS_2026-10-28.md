@@ -40,13 +40,13 @@ These are four distinct scenes based on the user's previous four generated cyber
 - **Handoff:** enter underpass, momentarily screen mostly dark bridge underside, hidden cut into next world's matching cave arch/ruin gate (good candidate Ancient Runes).
 - **Risk:** wet reflection graphic need not be true ray-traced; keep reflections drawn and grounded. Need complete open alley behind signs.
 
-### CP-B — Layered Night Market / Lantern Gate
-- **Art direction:** rough colored-pencil/crayon handmade food stalls and narrow red/coral lantern chains; hot orange signs contrasting teal/purple city blocks. More lively and warmly humorous than A. Native masked cat noodle seller + small robot customers.
-- **Entry:** across busy market walkway; central perspective corridor through stalls, hanging lanterns in foreground; the 4D host watches from a side platform but does not occupy the exit.
-- **Mid-scene flypast:** weaving between **central hanging paper lanterns**, crossing a neon sign plane and over puddle/bridge rail with truly differentiated Z and independently animated swinging lanterns. The camera is attracted by the next arch deep in scene.
-- **Exit gate:** central **polygonal street-market ceremonial arch** made from metal and hanging sign panels. Its true alpha-open throat lets a narrow beam/visible silhouette of next world's sky appear.
-- **Handoff:** the arch grows, a large backlit sign/dark awning briefly covers view, match-shape to an Ancient Runes or floating-island bridge gateway.
-- **Risk:** don't overcrowd middle with people/lanterns and block navigation; do not attempt moving crowd rig without need.
+### CP-B — Elevated Neon Train Station / Circular Transit Aperture
+- **Art direction:** indie animator's hand-inked blue/purple station platforms, scribbled magenta-cyan neon signs, a few orange signal lights. Mid-level city structures and trains at substantially different Z planes, rough light blocks rather than detailed glossy reflections.
+- **Entry:** 4D host (cream oversized sweater, red scarf, sleepy eyes) by a near station platform. A futuristic maglev train and overhead supports lead the eye toward **a circular transit ring** placed in middle distance, not against a frame edge.
+- **Mid-scene flypast:** camera follows platform, sidesteps between near sign/rail and train, passes a single slow train silhouette and airborne stylized ticket cards, then curves toward the ring. Native side characters: robot platform attendant and a cloaked commuter.
+- **Exit:** illuminated round transit hub aperture physically open between successive registered frame/ring cutouts; a tiny view of the next-world entry appears inside the bright center. Approach until exit takes most of frame.
+- **Handoff:** match the circular frame to a rune gate, space lock or cavern moon-shaped arch in next world, with a hidden cut on the frame rim or in bright center.
+- **Risk:** close rail/trains must not intersect view frustum or collapse into huge planar strips. Provide complete background city behind cars and station cards.
 
 ### CP-C — Rooftop Megacity / Billboard Window
 - **Art direction:** rough flat-gouache/marker inks, cool cobalt and luminous lavender high-rise silhouettes, giant asymmetrical billboards, sparse scribble light strips and fragmented city platforms; strong high-altitude scale, not glossy anime skyline.
@@ -56,13 +56,13 @@ These are four distinct scenes based on the user's previous four generated cyber
 - **Handoff:** aperture takes over viewport, use a shape-matched ruin gate or starship hangar frame; avoid flying behind source skyscraper card revealing unpainted back.
 - **Risk:** high perspective/lateral travel exposes edges of flat 2.5D cards: need unusually complete layered buildings and painted city beyond frame.
 
-### CP-D — Underground Transit Bazaar / Runic Tunnel
-- **Art direction:** messy charcoal/pencil underdrawing with limited violet, hot coral, amber and cyan neons; dense but legible subway catwalks/stacked small shops. Tiny box-headed station attendant and a relaxed 4D host perched near a rail.
-- **Entry:** diagonal/cross-section view into broad underground market station with an unmistakable **deep glowing central tunnel mouth**; near railings, food stalls, overhead electrical signs, footbridge at mid-depth.
-- **Mid-scene flypast:** camera dives slightly toward track-level, passes stationary train and central close lantern/sign/bridge supports, aims at circular rail tunnel. Foreground props move out of view naturally.
-- **Exit gate:** concentric oval rail tunnel rings with true open center in alpha; darkness takes most of frame in the last section, so world switch can be perfectly covered.
-- **Handoff:** the station tunnel darkens, then match concentric arch to next world Ancient Runes corridor or reverse reveal into Shadow Realm.
-- **Risk:** tunnel interior cannot be a single opaque card; author successive arch rings, tunnel wall cards and genuinely open interior / controlled occlusion if camera moves deeply inside.
+### CP-D — Neon Night Market / Subterranean Train Tunnel
+- **Art direction:** deliberately economical hand-drawn market, colorful orange lanterns and rough violet/blue facades; strong red glowing ring in the distant tunnel entrance. Native characters: a little box-faced ramen robot and sleepy black cat, plus small 4D cameo on a stall balcony.
+- **Entry:** eye-height or very slightly elevated view down a crowded neon food-market aisle; foreground lanterns, hand-painted signs, one obvious distant **dark circular railway tunnel** framed behind the food stalls.
+- **Mid-scene flypast:** camera passes between central hanging lanterns, slight XY dip under awning, follows sketched track/market road past stall robot and single suspended railway sign, with strong Z parallax and legible central corridor. Crowd motion optional, not required to build drone proof.
+- **Exit:** stacked tunnel-rim alpha cards with central open negative space; successive nearer rings occupy the frame while the interior darkens, providing natural concealment. Tunnel itself cannot be an opaque black card placed across the opening.
+- **Handoff:** tunnel darkness covered cut to an ancient rune corridor or Shadow Realm throat, with camera speed/direction maintained across the join.
+- **Risk:** too many signs can clutter aperture or hide road; design central navigable path at initial illustration stage.
 
 ## What visual presentation is needed NOW
 
