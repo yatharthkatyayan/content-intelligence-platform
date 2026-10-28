@@ -68,3 +68,19 @@ def test_ancient_runes_pages_are_source_preserving_and_path_scoped(tmp_path: Pat
         with pytest.raises(ValueError):
             inspect_ancient_runes_page(tmp_path, bad)
 
+
+
+def test_ancient_rune_folder_and_alpha(tmp_path: Path):
+    from app.night_city_asset_audit import inspect_ancient_runes_page
+    assert inspect_ancient_runes_page(tmp_path, 0)["status"] == "ANCIENT_RUNES_FOLDER_NOT_FOUND"
+    folder = tmp_path / "images" / "Ancient_Rune"
+    folder.mkdir(parents=True)
+    source = folder / "rune.png"
+    Image.new("RGBA", (80, 60), (0, 0, 0, 0)).save(source)
+    before = source.read_bytes()
+    result = inspect_ancient_runes_page(tmp_path, 0)
+    assert result["status"] == "OK"
+    assert result["totalFiles"] == 1
+    assert result["files"][0]["fractionTransparent"] == 1.0
+    assert source.read_bytes() == before
+
