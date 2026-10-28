@@ -39,4 +39,8 @@
 
 | S07 | Illuminated empty gateway only | 36 | screen (734,488), scale (0.249,0.408) | `1b2fed82b2e19ac444dd376826ed40559e775be86e0d8092d10c1455076ab63e` | **VISUALLY_ACCEPTABLE_PROVISIONAL** — #8144 actual visual; gateway at correct center passage x~785–1090, top~495 bottom~860, open see-through interior |
 
+| S08 | Empty elevated bridge only | 34 | screen (655,302), scale (0.355,0.42) | `c0168eaa3d0ffc846c3da5618e169517dd55e4a80bbc2eaff45424a468a4b851` | **VISUALLY_ACCEPTABLE_PROVISIONAL** — #8146 visual confirms sky bridge spans x~700–1370, covers gateway top, no bridge people |
+
+**Hold:** Existing left ramen stall contains a baked-in figure. No customer-bearing scenery art placed during scenery-only phase; preserve the asset for later review or replace through image generation if authorized.
+
 **Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
