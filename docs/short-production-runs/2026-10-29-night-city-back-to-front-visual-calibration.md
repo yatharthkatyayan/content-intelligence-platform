@@ -48,4 +48,6 @@
 
 | S10 | ONE suspended red cat banner string | 20 | (620,138), scale (0.35,0.34) | `89007c84f42560afe4264d3305651fba4b253c6d5487177c7a1115929f82f829` | **VISUALLY_ACCEPTABLE_PROVISIONAL** — #8152 JPEG: cat flag near original x~710–950, two trailing flags, correct bridge overlap |
 
+| S11 | ONE foreground wire network | 14 | screen (160,-55), scale (0.82,0.40) | `a9f2b21f26c7401bfa16d2cf462324c7904114a78167fc639e83cf86adf9aede` | **VISUALLY_ACCEPTABLE_PROVISIONAL** — #8154 visual, overhead cable strands cross top of scene, not the main passage |
+
 **Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
