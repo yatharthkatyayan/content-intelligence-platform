@@ -47,3 +47,24 @@ def test_pagination_and_case_insensitive_folder(tmp_path: Path):
     assert len(first["files"]) == 6
     assert len(second["files"]) == 2
     assert first["files"][0]["fractionOpaque"] == 1.0
+
+
+def test_ancient_runes_pages_are_source_preserving_and_path_scoped(tmp_path: Path):
+    from app.night_city_asset_audit import inspect_ancient_runes_page
+    assert inspect_ancient_runes_page(tmp_path, 0)["status"] == "ANCIENT_RUNES_FOLDER_NOT_FOUND"
+    folder = tmp_path / "images" / "Ancient_Rune"
+    folder.mkdir(parents=True)
+    source = folder / "ruin-cutout.png"
+    Image.new("RGBA", (80, 60), (0, 0, 0, 0)).save(source)
+    before = source.read_bytes()
+    result = inspect_ancient_runes_page(tmp_path, 0)
+    assert result["status"] == "OK"
+    assert result["totalFiles"] == 1
+    assert result["files"][0]["fractionTransparent"] == 1
+    assert result["files"][0]["filename"] == "ruin-cutout.png"
+    assert source.read_bytes() == before
+    for bad in (-1, 20, "0"):
+        import pytest
+        with pytest.raises(ValueError):
+            inspect_ancient_runes_page(tmp_path, bad)
+
