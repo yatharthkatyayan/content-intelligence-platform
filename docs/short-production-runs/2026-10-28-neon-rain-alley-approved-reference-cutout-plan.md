@@ -1,3 +1,38 @@
+## 2026-10-28 LATEST OWNER CLARIFICATION — COMPLETE SUBLAYERS AND THROUGH-ALL-LAYERS PORTAL
+
+The owner explicitly requested **NO further image generation in this discussion** and asked for the number of sublayers and an exact explanation of making the exit transparent THROUGH all the city depth planes so the NEXT WORLD is DIRECTLY VISIBLE beyond the exit. Their objection is against merely extracting visible cutouts without restoring hidden pieces, or stacking full opaque planes that block the next world. The recently generated source-board images were NOT accepted as usable artwork.
+
+### Decision: FIVE main World-A depth families, approximately 12–15 individual complete assets, World-B separate
+
+Re-use current inventory `docs/short-production-runs/2026-10-28-neon-city-cutout-inventory.json` instead of adding excess scenic planes:
+- **G1 near frame (z~5–8):** bike / pole and right utility fixture; image-generated missing backs and full silhouettes; each PNG transparent outside the actual object.
+- **G2 characters (z~9–12):** 4D sleepy host and cat SEPARATELY, each source-complete transparent PNG. In first shot they screen-occlude part of the tight gate; parallax reveals it later.
+- **G3 mid-alley (z~16–26):** left and right alley facades, selected overhead lantern/sign rig, courier drone/steam; only meaningful distinct planes and complete hidden shop walls/structure, while all natural gaps show through.
+- **G4 bridge and exit (z~31–40):** complete independent transit bridge and narrow underpass structural gate, alpha-open at the true tunnel throat; optional deep pedestrians outside navigable aperture. No colored checkerboard baked in the source.
+- **G5 far city (z~55–90):** skyline, sky and any visible wet street/road landscape **fully reconstructed behind the nearer occluders**. Unlike the earlier suggestion to use a permanently fully opaque backplate across the entire canvas, the G5 plate must be **portal-aware** and NOT draw opaque cyberpunk pixels into the exit view rays. Ground may require its own plane/geometric treatment but is not a sixth wall across the gateway.
+- **World B beyond the throat** is a separate complete registered next-world scene, logically farther/deeper and visible from World A's opening. It is NOT counted in five groups.
+
+**IMPORTANT correction to previous plan:** The line under `OWNER WORKFLOW OVERRIDE` saying "opaque background is correct for this farthest layer" is **NOT valid for a direct visible-through-portal transition** when used as an unmodified full-frame overlay. A complete sky painting may be internally opaque as artwork OUTSIDE the gate, but the final composited World-A sky/ground must be cut away by the projected gateway aperture for every applicable view. Every asset behind earlier visible objects gets source-complete underpainting, but don't add a painted wall into the route that must remain open.
+
+### Portal pixel, geometry and compositing invariant
+
+Treat an opening as **a real world-space aperture bounded by architecture, not one screen-space hole copied to every PNG**. Individual cutout cards carry genuine per-object alpha wherever no object exists; no background/checkerboard rectangle is attached to a lantern, host, bridge, wall or gate. **Do not mechanically cut the same x/y rectangle from every layer**; because each object has a DIFFERENT Z, identical 2D alpha holes will misalign during a lateral camera movement.
+
+For each camera frame:
+1. Compute/projection of the TRUE tunnel aperture at the registered G4 gate depth from the actual camera pose, preserving its shape as it grows during approach. Use the aperture to determine which camera rays are clear and can display World B; exclude any rays blocked by 3D gate frame, solid supports or other nearer actual alpha objects.
+2. Render World B behind it at its own meaningful depths, visible ONLY through the current projected opening, not leaking around the portal to other alley areas.
+3. Render/composite World A's rebuilt G5 skyline/sky/street OUTSIDE the gate mask; where the gate is open, World B must appear instead of the otherwise-opaque G5 backing. Render G4..G1 source-complete cutouts in their physical depth order, allowing the host/cat and mid props to naturally obscure the gate at camera zero and reveal it with lateral camera parallax.
+4. Maintain this at ALL frames, not just starting camera. At final approach, the portal occupies nearly all viewport; cut/handoff into B world when frame is sufficiently dominated by the gateway. For truly continuous no-cut entry, the new generic cross-scene composite/portal handling still must be engineered and tested: current `media-worker/app/multiplane_scene_config.py` supports a SINGLE scene with `background` required to be opaque if provided, composites fixed quads and finally converts the image to `RGB`, so merely authoring a transparent G4 gate source PNG is NOT sufficient to show World B. Do NOT claim that multi-world cutout transition is implemented already. A covered-cut alternative is possible but does not show the next world *directly* through the opening from the first view.
+5. Validate in at least camera-zero, side-shift reveal, near-aperture, and close/entry poses: no opaque A skyline/ground sealing the tunnel, no floating gaps or world-B leakage outside aperture, no hard-edge near-plane card popping, original initial composition preserved within intended user-approved adjustments.
+
+### Exactly what an independent complete sublayer means
+
+Each generated standalone cutout has FULL coherent parts, including behind occlusion: the entire lantern and unseen back/cable attachment, whole alley facade behind host, the cat's tail and feet, the vehicle underside, both bridge supports extending to proper architecture, etc. Their pixels must be **artistically created/inpainted**, not recovered by cropping the flattened master; all irrelevant surroundings genuinely transparent when inspected. The backmost G5 city painting likewise completes scenery missing behind all closer cutouts, but its visible output is cropped/portal-stencilled at camera-specific exit rays. Source frame must still visually align when recomposed from camera zero. Preserve art and no fake checkerboard painted "transparency."
+
+### Execution boundary
+
+No images or MP4 requested/generated for this clarification. Next step only after user agrees: generate/check ONE individual complete source asset at a time; separately solve/validate portal compositor in code when building the two-world shot, then render on owner Windows media worker. Existing forest free-flight and independent motion code are already verified; DO NOT reimplement.
+
 # Cyberpunk neon rain alley — selected master reference and AI-generated cutout reconstruction (2026-10-28)
 
 ## User approval and source truth
