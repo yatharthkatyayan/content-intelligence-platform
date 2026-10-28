@@ -19,6 +19,7 @@ from PIL import Image
 
 from . import forest_approach_b_camera_v1 as projector
 from .forest_v2_reference_alignment import _immutable
+from .multiplane_free_flight import validate_drone_keyframes, drone_pose_at, camera_path_manifest
 
 VERSION = "CONFIGURABLE_MULTIPLANE_PNG_SVG_V1"
 SCENES = Path("images/scene-renders/configurable-multiplane-v1")
@@ -310,8 +311,10 @@ def _flight_request(request):
     if not isinstance(flight_id, str) or not FLIGHT_RE.fullmatch(flight_id):
         raise ValueError("Invalid immutable flight ID")
     flight=request["flight"]
-    if not isinstance(flight,dict) or set(flight)!={"durationSeconds","fps","outputSize","startCameraXYZ","endCameraXYZ"}:
-        raise ValueError("Flight expects durationSeconds, fps, outputSize and camera XYZ endpoints")
+    legacy_keys={"durationSeconds","fps","outputSize","startCameraXYZ","endCameraXYZ"}
+    drone_keys={"durationSeconds","fps","outputSize","keyframes"}
+    if not isinstance(flight,dict) or set(flight) not in (legacy_keys,drone_keys):
+        raise ValueError("Flight requires durationSeconds/fps/outputSize plus legacy endpoints OR generic keyframes")
     duration = _number(flight["durationSeconds"],"durationSeconds",2,18)
     fps = flight["fps"]
     if type(fps) is not int or not 8<=fps<=24:
@@ -323,6 +326,12 @@ def _flight_request(request):
         raise ValueError("Only H264-safe even-sized <=720p previews allowed")
     if round(duration*fps)>288:
         raise ValueError("Max 288 video frames per preview")
+    if "keyframes" in flight:
+        # Fully authored ANY-direction camera route. No forest-specific Z38,
+        # no mandatory forward Z, no forced camera-0 start or XY corridor.
+        keys=validate_drone_keyframes(flight["keyframes"],duration)
+        start,end=list(keys[0].values[:3]),list(keys[-1].values[:3])
+        return flight_id,flight,duration,fps,tuple(size),start,end
     endpoints=[]
     for key in ("startCameraXYZ","endCameraXYZ"):
         xyz=flight[key]
@@ -373,8 +382,13 @@ def render_camera_flight(root: Path, request: dict):
     canvas=prepared[1]
     if abs(canvas[0]/canvas[1]-out_size[0]/out_size[1])>0.007:
         raise ValueError("Output aspect ratio must match existing scene canvas")
+    drone_mode="keyframes" in settings
+    drone_keys=(validate_drone_keyframes(settings["keyframes"],duration)
+                if drone_mode else None)
     ids={x[0].id:x[0].z for x in prepared[4]}
-    if ids.get("mountains") != 38:
+    # Old approved V1 flight remains exact; generic timed flight has no
+    # "mountains" name/depth constraint and can translate in any direction.
+    if not drone_mode and ids.get("mountains") != 38:
         raise ValueError("Mountain target Z38 must be present; never substitute backdrop")
     out=_flight_root(root,flight_id)
     video=out/"camera-flight.mp4"
@@ -395,7 +409,14 @@ def render_camera_flight(root: Path, request: dict):
         proc=_subprocess.Popen(cmd,stdin=_subprocess.PIPE,stderr=_subprocess.PIPE)
         try:
             for i in range(frames):
-                cam=_camera_flight_at(i,frames,start,end)
+                if drone_mode:
+                    # Sampling normalized to the authored duration includes the
+                    # exact final endpoint in the last encoded frame.
+                    state=drone_pose_at(drone_keys,duration*i/(frames-1))
+                    cam=projector.Camera(state.x,state.y,state.z,
+                                         state.yaw,state.pitch_down,state.roll)
+                else:
+                    cam=_camera_flight_at(i,frames,start,end)
                 image=_flight_frame(prepared,cam,out_size)
                 if i in indices:
                     raw=io.BytesIO()
@@ -433,19 +454,22 @@ def render_camera_flight(root: Path, request: dict):
             _immutable(preview_root/name,jpg)
             preview_info.append({"index":i,"timeSeconds":round(i/fps,4),
                 "cameraXYZ":[cam.x,cam.y,cam.z],
+                "cameraRotationDegrees":[cam.yaw,cam.pitch_down,cam.roll],
                 "file":name,"sha256":_sha(jpg)})
         digest=_sha(staged.read_bytes())
         record={"schema":FLIGHT_SCHEMA,"flightId":flight_id,
             "sceneRevision":scene_revision,"scene":request["scene"],
             "sceneOriginalLayerHashes":[{"id":p.id,"sha256":m["sha256"],"z":p.z} for p,m,_ in prepared[4]],
             "cameraOnly":True,"allWorldPlanesFixed":True,
-            "cameraPath":{"start":start,"end":end,"easing":"smoothstep"},
+            "cameraPath":(camera_path_manifest(drone_keys) if drone_mode
+                          else {"start":start,"end":end,"easing":"smoothstep"}),
             "durationSeconds":frames/fps,"fps":fps,"frames":frames,
             "outputSize":list(out_size),"videoSHA256":digest,
             "relativePath":str((FLIGHTS/flight_id/"camera-flight.mp4")).replace("\\","/"),
             "previewRelativeFolder":str(FLIGHT_FRAMES/flight_id).replace("\\","/"),
             "sampledFrames":preview_info,
-            "mountainPlaneZ":38,"endBehindMountain":end[2]>38,
+            "mountainPlaneZ":(None if drone_mode else 38),
+            "endBehindMountain":(False if drone_mode else end[2]>38),
             "originalCutoutsUnmodified":True,"ownerApproval":False}
         _immutable(out/"flight-manifest.json",_json(record))
         _os.replace(staged,video)
@@ -454,7 +478,9 @@ def render_camera_flight(root: Path, request: dict):
             "durationSeconds":frames/fps,"fps":fps,"frames":frames,
             "width":out_size[0],"height":out_size[1],
             "cameraStartXYZ":start,"cameraEndXYZ":end,
-            "mountainZ":38,"endBehindMountain":True,
+            "mountainZ":(None if drone_mode else 38),
+            "endBehindMountain":(False if drone_mode else True),
+            "cameraPath":record["cameraPath"],
             "sampledFrames":preview_info,
             "noNewArt":True,"cameraOnly":True,"ownerApproval":False}
 
