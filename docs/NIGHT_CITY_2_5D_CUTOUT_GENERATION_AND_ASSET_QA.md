@@ -1,3 +1,5 @@
+> **2026-10-29 initial scene assembled:** Actual 24-layer source-hash-pinned static camera-zero Windows PNG at `images/scene-renders/configurable-multiplane-v1/scene-night-city-camera-zero-v3/opening.png`. [Complete visual/depth/QA ledger](short-production-runs/2026-10-29-night-city-camera-zero-assembly.md). Original sources preserved. Full horizontal road geometry and world-transition masking still pending; do not claim a finished 2.5D video.
+
 # Night City: verified one-cutout-at-a-time 2.5D generation and asset acceptance workflow
 
 **Status:** Active owner-approved workflow; Windows READ-ONLY folder inspection COMPLETE on 2026-10-29 (33 images: 31 generated art, 2 original/reference copies). All 28 prompt roles have a visual candidate, but art is provisional until camera-zero composite and key openings/geometry are verified. See [actual file-by-file visual/alpha audit](short-production-runs/2026-10-29-night-city-existing-assets-visual-audit.md). Do not confuse a successful asset inventory with owner approval.
