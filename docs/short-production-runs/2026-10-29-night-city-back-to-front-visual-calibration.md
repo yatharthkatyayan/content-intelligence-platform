@@ -21,5 +21,6 @@
 | Step | Single item added | Z | Screen alignment | Windows PNG SHA | Visual QA / remaining mismatch |
 |---|---|---:|---|---|---|
 | S00 | Far skyline ONLY | 100 | (screen 0,0; 1×1), original 1672×941 | `f703990109b53bbd7dba593b056d6836f45ceeb7fbd4af353678b2cacc9def11` | **PROVISIONAL_HIDDEN_BY_NEARER_LAYER** — inspected actual Windows #8126: blue girl billboard and rainy night colors coherent; city denser than original but near G3/G4 facades will cover, not worth repaint now |
+| S01 | ONE far upper-center hovercar | 82 | screen (842,80), scale (0.05,0.042) | `980fa79e0c7d15bed4f8e52780430154c2e28e213203978d8298eb2347ec9754` | **VISUALLY_ACCEPTABLE_PROVISIONAL** — #8128 JPEG visual inspected, single small pink-lit car near source upper-center, no other layer moved |
 
 **Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
