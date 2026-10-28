@@ -16,6 +16,10 @@
 
 **Historical renderer:** `media.multiplane-scene.render` accepts a 1..48 layer array and optional opaque background; each source requires actual Windows-library path and SHA256; each render writes immutable `opening.png` and world JSON. `media.multiplane-scene.inspect` returns decoded JPEG and poses. `media.multiplane-scene.verify` replays pixel hash. Existing V3 is rejected based on appearance even though #8124 replay verified.
 
+## Owner hold: scenery only before any people
+
+**Owner interruption:** Finish ALL scenery and show the inspected scenery-only opening PNG before adding people. No human/cat sprites, bridge pedestrians, underpass/umbrella crowds, or any image asset that visibly contains a baked-in human figure during this pass. Use only subject-free architecture, gateway, bridge, road, flags, wires, signs/lanterns, drone, flying cars, steam and foreground furniture. If the left ramen-stall group includes a baked-in customer, defer it and find a human-free facade candidate; do not crop/erase the customer with code. Reuse parent shop assets only where genuinely no human image is visible. Place and inspect one physical cutout per rendered revision, far Z to near Z; a layer is not accepted based only on PNG generation or hash. After scenery is done, PRESENT the actual camera-zero scenery output and stop before any people are placed. The owner will authorize the people phase separately.
+
 ## Single-layer QA ledger
 
 | Step | Single item added | Z | Screen alignment | Windows PNG SHA | Visual QA / remaining mismatch |
