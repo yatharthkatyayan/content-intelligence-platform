@@ -1,5 +1,5 @@
 {
-  "revision": "scene-ancient-runes-full-s08-left-stele",
+  "revision": "scene-ancient-runes-full-s09-right-arch",
   "canvas": [
     1672,
     941
@@ -106,6 +106,18 @@
       "asset": "ancient runes/Glowing Runes on a Stone Monolith.png",
       "sha256": "6b3e72440f9c6a6cea89a95e5f41e20b9388e59905247dcb0fa52b34631e76d6",
       "z": 7,
+      "pose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 0.78,
+        "scaleY": 1
+      }
+    },
+    {
+      "id": "right-broken-arch-banner",
+      "asset": "ancient runes/Ruined Arch with Tattered Red Banner.png",
+      "sha256": "498313c4339d2c2807b96ad946d24cbebe61fbaa24b14b2188c2e9841d0ddd08",
+      "z": 6,
       "pose": {
         "screenX": 0,
         "screenY": 0,
