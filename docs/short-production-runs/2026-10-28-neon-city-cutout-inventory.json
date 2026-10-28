@@ -287,7 +287,7 @@
     "result": "Composite labeled cutout concept boards only; NOT true stand-alone alpha PNGs; do not pretend valid asset pack",
     "productionReadyAssets": 0
   },
-  "nextGate": "Do NOT generate more G5 automatically. Keep two prior valid-alpha images provisional; plan overlays G4..G1 and camera path, generate next necessary complete cutout one at time, then test assembled camera-zero and selected flypast poses on owner Windows before deciding G5 corrections. Portal-aware world-B compositing pending.",
+  "nextGate": "NEXT GENERATION AFTER THIS PLAN: underpass_gate G4 as ONE standalone image-created transparent-source complete framed arch, real empty center, then review by user. G5 remains provisional; no other images or videos created by planning.",
   "portalTransparencyContract": {
     "status": "PLANNED_NOT_IMPLEMENTED",
     "method": "PROJECTED_WORLD_SPACE_APERTURE_MASK_PER_CAMERA_FRAME",
@@ -404,5 +404,194 @@
       "reviewStatus": "PROVISIONAL_COMPOSITABLE_REQUIRES_RUNTIME_PORTAL_STENCIL_QA",
       "note": "Alpha at lower center opaque but source pixel opacity is not itself disqualifying; actual projected G4 gate mask should exclude it before showing World B."
     }
-  ]
+  ],
+  "approvedMasterRefresh": {
+    "mostRecentUpload": "Neon Rain Alley with a Cat(4).png",
+    "sourceSHA256": "97a9385f8349f7c8e1ee389aa6af3fd92264029e558ee0db232a5c788435584b",
+    "sourceSize": [
+      1672,
+      941
+    ],
+    "sameArtworkAsAllEarlierUploads": true,
+    "originalAlphaExtrema": [
+      255,
+      255
+    ],
+    "cameraZeroArtStatus": "APPROVED_REFERENCE_ONLY_NO_EXTRACTED_ASSETS"
+  },
+  "cameraZeroLayoutPlan": {
+    "coordinateSpace": "1672x941 screen pixel estimates, NOT final tested world registration",
+    "focalGroups": [
+      {
+        "name": "host",
+        "id": "host_4d_cyberpunk",
+        "bbox": [
+          789,
+          475,
+          966,
+          864
+        ],
+        "mustOcclude": "underpass_gate"
+      },
+      {
+        "name": "cat",
+        "id": "cat_cyberpunk",
+        "bbox": [
+          915,
+          737,
+          1000,
+          868
+        ],
+        "mustOcclude": "underpass_gate"
+      },
+      {
+        "name": "underpass_throat_frame",
+        "id": "underpass_gate",
+        "bbox": [
+          763,
+          505,
+          1160,
+          845
+        ],
+        "requires": "TRUE_ALPHA_CLEAR_CENTRAL_THROAT"
+      },
+      {
+        "name": "bridge",
+        "id": "transit_bridge",
+        "bbox": [
+          630,
+          305,
+          1320,
+          590
+        ],
+        "requires": "SOURCE_CLOSE_ALIGNED_OVERGATE_FRAME"
+      },
+      {
+        "name": "left_ramen_shop",
+        "id": "left_ramen_stall",
+        "bbox": [
+          0,
+          75,
+          730,
+          845
+        ],
+        "requires": "COMPLETE_GENERATED_HIDDEN_SHOP_ART"
+      },
+      {
+        "name": "right_neon_shop",
+        "id": "right_neon_shop",
+        "bbox": [
+          1170,
+          60,
+          1672,
+          865
+        ],
+        "requires": "COMPLETE_GENERATED_HIDDEN_FACADE"
+      },
+      {
+        "name": "cat_banner_and_lantern",
+        "id": "hanging_flags_lanterns",
+        "bbox": [
+          342,
+          135,
+          1350,
+          420
+        ],
+        "requires": "REAL_ALPHA_BETWEEN_FLAGS_AND_CORDS"
+      },
+      {
+        "name": "courier",
+        "id": "delivery_drone",
+        "bbox": [
+          1100,
+          391,
+          1280,
+          520
+        ],
+        "requires": "INDEPENDENT_MOTION_ONLY_IF_EDIT_REQUIRES"
+      },
+      {
+        "name": "near_left_bicycle",
+        "id": "fore_left_bicycle",
+        "bbox": [
+          0,
+          385,
+          450,
+          941
+        ],
+        "requires": "FULL_WHEEL_ALPHA_APERTURES"
+      }
+    ],
+    "depthOcclusion": "G1 closer than G2, G2 closer than G3, G3 closer than G4, G4 closer than G5, per actual visible overlap; actual object Z may differ",
+    "targetThroatPixelCenter": [
+      962,
+      707
+    ],
+    "targetPixelCenterStatus": "PROVISIONAL_APPROX_VISUAL_ESTIMATE_NOT_FLIGHT_CLEARED"
+  },
+  "selectedLayerOrderFarToNear": [
+    "city_sky_backplate",
+    "street_reflection_scenery",
+    "flying_car_far",
+    "transit_bridge",
+    "underpass_gate",
+    "far_pedestrian_umbrellas",
+    "right_neon_shop",
+    "left_ramen_stall",
+    "steam_sprites",
+    "hanging_flags_lanterns",
+    "delivery_drone",
+    "host_4d_cyberpunk",
+    "cat_cyberpunk",
+    "fore_right_utility",
+    "fore_left_bicycle"
+  ],
+  "buildOptimization": {
+    "essentialNextLayer": "underpass_gate",
+    "nextAction": "GENERATE_ONE_SOURCE_COMPLETE_G4_GATE_WITH_TRUE_ALPHA_THROAT_THEN_IMAGE_ALPHA_VISUAL_QA",
+    "optionalMayRemainBakedOrOmitted": [
+      "street_reflection_scenery",
+      "flying_car_far",
+      "far_pedestrian_umbrellas",
+      "steam_sprites"
+    ],
+    "skylineSource": "REUSE_PREVIOUS_G5_CANDIDATE_A_OR_B_AS_PROVISIONAL_COMPOSITABLE_UNTIL_OVERLAY_QA",
+    "construction": "far-to-near where practical, but prioritize gate and side facades to cover provisional G5 then OC/cat to lock opening",
+    "test": "compare only visible frame-zero silhouettes/major nearby structures and meaningful representative path exposures",
+    "doNotRegenerateFor": "hidden G5 cars, bridge, extra distant buildings that nearer real-alpha planes conceal",
+    "noVideoOrImageCreatedByThisDocument": true
+  },
+  "plannedCameraStory": [
+    {
+      "id": "C0",
+      "name": "initial_hold",
+      "constraint": "host/cat visually obscure tight gate; distant route not obviously clear; camera near original (0,0,0)",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "C1",
+      "name": "rightward_lateral_reveal",
+      "constraint": "move camera laterally screen-right and modestly upward so near host moves screen-left faster than gate; verify clearance",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "C2",
+      "name": "midfield_flypast",
+      "constraint": "pass one side of host/cat, under hanging banner, near animated delivery drone and between real facade geometry",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "C3",
+      "name": "gate_approach",
+      "constraint": "align whole view frustum with real G4 alpha throat without collisions/near-plane object popping",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "C4",
+      "name": "worldB_show_through",
+      "constraint": "camera-projected aperture excludes World A G5 sky/road and displays separate registered World B only through tunnel",
+      "status": "PENDING_GENERIC_RENDERER_IMPLEMENTATION"
+    }
+  ],
+  "qualityReviewPolicy": "Every newly generated asset gets individual real pixel alpha/visual QA. Far art only needs provisional status until scene composite. Never infer approval from attractive artwork or treat hidden G5 artifacts as defects. Near host, cat, buildings, and gate must be visually faithful, complete and source-aligned."
 }
