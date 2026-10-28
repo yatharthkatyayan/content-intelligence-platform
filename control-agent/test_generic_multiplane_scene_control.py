@@ -4,6 +4,15 @@ import app
 
 
 class GenericMultiplaneControlTest(unittest.TestCase):
+    def test_ancient_runes_page_routes_get_and_rejects_invalid_page(self):
+        call=app.command_to_call("media.ancient-runes.assets.page",{"page":0})
+        self.assertEqual(call.method,"GET")
+        self.assertTrue(call.url.endswith("/api/v1/media/ancient-runes/assets/page/0"))
+        self.assertNotIn("media.ancient-runes.assets.page",app.MUTATING_ACTIONS)
+        for args in ({},{"page":"0"},{"page":-1},{"page":20}):
+            with self.assertRaises(ValueError):
+                app.command_to_call("media.ancient-runes.assets.page",args)
+
     def test_any_pinned_png_svg_scene_is_one_action(self):
         payload={
             "revision":"scene-example-a1","canvas":[1672,941],
