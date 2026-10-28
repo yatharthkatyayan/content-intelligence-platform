@@ -124,3 +124,66 @@ def night_city_asset_page(page: int):
         return inspect_page(Path(os.getenv("MEDIA_ROOT","/app/generated")),page)
     except ValueError as exc:
         raise HTTPException(status_code=422,detail=str(exc)) from exc
+
+
+def inspect_ancient_runes_page(media_root: Path, page: int) -> dict:
+    """Same read-only image/alpha visual audit for the selected Ancient Runes folder.
+
+    This is intentionally restricted to an exact named local folder; it does not
+    accept an arbitrary host path or modify any source artwork.
+    """
+    if type(page) is not int or not 0 <= page < 20:
+        raise ValueError("Ancient Runes audit page must be 0..19")
+    images = (media_root.resolve() / "images").resolve()
+    root = None
+    if images.is_dir():
+        for item in sorted(images.iterdir(), key=lambda p: p.name.casefold()):
+            if item.is_symlink() or not item.is_dir():
+                continue
+            normalized = " ".join(item.name.casefold().replace("-", " ").replace("_", " ").split())
+            if normalized in ("ancient rune", "ancient runes"):
+                root = item.resolve()
+                break
+    if root is None:
+        return {"status":"ANCIENT_RUNES_FOLDER_NOT_FOUND",
+                "expected":"generated/images/ancient rune(s)",
+                "totalFiles":0, "page":page, "files":[]}
+
+    files, truncated = _paths(root)
+    selected = files[page*PAGE_SIZE:(page+1)*PAGE_SIZE]
+    canvas = Image.new("RGB",(648,340),(17,19,29))
+    draw = ImageDraw.Draw(canvas)
+    records = []
+    for idx, path in enumerate(selected):
+        try:
+            rec, thumb = _preview(path, root)
+        except (OSError, ValueError):
+            records.append({"filename":path.relative_to(root).as_posix(),
+                            "error":"UNREADABLE_IMAGE"})
+            continue
+        records.append(rec)
+        x,y=(idx%3)*216,(idx//3)*170
+        canvas.paste(thumb,(x+8,y+4))
+        draw.text((x+8,y+138),f"{page*6+idx+1:02d} {rec['filename'][:26]}",fill=(248,248,250))
+        draw.text((x+8,y+151),f"{rec['width']}x{rec['height']} alpha0 {rec['fractionTransparent']:.2f}",fill=(183,192,220))
+    buff=BytesIO()
+    quality=55
+    while True:
+        buff.seek(0); buff.truncate()
+        canvas.save(buff,format="JPEG",quality=quality,optimize=True)
+        if buff.tell()<33000 or quality<=27:
+            break
+        quality-=7
+    return {"status":"OK","root":"generated/images/"+root.name,
+            "totalFiles":len(files),"truncated":truncated,"page":page,
+            "pageSize":PAGE_SIZE,"pages":(len(files)+PAGE_SIZE-1)//PAGE_SIZE,
+            "files":records,"previewMime":"image/jpeg",
+            "previewBase64":base64.b64encode(buff.getvalue()).decode("ascii")}
+
+
+@router.get("/api/v1/media/ancient-runes/assets/page/{page}")
+def ancient_runes_asset_page(page: int):
+    try:
+        return inspect_ancient_runes_page(Path(os.getenv("MEDIA_ROOT","/app/generated")),page)
+    except ValueError as exc:
+        raise HTTPException(status_code=422,detail=str(exc)) from exc
