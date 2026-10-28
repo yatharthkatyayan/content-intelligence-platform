@@ -43,4 +43,7 @@
 
 **Hold:** Existing left ramen stall contains a baked-in figure. No customer-bearing scenery art placed during scenery-only phase; preserve the asset for later review or replace through image generation if authorized.
 
+| S09 | Right neon shop only | 23 | screen (1250,-15), scale (0.37,0.82) | `023acf6c8c64b8540d78554b0be305d039fa019d5ac4d614d1fcedc23c8cf620` | **REPOSITION_REQUIRED** — #8148 sign too far right |
+| S09b | Shift ONLY neon shop left | 23 | screen (1138,-15), scale (0.37,0.82) | `ae8670a1ecd7c42cb4d68aab16b7a19a918e9a65b204b1808c6ca44b6e68e434` | **VISUALLY_ACCEPTABLE_PROVISIONAL** — #8150 screenshot sign now matches original right-side screen position closely |
+
 **Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
