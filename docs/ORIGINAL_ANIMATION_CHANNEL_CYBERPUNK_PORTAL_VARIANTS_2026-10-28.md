@@ -73,3 +73,24 @@ Deliver 4 separate **storyboard plates** (CP-A/B/C/D), each with at least 3 sequ
 Owner chooses CP-A/B/C/D or hybrid. Then finalize one 16:9 reference entry still and separate **exit-portal visible** still, actual camera route aligned with art; approve art, then generate/inpaint complete alpha assets (not crop truncated parts) for registered foreground/midground/background/gate/hidden next world. Tie alpha aperture coverage to camera frustum/collision test, rebuild source as SHA-pinned world-scene JSON. Windows worker preview only after full camera-zero art accepted. Later repeat for other six selected worlds. Host 4D selection remains immutable until owner changes it.
 
 No code, Windows media-worker render or final actual story film is claimed by this design-only document.
+
+## Generated storyboard concept images and their limits (2026-10-28)
+
+Two static original ImageGen **four-variant comparison/storyboard boards** were generated directly in this conversation for user's visual decision. Both show approximate entry→central flypast→growing exit keyframes and camera directional arrow, with different framed portal architecture. First generated sheet: *Cyberpunk World - Concept Variants*, rainy alley→underpass, elevated metro→circular exit, rooftop→arched exit, neon canal market→temple gate. Second sheet: *Cyberpunk World Concepts (4 Variants)*, neon alley→underpass, elevated train station→circular transit gate, rooftop skyline→rectangular high-rise gate, night market→red neon tunnel. Names were freely stylized in visual studies, while the **authoritative authored four CP-A to CP-D variants and 2.5D contracts above** remain the specification until owner selects.
+
+**IMPORTANT art critique:** Both generated boards came out **too glossy / anime-studio-like and included a generic backpack-wearing protagonist with facial similarities but NOT reliably the exact approved 4D cream oversized top/red scarf/tall thin body**. They are useful camera/geometric concept visualizations **only**, not approved definitive art. For the next round of per-world still generation, the prompt must strongly constrain to original one-animator economical hand-inked 2D linework, sparse detail/layer separation and the exact user-selected Concept 4D Cozy Sleepy Host silhouette from the approved earlier image, not the generic backpacker. Do not automatically register these glossy boards as source artwork or invent asset SHA/Windows paths.
+
+Visual transition schematic that the selected world must eventually support:
+
+```
+World A registered complete alpha cards         World B registered entry art
+near signs + lanterns (+Z near)                  complete, art-matched entrance
+        \        /                                  behind exit alpha aperture
+         \  FX  /           camera →  →  →
+  alley   [ true open gate ]  →  [next world preview inside aperture]
+         /       \               |
+  enough paint behind cutouts                     + covered cut/shape match
+```
+
+The camera must be able to align physically with the aperture and enter. Its complete view-frustum **not only center point** must fit the aperture or transition must be deliberately covered (e.g. by tunnel darkness), not falsely simulate passing through solid image pixels. No 2.5D camera flight was rendered by these static images.
+
