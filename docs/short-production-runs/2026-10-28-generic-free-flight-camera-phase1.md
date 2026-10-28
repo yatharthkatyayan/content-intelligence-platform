@@ -33,6 +33,19 @@ Owner explicitly requested implementation and testing **first** of generic ANY-M
 - **Do not claim Phase 1 validation passed or Windows test MP4 exists.** Avoid submitting an incompatible `flight.keyframes` render to the old deployed worker. The single queued/proposed flight remains committed and immutable `flight-generic-free-xyz-turn-forest-a1`. Do not create duplicate render requests until candidate deployment is positively confirmed. Existing accepted videos and old deployed worker preserved.
 - **ACTION REQUIRED for continuation:** diagnose whether the Windows guarded media-worker Docker image build is stalled/unreachable and recover the updater via established control-agent/manual updater support; once the correct new candidate SHA is deployed/healthy, run committed test request and independently inspect/verify the Windows MP4. The source changes are completed/staged; this is an operational deployment gate, **not an unresolved request for camera design or new asset generation**.
 
+## 2026-10-28 continuation — guarded Windows deployment RECOVERED
+
+The apparent media-worker build delay was finite, **not a confirmed failure**. Owner directed continuing the existing build rather than abandoning it. New live Windows control status [#8048](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8048) returned deployed SHA **`24634418a0dfb94948e687619ebd6bf89b2e9fad`**, which includes new generic camera code, focused tests and committed source-hash-pinned flight input. Updater log:
+- `16:31:42Z running media-worker notification/review unit tests`
+- `16:32:40Z running media-bridge unit tests`
+- `16:32:50Z running stickman SVG tests`
+- `16:33:01Z deploying local platform stack 24634418a0df`
+- `16:33:57Z content-platform-media-worker Up 38 seconds`
+- `16:33:59Z deployed platform stack 24634418a0df successfully`.
+Spring tests **185 pass, zero errors**. Treat this as deployment pass, **NOT yet motion/output quality pass**.
+
+**Exact Windows render request issued once:** [#8049](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8049) `media.multiplane-scene.camera-flight.render`, `flightId=flight-generic-free-xyz-turn-forest-a1`, immutable key `generic-free-xyz-turn-forest-a1-windows-20261028`, using committed exact `forest-generic-free-drone-test-a1.json` 10s 15fps 960x540, seven waypoint translation and view poses, eight approved compact-depth source SHA layers. Its first issue comment is `CONTENT CONTROL PROCESSING`; final render outcome and actual MP4 currently **PENDING**. Once it completes successfully verify with `media.multiplane-scene.camera-flight.verify` and inspect samples 0..5 on Windows; record factual results before reporting pass. No new static or animated leaves are added.
+
 ## Status log
 - Phase 1 initial engineering plan saved **before implementation**.
 - Await code, focused tests, guarded Windows deployment, actual Windows MP4 render/decoded frame QA and owner review; do not misreport planned work as finished.
