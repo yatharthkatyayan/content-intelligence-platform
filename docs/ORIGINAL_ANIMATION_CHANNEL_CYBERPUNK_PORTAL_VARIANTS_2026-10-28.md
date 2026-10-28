@@ -94,3 +94,19 @@ near signs + lanterns (+Z near)                  complete, art-matched entrance
 
 The camera must be able to align physically with the aperture and enter. Its complete view-frustum **not only center point** must fit the aperture or transition must be deliberately covered (e.g. by tunnel darkness), not falsely simulate passing through solid image pixels. No 2.5D camera flight was rendered by these static images.
 
+
+
+## CP-A selected image — mid-frame 2.5D detail experiment and QA (2026-10-28)
+
+The owner specifically favored the first original reference generated here: **rainy neon cyberpunk alley with Concept 4D host at left, giant central underpass exit intended as a genuinely transparent portal, and wet illustrated pavement**. The owner asked for extra visually meaningful **middle-of-scene objects** that the camera can pass around/under/through at different world depths. In response one revised standalone flattened 16:9 image was produced in chat (described as “rainy neon alley with ramen lanterns”). **Comparison with original:**
+
+- Kept main host at left, near cat, wet neon blue/pink/orange color treatment, tall surrounding facades and a portal under the transit viaduct.
+- Added *intermediate* side pipes/vent bends, railings/bollards, hanging Japanese-style ramen lantern, low lamps and more cross-beams overhead; an illustrated bicycle appears toward the left middle distance.
+- Added steam rising from more ground-level vents and pipes, potential independently animated foreground/midground FX; added warning-striped barriers and service fixtures.
+- Made portal arch **visually smaller, farther and more framed in** the alley perspective; designed the camera to glide past middle props while approaching the exit.
+- Important drawback: central corridor is visually denser. Its small underpass and guard posts must be geometrically checked against actual **camera-frustum clearance**; don't automatically assume more props means better flight.
+- **Do not treat the grey checkerboard in the generated exit as proven PNG alpha**. The generated composite may contain checkerboard pixels baked into RGB/A. Re-author true transparent gate/source cards and reconstruct complete back-of-objects/background underpaint before source-SHA and depth registration; no code-only flat crop.
+- Art remains a **single static illustration**; no separate source-complete cutouts, actual layered scene registration, 2.5D Windows render, portal transition, movement or user acceptance of the revised art has occurred. Creator asked what changed; they have NOT explicitly approved this denser final image for production.
+- Quality priority: preserve original camera-zero visual identity, trim clutter around central travel corridor if necessary, maintain medium-distance flypast depth objects rather than filling image with detail, and verify exact mascot 4D style/face against approved model sheet.
+
+This log is descriptive comparison of two generated visual references, not a new product/worker implementation.
