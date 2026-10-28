@@ -1,5 +1,5 @@
 {
-  "revision": "scene-ancient-runes-full-s10b-left-rocks",
+  "revision": "scene-ancient-runes-full-s11-right-rocks",
   "canvas": [
     1672,
     941
@@ -135,6 +135,18 @@
         "screenY": 470,
         "scaleX": 0.55,
         "scaleY": 0.5
+      }
+    },
+    {
+      "id": "right-near-boulders-foliage",
+      "asset": "ancient runes/Sunset Boulder and Foliage Cluster.png",
+      "sha256": "8724b4407f5b6b59886ea35633a2f341be38bff94fa466eab5e16766c2cfa189",
+      "z": 2,
+      "pose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
       }
     }
   ]
