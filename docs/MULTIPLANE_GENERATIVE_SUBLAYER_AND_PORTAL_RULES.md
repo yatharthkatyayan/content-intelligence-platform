@@ -1,3 +1,5 @@
+> **2026-10-29 NIGHT CITY ONE-ASSET GENERATION ADDENDUM:** Follow [the current numbered single-cutout generation, actual-image QA, and source-preserving reuse workflow](NIGHT_CITY_2_5D_CUTOUT_GENERATION_AND_ASSET_QA.md). Every requested asset is one independently produced image with exact source appearance and location, image-generated hidden completions, genuine RGBA for physical objects, and independently verified content. Existing `generated/images/night city` files must be matched by image inspection rather than filenames before any regeneration. Keep possible duplicated extras in distant G5 if covered/coherent, and don't manufacture cutouts with code. Camera-zero comparison remains the first artistic acceptance gate.
+
 # Mandatory rules: image-generated 2.5D sublayers, complete cutouts and transparent inter-world exits
 
 ## Latest owner rule — COMPOSITE-FIRST, REUSE-BEFORE-RETRY (2026-10-28)
