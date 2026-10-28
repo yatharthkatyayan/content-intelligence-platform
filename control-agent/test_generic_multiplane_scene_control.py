@@ -13,6 +13,39 @@ class GenericMultiplaneControlTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app.command_to_call("media.ancient-runes.assets.page",args)
 
+    def test_verified_multiplane_world_transition_controls(self):
+        payload = {
+            "filmId": "film-ruins-to-forest-a1",
+            "clips": [
+                {"flightId": "flight-ruins-a1", "startFrame": 0, "frameCount": 119},
+                {"flightId": "flight-forest-a1", "startFrame": 0, "frameCount": 90},
+            ],
+            "fadeFrames": 6,
+        }
+        action = "media.multiplane.world-transition.render"
+        self.assertIn(action, app.MUTATING_ACTIONS)
+        cmd = app.command_to_call(action, payload)
+        self.assertEqual(cmd.method, "POST")
+        self.assertEqual(cmd.body, payload)
+        self.assertTrue(cmd.url.endswith("/api/v1/media/multiplane-world-transition/render"))
+        for endpoint in ("inspect", "verify"):
+            name = "media.multiplane.world-transition." + endpoint
+            self.assertNotIn(name, app.MUTATING_ACTIONS)
+            args = {"filmId": "film-ruins-to-forest-a1"}
+            if endpoint == "inspect":
+                args["which"] = 0
+            inspect = app.command_to_call(name, args)
+            self.assertEqual(inspect.method, "GET")
+            self.assertIn("/multiplane-world-transition/" + endpoint + "/", inspect.url)
+        for bad in (
+            {"filmId": "film-../escape", "clips": payload["clips"], "fadeFrames": 6},
+            {**payload, "fadeFrames": True},
+            {**payload, "clips": [{"flightId": "../escape", "startFrame": 0, "frameCount": 30}]},
+            {**payload, "clips": [{**payload["clips"][0], "path": "C:/outside"}] + payload["clips"][1:]},
+        ):
+            with self.assertRaises(ValueError):
+                app.command_to_call(action, bad)
+
     def test_any_pinned_png_svg_scene_is_one_action(self):
         payload={
             "revision":"scene-example-a1","canvas":[1672,941],
