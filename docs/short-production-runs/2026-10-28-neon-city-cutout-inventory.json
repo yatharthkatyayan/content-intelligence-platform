@@ -68,9 +68,13 @@
         1672,
         941
       ],
-      "status": "PLANNED_AI_GENERATION_UNVERIFIED",
+      "status": "CANDIDATES_GENERATED_UNAPPROVED_COMPOSITE_PENDING",
       "referenceFidelity": "FLEXIBLE_BACKGROUND_CREATIVE_REDESIGN_ALLOWED",
-      "qualityGate": "Distant world continuity/perspective/lighting, correct depth, no nearby duplicated elements and portal visibility; not exact original pixels."
+      "qualityGate": "Judge visible composite at camera zero and path poses. Extra far traffic/buildings/bridge acceptable when hidden by nearer art or coherent as deeper scenery; only regenerate for visible faults and gate mask problems.",
+      "candidates": [
+        "g5-provisional-a",
+        "g5-provisional-b"
+      ]
     },
     {
       "id": "street_reflection_scenery",
@@ -283,7 +287,7 @@
     "result": "Composite labeled cutout concept boards only; NOT true stand-alone alpha PNGs; do not pretend valid asset pack",
     "productionReadyAssets": 0
   },
-  "nextGate": "Approve 5-group source-complete layer plan and design projected portal-aware two-world compositing; generate each standalone layer via image editing only one at a time, with alpha verification (background G5 painted complete but output masked through true exit), then check original opening alignment and Windows test",
+  "nextGate": "Do NOT generate more G5 automatically. Keep two prior valid-alpha images provisional; plan overlays G4..G1 and camera path, generate next necessary complete cutout one at time, then test assembled camera-zero and selected flypast poses on owner Windows before deciding G5 corrections. Portal-aware world-B compositing pending.",
   "portalTransparencyContract": {
     "status": "PLANNED_NOT_IMPLEMENTED",
     "method": "PROJECTED_WORLD_SPACE_APERTURE_MASK_PER_CAMERA_FRAME",
@@ -349,5 +353,56 @@
     ],
     "artMethod": "IMAGE_GENERATION_OR_INPAINTING_ONLY_NO_CODE_CUTOUTS",
     "generateOneSublayerAtATime": true
-  }
+  },
+  "compositeFirstContract": {
+    "version": "OWNER_APPROVED_2026_10_28_REUSE_BEFORE_RETRY",
+    "principle": "Plan depth and camera coverage first. Accept a useful far background even with extra vehicles, bridge and side buildings if hidden by nearer layers or if any exposed art reads as credible deeper scenery.",
+    "generationPolicy": "ONE_ASSET_AT_A_TIME_IMAGEGEN_ART_ONLY",
+    "nextStep": "Use existing source-real PNG candidates as provisional, build overlay layers and verify actual composite at initial/side-shift/mid-flight/gate frames BEFORE deciding any far-art retry.",
+    "visibleDefectOnlyRegeneration": true,
+    "previewPoses": [
+      "camera_zero",
+      "lateral_reveal",
+      "mid_flypast",
+      "gate_approach",
+      "gateway_worldB_visibility"
+    ],
+    "alphaRule": "physical portal/gate alpha and foreground individual object silhouettes must be genuine; G5 may contain opaque pixels inside gate's XY projection because a camera-dependent World-A background aperture mask will reveal World B.",
+    "duplicatePolicy": "Far vehicles and buildings are allowed if they are hidden or intentional distant objects. Reject only visible contradictory duplicates or problematic parallax.",
+    "provisionalCandidateStatus": "PROVISIONAL_COMPOSITABLE_AWAITING_COMPOSITE_QA",
+    "nearAssetRule": "Generate true complete foreground and character cutouts with precisely matched visible art and real alpha; fill missing details through ImageGen, not code.",
+    "portalRenderer": "NOT_YET_IMPLEMENTED_AND_NOT_YET_VERIFIED"
+  },
+  "g5GeneratedCandidates": [
+    {
+      "id": "g5-provisional-a",
+      "source": "assistant_runtime_only_not_windows",
+      "file": "a_wide_cinematic_neon_drenched_cyberpunk_city_ba.png",
+      "genId": "6d289312-4fe1-48b0-8cef-0c731a1f10a4",
+      "pixelSize": [
+        1672,
+        941
+      ],
+      "sha256": "4b07972de86f8b1302f1402a5498f2050bda6fe3fd9a949ac7840a4904a97bf6",
+      "zeroAlphaPixels": 754760,
+      "centerLowerAlpha": 0,
+      "reviewStatus": "PROVISIONAL_COMPOSITABLE_AWAITING_COMPOSITE_QA",
+      "note": "Includes far cars/bridge/buildings. Do not reject just because of them; evaluate their actual visibility after G4/G3 near cards."
+    },
+    {
+      "id": "g5-provisional-b",
+      "source": "assistant_runtime_only_not_windows",
+      "file": "a_clean_high_resolution_stylized_illustration_as.png",
+      "genId": "5bf215be-cbe1-4796-91ef-40c1bce36c3e",
+      "pixelSize": [
+        1672,
+        941
+      ],
+      "sha256": "166293bf9b22676b0af2bf74894f0dd57e8198d91df5f12f913b19bd5fb76689",
+      "zeroAlphaPixels": 753407,
+      "centerLowerAlpha": 252,
+      "reviewStatus": "PROVISIONAL_COMPOSITABLE_REQUIRES_RUNTIME_PORTAL_STENCIL_QA",
+      "note": "Alpha at lower center opaque but source pixel opacity is not itself disqualifying; actual projected G4 gate mask should exclude it before showing World B."
+    }
+  ]
 }
