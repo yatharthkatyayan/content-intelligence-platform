@@ -20,6 +20,7 @@ from PIL import Image
 from . import forest_approach_b_camera_v1 as projector
 from .forest_v2_reference_alignment import _immutable
 from .multiplane_free_flight import validate_drone_keyframes, drone_pose_at, camera_path_manifest
+from .multiplane_layer_motion import validate_motion_tracks, motion_pose_at, moved_quad, motion_manifest
 
 VERSION = "CONFIGURABLE_MULTIPLANE_PNG_SVG_V1"
 SCENES = Path("images/scene-renders/configurable-multiplane-v1")
@@ -301,6 +302,7 @@ import tempfile as _tempfile
 FLIGHTS = Path("videos/configurable-multiplane-v1")
 FLIGHT_FRAMES = Path("images/scene-renders/configurable-multiplane-v1/camera-previews")
 FLIGHT_SCHEMA = "CONFIGURABLE_MULTIPLANE_CAMERA_ONLY_MP4_V1"
+FLIGHT_SCHEMA_ANIMATED = "CONFIGURABLE_MULTIPLANE_CAMERA_AND_LAYERS_MP4_V2"
 FLIGHT_RE = re.compile(r"flight-[a-z0-9][a-z0-9-]{1,54}$")
 
 
@@ -313,8 +315,9 @@ def _flight_request(request):
     flight=request["flight"]
     legacy_keys={"durationSeconds","fps","outputSize","startCameraXYZ","endCameraXYZ"}
     drone_keys={"durationSeconds","fps","outputSize","keyframes"}
-    if not isinstance(flight,dict) or set(flight) not in (legacy_keys,drone_keys):
-        raise ValueError("Flight requires durationSeconds/fps/outputSize plus legacy endpoints OR generic keyframes")
+    animated_keys=drone_keys|{"layerAnimations"}
+    if not isinstance(flight,dict) or set(flight) not in (legacy_keys,drone_keys,animated_keys):
+        raise ValueError("Flight requires legacy endpoints, generic camera keyframes, or keyframes with layerAnimations")
     duration = _number(flight["durationSeconds"],"durationSeconds",2,18)
     fps = flight["fps"]
     if type(fps) is not int or not 8<=fps<=24:
@@ -354,17 +357,25 @@ def _camera_flight_at(i, frames, start, end):
     return projector.Camera(xyz[0],xyz[1],xyz[2])
 
 
-def _flight_frame(prepared, cam, output_size):
+def _flight_frame(prepared, cam, output_size, motion_tracks=None, seconds=0.0):
     props=prepared[4]
     out=Image.new("RGBA",output_size,(0,0,0,0))
-    # Optional approved full-coverage opaque background is a panorama at
-    # infinity, not a camera-fixed overlay. Preserve original PNG source.
+    # Camera and object motion are independent. Static layers keep the exact
+    # original source bytes and projected geometry; animated layers only alter
+    # world-space quad vertices, preserving native image-alpha transparency.
     bg=prepared[2]
     if bg.getchannel("A").getextrema() == (255,255):
         sky=bg.resize(output_size,Image.Resampling.BILINEAR)
         out.alpha_composite(sky)
-    for prop,_,index in sorted(props,key=lambda e:(-e[0].z,e[2])):
-        projector._composite_quad(out,prop.rgba,projector._vertical(prop),cam,output_size)
+    ordered=[]
+    for prop,_,index in props:
+        quad=projector._vertical(prop)
+        track=(motion_tracks or {}).get(prop.id)
+        if track:
+            quad=moved_quad(quad,motion_pose_at(track,seconds),track.pivot)
+        ordered.append((quad[0][2],index,prop,quad))
+    for _,_,prop,quad in sorted(ordered,key=lambda e:(-e[0],e[1])):
+        projector._composite_quad(out,prop.rgba,quad,cam,output_size)
     return out.convert("RGB")
 
 
@@ -386,6 +397,9 @@ def render_camera_flight(root: Path, request: dict):
     drone_keys=(validate_drone_keyframes(settings["keyframes"],duration)
                 if drone_mode else None)
     ids={x[0].id:x[0].z for x in prepared[4]}
+    tracks=(validate_motion_tracks(settings["layerAnimations"],duration,ids.keys())
+            if "layerAnimations" in settings else ())
+    motion_by_id={track.layer_id:track for track in tracks}
     # Old approved V1 flight remains exact; generic timed flight has no
     # "mountains" name/depth constraint and can translate in any direction.
     if not drone_mode and ids.get("mountains") != 38:
@@ -417,7 +431,8 @@ def render_camera_flight(root: Path, request: dict):
                                          state.yaw,state.pitch_down,state.roll)
                 else:
                     cam=_camera_flight_at(i,frames,start,end)
-                image=_flight_frame(prepared,cam,out_size)
+                image=_flight_frame(prepared,cam,out_size,motion_by_id,
+                                    duration*i/(frames-1))
                 if i in indices:
                     raw=io.BytesIO()
                     image.save(raw,format="JPEG",quality=76,optimize=True)
@@ -457,12 +472,17 @@ def render_camera_flight(root: Path, request: dict):
                 "cameraRotationDegrees":[cam.yaw,cam.pitch_down,cam.roll],
                 "file":name,"sha256":_sha(jpg)})
         digest=_sha(staged.read_bytes())
-        record={"schema":FLIGHT_SCHEMA,"flightId":flight_id,
+        path_manifest=(camera_path_manifest(drone_keys) if drone_mode
+                       else {"start":start,"end":end,"easing":"smoothstep"})
+        if tracks:
+            path_manifest["sceneObjectsFixed"]=False
+        record={"schema":(FLIGHT_SCHEMA_ANIMATED if tracks else FLIGHT_SCHEMA),
+                "flightId":flight_id,
             "sceneRevision":scene_revision,"scene":request["scene"],
             "sceneOriginalLayerHashes":[{"id":p.id,"sha256":m["sha256"],"z":p.z} for p,m,_ in prepared[4]],
-            "cameraOnly":True,"allWorldPlanesFixed":True,
-            "cameraPath":(camera_path_manifest(drone_keys) if drone_mode
-                          else {"start":start,"end":end,"easing":"smoothstep"}),
+            "cameraOnly":not bool(tracks),"allWorldPlanesFixed":not bool(tracks),
+            "cameraPath":path_manifest,
+            "layerAnimations":motion_manifest(tracks) if tracks else [],
             "durationSeconds":frames/fps,"fps":fps,"frames":frames,
             "outputSize":list(out_size),"videoSHA256":digest,
             "relativePath":str((FLIGHTS/flight_id/"camera-flight.mp4")).replace("\\","/"),
@@ -473,7 +493,8 @@ def render_camera_flight(root: Path, request: dict):
             "originalCutoutsUnmodified":True,"ownerApproval":False}
         _immutable(out/"flight-manifest.json",_json(record))
         _os.replace(staged,video)
-    return {"status":"WINDOWS_CAMERA_FLIGHT_READY_FOR_REVIEW",
+    return {"status":("WINDOWS_ANIMATED_MULTIPLANE_READY_FOR_REVIEW" if tracks
+                       else "WINDOWS_CAMERA_FLIGHT_READY_FOR_REVIEW"),
             "relativePath":record["relativePath"],"videoSHA256":digest,
             "durationSeconds":frames/fps,"fps":fps,"frames":frames,
             "width":out_size[0],"height":out_size[1],
@@ -482,13 +503,15 @@ def render_camera_flight(root: Path, request: dict):
             "endBehindMountain":(False if drone_mode else True),
             "cameraPath":record["cameraPath"],
             "sampledFrames":preview_info,
-            "noNewArt":True,"cameraOnly":True,"ownerApproval":False}
+            "layerAnimations":record["layerAnimations"],
+            "noNewArt":True,"cameraOnly":not bool(tracks),
+            "ownerApproval":False}
 
 
 def inspect_camera_flight(root: Path, flight_id: str, which: int):
     out=_flight_root(root,flight_id)
     record=json.loads((out/"flight-manifest.json").read_text("utf8"))
-    if record.get("schema")!=FLIGHT_SCHEMA or record.get("flightId")!=flight_id:
+    if record.get("schema") not in (FLIGHT_SCHEMA,FLIGHT_SCHEMA_ANIMATED) or record.get("flightId")!=flight_id:
         raise ValueError("Wrong flight manifest")
     if type(which) is not int or which<0 or which>=len(record["sampledFrames"]):
         raise ValueError("Invalid saved flight preview index")
@@ -507,7 +530,7 @@ def verify_camera_flight(root: Path, flight_id: str):
     root=root.resolve()
     out=_flight_root(root,flight_id)
     record=json.loads((out/"flight-manifest.json").read_text("utf8"))
-    if record.get("schema")!=FLIGHT_SCHEMA or record.get("flightId")!=flight_id:
+    if record.get("schema") not in (FLIGHT_SCHEMA,FLIGHT_SCHEMA_ANIMATED) or record.get("flightId")!=flight_id:
         raise ValueError("Wrong version or flight")
     path=out/"camera-flight.mp4"
     if path.is_symlink() or _sha(path.read_bytes())!=record["videoSHA256"]:
@@ -525,6 +548,11 @@ def verify_camera_flight(root: Path, flight_id: str):
     by_id={p.id:(meta["sha256"],p.z) for p,meta,_ in current[4]}
     if by_id!={m["id"]:(m["sha256"],m["z"]) for m in record["sceneOriginalLayerHashes"]}:
         raise ValueError("Original static world source hashes/depths differ")
+    if record["schema"]==FLIGHT_SCHEMA_ANIMATED:
+        tracks=validate_motion_tracks(record["layerAnimations"],
+                                      record["durationSeconds"],by_id.keys())
+        if motion_manifest(tracks)!=record["layerAnimations"] or record["cameraOnly"]:
+            raise ValueError("Animated motion track receipt invalid")
     for item in record["sampledFrames"]:
         image=root/FLIGHT_FRAMES/flight_id/item["file"]
         if image.is_symlink() or _sha(image.read_bytes())!=item["sha256"]:
@@ -537,4 +565,5 @@ def verify_camera_flight(root: Path, flight_id: str):
             "cameraPath":record["cameraPath"],
             "endBehindMountain":record["endBehindMountain"],
             "sampledFramesVerified":len(record["sampledFrames"]),
-            "worldImmutable":True}
+            "worldImmutable":True,"cameraOnly":record["cameraOnly"],
+            "layerAnimations":record.get("layerAnimations",[])}
