@@ -1,3 +1,5 @@
+> **2026-10-29 IMAGE PROMPT DELIVERY / OWNER'S STRICT SOURCE-LOCK:** The owner wants twelve independently usable prompts that **edit the exact chosen `Cartoon Ruins at Dusk.png`** rather than simply resembling or using it as a loose visual reference. The original visible painted pixels/contours, distinct rune symbols, character appearances, color boundaries and camera-zero placements are the authority. Only previously hidden artwork may be newly inpainted. Use the 12 named independent source-edit prompts with real RGBA transparency (except the single full opaque distant plate), back-to-front and one Windows visual QA step per cutout. See [12 numbered source-locked prompt inventory and validation contract](2026-10-29-ancient-runes-strict-source-cutout-prompt-index.md). The user's downloadable archive holds 12 self-contained text prompts + README; **no cutout image or actual scene render exists yet**. The earlier 20-unit inventory remains superseded.
+
 # Ancient Runes — owner correction: 12 useful assets, midground exit (2026-10-29)
 
 This **supersedes** the previous 20-layer inventory in `docs/ORIGINAL_ANIMATION_CHANNEL_ANCIENT_RUNES_WORLD_CONCEPT_2026-10-29.md`.
