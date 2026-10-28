@@ -1,3 +1,50 @@
+> **2026-10-29 OWNER-SELECTED OPENING REFERENCE — SUPERSEDES EARLIER SCENERY-ONLY DESIGN:** The owner supplied and selected **`Cartoon Ruins at Dusk.png`** as the Ancient Runes world artwork. This actual reference already contains recurring 4D boy and black cat; **preserve both exactly in the camera-zero look**, rather than removing them to honor the superseded earlier scenery-only proposal. The reference shows a plainly visible dark central arched gateway; **do not replace it with a fully concealed stair-vault simply because the prior prompt asked for one**. Next phase is decomposition/asset preparation, not further concept-image generation. Source is currently an uploaded chat attachment; it is **NOT independently verified in the owner's Windows media-worker `generated/images` directory**. User approval applies to the full opening illustration only; it does not imply generated alpha assets or Windows scene approval. Preserve existing Night City and forest outputs.
+
+## 2026-10-29 OWNER-SELECTED IMAGE: Cartoon Ruins at Dusk — 20-sublayer decomposition
+
+**Exact observed source properties:** upload basename `Cartoon Ruins at Dusk.png`; PNG **1672×941**, RGBA but **fully opaque** (alpha min/max=255/255), upload byte SHA-256 **`398eccd49b6d70b8db5ef7b9edd4c54a8796a977bf3bf4e3ab0ca7bf35b38581`**. This SHA identifies the actual chat-upload bytes, **not yet a Windows asset inventory receipt**. The source is very close to 16:9; do not resize/change it as part of this planning. It is a single flattened illustration, not independently transparent cutouts.
+
+**Locked planning target:** **20 independently compositable units** = **18 environment/architecture/terrain assets + 2 separately cutout characters**. Use **5 broad depth families** with a separately physically treated stone floor within G2. This count is an efficient starting inventory; do not fragment every engraved glyph, plant or crack into its own plane. Evaluate assembly; only split or merge if real independently useful parallax/occlusion requires it. IDs are provisional names for future manifest/numbered prompts, NOT claims of asset files or verified poses. Approximate screen regions refer to the source's 1672×941 camera-zero canvas and are **not measured alpha boxes / solved world XYZ**.
+
+| Seq back→front | ID / one complete source artwork unit | Depth family | Approx reference position / reasoning |
+| ---: | --- | --- | --- |
+| 01 | `AR-01-dusk-sky` — sunset gradient + sparse pink clouds | G5 far | Broad entire top/sky, only opaque environment plate |
+| 02 | `AR-02-left-far-cliffs-ruins` — grouped purple left mountain/skyline silhouettes | G5 far | Upper/far left, behind small left arch and stele; can deviate modestly in invisible detail |
+| 03 | `AR-03-right-far-cliffs-ruins` — grouped purple right mountain and ruined skyline silhouettes | G5 far | Far right and behind central monument/right arch |
+| 04 | `AR-04-monument` — giant **split stone arc monument + central tall engraved slab** as one strong static complete silhouette | G4 far | x≈850–1220, y≈210–535; do not split the two large arcs unless independent movement is truly needed |
+| 05 | `AR-05-far-temple-terrace` — low rear ruins, elevated steps and supporting silhouette beneath monument | G4 far | x≈725–1320, y≈440–585, partly hidden by central gateway |
+| 06 | `AR-06-central-gateway` — front temple/gateway arch with supporting masonry and a **genuinely alpha-open passage** | G4 far | Central x≈800–1100, y≈540–778, opening ≈x880–1030/y600–755; match source gate shape exactly; depth/portal rays later validated |
+| 07 | `AR-07-left-mid-arch` — separate broken rectangular left doorway structure | G3 mid | x≈345–570, y≈405–655 |
+| 08 | `AR-08-right-mid-arch` — independent distant right-side arch/remnants | G3 mid | x≈1190–1390, y≈435–600 |
+| 09 | `AR-09-left-mid-wall` — connected terrace/wall rubble behind host | G3 mid | x≈240–805, y≈560–790, hidden behind boy and giant stele |
+| 10 | `AR-10-right-mid-wall` — low broken stone masonry and adjacent far temple wall | G3 mid | x≈1040–1440, y≈545–800, partly masked by close right pillar |
+| 11 | `AR-11-floating-rune-tablet` — large rectangular rune tablet complete on all sides | G3 mid | x≈570–710, y≈135–388; independently movable, in sky left of monument |
+| 12 | `AR-12-floating-small-stone` — one small detached floating rock | G3 mid | x≈447–510, y≈305–383; independent Z/motion possible |
+| 13 | `AR-13-stone-approach-floor` — complete illustrated stone ground/approach for boy/cat, with off-view completion | G2 approach | Lower frame, most visible y≈740–941; must ultimately be registered as **actual horizontal world-ground coverage** for flight (not simply an upright visual card) |
+| 14 | `AR-14-world-host-boy` — original full 4D boy, red scarf, pendant and shoes | G2 character | x≈530–803, y≈450–883; separate complete transparent cutout, feet on common floor; preserve exact accepted style/silhouette |
+| 15 | `AR-15-world-black-cat` — full black cat with warm round eyes and red collar | G2 character | x≈797–924, y≈735–873; separate complete transparent cutout and feet contact |
+| 16 | `AR-16-giant-left-rune-stele` — enormous leaning rune slab and large carvings | G1 near | x≈0–419, y≈0–830; main silhouette/alpha accuracy critical, complete hidden bottom and back-facing contours through image generation |
+| 17 | `AR-17-right-near-stone-arch` — massive right pillar and overhead cap as connected structure | G1 near | x≈1220–1672, y≈0–880; do not code-cut/right-edge truncate beyond useful camera coverage |
+| 18 | `AR-18-hanging-red-banner` — separate torn red cloth suspended inside right arch | G1 near | x≈1490–1585, y≈95–322; independent subtle swaying track, no extra cloth parts |
+| 19 | `AR-19-left-near-rocks-foliage` — grouped foreground boulders and simple dark plants | G1 near | Lower-left x≈0–605, y≈672–941, hides stele base and edge of ground |
+| 20 | `AR-20-right-near-rocks-foliage` — grouped foreground rubble/large boulders and dark plants | G1 near | Lower-right x≈1060–1672, y≈700–941, masks right column base and floor |
+
+**Grouping arithmetic:** G5 3 + G4 3 + G3 6 + G2 3 + G1 5 = **20**. Environment-only **18**; host/cat **2**. Engraved symbols stay painted on their host object; no independent rune overlay unless there is a demonstrated need for separate animation. A flowing scarf can remain part of the host cutout at first; later pose/cloth variants are optional extra animation assets, not counted as scene-depth sublayers.
+
+### Reference-specific occlusion, camera and gateway observations
+1. **The illustration already has excellent silhouette ordering:** massive left stele and massive right broken arch at G1 frame the center; mid left doorway and distant right ruins mask different sides of the far monument; boy and cat overlap the stone floor naturally. Reassemble these **exact opening placements first**. Do not replace the photo-style source with a new scene redesign.
+2. The **floating rune tablet is above/left of the central gate**, not physically obscuring its dark throat in the owner's selected image. Correct the older concept's statement that tablet masks the vault. The gateway itself is visible at zero, and its framing is part of the source image to preserve.
+3. The nearest right **red banner belongs on a separate depth/animation unit** only because slight swaying improves the flypast; the static pillar and overhead cap remain grouped.
+4. **Stone ground contact is crucial:** boy and cat both stand on a shared masonry approach. A vertical background card can visually match zero but must NOT be claimed as flight-ready ground. Complete the horizontal coverage and inspect feet/shadows at zero and near-foot camera views.
+5. A user-chosen **full source still** supersedes the previous no-people planning. We can still compose/inspect **scenery-only incremental views first** for practical layer QA, but final camera-zero acceptance must restore the exact host and cat at their independent scene depths.
+6. The G4 **dark gateway is a real architectural pass-through candidate**, not an automatically working cross-world portal. Later ray-projected aperture masking must avoid the opaque G5 plate hiding another world on valid gate view rays, or use an honest covered cut. Do not fake the gate with an identical 2D image-space hole in every layer.
+7. Do not invent world Z measurements now. Start with intentional G5→G1 ordering and camera-zero `screenX/screenY/scaleX/scaleY` after image source dimensions/alpha are verified, then save real world coordinates/SHA manifests and test several flight poses. Do not change the accepted initial illustration just to make a later camera route easier.
+
+### Reuse of proven execution sequence
+Read [Night City 2026-10-29 camera-zero assembly](short-production-runs/2026-10-29-night-city-camera-zero-assembly.md) and follow **one added artwork asset → Windows static render → image inspection → keep or targeted fix** with back-to-front insertion. Source files must be individually **image-generated/inpainted including missing hidden detail** and transparencies genuinely validated. **NO code-based crop, masking, segmentation, or SVG trace as artwork creation**. Inspect the owner's existing `C:\contentplatform\contentplatform\generated\images` collection first for real reusable pieces; do not assume uploaded chat attachment is already mounted on Windows. This turn performed image inventory and planning only: **0 new cutouts, 0 media-worker scenes, 0 MP4s**.
+
+---
+
 # Intro World B candidate — The Ruins That Remember
 **Date:** 2026-10-29  
 **Status:** CONCEPT / SCENERY PLAN ONLY — no approved scene still, generated cutouts, registered coordinates, Windows image, flight MP4, or functional inter-world portal.  
