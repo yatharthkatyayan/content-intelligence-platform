@@ -1,3 +1,5 @@
+> **2026-10-28 RELEASE ORDER UPDATED BY OWNER:** The first upload on a new original animation channel will be a **~1–2-minute horizontal 16:9 character/creator intro**, NOT any of the eight longer plot-driven shorts below. Preserve every idea as a later-story backlog. Approved preproduction direction and complete new introductory storyboard: [First-video hybrid 2D + 2.5D creator intro](ORIGINAL_ANIMATION_CHANNEL_FIRST_VIDEO_INTRO_2026-10-28.md). No character final identity, channel identity, new video render or YouTube publish is yet established.
+
 # Original 2–3-minute animated story ideas + hybrid 2D/2.5D motion direction (2026-10-28)
 
 ## Owner decision and scope
