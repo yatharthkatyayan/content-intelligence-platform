@@ -20,6 +20,6 @@
 
 | Step | Single item added | Z | Screen alignment | Windows PNG SHA | Visual QA / remaining mismatch |
 |---|---|---:|---|---|---|
-| Pending | — | — | — | — | Generate first sky-only actual Windows image, inspect before adding anything else |
+| S00 | Far skyline ONLY | 100 | (screen 0,0; 1×1), original 1672×941 | `f703990109b53bbd7dba593b056d6836f45ceeb7fbd4af353678b2cacc9def11` | **PROVISIONAL_HIDDEN_BY_NEARER_LAYER** — inspected actual Windows #8126: blue girl billboard and rainy night colors coherent; city denser than original but near G3/G4 facades will cover, not worth repaint now |
 
 **Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
