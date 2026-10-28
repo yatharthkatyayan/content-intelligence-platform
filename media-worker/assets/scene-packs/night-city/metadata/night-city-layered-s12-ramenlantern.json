@@ -1,0 +1,165 @@
+{
+  "revision": "scene-night-city-layered-s12-ramenlantern",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "id": "distant-city-skyline",
+      "asset": "night-city/images/Rainy Neon Cyberpunk Skyline.png",
+      "sha256": "4cd71b1f602096b00e9cbddd188749daffe66f5755282d36ef82119506623c4e",
+      "z": 100,
+      "pose": {
+        "screenX": 0,
+        "screenY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      }
+    },
+    {
+      "id": "hovercar-top-left",
+      "asset": "night-city/images/Neon Cyberpunk Hovercar Cutout.png",
+      "sha256": "78741452304347c5984e57b4bd2c52b3d08f9e2c38ca48ae8703afb661c436cb",
+      "z": 82,
+      "pose": {
+        "screenX": 842,
+        "screenY": 80,
+        "scaleX": 0.05,
+        "scaleY": 0.042
+      }
+    },
+    {
+      "id": "hovercraft-top-right",
+      "asset": "night-city/images/Neon Cyberpunk Hovercraft Cutout.png",
+      "sha256": "bdb88ad4658afc386b6d13801a3f9a57758caa07a088ac323129e1cf7e34a943",
+      "z": 76,
+      "pose": {
+        "screenX": 1090,
+        "screenY": 62,
+        "scaleX": 0.085,
+        "scaleY": 0.069
+      }
+    },
+    {
+      "id": "far-lower-hovercraft",
+      "asset": "night-city/images/Neon Rain Cyberpunk Hovercraft.png",
+      "sha256": "2f78c74876c23b97735a73cc2b6b0ed0fc929e9b6b637bb25184c6106aab6b79",
+      "z": 73,
+      "pose": {
+        "screenX": 1057,
+        "screenY": 154,
+        "scaleX": 0.066,
+        "scaleY": 0.049
+      }
+    },
+    {
+      "id": "street-ground-preview",
+      "asset": "night-city/images/Neon Rainfall on Wet Pavement.png",
+      "sha256": "69aa745010600af11600d11c3931310938a9aeb00ae10e0da2fb09635068cf01",
+      "z": 70,
+      "pose": {
+        "screenX": -50,
+        "screenY": 453,
+        "scaleX": 1.06,
+        "scaleY": 0.76
+      }
+    },
+    {
+      "id": "inner-left-industrial",
+      "asset": "night-city/images/Cyberpunk Izakaya Alley Facade.png",
+      "sha256": "a114338e2ddfece75ad03596a119514eb87c72a31462917a749de4c1c2c99cf4",
+      "z": 46,
+      "pose": {
+        "screenX": 375,
+        "screenY": -20,
+        "scaleX": 0.305,
+        "scaleY": 0.69
+      }
+    },
+    {
+      "id": "inner-right-industrial",
+      "asset": "night-city/images/Neon Cyberpunk Building Facade.png",
+      "sha256": "590341480201818985a0f1c04176e79876802a3e00c041ad3ad6f9c63bb209fe",
+      "z": 42,
+      "pose": {
+        "screenX": 1080,
+        "screenY": -32,
+        "scaleX": 0.255,
+        "scaleY": 0.63
+      }
+    },
+    {
+      "id": "underpass-gateway",
+      "asset": "night-city/images/Cyberpunk Portal Entrance Gateway.png",
+      "sha256": "424815ef43d3ed8b448f175ecd0d043334031bad077f702b91786cf9f2e71449",
+      "z": 36,
+      "pose": {
+        "screenX": 734,
+        "screenY": 488,
+        "scaleX": 0.249,
+        "scaleY": 0.408
+      }
+    },
+    {
+      "id": "elevated-footbridge",
+      "asset": "night-city/images/Neon-Rain Cyberpunk Overpass.png",
+      "sha256": "b226ea16087c42e357e2958e288336be341bf9e913721a1b1cff2caa31fe1253",
+      "z": 34,
+      "pose": {
+        "screenX": 655,
+        "screenY": 302,
+        "scaleX": 0.355,
+        "scaleY": 0.42
+      }
+    },
+    {
+      "id": "right-neon-facade",
+      "asset": "night-city/images/Neon Cyberpunk Shopfront Cutout.png",
+      "sha256": "0835bce5a51d1af959ccb5c0be4f133334a6feb9db952c597d94b84c4e80d7ad",
+      "z": 23,
+      "pose": {
+        "screenX": 1138,
+        "screenY": -15,
+        "scaleX": 0.37,
+        "scaleY": 0.82
+      }
+    },
+    {
+      "id": "cat-banner-line",
+      "asset": "night-city/images/Neon Cyberpunk Banner Line.png",
+      "sha256": "fa59a44b4412a0cdc949273891263ede0d1f29953cfedcc00023ec209b0e3378",
+      "z": 20,
+      "pose": {
+        "screenX": 620,
+        "screenY": 138,
+        "scaleX": 0.35,
+        "scaleY": 0.34
+      }
+    },
+    {
+      "id": "top-cable-network",
+      "asset": "night-city/images/Cyberpunk Neon Utility Cable Network.png",
+      "sha256": "681816d64f2eb400b966071b1e96da34c96e9319a0173cb8ba227b4e0e2f8fc3",
+      "z": 14,
+      "pose": {
+        "screenX": 160,
+        "screenY": -55,
+        "scaleX": 0.82,
+        "scaleY": 0.4
+      }
+    },
+    {
+      "id": "ramen-lantern-left",
+      "asset": "night-city/images/Glowing Japanese Ramen Lantern.png",
+      "sha256": "dc6f85abbbb308f9a42d2aa6036a063a3be335c1fbf6c535a9255b80ef534db9",
+      "z": 12,
+      "pose": {
+        "screenX": 367,
+        "screenY": 184,
+        "scaleX": 0.18,
+        "scaleY": 0.19
+      }
+    }
+  ]
+}
