@@ -33,4 +33,6 @@
 | S04b | Wet street reposition only | 70 | screen (-50,605) | `21a0c409bf182f6317b05e37d7be077020a25ee612de07d2cb8d2ea9de722db4` | **REPOSITION_REQUIRED** — #8136 almost all roadway disappears below frame |
 | S04c | Wet street reposition only | 70 | screen (-50,453), scale (1.06,0.76) | `9432d60b06bb35a241e3eed3740e4a523b97bd9de221a712a31aed728fe26ee0` | **PROVISIONAL_STILL_ONLY** — #8138 road starts near source bottom, road UV not actual horizontal ground, far road border expected hidden by G4/G3 |
 
+| S05 | Left inner building only | 46 | screen (375,-20), scale (0.305,0.69) | `aa22983d93361eed6093dc05d2899bf3deb1dd05dac0fb034c3226bd1c5b9ce2` | **PROVISIONAL_HIDDEN_BY_NEARER_LAYER** — visual #8140, tall industrial building in approximate left midplane; isolated lower edge to be covered by left ramen facade and bridge |
+
 **Do not claim completed assembly for this new direction until the step ledger has actual inspected proof.**
