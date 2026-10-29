@@ -277,6 +277,7 @@ MUTATING_ACTIONS = {
     "media.multiplane.portal-scene.render",
     "media.multiplane.portal-flight.render",
     "media.multiplane.physical-corridor.render",
+    "media.multiplane.connected-worlds.render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
@@ -5541,6 +5542,55 @@ def command_to_call(
             raise ValueError("Fixed original source tree readback takes no parameters")
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
+
+    if action == "media.multiplane.connected-worlds.render":
+        if set(args)!={"flightId","worlds","connections","flight"}:
+            raise ValueError("Connected-world render requires flightId, worlds, connections, flight")
+        fid=args.get("flightId")
+        if not isinstance(fid,str) or not re.fullmatch(r"flight-[a-z0-9][a-z0-9-]{1,54}",fid):
+            raise ValueError("Invalid connected-world flight ID")
+        worlds=args.get("worlds")
+        edges=args.get("connections")
+        if (not isinstance(worlds,list) or not 2<=len(worlds)<=8
+            or not isinstance(edges,list) or len(edges)!=len(worlds)-1):
+            raise ValueError("Bounded sequential connected-world graph required")
+        if any(not isinstance(w,dict) or set(w)!={"id","scene"} for w in worlds):
+            raise ValueError("Every connected-world node requires ID and source-pinned scene")
+        if any(not isinstance(edge,dict) or set(edge)!={
+            "fromWorld","toWorld","openingHostLayerId","sourceEllipse",
+            "behindOpeningLayerIds","behindOpeningGapZ","rearClearanceSlope",
+            "entryOrientationDegrees","entryScale"} for edge in edges):
+            raise ValueError("Each connection requires fully described geometry")
+        flight=args.get("flight")
+        if not isinstance(flight,dict) or set(flight)!={
+            "durationSeconds","fps","outputSize","keyframes"}:
+            raise ValueError("Expected bounded connected-world camera timeline")
+        if flight.get("outputSize") not in ([1920,1080],[1600,900],[1280,720],[960,540]):
+            raise ValueError("Invalid connected-world output resolution")
+        duration=flight.get("durationSeconds")
+        fps=flight.get("fps")
+        if (type(duration) not in (int,float) or not math.isfinite(duration)
+            or not 2<=duration<=18 or type(fps) is not int
+            or not 8<=fps<=24 or duration*fps>288):
+            raise ValueError("Invalid connected-world duration or frame count")
+        keys=flight.get("keyframes")
+        if not isinstance(keys,list) or not 2<=len(keys)<=24:
+            raise ValueError("Connected-world camera needs 2-24 keyframes")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-connected-worlds/render",args)
+
+    if action in ("media.multiplane.connected-worlds.inspect","media.multiplane.connected-worlds.verify"):
+        required={"flightId","which"} if action.endswith(".inspect") else {"flightId"}
+        if set(args)!=required or not isinstance(args.get("flightId"),str) or not re.fullmatch(
+            r"flight-[a-z0-9][a-z0-9-]{1,54}",args["flightId"]):
+            raise ValueError("Invalid connected-world flight readback")
+        if action.endswith(".inspect"):
+            if type(args["which"]) is not int or not 0<=args["which"]<=5:
+                raise ValueError("Connected-world sample index must be 0..5")
+            return HttpCall("GET",
+                f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-connected-worlds/inspect/{args['flightId']}/{args['which']}")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-connected-worlds/verify/{args['flightId']}")
 
     if action == "media.multiplane.physical-corridor.render":
         if set(args)!={"flightId","portalScene","destinationFull","flight"}:
