@@ -51,3 +51,31 @@ PENDING actual shadow realm folder readback and visually grounded layer map, the
 - S01 far only Windows render #8401, inspect #8402, SHA `13df4d7c664e6961c52bd3681cc2b892f9a481742c0272b487b4467bd6089a1f`; source castle/moon visible at expected left/upper composition.
 - S02 raw arch #8403 inspect #8404 was much too big/left; corrected **DATA ONLY** S02c arch pose `{screenX:815, screenY:80, scaleX:.35, scaleY:.65}`, Z27, #8405 inspect #8406, SHA `94430ee8b7c94f1582243a5274f17ba0b2de256d28d061923482d3004188c62b`.
 - S03 raw path #8407 inspect #8408 visually far too large; corrected S03b path pose `{screenX:445, screenY:573, scaleX:.55, scaleY:.39}`, Z20, #8409 inspect #8410, SHA `c3a48c634214bf0280c35851a9ead2a7288ca088e50d29e82f144fa57f9592f6`; now stone steps lead into arch and stay in bottom region. No new world opening rendered, all compositing uses current-world original alpha only. 
+
+## Shadow Realm eight-plane Windows opening composed — independent technical QA PASSED
+
+- S04 cloaked trio standalone source group pose `screenX=810,screenY=440,scaleX=.28,scaleY=.31,z=15`: Windows [render #8411](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8411), [inspect #8412](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8412), SHA `d53e659908b1b1b1ee91e710ccc11eb12e70815efb8fd120cc6b0859bd7989d3`. All three figures visible near arch and placed on bridge.
+- S05 owl initial `x140,y245,sx=.24,sy=.26,z=12` was too far left/large; [render #8413](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8413), [inspect #8414](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8414), SHA `12032f6c9a91f5e77b8d9af4c30ee7eaded9351d043673085657391c8c0136e5`.
+- S06 moved owl to final `x237,y288,sx=.175,sy=.215,z=12`; added hero boy `x230,y360,sx=.38,sy=.54,z=10`; Windows [render #8415](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8415), [inspect #8416](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8416), SHA `8fe75a3d54c31fa0e3e01da4f8b88dfdb205ac3dfa0ce60a8d81006451a309ae`. Boy left shoe near cliff edge; adjust boy x to 290 in next stage.
+- S07 boy final x290; added left tree/rock group provisional `x0,y0,sx=.68,sy=.92,z=5`, [render #8417](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8417), [inspect #8418](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8418), SHA `16ce92cc72fd96db1dbc952a5baa30c4a13f638ce10944090ea1f16d318664da`. Tree hit hard lower artwork edge before frame bottom; corrected to sx=.85,sy=1.05 in S08.
+- S08 exactly **eight** independently SHA-locked source images, **no extra backdrop**, static Windows [render #8419](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8419) HTTP200, [actual image inspect #8420](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8420) HTTP200, and **independent source+output deterministic replay verify [#8421](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8421) HTTP200 `GENERIC_MULTIPLANE_REPLAY_VERIFIED`**. Output native **1672×941 PNG**, SHA **`ba22d0a473336ffe682466e540d80efd30e7525d4d84cfa0fcc51c5fe585954a`**; Windows original static frame folder `C:\\contentplatform\\contentplatform\\generated\\images\\scene-renders\\configurable-multiplane-v1\\scene-shadow-realm-s08-eight\\opening.png` (based on established static renderer storage; actual worker `relativeFolder` and SHA returned by render/inspect).
+
+### Exact final scene registered poses (original 1672×941 canvas)
+| Back to front ID | Z | X | Y | Scale X | Scale Y |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| distant-world (castle moon hills) | 80 | 0 | 0 | 1 | 1 |
+| rune-gateway | 27 | 815 | 80 | .35 | .65 |
+| stone-path | 20 | 445 | 573 | .55 | .39 |
+| cloaked-trio | 15 | 810 | 440 | .28 | .31 |
+| flying-owl | 12 | 237 | 288 | .175 | .215 |
+| boy | 10 | 290 | 360 | .38 | .54 |
+| left-tree-rocks | 5 | 0 | 0 | .85 | 1.05 |
+| right-pillar-boulders | 4 | 0 | 0 | 1 | 1 |
+
+### Real user-visible screenshot archived from actual Windows inspect, no fabricated image
+
+The exact JPEG `sampleBase64` returned by independent Windows worker inspect [#8420](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8420) was saved via GitHub binary blob `21df38569d494a788ec9f3d3abb3f27f7f2f0d71` without regenerating/repainting. Committed source-unchanged to active branch `docs/short-production-runs/previews/shadow-realm-s08-eight-camera-zero-windows.jpg`, commit `283864437d2cc3d8aa44248812d478055d2d8a6e`, actual JPEG byte size **47463** verified by Git tree readback. This is the **native Windows-generated inspect preview JPEG**, not the native full-res PNG and not a final owner-approved exact-pixel match. [View actual JPEG](https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/short-production-runs/previews/shadow-realm-s08-eight-camera-zero-windows.jpg).
+
+### Artistic review and restrictions
+
+All original source PNGs remain immutable; no image-generation retries, portal masking, next-world source, camera flight, drone transition or MP4 was run. The rune arch has ordinary alpha showing the CURRENT WORLD background, not a live opening into another world. Opening static S08 is real and visually coherent but **owner artistic approval remains PENDING**. Specific potential remaining polish: boy foot-to-step apparent contact and distance/perspective versus reference and differences in exact RGB from independently produced original cutouts; replay verifies only physical sources/output, not exact pixel-match of all reference colors. The versioned still was produced to show the owner first, as requested; no further artwork changes unless artist review merits it.
