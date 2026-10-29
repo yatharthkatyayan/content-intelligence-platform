@@ -11047,3 +11047,25 @@ def preview_fishing_hook_video(payload: dict = Body(...)):
     except subprocess.CalledProcessError as error:
         raise HTTPException(status_code=500, detail="Hook source frame extraction failed") from error
 
+
+
+# Exact-folder Episode 03 reference-image inspection / hash-safe local rename.
+@app.get("/api/v1/media/derpy-episode03/references/page/{page_index}")
+def derpy_episode03_reference_page(page_index: int):
+    from .derpy_episode03_references import page
+    try:
+        return page(MEDIA_ROOT, page_index)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/v1/media/derpy-episode03/references/rename")
+def derpy_episode03_reference_rename(payload: dict = Body(...)):
+    from .derpy_episode03_references import rename
+    if set(payload) != {"files"}:
+        raise HTTPException(status_code=400, detail="Expected only files list")
+    try:
+        return rename(MEDIA_ROOT, payload["files"])
+    except (ValueError, OSError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+

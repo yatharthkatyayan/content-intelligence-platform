@@ -257,6 +257,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-depth-travel.cartoon-forest-reference-leg-gap-r8.render",
     "media.multiplane-depth-travel.forest-approach-b-camera-v1.render",
     "media.asset-library.organize",
+    "media.derpy-episode03.references.rename",
     "media.forest-svg-kit.install",
     "media.forest-static-scene.render",
     "media.forest-png-source.install",
@@ -4047,6 +4048,16 @@ def command_to_call(
     action: str,
     args: dict[str, Any],
 ) -> HttpCall:
+    if action == "media.derpy-episode03.references.page":
+        if set(args) != {"page"} or type(args["page"]) is not int or not 0 <= args["page"] <= 19:
+            raise ValueError("Episode 03 inspect requires page integer 0..19")
+        return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/derpy-episode03/references/page/{args['page']}")
+
+    if action == "media.derpy-episode03.references.rename":
+        if set(args) != {"files"} or not isinstance(args["files"], list):
+            raise ValueError("Episode 03 rename requires files array")
+        return HttpCall("POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/derpy-episode03/references/rename", args)
+
     if action == "media.amv-v3-subject-focus-preview":
         # Bounded read-only source detector preview; never authorizes crop,
         # actor identity, source processing, release or arbitrary commands.
