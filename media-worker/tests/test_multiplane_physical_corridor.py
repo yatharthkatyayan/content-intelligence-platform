@@ -72,7 +72,7 @@ def test_one_static_world_and_true_multiple_z_holes():
         start=corridor._camera(0,dur,end,host,hole)
         assert start.z==0
         approach=corridor._camera(2.8,dur,end,host,hole)
-        beyond=corridor._camera(5.9,dur,end,host,hole)
+        beyond=corridor._camera(4.7,dur,end,host,hole)
         shot0=corridor._render_frame(a,physical,hole,start,(320,180),host,clearance)
         shot1=corridor._render_frame(a,physical,hole,approach,(320,180),host,clearance)
         shot2=corridor._render_frame(a,physical,hole,beyond,(320,180),host,clearance)
