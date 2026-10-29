@@ -1,46 +1,47 @@
-# Shadow Realm — approved image and 16-cutout 2.5D plan (2026-10-29)
+# Shadow Realm — approved source, exit-first MINIMAL cutout plan (2026-10-29)
 
-## Owner decision and current state
+> **LATEST OWNER DECISION: 8 PROPOSED assets, not the old 16.** The art itself is approved as the reference, **not** a completed cutout collection, finished static reconstruction, accepted exit destination or Windows-rendered film. The prior 16-artwork plan is superseded on 2026-10-29 and survives in Git history. This plan follows [exit-first minimum meaningful cutouts](../../MULTIPLANE_EXIT_FIRST_MINIMUM_MEANINGFUL_CUTOUTS_CONTRACT.md).
 
-Owner selected uploaded original `Moonlit Wizard’s Stand-Off(1).png` as the master reference artwork for Shadow Realm, the world after Pastoral Forest. The original shows a large left twisted tree and nearby rocks; a boy with crimson scarf and lit wand facing three cloaked masked figures; a flying owl; a stepped rocky stone bridge/path; a purple-rune ruined arch; near right ruined pillar and rocks; distant magical castle/viaduct, stone spires, mountains, purple moon, and clouds. Preserve the clean illustrated, economical cartoon style and exact recognizable camera-zero composition. No cutout images, Windows scene preview, or video have been generated or accepted through this planning document. The uploaded image is NOT asserted to exist on the Windows worker. Confirm dimensions/SHA and Windows source path via actual readback before registering cutouts.
+## Source art and exit identification — MUST COME FIRST
 
-## Exact proposed inventory: 16 independent art assets, back to front
+Original: uploaded `Moonlit Wizard’s Stand-Off(1).png` (the owner-selected Shadow Realm master illustration). Preserve its purple night palette, simple readable linework, left tree/rocks, boy with wand facing three cloaked opponents, flying owl, stepped stone bridge, giant rune-marked ruined gateway, right foreground stones/pillar, remote castle, mountains and moon.
 
-Use a distinct numbered **single-target image editing/inpainting prompt** for each asset with the same physical original image attached. These are **cutout artwork assets**, not 16 opaque rectangles. The depth groups can have multiple assets without inventing new objects. The actual local Z and projected XY/scale are **to be calibrated**, not borrowed from Pastoral P2 hardcodes.
+**Proposed exit into the NEXT world:** the large purple-rune broken stone arch in the **right-center of the image**, behind/around the three cloaked figures and at the far end of the stone path. It is the only convincing navigable aperture. **The owner has not approved its exact exit throat, following-world identity or actual flight path.** Do not pretend Pastoral→Shadow Realm is already built; Shadow Realm's entrance is likewise to be linked only when approved. The gateway's physical opening must be real-alpha/occlusion-aware when used as a link, with current-world sky/path masked only on camera rays through the aperture so the next world can be seen directly.
 
-| # | Independent art asset | Physical layering / inclusion |
+**Behind this exit, current-world inert backdrop:** purple sky and moon, clouds, distant mountains, castle and its long stone viaduct, distant rock spires/cliffs. The camera has no established reason to interact with these separately. **Paint as ONE unified background cutout.** A second would be permitted only after a specific shot demonstrates an actual visual benefit; absolute maximum 2 behind-exit inert art assets.
+
+**Before/at the exit:** rune gateway, stone stair/bridge approach, three cloaked characters, flying owl, boy, left tree/rocks and right stone pillar/rocks. Distinct cutout only where independent parallax, reveal/occlusion, movement or traversal warrants it. Names alone never justify separate PNGs.
+
+## Lean baseline: exactly eight source-art assets, back to front
+
+| # | Asset image to generate | Why independent / how grouped |
 | --- | --- | --- |
-| 01 | Moonlit violet sky + purple moon + far cloud shapes | One complete **opaque** distant backplate, remove/reconstruct all near objects; no duplicated near castle/gateway |
-| 02 | Full distant mountain horizon and haze | Complete broad scenery silhouette/underpainting, proper alpha above mountains |
-| 03 | Distant multi-tower magical castle on hill | Independent castle/hill silhouette, small lit windows; restore lower hill behind closer rock/portal |
-| 04 | Castle viaduct / long stone aqueduct bridge | Independent complete arched bridge linking castle/right distance, coherent below-span alpha |
-| 05 | Intermediate dark rock spires, mesas, valley cliffs | One low/mid-depth landscape grouping, remove duplicate gateway figures, paint hidden continuations |
-| 06 | Rune-illuminated ruined stone gate/arch | One physically complete gateway frame, both jambs/top arch and purple carved strokes; **true alpha through throat**, no painted dark block or fake checkerboard |
-| 07 | Continuous stepped stone approach / bridge deck and support | Reconstruct uninterrupted traversable stairs/deck beneath boy and masked figures; plan actual perspective/ground geometry, not a pasted upright floor card used as final 3D terrain |
-| 08 | Left masked cloaked figure | Standalone full body and purple wand effect, complete hidden shoes/cloak |
-| 09 | Center/front masked cloaked figure | Standalone full body, mask, cloak and wand effects |
-| 10 | Right masked cloaked figure | Standalone full body and purple wand effect |
-| 11 | Flying owl | Whole independent wing/feather/eye silhouette, source-faithful pose |
-| 12 | Boy with crimson scarf and glowing wand | Whole standalone character/scarf/wand; original boy face, pose, footwear and gold glow; restore obscured body |
-| 13 | Giant twisted left foreground tree | Full connected trunk and branched canopy with real alpha between branches; complete off-canvas/occluded base only as necessary |
-| 14 | Left foreground boulder/stone ledge group | Independent lower-left stones, visually cover natural tree/base and path where original requires |
-| 15 | Right foreground rock cluster | Independent lower-right and bottom-right stones, underpaint hidden facets |
-| 16 | Huge broken right-edge foreground stone pillar | Independent towering near-right dark slab/pillar, cropped naturally by frame, maintain distinct depth from right boulders |
+| 01 | Complete distant moonlit landscape — sky, moon, clouds, castle, viaduct, all distant mountains/spires/hills | **ONE background**, opaque and compositable; all elements remain behind exit and noninteractive. No more distant art by default |
+| 02 | Broken arch / glowing rune gateway **only** | Separate structural foreground-to-background exit and actual alpha-open throat; no opaque painted wall across passage |
+| 03 | Complete stepped stone path / bridge / terrain | Traversable, overlaps figures and foreground; complete missing stone surfaces under feet; mapped onto proper terrain geometry, not an arbitrary upright full-frame backing |
+| 04 | THREE cloaked opponents **together in one alpha cutout** | Same approximate interaction/depth group for initial shot; preserve all three complete masked bodies and purple wands. Split only if a selected action/close pass requires it |
+| 05 | Flying owl | Independent movement/path through air relative to boy and scenery |
+| 06 | Boy with scarf and lit wand | Hero sprite can move/stand at separate depth; keep scarf, wand and light in same artwork unless later animation needs a separately keyed part |
+| 07 | Left twisted tree + lower-left rocks/ledges together | One useful left foreground occluder/depth plane; keep source occlusion baked within group; separate tree/rocks only for visible needed relative parallax |
+| 08 | Tall right broken pillar + lower-right boulders together | One useful right foreground occluder/depth plane; split only if necessary for independently passing behind/through elements or reference fidelity |
 
-**Counting rule:** 1 opaque background + 15 independently alpha-tested layered asset images = **16** total artwork units. Do not split tiny glyphs, the boy's wand glow, or separate feathers into new art files; associate them with their parent asset unless future animation needs real independent motion. If visual QA proves e.g. distant viaduct and castle were inseparable without duplicate paint, a combined asset is acceptable as a documented count revision—not a redesign. Conversely do not merge three figures if independent positioning/movement matters.
+**Baseline count: 1 noninteractive background + 7 near/structural groups = 8 artwork cutouts.** This is a considered starting recommendation, not a hard universal quota. A future 9th cutout must be justified with a concrete shot demonstrating why the extra independent object materially improves the experience. A 2nd backdrop is justified only if one unified backdrop demonstrably underperforms on the planned route, and there can never be 3 inert behind-exit cutouts.
 
-## Back-to-front reconstruction and checks
+## Production procedure / exit gates
 
-1. Before generating: lock image identity, original source color/scale/screen coordinates, coarse Z families, prospective camera-zero occlusion graph, and intended Shadow Realm rune arch aperture for a **potential next-world exit** (exit destination not yet selected). Decide which near cutouts hide provisional far imagery to avoid needless retries.
-2. Generate one standalone cutout image at a time, in numerical back-to-front order, preserving visible near-source silhouettes and filling unseen areas **only via image generation/inpainting**. No programmatic crop, alpha manufacture, SVG trace or segmentation to create art.
-3. A valid non-background PNG must have genuine RGBA transparency outside its complete physical silhouette and within natural empty openings. The single far-sky plate may be opaque. Individually inspect rendered image content and alpha, not just name.
-4. Place one newly accepted asset into the generic manifest and run Windows preview after each meaningful addition. Compare the full **opening view** with the supplied original. Fix important visible registration/occlusion defects before adding the next layer; do not fly a camera or render a video before the owner approves the opening. No new specialized tree, owl, or figure renderer.
-5. Compact, meaningful locally relative Z/parallax; use the previous world's exit as Shadow Realm local camera origin `(0,0,0)`, rigidly transformed into the global continuous path. The **preceding world's own aperture and immediately trailing backing** are ~1–2 positive Z units apart, not the entire depth span of Shadow Realm. Preserve this world's distinct Z distribution and full-resolution source art. Avoid low-res enlarged cutouts.
-6. The rune gateway's actual alpha must be open; when designated as an exit, the reusable camera-projected portal stencil excludes Shadow Realm opaque sky/ground on valid rays so the following world appears **directly through** it while foreground characters/arch retain natural occlusion. Do not punch the same fixed XY hole through every card. No portal has been connected or rendered for Shadow Realm yet.
+1. Keep approved reference immutable; verify actual uploaded and owner Windows source pixel identity/dimensions/hashes separately. Uploaded art is not presumed synchronized to Windows.
+2. Register an approximate opening geometry, occlusion hierarchy, single far backdrop, and a small set of planned drone positions. Mark proposed aperture, actor/path collision and which near layer hides which far layer.
+3. Generate **one** complete source-locked image edit/inpainted asset at a time, back to front. Source-visible close characters/architecture must match; generate hidden parts only with image-generation/inpainting and genuine alpha, never programmatic masks/crops/SVG traces.
+4. Composite on the **existing generic Windows media-worker scene system**; inspect the actual frame-zero output after each placed asset and compare it to this original. Preserve useful source candidates rather than endlessly regenerating inconsequential hidden details.
+5. Accept only assets that improve the chosen shot; merge or omit no-benefit extras. Approve the full opening composition **before** any camera flight.
+6. For connected world geometry: approved previous-world aperture = Shadow Realm local camera origin (0,0,0); preserve its own meaningful local Z for interacting/near groups. The previous world's backing is approximately 1–2 Z behind the previous opening, **not** a limit for the Shadow Realm internal scenic depth. Real next-world visibility is via the reusable projective portal mask, not fixed screen holes, iris, painted transition or background wall.
+7. Do not falsely imply image generation, static preview, deploy or MP4 is done; no generated assets and no Shadow Realm render have been verified in this planning task.
 
-## Related authoritative repo instructions and precedent
+## Precedent, superseded count, and canonical rules
 
-- `AGENTS.md` and `docs/AGENT_BOOTSTRAP.md` on the active `feature/engagement-bait-cross-episode-render` branch.
-- `docs/MULTIPLANE_GENERATIVE_SUBLAYER_AND_PORTAL_RULES.md` and `docs/MULTIPLANE_REFERENCE_TO_SCENE_WORKFLOW.md` (one generated complete cutout at a time; depth-sensitive precision and composite-first reuse).
-- `docs/MULTIPLANE_PORTAL_RELATIVE_CONNECTED_WORLDS_CONTRACT.md` and `docs/short-production-runs/2026-10-29-p3-portal-relative-implementation.md` (aperture-local origin; meaningful destination depth).
-- Closest prior cutout organization: `docs/short-production-runs/2026-10-29-ancient-runes-strict-source-cutout-prompt-index.md` (12 individually specified Ancient Runes assets) and `media-worker/assets/scene-packs/ancient-runes/metadata/ancient-runes-camera-zero-12-layer-v1.json`. Forest 8-plane and Night City sequential scenery-only S18 are useful depth and visual-QA precedents; neither justifies adding needless micro-assets.
+- **Prior history (now SUPERSEDED):** the original 16-unit breakdown individually separated sky, mountains, castle, viaduct, rock spires, three opponents, left tree/rocks and right pillar/rocks. That broke the new minimum-effective rule by allocating cutouts to nouns rather than worthwhile depth/interaction. No such 16 images had been created, so nothing must be discarded.
+- [Binding minimum-effective cutout contract](../../MULTIPLANE_EXIT_FIRST_MINIMUM_MEANINGFUL_CUTOUTS_CONTRACT.md)
+- [Source-to-scene reconstruction](../../MULTIPLANE_REFERENCE_TO_SCENE_WORKFLOW.md)
+- [True-alpha and generative layer/portal rules](../../MULTIPLANE_GENERATIVE_SUBLAYER_AND_PORTAL_RULES.md)
+- [Portal-relative world transforms](../../MULTIPLANE_PORTAL_RELATIVE_CONNECTED_WORLDS_CONTRACT.md)
+- Proven methodological references: 12-unit Ancient Runes prompt history, eight-plane Pastoral Forest, Night City S18 back-to-front scenery QA and P3 verified Windows connected-world demo. Their counts are NOT templates for future scenes.
