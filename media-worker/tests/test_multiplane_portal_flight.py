@@ -97,3 +97,16 @@ def test_bounded_video_requests():
         bad["destinationFull"]["layers"][1]["sha256"]="0"*64
         with pytest.raises(ValueError):
             hd._validate(root,bad)
+
+
+def test_portal_iris_does_not_expose_destination_card_edges_too_early():
+    mask=Image.new("L",(320,180),0)
+    ImageDraw.Draw(mask).ellipse((130,60,190,120),fill=255)
+    half=hd._expanded_mask((320,180),mask,0.5)
+    # At the halfway reveal the original chest remains a circular window;
+    # nearby rectangular scenery edges must stay behind Ancient Runes.
+    assert half.getpixel((160,90))==255
+    assert half.getpixel((10,10))==0
+    complete=hd._expanded_mask((320,180),mask,1.0)
+    assert complete.getpixel((0,0))==255
+    assert complete.getpixel((319,179))==255
