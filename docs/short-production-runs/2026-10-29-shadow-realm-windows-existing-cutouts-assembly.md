@@ -12,3 +12,11 @@ Discover the **actual files** under owner Windows `generated/images/shadow realm
 
 ## Production status
 PENDING actual shadow realm folder readback and visually grounded layer map, then static original-matched Windows assembly. This ledger must be updated after real receipts. Do not claim completion from code, tests or issue processing alone.
+
+
+## Generic world-folder diagnostic implementation committed
+- Added `media-worker/app/night_city_asset_audit.py::inspect_world_page` and `GET /api/v1/media/world-assets/{world}/page/{page}`, reusing existing checksum/alpha/thumbnail read-only utilities for a *single immediate direct child* folder. Slug is restricted, symlink/oversize/scope checks and page bounds retained.
+- Registered generic control action `media.world-assets.page` in `control-agent/app.py` with `args: {"world":"shadow-realm","page":0}`; no arbitrary filesystem paths, no source mutations.
+- Added tests to `media-worker/tests/test_night_city_asset_audit.py`: validates SHA/alpha, readable names rather than guessed filenames, alias normalization, no mutation, and invalid/traversal input rejection.
+- Commits: `35017b46b5cb`, `d1b51ac16767`, `7ad411d98eee`, `b32f792f9477`. Code is universal for future world folders, not Shadow Realm-specific.
+- Still awaiting guarded Windows deployment and actual folder content; the 8-role cutout plan is NOT evidence that files have valid matching content. Do not connect the gateway to any next world.
