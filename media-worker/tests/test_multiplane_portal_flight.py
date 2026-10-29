@@ -58,6 +58,18 @@ def test_edited_native_props_never_enlarge_rasterized_preview():
             assert m.rgba is n.rgba
         for (m,_,_),(n,_,_) in zip(last[4],full[4]):
             assert (m.x,m.y,m.width,m.height)==(n.x,n.y,n.width,n.height)
+        # Original portal registration must follow moving host screen pixels.
+        # This was the exact production A1 defect: the chest panned, but
+        # miniature trees/mountains remained stuck at camera-zero.
+        cam=hd._camera(2.8,start,approach)
+        anchored=hd._tracked_mini(mini,a,hole,cam)
+        hill_before=next(p for p,_,_ in mini[4] if p.id=="hills")
+        hill_after=next(p for p,_,_ in anchored[4] if p.id=="hills")
+        assert abs(hill_before.x-hill_after.x)+abs(hill_before.y-hill_after.y)>0.00001
+        assert hill_before.rgba is hill_after.rgba
+        assert hill_before.z==hill_after.z
+        assert hill_before.width==hill_after.width
+        assert hill_before.height==hill_after.height
         frame=hd._render_frame(a,mini,full,hole,0,approach,arrival,start,end,(320,180))
         assert frame.size==(320,180)
         assert frame.mode=="RGB"
