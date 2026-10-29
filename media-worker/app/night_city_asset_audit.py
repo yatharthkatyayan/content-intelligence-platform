@@ -187,3 +187,65 @@ def ancient_runes_asset_page(page: int):
         return inspect_ancient_runes_page(Path(os.getenv("MEDIA_ROOT","/app/generated")),page)
     except ValueError as exc:
         raise HTTPException(status_code=422,detail=str(exc)) from exc
+
+
+# Generic reusable read-only inspection for any SINGLE DIRECT world folder.
+# Name is a slug, not an arbitrary path: no traversal, absolute names or nested
+# folders can be requested. Reuse the existing source-preserving QA primitives.
+def inspect_world_page(media_root: Path, world: str, page: int) -> dict:
+    import re
+    if not isinstance(world, str) or not re.fullmatch(r"[a-z][a-z0-9-]{1,50}", world):
+        raise ValueError("World must be a short lowercase scene slug")
+    if type(page) is not int or not 0 <= page < 20:
+        raise ValueError("World audit page must be 0..19")
+    images = (media_root.resolve() / "images").resolve()
+    root = None
+    if images.is_dir():
+        for item in sorted(images.iterdir(), key=lambda p: p.name.casefold()):
+            if not item.is_dir() or item.is_symlink():
+                continue
+            slug = "-".join(item.name.lower().replace("_", " ").replace("-", " ").split())
+            if slug == world:
+                root = item.resolve()
+                break
+    if root is None:
+        return {"status": "WORLD_IMAGE_FOLDER_NOT_FOUND", "expected": "generated/images/" + world,
+                "totalFiles": 0, "page": page, "files": []}
+    files, truncated = _paths(root)
+    selected = files[page*PAGE_SIZE:(page+1)*PAGE_SIZE]
+    canvas = Image.new("RGB", (648, 340), (17, 19, 29))
+    draw = ImageDraw.Draw(canvas)
+    records = []
+    for idx, path in enumerate(selected):
+        try:
+            rec, thumb = _preview(path, root)
+        except (OSError, ValueError):
+            records.append({"filename": path.relative_to(root).as_posix(),
+                            "error": "UNREADABLE_IMAGE"})
+            continue
+        records.append(rec)
+        x, y = (idx % 3)*216, (idx // 3)*170
+        canvas.paste(thumb, (x+8,y+4))
+        draw.text((x+8,y+138),f"{page*PAGE_SIZE+idx+1:02d} {rec['filename'][:26]}",fill=(248,248,250))
+        draw.text((x+8,y+151),f"{rec['width']}x{rec['height']} alpha0 {rec['fractionTransparent']:.2f}",fill=(183,192,220))
+    buff = BytesIO()
+    quality = 55
+    while True:
+        buff.seek(0);buff.truncate()
+        canvas.save(buff,format="JPEG",quality=quality,optimize=True)
+        if buff.tell()<33000 or quality<=27:
+            break
+        quality-=7
+    return {"status": "OK", "root": "generated/images/" + root.name,
+            "totalFiles": len(files), "truncated": truncated, "page": page,
+            "pageSize": PAGE_SIZE, "pages": (len(files)+PAGE_SIZE-1)//PAGE_SIZE,
+            "files": records, "previewMime": "image/jpeg",
+            "previewBase64": base64.b64encode(buff.getvalue()).decode("ascii")}
+
+
+@router.get("/api/v1/media/world-assets/{world}/page/{page}")
+def world_asset_page(world: str, page: int):
+    try:
+        return inspect_world_page(Path(os.getenv("MEDIA_ROOT","/app/generated")),world,page)
+    except ValueError as exc:
+        raise HTTPException(status_code=422,detail=str(exc)) from exc
