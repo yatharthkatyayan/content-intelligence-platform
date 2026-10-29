@@ -1,0 +1,13 @@
+# P3 — generic portal-relative world connections (2026-10-29)
+
+Owner rule: each opening defines the next world's local camera (0,0,0). Place the previous world's immediate backing 1–2 Z units behind its opening. Preserve the next world's original independent layer-depth differences; no hardcoded far-Z offset or tiny forest depth spread. Connect worlds with one global camera trajectory; all code generic, scene parameters data-only.
+
+Historical reference: Windows P1 issue #8335; Windows P2 render #8350 and independently verified #8356. P2 assets/videos remain immutable. Work uses the active branch feature/engagement-bait-cross-episode-render and source-reviewed AGENTS.md, bootstrap, phase rules, generic projector, source-locked scenes, existing portal and physical corridor renderers.
+
+Code committed: media-worker/app/multiplane_connected_worlds.py; media-worker/app/application.py; control-agent/app.py. Tests: media-worker/tests/test_multiplane_connected_worlds.py. Scene: media-worker/assets/scene-packs/ancient-runes/metadata/ancient-runes-pastoral-origin-relative-p3.json. Control actions: media.multiplane.connected-worlds.render, inspect, verify. Full contract: docs/MULTIPLANE_PORTAL_RELATIVE_CONNECTED_WORLDS_CONTRACT.md and capability index docs/PLATFORM_CAPABILITIES.md.
+
+P3 keeps the Ancient Runes opening host at Z35; its two rear plates become Z36.5 and Z36.53. Pastoral Forest local Z8–80 remains naturally staggered from the opening, source images unchanged. World-relative transforms support local X/Y/Z, entry rotation and scaled physical quads, chained connections and world-relative camera keyframes.
+
+Deployment request GitHub control issue #8358 received HTTP202 UPDATE_REQUESTED. Status issues #8359, #8360, #8361 were used to inspect local updater logs. A successful deploy, unit test results, Windows P3 MP4 and independent FFprobe/decoded-frame review must be recorded before marking the runtime verified. Original P2 unchanged; owner artistic review separate.
+
+Expected Windows-only P3 video: generated/videos/configurable-multiplane-v1/connected-worlds/flight-ancient-runes-pastoral-origin-relative-p3/camera-flight.mp4. Do not assume that path exists until the actual Windows media worker confirms it.
