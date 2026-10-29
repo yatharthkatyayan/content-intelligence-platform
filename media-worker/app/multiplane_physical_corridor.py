@@ -105,7 +105,16 @@ def _static_destination(mini, base, spread):
     prepared=[]
     for p,meta,index in mini[4]:
         if p.id=="sky":
-            prepared.append((p,meta,index))
+            # The original Pastoral sky is Z80 in its independent scene.
+            # Once the forest is moved behind Ancient Runes at Z140, sky Z80
+            # would be in FRONT of every tree/hill and hide all scenery
+            # until the camera crosses it. Put that SAME source-sky card at
+            # genuine distant depth while preserving camera-zero coverage.
+            far_z=max(1000.0,base+spread*max(q.z for q,_,_ in mini[4])+50.0)
+            factor=far_z/p.z
+            sky=replace(p,z=far_z,x=p.x*factor,y=p.y*factor,
+                        width=p.width*factor,height=p.height*factor)
+            prepared.append((sky,meta,index))
             continue
         z=base+p.z*spread
         factor=z/p.z
