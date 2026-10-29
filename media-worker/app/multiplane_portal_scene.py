@@ -125,16 +125,18 @@ def _draw_props(frame, prepared, cam, size, minimum_z=None, maximum_z=None,
 
 
 def render_portal_frame(prepared_a, prepared_b, ellipse: PortalDefinition,
-                        cam=None):
+                        cam=None, output_size=None):
     """Render World B through the giant AND all farther World A layers.
 
     This static-first API uses the same generic projector; future camera flight
     may call it at sampled global camera poses after validating coverage.
     """
     cam = cam or projector.Camera(0.,0.,0.)
-    size=prepared_a[1]
-    if size != prepared_b[1]:
+    if prepared_a[1] != prepared_b[1]:
         raise ValueError("Portal worlds must have equal canvas")
+    size=tuple(output_size) if output_size is not None else prepared_a[1]
+    if len(size)!=2 or any(type(v) is not int or v < 64 or v > 4096 for v in size):
+        raise ValueError("Unsupported projected output dimensions")
     host=next(p for p,_,_ in prepared_a[4] if p.id == ellipse.layer_id)
     portal_mask=_screen_aperture(host,ellipse,cam,size)
     if portal_mask is None:
@@ -145,14 +147,14 @@ def render_portal_frame(prepared_a, prepared_b, ellipse: PortalDefinition,
     # through the aperture. We do NOT claim full flight or camera continuity.
     world_b=Image.new("RGBA",size,(0,0,0,0))
     if prepared_b[2].getchannel("A").getextrema()==(255,255):
-        world_b.alpha_composite(prepared_b[2])
+        world_b.alpha_composite(prepared_b[2].resize(size,Image.Resampling.LANCZOS) if prepared_b[2].size != size else prepared_b[2])
     _draw_props(world_b,prepared_b,projector.Camera(0.,0.,0.),size)
 
     # The original far background and any ground behind the host are fully
     # opaque where painted; their alpha is cut only along the projected chest.
     world_a_rear=Image.new("RGBA",size,(0,0,0,0))
     if prepared_a[2].getchannel("A").getextrema()==(255,255):
-        world_a_rear.alpha_composite(prepared_a[2])
+        world_a_rear.alpha_composite(prepared_a[2].resize(size,Image.Resampling.LANCZOS) if prepared_a[2].size != size else prepared_a[2])
     _draw_props(world_a_rear,prepared_a,cam,size,minimum_z=host.z)
     alpha=world_a_rear.getchannel("A")
     alpha.paste(0,(0,0),portal_mask)
