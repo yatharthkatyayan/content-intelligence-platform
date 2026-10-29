@@ -177,7 +177,7 @@ def _expanded_mask(size,original,ease):
         return original
     # Accelerating iris from actual projected chest location. Reveals *full
     # native source art* rather than upscaling the tiny approved preview.
-    radius=r+(math.hypot(size[0],size[1])+r)*ease
+    radius=r+(math.hypot(size[0],size[1])+r)*(ease**5)
     mask=Image.new("L",size,0)
     ImageDraw.Draw(mask).ellipse((int(cx-radius),int(cy-radius),
                                  int(cx+radius),int(cy+radius)),fill=255)
