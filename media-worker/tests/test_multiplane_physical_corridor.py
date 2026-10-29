@@ -62,6 +62,11 @@ def test_one_static_world_and_true_multiple_z_holes():
         physical=corridor._static_destination(mini,base,spread)
         names={p.id:p for p,_,_ in physical[4]}
         assert names["hill"].z>100
+        # Destination sky must be BEHIND its newly offset mountains/trees.
+        # Regression: P1 placed original sky z1000? no: unshifted Z80, which
+        # covered all B scenery in early actual Windows frames.
+        assert names["sky"].z>names["hill"].z
+        assert names["sky"].z>max(p.z for p,_,_ in a[4])
         assert names["hill"].rgba is next(p for p,_,_ in mini[4] if p.id=="hill").rgba
         for p,_,_ in mini[4]:
             if p.id=="sky":
