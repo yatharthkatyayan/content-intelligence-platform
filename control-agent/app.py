@@ -275,6 +275,7 @@ MUTATING_ACTIONS = {
     "media.multiplane-scene.camera-flight.render",
     "media.multiplane.world-transition.render",
     "media.multiplane.portal-scene.render",
+    "media.multiplane.portal-flight.render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
@@ -5539,6 +5540,56 @@ def command_to_call(
             raise ValueError("Fixed original source tree readback takes no parameters")
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
+
+    if action == "media.multiplane.portal-flight.render":
+        if set(args) != {"flightId","portalScene","destinationFull","flight"}:
+            raise ValueError("HD portal flight requires flightId, portalScene, destinationFull, flight")
+        if not isinstance(args["flightId"],str) or not re.fullmatch(r"flight-[a-z0-9][a-z0-9-]{1,54}",args["flightId"]):
+            raise ValueError("Unsafe immutable HD flight ID")
+        for name in ("portalScene","destinationFull"):
+            value=args[name]
+            if not isinstance(value,dict):
+                raise ValueError("Expected SHA-pinned input scenes")
+        settings=args["flight"]
+        if (not isinstance(settings,dict) or set(settings)!={
+                "durationSeconds","fps","outputSize","approachEndXYZ",
+                "portalExpandStartSeconds","portalExpandEndSeconds","destinationEndXYZ"}):
+            raise ValueError("Invalid HD portal flight settings")
+        if settings["outputSize"] not in ([1920,1080],[1600,900],[1280,720]):
+            raise ValueError("Only approved HD frame sizes allowed")
+        fps=settings["fps"]
+        if type(fps) is not int or not 12<=fps<=24:
+            raise ValueError("Unsafe HD FPS")
+        for key,low,high in (
+                ("durationSeconds",5,12),
+                ("portalExpandStartSeconds",2,12),
+                ("portalExpandEndSeconds",2,12)):
+            val=settings[key]
+            if type(val) not in (int,float) or not math.isfinite(val) or not low<=val<=high:
+                raise ValueError("Invalid numeric HD flight parameter")
+        if settings["durationSeconds"]*fps>240:
+            raise ValueError("Too many Windows HD frames")
+        for key in ("approachEndXYZ","destinationEndXYZ"):
+            v=settings[key]
+            if (not isinstance(v,list) or len(v)!=3 or
+                    any(type(x) not in (int,float) or not math.isfinite(x)
+                        or not -20<=x<=20 for x in v)):
+                raise ValueError("Invalid bounded HD XYZ")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-portal-flight/render",args)
+
+    if action in ("media.multiplane.portal-flight.inspect","media.multiplane.portal-flight.verify"):
+        if (set(args) != ({"flightId","which"} if action.endswith(".inspect") else {"flightId"})
+            or not isinstance(args.get("flightId"),str)
+            or not re.fullmatch(r"flight-[a-z0-9][a-z0-9-]{1,54}",args["flightId"])):
+            raise ValueError("Expected safe HD flight ID")
+        if action.endswith(".inspect"):
+            if type(args["which"]) is not int or not 0<=args["which"]<=5:
+                raise ValueError("HD preview index 0..5 required")
+            return HttpCall("GET",
+                f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-portal-flight/inspect/{args['flightId']}/{args['which']}")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-portal-flight/verify/{args['flightId']}")
 
     if action == "media.multiplane.portal-scene.render":
         if set(args) != {"revision","scene","destination","portal"}:
