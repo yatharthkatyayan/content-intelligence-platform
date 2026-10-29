@@ -11,3 +11,11 @@ P3 keeps the Ancient Runes opening host at Z35; its two rear plates become Z36.5
 Deployment request GitHub control issue #8358 received HTTP202 UPDATE_REQUESTED. Status issues #8359, #8360, #8361 were used to inspect local updater logs. A successful deploy, unit test results, Windows P3 MP4 and independent FFprobe/decoded-frame review must be recorded before marking the runtime verified. Original P2 unchanged; owner artistic review separate.
 
 Expected Windows-only P3 video: generated/videos/configurable-multiplane-v1/connected-worlds/flight-ancient-runes-pastoral-origin-relative-p3/camera-flight.mp4. Do not assume that path exists until the actual Windows media worker confirms it.
+
+## Validated platform deployment and next QA gate
+
+- First update #8358 deployed intermediate SHA 7f6c24888bcf, retained for reproducibility.
+- Final guarded update #8364 was accepted with HTTP202, then verified by independent control-agent update-status #8375 as **deployed SHA ccaa2ce1587e549c5b70ccb48bd958789bfb4424**, Windows stack healthy. Updater logs: Spring 185 tests PASS, Python app overlay source compilation, media-worker existing notification/review unit tests, bridge and SVG reference checks, all checked before local platform replacement.
+- Note: the newly authored **media-worker/tests/test_multiplane_connected_worlds.py** suite is committed but the updater's media-worker test invocation only targets its existing app.* unittest list; do not claim this new pytest suite ran. Its specific tests still require an independently executed dedicated test run. The Windows integrated P3 render is the additional runtime proof gate.
+- Requested real Windows high-resolution P3 via control issue #8376 using exact immutable source-pinned manifest and new generic control action. Last observed result: CONTENT CONTROL PROCESSING; do not claim a successful MP4, encoded hash or artistic acceptance until a terminal HTTP200 render result and independently verified source/video/decoded-frame inspection are collected.
+- Any future P3 corrected video uses a fresh unique ID and is written only to the owner Windows generated/videos/ tree; historical P2 output unchanged.
