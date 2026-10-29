@@ -276,6 +276,7 @@ MUTATING_ACTIONS = {
     "media.multiplane.world-transition.render",
     "media.multiplane.portal-scene.render",
     "media.multiplane.portal-flight.render",
+    "media.multiplane.physical-corridor.render",
     "media.forest-v2-reference.frame-zero-extract-left-tree",
     "media.forest-png-compare.render",
     "media.forest-png-compare-v2.render",
@@ -5540,6 +5541,47 @@ def command_to_call(
             raise ValueError("Fixed original source tree readback takes no parameters")
         return HttpCall("GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/forest-approach-b-v2/frame-zero-original-left-tree-inspect")
+
+    if action == "media.multiplane.physical-corridor.render":
+        if set(args)!={"flightId","portalScene","destinationFull","flight"}:
+            raise ValueError("Expected physical-corridor flightId and two source-locked worlds")
+        fid=args.get("flightId")
+        if not isinstance(fid,str) or not re.fullmatch(r"flight-[a-z0-9][a-z0-9-]{1,54}",fid):
+            raise ValueError("Invalid corridor flightId")
+        if not isinstance(args["portalScene"],dict) or not isinstance(args["destinationFull"],dict):
+            raise ValueError("Physical corridor requires valid source-backed scene objects")
+        f=args["flight"]
+        if (not isinstance(f,dict) or set(f)!={"durationSeconds","fps","outputSize","endZ",
+              "pastoralBaseZ","pastoralDepthSpread","rearClearanceSlope"}):
+            raise ValueError("Expected exact physically static corridor settings")
+        if f["outputSize"] not in ([1920,1080],[1600,900],[1280,720]):
+            raise ValueError("Unsupported native resolution")
+        if type(f["fps"]) is not int or not 12 <= f["fps"] <= 24:
+            raise ValueError("Invalid FPS")
+        for name,lo,hi in (("durationSeconds",6,13),("endZ",36,347),
+                           ("pastoralBaseZ",110,350),("pastoralDepthSpread",.001,.5),
+                           ("rearClearanceSlope",.22,1.2)):
+            value=f[name]
+            if type(value) not in (int,float) or not math.isfinite(value) or not lo<=value<=hi:
+                raise ValueError("Physical corridor setting must be finite and bounded")
+        if f["fps"]*f["durationSeconds"]>240:
+            raise ValueError("Too many HD corridor frames")
+        return HttpCall("POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-physical-corridor/render",args)
+
+    if action in ("media.multiplane.physical-corridor.inspect","media.multiplane.physical-corridor.verify"):
+        expected={"flightId","which"} if action.endswith(".inspect") else {"flightId"}
+        if (set(args)!=expected or not isinstance(args.get("flightId"),str)
+            or not re.fullmatch(r"flight-[a-z0-9][a-z0-9-]{1,54}",args["flightId"])):
+            raise ValueError("Invalid physical corridor inspect/verify parameters")
+        suffix="inspect" if action.endswith(".inspect") else "verify"
+        if suffix=="inspect":
+            if type(args["which"]) is not int or not 0<=args["which"]<=5:
+                raise ValueError("Expected six-sample index")
+            return HttpCall("GET",
+                f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-physical-corridor/inspect/{args['flightId']}/{args['which']}")
+        return HttpCall("GET",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/multiplane-physical-corridor/verify/{args['flightId']}")
 
     if action == "media.multiplane.portal-flight.render":
         if set(args) != {"flightId","portalScene","destinationFull","flight"}:
