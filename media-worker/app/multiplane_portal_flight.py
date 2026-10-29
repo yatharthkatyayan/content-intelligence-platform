@@ -159,8 +159,8 @@ def _render_frame(a,mini,full,aperture,t,approach,arrival,start,end,size):
     cam_a=_camera(min(t,start),start,approach)
     if t<start:
         # Existing source-verified projected aperture remains exact at frame0.
-        frame=render_portal_frame(a,mini,aperture,cam_a)
-        return frame.resize(size,Image.Resampling.LANCZOS).convert("RGB")
+        frame=render_portal_frame(a,mini,aperture,cam_a,output_size=size)
+        return frame.convert("RGB")
 
     progress=_ease((t-start)/(end-start))
     cam_b=projector.Camera(arrival[0]*_ease((t-start)/(end-start+1.0)),
@@ -173,8 +173,7 @@ def _render_frame(a,mini,full,aperture,t,approach,arrival,start,end,size):
 
     # This base stays at bounded magnification. The actual iris grows to
     # screen fill, but A artwork never gets enlarged to arbitrary sizes.
-    base=render_portal_frame(a,mini,aperture,cam_a)
-    base=base.resize(size,Image.Resampling.LANCZOS)
+    base=render_portal_frame(a,mini,aperture,cam_a,output_size=size)
     host=next(p for p,_,_ in a[4] if p.id==aperture.layer_id)
     projected=_screen_aperture(host,aperture,cam_a,size)
     if projected is None:
