@@ -1,0 +1,14 @@
+# Shadow Realm — existing Windows artwork inventory and opening-only scene assembly (2026-10-29)
+
+## Owner scope
+Discover the **actual files** under owner Windows `generated/images/shadow realm`, visually audit content + transparency, compose the approved 1672×941 camera-zero image from suitable existing cutouts, show the actual Windows opening preview and seek artistic review. **Do NOT create/activate a gateway/portal to the next world, no world connection and no camera/video flight.** Keep original flat master source `Moonlit Wizard’s Stand-Off(1).png` as immutable RGB/geometry authority (previously pinned source SHA `9945f5dbd51a41fac84045f575d95cbaf2956328d02327cf101b8cb43055670f`). One inert far background by default, max two only with visible reason, and near assets grouped when meaningful.
+
+## Preflight (observed)
+- Active owning GitHub branch checked: `feature/engagement-bait-cross-episode-render` latest docs commit `f671d45ad4f0`, default main stale.
+- Read branch `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, `docs/PHASE_RULES/INDEX.md`, canonical exit-first, generative source-preserving image and reference-to-scene rules.
+- Historical successful control path: GitHub issue `[CONTROL]` -> `media.multiplane-scene.render` -> Windows `generated/images/scene-renders/configurable-multiplane-v1/{revision}/opening.png`, independent `.inspect` and `.verify`. Night City #8110–#8115, #8167–#8169 gave genuine Windows previews and hashes; Ancient Runes #8184–#8185 uses read-only folder image audit.
+- First current inventory control request [#8382](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/8382) called `media.multiplane-depth-travel.image-inventory` successfully (HTTP 200) but it lists **root** `generated/images` only, NOT its `shadow realm` subfolder. Do not guess actual child file names/hashes or pretend that listing proves asset availability.
+- Existing read-only folder audit code `media-worker/app/night_city_asset_audit.py` knows only hardcoded Night City and Ancient Runes. For reusability, extend with a strictly sandboxed **single direct world-folder name** inspector, reusing the current image/hash/alpha/thumbnail code and page caps (not arbitrary file access). Guarded deploy required before actual owner Windows readback.
+
+## Production status
+PENDING actual shadow realm folder readback and visually grounded layer map, then static original-matched Windows assembly. This ledger must be updated after real receipts. Do not claim completion from code, tests or issue processing alone.
