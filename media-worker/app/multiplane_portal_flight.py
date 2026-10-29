@@ -105,6 +105,35 @@ def _camera(t, end_time, target):
                             target[2]*q, 0., 0., 0.)
 
 
+def _tracked_mini(mini,a,aperture,cam):
+    """Pin the tiny world to the MOVING projected host aperture.
+
+    Without this adjustment World B remains at its frame-zero XY even as the
+    real chest window pans under the moving camera, showing only empty sky.
+    Every layer is shifted at its OWN z distance using inverse pinhole math,
+    so the original asset image, scale, relative arrangement, z and alpha
+    remain unchanged.
+    """
+    host=next(p for p,_,_ in a[4] if p.id==aperture.layer_id)
+    source=_screen_aperture(host,aperture,projector.Camera(0.,0.,0.),a[1])
+    projected=_screen_aperture(host,aperture,cam,a[1])
+    if source is None or projected is None:
+        raise ValueError("Aperture leaves valid projected camera view")
+    sx,sy,_=_aperture_center(source)
+    tx,ty,_=_aperture_center(projected)
+    dx,dy=tx-sx,ty-sy
+    focal=projector._focal(a[1])
+    moved=[]
+    for p,meta,index in mini[4]:
+        if p.id=="sky":
+            v=p
+        else:
+            v=replace(p,x=p.x+dx*p.z/focal,
+                      y=p.y-dy*p.z/focal)
+        moved.append((v,meta,index))
+    return (mini[0],mini[1],mini[2],mini[3],moved)
+
+
 def _destination(mini,full,mix):
     """Reconstruct at source resolution, never upscale a tiny portal bitmap."""
     fmap={p.id:p for p,_,_ in full[4]}
@@ -157,23 +186,24 @@ def _expanded_mask(size,original,ease):
 
 def _render_frame(a,mini,full,aperture,t,approach,arrival,start,end,size):
     cam_a=_camera(min(t,start),start,approach)
+    aligned_mini=_tracked_mini(mini,a,aperture,cam_a)
     if t<start:
         # Existing source-verified projected aperture remains exact at frame0.
-        frame=render_portal_frame(a,mini,aperture,cam_a,output_size=size)
+        frame=render_portal_frame(a,aligned_mini,aperture,cam_a,output_size=size)
         return frame.convert("RGB")
 
     progress=_ease((t-start)/(end-start))
     cam_b=projector.Camera(arrival[0]*_ease((t-start)/(end-start+1.0)),
                            arrival[1]*_ease((t-start)/(end-start+1.0)),
                            arrival[2]*_ease((t-start)/(end-start+1.0)))
-    reg=_destination(mini,full,progress)
+    reg=_destination(aligned_mini,full,progress)
     target=_draw_destination(reg,cam_b,size)
     if progress>=1.0:
         return target.convert("RGB")
 
     # This base stays at bounded magnification. The actual iris grows to
     # screen fill, but A artwork never gets enlarged to arbitrary sizes.
-    base=render_portal_frame(a,mini,aperture,cam_a,output_size=size)
+    base=render_portal_frame(a,aligned_mini,aperture,cam_a,output_size=size)
     host=next(p for p,_,_ in a[4] if p.id==aperture.layer_id)
     projected=_screen_aperture(host,aperture,cam_a,size)
     if projected is None:
