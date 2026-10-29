@@ -11,11 +11,13 @@ from app import multiplane_connected_worlds as worlds
 from app.multiplane_scene_config import _spec
 
 
-def _image(root,name,color,ring=False):
+def _image(root,name,color,ring=False,near=False):
     folder=root/"images"
     folder.mkdir(exist_ok=True)
     path=folder/name
-    img=Image.new("RGBA",(320,180),color)
+    img=Image.new("RGBA",(320,180),(0,0,0,0) if near else color)
+    if near:
+        ImageDraw.Draw(img).rectangle((0,145,75,179),fill=color)
     if ring:
         ImageDraw.Draw(img).ellipse((115,45,205,135),
                                     outline=(0,255,200,255),width=6)
@@ -25,7 +27,7 @@ def _image(root,name,color,ring=False):
 
 def _test_request(root,origin_host="threshold",yaw=0,third=False):
     h={
-        "near":_image(root,"near.png",(170,45,70,255)),
+        "near":_image(root,"near.png",(170,45,70,255),near=True),
         "host":_image(root,"host.png",(65,50,70,255),ring=True),
         "back":_image(root,"back.png",(25,40,120,255)),
         "sky":_image(root,"sky.png",(85,185,250,255)),
