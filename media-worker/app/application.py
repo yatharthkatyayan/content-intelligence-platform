@@ -7,6 +7,7 @@ from .multiplane_world_transition import router as multiplane_world_transition_r
 from .multiplane_portal_scene import router as multiplane_portal_scene_router
 from .multiplane_portal_flight import router as multiplane_portal_flight_router
 from .multiplane_physical_corridor import router as multiplane_physical_corridor_router
+from .multiplane_connected_worlds import router as multiplane_connected_worlds_router
 from .cinematic_multiplane import router as cinematic_multiplane_router
 from .word_multiplane import router as word_multiplane_router
 from .asset_library import router as asset_library_router
@@ -44,6 +45,7 @@ app.include_router(multiplane_world_transition_router)
 app.include_router(multiplane_portal_scene_router)
 app.include_router(multiplane_portal_flight_router)
 app.include_router(multiplane_physical_corridor_router)
+app.include_router(multiplane_connected_worlds_router)
 app.include_router(cinematic_multiplane_router)
 app.include_router(word_multiplane_router)
 app.include_router(asset_library_router)
