@@ -322,6 +322,15 @@ def _render_world(index,ids,prepared,edges,placements,cam,size):
         rel=tuple(cam.__getattribute__(k)-place.origin[j] for j,k in enumerate(("x","y","z")))
         inv=tuple(sum(place.rotation[i][j]*rel[i] for i in range(3))/place.scale for j in range(3))
         before=inv[2]<host.z-.10
+        if before:
+            # The child world is visible ONLY through the opening while
+            # the camera is outside its host. Even gaps in an incomplete A
+            # backdrop must not leak a second world across the frame.
+            if portal is None:
+                scene=Image.new("RGBA",size,(0,0,0,0))
+            else:
+                from PIL import ImageChops
+                scene.putalpha(ImageChops.multiply(scene.getchannel("A"),portal))
     else:
         edge=host=portal=None
         before=False
