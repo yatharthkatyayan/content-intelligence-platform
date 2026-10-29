@@ -1,6 +1,6 @@
 # Shadow Realm — approved source, exit-first MINIMAL cutout plan (2026-10-29)
 
-> **LATEST OWNER DECISION: 8 PROPOSED assets, not the old 16.** The art itself is approved as the reference, **not** a completed cutout collection, finished static reconstruction, accepted exit destination or Windows-rendered film. The prior 16-artwork plan is superseded on 2026-10-29 and survives in Git history. This plan follows [exit-first minimum meaningful cutouts](../../MULTIPLANE_EXIT_FIRST_MINIMUM_MEANINGFUL_CUTOUTS_CONTRACT.md).
+> **LATEST OWNER DECISION: 8 PROPOSED assets, not the old 16.** The art itself is approved as the reference, **not** a completed cutout collection, finished static reconstruction, accepted exit destination or Windows-rendered film. The prior 16-artwork plan is superseded on 2026-10-29 and survives in Git history. This plan follows [exit-first minimum meaningful cutouts](../MULTIPLANE_EXIT_FIRST_MINIMUM_MEANINGFUL_CUTOUTS_CONTRACT.md).
 
 ## Source art and exit identification — MUST COME FIRST
 
@@ -40,8 +40,8 @@ Original: uploaded `Moonlit Wizard’s Stand-Off(1).png` (the owner-selected Sha
 ## Precedent, superseded count, and canonical rules
 
 - **Prior history (now SUPERSEDED):** the original 16-unit breakdown individually separated sky, mountains, castle, viaduct, rock spires, three opponents, left tree/rocks and right pillar/rocks. That broke the new minimum-effective rule by allocating cutouts to nouns rather than worthwhile depth/interaction. No such 16 images had been created, so nothing must be discarded.
-- [Binding minimum-effective cutout contract](../../MULTIPLANE_EXIT_FIRST_MINIMUM_MEANINGFUL_CUTOUTS_CONTRACT.md)
-- [Source-to-scene reconstruction](../../MULTIPLANE_REFERENCE_TO_SCENE_WORKFLOW.md)
-- [True-alpha and generative layer/portal rules](../../MULTIPLANE_GENERATIVE_SUBLAYER_AND_PORTAL_RULES.md)
-- [Portal-relative world transforms](../../MULTIPLANE_PORTAL_RELATIVE_CONNECTED_WORLDS_CONTRACT.md)
+- [Binding minimum-effective cutout contract](../MULTIPLANE_EXIT_FIRST_MINIMUM_MEANINGFUL_CUTOUTS_CONTRACT.md)
+- [Source-to-scene reconstruction](../MULTIPLANE_REFERENCE_TO_SCENE_WORKFLOW.md)
+- [True-alpha and generative layer/portal rules](../MULTIPLANE_GENERATIVE_SUBLAYER_AND_PORTAL_RULES.md)
+- [Portal-relative world transforms](../MULTIPLANE_PORTAL_RELATIVE_CONNECTED_WORLDS_CONTRACT.md)
 - Proven methodological references: 12-unit Ancient Runes prompt history, eight-plane Pastoral Forest, Night City S18 back-to-front scenery QA and P3 verified Windows connected-world demo. Their counts are NOT templates for future scenes.
