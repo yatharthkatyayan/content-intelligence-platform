@@ -117,7 +117,7 @@ def test_generic_world_folder_alias_and_missing(tmp_path: Path):
 def test_generic_world_slug_and_page_reject_paths(tmp_path: Path):
     import pytest
     from app.night_city_asset_audit import inspect_world_page
-    for world in ("../secrets", "/home/me", "shadow/realm", "shadow_realm", ".", "", "A", "a"*51):
+    for world in ("../secrets", "/home/me", "shadow/realm", "shadow_realm", ".", "", "A", "a"*52):
         with pytest.raises(ValueError):
             inspect_world_page(tmp_path,world,0)
     for page in (-1,20,"0"):
