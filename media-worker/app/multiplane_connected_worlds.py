@@ -24,7 +24,7 @@ from .multiplane_free_flight import (
     drone_pose_at, validate_drone_keyframes, camera_path_manifest,
 )
 from .multiplane_portal_scene import PortalDefinition, _giant_hole, _ellipse_mask
-from .multiplane_scene_config import FLIGHTS, FLIGHT_RE, _json, _sha, _spec
+from .multiplane_scene_config import FLIGHTS, FLIGHT_RE, ID_RE, _json, _sha, _spec
 from .multiplane_portal_flight import _probe
 
 router = APIRouter()
@@ -186,7 +186,7 @@ def _prepare(root, request):
         if not isinstance(world,dict) or set(world)!={"id","scene"}:
             raise ValueError("Each world requires ID and original scene")
         name=world["id"]
-        if not isinstance(name,str) or not FLIGHT_RE.fullmatch(name) or name in ids:
+        if not isinstance(name,str) or not ID_RE.fullmatch(name) or name in ids:
             raise ValueError("World ID must be unique, safe and stable")
         spec=_spec(root,world["scene"])
         if spec[2].getchannel("A").getextrema()!=(0,0):
