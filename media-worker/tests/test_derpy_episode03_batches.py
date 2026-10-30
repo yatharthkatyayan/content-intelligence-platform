@@ -18,15 +18,19 @@ class Episode03BatchTests(unittest.TestCase):
         self.b1 = self.root / "Batch 1"
         self.b2 = self.root / "batch_02"
         self.b3 = self.root / "batch 3"
+        self.b8 = self.root / "Batch 8"
         self.b1.mkdir(parents=True)
         self.b2.mkdir(parents=True)
         self.b3.mkdir(parents=True)
+        self.b8.mkdir(parents=True)
         self.first = self.b1 / "download (1).png"
         self.second = self.b2 / "download.png"
         self.third = self.b3 / "random.png"
+        self.eighth = self.b8 / "last.png"
         Image.new("RGB", (320, 180), (120, 80, 70)).save(self.first)
         Image.new("RGB", (1920, 1080), (90, 100, 110)).save(self.second)
         Image.new("RGB", (1672, 941), (12, 60, 92)).save(self.third)
+        Image.new("RGB", (1672, 941), (45, 60, 92)).save(self.eighth)
 
     def tearDown(self):
         self.temp.cleanup()
@@ -37,7 +41,7 @@ class Episode03BatchTests(unittest.TestCase):
 
     def test_summary_scoped_batches(self):
         batches = summary(self.generated)["batches"]
-        self.assertEqual([(b["batch"], b["imageCount"]) for b in batches], [(1, 1), (2, 1), (3, 1)])
+        self.assertEqual([(b["batch"], b["imageCount"]) for b in batches], [(1, 1), (2, 1), (3, 1), (8, 1)])
 
     def test_page_detail_real_visual_and_dimensions(self):
         a = page(self.generated, 1, 0)["files"][0]
@@ -50,6 +54,8 @@ class Episode03BatchTests(unittest.TestCase):
         c = detail(self.generated, 3, 0)
         self.assertEqual((c["width"], c["height"]), (1672, 941))
         self.assertEqual(page(self.generated, 3, 0)["files"][0]["fileName"], self.third.name)
+        self.assertEqual(page(self.generated, 8, 0)["files"][0]["fileName"], self.eighth.name)
+        self.assertEqual(detail(self.generated, 8, 0)["width"], 1672)
 
     def test_hash_guarded_rename_preserves_bytes(self):
         old_hash = self.digest(self.first)
