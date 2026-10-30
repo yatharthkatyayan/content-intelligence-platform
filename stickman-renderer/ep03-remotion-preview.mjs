@@ -6,8 +6,8 @@ import {join, resolve} from 'node:path';
 const GENERATED_ROOT=resolve(process.env.CONTENT_PLATFORM_GENERATED_DIR||'/app/generated');
 const SRC=join(GENERATED_ROOT,'derpy-meme-images','timeline changing events','episode 03 - europe group chat','batch 1');
 const PUBLIC=resolve('public/ep03-preview');
-const OUTPUT=join(GENERATED_ROOT,'videos','ep03-europe-group-chat-remotion-first30-v1.mp4');
-const MANIFEST=join(GENERATED_ROOT,'videos','ep03-europe-group-chat-remotion-first30-v1.json');
+const OUTPUT=join(GENERATED_ROOT,'videos','ep03-europe-group-chat-remotion-first30-v2.mp4');
+const MANIFEST=join(GENERATED_ROOT,'videos','ep03-europe-group-chat-remotion-first30-v2.json');
 let busy=false;
 
 async function sha256(file){
@@ -52,7 +52,7 @@ export async function renderEpisode03Preview30(){
     return {status:'EXISTING_VERIFIED_SOURCE_MATCH',relativeOutputPath:'generated/videos/'+OUTPUT.split('/').at(-1),sizeBytes:size.size,assets:assets.length,sha256:await sha256(OUTPUT)};
    }
   }catch(e){if(e.code!=='ENOENT')throw e;}
-  await execFile('./node_modules/.bin/remotion',['render','src/ep03-preview/index.ts','EuropeGroupChatPreview30',OUTPUT,'--codec=h264','--crf=19','--concurrency=2','--browser-executable=/usr/bin/chromium','--chrome-mode=chrome-for-testing','--log=verbose']);
+  await execFile('./node_modules/.bin/remotion',['render','src/ep03-preview/index.ts','EuropeGroupChatPreview30',OUTPUT,'--codec=h264','--crf=19','--concurrency=2','--browser-executable=/usr/bin/chromium','--chrome-mode=chrome-for-testing','--muted','--log=verbose']);
   const data=await stat(OUTPUT);
   if(data.size<100000)throw new Error('Rendered MP4 unexpectedly small');
   const probe=await execFile('ffprobe',['-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',OUTPUT],20000);
