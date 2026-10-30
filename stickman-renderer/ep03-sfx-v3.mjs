@@ -21,7 +21,7 @@ const CUES={
   'year-tick':{sec:.31,type:'year'},
 };
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const noise=(i)=>{let x=((i+1)*747796405+2891336453)>>>0;x=Math.imul(x^(x>>>16),2246822519)>>>0;return ((x^(x>>>13))/4294967295)*2-1;};
+const noise=(i)=>{let x=((i+1)*747796405+2891336453)>>>0;x=Math.imul(x^(x>>>16),2246822519)>>>0;return (((x^(x>>>13))>>>0)/4294967295)*2-1;};
 function synth(type,t,d,i){
   const u=t/d, fade=Math.pow(Math.sin(Math.PI*clamp(u,0,1)),.72);
   const wave=(hz)=>Math.sin(TWO_PI*hz*t);
