@@ -90,9 +90,9 @@ allowlisted action or important operational capability changes.
 - moment.final-plan.get
 - moment.final-plan.submit
 - media.render
-- media.derpy-episode03.batches.summary (read-only, no args; Batch 1/2/3 folder discovery)
-- media.derpy-episode03.batches.page (read-only; args batch 1/2/3 and page 0..39; 4 image thumbnails)
-- media.derpy-episode03.batches.detail (read-only; args batch 1/2/3 and index 0..119; enlarged preview)
+- media.derpy-episode03.batches.summary (read-only, no args; Batch 1..8 folder discovery)
+- media.derpy-episode03.batches.page (read-only; args batch 1..8 and page 0..39; 4 image thumbnails)
+- media.derpy-episode03.batches.detail (read-only; args batch 1..8 and index 0..119; enlarged preview)
 - media.derpy-episode03.batches.promote-approved (Batch 2 I018–I025 only; SHA-guarded replacement; archive superseded PNGs in place; requires idempotencyKey)
 - media.derpy-episode03.batches.rename (mutating, SHA-guarded PNG scene filename repairs, requires idempotencyKey)
 - media.night-city.assets.page (read-only; args `{"page":0}`, 0–19; owner `generated/images/night city` images, 6 metadata/preview tiles per page; no source modifications)
