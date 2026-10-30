@@ -259,6 +259,7 @@ MUTATING_ACTIONS = {
     "media.asset-library.organize",
     "media.derpy-episode03.references.rename",
     "media.derpy-episode03.batches.rename",
+    "media.derpy-episode03.batches.promote-approved",
     "media.forest-svg-kit.install",
     "media.forest-static-scene.render",
     "media.forest-png-source.install",
@@ -4068,6 +4069,11 @@ def command_to_call(
         if set(args) != {"batch", "index"} or type(args["batch"]) is not int or args["batch"] not in (1, 2, 3) or type(args["index"]) is not int or not 0 <= args["index"] <= 119:
             raise ValueError("Batch detail requires batch 1/2/3 and image index 0..119")
         return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/derpy-episode03/batches/{args['batch']}/detail/{args['index']}")
+
+    if action == "media.derpy-episode03.batches.promote-approved":
+        if set(args) != {"files"} or not isinstance(args["files"], list):
+            raise ValueError("Approved Batch 2 promotion requires files array")
+        return HttpCall("POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/derpy-episode03/batches/2/promote-approved", {"files": args["files"]})
 
     if action == "media.derpy-episode03.batches.rename":
         if set(args) != {"batch", "files"} or type(args["batch"]) is not int or args["batch"] not in (1, 2, 3) or not isinstance(args["files"], list):
