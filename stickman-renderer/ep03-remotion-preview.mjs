@@ -52,7 +52,7 @@ export async function renderEpisode03Preview30(){
     return {status:'EXISTING_VERIFIED_SOURCE_MATCH',relativeOutputPath:'generated/videos/'+OUTPUT.split('/').at(-1),sizeBytes:size.size,assets:assets.length,sha256:await sha256(OUTPUT)};
    }
   }catch(e){if(e.code!=='ENOENT')throw e;}
-  await execFile('./node_modules/.bin/remotion',['render','src/ep03-preview/index.ts','EuropeGroupChatPreview30',OUTPUT,'--codec=h264','--crf=19','--concurrency=2','--browser-executable=/usr/bin/chromium','--log=error']);
+  await execFile('./node_modules/.bin/remotion',['render','src/ep03-preview/index.ts','EuropeGroupChatPreview30',OUTPUT,'--codec=h264','--crf=19','--concurrency=2','--browser-executable=/usr/bin/chromium','--chrome-mode=chrome-for-testing','--log=verbose']);
   const data=await stat(OUTPUT);
   if(data.size<100000)throw new Error('Rendered MP4 unexpectedly small');
   const probe=await execFile('ffprobe',['-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',OUTPUT],20000);
