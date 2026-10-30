@@ -127,6 +127,7 @@ const Graphics:React.FC<{shot:Shot,f:number}>=({shot,f})=>{
        color:shot.tone,textShadow:'0 5px 16px rgba(0,0,0,.75)'}}>{year}</div>
    </>;
   }
+ }
 };
 
 const Scene:React.FC<{shot:Shot,index:number}>=({shot,index})=>{
