@@ -11069,3 +11069,42 @@ def derpy_episode03_reference_rename(payload: dict = Body(...)):
     except (ValueError, OSError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+
+
+# EP003 Batch 1/2: fixed-folder audit and hash-guarded filename repair.
+@app.get("/api/v1/media/derpy-episode03/batches/summary")
+def derpy_episode03_batches_summary():
+    from .derpy_episode03_batches import summary
+    try:
+        return summary(MEDIA_ROOT)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/media/derpy-episode03/batches/{batch}/page/{page_index}")
+def derpy_episode03_batch_page(batch: int, page_index: int):
+    from .derpy_episode03_batches import page
+    try:
+        return page(MEDIA_ROOT, batch, page_index)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/media/derpy-episode03/batches/{batch}/detail/{image_index}")
+def derpy_episode03_batch_detail(batch: int, image_index: int):
+    from .derpy_episode03_batches import detail
+    try:
+        return detail(MEDIA_ROOT, batch, image_index)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/v1/media/derpy-episode03/batches/{batch}/rename")
+def derpy_episode03_batch_rename(batch: int, payload: dict = Body(...)):
+    from .derpy_episode03_batches import rename
+    if set(payload) != {"files"}:
+        raise HTTPException(status_code=400, detail="Expected only files array")
+    try:
+        return rename(MEDIA_ROOT, batch, payload["files"])
+    except (ValueError, OSError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
