@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 from app.derpy_episode03_references import RELATIVE_DIR
-from app.derpy_episode03_batches import summary, page, detail, rename
+from app.derpy_episode03_batches import summary, page, detail, rename, promote_approved_replacements
 
 
 class Episode03BatchTests(unittest.TestCase):
@@ -76,6 +76,58 @@ class Episode03BatchTests(unittest.TestCase):
     def test_rejects_traversal(self):
         with self.assertRaises(ValueError):
             rename(self.generated, 1, [{"from": "../download.png", "to": "EP003-WW2-I001-STILL-v02.png", "expectedSha256": "0" * 64}])
+
+    def _prepare_promotion(self):
+        dest = self.b2 / "EP003-WW2-I018-STILL-v02.png"
+        Image.new("RGB", (30, 20), (120, 0, 0)).save(dest)
+        return dest, [{"from": "download.png", "to": dest.name, "expectedNewSha256": self.digest(self.second), "expectedOldSha256": self.digest(dest)}]
+
+    def test_promote_new_and_archive_superseded_byte_identical(self):
+        target, mappings = self._prepare_promotion()
+        old_sha, new_sha = self.digest(target), self.digest(self.second)
+        result = promote_approved_replacements(self.generated, mappings)
+        self.assertEqual(result["status"], "PROMOTED_AND_SHA_VERIFIED")
+        self.assertEqual(result["promotedCount"], 1)
+        self.assertTrue(result["originalsPreserved"])
+        self.assertTrue(result["files"][0]["verified"])
+        archive = self.b2 / result["files"][0]["archive"]
+        self.assertEqual(self.digest(target), new_sha)
+        self.assertEqual(self.digest(archive), old_sha)
+        self.assertFalse(self.second.exists())
+
+    def test_promote_rejects_stale_hash_without_changing_files(self):
+        target, mappings = self._prepare_promotion()
+        mappings[0]["expectedOldSha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            promote_approved_replacements(self.generated, mappings)
+        self.assertTrue(target.exists())
+        self.assertTrue(self.second.exists())
+
+    def test_promote_rejects_occupied_archive(self):
+        target, mappings = self._prepare_promotion()
+        archive = self.b2 / f"{target.stem}-SUPERSEDED-{self.digest(target)[:12]}.png"
+        archive.write_bytes(b"occupied")
+        with self.assertRaises(ValueError):
+            promote_approved_replacements(self.generated, mappings)
+        self.assertTrue(target.exists())
+        self.assertTrue(self.second.exists())
+
+    def test_promote_rejects_other_scene(self):
+        target, mappings = self._prepare_promotion()
+        mappings[0]["to"] = "EP003-WW2-I026-STILL-v02.png"
+        with self.assertRaises(ValueError):
+            promote_approved_replacements(self.generated, mappings)
+        self.assertTrue(target.exists())
+        self.assertTrue(self.second.exists())
+
+    def test_promote_rejects_mixed_good_bad_batch_before_mutation(self):
+        target, mappings = self._prepare_promotion()
+        second = dict(mappings[0])
+        second["to"] = "EP003-WW2-I019-STILL-v02.png"
+        with self.assertRaises(ValueError):
+            promote_approved_replacements(self.generated, mappings + [second])
+        self.assertTrue(target.exists())
+        self.assertTrue(self.second.exists())
 
     def test_batch_resolution_fail_closed(self):
         (self.root / "batch-one").mkdir()
