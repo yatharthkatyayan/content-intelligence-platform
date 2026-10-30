@@ -108,6 +108,7 @@ allowlisted action or important operational capability changes.
 - media.multiplane-depth-travel.poc (original 7-layer 2D portal demo; no args = immutable r1; only revision=r2 allowed for improved late-layer timing)
 - media.render-repo-file
 - media.stickman-motion-test-v1.render (no args, 6-second original motion only; immutable host MP4)
+- media.ep03.remotion-preview30.render (fixed no-args, first 12 pre-existing local EP003 PNGs, 30s silent 1920x1080 Remotion MP4; no source art regenerated)
 - media.stickman-svg-motion-v1.render (no args; true full-resolution resvg/FFmpeg vector animation)
 - media.stickman-svg-motion-v1.preview (read-only bounded PNG proof)
 
