@@ -218,3 +218,90 @@ def rename(generated_root: Path, batch: int, requests: list[dict]) -> dict:
             } for src, dst, expected in mappings
         ],
     }
+
+
+def promote_approved_replacements(generated_root: Path, requests: list[dict]) -> dict:
+    """Promote reviewed EP003 I018-I025 replacements, retaining originals beside them.
+
+    Limited to the existing Batch 2 direct directory. SHA-guard both sides and
+    refuse occupied backup names. All moves are lossless filesystem renames.
+    """
+    folder = _folder(generated_root, 2)
+    if not isinstance(requests, list) or not 1 <= len(requests) <= 8:
+        raise ValueError("Expected between 1 and 8 reviewed replacement mappings")
+    mappings = []
+    seen_sources = set()
+    seen_targets = set()
+    seen_archives = set()
+    for item in requests:
+        if not isinstance(item, dict) or set(item) != {"from", "to", "expectedNewSha256", "expectedOldSha256"}:
+            raise ValueError("Expected from, to, expectedNewSha256, expectedOldSha256")
+        old_name, target_name = item["from"], item["to"]
+        if not isinstance(old_name, str) or not old_name or len(old_name) > 220 or Path(old_name).name != old_name or any(ch in old_name for ch in ("/", "\\", ":")):
+            raise ValueError("Replacement source must be a direct basename")
+        match = re.fullmatch(r"EP003-WW2-I(\d{3})-STILL-v02\.png", target_name) if isinstance(target_name, str) else None
+        if match is None or int(match.group(1)) not in range(18, 26):
+            raise ValueError("Only Episode 03 I018-I025 can be promoted")
+        new_sha, old_sha = item["expectedNewSha256"], item["expectedOldSha256"]
+        if any(not isinstance(v, str) or re.fullmatch(r"[0-9a-f]{64}", v) is None for v in (new_sha, old_sha)):
+            raise ValueError("Exact observed SHA256 hashes are required for both images")
+        if old_name in seen_sources or target_name in seen_targets:
+            raise ValueError("Duplicate source or scene")
+        src, dst = folder / old_name, folder / target_name
+        backup = folder / f"{dst.stem}-SUPERSEDED-{old_sha[:12]}.png"
+        if src == dst or backup in seen_archives:
+            raise ValueError("Source/target/backup overlap")
+        for path, expected_sha in ((src, new_sha), (dst, old_sha)):
+            if not path.is_file() or path.is_symlink() or path.suffix.lower() != ".png" or path.stat().st_size > MAX_IMAGE_BYTES or _sha(path) != expected_sha:
+                raise ValueError(f"Missing, unsafe or stale image: {path.name}")
+        if backup.exists() or backup.is_symlink():
+            raise ValueError(f"Refusing occupied backup: {backup.name}")
+        seen_sources.add(old_name)
+        seen_targets.add(target_name)
+        seen_archives.add(backup)
+        mappings.append((src, dst, backup, new_sha, old_sha))
+
+    # All eight mappings preflight before any move. Rollback on any exception.
+    staged = []
+    committed = []
+    try:
+        for src, dst, backup, new_sha, old_sha in mappings:
+            temp_new = folder / f".ep003-new-{uuid.uuid4().hex}.tmp"
+            temp_old = folder / f".ep003-old-{uuid.uuid4().hex}.tmp"
+            src.rename(temp_new)
+            try:
+                dst.rename(temp_old)
+            except Exception:
+                temp_new.rename(src)
+                raise
+            staged.append((src, dst, backup, temp_new, temp_old, new_sha, old_sha))
+        for src, dst, backup, temp_new, temp_old, new_sha, old_sha in staged:
+            temp_old.rename(backup)
+            temp_new.rename(dst)
+            committed.append((src, dst, backup, temp_new, temp_old, new_sha, old_sha))
+        for _src, dst, backup, _temp_new, _temp_old, new_sha, old_sha in staged:
+            if _sha(dst) != new_sha or _sha(backup) != old_sha:
+                raise ValueError("Post-promote SHA validation mismatch")
+    except Exception:
+        for src, dst, backup, temp_new, temp_old, _new_sha, _old_sha in reversed(staged):
+            # A partially committed pair may have just one of its two final moves.
+            if dst.exists() and not temp_new.exists():
+                dst.rename(temp_new)
+            if backup.exists() and not temp_old.exists():
+                backup.rename(temp_old)
+            if temp_old.exists() and not dst.exists():
+                temp_old.rename(dst)
+            if temp_new.exists() and not src.exists():
+                temp_new.rename(src)
+        raise
+    return {
+        "status": "PROMOTED_AND_SHA_VERIFIED", "batch": 2,
+        "promotedCount": len(mappings), "originalsPreserved": True,
+        "files": [
+            {
+                "from": src.name, "to": dst.name, "archive": backup.name,
+                "sha256": _sha(dst), "archivedSha256": _sha(backup),
+                "verified": _sha(dst) == new_sha and _sha(backup) == old_sha,
+            } for src, dst, backup, new_sha, old_sha in mappings
+        ],
+    }
