@@ -27,7 +27,7 @@ def _root(generated_root: Path) -> Path:
 
 def _batch_number(name: str) -> int | None:
     normalized = re.sub(r"[^a-z0-9]", "", name.casefold())
-    for number, words in ((1, ("1", "01", "one")), (2, ("2", "02", "two")), (3, ("3", "03", "three"))):
+    for number, words in ((1, ("1", "01", "one")), (2, ("2", "02", "two")), (3, ("3", "03", "three")), (4, ("4", "04", "four")), (5, ("5", "05", "five")), (6, ("6", "06", "six")), (7, ("7", "07", "seven")), (8, ("8", "08", "eight"))):
         if normalized in {
             f"batch{x}" for x in words
         } | {f"batch{x}images" for x in words}:
@@ -51,8 +51,8 @@ def _folders(root: Path) -> dict[int, Path]:
 
 
 def _folder(generated_root: Path, batch: int) -> Path:
-    if type(batch) is not int or batch not in (1, 2, 3):
-        raise ValueError("Batch must be 1, 2 or 3")
+    if type(batch) is not int or batch not in tuple(range(1, 9)):
+        raise ValueError("Batch must be between 1 and 8")
     value = _folders(_root(generated_root)).get(batch)
     if value is None:
         raise ValueError(f"Batch {batch} folder not found")
