@@ -11108,3 +11108,14 @@ def derpy_episode03_batch_rename(batch: int, payload: dict = Body(...)):
         return rename(MEDIA_ROOT, batch, payload["files"])
     except (ValueError, OSError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/v1/media/derpy-episode03/batches/2/promote-approved")
+def derpy_episode03_batch2_promote_approved(payload: dict = Body(...)):
+    from .derpy_episode03_batches import promote_approved_replacements
+    if set(payload) != {"files"}:
+        raise HTTPException(status_code=400, detail="Expected only files array")
+    try:
+        return promote_approved_replacements(MEDIA_ROOT, payload["files"])
+    except (ValueError, OSError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
