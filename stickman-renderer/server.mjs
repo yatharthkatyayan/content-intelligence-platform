@@ -1,4 +1,5 @@
 import {createServer} from 'node:http';
+import {renderEpisode03Preview30} from './ep03-remotion-preview.mjs';
 import {renderRun,inspectExisting,previewRun} from './render-lib.mjs';
 import {loadLibrary} from './library/registry.mjs';
 import {renderPoseSet,inspectAllPoses,previewPose} from './render-hero-art.mjs';
@@ -27,6 +28,13 @@ function send(res,status,value){
 
 const server=createServer(async(req,res)=>{
   try{
+    // Fixed owner-authorized Episode 03 first 30s: original Windows PNGs only.
+    if(req.method==='POST'&&req.url==='/api/v1/ep03/remotion-preview30/render'){
+      let body='';
+      for await(const chunk of req){body+=chunk.toString('utf8');if(body.length>64)return send(res,413,{error:'Empty JSON only'});}
+      if(body.trim()&&body.trim()!=='{}')return send(res,400,{error:'No arbitrary command, path or script is accepted'});
+      return send(res,200,await renderEpisode03Preview30());
+    }
     if(req.method==='GET'&&req.url==='/health'){
       return send(res,200,{status:'HEALTHY',service:'stickman-svg-renderer',gpu:false,assetLibraryId:assetLibrary.libraryId,libraryVersion:assetLibrary.libraryVersion,approvedRigCount:assetLibrary.assets.filter(a=>a.kind==='character'&&a.status==='approved'&&a.poseRigComplete===true).length});
     }
