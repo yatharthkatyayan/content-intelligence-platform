@@ -240,6 +240,7 @@ MUTATING_ACTIONS = {
     "media.stickman-film01.premium-reference-still-v1.render",
     "media.stickman-film01.premium-reference-still-v2.render",
     "media.ep03.remotion-preview30.render",
+    "media.ep03.remotion-preview30-v3.render",
     "media.stickman-svg-motion-v1.render",
     "media.stickman-motion-test-v1.render",
     "media.multiplane-depth-travel.poc",
@@ -5525,6 +5526,15 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-film01/mirror-acting-v1/preview",
+        )
+
+    if action == "media.ep03.remotion-preview30-v3.render":
+        if args:
+            raise ValueError("EP003 v3 motion-graphics/SFX render accepts no options")
+        return HttpCall(
+            "POST",
+            f"{STICKMAN_RENDERER_BASE_URL}/api/v1/ep03/remotion-preview30-v3/render",
+            {},
         )
 
     if action == "media.ep03.remotion-preview30.render":
