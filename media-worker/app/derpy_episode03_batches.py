@@ -1,4 +1,4 @@
-"""Read-only visual audit and checksum-guarded filename repair for EP003 Batch 1/2.
+"""Read-only visual audit and checksum-guarded filename repair for EP003 Batches 1–3.
 
 Only direct subfolders of the owner-approved Episode 03 generated tree are allowed.
 No recursive traversal, image generation, deletion, arbitrary paths or overwrites.
@@ -27,7 +27,7 @@ def _root(generated_root: Path) -> Path:
 
 def _batch_number(name: str) -> int | None:
     normalized = re.sub(r"[^a-z0-9]", "", name.casefold())
-    for number, words in ((1, ("1", "01", "one")), (2, ("2", "02", "two"))):
+    for number, words in ((1, ("1", "01", "one")), (2, ("2", "02", "two")), (3, ("3", "03", "three"))):
         if normalized in {
             f"batch{x}" for x in words
         } | {f"batch{x}images" for x in words}:
@@ -51,8 +51,8 @@ def _folders(root: Path) -> dict[int, Path]:
 
 
 def _folder(generated_root: Path, batch: int) -> Path:
-    if type(batch) is not int or batch not in (1, 2):
-        raise ValueError("Batch must be 1 or 2")
+    if type(batch) is not int or batch not in (1, 2, 3):
+        raise ValueError("Batch must be 1, 2 or 3")
     value = _folders(_root(generated_root)).get(batch)
     if value is None:
         raise ValueError(f"Batch {batch} folder not found")
