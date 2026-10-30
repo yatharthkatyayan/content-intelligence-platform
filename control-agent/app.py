@@ -4060,18 +4060,18 @@ def command_to_call(
         return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/derpy-episode03/batches/summary")
 
     if action == "media.derpy-episode03.batches.page":
-        if set(args) != {"batch", "page"} or type(args["batch"]) is not int or args["batch"] not in (1, 2) or type(args["page"]) is not int or not 0 <= args["page"] <= 39:
-            raise ValueError("Batch page requires batch 1/2 and page 0..39")
+        if set(args) != {"batch", "page"} or type(args["batch"]) is not int or args["batch"] not in (1, 2, 3) or type(args["page"]) is not int or not 0 <= args["page"] <= 39:
+            raise ValueError("Batch page requires batch 1/2/3 and page 0..39")
         return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/derpy-episode03/batches/{args['batch']}/page/{args['page']}")
 
     if action == "media.derpy-episode03.batches.detail":
-        if set(args) != {"batch", "index"} or type(args["batch"]) is not int or args["batch"] not in (1, 2) or type(args["index"]) is not int or not 0 <= args["index"] <= 119:
-            raise ValueError("Batch detail requires batch 1/2 and image index 0..119")
+        if set(args) != {"batch", "index"} or type(args["batch"]) is not int or args["batch"] not in (1, 2, 3) or type(args["index"]) is not int or not 0 <= args["index"] <= 119:
+            raise ValueError("Batch detail requires batch 1/2/3 and image index 0..119")
         return HttpCall("GET", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/derpy-episode03/batches/{args['batch']}/detail/{args['index']}")
 
     if action == "media.derpy-episode03.batches.rename":
-        if set(args) != {"batch", "files"} or type(args["batch"]) is not int or args["batch"] not in (1, 2) or not isinstance(args["files"], list):
-            raise ValueError("Batch rename requires batch 1/2 and files array")
+        if set(args) != {"batch", "files"} or type(args["batch"]) is not int or args["batch"] not in (1, 2, 3) or not isinstance(args["files"], list):
+            raise ValueError("Batch rename requires batch 1/2/3 and files array")
         return HttpCall("POST", f"{MEDIA_WORKER_BASE_URL}/api/v1/media/derpy-episode03/batches/{args['batch']}/rename", {"files": args["files"]})
 
     if action == "media.derpy-episode03.references.rename":
