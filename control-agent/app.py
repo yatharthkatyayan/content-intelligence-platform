@@ -46,6 +46,10 @@ MEDIA_WORKER_BASE_URL = os.getenv(
     "CONTENT_CONTROL_MEDIA_WORKER_BASE_URL",
     "http://media-worker:8090",
 ).rstrip("/")
+STICKMAN_RENDERER_BASE_URL = os.getenv(
+    "CONTENT_CONTROL_STICKMAN_RENDERER_BASE_URL",
+    "http://stickman-renderer:8095",
+).rstrip("/")
 MCP_TUNNEL_ADMIN_BASE_URL = os.getenv(
     "CONTENT_CONTROL_MCP_TUNNEL_ADMIN_BASE_URL",
     "http://media-bridge-tunnel:8080",
@@ -235,6 +239,7 @@ MUTATING_ACTIONS = {
     "media.stickman-film01.premium-v1.render",
     "media.stickman-film01.premium-reference-still-v1.render",
     "media.stickman-film01.premium-reference-still-v2.render",
+    "media.ep03.remotion-preview30.render",
     "media.stickman-svg-motion-v1.render",
     "media.stickman-motion-test-v1.render",
     "media.multiplane-depth-travel.poc",
@@ -5520,6 +5525,15 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/stickman-film01/mirror-acting-v1/preview",
+        )
+
+    if action == "media.ep03.remotion-preview30.render":
+        if args:
+            raise ValueError("EP003 Remotion preview takes no options")
+        return HttpCall(
+            "POST",
+            f"{STICKMAN_RENDERER_BASE_URL}/api/v1/ep03/remotion-preview30/render",
+            {},
         )
 
     if action == "media.stickman-svg-motion-v1.render":
