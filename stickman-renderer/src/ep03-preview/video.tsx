@@ -33,12 +33,11 @@ const Shutter: React.FC<{shot: typeof shots[number], index:number}> = ({shot,ind
  const scale=interpolate(t,[0,1],[zoomFrom,zoomTo]);
  const tx=interpolate(t,[0,1],[-shot.x,shot.x+shot.drift*18]);
  const ty=interpolate(t,[0,1],[shot.y-4,shot.y+5]);
- const fade=interpolate(frame,[0,5,CLIP_FRAMES-6,CLIP_FRAMES-1],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const titleIn=spring({frame:frame-5,fps,config:{damping:18,stiffness:155}});
  const textOpacity=interpolate(frame,[4,9,CLIP_FRAMES-12,CLIP_FRAMES-4],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const badgePulse=1+0.065*Math.sin(frame*0.18);
  const n=String(index+1).padStart(3,'0');
- return <AbsoluteFill style={{overflow:'hidden',background:'#141922',opacity:fade}}>
+ return <AbsoluteFill style={{overflow:'hidden',background:'#141922'}}>
     <Img src={staticFile(`ep03-preview/EP003-WW2-${shot.id}-STILL-v02.png`)}
       style={{width:'100%',height:'100%',objectFit:'cover',scale,translate:`${tx}px ${ty}px`}}/>
     {shot.kind==='warning'&&<AbsoluteFill style={{border:'13px solid rgba(243,90,77,0.38)',opacity:0.2+0.4*Math.max(0,Math.sin(frame*.22))}}/>}
